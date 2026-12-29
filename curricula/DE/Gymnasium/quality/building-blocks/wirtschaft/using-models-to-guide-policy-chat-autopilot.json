@@ -1,0 +1,676 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0566117f-4b45-5e51-83bc-2aacaef9983a",
+ "label": "using-models-to-guide-policy",
+ "title": "Was Modelle der Politik leisten",
+ "taskId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+ "contentSha256": "sha256:304297b47a120b467c2a158b81e7809f143958d41f73685822068a15f17870df",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 19,
+   "firstGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "chosenBy": "backend",
+   "startedInTurn": 18
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+     "completed": true,
+     "turn": 24,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 21,
+   "conversation": 5,
+   "stoppedAtGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 22,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:59fd41ec26edda48098f6234ba92c3a750aabde50c446f27cf84520bdb1a5b6f",
+    "rubricRevision": "sha256:555a04bde49d2854d25f2daab528afeeb1459b00134dc993a908f3c3d9a26afb",
+    "fingerprint": "sha256:962c7cb48d5c515c17cb336524f359e7eac329a201e6e3e509c69beba62b252c",
+    "passedAt": "2026-12-28T22:24:17.474875Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:59fd41ec26edda48098f6234ba92c3a750aabde50c446f27cf84520bdb1a5b6f",
+    "rubricRevision": "sha256:555a04bde49d2854d25f2daab528afeeb1459b00134dc993a908f3c3d9a26afb",
+    "fingerprint": "sha256:962c7cb48d5c515c17cb336524f359e7eac329a201e6e3e509c69beba62b252c",
+    "passedAt": "2026-12-28T22:24:17.474875Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "toTitle": "Geldschöpfung in Bankbilanzen darstellen",
+   "to": {
+    "block": "how-banks-create-money",
+    "unitId": "b303ac63-1c98-502a-823b-0355a08152f7"
+   },
+   "turn": 26,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 18,
+   "goalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:22:24.524Z",
+   "endedAt": "2026-12-28T22:22:51.714Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:22:52.527Z",
+   "endedAt": "2026-12-28T22:24:24.340Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b2419b68-8e21-5cee-8afc-34e3b07d2a87": "Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären",
+  "b7d0ac08-4ca6-509b-9816-d61815ba27df": "Schulen und Brücken sanieren im Abschwung",
+  "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3": "Geldschöpfung in Bankbilanzen darstellen",
+  "8d13c786-fb9e-5bf7-9942-24b3b1e655dd": "Mehr Lohn in Hotels und Gaststätten"
+ },
+ "cost": {
+  "coachUsd": 0.4422,
+  "learnerUsd": 0.1177,
+  "totalUsd": 0.5599
+ },
+ "startedAt": "2026-12-28T22:22:24.524Z",
+ "finishedAt": "2026-12-28T22:24:24.340Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zeitungsrechnung (neoklassisches Modell)**\n\n*Bei 12 €:* Die Werte liegen in der Mitte zwischen 11 € und 13 €. Nachgefragt werden 64 000 Stellen, arbeiten wollen aber nur 59 000 Personen. Besetzt werden könnten also höchstens 59 000 Stellen.\n\n*Tatsächlicher Ausgangslohn:* Bei 12 € fehlen 5 000 Arbeitskräfte. Die Betriebe überbieten sich deshalb, und der Lohn steigt bis **13 €**, wo Nachfrage und Angebot beide **60 000** sind. Der Mindestlohn von 12 € wirkt also gar nicht, weil er unter dem Gleichgewichtslohn liegt.\n\n*Stellenverlust bei 15 €:* 60 000 − 52 000 = **8 000 Stellen** (nicht 12 000). Die Zeitung geht von Stellen aus, die nie besetzt waren.\n\n*Ohne Stelle:* 62 000 − 52 000 = **10 000 Personen**. Das sind mehr als die 8 000 weggefallenen Stellen, weil zwei Dinge zusammenkommen:\n- Die Betriebe fragen beim höheren Lohn 8 000 Stellen weniger nach.\n- 2 000 Personen mehr wollen bei 15 € arbeiten (62 000 − 60 000).\n\n**B. Rechnung des Verbands der Beschäftigten**\n\nDer Verband vergisst die Gäste. Die Gewinne bleiben zwar gleich, aber die Gäste bezahlen die höheren Löhne über die Preise.\n- Beschäftigte: 0,9 · 180 Mio. = +162 Mio. € Nachfrage außerhalb\n- Gäste: 0,7 · 180 Mio. = −126 Mio. € Nachfrage außerhalb\n- Zusammen: +36 Mio. €\n- Stellen: 36 000 000 / 45 000 = **+800 Stellen** (nicht 3 600), und zwar **außerhalb des Gastgewerbes**\n\nDie Ausgaben bestimmen, wie viel verkauft wird und damit, wie viel Personal gebraucht wird. Im Gastgewerbe kommen die Gäste so oft wie bisher, also bleibt der Personalbedarf dort gleich. Das Arbeitsangebot schafft keine Stellen, es ist nur die Obergrenze. Da genug Menschen Arbeit suchen, können die 800 Stellen besetzt werden.\n\n*Vergleich mit A:* Der gezahlte Lohn steigt in beiden Modellen von 13 € auf 15 €. Neoklassisch fallen im Gastgewerbe 8 000 Stellen weg (60 000 → 52 000). Nachfrageorientiert bleibt die Zahl der Stellen dort unverändert.\n\n**C. Die Forscherin**\n\nNachfrageänderung: −400 · 45 000 € = **−18 Mio. €**\n\nIch nehme an, sie hat die Reaktion der Gäste geändert. Die Beschäftigten geben weiter 162 Mio. € mehr aus:\n162 − x · 180 = −18, also x · 180 = 180 und damit **x = 1,00**.\n\nDie Gäste kaufen also für jeden zusätzlich im Gastgewerbe gezahlten Euro außerhalb für 1 € weniger. Sie sparen nicht weniger, sondern gleichen alles durch Verzicht aus.\nKontrolle: 162 − 180 = −18 Mio., und −18 Mio. / 45 000 = −400.\n\nDie Stellen fallen weg, weil die Gäste ihre Ausgaben stärker kürzen (180 Mio.), als die Beschäftigten sie erhöhen (162 Mio.). Außerhalb wird weniger verkauft, also braucht man dort weniger Personal.\n\n*Unterschied zum neoklassischen Modell:* Dort fallen Stellen im Gastgewerbe weg, weil die Arbeit für die Betriebe zu teuer ist und sich manche Stelle nicht mehr lohnt. Hier fallen sie außerhalb weg, wo sich die Löhne in diesem Modell nicht ändern, weil die Nachfrage nach Gütern fehlt.\n\n**D. Behauptung des Verbands der Betriebe**\n\n- Nord: 11,6 − 12,0 = −0,4 Stellen (etwa −3,3 %)\n- Süd: 12,1 − 12,5 = −0,4 Stellen (etwa −3,2 %)\n\nDie Behauptung ist nicht haltbar. Süd hat ohne Erhöhung denselben Rückgang. Der Rückgang in Nord wäre also wohl auch ohne höheren Mindestlohn gekommen. Verglichen mit Süd ist praktisch keine Wirkung auf die Stellen je Betrieb zu erkennen.\n\nDas beweist aber nicht, dass ein höherer Mindestlohn nie Stellen kostet. Die Studie betrachtet nur diesen Fall und nur das Gastgewerbe. Sie zählt außerdem Stellen je Betrieb: Falls in Nord Betriebe geschlossen haben, sieht man das darin nicht unbedingt.\n\n*Bedingungen, unter denen die Modelle passen:*\n- **Neoklassisch:** Der neue Mindestlohn liegt nicht über dem Lohn, der in Nord ohnehin gezahlt wurde (Gleichgewichtslohn). Dann ist er nicht verbindlich und ändert weder Lohn noch Stellen. Die Löhne vorher hat die Studie nicht untersucht, also ist das möglich.\n- **Nachfrageorientiert:** Die Betriebe im Gastgewerbe verkaufen nach der Erhöhung so viel wie vorher, zum Beispiel weil die Gäste trotz höherer Preise gleich oft kommen. Dann brauchen sie gleich viel Personal. Was außerhalb passiert, erfasst die Studie nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Mehr Lohn in Hotels und Gaststätten“ geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast nachgefragte und besetzte Stellen getrennt, 13 € und 60 000 als Ausgangspunkt bestimmt und die 10 000 ohne Stelle aus beiden Marktseiten erklärt. |\n| **B** | 3 / 3 | Du hast die Gäste einbezogen, 800 Stellen außerhalb des Gastgewerbes berechnet und die Rolle des Arbeitsangebots richtig eingeordnet. |\n| **C** | 3 / 3 | Du hast sauber zurückgerechnet (−18 Mio. €, 1 € Verzicht je Euro Aufpreis), geprüft und beide Gründe für Stellenverluste unterschieden. |\n| **D** | 3 / 3 | Du hast mit Süd verglichen, für beide Modelle eine passende Bedingung genannt und die Grenzen der Studie erkannt. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A:** Du könntest noch die Gründe hinter dem Verhalten nennen: Manche Arbeitsstunde bringt weniger als 15 € ein, und für mehr Menschen wiegt der höhere Lohn die aufgegebene freie Zeit auf.\n- **C:** Auch andere Änderungen führen zu −400 Stellen, etwa 54 Mio. € weniger Investitionen oder eine Ausgabequote der Beschäftigten von 60 statt 90 Cent. Verlangt war nur eine.\n- **D:** Deine Anmerkung, dass „Stellen je Betrieb“ Betriebsschließungen verdecken kann, geht über die Musterlösung hinaus.\n\nAls Nächstes käme **„Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären“**. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären**\n\nDie Leitfrage lautet: Wie weit kann sich eine Regierung auf ein Modell verlassen, bevor sie Geld ausgibt?\n\n**Der Fall** (Modellland, erfundene Zahlen):\n- 500.000 Menschen arbeiten in einfachen Berufen für 15 € je Stunde.\n- Weitere 100.000 suchen zu diesem Lohn eine Stelle.\n- Der Lohn liegt für ein Jahr fest.\n- Die Regierung will den Betrieben 2 € je Arbeitsstunde zuzahlen.\n- 7 von 10 Betrieben fehlen Aufträge.\n\n**Entstehen dadurch neue Stellen?** Zwei Modelle, die du schon kennst, schauen hier auf Verschiedenes:\n- **Neoklassisch:** Was kostet den Betrieb eine Arbeitsstunde?\n- **Nachfrageorientiert:** Wie viel kann der Betrieb verkaufen?\n\n**Dein erster Versuch:** Was sagt jedes der beiden Modelle zum Zuschuss voraus, und welches passt besser zu diesem Land? Begründe kurz. Eine grobe Idee reicht, Fehler sind hier völlig in Ordnung.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Neoklassisch sinken die Kosten einer Arbeitsstunde für den Betrieb von 15 € auf 13 €. Arbeit wird also billiger, die Betriebe fragen mehr davon nach, und ein Teil der 100.000 Arbeitsuchenden findet eine Stelle. Der Lohn für die Beschäftigten bleibt dabei bei 15 €.\n\nNachfrageorientiert entstehen kaum neue Stellen, weil ein Betrieb ohne Aufträge niemanden einstellt, nur weil die Stunde billiger ist. Er würde den Zuschuss für die vorhandenen Leute einfach mitnehmen.\n\nIch glaube, das nachfrageorientierte Modell passt hier besser, weil 7 von 10 Betrieben Aufträge fehlen. Bei den anderen 3 könnte der Zuschuss aber trotzdem etwas bringen. Unsicher bin ich, ob die Betriebe nicht auch die Preise senken und dadurch mehr verkaufen könnten.",
+   "coach": [
+    "**Das ist ein starker erster Versuch.** Du hast beide Vorhersagen begründet, das Urteil an den fehlenden Aufträgen festgemacht und gesehen, dass es nicht für alle Betriebe gleich gilt.\n\nEine kleine Ergänzung zum nachfrageorientierten Modell: Der mitgenommene Zuschuss erhöht den Gewinn. Geben die Eigentümer davon etwas aus, entstehen zusätzliche Aufträge und so vielleicht doch einige Stellen.\n\n**Zu deiner Unsicherheit mit den Preisen:** Das ist ein berechtigter Einwand. Über niedrigere Preise könnten die Betriebe mehr verkaufen und dann mehr Leute einstellen. Dafür muss aber einiges zusammenkommen:\n- Die Betriebe geben den Kostenvorteil wirklich weiter, statt ihn als Gewinn zu behalten.\n- Der Preis sinkt spürbar. Die Arbeitsstunde wird zwar um rund 13 % billiger, aber Arbeit ist nur ein Teil der Kosten. Wäre es die Hälfte, könnte der Preis nur um knapp 7 % sinken.\n- Die Kunden kaufen deshalb tatsächlich deutlich mehr.\n\nDas kann also wirken, ist aber nicht sicher und braucht oft Zeit.\n\n**Jetzt dreh die Frage um:** Ein halbes Jahr nach Einführung des Zuschusses sagt jemand: „Du lagst falsch, das neoklassische Modell passt doch besser.“\n\n**Welche Beobachtung müsste vorliegen, damit du ihm zustimmst?** Erfinde eine und erkläre, warum das neoklassische Modell sie erwarten lässt, das nachfrageorientierte aber nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht als gemeistert gespeichert, weil die Frage nach der Beobachtung offen ist.\n\nBeim nächsten Mal steigen wir dort ein: **Welche Beobachtung würde dich überzeugen, dass das neoklassische Modell doch besser passt?** Deine beiden Vorhersagen und dein Urteil waren schon gut begründet.\n\nStarte dann auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls deine Sitzung abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären\n\nEs geht darum, wie weit sich eine Regierung auf ein Modell verlassen darf. Am Ende kannst du sagen, was zwei Modelle vorhersagen, welches besser zum Fall passt und welche Beobachtung dein Urteil ändern würde.\n\n**Der Fall** (alle Zahlen erfunden):\nIn einem Modellland arbeiten 500 000 Menschen in einfachen Berufen für 15 Euro je Stunde, weitere 100 000 suchen zu diesem Lohn eine Stelle. Der Lohn liegt für ein Jahr fest. Die Regierung will den Betrieben 2 Euro je Arbeitsstunde zuzahlen.\n\n**Was meinst du: Entstehen dadurch neue Stellen?** Überlege, wie das neoklassische und das nachfrageorientierte Modell jeweils antworten würden, und warum.\n\nEine erste Vermutung in Stichworten reicht. Wenn du lieber erst eine Erklärung am Beispiel möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung:\n\n- **Neoklassisch:** Ja, es entstehen Stellen. Der Zuschuss senkt für die Betriebe die Lohnkosten von 15 auf 13 Euro, also fragen sie mehr Arbeit nach, und bei 100 000 Suchenden sind genug Leute da.\n- **Nachfrageorientiert:** Eher kaum. Die Betriebe stellen nur ein, wenn sie auch mehr verkaufen können. Fehlt die Nachfrage nach Gütern, nehmen sie den Zuschuss einfach als Gewinn mit.",
+   "coach": [
+    "Das trifft den Kern, für beide Modelle mit dem richtigen Grund. Zwei Ergänzungen:\n\n- **Neoklassisch:** Genug Arbeitsuchende allein reichen nicht. Das Modell setzt auch voraus, dass die Betriebe die zusätzlich hergestellten Güter verkaufen können.\n- **Nachfrageorientiert:** Der zusätzliche Gewinn verschwindet nicht unbedingt. Geben die Eigentümer einen Teil davon aus, entsteht etwas neue Nachfrage und damit vielleicht doch einige Stellen.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Günstige Kredite für neue Maschinen\n\nIn einem Modellland kaufen die Möbelbetriebe kaum noch neue Maschinen. Die Regierung will das ändern. Sie plant Kredite für Maschinen, die nur 3 % statt 7 % Zinsen im Jahr kosten. Über die Möbelbetriebe ist Folgendes bekannt (Modelldaten):\n\n- Die Aufträge sind in einem Jahr um 20 % gesunken.\n- Von je 100 Maschinen laufen zurzeit 60.\n- Die Zahl der Kreditanträge beträgt nur noch 50 % des Vorjahreswerts.\n- Die Banken bewilligen 92 von 100 Anträgen. Vor einem Jahr waren es 93.\n- Die abgelehnten Anträge kommen fast alle von jungen Betrieben, die mehr Aufträge haben, als sie schaffen.\n\n**a)** Wähle zwei gelernte Modelle oder Erklärungen, die auf diese Frage verschieden antworten: Kaufen die Betriebe durch die günstigen Kredite deutlich mehr Maschinen? Erkläre für beide den Weg zur Antwort.\n\n**b)** Beurteile mit mindestens drei Angaben, welche der beiden Erklärungen besser zu den Möbelbetrieben insgesamt passt. Gib auch an, für welche Betriebe die andere besser passt.\n\n**c)** Ein Berater sagt über eine der Erklärungen: „Sie lässt etwas weg. Also ist sie falsch und nützt der Regierung nichts.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein halbes Jahr nach dem Start der Kredite sagt die Regierung: „Unser Urteil war falsch. Die andere Erklärung passt zu den Möbelbetrieben insgesamt besser.“ Erfinde eine Beobachtung, die das begründet. Erkläre auch, warum der Satz „Die Betriebe kaufen wieder mehr Maschinen“ allein dafür nicht genügt.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Erklärungen**\n\n- **Neoklassisch:** Ja, sie kaufen deutlich mehr. Der Zins sinkt von 7 % auf 3 %, also werden Maschinen billiger zu finanzieren. Dadurch lohnen sich auch Maschinen, deren Ertrag zum Beispiel nur 5 % im Jahr beträgt und die sich vorher nicht gerechnet haben. Vorausgesetzt ist, dass die Betriebe die zusätzlichen Möbel auch verkaufen können.\n- **Nachfrageorientiert:** Nein, kaum. Ob ein Betrieb investiert, hängt vor allem davon ab, ob er mit Aufträgen rechnet. Wenn Maschinen ohnehin stillstehen, bringt eine zusätzliche nichts, auch wenn der Kredit billig ist.\n\n**b) Was passt besser?**\n\nFür die Möbelbetriebe insgesamt passt die nachfrageorientierte Erklärung besser:\n\n- Die Aufträge sind um 20 % gesunken, es fehlt also Absatz.\n- Nur 60 von 100 Maschinen laufen. Die Betriebe könnten viel mehr herstellen, ohne etwas zu kaufen.\n- Die Anträge haben sich halbiert, die Bewilligungen sind fast gleich (92 statt 93). Es liegt also eher daran, dass die Betriebe weniger Kredite wollen, als daran, dass die Banken keine geben.\n\nFür die jungen Betriebe mit mehr Aufträgen, als sie schaffen, passt die neoklassische Erklärung besser, weil sich für sie zusätzliche Maschinen lohnen. Aber der billigere Zins hilft ihnen nur, wenn sie den Kredit auch bekommen. Werden sie weiter abgelehnt, müsste die Regierung zum Beispiel zusätzlich für den Kredit bürgen.\n\n**c) Denkfehler**\n\nJedes Modell lässt etwas weg, sonst wäre es so kompliziert wie die Wirklichkeit und man könnte damit nichts erklären. Die Frage ist, ob das Weggelassene im konkreten Fall wichtig ist. Lässt das neoklassische Modell fehlende Aufträge außer Acht, ist das bei den meisten Möbelbetrieben ein Problem, bei den ausgelasteten jungen Betrieben aber kaum. Dort kann es der Regierung durchaus nützen.\n\n**d) Rückwärts**\n\nErfundene Beobachtung: Nach einem halben Jahr liegen die Aufträge immer noch 20 % unter dem früheren Stand. Trotzdem haben sich die Kreditanträge verdoppelt (von 50 % wieder auf 100 % des früheren Werts), und auch Betriebe mit schlecht ausgelasteten Maschinen kaufen deutlich mehr, zum Beispiel sparsamere Maschinen, die sich erst bei 3 % Zinsen lohnen. Dann hat der Zins viel bewirkt, obwohl die Nachfrage fehlt.\n\n„Die Betriebe kaufen wieder mehr Maschinen“ reicht allein nicht, weil das auch andere Gründe haben kann: Die Aufträge könnten wieder gestiegen sein (das würde sogar zur nachfrageorientierten Erklärung passen), oder alte Maschinen sind kaputtgegangen und müssen ersetzt werden. Außerdem könnten Betriebe nur Käufe nutzen, die sie sowieso geplant hatten, und dafür den billigen Kredit mitnehmen. Man müsste also wissen, was ohne das Programm passiert wäre.",
+   "coach": [
+    "Das ist eine sehr starke Antwort. Nach meiner Einschätzung hast du dieses Lernziel erreicht, und **es ist als gemeistert gespeichert.**\n\n- **Zwei Vorhersagen:** Du hast beide Wege vom Zins bis zur Investition begründet, einschließlich der Voraussetzung, dass sich die Möbel verkaufen lassen.\n- **Passung zum Fall:** Du hast dein Urteil an drei Angaben geprüft und die jungen Betriebe getrennt betrachtet, auch mit dem Hindernis, dass sie den Kredit erst bekommen müssen.\n- **Denkfehler:** Ob das Weggelassene im konkreten Fall wichtig ist, ist genau die richtige Frage.\n- **Rückwärts:** Deine Beobachtung trennt die beiden Erklärungen, weil die Käufe steigen, obwohl die Aufträge fehlen. Und du hast erkannt, dass man wissen müsste, was ohne das Programm passiert wäre.\n\nAls Nächstes steht **„Schulen und Brücken sanieren im Abschwung“** an. Das ist eine Prüfungsaufgabe mit 12 Punkten: Du bearbeitest alle Teile allein und gibst einmal ab, Hinweise gibt es erst nach der Bewertung.\n\nIst es für dich in Ordnung weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schulen und Brücken sanieren im Abschwung\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab. Rückmeldung bekommst du erst nach der Abgabe.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Der Plan.** Ein Modellland ist im Abschwung. Die Regierung erwägt, für ein Jahr zusätzliche Aufträge für 6 Milliarden Euro an Baubetriebe zu vergeben. Für Schulen sind 75 % vorgesehen, für Brücken 25 %. Der Staat leiht sich das Geld. Er bezahlt einen Betrieb erst, wenn die Arbeit fertig ist.\n\n**Zwei Modelle.** Beide behandeln den Bau als einen einzigen Arbeitsmarkt. Ohne die Aufträge gibt es dort 500 Tausend Stellen. Zu einer Stelle gehören im Jahr Bauarbeiten für 60 000 Euro. Weitere Runden der Nachfrage zählen hier nicht.\n\n- **Nachfrageorientiertes Modell:** Der Lohn bleibt bei 20 Euro. Genug Menschen suchen Arbeit, und genug Maschinen sind frei.\n- **Neoklassisches Modell:** Der Lohn ändert sich, bis Angebot und Nachfrage gleich groß sind. Wer zu diesem Lohn arbeiten will, hat eine Stelle. Die Aufträge erhöhen die Nachfrage nach Arbeit bei jedem Lohn um so viele Stellen, wie zu den 6 Milliarden Euro gehören.\n\n| Lohn in Euro je Stunde | Nachfrage ohne die Aufträge in Tausend Stellen | Angebot in Tausend Personen |\n|---|---|---|\n| 20 | 500 | 500 |\n| 21 | 450 | 550 |\n| 22 | 400 | 600 |\n\n**Was man über den Bau im ganzen Land weiß**\n\n- Die Betriebe nutzen 65 % ihrer Maschinen. Vor dem Abschwung waren es 90 %.\n- 80 Tausend ausgebildete Baukräfte suchen zum jetzigen Lohn eine Stelle. Fachkräfte für Brücken sind kaum darunter.\n- Die Löhne der Fachkräfte für Brücken sind zuletzt kräftig gestiegen. Die übrigen Löhne am Bau haben sich seit zwei Jahren kaum verändert.\n\n**Ein Versuch im Kreis Ostried.** Dort hat der Staat vor einem Jahr Aufträge für Schulen vergeben, zu denselben Bedingungen wie im Plan. Es entstanden 500 zusätzliche Stellen. Das sind nur 25 % der Stellen, die das nachfrageorientierte Modell für den Kreis erwartet hatte. Weiter wurde beobachtet:\n\n- 3 von 4 Betrieben mit einem Auftrag haben noch nicht angefangen.\n- Viele Baukräfte im Kreis suchen weiter Arbeit, und viele Maschinen stehen still.\n- Die Löhne am Bau und die Zahl der Stellen auf anderen Baustellen im Kreis sind gleich geblieben.\n- Die Banken im Kreis hatten zuvor hohe Verluste durch Kreditausfälle. Sie lehnen die meisten Kreditanträge von Baubetrieben ab.\n\n### Aufgaben\n\n**A.** Berechne für beide Modelle, wie viele Stellen am Bau durch den Plan insgesamt hinzukommen. Gib für das neoklassische Modell auch den neuen Lohn an. Erkläre, durch welche Annahmen die Ergebnisse auseinandergehen und was im neoklassischen Modell auf den übrigen Baustellen geschieht.\n\n**B.** Schließe vom Ergebnis in Ostried auf eine Ursache, für die die Beobachtungen sprechen. Erkläre dazu, was die güterwirtschaftliche Erklärung nach der Vergabe der Aufträge erwarten lässt und was die monetäre Erklärung hier ergänzt. Nenne außerdem eine Beobachtung aus Ostried, die dagegen spricht, dass das neoklassische Modell aus dem Material das schwache Ergebnis erklärt.\n\n**C.** Das Ministerium schreibt: „Das nachfrageorientierte Modell ist fehlerfrei durchgerechnet. Also entstehen im ganzen Land genau so viele Stellen, wie es sagt. Das neoklassische Modell kommt auf eine andere Zahl. Damit ist es widerlegt.“ Beurteile diese Behauptung. Prüfe dazu für jedes der beiden Modelle eine Annahme an den Angaben über den Bau im ganzen Land. Gib außerdem an, welches Modell bei den Brücken besser passt, und nenne eine Angabe, die das zeigt.\n\n**D.** Die Regierung muss jetzt entscheiden. Sie kann den Plan ganz, verändert oder gar nicht umsetzen. Triff eine Entscheidung und stütze sie auf zwei Gründe aus dem Material. Mindestens ein Grund soll sagen, wie gut ein Modell oder eine Erklärung zum Fall passt. Nenne dann eine messbare Beobachtung aus den nächsten Monaten, bei der die Modelle oder Erklärungen Verschiedenes erwarten. Erkläre, welchem Modell oder welcher Erklärung du danach mehr vertrauen würdest und warum. Nenne zum Schluss eine Frage, die für die Entscheidung wichtig ist und die keines der Modelle beantwortet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neue Stellen**\n\nZu den Aufträgen gehören 6 Mrd. € : 60 000 € = 100 000 Stellen, also 100 Tsd.\n\n- **Nachfrageorientiert:** Der Lohn bleibt bei 20 €. Aus 500 werden 600 Tsd Stellen, also **+100 Tsd**.\n- **Neoklassisch:** Die neue Nachfrage ist bei 20 € 600, bei 21 € 550 und bei 22 € 500 Tsd. Das Angebot ist 500, 550 und 600. Gleich groß sind beide bei **21 €** mit 550 Tsd Stellen, also **+50 Tsd**.\n\nDer Unterschied kommt von den Annahmen. Im nachfrageorientierten Modell ist der Lohn fest und es gibt genug freie Arbeitskräfte und Maschinen. Im neoklassischen Modell gibt es beim Ausgangslohn keine freien Arbeitskräfte, deshalb muss der Lohn steigen, damit mehr Menschen arbeiten wollen. Auf den übrigen Baustellen sinkt die Nachfrage bei 21 € von 500 auf 450 Tsd Stellen. Die staatlichen Aufträge verdrängen also 50 Tsd Stellen (Probe: 450 + 100 = 550).\n\n**B. Ostried**\n\n500 Stellen sind 25 %, erwartet waren also 2 000.\n\nDie güterwirtschaftliche Erklärung erwartet, dass die Betriebe nach dem Auftrag anfangen, freie Maschinen nutzen, Leute einstellen und so mehr bauen. Passiert ist das großteils nicht: 3 von 4 haben noch nicht angefangen.\n\nDie wahrscheinliche Ursache ist fehlende Finanzierung. Der Staat zahlt erst nach Fertigstellung, die Betriebe müssen Material und Löhne also vorstrecken. Die monetäre Erklärung ergänzt, dass sie dafür Kredit brauchen und die Banken nach ihren Verlusten die meisten Anträge ablehnen. Der Auftrag ist da, aber das Geld zum Anfangen fehlt.\n\nGegen die neoklassische Erklärung spricht, dass die Löhne und die Stellen auf anderen Baustellen gleich geblieben sind. Bei Verdrängung hätten die Löhne steigen und dort Stellen wegfallen müssen.\n\n**C. Behauptung des Ministeriums**\n\nDie Behauptung ist falsch. Richtig rechnen heißt nur, dass das Ergebnis aus den Annahmen folgt, nicht dass die Annahmen auf das Land zutreffen. Eine andere Zahl im zweiten Modell widerlegt es auch nicht, dafür braucht man Beobachtungen.\n\n- **Nachfrageorientiert, \"genug Menschen und Maschinen sind frei\":** Bei den Maschinen passt das (nur 65 % statt 90 % genutzt). Bei den Menschen passt es nur teilweise: 80 Tsd suchen, gebraucht würden 100 Tsd, und Brückenfachkräfte sind kaum darunter.\n- **Neoklassisch, \"der Lohn passt sich an und alle, die wollen, haben Arbeit\":** Das passt für den Bau insgesamt schlecht, denn 80 Tsd suchen zum jetzigen Lohn eine Stelle und die übrigen Löhne haben sich kaum verändert.\n\nBei den **Brücken** passt das neoklassische Modell besser, weil die Löhne der Fachkräfte dort kräftig gestiegen sind und kaum jemand frei ist. Zusätzliche Aufträge dürften dort vor allem die Löhne erhöhen und andere Arbeiten verdrängen.\n\n**D. Entscheidung: Plan verändert umsetzen**\n\nIch würde die Schulaufträge vergeben, mit Abschlagszahlungen schon während der Arbeit, und die Brückenaufträge kleiner machen oder über mehrere Jahre strecken.\n\n- **Grund 1:** Für die Schulen passt das nachfrageorientierte Modell gut. 75 % von 100 Tsd sind 75 Tsd Stellen, dafür gibt es 80 Tsd Suchende (falls sie zu den Arbeiten passen) und freie Maschinen. Bei den Brücken (25 Tsd) fehlen die Fachkräfte.\n- **Grund 2:** Ostried zeigt, dass Aufträge allein nicht reichen, wenn die Betriebe nicht vorfinanzieren können. Allerdings ist das nur ein Kreis, und ich weiß nicht, ob die Banken anderswo auch so vorsichtig sind.\n\n**Beobachtung:** Löhne und Stellen auf den übrigen Baustellen in den nächsten sechs Monaten. Das nachfrageorientierte Modell erwartet, dass beide etwa gleich bleiben und die Stellen am Bau insgesamt steigen. Das neoklassische erwartet steigende Löhne und weniger Stellen auf anderen Baustellen. Bleiben die Löhne gleich und entstehen zusätzliche Stellen, vertraue ich mehr dem nachfrageorientierten Modell. Steigen die Löhne und fallen anderswo Stellen weg, vertraue ich mehr dem neoklassischen, weil dann offenbar doch Arbeitskräfte knapp sind. Dazu müsste man prüfen, ob die Betriebe überhaupt angefangen haben, sonst sagt ein gleicher Lohn wenig.\n\n**Offene Frage:** Welche Schulen und Brücken müssen am dringendsten saniert werden, ist ihr Nutzen also die neuen Schulden wert, die später zurückgezahlt werden müssen?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist das Lernziel erreicht, und die Prüfung ist als gemeistert gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Modellrechnung | 3/3 | 100 Tsd gegenüber 50 Tsd Stellen, neuer Lohn 21 €, Lohnanstieg und Verdrängung erklärt, mit Probe |\n| **B** Ostried | 3/3 | Von der Vorfinanzierung über den Kreditbedarf zur Ablehnung durch die Banken geschlossen, mit Gegenbeleg zum neoklassischen Modell |\n| **C** Behauptung | 3/3 | Rechnung und Wirklichkeit getrennt, beide Modelle an Daten geprüft, Brücken richtig eingeordnet |\n| **D** Entscheidung | 3/3 | Zwei Gründe aus dem Material, eine Beobachtung, die die Modelle unterscheidet, und eine offene Frage |\n\n**Vergleich mit der Musterlösung**\n\nDu liegst inhaltlich nah an ihr, auch beim Vorschlag, früher zu zahlen und die Brückenaufträge zu strecken. Zwei Punkte zum Schärfen, ohne Abzug:\n\n- **Freie Maschinen:** Dass nur 65 % genutzt werden, spricht für freie Kapazität. Offen bleibt aber, ob es die Maschinen sind, die man für Schulen und Brücken braucht.\n- **Deine Beobachtung:** Mehr Stellen am Bau insgesamt erwarten beide Modelle. Unterscheiden kann man sie an den Löhnen und den Stellen auf den übrigen Baustellen, und genau darauf hast du dein Urteil gestützt. Auch dein Hinweis, erst den Baubeginn zu prüfen, ist wichtig.\n\nAls Nächstes folgt **„Geldschöpfung in Bankbilanzen darstellen“**: was bei Kredit, Überweisung und Tilgung in den Bilanzen passiert.\n\nIst es für dich in Ordnung weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 18.6
+   }
+  }
+ ]
+}

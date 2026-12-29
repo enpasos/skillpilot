@@ -1,0 +1,1039 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d6be0024-504e-5cb3-8123-82d69278b7c5",
+ "label": "who-bears-the-tax-burden",
+ "title": "Wen eine Steuer wirklich trifft",
+ "taskId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+ "contentSha256": "sha256:50e8b69c7731312415e21e8d0dc848100567d4c7e69e161aa0d5ea086686df6e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback who-bears-the-tax-burden: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/manual/walk-manual-transcript-89.json",
+   "finalSha256": "sha256:18d8a05ae48e9822946187c7c7c67ee236a732763e159ec86db1ac5f52e0351b",
+   "sha256": "sha256:14086147150e3cd7d98d906df3f8b3e0516a94fe4d5a71a066bb6d5cc21aa45f",
+   "bytes": 353160,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 21,
+   "conversation": 3,
+   "stoppedAtGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 22,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1030d7606dc544a898b1b312217fc239dc36caf256a509cb48372e09fb78ae76",
+    "rubricRevision": "sha256:4298f4f026c19ff4367806f795d2ca61bf3979796c5d32e103cf2336b2415186",
+    "fingerprint": "sha256:33ef49655b7c88128a05406d355de8edd392e414e2f1240aefbe0d5a7690a82f",
+    "passedAt": "2026-12-28T22:24:16.632105Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 26,
+   "taskCoverage": 1,
+   "handedInTurn": 27,
+   "evaluatedInTurn": 27,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 27,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 27,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1030d7606dc544a898b1b312217fc239dc36caf256a509cb48372e09fb78ae76",
+    "rubricRevision": "sha256:4298f4f026c19ff4367806f795d2ca61bf3979796c5d32e103cf2336b2415186",
+    "fingerprint": "sha256:33ef49655b7c88128a05406d355de8edd392e414e2f1240aefbe0d5a7690a82f",
+    "passedAt": "2026-12-28T22:24:16.632105Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+   "toTitle": "Die Wettbewerbspolitik der Europäischen Union beurteilen",
+   "to": {
+    "block": "eu-competition-policy",
+    "unitId": "f0cfcedf-43d2-5316-90d8-1494ab19a211"
+   },
+   "turn": 28,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:21:11.125Z",
+   "endedAt": "2026-12-28T22:22:09.660Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:22:10.390Z",
+   "endedAt": "2026-12-28T22:24:36.556Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce64cec3-8a8b-521c-ad12-7ced6ce1da70": "Die Lastverteilung einer Steuer im Marktmodell bestimmen",
+  "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7": "Steuerwirkungen abschätzen",
+  "436335d7-fc30-50eb-becd-d8bbcd93c33e": "Heizöl und Streusalz: Modellland besteuert den Winter",
+  "6ac71ad7-5680-594d-bcf3-43a7c525b837": "Die Wettbewerbspolitik der Europäischen Union beurteilen",
+  "e38f901c-33b3-54fa-bb73-c6797eb68e9e": "Das Leitbild der Konsumentensouveränität beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7328,
+  "learnerUsd": 0.1462,
+  "totalUsd": 0.879
+ },
+ "startedAt": "2026-12-28T22:21:11.125Z",
+ "finishedAt": "2026-12-28T22:24:36.556Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lastverteilung einer Steuer im Marktmodell bestimmen\n\n**Die Frage:** In Modellland verkaufen viele kleine Betriebe gleich gute Limonade an viele Kunden. Der Staat führt eine **Mengensteuer von 3 Euro je Kiste** ein, die die Verkäufer ans Finanzamt überweisen. Wer trägt sie wirklich?\n\nSo sieht der Markt an einem Tag ohne Steuer aus:\n\n| Preis in Euro je Kiste | nachgefragte Kisten | angebotene Kisten |\n|---|---|---|\n| 4 | 1 200 | 600 |\n| 6 | 1 000 | 1 000 |\n| 8 | 800 | 1 400 |\n\nDas Gleichgewicht liegt also bei 6 Euro und 1 000 Kisten.\n\n**Was vermutest du:** Was kostet die Kiste nach Einführung der Steuer für die Käufer: 9 Euro, weniger oder mehr? Und warum?\n\nEine erste Idee reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst am Diagramm."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Lastverteilung einer Steuer im Marktmodell bestimmen\n\nEs geht um die Frage: **Wenn der Staat eine Steuer einführt, wer bezahlt sie dann wirklich?**\n\nIn Modellland verkaufen viele kleine Betriebe gleich gute Limonade an viele Kunden. Es herrscht vollständige Konkurrenz, und der Handel hat keine Folgen für Unbeteiligte. Ohne Steuer sieht ein Tag so aus:\n\n| Preis je Kiste | nachgefragte Kisten | angebotene Kisten |\n|---|---|---|\n| 4 € | 1 200 | 600 |\n| 6 € | 1 000 | 1 000 |\n| 8 € | 800 | 1 400 |\n\nAngebots- und Nachfragekurve sind Geraden. Nun kommt eine **Mengensteuer von 3 € je Kiste**, die die Verkäufer ans Finanzamt überweisen.\n\n**Was vermutest du:** Kostet die Kiste für die Käufer danach 9 €, weniger als 9 € oder weiterhin 6 €? Und warum?\n\nEine erste Idee reicht, sie muss nicht stimmen. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst Schritt für Schritt. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Kiste für die Käufer weniger als 9 € kostet, aber mehr als 6 €. Bei 9 € würden sie weniger Kisten kaufen, deshalb können die Verkäufer die Steuer wohl nicht ganz weitergeben und tragen einen Teil selbst.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung geht in die richtige Richtung. Bei 9 € wollten die Kunden nur noch 700 Kisten. Den Verkäufern blieben nach Steuer 6 €, sodass sie weiter 1 000 Kisten anböten. Sie blieben auf Ware sitzen, und der Preis würde sinken.\n\n**Wo genau er landet**, findest du mit folgendem Gedanken. Mit der Steuer gibt es zwei Preise:\n\n- den **Käuferpreis**, den die Kunden zahlen,\n- den **Nettoerlös**, der den Verkäufern nach Abzug der Steuer bleibt.\n\nZwischen beiden liegen genau 3 €. Der Markt ist dort im Gleichgewicht, wo die Kunden beim Käuferpreis genauso viele Kisten wollen, wie die Verkäufer beim Nettoerlös anbieten.\n\n**Jetzt du:**\n\n1. Zeichne Angebot und Nachfrage auf Papier (Menge nach rechts, Preis nach oben).\n2. Bestimme die neue Menge, den Käuferpreis und den Nettoerlös.\n3. Wie viele Euro der Steuer je Kiste tragen die Käufer, und wie viele die Verkäufer?\n\nSchick mir gern ein Foto deiner Zeichnung oder beschreibe sie kurz, und erkläre, wie du auf die Menge gekommen bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Zeichnung gemacht und beschreibe sie kurz: Die Menge liegt nach rechts, der Preis nach oben. Die Nachfragegerade fällt durch (1 200 | 4), (1 000 | 6) und (800 | 8). Die Angebotsgerade steigt durch (600 | 4), (1 000 | 6) und (1 400 | 8). Ohne Steuer schneiden sie sich bei 6 € und 1 000 Kisten.\n\n**Rechenweg**\n\nAus der Tabelle: Pro 1 € mehr sinkt die Nachfrage um 100 Kisten und das Angebot steigt um 200 Kisten.\n\n- Nachfrage: x = 1600 − 100 · p_K\n- Angebot: x = −200 + 200 · p_N\n- Mit Steuer gilt p_N = p_K − 3.\n\nGleichsetzen:\n1600 − 100 p_K = −200 + 200 (p_K − 3)\n1600 − 100 p_K = 200 p_K − 800\n2400 = 300 p_K\np_K = 8 €\n\n**Ergebnis**\n- neue Menge: 800 Kisten\n- Käuferpreis: 8 €\n- Nettoerlös: 5 €\n\n**Lastverteilung:** Die Käufer zahlen 8 € statt 6 €, tragen also 2 € je Kiste. Die Verkäufer bekommen 5 € statt 6 €, tragen also 1 €.\n\n**Probe:** Bei 8 € werden 800 Kisten nachgefragt, bei 5 € werden −200 + 1000 = 800 Kisten angeboten. 2 € + 1 € = 3 €, das passt.\n\nIn der Zeichnung ist das die Stelle bei 800 Kisten, an der der senkrechte Abstand zwischen Nachfrage- und Angebotsgerade genau 3 € beträgt.",
+   "coach": [
+    "Alles richtig, und sauber gerechnet: 800 Kisten, 8 € für die Käufer, 5 € netto für die Verkäufer. Die Gleichungen hast du selbst aufgestellt, und deine Probe bestätigt das Ergebnis. Deine Vermutung von vorhin passt also: Beide Seiten tragen einen Teil, die Käufer den größeren.\n\n**Jetzt geht es um die Folgen und das Warum:**\n\n1. Wie viel **Prozent** der Steuer trägt jede Seite?\n2. Wie hoch ist das **Steueraufkommen** pro Tag?\n3. Wie groß ist der **Wohlfahrtsverlust**? Sag auch, welche Fläche in deiner Zeichnung das ist und warum dieser Betrag verloren geht.\n4. Berechne die **Preiselastizität** von Nachfrage und Angebot, ausgehend vom Gleichgewicht ohne Steuer (6 € | 1 000 Kisten). Erkläre damit, warum die Käufer mehr tragen als die Verkäufer."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anteile**\nKäufer: 2 € von 3 € = 2/3 ≈ **66,7 %**\nVerkäufer: 1 € von 3 € = 1/3 ≈ **33,3 %**\n\n**2. Steueraufkommen**\n3 € · 800 Kisten = **2 400 € pro Tag**\n\n**3. Wohlfahrtsverlust**\n½ · 3 € · (1 000 − 800) = **300 € pro Tag**\n\nIn der Zeichnung ist das das Dreieck zwischen Nachfrage- und Angebotsgerade von 800 bis 1 000 Kisten. Seine Ecken sind (800 | 8), (800 | 5) und (1 000 | 6).\n\nDer Betrag geht verloren, weil 200 Kisten nicht mehr gehandelt werden. Bei ihnen war den Käufern die Kiste mehr wert, als sie die Verkäufer kostet, aber der Unterschied ist kleiner als 3 €. Deshalb lohnt sich der Handel mit Steuer nicht mehr, und diesen Vorteil bekommt niemand, auch nicht der Staat.\n\nProbe: Die Nachfragegerade trifft die Preisachse bei 16 €, die Angebotsgerade bei 1 €.\n- Konsumentenrente: vorher ½ · 10 · 1 000 = 5 000 €, nachher ½ · 8 · 800 = 3 200 €\n- Produzentenrente: vorher ½ · 5 · 1 000 = 2 500 €, nachher ½ · 4 · 800 = 1 600 €\n\nZusammen gehen 2 700 € verloren, davon bekommt der Staat 2 400 €. Es bleiben 300 €.\n\n**4. Elastizitäten bei (6 € | 1 000 Kisten)**\n- Nachfrage: −100 · 6/1 000 = **−0,6** (unelastisch)\n- Angebot: 200 · 6/1 000 = **1,2** (elastisch)\n\nDie Käufer reagieren schwächer auf den Preis als die Verkäufer (0,6 < 1,2). Sie können schlechter ausweichen und bleiben deshalb auf dem größeren Teil der Steuer sitzen. Die Lasten stehen im Verhältnis 1,2 : 0,6 = 2 : 1, das passt zu 2 € und 1 €.",
+   "coach": [
+    "Stark gelöst: Das Lernziel **„Die Lastverteilung einer Steuer im Marktmodell bestimmen“** ist nach meiner Einschätzung erreicht und gespeichert.\n\n- **Gleichgewicht mit Steuer:** Menge und beide Preise hast du mit eigenen Gleichungen bestimmt und durch eine Probe geprüft.\n- **Folgen:** Lastanteile, Steueraufkommen und Wohlfahrtsverlust stimmen. Die Kontrolle über Konsumenten- und Produzentenrente war eine gute Zusatzleistung.\n- **Erklärung:** Du hast die Lastverteilung richtig damit begründet, dass die Käufer schwächer reagieren und schlechter ausweichen können.\n\nEin Hinweis zur Genauigkeit: Deine Elastizitäten gelten im Punkt ohne Steuer. An anderen Stellen derselben Geraden haben sie andere Werte.\n\nAls Nächstes passt **„Steuerwirkungen abschätzen“**: Wie verändert eine Steueränderung die Einkommensverteilung und die Anreize zu arbeiten, zu konsumieren und zu investieren? **Wollen wir damit weitermachen, oder hast du noch Fragen zur Steuerlast?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Steuerwirkungen abschätzen\n\nBisher ging es darum, wer eine Steuer trägt. Jetzt fragen wir: **Was verändert eine Steueränderung bei der Verteilung und beim Verhalten der Menschen?**\n\nIn Modellland gilt je Monat dieser Einkommensteuertarif:\n\n| Teil des Einkommens | Steuersatz |\n|---|---|\n| die ersten 1 000 € | 0 % |\n| über 1 000 € bis 3 000 € | 20 % |\n| alles über 3 000 € | 30 % |\n\nDer Staat will den obersten Satz **von 30 % auf 40 %** erhöhen. Frau Aydin verdient 2 000 € im Monat, Herr Lorenz, der eine Tischlerei hat, 7 000 €.\n\n**Dein Einstieg:**\n\n1. Berechne beide Nettoeinkommen vor und nach der Reform. Nimm zunächst an, dass niemand sein Verhalten ändert. Was passiert mit der Verteilung?\n2. Was vermutest du: Wird Herr Lorenz nach der Reform weniger arbeiten, mehr arbeiten oder gleich viel? Begründe kurz.\n\nBei der zweiten Frage reicht eine erste Idee. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach. Konsum und Investition schauen wir uns danach an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Steuerwirkungen abschätzen\n\nEs gehört zur Einheit „Wen eine Steuer wirklich trifft“. Du schätzt ab, was eine Steueränderung für die Einkommensverteilung und für die Anreize zu Arbeit, Konsum und Investition bedeutet, und auf welchen Annahmen das beruht.\n\n**Unser Fall**\n\nIn Modellland gilt monatlich dieser Einkommensteuertarif:\n\n| Teil des Einkommens | Steuersatz |\n|---|---|\n| die ersten 1 000 € | 0 % |\n| über 1 000 € bis 3 000 € | 20 % |\n| alles über 3 000 € | 30 %, künftig **40 %** |\n\nFrau Aydin verdient 2 000 € im Monat. Herr Lorenz, der eine Tischlerei hat, verdient 7 000 €.\n\n**Zum Einstieg:**\n1. Wie viel netto haben beide vor und nach der Reform, wenn niemand sein Verhalten ändert? Rücken ihre Einkommen zusammen oder auseinander?\n2. Was vermutest du: Arbeitet Herr Lorenz danach weniger? Warum?\n\nEine erste Idee reicht, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag einfach „erklär mir das“, dann gehe ich es mit dir Schritt für Schritt durch. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Netto ohne Verhaltensänderung**\n\nFrau Aydin (2 000 €):\n- Steuer: 0 € auf die ersten 1 000 €, dazu 20 % von 1 000 € = 200 €\n- Netto vorher und nachher: **1 800 €**, weil sie unter 3 000 € bleibt\n\nHerr Lorenz (7 000 €):\n- Vorher: 20 % von 2 000 € = 400 €, dazu 30 % von 4 000 € = 1 200 €, zusammen 1 600 € Steuer, also **5 400 € netto**\n- Nachher: 400 € + 40 % von 4 000 € = 2 000 € Steuer, also **5 000 € netto**\n\nDie Einkommen rücken zusammen: Der Abstand sinkt von 3 600 € auf 3 200 €. Er hatte vorher das 3-Fache von ihr, nachher etwa das 2,8-Fache (5 000 / 1 800).\n\n**2. Vermutung**\n\nIch glaube, er arbeitet eher weniger, weil ihm von jedem zusätzlichen Euro über 3 000 € nur noch 60 statt 70 Cent bleiben. Sicher bin ich aber nicht: Er hat ja 400 € weniger und könnte auch mehr arbeiten, um das auszugleichen.",
+   "coach": [
+    "**Alles richtig.** Deine Rechnung stimmt, und du vergleichst die Verteilung sowohl mit dem Abstand als auch mit dem Verhältnis.\n\nAuch bei der Arbeit hast du den entscheidenden Punkt: Zwei Anreize wirken gegeneinander.\n- Die zusätzliche Arbeitsstunde bringt weniger ein, das spricht für weniger Arbeit (Substitutionseffekt).\n- Ihm fehlt Einkommen, das spricht für mehr Arbeit (Einkommenseffekt).\n\nWelcher stärker ist, lässt sich aus dem Tarif allein nicht ablesen.\n\n**Jetzt zu Konsum, Investition und Annahmen, mit einem neuen Fall**\n\nIn einem anderen Modellland gilt ein proportionaler Tarif ohne Freibetrag: Auf jeden Euro Einkommen zahlt man 30 % Steuer. Der Satz soll auf **20 %** sinken.\n\n- **Konsum:** Frau Seidel verdient 2 000 € im Monat, Herr Brandt 8 000 €. Frau Seidel würde 90 % ihres zusätzlichen Nettoeinkommens ausgeben, Herr Brandt 50 %.\n- **Investition:** Eine Bäckerin denkt über einen Ofen für 20 000 € nach. Er bringt nach allen Kosten 1 600 € mehr Gewinn im Jahr, den sie mit demselben Satz versteuert. Sie kauft ihn nur, wenn ihr nach Steuern jährlich mindestens 6 % des Kaufpreises bleiben.\n\n**Deine Aufgaben:**\n1. Wie stark steigt der Konsum der beiden zusammen ungefähr?\n2. Kauft die Bäckerin den Ofen vor der Senkung? Und danach?\n3. Nenne zwei Annahmen, auf denen deine Abschätzung beruht. Erkläre für eine davon, wie sich das Ergebnis ändert, wenn sie nicht stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Konsum**\n\n| | Netto bei 30 % | Netto bei 20 % | mehr Netto | davon Konsum |\n|---|---|---|---|---|\n| Frau Seidel | 1 400 € | 1 600 € | 200 € | 90 % = 180 € |\n| Herr Brandt | 5 600 € | 6 400 € | 800 € | 50 % = 400 € |\n\nZusammen steigt der Konsum um etwa **580 € im Monat**. Herr Brandt trägt mehr dazu bei, obwohl er von jedem zusätzlichen Euro weniger ausgibt, weil er viel stärker entlastet wird.\n\n**2. Ofen**\n\nMindestens nötig sind 6 % von 20 000 € = 1 200 € im Jahr.\n- Vorher: 1 600 € · 0,7 = 1 120 € (5,6 %), also **kauft sie nicht**.\n- Nachher: 1 600 € · 0,8 = 1 280 € (6,4 %), also **kauft sie**.\n\n**3. Annahmen**\n\n- **Die Bruttoeinkommen bleiben gleich**, niemand arbeitet also wegen der Senkung mehr oder weniger.\n- **Der Staat kürzt wegen der Steuersenkung nicht seine Ausgaben**, finanziert sie also zum Beispiel über Schulden.\n\nZur zweiten: Dem Staat fehlen bei den beiden 200 € + 800 € = 1 000 € im Monat. Kürzt er seine Ausgaben um genau diesen Betrag, stehen den 580 € mehr Konsum 1 000 € weniger Staatsausgaben gegenüber. Die Nachfrage insgesamt würde dann zunächst um etwa 420 € sinken statt steigen.",
+   "coach": [
+    "**Alles richtig, und eigenständig gelöst.**\n\n- **Konsum:** Du hast die 580 € aus den Nettobeträgen abgeleitet und erklärt, warum Herr Brandt mehr beiträgt.\n- **Investition:** Die Senkung hebt die Rendite des Ofens von 5,6 % auf 6,4 % und damit über die Schwelle.\n- **Annahmen:** Besonders stark ist dein Gegenfall zum Staatshaushalt. Du zeigst, dass sich sogar die Richtung der Gesamtnachfrage umdrehen kann. Das gilt für den ersten Schritt und lässt Folgewirkungen außen vor, was du mit „zunächst“ richtig eingeschränkt hast.\n\n**Es fehlt noch ein Fall: eine Steuer auf Güter**\n\nDer Staat führt eine Steuer von 4 € je Kiste Limonade ein. Der Preis für die Käufer steigt dadurch um **3 €**. Frau Seidel (1 600 € netto) und Herr Brandt (6 400 € netto) kaufen auch mit der Steuer jeweils 8 Kisten im Monat.\n\nSchätze ab:\n1. Wen belastet die Steuer im Verhältnis zum Einkommen stärker, und was heißt das für die Verteilung?\n2. Welchen Anreiz setzt sie beim Konsum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Belastung und Verteilung**\n\nVon den 4 € Steuer zahlen die Käufer über den höheren Preis 3 € je Kiste. Den restlichen 1 € tragen die Verkäufer.\n\n- Beide kaufen 8 Kisten, also 8 · 3 € = **24 € im Monat** Mehrbelastung.\n- Frau Seidel: 24 / 1 600 = **1,5 %** ihres Nettoeinkommens\n- Herr Brandt: 24 / 6 400 = **0,375 %**\n\nFrau Seidel wird also im Verhältnis zum Einkommen viermal so stark belastet, obwohl beide gleich viel zahlen. Die Steuer wirkt **regressiv**. Nach der Steuer liegen die verfügbaren Einkommen im Verhältnis etwas weiter auseinander.\n\n**2. Anreiz beim Konsum**\n\nLimonade wird im Vergleich zu anderen Dingen teurer. Das setzt den Anreiz, weniger davon zu kaufen und zum Beispiel auf Wasser oder Saft auszuweichen, falls diese nicht auch besteuert werden.\n\nFrau Seidel und Herr Brandt reagieren darauf aber nicht, sie kaufen weiter 8 Kisten. Ihre Nachfrage ist hier also unelastisch, und die Steuer lenkt bei ihnen nichts. Ihnen bleiben nur 24 € weniger für anderes. Dass die Verkäufer 1 € tragen müssen, spricht aber dafür, dass andere Käufer weniger kaufen.\n\nMeine Annahmen: Der Preis bleibt um genau 3 € höher, und die Einkommen ändern sich nicht. Den Anteil der Verkäufer habe ich nicht auf Haushalte verteilt. Wenn dadurch zum Beispiel Löhne oder Gewinne sinken, kann sich das Verteilungsbild noch verschieben.",
+   "coach": [
+    "**Richtig gelöst. Das Lernziel „Steuerwirkungen abschätzen“ ist damit gemeistert und gespeichert.**\n\n- **Belastung:** Du hast mit den 3 € Preisanstieg gerechnet, nicht mit den 4 € Steuersatz. Daraus folgt richtig: 1,5 % gegenüber 0,375 %, also regressiv.\n- **Verteilung:** Das Verhältnis der verfügbaren Einkommen steigt leicht, von 4,0 auf etwa 4,05.\n- **Anreiz:** Du trennst den Anreiz, weniger zu kaufen, sauber von der tatsächlichen Reaktion der beiden. Und du benennst, was beim Verkäuferanteil offen bleibt.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit: die Prüfung **„Heizöl und Streusalz: Modellland besteuert den Winter“**. Sie wird bewertet, und du bearbeitest sie ohne Hilfen.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a307a7f1-9f14-50e5-b7ba-1e70c8465ee7",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "436335d7-fc30-50eb-becd-d8bbcd93c33e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heizöl und Streusalz: Modellland besteuert den Winter\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alles selbstständig und gib **alles zusammen einmal** ab. Vorher prüfe oder bespreche ich keine Teile. Für die Zeichnung in Aufgabe A schick bitte ein gut lesbares Foto.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Wenn nichts anderes dabeisteht, gelten sie für einen Monat. Auf beiden Märkten herrscht vollständige Konkurrenz. Die Händler überweisen die Steuern ans Finanzamt. Der Handel hat im Modell keine Folgen für Unbeteiligte.\n\n### Heizöl\nEine Einheit sind 100 Liter. Ohne Steuer gilt:\n\n| Preis in Euro je Einheit | nachgefragte Einheiten | angebotene Einheiten |\n|---|---|---|\n| 60 | 11 000 | 7 000 |\n| 80 | 10 000 | 10 000 |\n| 100 | 9 000 | 13 000 |\n| 120 | 8 000 | 16 000 |\n\nDazwischen ändern sich die Mengen gleichmäßig. Modellland führt eine Mengensteuer von 20 Euro je Einheit ein. Zwei Zeitungen melden, was mit der Steuer gelten soll:\n- Meldung 1: „Die Händler behalten 75 Euro je Einheit.“\n- Meldung 2: „Die Kunden kaufen 9 000 Einheiten.“\n\n### Streusalz\nHier führt Modellland eine Mengensteuer von 5 Euro je Sack ein. Sonst ändert sich nichts.\n\n| | ohne Steuer | mit Steuer |\n|---|---|---|\n| Käuferpreis in Euro je Sack | 10 | 11 |\n| Nettoerlös in Euro je Sack | 10 | 6 |\n| verkaufte Säcke | 4 000 | 3 200 |\n\n### Der Plan\nSpäter soll die Steuer auf Heizöl von 20 auf 40 Euro je Einheit steigen. Eine Abgeordnete sagt: „Wir verdoppeln die Steuer, also verdoppelt sich das Aufkommen. Die Haushalte merken davon nichts, denn die Händler überweisen die Steuer.“\n\nEine kleine Pension überlegt, ihr Dach zu dämmen. Das kostet 10 000 Euro und spart jedes Jahr 6 Einheiten Heizöl. Sie rechnet für das ganze Jahr mit dem Heizölpreis, der bei der jeweiligen Steuer gilt. Sie dämmt, wenn das gesparte Heizöl im Jahr mindestens 6 % der Kosten wert ist, sonst nicht. Andere Steuern spielen dabei keine Rolle.\n\n### Die Rückgabe\nNach der Erhöhung will der Staat 120 000 Euro an die 4 000 Haushalte des Landes zurückgeben. Beide Varianten kosten gleich viel.\n- **Variante Pauschale:** Jeder Haushalt bekommt 30 Euro.\n- **Variante Steuersenkung:** Die Einkommensteuer ist proportional und hat keinen Freibetrag. Ihr Satz sinkt von 20 % auf 19 %.\n\n| | Haushalt Demir | Haushalt Falk |\n|---|---|---|\n| Einkommen vor Steuern in Euro | 2 000 | 6 000 |\n| Verbrauch an Heizöl nach der Erhöhung in Einheiten | 2 | 3 |\n\n---\n\n## Aufgaben\n\n**A.** Zeichne den Markt für Heizöl auf Papier. Beschreibe die Achsen mit Einheit, beide Kurven mit je zwei Punkten und die Stelle, an der die Steuer von 20 Euro zwischen die Kurven passt. Prüfe damit beide Meldungen und berichtige, was nicht stimmt. Nenne den Käuferpreis und gib an, wie viel Prozent der Steuer jede Seite trägt. Berechne das Steueraufkommen und den Wohlfahrtsverlust. Erkläre, was mit dem Wohlfahrtsverlust verloren geht und ob das Steueraufkommen dazugehört.\n\n**B.** Erschließe aus den Daten zum Streusalz, welche Marktseite der Steuer schlechter ausweichen kann. Berechne dazu beide Preiselastizitäten, jeweils mit den Werten ohne Steuer als Ausgangswert. Erkläre, wie die verschieden starken Reaktionen zu dieser Aufteilung der 5 Euro führen. Nenne für jede Marktseite einen möglichen Grund, warum sie so stark oder so schwach reagiert.\n\n**C.** Prüfe beide Sätze der Abgeordneten für die Erhöhung auf 40 Euro. Berechne dazu das neue Steueraufkommen und den neuen Käuferpreis. Erkläre auch, welcher Anreiz die verkaufte Menge verändert und warum es nicht genügt zu wissen, wer die Steuer überweist. Zeige außerdem mit Rechnung, ob die Pension bei 20 Euro Steuer dämmt und ob sie es bei 40 Euro Steuer tut. Erkläre, wie die Steuer ihre Entscheidung beeinflusst.\n\n**D.** Berechne für beide Haushalte und beide Varianten, um wie viel Euro im Monat sich ihre Lage durch Steuererhöhung und Rückgabe zusammen ändert. Es zählen nur die veränderten Ausgaben für den Verbrauch aus der Tabelle und der zurückgegebene Betrag. Entscheide dann, welche Variante der Staat wählen soll. Stelle dazu einen Grund der Einkommensverteilung und einen Grund des Anreizes zur Arbeit einander gegenüber, die für verschiedene Varianten sprechen, und begründe, welcher schwerer wiegt. Nenne eine Annahme, auf der deine Abschätzung beruht, und erkläre, was sich ändert, wenn sie nicht stimmt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: „Heizöl und Streusalz“\n\nEin Foto kann ich hier nicht anhängen. Deshalb beschreibe ich meine Zeichnung zu A in Worten und mit einer Skizze.\n\n## A. Heizöl\n\n**Zeichnung**\n- Waagerechte Achse: Menge in Einheiten (je 100 l) pro Monat\n- Senkrechte Achse: Preis in Euro je Einheit\n- Nachfragekurve (fallende Gerade) durch (10 000 | 80) und (9 000 | 100)\n- Angebotskurve (steigende Gerade) durch (7 000 | 60) und (10 000 | 80)\n- Gleichgewicht ohne Steuer: 80 € und 10 000 Einheiten\n- Die Steuer passt als senkrechte Strecke von 20 € bei 9 250 Einheiten zwischen die Kurven: oben 95 € (Nachfrage), unten 75 € (Angebot)\n\n```\nPreis\n |  \\ N                  / A\n95|······\\●            /\n |       | \\         /\n80|      |    \\   ●  (10 000)\n |       |      /   \\\n75|······|●  /         \\\n |         /              \\\n +-------9 250--10 000---------- Menge\n```\n\n**Rechnung**\n- Nachfrage: je 1 € mehr sind es 50 Einheiten weniger, also N = 14 000 − 50 · Käuferpreis\n- Angebot: je 1 € mehr sind es 150 Einheiten mehr, also A = −2 000 + 150 · Nettopreis\n- Mit Steuer: 14 000 − 50 · (p + 20) = −2 000 + 150 p, daraus p = **75 €**\n- Käuferpreis: **95 €**, Menge: **9 250**\n- Probe: N(95) = 9 250 und A(75) = 9 250\n\n**Meldungen**\n- Meldung 1 **stimmt**: Die Händler behalten 75 €.\n- Meldung 2 **stimmt nicht**: Die Kunden kaufen 9 250 Einheiten, nicht 9 000. 9 000 wäre die Menge bei 100 €, also wenn die ganze Steuer auf den Preis aufgeschlagen würde.\n\n**Aufteilung:** Die Käufer tragen 15 € = **75 %**, die Verkäufer 5 € = **25 %**.\n\n**Aufkommen:** 20 · 9 250 = **185 000 €**\n\n**Wohlfahrtsverlust:** ½ · 20 · 750 = **7 500 €**\n\nVerloren gehen die Vorteile aus den 750 Einheiten, die nicht mehr gehandelt werden. Bei ihnen war den Käufern das Öl mehr wert, als es die Anbieter gekostet hätte. Diesen Vorteil bekommt niemand. Das Steueraufkommen gehört nicht dazu, denn es wird nur von Käufern und Verkäufern zum Staat umverteilt.\n\n## B. Streusalz\n\n- Nachfrage: Menge −20 %, Käuferpreis +10 %, Elastizität = **−2** (elastisch)\n- Angebot: Menge −20 %, Nettoerlös −40 %, Elastizität = **0,5** (unelastisch)\n\nDie **Verkäufer** können schlechter ausweichen. Sie tragen 4 € (80 %), die Käufer nur 1 € (20 %).\n\nDie Käufer reagieren schon auf kleine Preiserhöhungen stark. Deshalb lässt sich nur wenig von der Steuer auf sie überwälzen, sonst würde der Absatz noch stärker einbrechen. Die Anbieter verkaufen dagegen auch bei deutlich niedrigerem Erlös noch relativ viel, also bleibt der größte Teil bei ihnen.\n\nMögliche Gründe:\n- Käufer reagieren stark: Es gibt Ersatz wie Splitt oder Sand.\n- Verkäufer reagieren schwach: Die Förderanlagen und Lager sind schon vorhanden und lassen sich kaum für etwas anderes nutzen.\n\n## C. Erhöhung auf 40 €\n\n14 000 − 50 · (p + 40) = −2 000 + 150 p, daraus p = **70 €**, Käuferpreis **110 €**, Menge **8 500**\n\nAufkommen: 40 · 8 500 = **340 000 €**\n\n**Satz 1 ist falsch.** Das Doppelte wäre 370 000 €. Das Aufkommen steigt nur auf etwa das 1,84-Fache, weil die verkaufte Menge sinkt.\n\n**Satz 2 ist falsch.** Der Käuferpreis steigt von 95 € auf 110 €. Von den zusätzlichen 20 € tragen die Haushalte also 15 €. Wer überweist, sagt nichts darüber, wer belastet wird. Die Händler geben die Steuer über den Preis weiter, und wie weit das geht, hängt davon ab, welche Seite schlechter ausweichen kann.\n\n**Anreiz:** Der höhere Käuferpreis bringt die Kunden dazu, sparsamer zu heizen, zu dämmen oder anders zu heizen. Der niedrigere Nettoerlös bringt die Händler dazu, weniger anzubieten.\n\n**Pension:** Die Schwelle ist 6 % von 10 000 € = 600 € im Jahr.\n- Bei 20 € Steuer: 6 · 95 = 570 € (5,7 %), sie dämmt **nicht**.\n- Bei 40 € Steuer: 6 · 110 = 660 € (6,6 %), sie **dämmt**.\n\nDie Steuer macht das Heizöl teurer und damit jede gesparte Einheit mehr wert. So lohnt sich die Dämmung erst bei 40 €.\n\n## D. Rückgabe\n\nDer Preis steigt um 15 € je Einheit. Demir zahlt also 2 · 15 = 30 € mehr, Falk 3 · 15 = 45 € mehr. Plus bedeutet besser gestellt.\n\n| | Pauschale | Steuersenkung |\n|---|---|---|\n| Demir | −30 + 30 = **0 €** | −30 + 20 = **−10 €** (−0,5 % vom Einkommen) |\n| Falk | −45 + 30 = **−15 €** (−0,25 %) | −45 + 60 = **+15 €** (+0,25 %) |\n\n**Entscheidung: Pauschale.**\n- Für die Pauschale spricht die Verteilung: Die Erhöhung trifft Demir im Verhältnis doppelt so stark (1,5 % gegenüber 0,75 %). Mit der Pauschale wird das für Demir ganz ausgeglichen. Bei der Steuersenkung verliert Demir, während Falk sogar gewinnt.\n- Für die Steuersenkung spricht der Arbeitsanreiz: Von jedem zusätzlichen Euro bleiben 81 statt 80 Cent. Die Pauschale ändert daran nichts.\n\nIch gewichte die Verteilung höher. Der Anreiz wächst nur wenig (1 Cent je Euro, also 1,25 % mehr Netto aus zusätzlicher Arbeit), und ob deshalb wirklich mehr gearbeitet wird, ist unsicher, weil Einkommens- und Substitutionseffekt gegeneinander wirken. Der Verteilungsunterschied zeigt sich dagegen sofort. Der Anreiz zum Ölsparen bleibt bei beiden Varianten, weil der Preis bei 110 € bleibt.\n\n**Annahme:** Demir und Falk sind typisch, Haushalte mit weniger Einkommen verbrauchen also auch weniger Heizöl. Stimmt das nicht und ein Haushalt mit 2 000 € braucht zum Beispiel 4 Einheiten (schlecht gedämmte Wohnung), zahlt er 60 € mehr. Dann verliert er auch mit der Pauschale 30 € (mit der Steuersenkung 40 €). Die Pauschale bleibt für ihn besser, schützt ihn aber nicht mehr ausreichend, und man bräuchte vielleicht einen Zusatz für solche Härtefälle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 11,5 von 12 Punkten\n\n**Die Prüfung „Heizöl und Streusalz“ ist damit nach meiner Bewertung gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Aufgabe | Punkte |\n|---|---|\n| A: Heizöl im Marktmodell | 2,5 / 3 |\n| B: Streusalz und Elastizitäten | 3 / 3 |\n| C: Steuererhöhung und Pension | 3 / 3 |\n| D: Rückgabe | 3 / 3 |\n\n**A.** Inhaltlich ist alles richtig: beide Meldungen, 95 € Käuferpreis, die Aufteilung 75 % zu 25 %, 185 000 € Aufkommen und 7 500 € Wohlfahrtsverlust. Den halben Punkt ziehe ich nur ab, weil die verlangte Zeichnung auf Papier fehlt. Deine Beschreibung stimmt, aber die Textskizze lässt den Verlauf der Kurven nicht sauber erkennen. Meldung 2 könntest du noch so widerlegen: Bei 100 € blieben den Händlern 80 €, sie würden 10 000 Einheiten anbieten und auf einem Teil sitzen bleiben.\n\n**B.** Beide Elastizitäten, die Schlussfolgerung und die Gründe stimmen. Noch knapper lässt sich die Erklärung so fassen: Beide Seiten schränken die Menge um 20 % ein. Bei den Käufern reichen dafür 10 % Preisänderung, bei den Verkäufern braucht es 40 %.\n\n**C.** Du widerlegst beide Sätze mit Rechnung und Begründung und zeigst, dass die Dämmung erst bei 40 € die Schwelle erreicht. Als Zusatz, der nicht gefragt war: Der Wohlfahrtsverlust wächst von 7 500 € auf 30 000 €. Doppelte Steuer heißt hier vierfacher Verlust.\n\n**D.** Deine Werte (0 €, −15 €, −10 €, +15 €) stimmen, die Abwägung ist begründet, und du prüfst deine Annahme an einem Gegenfall. Die Musterlösung lässt auch die Steuersenkung als Urteil zu, wenn man die Belohnung von Mehrarbeit höher gewichtet.\n\n**Tipp für weitere Prüfungen:** Zeichne Marktdiagramme auf Papier und häng ein Foto an, zum Beispiel vom Handy aus.\n\nAls Nächstes schlage ich **„Die Wettbewerbspolitik der Europäischen Union beurteilen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "expectedStateVersion": 25,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 28.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wettbewerbspolitik der Europäischen Union beurteilen\n\n**Der Einstiegsfall:** 2019 hat die EU-Kommission Siemens untersagt, das Bahngeschäft von Alstom zu übernehmen. Deutschland und Frankreich waren damit nicht zufrieden und forderten andere Regeln.\n\nAm Ende kannst du an solchen Fällen erklären, warum die EU zuständig ist und welches Instrument sie einsetzt, und eine Entscheidung beurteilen, die nationalen Interessen widerspricht. Das gilt auch für staatliche Hilfen an Unternehmen.\n\n**Deine erste Idee:**\n1. Warum darf hier die EU-Kommission entscheiden und nicht die deutsche oder französische Regierung?\n2. Was spricht für das Verbot und was dagegen?\n\nVermutungen reichen völlig. Wenn dir das Thema neu ist, sag „erklär mir das“, dann erkläre ich dir zuerst Zuständigkeit und Instrumente am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e38f901c-33b3-54fa-bb73-c6797eb68e9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}

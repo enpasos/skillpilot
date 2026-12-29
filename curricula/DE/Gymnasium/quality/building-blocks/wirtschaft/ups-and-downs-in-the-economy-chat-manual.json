@@ -1,0 +1,818 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "9ffa72d8-2ac1-587f-a73d-ee186eeedfda",
+ "label": "ups-and-downs-in-the-economy",
+ "title": "Aufschwung und Abschwung",
+ "taskId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+ "contentSha256": "sha256:023194246c318a1bbdb0d4ac102b6f4692a0e36ecdd016bd91e4e7dd3e630947",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 9,
+   "stoppedAtGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:24e1f9e0d9be230a709c6ce37e4ba8aec0c7b5d5c47f7fc06da8054a4e52260f",
+    "rubricRevision": "sha256:2104d1ebb9e1a027087fdfc08958f9ec67cf5d0758fdc90e23b665923728cd48",
+    "fingerprint": "sha256:8a66e4497bbe961cb05cd9a4e93814dd88d05ede9dfd3bfe0cff45c04fcc015f",
+    "passedAt": "2026-12-28T21:28:15.437977Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:24e1f9e0d9be230a709c6ce37e4ba8aec0c7b5d5c47f7fc06da8054a4e52260f",
+    "rubricRevision": "sha256:2104d1ebb9e1a027087fdfc08958f9ec67cf5d0758fdc90e23b665923728cd48",
+    "fingerprint": "sha256:8a66e4497bbe961cb05cd9a4e93814dd88d05ede9dfd3bfe0cff45c04fcc015f",
+    "passedAt": "2026-12-28T21:28:15.437977Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "toTitle": "Folgen der Inflation für Haushalte erklären",
+   "to": {
+    "block": "when-money-buys-less",
+    "unitId": "a49cb4a8-3698-56b1-a82a-722d3a000931"
+   },
+   "turn": 53,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:26:02.397Z",
+   "endedAt": "2026-12-28T21:26:31.077Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:26:31.670Z",
+   "endedAt": "2026-12-28T21:28:31.183Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "99195977-df44-54f1-84cd-1c61c98db174": "Konjunkturphasen beschreiben",
+  "36af6576-8617-5f2d-88a3-6180dd5c711c": "Drei Schlagzeilen und ein Möbelhersteller",
+  "94f2f259-efa0-53fa-ac18-5e967ead0b30": "Folgen der Inflation für Haushalte erklären",
+  "65d9f38e-d35d-5d84-8b66-3c05e388734f": "Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5035,
+  "learnerUsd": 0.0993,
+  "totalUsd": 0.6028
+ },
+ "startedAt": "2026-12-28T21:26:02.397Z",
+ "finishedAt": "2026-12-28T21:28:31.183Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturphasen beschreiben\n\nDie Wirtschaft wächst nicht gleichmäßig, sondern in Wellen. Ein Beispiel dazu (Modellzahlen): Ein Fahrradwerk sucht im Jahr 3 dringend Leute, im Jahr 6 stellt es niemanden ein. Seine Räder sind so gut wie vorher.\n\nDas **reale BIP** ist der Wert aller Waren und Dienstleistungen, die in einem Land in einem Jahr entstehen, ohne den Einfluss von Preisänderungen.\n\n| Jahr | reales BIP in Mrd. € | Beschäftigte in Tausend |\n|---|---|---|\n| 1 | 100 | 1.500 |\n| 2 | 104 | 1.490 |\n| 3 | 108 | 1.530 |\n| 4 | 110 | 1.570 |\n| 5 | 106 | 1.580 |\n| 6 | 103 | 1.550 |\n| 7 | 106 | 1.530 |\n\n**Was meinst du: Warum sucht das Werk im Jahr 3 Leute und im Jahr 6 nicht?** Beschreibe dazu kurz, wie sich die Wirtschaft in diesen Jahren entwickelt. Eine erste Idee reicht.\n\nWenn dir die Konjunkturphasen noch neu sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturphasen beschreiben\n\nEin Fahrradwerk in einem Modellland sucht im Jahr 3 dringend Leute. Im Jahr 6 stellt es niemanden ein, obwohl seine Räder so gut sind wie vorher. Was ist da passiert?\n\nDafür schauen wir auf das **reale BIP**: den Wert aller Waren und Dienstleistungen, die in einem Jahr in einem Land entstehen, ohne den Einfluss von Preisänderungen. Sein Auf und Ab heißt **Konjunktur**. Vor Jahr 1 war es gesunken.\n\n| Jahr | reales BIP (Mrd. €) | Beschäftigte (Tausend) |\n|---|---|---|\n| 1 | 100 | 1 500 |\n| 2 | 104 | 1 490 |\n| 3 | 108 | 1 530 |\n| 4 | 110 | 1 570 |\n| 5 | 106 | 1 580 |\n| 6 | 103 | 1 550 |\n| 7 | 106 | 1 530 |\n\n**Deine erste Idee:** Stell dir das BIP als Linie in einem Diagramm vor. Wo steigt sie, wo fällt sie, und wo dreht sie um? Und warum sucht das Werk wohl im Jahr 3 Leute, im Jahr 6 aber nicht?\n\nEs muss noch nicht perfekt sein. Wenn dir das neu ist, sag einfach „Erklär es mir“, dann gehen wir die Phasen zusammen durch. Falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Linie steigt von Jahr 1 bis 4 (100 → 110), fällt dann bis Jahr 6 (103) und steigt in Jahr 7 wieder, sie dreht also bei Jahr 4 (oben) und Jahr 6 (unten) um. Im Jahr 3 wird wahrscheinlich viel gekauft und das Werk braucht Leute, im Jahr 6 ist die Nachfrage schwach, deshalb stellt es trotz guter Räder niemanden ein.",
+   "coach": [
+    "Deine erste Idee trifft den Kern. Du liest die Richtung richtig und verbindest sie mit der Nachfrage.\n\nEin Wendepunkt fehlt noch: **Jahr 1**. Davor war das BIP gesunken und danach steigt es, also ist auch dort ein Tief.\n\n- **Aufschwung:** Die Produktion steigt.\n- **Hoch (Boom):** Sie wechselt vom Steigen zum Fallen.\n- **Abschwung:** Die Produktion sinkt.\n- **Tief:** Sie wechselt vom Fallen zum Steigen.\n\n**Beschäftigung** reagiert oft verzögert, weil Betriebe zuerst die Überstunden anpassen und erst später die Zahl der Stellen. Beim **Einkommen** unterscheiden wir die Lohnsumme (alle Löhne zusammen) und den Gewinn (Umsatz minus Kosten).\n\n**Jetzt du, mit einem neuen Modellland:**\n\n```\nreales BIP in Mrd. € (Achse beginnt nicht bei null)\n86 |                              ●\n85 |\n84 |                        ●\n83 |                                    ●\n82 |\n81 |\n80 |  ●\n79 |                  ●\n78 |        ●\n77 |\n76 |\n75 |              ●\n   +----------------------------------------\n      1     2     3     4     5     6     7   Jahr\n```\n\n| Jahr | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| Beschäftigte (Tausend) | 900 | 905 | 880 | 870 | 885 | 915 | 920 |\n\n1. Welche Phasen erkennst du im Verlauf, und in welchen Jahren liegen sie?\n2. Von Jahr 3 auf 4 steigt die Produktion, aber die Beschäftigung sinkt. Wie kann das sein?\n3. Was passiert vermutlich beim Übergang von Jahr 6 zu 7 mit dem Gewinn und der Lohnsumme in vielen Betrieben? Begründe, und sag auch, wovon das abhängt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturphasen beschreiben\n\nFrühere Gespräche kann ich hier nicht sehen. Falls du dazu schon etwas bearbeitet hast, schreib mir kurz, was. Sonst starten wir mit dieser Frage:\n\n**Ein Fahrradwerk in einem Modellland sucht im Jahr 3 dringend Leute. Im Jahr 6 stellt es niemanden ein, obwohl seine Räder so gut sind wie vorher. Was ist passiert?**\n\nHier sind die Daten des Landes. Das *reale BIP* ist der Wert aller Waren und Dienstleistungen eines Jahres, wobei Preisänderungen herausgerechnet sind.\n\n| Jahr | reales BIP in Milliarden Euro | Beschäftigte in Tausend |\n|---|---|---|\n| 1 | 100 | 1 500 |\n| 2 | 104 | 1 490 |\n| 3 | 108 | 1 530 |\n| 4 | 110 | 1 570 |\n| 5 | 106 | 1 580 |\n| 6 | 103 | 1 550 |\n| 7 | 106 | 1 530 |\n\nBis zum Jahr 1 war das BIP gesunken.\n\n**Deine erste Idee:** Was hat sich zwischen Jahr 3 und Jahr 6 in der Wirtschaft verändert, und warum spürt das Fahrradwerk das?\n\nDu darfst einfach vermuten. Wenn dir die Konjunkturphasen noch neu sind, sag „Erklär mir das“, dann gehen wir sie gemeinsam an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zwischen Jahr 3 und Jahr 4 ist das BIP noch gewachsen (108 → 110), danach ist es bis Jahr 6 auf 103 gefallen, also gab es einen Abschwung. Die Leute kaufen dann weniger, auch Fahrräder, deshalb braucht das Werk niemanden mehr, obwohl die Räder genauso gut sind.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Ab Jahr 4 sinkt das BIP, das ist der **Abschwung**. Weniger Menschen kaufen Räder, also braucht das Werk niemanden zusätzlich, obwohl die Räder gleich gut sind. Jahr 4 ist der Wendepunkt, das **Hoch**. Den Wendepunkt unten nennt man **Tief**.\n\nJetzt ein neues Modellland. Lies die Phasen direkt aus dem Diagramm ab. Die senkrechte Achse beginnt nicht bei null.\n\n```\nreales BIP (Mrd. €)\n72 |                   ●\n70 |\n68 |               ●       ●\n66 |\n64 |                           ●\n62 |   ●       ●\n60 |\n58 |       ●\n   +---+---+---+---+---+---+---\n       1   2   3   4   5   6    7   ← Jahr\n```\n\nDie Werte für die Jahre 1 bis 7 sind: 62, 58, 62, 68, 72, 68, 64.\n\n1. In welcher Phase sind die Jahre **2, 4, 5 und 7**? Begründe besonders Jahr 7 im Vergleich zu Jahr 3.\n2. Ein Möbelwerk in diesem Land erlebt die Jahre **5 bis 7**. Beschreibe, was mit seiner **Produktion**, der **Beschäftigung** und den **Einkommen** passieren kann. Bei den Einkommen geht es um die Löhne der Belegschaft und den Gewinn des Werks. Passiert das alles gleichzeitig?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Phasen** (Werte: 62, 58, 62, 68, 72, 68, 64)\n- Jahr 2 (58): **Tief**, weil es davor von 62 gesunken ist und danach wieder steigt.\n- Jahr 4 (68): **Aufschwung**, weil das BIP von 62 über 68 auf 72 steigt.\n- Jahr 5 (72): **Hoch**, weil es davor steigt und danach fällt.\n- Jahr 7 (64): **Abschwung**, weil es von 72 über 68 auf 64 sinkt.\n\nJahr 7 (64) liegt sogar etwas höher als Jahr 3 (62). Trotzdem ist Jahr 3 ein Aufschwung und Jahr 7 ein Abschwung, weil es nicht nur auf die Höhe ankommt, sondern auf die Richtung: Bei Jahr 3 geht es nach oben (58 → 62 → 68), bei Jahr 7 nach unten (68 → 64).\n\n**2. Möbelwerk, Jahre 5 bis 7**\n- **Produktion:** Im Hoch ist sie hoch. Danach werden weniger Möbel bestellt, also produziert das Werk weniger.\n- **Beschäftigung:** Zuerst fallen wahrscheinlich Überstunden weg, oder es gibt Kurzarbeit. Später werden vielleicht befristete Verträge nicht verlängert oder Leute entlassen.\n- **Einkommen:** Der Gewinn sinkt vermutlich schnell, weil weniger verkauft wird, aber Miete und Maschinen weiter Geld kosten. Die Löhne sind durch Verträge festgelegt und ändern sich langsamer. Ohne Überstunden oder mit Kurzarbeit bekommt die Belegschaft aber trotzdem weniger.\n\nEs passiert also **nicht alles gleichzeitig**. Das sieht man auch in der ersten Tabelle: Im Jahr 5 sank das BIP schon (110 → 106), die Beschäftigung stieg aber noch (1 570 → 1 580).",
+   "coach": [
+    "Das sitzt. Alle vier Phasen hast du richtig abgelesen und bei Jahr 7 genau das Entscheidende erkannt: Es zählt die **Richtung**, nicht die Höhe. Auch beim Möbelwerk stimmt die Reihenfolge: Der Gewinn reagiert oft schnell, Arbeitsstunden werden vor Stellen gekürzt, und die Beschäftigung kann der Produktion hinterherhinken.\n\nBisher hast du vor allem den Weg nach unten beschrieben. Eine letzte Frage zum Weg nach oben:\n\nIm selben Land sagt Mira im **Jahr 3**: „Das BIP steigt wieder. Also stellt das Möbelwerk sofort neue Leute ein, und alle verdienen gleich mehr.“\n\n**Hat sie recht?** Beschreibe, was in den Jahren 3 und 4 im Werk nacheinander mit Produktion, Beschäftigung, Löhnen und Gewinn passieren kann, und warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Nein, Mira hat nicht recht, jedenfalls nicht mit „sofort“ und „alle“. Das BIP steigt zwar (58 → 62 → 68), aber im Werk kommt das wahrscheinlich nach und nach an:\n\n1. **Produktion:** Es kommen wieder mehr Bestellungen, also steigt sie zuerst (falls auch Möbel wieder mehr gekauft werden). Vielleicht verkauft das Werk am Anfang noch Möbel aus dem Lager.\n2. **Beschäftigung:** Zuerst wird die vorhandene Belegschaft besser ausgelastet, also endet die Kurzarbeit oder es gibt Überstunden. Neue Leute stellt das Werk erst ein, wenn es glaubt, dass die Aufträge bleiben, vielleicht in Jahr 4 und dann erst einmal befristet. Jemanden einzustellen kostet nämlich Geld und Zeit.\n3. **Gewinn:** Er kann ziemlich früh steigen, weil mehr verkauft wird, aber die Miete und die Maschinen ungefähr gleich viel kosten.\n4. **Löhne:** Wer aus der Kurzarbeit zurückkommt oder Überstunden macht, verdient schnell wieder mehr. Der Lohn pro Stunde steigt aber meist erst später, weil er in Verträgen festgelegt ist und neu verhandelt werden muss.\n\nAlso steigt nicht alles gleichzeitig, so wie beim Abschwung auch nicht alles gleichzeitig gesunken ist.",
+   "coach": [
+    "Stimmt, Mira liegt mit „sofort“ und „alle“ falsch. Du hast den Weg nach oben gut begründet: Erst wird die vorhandene Belegschaft mehr ausgelastet, neue Stellen kommen erst bei anhaltenden Aufträgen. Der Gewinn kann früh steigen, weil Miete und Maschinen ungefähr gleich viel kosten. Die Löhne pro Stunde ziehen meist später nach.\n\n**„Konjunkturphasen beschreiben“ hast du nach meiner Einschätzung gemeistert, und das ist gespeichert.**\n\nAls Nächstes käme die Abschlussaufgabe **„Drei Schlagzeilen und ein Möbelhersteller“**. Das ist eine Prüfung: Du liest Konjunkturphasen aus einem Diagramm ab, ordnest Schlagzeilen ein, erklärst die Lage eines Möbelherstellers und prüfst eine Vorhersage zum Wachstum. Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Konjunkturphasen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36af6576-8617-5f2d-88a3-6180dd5c711c"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Schlagzeilen und ein Möbelhersteller\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile A bis D allein und gib sie zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Das Diagramm.** Die Sterne markieren das reale BIP des Modelllands. Die senkrechte Achse zeigt Milliarden Euro, die waagerechte Achse die Jahre.\n\n```\n210  |                     *\n208  |                    / \\_\n206  |                  _/    \\*       *\n204  |                 *        \\     /\n202  |                /          \\_ _/\n200  | *_            /             *\n198  |   \\_         /\n196  |     *       *\n194  |      \\     /\n192  |       \\_ _/\n190  |         *\n-----+----------------------------------\nJahr | 1   2   3   4   5   6   7   8   9\n```\n\nBis Jahr 1 war das reale BIP mehrere Jahre gestiegen, zuletzt von 198 auf 200 Milliarden Euro.\n\n**Die Schlagzeilen.** Mit Produktion meinen die Schlagzeilen das reale BIP. Die Angaben zu Beschäftigten und freien Stellen gelten für das ganze Land. Zu jedem der Jahre 4, 6 und 7 gehört genau eine Schlagzeile.\n\n- **Rot:** „Produktion niedriger als im Vorjahr. Trotzdem arbeiten mehr Menschen“\n- **Blau:** „Produktion höher als im Vorjahr. Trotzdem arbeiten weniger Menschen“\n- **Grün:** „Produktion steigt schon seit Jahren. So viele freie Stellen wie lange nicht“\n\n**Der Möbelhersteller.** Der Betrieb Astholz baut Schränke und Tische für Haushalte im Land. Jedes bestellte Stück wird noch im selben Jahr geliefert und bezahlt. Die Qualität bleibt gleich. Jedes Stück kostet 350 Euro. Alle Beschäftigten erhalten denselben Jahreslohn pro Person. Er bleibt in allen drei Jahren gleich. Zur Vereinfachung bleiben von Jahr 6 auf Jahr 7 auch die übrigen Kosten gleich.\n\n| Jahr | bestellte Möbelstücke | Gewinn in Euro | alle Löhne zusammen in Euro |\n|---|---|---|---|\n| 6 | 4 000 | 300 000 | 1 000 000 |\n| 7 | 3 400 | 90 000 | 1 000 000 |\n| 8 | 2 800 | 80 000 | 800 000 |\n\n**Der Leserbrief.** Am Ende des Jahres 6 schreibt jemand an die Zeitung: „Von Jahr 3 bis Jahr 6 ist das reale BIP um mehr als 10 % gestiegen. So schnell wächst unsere Wirtschaft auf Dauer. In drei Jahren, also im Jahr 9, ist das reale BIP deshalb noch einmal um mehr als 10 % höher.“\n\n---\n\n**A.** Lies am Diagramm die Konjunkturphasen für die Jahre 2, 3, 5 und 6 ab. Beschreibe für jedes Jahr, wie die Linie zum markierten Punkt und von dort weiter verläuft. Erkläre anhand der Punkte für Jahr 2 und Jahr 4, warum dieselbe Höhe zu verschiedenen Phasen gehören kann. Nenne außerdem das Jahr mit dem stärksten Anstieg gegenüber dem Vorjahr und gib den Anstieg in Milliarden Euro an.\n\n**B.** Ordne jede Schlagzeile einem der Jahre 4, 6 und 7 zu. Erschließe für Rot und Blau jeweils ein mögliches Verhalten der Betriebe. Erkläre damit, warum mehr Menschen eine Stelle antreten als verlassen oder umgekehrt. Nenne bei Grün die Zeitangabe zur Entwicklung der Produktion, die zu deinem Jahr passt.\n\n**C.** Berechne, um wie viel Prozent sich das reale BIP und die Bestellungen bei Astholz von Jahr 6 auf Jahr 7 verändert haben. Gib eine plausible Erklärung dafür, dass die Bestellungen stärker zurückgehen als das BIP. Erkläre mit den Angaben zum Betrieb, warum der Gewinn schon im Jahr 7 stark sinkt. Erschließe aus den Lohndaten, was sich erst im Jahr 8 an der Beschäftigtenzahl ändert.\n\n**D.** Prüfe, ob die Angabe „mehr als 10 %“ für die Jahre 3 bis 6 stimmt. Beurteile, ob dieser Vergleich einen Schluss auf das Wachstum auf Dauer und eine Vorhersage für Jahr 9 trägt. Begründe dein Urteil und prüfe die Vorhersage am Punkt für Jahr 9. Wähle zum Schluss zwei Jahre aus dem Diagramm, die das langfristige Wachstum besser zeigen als die Jahre 3 und 6. Begründe deine Wahl und berechne für sie den Anstieg in Prozent."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Konjunkturphasen**\n\nAbgelesene Werte für die Jahre 1 bis 9: 200, 196, 190, 196, 204, 210, 206, 200, 206\n\n- **Jahr 2 (196): Abschwung.** Die Linie fällt von 200 zum Punkt und fällt danach weiter auf 190.\n- **Jahr 3 (190): Tief.** Die Linie fällt von 196 zum Punkt und steigt danach auf 196.\n- **Jahr 5 (204): Aufschwung.** Die Linie steigt von 196 zum Punkt und weiter auf 210.\n- **Jahr 6 (210): Hoch.** Die Linie steigt von 204 zum Punkt und fällt danach auf 206.\n\nJahr 2 und Jahr 4 liegen beide bei 196. Trotzdem ist Jahr 2 Abschwung (200 → 196 → 190) und Jahr 4 Aufschwung (190 → 196 → 204). Entscheidend ist die Richtung, nicht die Höhe.\n\nDer stärkste Anstieg ist in **Jahr 5**: 204 − 196 = **8 Milliarden Euro** (die anderen Anstiege betragen je 6).\n\n**B. Schlagzeilen**\n\n- **Rot: Jahr 7** (BIP 210 → 206). Die Betriebe halten ihre Leute zunächst noch, weil sie den Rückgang für vorübergehend halten, und besetzen vorher geplante Stellen. So treten mehr Menschen eine Stelle an, als eine verlassen.\n- **Blau: Jahr 4** (190 → 196). Die Betriebe sind nach dem Tief noch vorsichtig. Sie lasten die vorhandene Belegschaft besser aus und besetzen frei werdende Stellen nicht nach, oder früher ausgesprochene Kündigungen wirken erst jetzt. So verlassen mehr Menschen eine Stelle, als eine antreten.\n- **Grün: Jahr 6.** Die Produktion steigt seit drei Jahren (Jahre 4, 5 und 6, ausgehend von Jahr 3).\n\n**C. Astholz**\n\n- BIP: (206 − 210) / 210 = **etwa −1,9 %**\n- Bestellungen: (3 400 − 4 000) / 4 000 = **−15 %**\n\nMöglicher Grund für den stärkeren Rückgang: Schränke und Tische halten lange, und ihren Kauf kann man verschieben. Wenn Haushalte unsicher werden, warten sie damit eher als beim Essen.\n\nGewinn:\n\n| Jahr | Einnahmen | Löhne | übrige Kosten | Gewinn |\n|---|---|---|---|---|\n| 6 | 4 000 · 350 = 1 400 000 | 1 000 000 | 100 000 | 300 000 |\n| 7 | 3 400 · 350 = 1 190 000 | 1 000 000 | 100 000 | 90 000 |\n\nDie Einnahmen sinken um 210 000 Euro, die Löhne und übrigen Kosten bleiben aber gleich. Deshalb fällt der ganze Rückgang auf den Gewinn (−70 %).\n\nJahr 8: Die Lohnsumme sinkt von 1 000 000 auf 800 000 Euro, also um 20 %. Weil der Jahreslohn pro Person gleich bleibt, sind auch **20 % weniger Personen** beschäftigt. In Jahr 7 war die Zahl noch unverändert.\n\n**D. Leserbrief**\n\nJahre 3 bis 6: (210 − 190) / 190 = 20 / 190 = **etwa 10,5 %**. „Mehr als 10 %“ stimmt also.\n\nDer Schluss auf das Wachstum auf Dauer trägt aber nicht. Der Vergleich geht vom Tief zum Hoch und zeigt deshalb vor allem den Aufschwung. Danach kann es wieder abwärtsgehen. Vorhergesagt wären für Jahr 9 mehr als 210 · 1,1 = 231 Milliarden Euro. Tatsächlich sind es **206**, also sogar etwa 1,9 % weniger als in Jahr 6. Die Vorhersage ist falsch.\n\nBesser sind **Jahr 1 und Jahr 6**. Beide sind Hochpunkte (vor Jahr 1 stieg das BIP, danach fiel es), also vergleicht man gleiche Phasen:\n\n(210 − 200) / 200 = **5 %** in fünf Jahren, also grob 1 % pro Jahr.\n\nZur Kontrolle passt dazu der Vergleich der beiden Tiefs, Jahr 3 und Jahr 8: (200 − 190) / 190 = etwa 5,3 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung hast du „Drei Schlagzeilen und ein Möbelhersteller“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Diagramm** | 3 / 3 | Alle vier Phasen aus dem Verlauf begründet, Jahr 2 und 4 trotz gleicher Höhe unterschieden, stärkster Anstieg richtig (Jahr 5, 8 Milliarden Euro). |\n| **B. Schlagzeilen** | 3 / 3 | Alle drei richtig zugeordnet. Bei Rot und Blau hast du erklärt, warum sich die **Zahl der Personen** ändert, nicht nur die Arbeitsstunden. |\n| **C. Astholz** | 3 / 3 | Beide Rückgänge richtig (1,9 % und 15 %), aufschiebbare Käufe als Erklärung, Gewinnrückgang nachgerechnet und erkannt, dass erst in Jahr 8 weniger Menschen dort arbeiten. |\n| **D. Leserbrief** | 3 / 3 | Rechnung bestätigt, „vom Tief zum Hoch“ als Schwachpunkt erkannt, Vorhersage an Jahr 9 widerlegt und zwei gleiche Phasen verglichen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. Deine Tabelle zu Astholz mit den übrigen Kosten von 100 000 Euro macht den Gewinnrückgang sogar besonders gut nachvollziehbar. Auch dein zusätzlicher Vergleich der beiden Tiefs als Kontrolle ist sinnvoll.\n\nAls Nächstes ist **„Folgen der Inflation für Haushalte erklären“** vorgesehen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+      "expectedStateVersion": 34,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36af6576-8617-5f2d-88a3-6180dd5c711c",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Inflation für Haushalte erklären\n\n**Familie Sommer hat im Monat 4 200 Euro Einkommen. In einem Jahr steigen die Preise um 5 %, das Einkommen bleibt gleich. Was ändert sich?**\n\nDie Familie hat außerdem:\n\n- **Erspartes:** Vor einem Jahr lagen 6 300 Euro auf dem Konto, dafür gibt es 2 % Zinsen.\n- **Schulden:** Vor einem Jahr hat ihr eine Tante 8 400 Euro ohne Zinsen geliehen. Noch ist nichts zurückgezahlt.\n\n**Deine erste Idee:** Ist die Familie beim Einkommen, beim Ersparten und bei den Schulden jeweils besser oder schlechter dran als vor einem Jahr, oder ändert sich nichts? Sag kurz, warum. Rechnen musst du noch nicht.\n\nDu darfst vermuten. Wenn du lieber erst eine Erklärung möchtest, etwa dazu, wie man eine Inflationsrate berechnet, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

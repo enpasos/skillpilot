@@ -1,0 +1,970 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ac1caa94-b688-59cd-b5a2-e38bdbff94a2",
+ "label": "a-changing-regional-economy",
+ "title": "Wie sich eine Region wandelt",
+ "taskId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+ "contentSha256": "sha256:7dd9afa929dd364c030ec7016c5921d272d9cb1047fdb5571b96764d618c021c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 141,
+   "firstGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 140
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+     "completed": true,
+     "turn": 143,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+     "completed": true,
+     "turn": 149,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 145,
+   "conversation": 25,
+   "stoppedAtGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 146,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e113dc891fe383059ff5334e3edcc89fb6d82677ca08a55b1e324c3c06b9809b",
+    "rubricRevision": "sha256:dd55a268afcf50ca3005572618e4d6c421ec67868fd483cbeeab7bdab3c93462",
+    "fingerprint": "sha256:85130f3051d9b29b6dd1102b302b2680e14f385001dc932be8e04e4c6d356f67",
+    "passedAt": "2026-12-28T21:49:29.816025Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 150,
+   "taskCoverage": 1,
+   "handedInTurn": 151,
+   "evaluatedInTurn": 151,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 151,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 151,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e113dc891fe383059ff5334e3edcc89fb6d82677ca08a55b1e324c3c06b9809b",
+    "rubricRevision": "sha256:dd55a268afcf50ca3005572618e4d6c421ec67868fd483cbeeab7bdab3c93462",
+    "fingerprint": "sha256:85130f3051d9b29b6dd1102b302b2680e14f385001dc932be8e04e4c6d356f67",
+    "passedAt": "2026-12-28T21:49:29.816025Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+   "toTitle": "Entwicklungen der Arbeitswelt beurteilen",
+   "to": {
+    "block": "how-work-is-changing",
+    "unitId": "6287436b-02a0-58f5-ab8d-0db0044da3be"
+   },
+   "turn": 152,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 140,
+   "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 144,
+   "goalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 152,
+   "goalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:46:54.046Z",
+   "endedAt": "2026-12-28T21:47:48.973Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:47:49.580Z",
+   "endedAt": "2026-12-28T21:49:48.155Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d634eaa0-543b-5aef-90ad-deb6cc0327bd": "Den Strukturwandel einer Region beschreiben",
+  "8328f308-ce55-54b4-8472-0340cb10ba5c": "Die Struktur der deutschen Unternehmenslandschaft mit Zahlen untersuchen",
+  "df321bf2-270f-5c53-ba6d-4889527e24ae": "Das Spinntal nach der großen Zeit der Textilfabriken",
+  "9cb6bd3b-1ecf-57af-8127-853fc969d7f5": "Entwicklungen der Arbeitswelt beurteilen",
+  "21dd1fce-730a-5470-bcc3-76195941ee83": "Digitalisierung der Arbeitswelt bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.6106,
+  "learnerUsd": 0.1253,
+  "totalUsd": 0.7359
+ },
+ "startedAt": "2026-12-28T21:46:54.046Z",
+ "finishedAt": "2026-12-28T21:49:48.155Z",
+ "transcript": [
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Strukturwandel einer Region beschreiben**\n\nEs geht darum, wie sich verändert, wovon eine Region lebt, und was das für Betriebe und Beschäftigte bedeuten kann.\n\nHenrik erzählt seiner Enkelin Thea vom Auental:\n\n> „1990 arbeitete hier die Hälfte aller Beschäftigten in der Industrie. 2020 war es ein kleinerer Anteil. Also arbeiten dort jetzt weniger Menschen.“\n\nThea sieht aber neue Werkhallen. Das sind die Beschäftigtenzahlen (Modelldaten):\n\n| Jahr | Landwirtschaft | Industrie | Dienstleistungen | zusammen |\n|---|---|---|---|---|\n| 1990 | 4 000 | 20 000 | 16 000 | 40 000 |\n| 2005 | 3 000 | 21 000 | 26 000 | 50 000 |\n| 2020 | 3 000 | 24 000 | 33 000 | 60 000 |\n\n**Hat Henrik recht? Begründe mit Zahlen aus der Tabelle.**\n\nEin erster Versuch reicht. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8328f308-ce55-54b4-8472-0340cb10ba5c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Den Strukturwandel einer Region beschreiben**\n\nHenrik erzählt seiner Enkelin Thea vom Auental:\n\n> „1990 arbeitete hier die Hälfte aller Beschäftigten in der Industrie. 2020 war es ein kleinerer Anteil. Also arbeiten dort jetzt weniger Menschen.“\n\nThea sieht aber neue Werkhallen. Hier sind die Beschäftigten in der Region (Modelldaten):\n\n| Jahr | Landwirtschaft | Industrie | Dienstleistungen | zusammen |\n|---|---|---|---|---|\n| 1990 | 4 000 | 20 000 | 16 000 | 40 000 |\n| 2005 | 3 000 | 21 000 | 26 000 | 50 000 |\n| 2020 | 3 000 | 24 000 | 33 000 | 60 000 |\n\n**Hat Henrik recht?** Begründe deine Meinung mit Zahlen aus der Tabelle.\n\nEin erster Versuch reicht. Wenn dir „Anteil“ oder „Sektor“ noch nicht klar ist, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8328f308-ce55-54b4-8472-0340cb10ba5c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, Henrik hat nicht recht. Sein Anteil stimmt zwar, aber seine Schlussfolgerung nicht.\n\n**Rechnung:**\n- 1990: 20 000 von 40 000 = 50 % in der Industrie\n- 2020: 24 000 von 60 000 = 40 % in der Industrie\n- Anzahl: 24 000 − 20 000 = 4 000 Menschen **mehr**, also 20 % mehr als 1990\n\nDer Anteil ist gesunken, obwohl mehr Menschen in der Industrie arbeiten. Das liegt daran, dass die Beschäftigten insgesamt stärker gewachsen sind (von 40 000 auf 60 000, also um 50 %) als die in der Industrie (um 20 %). Vor allem die Dienstleistungen sind gewachsen, von 16 000 auf 33 000. Deshalb passen auch die neuen Werkhallen dazu, die Thea sieht.\n\nProbe: 40 % von 60 000 = 24 000, passt.",
+   "coach": [
+    "**Richtig, und sehr sauber begründet.** Du trennst klar zwischen Anteil und Anzahl und erklärst, warum der Anteil trotz 4 000 zusätzlicher Beschäftigter sinkt: Die Gesamtzahl wächst stärker. Nur eine kleine Ergänzung: Die neuen Werkhallen passen dazu, beweisen den Zuwachs aber allein nicht. Das tun die Zahlen.\n\nJetzt fehlen noch der Wandel in **allen drei Bereichen** und die **Folgen für Betriebe und Beschäftigte**.\n\n**a) Echte Daten: Anteile an allen Erwerbstätigen (gerundet)**\n\n| Gebiet und Jahr | Landwirtschaft | produzierendes Gewerbe | Dienstleistungen |\n|---|---|---|---|\n| Münsterland 2000 | 2,6 % | 28,9 % | 68,5 % |\n| Münsterland 2005 | 2,6 % | 25,5 % | 71,9 % |\n| Münsterland 2010 | 2,2 % | 24,7 % | 73,0 % |\n| Deutschland 2000 | 1,9 % | 28,4 % | 69,7 % |\n| Deutschland 2010 | 1,6 % | 24,4 % | 74,0 % |\n\n*Quelle: Erwerbstätigenrechnung der Statistischen Ämter der Länder, Stand August 2026. Zum produzierenden Gewerbe gehören hier Industrie und Bau, zur Landwirtschaft auch Wald und Fischerei.*\n\nBeschreibe mit Zahlen, wie sich die Anteile aller drei Bereiche im Münsterland von 2000 bis 2010 verändert haben. Nenne eine Gemeinsamkeit mit Deutschland und einen Unterschied.\n\n**b) Eine erfundene Region:** Eine Möbelfabrik sucht neue Leute. Zugleich entstehen dort viele neue Stellen in Dienstleistungen. Leite eine mögliche Folge für die Fabrik und eine für ihre Beschäftigten ab. Begründe jeden Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Münsterland 2000 bis 2010**\n\n- Landwirtschaft: 2,6 % → 2,2 %, also −0,4 Prozentpunkte (bis 2005 gleich geblieben, erst danach gesunken)\n- Produzierendes Gewerbe: 28,9 % → 24,7 %, also −4,2 Prozentpunkte\n- Dienstleistungen: 68,5 % → 73,0 %, also +4,5 Prozentpunkte\n\nProbe: −0,4 − 4,2 + 4,5 = −0,1. Das liegt an der Rundung, weil die Anteile 2010 zusammen nur 99,9 % ergeben.\n\n**Gemeinsamkeit:** Auch in Deutschland sinken Landwirtschaft (−0,3) und produzierendes Gewerbe (−4,0), und die Dienstleistungen steigen (+4,3 Prozentpunkte).\n\n**Unterschied:** Im Münsterland ist der Anteil der Landwirtschaft höher (2010: 2,2 % gegenüber 1,6 %) und der Anteil der Dienstleistungen etwas niedriger (73,0 % gegenüber 74,0 %).\n\nOb im Münsterland auch die *Anzahl* im produzierenden Gewerbe gesunken ist, kann man aus den Anteilen nicht sagen.\n\n**b) Möbelfabrik**\n\n- **Folge für die Fabrik:** Durch die vielen neuen Dienstleistungsstellen suchen mehr Betriebe Personal → sie konkurrieren mit der Fabrik um dieselben Leute → die Fabrik findet vielleicht schwerer jemanden → sie muss eventuell mehr Lohn oder bessere Arbeitszeiten bieten, selbst ausbilden oder mehr Maschinen einsetzen.\n- **Folge für die Beschäftigten:** Es gibt mehr Stellen zur Auswahl → wer wechseln könnte, hat eine bessere Verhandlungsposition → die Beschäftigten können vielleicht höheren Lohn erreichen oder den Arbeitsplatz wechseln.\n\nDas gilt aber nur, wenn ihre Kenntnisse zu den neuen Stellen passen. Eine Schreinerin kann zum Beispiel nicht sofort als Pflegefachfrau arbeiten, dafür bräuchte sie eine Umschulung oder neue Ausbildung.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Den Strukturwandel einer Region beschreiben“ ist damit gemeistert und gespeichert.**\n\n- **Zeitreihen:** Deine Werte und die Vergleiche mit Deutschland stimmen. Du verwendest richtig Prozentpunkte, bemerkst die Pause bei der Landwirtschaft bis 2005 und erklärst die −0,1 mit der Rundung.\n- **Anteil und Anzahl:** Du sagst klar, dass die Anteile allein nichts über die Anzahl verraten.\n- **Folgen:** Deine Ketten sind Schritt für Schritt begründet. Gut ist auch, dass du sie als Möglichkeiten formulierst und an die passenden Kenntnisse knüpfst.\n\nAls Nächstes käme **„Die Struktur der deutschen Unternehmenslandschaft mit Zahlen untersuchen“**. Dabei wertest du Unternehmenszahlen aus und stellst sie mit einer Tabellenkalkulation in Diagrammen dar.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Strukturwandel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8328f308-ce55-54b4-8472-0340cb10ba5c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Struktur der deutschen Unternehmenslandschaft mit Zahlen untersuchen**\n\nTarek (15) liest, dass 2024 rund 99,3 % der erfassten Unternehmen in Deutschland klein oder mittel waren (**KMU**, in unseren Aufgaben: weniger als 250 Beschäftigte). Er denkt: „Dann arbeite ich später fast sicher nicht in einem großen.“ Ob das stimmt, prüfst du in Teil c.\n\n**Vier Branchen in einem Landkreis** (Modelldaten, die Überschriften stehen in Zeile 1)\n\n| Zeile | A: Branche | B: Unternehmen | C: Beschäftigte |\n|---|---|---|---|\n| 2 | Industrie | 50 | 6 000 |\n| 3 | Bau | 150 | 1 500 |\n| 4 | Einzelhandel | 200 | 3 000 |\n| 5 | Gastgewerbe | 100 | 1 500 |\n| 6 | zusammen | | |\n\n**a)** Schreib die Formeln für B6 und C6 auf. In Spalte D soll der Anteil an allen Unternehmen stehen, in Spalte E der Anteil an allen Beschäftigten. Schreib die Formeln für D2 und E2 auf und berechne beide Anteile für alle vier Branchen.\n\n**b)** Erstelle mit der Tabellenkalkulation ein Diagramm, das beide Anteile je Branche vergleicht. Beschreibe es so, dass man es nachzeichnen kann: Diagrammart, beide Achsen mit Beschriftung und Skala, Prozentwert jeder Säule.\n\n**c)** Echte Zahlen für die erfassten Wirtschaftszweige in Deutschland 2024:\n\n| Größe | Anteil an den Unternehmen | Anteil an den Beschäftigten |\n|---|---|---|\n| Kleinstunternehmen | 82,9 % | 18,0 % |\n| Klein | 14,0 % | 20,1 % |\n| Mittel | 2,5 % | 15,6 % |\n| Groß | 0,7 % | 46,3 % |\n| KMU zusammen | 99,3 % | 53,7 % |\n\n[Statistisches Bundesamt, Stand August 2026](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Kleine-Unternehmen-Mittlere-Unternehmen/Tabellen/wirtschaftsabschnitte-insgesamt.html). Durch Rundung ergeben die Anteile zusammen nicht immer genau 100 %.\n\nVergleiche Kleinstunternehmen und große Unternehmen: Wer hat den höheren Unternehmensanteil, wer den höheren Beschäftigtenanteil? Was sagt das über Tareks Vermutung, dass er fast sicher in einem KMU arbeiten wird? Nenne eine Angabe, die ihm für die Suche nach einem Ausbildungsplatz noch fehlt.\n\n**d)** Eine Firma im Landkreis vergleicht, wie viele Stück sie je Branche verkaufen könnte, wenn alle möglichen Kunden kaufen. Danach wirbt sie zuerst im Einzelhandel, weil dort die größte Stückzahl möglich ist. Braucht im Modell jedes Unternehmen ein Stück oder jede beschäftigte Person? Begründe es und nenne ein passendes Beispiel.\n\nDu kannst auch erst einen Teil schicken. Wenn dir die Formeln oder Diagramme noch neu sind, erkläre ich sie dir vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cb6bd3b-1ecf-57af-8127-853fc969d7f5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! „Den Strukturwandel einer Region beschreiben“ hast du heute gemeistert, und das ist gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Struktur der deutschen Unternehmenslandschaft mit Zahlen untersuchen\n\nEs geht darum, was Unternehmenszahlen über deine Berufswahl verraten und wie Firmen selbst damit Entscheidungen treffen.\n\n**Ein Fall zum Einstieg**\n\nTarek (15) liest beim Statistischen Bundesamt: 2024 waren in den erfassten Wirtschaftszweigen rund **99,3 % der Unternehmen** klein oder mittel (kurz: KMU). Grob gesagt sind das Unternehmen mit weniger als 250 Beschäftigten.\n\nTarek folgert: *„Dann arbeite ich später fast sicher nicht in einem großen Unternehmen.“*\n\n**Was meinst du: Stimmt sein Schluss? Begründe kurz, auch wenn es erst eine Vermutung ist.**\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cb6bd3b-1ecf-57af-8127-853fc969d7f5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, sein Schluss stimmt nicht: 99,3 % ist der Anteil an den *Unternehmen*, nicht an den *Beschäftigten*. Die wenigen großen Unternehmen haben jeweils sehr viele Mitarbeiter, deshalb arbeitet vielleicht trotzdem ein großer Teil der Leute dort.",
+   "coach": [
+    "**Ja, du hast recht.** Du hast genau den entscheidenden Punkt getroffen: Der Anteil an den Unternehmen sagt noch nicht, wie viele Menschen dort arbeiten. Ein einziges großes Unternehmen kann mehr Leute beschäftigen als sehr viele kleine zusammen. Ob das in Deutschland tatsächlich so ist, muss man an den Beschäftigtenzahlen prüfen.\n\nJetzt wertest du selbst Zahlen aus, diesmal nach **Branchen**, also Gruppen von Unternehmen mit ähnlichem Angebot.\n\n**Vier Branchen in einem Landkreis** (erfundene Modelldaten)\n\nGib die Tabelle in eine Tabellenkalkulation ein. Die Überschriften stehen in Zeile 1.\n\n| Zeile | A: Branche | B: Unternehmen | C: Beschäftigte |\n|---|---|---|---|\n| 2 | Industrie | 50 | 6 000 |\n| 3 | Bau | 150 | 1 500 |\n| 4 | Einzelhandel | 200 | 3 000 |\n| 5 | Gastgewerbe | 100 | 1 500 |\n| 6 | zusammen | | |\n\nZum Einzelhandel gehören Geschäfte wie Supermärkte, zum Gastgewerbe Hotels und Restaurants.\n\n**a)** Schreib die Formeln für B6 und C6 auf. In Spalte D soll der Anteil an allen Unternehmen stehen, in Spalte E der Anteil an allen Beschäftigten. Schreib die Formeln für D2 und E2 auf. Berechne dann beide Anteile für alle vier Branchen.\n\n**b)** Erstelle mit der Tabellenkalkulation ein Diagramm, das beide Anteile je Branche vergleicht. Beschreibe es so, dass man es nachzeichnen kann: Diagrammart, beide Achsen mit Beschriftung, Skala und Prozentwert jeder Säule.\n\nFang gern mit a) an. Wenn du bei einer Formel hängst oder keine Tabellenkalkulation zur Hand hast, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Formeln**\n\n- B6: `=SUMME(B2:B5)` ergibt 500 Unternehmen\n- C6: `=SUMME(C2:C5)` ergibt 12 000 Beschäftigte\n- D2: `=B2/$B$6`\n- E2: `=C2/$C$6`\n\nMit den $-Zeichen bleibt die Summenzelle fest, wenn ich die Formeln bis Zeile 5 runterziehe. Die Spalten D und E habe ich als Prozent formatiert.\n\n| Branche | D: Anteil Unternehmen | E: Anteil Beschäftigte |\n|---|---|---|\n| Industrie | 50/500 = 10 % | 6000/12000 = 50 % |\n| Bau | 150/500 = 30 % | 1500/12000 = 12,5 % |\n| Einzelhandel | 200/500 = 40 % | 3000/12000 = 25 % |\n| Gastgewerbe | 100/500 = 20 % | 1500/12000 = 12,5 % |\n\nProbe: 10 + 30 + 40 + 20 = 100 % und 50 + 12,5 + 25 + 12,5 = 100 %.\n\n**b) Diagramm**\n\n- **Art:** gruppiertes Säulendiagramm mit zwei Säulen nebeneinander je Branche\n- **Titel:** „Anteile der Branchen an Unternehmen und Beschäftigten (Modelldaten)“\n- **x-Achse:** „Branche“, mit Industrie, Bau, Einzelhandel, Gastgewerbe\n- **y-Achse:** „Anteil in %“, von 0 bis 60 % in 10er-Schritten\n- **Legende:** blau = Anteil an allen Unternehmen, orange = Anteil an allen Beschäftigten\n\n| Branche | blaue Säule | orange Säule |\n|---|---|---|\n| Industrie | 10 % | 50 % |\n| Bau | 30 % | 12,5 % |\n| Einzelhandel | 40 % | 25 % |\n| Gastgewerbe | 20 % | 12,5 % |\n\nMir fällt auf, dass die Industrie nur wenige Unternehmen hat (10 %), aber die Hälfte aller Beschäftigten. Im Schnitt sind das 6000/50 = 120 Beschäftigte pro Betrieb, beim Bau nur 10.",
+   "coach": [
+    "**Alles richtig:** Formeln, Werte und Diagramm stimmen. Die festen Bezüge mit `$` und die Probe auf 100 % sind sehr sauber. Dein Zusatz trifft auch: Die Industrie hat wenige, aber im Schnitt große Betriebe.\n\nJetzt geht es darum, was man aus solchen Zahlen schließen kann.\n\n**c)** Das sind echte Zahlen für die erfassten Wirtschaftszweige in Deutschland im Jahr 2024. Die letzte Zeile fasst Kleinstunternehmen, kleine und mittlere Unternehmen zusammen. Durch Rundung ergeben die einzelnen Anteile zusammen nicht immer genau 100 %.\n\n| Größe | Anteil an den Unternehmen | Anteil an den Beschäftigten |\n|---|---|---|\n| Kleinstunternehmen | 82,9 % | 18,0 % |\n| Klein | 14,0 % | 20,1 % |\n| Mittel | 2,5 % | 15,6 % |\n| Groß | 0,7 % | 46,3 % |\n| KMU zusammen | 99,3 % | 53,7 % |\n\nQuelle: [Statistisches Bundesamt, Stand August 2026](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Kleine-Unternehmen-Mittlere-Unternehmen/Tabellen/wirtschaftsabschnitte-insgesamt.html)\n\nVergleiche **Kleinstunternehmen und große Unternehmen**:\n- Welche Gruppe hat den höheren Unternehmensanteil, welche den höheren Beschäftigtenanteil? Belege beides mit den Zahlen.\n- Was sagt der Vergleich über Tareks Vermutung, dass er später fast sicher in einem KMU arbeitet?\n- Nenne eine Angabe, die ihm für die Suche nach einem Ausbildungsplatz noch fehlt.\n\n**d)** Eine Firma im erfundenen Landkreis aus a) vergleicht, wie viele Stück sie je Branche verkaufen könnte, wenn alle möglichen Kunden kaufen. Danach wirbt sie zuerst im **Einzelhandel**, weil dort die größte Stückzahl möglich ist.\n\nBraucht im Modell jedes Unternehmen ein Stück oder jede beschäftigte Person? Begründe und nenne ein passendes Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Kleinstunternehmen und große Unternehmen**\n\n- **Unternehmensanteil:** Hier liegen die Kleinstunternehmen klar vorn, mit 82,9 % gegenüber 0,7 % bei den großen.\n- **Beschäftigtenanteil:** Hier liegen die großen vorn, mit 46,3 % gegenüber 18,0 % bei den Kleinstunternehmen.\n\n**Zu Tarek:** „Fast sicher in einem KMU“ stimmt nicht. In KMU arbeiten nur 53,7 % der Beschäftigten, in großen Unternehmen 46,3 %. Das ist also gar nicht so weit von halb und halb entfernt. Außerdem sind das Zahlen über alle Beschäftigten von 2024 und nicht seine persönliche Wahrscheinlichkeit, weil es auch auf seinen Beruf und seine Region ankommt.\n\n**Was ihm noch fehlt:** wie viele Ausbildungsplätze es für seinen Wunschberuf in seiner Region gibt und welche Betriebe sie anbieten. Die Beschäftigtenzahlen sagen nicht, wer ausbildet.\n\n**d) Werbung im Einzelhandel**\n\nIm Modell braucht **jedes Unternehmen** ein Stück. Nur dann hat der Einzelhandel mit 200 Stück die größte Menge (Industrie 50, Bau 150, Gastgewerbe 100).\n\nBräuchte jede beschäftigte Person ein Stück, läge die Industrie mit 6 000 Stück vorn, vor dem Einzelhandel mit 3 000. Dann müsste die Firma zuerst bei der Industrie werben.\n\nEin passendes Beispiel ist eine Buchhaltungssoftware, von der jedes Unternehmen eine Lizenz braucht. Arbeitsschuhe wären dagegen ein Produkt, das man pro Person zählt.",
+   "coach": [
+    "**Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\nDas hast du gezeigt:\n- **Auswerten:** Du hast Anteile nach Branchen richtig berechnet, mit passenden Formeln und Probe.\n- **Darstellen:** Du hast ein passendes Säulendiagramm vollständig beschrieben.\n- **Folgern für die Berufswahl:** Du hast Unternehmens- und Beschäftigtenanteile sauber getrennt und erkannt, dass die Zahlen nicht zeigen, wer ausbildet.\n- **Folgern für Unternehmen:** Du hast begründet, welche Zählgröße zum Produkt der Firma passt, auch mit der Gegenprobe.\n\nAls Nächstes ist die Abschlussaufgabe **„Das Spinntal nach der großen Zeit der Textilfabriken“** vorgeschlagen. Sie läuft wie eine Klassenarbeit: Du bearbeitest sie allein und gibst einmal ab.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8328f308-ce55-54b4-8472-0340cb10ba5c",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "df321bf2-270f-5c53-ba6d-4889527e24ae"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Spinntal nach der großen Zeit der Textilfabriken\n\nDas ist die Abschlussaufgabe, maximal **12 Punkte**. Bearbeite alle Teile allein und **gib alles zusammen einmal ab**. Vorher gebe ich keine Hinweise und prüfe nichts. Für C brauchst du eine Tabellenkalkulation.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n## Material: Die Region\n\nIm Spinntal stellten früher viele Textilfabriken Stoffe her. Sie gehören zur Industrie.\n\n**Tabelle 1: Beschäftigte im Spinntal**\n\n| Jahr | Landwirtschaft | Industrie | Dienstleistungen | zusammen |\n|---|---|---|---|---|\n| 1980 | 3 000 | 36 000 | 21 000 | 60 000 |\n| 2000 | 2 000 | 18 000 | 30 000 | 50 000 |\n| 2020 | 1 800 | 19 800 | 38 400 | 60 000 |\n\nZwei Beobachtungen aus dem Jahr 1998:\n- Das Café Spindel liegt am Tor einer Textilfabrik. 1980 kamen mittags etwa 90 Gäste, 1998 nur noch etwa 30. Essen und Preise fanden die Gäste weiterhin gut.\n- Die Pflegeschule bietet zum ersten Mal Umschulungen für Erwachsene an, die vorher in einer Fabrik gearbeitet haben. Alle 40 Plätze sind sofort vergeben.\n\n## Material: Die Unternehmen\n\nIm Jahr 2020 wurden 200 Unternehmen aus vier Branchen befragt. Ihre Angaben stehen in einer Tabellenkalkulation. Die Überschriften stehen in Zeile 1.\n\n**Tabelle 2: Befragte Unternehmen**\n\n| Zeile | A: Branche | B: Unternehmen | C: Beschäftigte | D: Ausbildungsplätze |\n|---|---|---|---|---|\n| 2 | Textilindustrie | 20 | 1 600 | 80 |\n| 3 | Maschinenbau | 30 | 2 400 | 120 |\n| 4 | Elektrohandwerk | 120 | 1 200 | 120 |\n| 5 | Pflege | 30 | 2 800 | 80 |\n| 6 | zusammen | 200 | 8 000 | 400 |\n\nEine Zeitung zeigt dazu ein Säulendiagramm mit der Überschrift „Im Elektrohandwerk arbeiten die meisten“. An der senkrechten Achse steht „Anteil an allen befragten Unternehmen in Prozent“. Die Achse beginnt unten bei 5 %, und 1 cm steht für 5 %. Die Säulen sind so hoch: Textilindustrie 1 cm, Maschinenbau 2 cm, Elektrohandwerk 11 cm, Pflege 2 cm.\n\n## Material: Noor sucht einen Ausbildungsplatz\n\nNoor (16) möchte im Maschinenbau oder im Elektrohandwerk lernen. Beide Arbeiten gefallen ihr gleich gut. Sie möchte gern zusammen mit anderen Auszubildenden im selben Betrieb lernen. Sie wünscht sich aber auch einen kurzen Weg. Alle befragten Unternehmen des Maschinenbaus liegen in der Kreisstadt, eine Stunde mit dem Bus entfernt. Unternehmen des Elektrohandwerks gibt es auch in Noors Dorf und in den Nachbardörfern.\n\n---\n\n## Aufgaben\n\n**A.** Berechne den Anteil der Industrie an allen Beschäftigten in den Jahren 1980, 2000 und 2020. Beschreibe auch, wie sich die Beschäftigtenanteile der Landwirtschaft und der Dienstleistungen von 1980 bis 2020 verändert haben. Für beide genügt die Richtung.\n\nEin Stadtrat sagt: „Sinkt der Anteil der Industrie, dann arbeiten dort auch weniger Menschen als vorher.“ Prüfe diesen Satz einmal für die Zeit von 1980 bis 2000 und einmal für die Zeit von 2000 bis 2020. Vergleiche dabei jedes Mal den Anteil und die Zahl der Beschäftigten in der Industrie. Erkläre dein Ergebnis für die Zeit von 2000 bis 2020 mit der Gesamtzahl der Beschäftigten.\n\n**B.** Schließe von der Wirkung auf die Ursache: Erkläre für jede der zwei Beobachtungen aus dem Jahr 1998, wie sie aus dem Wandel zwischen 1980 und 2000 entstanden sein kann. Beginne jede Erklärung mit einer Veränderung aus Tabelle 1 und nenne mindestens einen Zwischenschritt. Nenne außerdem eine Angabe, die noch fehlt, um deine Erklärung für das Café zu prüfen.\n\n**C.** Nenne die beiden Fehler im Diagramm der Zeitung und erkläre, welchen falschen Eindruck jeder erzeugt. Erstelle mit einer Tabellenkalkulation ein Säulendiagramm, das für jede Branche den Anteil an allen Beschäftigten der befragten Unternehmen zeigt. Gib im Chat ein kurzes Protokoll ab:\n- Welche Zellbereiche hast du für die Branchennamen und die Prozentwerte im Diagramm ausgewählt?\n- Wie hast du beide Achsen beschriftet?\n- Nenne Einheit, Anfang und Schrittweite der senkrechten Achse.\n- Gib zu jeder Säule Branche und Prozentwert an.\n- Schreib auch die Formel auf, mit der du den Anteil der Pflege berechnet hast.\n\n**D.** Noors Freund Jannis sagt: „Das Elektrohandwerk hat viermal so viele Unternehmen wie der Maschinenbau. Also gibt es dort auch viermal so viele Ausbildungsplätze.“ Prüfe seinen Schluss mit Tabelle 2.\n\nEntscheide dann, in welcher der beiden Branchen Noor zuerst suchen soll. Nenne dafür einen Grund, der für den Maschinenbau spricht, und einen Grund, der für das Elektrohandwerk spricht. Mindestens einer der Gründe muss sich auf Zahlen aus Tabelle 2 stützen. Begründe, welcher Grund schwerer wiegt.\n\nZum Schluss geht es um ein Unternehmen: Eine Wäscherei wäscht Arbeitskleidung und bekommt für jede beschäftigte Person gleich viel Geld. Sie will zuerst nur bei den befragten Unternehmen einer einzigen Branche werben und dort möglichst viel einnehmen können. Entscheide, welche der vier Branchen sie wählen soll. Begründe es mit der Zahl, die dafür zählt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cb6bd3b-1ecf-57af-8127-853fc969d7f5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Das Spinntal\n\n## A. Anteile\n\n**Anteil der Industrie an allen Beschäftigten**\n- 1980: 36 000 / 60 000 = **60 %**\n- 2000: 18 000 / 50 000 = **36 %**\n- 2020: 19 800 / 60 000 = **33 %**\n\n**1980 bis 2020:** Der Anteil der Landwirtschaft ist **gesunken** (5 % auf 3 %), der Anteil der Dienstleistungen ist **gestiegen** (35 % auf 64 %).\n\n**Satz des Stadtrats**\n- **1980 bis 2000:** Der Anteil sinkt von 60 % auf 36 %, und die Zahl sinkt von 36 000 auf 18 000. Hier passt der Satz.\n- **2000 bis 2020:** Der Anteil sinkt von 36 % auf 33 %, aber die Zahl **steigt** von 18 000 auf 19 800. Hier ist der Satz falsch.\n\n**Erklärung:** Die Gesamtzahl ist von 50 000 auf 60 000 gewachsen, also um 20 %. Die Industrie ist nur um 10 % gewachsen. Sie ist damit langsamer gewachsen als das Ganze, und deshalb sinkt ihr Anteil trotz mehr Beschäftigten.\n\n## B. Ursachen\n\n**Café Spindel:** Die Zahl der Industriebeschäftigten hat sich von 36 000 auf 18 000 halbiert. → Die Textilfabrik am Café hat vermutlich Stellen abgebaut. → Mittags kommen weniger Arbeiter aus dem Tor. → Das Café hat weniger Gäste (30 statt 90), obwohl Essen und Preise gut sind.\n\n**Noch fehlende Angabe:** Wie viele Menschen haben 1980 und 1998 in genau dieser Fabrik gearbeitet?\n\n**Pflegeschule:** Die Industrie hat 18 000 Stellen verloren, während die Dienstleistungen von 21 000 auf 30 000 gewachsen sind. → Viele frühere Fabrikbeschäftigte brauchen eine neue Arbeit. → In der Pflege, die zu den Dienstleistungen gehört, sehen sie Chancen auf eine Stelle. → Sie wollen umschulen, und die 40 Plätze sind sofort voll.\n\nDass gerade die Pflege gewachsen ist, zeigt Tabelle 1 allerdings nicht. Das ist eine Annahme.\n\n## C. Diagramm\n\n**Fehler 1: Die Achse beginnt bei 5 % statt bei 0 %.** Die Unterschiede wirken dadurch größer. Die Säule des Elektrohandwerks ist 11-mal so hoch wie die der Textilindustrie (11 cm zu 1 cm), in Wahrheit ist der Anteil nur 6-mal so groß (60 % zu 10 %).\n\n**Fehler 2: Es zeigt Anteile an den Unternehmen, die Überschrift spricht aber von den Menschen, die dort arbeiten.** Man denkt, im Elektrohandwerk arbeiten die meisten. Tatsächlich hat es mit 1 200 die wenigsten Beschäftigten.\n\n**Protokoll zu meinem Diagramm**\n\nIn E2 habe ich `=C2/$C$6` eingegeben, bis E5 heruntergezogen und als Prozent formatiert. Die Formel für die Pflege in E5 ist `=C5/$C$6`, also 2 800 / 8 000 = 35 %.\n\n- **Zellbereiche:** Branchennamen A2:A5, Prozentwerte E2:E5\n- **Titel:** „Anteile der Branchen an den Beschäftigten der befragten Unternehmen 2020 (Modelldaten)“\n- **Waagerechte Achse:** „Branche“\n- **Senkrechte Achse:** „Anteil an allen Beschäftigten der befragten Unternehmen in %“\n- **Einheit, Anfang, Schritte:** Prozent, Beginn bei 0 %, Schritte von 5 %, Ende bei 40 %\n\n| Säule | Wert |\n|---|---|\n| Textilindustrie | 20 % |\n| Maschinenbau | 30 % |\n| Elektrohandwerk | 15 % |\n| Pflege | 35 % |\n\nProbe: 20 + 30 + 15 + 35 = 100 %.\n\n## D. Entscheidungen\n\n**Jannis:** Die Unternehmen stimmen: 120 sind viermal so viele wie 30. Bei den Ausbildungsplätzen haben aber beide Branchen **120**. Sein Schluss ist also falsch. Pro Unternehmen sind es im Schnitt 120 / 30 = 4 Plätze im Maschinenbau und 120 / 120 = 1 Platz im Elektrohandwerk.\n\n**Noor**\n- **Für den Maschinenbau:** Im Schnitt 4 Plätze je Unternehmen. Dort ist es wahrscheinlicher, dass sie mit anderen Azubis zusammen lernt.\n- **Für das Elektrohandwerk:** Es gibt Betriebe in ihrem Dorf und in den Nachbardörfern, also hat sie einen kurzen Weg.\n\n**Meine Entscheidung:** Sie soll zuerst im **Elektrohandwerk** suchen. Der Weg wiegt für mich schwerer, weil eine Stunde Busfahrt je Richtung etwa 2 Stunden am Tag sind, und das während der ganzen Ausbildung. Andere Azubis kann sie auch in der Berufsschule treffen. Außerdem gibt es dort insgesamt genauso viele Plätze wie im Maschinenbau. Wenn ihr das gemeinsame Lernen im Betrieb wichtiger ist, kann man auch anders entscheiden. Sie kann auch gezielt nach einem Elektrobetrieb mit mehreren Azubis fragen.\n\n**Wäscherei:** Sie soll bei der **Pflege** werben. Bezahlt wird pro beschäftigter Person, und die Pflege hat mit **2 800** die meisten Beschäftigten (Maschinenbau 2 400, Textilindustrie 1 600, Elektrohandwerk 1 200). Die Zahl der Unternehmen zählt hier nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Abschlussaufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Anteile** | 3 / 3 | Alle Werte stimmen. Du hast den Satz des Stadtrats für beide Zeiträume geprüft und das Ergebnis mit dem unterschiedlich starken Wachstum erklärt. |\n| **B. Ursachen** | 3 / 3 | Beide Wirkungsketten sind nachvollziehbar, und die fehlende Angabe passt genau. |\n| **C. Diagramm** | 3 / 3 | Beide Fehler sind erklärt, das Protokoll ist vollständig, Werte und Formel stimmen. |\n| **D. Entscheidungen** | 3 / 3 | Du hast Jannis widerlegt, Noors Gründe abgewogen und für die Wäscherei die richtige Zahl gewählt. |\n\n**Besonders stark:** In B hast du deine Vermutungen als solche gekennzeichnet, etwa dass Tabelle 1 nichts über die Pflege allein aussagt. Aus Zahlen für eine ganze Region folgt nämlich nicht sicher, was in einem einzelnen Betrieb passiert ist.\n\n**Vergleich mit der Musterlösung**\n- **Achsenfehler:** Die Musterlösung vergleicht Elektrohandwerk mit Maschinenbau (5,5-mal so hoch statt 4-mal). Dein Vergleich mit der Textilindustrie (11-mal statt 6-mal) ist genauso richtig.\n- **Noor:** Auch eine Entscheidung für den Maschinenbau wäre mit guter Begründung voll gewertet worden.\n\nAls Nächstes ist **„Entwicklungen der Arbeitswelt beurteilen“** vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "expectedStateVersion": 88,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9cb6bd3b-1ecf-57af-8127-853fc969d7f5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entwicklungen der Arbeitswelt beurteilen\n\nArbeit verändert sich vor allem durch **neue Technik**, durch **Klimaschutz** (andere Produkte sind gefragt) und durch die **alternde Bevölkerung** (mehr Pflege wird gebraucht). Dieselbe Veränderung bringt oft eine **Chance** und ein **Risiko** mit sich. Wie schwer beides wiegt, hängt von der Person ab.\n\n**Ein Fall**\n\nNele (16) hat nach Anleitung alte Radios repariert und überlegt, eine Ausbildung beim (erfundenen) Heizungsbetrieb Warmbach zu machen. Abends spielt sie Handball.\n\nBei Warmbach hat sich zweierlei verändert:\n- **Wärmepumpen:** Früher baute der Betrieb fast nur Gasheizungen ein, heute oft Wärmepumpen. Das sind Geräte, die mit Strom Wärme aus Luft oder Boden holen. Der Betrieb bezahlt Weiterbildungen.\n- **Meldungen über das Internet:** Heizungen melden Fehler selbst, auch abends. Dann muss jemand reagieren. Das Team wechselt sich dabei ab.\n\n**Deine Aufgabe:**\n1. Nenne zu jeder Veränderung eine Chance und ein Risiko für die Beschäftigten.\n2. Was überwiegt **für Nele**? Begründe damit, wie stark die Punkte sie treffen und ob sich die Nachteile verkleinern lassen.\n3. Was sollte sie deshalb bei ihrer Berufswahl berücksichtigen?\n\nWenn du lieber erst ein Beispiel für das Abwägen sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21dd1fce-730a-5470-bcc3-76195941ee83"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.5
+   }
+  }
+ ]
+}

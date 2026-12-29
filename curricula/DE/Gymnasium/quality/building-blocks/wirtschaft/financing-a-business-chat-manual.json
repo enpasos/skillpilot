@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "933595e3-426a-5a81-a8fd-fe540b194c93",
+ "label": "financing-a-business",
+ "title": "Geld für das Unternehmen",
+ "taskId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+ "contentSha256": "sha256:32fe7ad979b7e2d152a5362855fb0cf49ac5f8281c50bfe720f4e06e2b34e8f8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 161,
+   "firstGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 160
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+     "completed": true,
+     "turn": 163,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+     "completed": true,
+     "turn": 169,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 166,
+   "conversation": 25,
+   "stoppedAtGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 167,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:851c2b97369fde9b49e574b0f0eac570ceff69af94351fdf76ef9dc47c9544e3",
+    "rubricRevision": "sha256:786d5be4e2cd2093486f47ef89c5bdc94e0518409da082bb6804902b1e2dca10",
+    "fingerprint": "sha256:773be51afd2bf2d936c4cd90ee85c6a65377a6c338ebc33094840d1d05260ca6",
+    "passedAt": "2026-12-28T22:14:45.555010Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 170,
+   "taskCoverage": 0.919,
+   "handedInTurn": 171,
+   "evaluatedInTurn": 171,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 171,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 171,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:851c2b97369fde9b49e574b0f0eac570ceff69af94351fdf76ef9dc47c9544e3",
+    "rubricRevision": "sha256:786d5be4e2cd2093486f47ef89c5bdc94e0518409da082bb6804902b1e2dca10",
+    "fingerprint": "sha256:773be51afd2bf2d936c4cd90ee85c6a65377a6c338ebc33094840d1d05260ca6",
+    "passedAt": "2026-12-28T22:14:45.555010Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+   "toTitle": "Marktsituation und Marktpotenzial eines Produkts analysieren",
+   "to": {
+    "block": "researching-the-market",
+    "unitId": "4b795888-40c4-5f11-aa6d-a374324b4d5a"
+   },
+   "turn": 172,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 160,
+   "goalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 170,
+   "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 172,
+   "goalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:12:13.384Z",
+   "endedAt": "2026-12-28T22:13:11.135Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:13:11.712Z",
+   "endedAt": "2026-12-28T22:15:02.337Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e7fbbb64-9f10-5d5d-8946-710aedc6794a": "Eigen- und Fremdkapital unterscheiden",
+  "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8": "Eigen- und Fremdfinanzierung abwägen",
+  "251911c9-47cf-5162-bf9a-315441c8b16a": "Geld für das Spielestudio Pixelmoor",
+  "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4": "Marktsituation und Marktpotenzial eines Produkts analysieren",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "f90e4741-368b-5524-8053-417d06197c80": "Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.5888,
+  "learnerUsd": 0.1186,
+  "totalUsd": 0.7074
+ },
+ "startedAt": "2026-12-28T22:12:13.384Z",
+ "finishedAt": "2026-12-28T22:15:02.337Z",
+ "transcript": [
+  {
+   "index": 160,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigen- und Fremdkapital unterscheiden\n\nVieles davon hast du gerade in der Prüfung schon angewendet. Neu geordnet geht es um die Frage: Woher kommt das Geld, was unterscheidet die beiden Arten, und wozu braucht ein Unternehmen sie? Probier es direkt an einem neuen Fall. Wenn du vorher lieber eine Erklärung möchtest, sag einfach Bescheid.\n\n### Vier Geldgeber für eine Druckerei\n\nAmira gründet eine Druckerei als GmbH. Sie plant diese Ausgaben: \\(52\\,000\\) Euro für eine Druckmaschine, \\(12\\,000\\) Euro für Papier und Farbe und \\(16\\,000\\) Euro für Miete und Löhne der ersten Monate. Vier Personen oder Stellen geben Geld:\n\n- Amira zahlt \\(35\\,000\\) Euro als Einlage ein.\n- Ben zahlt \\(15\\,000\\) Euro ein. Er bekommt dafür einen Anteil an der GmbH und stimmt bei Beschlüssen mit.\n- Amiras Onkel Rui gibt \\(8\\,000\\) Euro. Er verlangt keinen Zins. Nach drei Jahren muss die GmbH ihm das Geld zurückzahlen.\n- Die Bank gibt \\(22\\,000\\) Euro zu \\(5\\,\\%\\) Zins. Die Rückzahlung ist im Vertrag festgelegt.\n\n**a)** Berechne den Kapitalbedarf. Erkläre, warum auch Miete und Löhne dazugehören.\n\n**b)** Ordne jeden der vier Beträge dem Eigenkapital oder dem Fremdkapital zu. Berechne beide Summen.\n\n**c)** Ben sagt: „Rui gehört zur Familie und verlangt keinen Zins. Also ist sein Geld Eigenkapital.“ Erkläre den Denkfehler mit zwei Merkmalen.\n\n**d)** Jetzt rückwärts: Nach dem ersten Jahr ist das Vermögen der GmbH noch \\(71\\,000\\) Euro wert. Sie hat noch genauso viele Schulden wie am Anfang. Niemand hat Geld eingelegt oder entnommen. Erschließe, wie hoch der Verlust war und wer ihn getragen hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 104
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigen- und Fremdkapital unterscheiden\n\n**Die Situation:** Tarek will eine Fahrradwerkstatt als GmbH eröffnen. Werkzeug und Montageständer kosten 30.000 Euro, Ersatzteile 14.000 Euro. Außerdem braucht er 6.000 Euro als Reserve für Miete und Löhne, denn er muss zahlen, bevor die ersten Kunden Geld bringen. Zusammen sind das **50.000 Euro Kapitalbedarf**.\n\nTarek legt selbst 30.000 Euro ein. Für die fehlenden 20.000 Euro hat er zwei Möglichkeiten:\n\n- **Nora** gibt 20.000 Euro und wird Teilhaberin, also Miteigentümerin.\n- **Die Bank** gibt 20.000 Euro als Kredit.\n\n**Deine erste Idee:** Der Betrag ist gleich. Ist es für die Werkstatt auch das gleiche Geld? Was passiert bei Nora und was bei der Bank, wenn die Werkstatt ein schlechtes Jahr hat?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es nicht das gleiche Geld ist: Die Bank will ihre 20.000 Euro mit Zinsen zurück, auch wenn das Jahr schlecht läuft. Nora bekommt als Miteigentümerin dann wohl keinen Gewinn und kann ihr Geld im schlimmsten Fall verlieren, dafür darf sie bestimmt mitentscheiden.",
+   "coach": [
+    "Deine Vermutung stimmt, und du hast die wichtigsten Unterschiede schon erkannt.\n\n- **Die Bank** gibt **Fremdkapital**: Das Geld ist geliehen. Rückzahlung und Zinsen sind geschuldet, auch in einem schlechten Jahr. Mitbestimmen darf die Bank in der Regel nicht.\n- **Nora** gibt **Eigenkapital**: Sie ist Miteigentümerin, stimmt mit ab und trägt Verluste als eine der Ersten. Einen festen Rückzahlungstermin hat sie nicht. In guten Jahren kann sie dafür am Gewinn beteiligt werden.\n\nJetzt bist du dran, mit einem neuen Fall.\n\n### Vier Geldgeber für eine Druckerei\n\nAmira gründet eine Druckerei als GmbH. Sie plant diese Ausgaben: 52.000 Euro für eine Druckmaschine, 12.000 Euro für Papier und Farbe und 16.000 Euro für Miete und Löhne der ersten Monate. Vier Personen oder Stellen geben Geld:\n\n- Amira zahlt 35.000 Euro als Einlage ein.\n- Ben zahlt 15.000 Euro ein. Er bekommt dafür einen Anteil an der GmbH und stimmt bei Beschlüssen mit.\n- Amiras Onkel Rui gibt 8.000 Euro. Er verlangt keinen Zins. Nach drei Jahren muss die GmbH ihm das Geld zurückzahlen.\n- Die Bank gibt 22.000 Euro zu 5 % Zins. Die Rückzahlung ist im Vertrag festgelegt.\n\n**a)** Berechne den Kapitalbedarf. Erkläre, warum auch Miete und Löhne dazugehören.\n\n**b)** Ordne jeden der vier Beträge dem Eigenkapital oder dem Fremdkapital zu. Berechne beide Summen.\n\n**c)** Ben sagt: „Rui gehört zur Familie und verlangt keinen Zins. Also ist sein Geld Eigenkapital.“ Erkläre den Denkfehler mit zwei Merkmalen.\n\n**d)** Jetzt rückwärts: Nach dem ersten Jahr ist das Vermögen der GmbH noch 71.000 Euro wert. Sie hat noch genauso viele Schulden wie am Anfang. Niemand hat Geld eingelegt oder entnommen. Erschließe, wie hoch der Verlust war und wer ihn getragen hat.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Kapitalbedarf: 52.000 € + 12.000 € + 16.000 € = **80.000 €**.\nMiete und Löhne gehören dazu, weil die Druckerei sie bezahlen muss, bevor genug Geld von Kunden reinkommt. Ohne dieses Geld wäre sie zahlungsunfähig, auch wenn die Maschine schon da ist.\n\n**b)**\n- Eigenkapital: Amira 35.000 € + Ben 15.000 € = **50.000 €**\n- Fremdkapital: Rui 8.000 € + Bank 22.000 € = **30.000 €**\n\nProbe: 50.000 € + 30.000 € = 80.000 €, das passt zum Kapitalbedarf.\n\n**c)** Ben schaut auf Familie und Zins, aber darauf kommt es nicht an.\n1. Rui muss sein Geld nach drei Jahren zurückbekommen. Eigenkapital hat keinen festen Rückzahlungstermin.\n2. Rui wird nicht Miteigentümer: Er bekommt keinen Anteil und stimmt nicht mit. Deshalb trägt er auch nicht wie Amira und Ben den Verlust mit.\n\nAlso ist es Fremdkapital, nur eben ein zinsloses.\n\n**d)** Die Schulden sind noch 30.000 €.\nEigenkapital jetzt = Vermögen − Schulden = 71.000 € − 30.000 € = 41.000 €\nVerlust = 50.000 € − 41.000 € = **9.000 €**\n\nGetragen haben ihn die Eigentümer Amira und Ben, weil die Ansprüche von Rui und der Bank gleich geblieben sind. Wenn die Anteile den Einlagen entsprechen (70 % und 30 %), entfallen rechnerisch 6.300 € auf Amira und 2.700 € auf Ben. Sie müssen das aber nicht nachzahlen, sondern ihre Anteile sind jetzt weniger wert.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** Nach meiner Einschätzung beherrschst du „Eigen- und Fremdkapital unterscheiden“, und das ist jetzt gespeichert.\n\n- **a) und b):** Die Rechnung stimmt, und du hast nach der Vereinbarung zugeordnet. Die Probe mit 80.000 Euro war eine gute Kontrolle.\n- **c):** Du hast den Denkfehler mit Rückzahlung, Anteil und Stimmrecht klar widerlegt.\n- **d):** Du hast den Verlust von 9.000 Euro sauber rückwärts erschlossen. Gut ist auch, dass du die 70/30-Aufteilung an eine Annahme geknüpft hast und Wertverlust nicht mit Nachzahlen verwechselst.\n\nEine kleine Ergänzung zu c): Auch Rui ist nicht völlig ohne Risiko. Reicht das Vermögen der GmbH nicht mehr für alle Schulden, kann er Geld verlieren. Verluste treffen aber zuerst das Eigenkapital.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre „Eigen- und Fremdfinanzierung abwägen“ das nächste Thema.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist in der Kartenansicht bereit. Beantworte und bewerte sie direkt dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Eigen- und Fremdfinanzierung abwägen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 105,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigen- und Fremdfinanzierung abwägen\n\nBisher hast du die beiden Geldarten unterschieden. Jetzt geht es darum, sich zwischen ihnen **zu entscheiden**.\n\n**Zurück zu Tareks Werkstatt-GmbH.** Ihm fehlen 20.000 Euro, und er hat 6.000 Euro Geldreserve in der Kasse.\n\n- **Kredit:** 5 % Zins und jährlich 4.000 Euro Rückzahlung, beides am Jahresende fällig. Im ersten Jahr steht bis dahin der ganze Betrag aus.\n- **Nora:** Sie bekommt 40 % der Anteile und 40 % vom Gewinn, sofern es einen gibt. Käufe ab 5.000 Euro will sie mitentscheiden.\n\nEntscheidend ist, was in einem guten und was in einem schlechten Jahr passiert. Steuern lassen wir weg, und der Gewinn oder Verlust vor Zinsen verändert die Kasse zunächst genau um seinen Betrag.\n\n**Probier es aus:** Angenommen, das Jahr läuft schlecht und die Werkstatt macht **3.000 Euro Verlust vor Zinsen**. Reicht die Kasse am Jahresende, um die Bank zu bezahlen? Und wie sähe es mit Nora aus?\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel oder die Sache mit der Haftung erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\nWenn du wiederkommst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eigen- und Fremdfinanzierung abwägen**\n\nEs geht um eine Frage, vor der viele Gründer stehen: Holt man sich Geld von der Bank oder nimmt man jemanden mit ins Boot?\n\n**Der Fall:** Tarek fehlen noch 20.000 € für seine Werkstatt, eine GmbH. Er hat zwei Möglichkeiten:\n\n- **Kredit:** Die Bank verlangt 5 % Jahreszins und jährlich 4.000 € Rückzahlung. Beides ist am Jahresende fällig. Bis zum Ende des ersten Jahres steht der ganze Kreditbetrag aus.\n- **Teilhaberin:** Nora gibt die 20.000 € und will dafür 40 % der Anteile. Am Jahresende bekommt sie ihren Anteil am Gewinn, sofern es einen gibt. Käufe ab 5.000 € will sie mitentscheiden.\n\nAngenommen, das erste Jahr läuft **deutlich schlechter als erwartet**: Welches der beiden Angebote bringt Tarek dann eher in Schwierigkeiten, und warum?\n\nAntworte einfach mit deiner ersten Idee, sie muss noch nicht fertig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Kredit bringt Tarek eher in Schwierigkeiten, weil er am Jahresende 4.000 € Rückzahlung plus 1.000 € Zinsen (5 % von 20.000 €), also 5.000 €, zahlen muss, auch wenn er kaum etwas verdient. Nora bekommt nur dann Geld, wenn es Gewinn gibt, dafür muss er sie bei größeren Käufen mitentscheiden lassen.",
+   "coach": [
+    "**Das stimmt.** Du hast richtig gerechnet und den Kern getroffen: Die 5.000 € an die Bank sind auch in einem schlechten Jahr fällig, Noras Anteil hängt dagegen vom Gewinn ab. Mit der Mitsprache hast du auch den Preis dafür genannt.\n\nOffen sind noch der gut laufende Fall, die Haftung und dein eigenes Abwägen. Das kannst du an einem neuen Fall zeigen:\n\n### Neue Sitze für das Kino\n\nDas kleine Kino Lichtspur ist eine GmbH und gehört Helena allein. Für neue Sitze und einen Projektor braucht es 60.000 €. Es gibt zwei Angebote:\n\n- **Kredit:** 4 % Zins im ersten Jahr und jedes Jahr 10.000 € Rückzahlung. Zins und Rückzahlung sind am Jahresende fällig. Bis zum Ende des ersten Jahres steht der ganze Kreditbetrag aus. Helena bürgt privat für bis zu 25.000 €. Sie entscheidet weiter allein.\n- **Beteiligung:** Omar legt 60.000 € ein. Er bekommt 25 % der Anteile. Am Jahresende erhält er 25 % des Gewinns, sofern es einen gibt. Über Programm und Eintrittspreise entscheiden beide nur noch gemeinsam. Niemand bürgt.\n\nDer Gewinn vor Zinsen beträgt im ersten Jahr **30.000 € im Planfall** und **1.000 € im Belastungsfall**. Er fließt vollständig in die Kasse. Dort liegt schon eine Geldreserve von 8.000 €. Steuern lassen wir weg.\n\n**a)** Berechne für beide Angebote und beide Verläufe die am Jahresende fällige Zahlung. Berechne jeweils die rechnerische Kassenänderung bei vollständiger Zahlung. Ziehe dazu den fälligen Betrag vom Gewinn vor Zinsen ab.\n\n**b)** Prüfe für den Belastungsfall, ob die Geldreserve bei beiden Angeboten reicht. Erkläre, woher der Unterschied kommt.\n\n**c)** Ein Freund sagt: „Im Belastungsfall macht die GmbH mit dem Kredit Verlust. Also muss Helena diesen Verlust privat ausgleichen.“ Berechne den Verlust und erkläre den Denkfehler. Unter welcher Bedingung greift die Bürgschaft, und welche Obergrenze steht im Vertrag?\n\n**d)** Eine Beraterin empfiehlt den Kredit. Nenne eine mögliche Annahme über den Geschäftsverlauf und erkläre, welches Gewicht die Beraterin Helenas Mitsprache geben könnte. Nenne den stärksten Grund gegen ihren Rat und begründe deine eigene Entscheidung.\n\nDu kannst alles auf einmal oder Teil für Teil bearbeiten. Wenn dir etwas unklar ist, zum Beispiel was eine Bürgschaft ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nKredit: Zins 4 % von 60.000 € = 2.400 €, plus 10.000 € Rückzahlung = **12.400 € fällig**, in beiden Verläufen gleich.\n- Plan: 30.000 − 12.400 = **+17.600 €**\n- Belastung: 1.000 − 12.400 = **−11.400 €**\n\nBeteiligung: Omar bekommt 25 % vom Gewinn.\n- Plan: 0,25 · 30.000 = **7.500 €** fällig, 30.000 − 7.500 = **+22.500 €**\n- Belastung: 0,25 · 1.000 = **250 €** fällig, 1.000 − 250 = **+750 €**\n\n**b)**\nKredit: 8.000 − 11.400 = **−3.400 €**, die Reserve reicht nicht.\nBeteiligung: 8.000 + 750 = **8.750 €**, sie reicht.\nDer Unterschied kommt daher, dass Zins und Rückzahlung fest sind, egal wie das Jahr läuft. Omars Anteil sinkt dagegen mit dem Gewinn.\n\n**c)**\nVerlust: 1.000 − 2.400 = **−1.400 €**. Die Rückzahlung zählt nicht zum Verlust, weil damit nur Schulden getilgt werden.\nDer Denkfehler: Die GmbH ist selbst die Schuldnerin und haftet mit ihrem Vermögen. Helena muss als Gesellschafterin einen Verlust nicht privat ausgleichen. Die Bürgschaft greift erst, wenn die GmbH die Bank nicht bezahlen kann, und dann für höchstens **25.000 €**. Hier fehlen 3.400 €, die die Bank also von Helena verlangen könnte, wenn die GmbH sie nicht anders auftreibt.\n\n**d)**\nAnnahme der Beraterin: Das Kino läuft stabil wie im Plan. Dann kostet der Kredit nur 2.400 € Zinsen, Omar dagegen 7.500 € Gewinnanteil. Die Kasse wächst im ersten Jahr zwar mit Omar stärker (22.500 statt 17.600 €), aber nur, weil beim Kredit 10.000 € getilgt werden, die danach keine Schulden mehr sind. Außerdem könnte sie Helenas Mitsprache sehr hoch gewichten, weil Helena beim Kredit Programm und Preise weiter allein bestimmt.\n\nStärkster Grund dagegen: Im Belastungsfall fehlen 3.400 €, und Helena haftet über die Bürgschaft privat.\n\nMeine Entscheidung: Ich würde die **Beteiligung** nehmen. Bei einem kleinen Kino kann ein schlechtes Jahr leicht passieren, und dann wäre die GmbH mit dem Kredit zahlungsunfähig, wenn sie nichts anderes findet. Dafür gebe ich Gewinn und Alleinentscheidung ab. Wenn ich sicher wäre, dass die Besucherzahlen stabil bleiben, würde ich eher den Kredit wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alle Teile stimmen.** Das Lernziel **„Eigen- und Fremdfinanzierung abwägen“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Rechnung (a, b):** Alle Werte sind richtig. Du hast auch den Kern erkannt: Zins und Rückzahlung sind fest, Omars Anteil geht mit dem Gewinn zurück.\n- **Haftung (c):** Du trennst sauber zwischen dem Verlust der GmbH (1.400 €) und der Zahlungslücke (3.400 €). Die Bürgschaft greift nur für das, was die GmbH der Bank schuldig bleibt, höchstens bis 25.000 €.\n- **Urteil (d):** Du nennst eine Annahme, gewichtest die Mitsprache, nimmst den stärksten Einwand ernst und sagst, wann du anders entscheiden würdest.\n\nAls Nächstes käme die Prüfungsaufgabe **„Geld für das Spielestudio Pixelmoor“**, die zu diesem Thema gehört. Du bearbeitest sie allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nIst es in Ordnung, damit weiterzumachen, oder hast du noch Fragen zum Kino-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "251911c9-47cf-5162-bf9a-315441c8b16a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geld für das Spielestudio Pixelmoor**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile in **einer** vollständigen Abgabe ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nAlle Angaben sind erfunden.\n\n**Das Studio.** Ayla gehört das Spielestudio Pixelmoor GmbH allein. Anfang 2027 arbeitet es an einem Spiel, das 2028 erscheinen soll. Vorher nimmt es nichts ein. Ayla hat der GmbH bisher zwei Beträge gegeben:\n- 40.000 € als Einlage, voll eingezahlt\n- 6.000 € ohne Zins, die ihr die GmbH laut Vertrag am 30. Juni 2027 zurückzahlen muss\n\n**Der Geldbedarf.** Für 2027 braucht die GmbH 90.000 €: 70.000 € für Löhne, 8.000 € für Rechner und Software, 6.000 € für Musik und Übersetzung und 6.000 € für die Zahlung an Ayla. Außerdem liegt eine Geldreserve von 20.000 € in der Kasse. Sie bleibt bis Ende 2027 unberührt.\n\n**Zwei Angebote über je 90.000 €**\n- **Bank:** Solange das Projekt weiterläuft, ist 2027 nichts zu zahlen. Ende 2028 sind 5 % Zins auf 90.000 € und 18.000 € Rückzahlung fällig. Auch danach sind jedes Jahr Zins und Rückzahlung fällig, bis der Kredit getilgt ist. Ayla bürgt: Zahlt die GmbH ihre Schulden bei der Bank nicht, muss Ayla bis zu 30.000 € aus ihrem Privatvermögen zahlen. Sie entscheidet weiter allein.\n- **Lindgrau:** Die Firma Lindgrau wird Miteigentümerin. Sie bekommt auf Dauer 30 % der Anteile und des Gewinns. Den Erscheinungstermin und den Verkauf von Rechten am Spiel kann Ayla nur noch mit Lindgrau beschließen. Niemand bürgt.\n\n**Zwei Verläufe für 2028.** Im Belastungsfall erscheint das Spiel später und verkauft sich schlechter. Ayla hat für beide Angebote den Kassenstand bei vollständiger Zahlung berechnet. Dabei hat sie vergessen, die Namen der Angebote einzutragen.\n\n| in Euro | Planfall | Belastungsfall |\n|---|---|---|\n| Gewinn vor Zinsen 2028 | 60.000 | −10.000 |\n| Rechnerischer Kassenstand Ende 2028 bei Angebot X | 62.000 | 10.000 |\n| Rechnerischer Kassenstand Ende 2028 bei Angebot Y | 57.500 | −12.500 |\n\nEin negativer Kassenstand zeigt, wie viel für die vollständige Zahlung fehlt. Der Gewinn oder Verlust vor Zinsen verändert die Kasse um genau diesen Betrag. Lindgrau bekommt einen Gewinnanteil noch im selben Jahr ausgezahlt. Ayla entnimmt nichts. Steuern fehlen in der Rechnung.\n\n**Gesetzesauszug.** § 13 Absatz 2 GmbHG: „Für die Verbindlichkeiten der Gesellschaft haftet den Gläubigern derselben nur das Gesellschaftsvermögen.“ Verbindlichkeiten sind Schulden.\n\n---\n\n### Aufgaben\n\n**A.** Ordne vier Beträge dem Eigenkapital oder dem Fremdkapital zu: die beiden Beträge von Ayla, das Geld der Bank und das Geld von Lindgrau. Begründe deine Zuordnung der beiden Beträge von Ayla mit zwei der drei Merkmale Haftung, Rückzahlung und Mitsprache. Gib außerdem an, warum das Studio das neue Geld schon 2027 braucht.\n\n**B.** Erschließe, welches Angebot X und welches Y ist. Belege deine Zuordnung mit einer Rechnung. Vom Planfall zum Belastungsfall sinkt der rechnerische Kassenstand bei Y stärker als bei X. Erkläre, warum das so ist. Gehe dabei darauf ein, welcher Betrag der Bank und welcher Betrag Lindgrau in jedem der beiden Verläufe zusteht. Berechne außerdem, wie hoch der Gewinn vor Zinsen 2028 beim Angebot der Bank mindestens sein muss, damit die Kasse am Jahresende für die vollständige Zahlung reicht.\n\n**C.** Stell dir einen dritten Verlauf vor: Ende 2027 wird das Spiel aufgegeben. Die GmbH hat einen hohen Verlust gemacht. Nach dem Verkauf ihres gesamten Vermögens stehen der GmbH noch 25.000 € zur Verfügung. Hat sie das Angebot der Bank angenommen, muss sie die gesamten 90.000 € sofort zurückzahlen. Das ist für diesen Fall vereinbart. Andere Schulden hat die GmbH bei keinem der beiden Angebote. Ayla besitzt privat 80.000 €. Ein Bekannter sagt: „Den Verlust einer GmbH müssen die Eigentümer privat ausgleichen. Beim Kredit zahlt Ayla also alles, was der Bank fehlt. Bei Lindgrau zahlen beide Eigentümer privat nach.“ Beurteile diese Behauptung für beide Angebote. Nutze den Gesetzesauszug und die Angaben zu den Angeboten. Berechne außerdem, wie viel Geld die Bank am Ende verliert.\n\n**D.** Welches Angebot soll Ayla annehmen? Wäge Aylas Mitsprache, die fälligen Zahlungen und das Risiko aus der Bürgschaft gegeneinander ab. Zeige mit Angaben aus dem Material, was für jedes Angebot spricht. Gehe auf den Planfall und auf einen schlechteren Verlauf ein. Entscheide dich und begründe, was für dich am schwersten wiegt. Nenne eine Änderung an einem der Angebote, nach der du dich anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 109
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung**\n- 40.000 € Einlage von Ayla: **Eigenkapital**\n- 6.000 € von Ayla: **Fremdkapital**\n- 90.000 € von der Bank: **Fremdkapital**\n- 90.000 € von Lindgrau: **Eigenkapital**\n\nBegründung für Aylas Beträge:\n- *Rückzahlung:* Für die Einlage gibt es keinen festen Rückzahlungstermin. Die 6.000 € muss die GmbH dagegen laut Vertrag am 30.06.2027 zurückzahlen.\n- *Haftung:* Die Einlage haftet für die Schulden der GmbH und kann verloren gehen. Die 6.000 € sind selbst eine Schuld der GmbH, Ayla ist hier Gläubigerin.\n\nDas neue Geld wird schon 2027 gebraucht, weil dann Löhne, Rechner, Musik, Übersetzung und die Zahlung an Ayla anfallen (70.000 + 8.000 + 6.000 + 6.000 = 90.000 €), das Spiel aber erst 2028 erscheint und vorher nichts einnimmt.\n\n**B. Welches Angebot ist X, welches Y?**\nDie 90.000 € sind 2027 ausgegeben, in der Kasse liegt noch die Reserve von 20.000 €.\n\nBank: Zins 0,05 · 90.000 = 4.500 €, plus 18.000 € Rückzahlung = 22.500 €\n- Plan: 20.000 + 60.000 − 22.500 = 57.500 €\n- Belastung: 20.000 − 10.000 − 22.500 = −12.500 €\n\nLindgrau: 30 % vom Gewinn\n- Plan: 0,3 · 60.000 = 18.000 €, also 20.000 + 60.000 − 18.000 = 62.000 €\n- Belastung: kein Gewinn, also 0 €: 20.000 − 10.000 = 10.000 €\n\nAlso ist **X = Lindgrau** und **Y = Bank**.\n\nWarum Y stärker sinkt: Der Gewinn vor Zinsen fällt in beiden Fällen um 70.000 €. Der Bank stehen in beiden Verläufen 22.500 € zu, deshalb sinkt die Kasse um die vollen 70.000 €. Lindgrau stehen im Planfall 18.000 € zu und im Belastungsfall 0 €. Die wegfallende Zahlung fängt den Rückgang ab: 70.000 − 18.000 = 52.000 € (von 62.000 auf 10.000 €).\n\nMindestgewinn beim Bankangebot: 20.000 + G − 22.500 ≥ 0, also **G ≥ 2.500 €**.\n\n**C. Die Behauptung des Bekannten**\nSie ist so falsch. Nach § 13 Abs. 2 GmbHG haftet den Gläubigern nur das Gesellschaftsvermögen. Eigentümer müssen einen Verlust nicht privat ausgleichen.\n\n*Bank:* Die Bank fordert 90.000 €, die GmbH hat 25.000 €, es fehlen 65.000 €. Ayla zahlt davon nicht alles, sondern nur wegen der Bürgschaft (ein eigener Vertrag, nicht weil sie Eigentümerin ist) **höchstens 30.000 €**. Das kann sie aus ihren 80.000 € bezahlen, ihr bleiben 50.000 €.\nVerlust der Bank: 90.000 − 25.000 − 30.000 = **35.000 €**.\n\n*Lindgrau:* Es gibt keine Schulden und keine Bürgschaft. Weder Ayla noch Lindgrau müssen privat nachzahlen. Verlieren können beide das, was sie in die GmbH gesteckt haben. Die übrigen 25.000 € bleiben Vermögen der GmbH. Eine Bank, die etwas verlieren könnte, gibt es hier nicht.\n\n**D. Entscheidung**\nFür die **Bank** spricht:\n- Ayla entscheidet Erscheinungstermin und Rechteverkauf weiter allein.\n- Im Planfall kostet der Kredit 2028 nur 4.500 € Zinsen, Lindgrau dagegen 18.000 € Gewinnanteil. Die 18.000 € Rückzahlung bauen Schulden ab. Die Kasse ist zwar niedriger (57.500 statt 62.000 €), aber nur wegen der Tilgung.\n- Der Kredit ist irgendwann getilgt, Lindgrau bekommt die 30 % auf Dauer.\n\nFür **Lindgrau** spricht:\n- 2028 ist auch im Belastungsfall alles bezahlbar (10.000 € statt −12.500 €).\n- Bei einem Abbruch zahlt Ayla privat nichts, bei der Bank bis zu 30.000 €.\n- Es gibt keine festen Raten in den Folgejahren.\n\nIch würde **Lindgrau** nehmen. Am schwersten wiegt für mich das Risiko: Ein Spiel kann sich leicht verschieben, und vorher kommt kein Geld rein. Mit dem Kredit fehlen dann schon 2028 12.500 €, obwohl die nächsten Raten noch folgen, und Ayla haftet privat. Dafür gebe ich 30 % vom Gewinn und die Alleinentscheidung ab. Das ist ein hoher Preis, gerade beim Erscheinungstermin, bei dem man sich streiten könnte.\n\n**Änderung, nach der ich anders entscheiden würde:** Die Bank verlangt die erste Rückzahlung erst 2029 und verzichtet auf die Bürgschaft. Dann wären 2028 nur 4.500 € Zinsen fällig, im Belastungsfall blieben 20.000 − 10.000 − 4.500 = 5.500 €, und Ayla hätte kein privates Risiko. Dann würde ich die Bank nehmen, weil sie allein entscheiden könnte und den künftigen Gewinn behält. Die Raten ab 2029 müsste das Spiel aber trotzdem verdienen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n**„Geld für das Spielestudio Pixelmoor“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Eigen- und Fremdkapital | 3 / 3 | Alle vier Beträge sind richtig zugeordnet. Aylas Beträge unterscheidest du über Rückzahlung und Haftung, und du erklärst, warum das Geld schon 2027 nötig ist. |\n| **B** Angebote und Verläufe | 3 / 3 | X und Y sind mit Rechnung belegt. Der unterschiedliche Rückgang ist über die Ansprüche erklärt (22.500 € gegenüber 18.000 € bzw. 0 €). Der Mindestgewinn von 2.500 € stimmt. |\n| **C** Haftung | 3 / 3 | Du trennst Verlust und persönliche Haftung, nennst die Bürgschaft als eigenen Grund für Aylas Zahlung und berechnest den Verlust der Bank richtig mit 35.000 €. |\n| **D** Entscheidung | 3 / 3 | Mitsprache, Zahlungen und Bürgschaft sind für beide Verläufe abgewogen und gewichtet, mit einer klaren Änderung. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie nennt zusätzlich die Mitsprache: Ayla entscheidet mit, weil ihr die Anteile gehören, die 6.000 € geben ihr keine Stimme. Du brauchtest nur zwei Merkmale.\n- **D:** Sie kommt ebenfalls zu Lindgrau, hält den Kredit aber für genauso vertretbar, wenn man den Planfall für wahrscheinlich hält. Bei deiner Änderung hast du zwei Dinge zugleich geändert. Schon die spätere Rückzahlung allein würde dafür sorgen, dass das Geld 2028 auch im Belastungsfall reicht. Das private Risiko aus der Bürgschaft bliebe dann aber bestehen.\n\nAls Nächstes wäre **„Marktsituation und Marktpotenzial eines Produkts analysieren“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "expectedStateVersion": 109,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Marktsituation und Marktpotenzial eines Produkts analysieren**\n\nBisher ging es darum, woher das Geld kommt. Jetzt geht es darum, ob überhaupt jemand kaufen würde.\n\n**Der Fall:** Tarek will im Zentrum der Modellstadt Erlenau warme Suppe mit dem Lastenrad in Büros liefern, eine Portion für 7 €. Er hat folgende Daten (Modelldaten):\n\n| Frage | Ergebnis |\n|---|---|\n| **Zielgruppe** | 6.000 Beschäftigte in Büros |\n| **Bedarf** | 80 von 200 Befragten würden Suppe für 7 € bestellen, im Schnitt 2 Portionen pro Woche (bei allen Anbietern zusammen). |\n| **Konkurrenz** | 3 unabhängige Lieferdienste liefern zusammen 1.200 Portionen Suppe pro Woche in Büros im Zentrum. |\n\nDas **Marktpotenzial** ist die Menge, die alle Anbieter zusammen höchstens verkaufen könnten, wenn alle Interessierten kaufen.\n\n**Wie würdest du das Marktpotenzial pro Woche abschätzen, und wie sicher wäre deine Zahl?**\n\nProbier es einfach mit deiner ersten Idee. Wenn du lieber zuerst den ganzen Weg am Beispiel erklärt bekommen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f90e4741-368b-5524-8053-417d06197c80"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

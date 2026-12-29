@@ -1,0 +1,799 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "594bf608-182e-5b9c-b982-e12367415692",
+ "label": "eu-enlargement",
+ "title": "Wenn die Europäische Union wächst",
+ "taskId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+ "contentSha256": "sha256:970bb7db95e79262821f09ea369dabba6aea833a22a4f5e6af12fe720d97fc7a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+   "chosenBy": "backend",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+     "completed": true,
+     "turn": 54,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "167bfd78-9202-5599-9325-66d7a1579185",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 11,
+   "stoppedAtGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c6df24eb5d1877b12e9fc96a1a6ca4e8af5c83812cb76a227b9291ad38912a9",
+    "rubricRevision": "sha256:d27dc49c9850fb3a38dea35f6a7488e18e517d1ee9d8043425449d2c6211a666",
+    "fingerprint": "sha256:16072b31ecd842c4393e176605447329713ed7bca90df1872e7327ee5c8be3b9",
+    "passedAt": "2026-12-28T22:42:00.536962Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c6df24eb5d1877b12e9fc96a1a6ca4e8af5c83812cb76a227b9291ad38912a9",
+    "rubricRevision": "sha256:d27dc49c9850fb3a38dea35f6a7488e18e517d1ee9d8043425449d2c6211a666",
+    "fingerprint": "sha256:16072b31ecd842c4393e176605447329713ed7bca90df1872e7327ee5c8be3b9",
+    "passedAt": "2026-12-28T22:42:00.536962Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "toTitle": "Regionalförderung der EU beurteilen",
+   "to": {
+    "block": "support-for-weaker-regions",
+    "unitId": "6e935f33-552d-53e0-bebb-c57134a111a7"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "167bfd78-9202-5599-9325-66d7a1579185",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:39:36.314Z",
+   "endedAt": "2026-12-28T22:40:13.942Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:40:15.003Z",
+   "endedAt": "2026-12-28T22:42:06.977Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "efcd4e13-5876-5c8f-b3d1-f355400b90fc": "Handelsschaffung und Handelsumlenkung unterscheiden",
+  "167bfd78-9202-5599-9325-66d7a1579185": "Folgen einer EU-Erweiterung analysieren",
+  "77022e58-1729-54bf-894b-f3fea2714ba0": "Kaldia tritt der EU bei",
+  "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60": "Regionalförderung der EU beurteilen",
+  "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585": "Vier Blätter ohne Datum",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5788,
+  "learnerUsd": 0.1264,
+  "totalUsd": 0.7052
+ },
+ "startedAt": "2026-12-28T22:39:36.314Z",
+ "finishedAt": "2026-12-28T22:42:06.977Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Reihenfolge und nächste Schritte**\n\nReihenfolge: **Birke → Linde → Ahorn → Eiche**\n\n| Blatt | Bevorstehender Schritt |\n|---|---|\n| Birke | Montanunion |\n| Linde | EWG mit Zollunion |\n| Ahorn | Binnenmarkt |\n| Eiche | Währungsunion mit dem Euro |\n\nTextstellen:\n- **Linde:** „Zwei Industrien lassen unsere sechs Staaten schon gemeinsam beaufsichtigen.“ Erreicht war die Montanunion, also die gemeinsame Aufsicht über Kohle und Stahl.\n- **Ahorn:** „Zoll zahle ich an der Grenze zu unseren Partnerländern schon lange nicht mehr.“ Erreicht war die Abschaffung der Binnenzölle durch die Zollunion.\n\nKurze Prüfung: Linde setzt Birkes Schritt voraus, Ahorn den von Linde. Eiche verkauft schon ohne Umbau, also liegt Ahorns Problem hinter ihr.\n\n**B. Zölle, Vorschriften, Abstimmung**\n\nEin Zoll ist eine Abgabe an der Grenze. Die unterschiedlichen nationalen Vorschriften bleiben bestehen, wenn er wegfällt. Der Lampenhersteller muss deshalb weiter mehrere Fassungen bauen, was Kosten verursacht und den Handel bremst.\n\nNach der Quelle können die Staaten leichter über **gemeinsame Vorschriften für Waren** entscheiden. Bei Einstimmigkeit kann ein einziger Staat alles blockieren. Bei qualifizierter Mehrheit reicht es, wenn genügend Staaten bzw. Stimmen dafür sind, ein einzelnes Nein stoppt den Beschluss also nicht.\n\nNachteil: Ein Staat kann überstimmt werden und muss dann eine Vorschrift übernehmen, die er ablehnt, etwa eine, die für seine Betriebe teure Umstellungen bedeutet.\n\n**C. Besucherbuch**\n\nWirkungsweg: Kohle und Stahl waren wichtig für die Rüstung (Birke). Die Hohe Behörde durfte von den Werken Auskünfte verlangen (Sachnotiz). Dadurch konnte auffallen, wenn ein Land ungewöhnlich viel für Rüstung produziert. Heimliches Aufrüsten wurde schwerer, die anderen konnten früh reagieren, und das Misstrauen konnte sinken.\n\nUrteil: „Beweist“ ist zu stark. Die Sachnotiz zeigt nur, dass es das Recht gab und dass danach kein Krieg kam. Ein Nacheinander ist noch keine Ursache. Sie zeigt nicht einmal, dass das Recht für Rüstungsfragen genutzt wurde. Auch andere Gründe sind möglich, nach meinem Schulwissen zum Beispiel das westliche Bündnis, die US-Truppen in Europa und der Ost-West-Konflikt.\n\nBeobachtung, nach der ich suchen würde: Regierungsakten aus Frankreich, die zeigen, dass man wegen der Auskünfte der Behörde weniger Angst vor deutscher Aufrüstung hatte und deshalb auf eigene Gegenmaßnahmen verzichtete.\n\n**D. Empfehlung: Leitzins unverändert lassen, Schulreparaturen vorziehen**\n\n*Wirkung 1 der Zinssenkung (hilft Sola):* Ursache: Kredite werden billiger. Zwischenschritt: Firmen in Sola setzen eher ihre Umbauten um. Folge: Bau- und Montagebetriebe bekommen mehr Aufträge, die Beschäftigung wird gestützt.\n\n*Wirkung 2 (Preisdruck):* Ursache: Die Umbauten brauchen Maschinen aus Nera. Zwischenschritt: Die Nachfrage trifft auf ausgelastete Hersteller, die kaum mehr liefern können. Folge: Die Preise steigen weiter, nach schon 5 %. Das kann auch Solas Umbauten verteuern oder verzögern.\n\n*Vergleich:* Die Reparaturen bringen Aufträge direkt zu Betrieben in Sola und brauchen keine neuen Maschinen, erhöhen also den Preisdruck in Nera kaum. Dafür wirken sie frühestens ab Herbst, die Flaute ist aber schon jetzt da. Außerdem helfen sie vielleicht nur manchen Gewerken, und die Firmenumbauten werden dadurch nicht angeschoben.\n\nFür mich wiegt schwerer, dass eine Zinssenkung für beide Länder gilt und in Nera den Preisanstieg verstärken kann. Die Verzögerung in Sola ist ein echter Nachteil, den ich in Kauf nehme. Auch die Zinssenkung würde nicht sofort wirken, weil erst Kredite aufgenommen und Umbauten begonnen werden müssen.\n\n*Anders entscheiden würde ich,* wenn in Nera die Auslastung deutlich sinkt und der Preisanstieg klar zurückgeht. Dann könnten die Maschinenhersteller die zusätzlichen Aufträge annehmen, ohne die Preise stark zu erhöhen, und die Zinssenkung würde Sola helfen.\n\n*Zuordnung:* Über den **Leitzins** kann Sola nicht allein entscheiden. Er gehört zur gemeinsamen Geldpolitik, also zum Schritt **Währungsunion mit dem Euro**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten 🎉\n\nDie Prüfung **„Vier Blätter ohne Datum“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Reihenfolge und alle vier Schritte stimmen. Beide Textstellen sind passend gewählt und erklärt. |\n| **B** | 3 / 3 | Vorschriften bleiben auch ohne Zoll bestehen, ein einzelnes Nein blockiert nicht mehr, und ein Staat kann überstimmt werden. |\n| **C** | 3 / 3 | Die Wirkungskette ist klar, „beweist“ hast du begründet zurückgewiesen, und deine Beobachtung prüft die Kette gezielt. |\n| **D** | 3 / 3 | Beide gegenläufigen Wirkungen sind vollständig hergeleitet, sauber abgewogen, mit Umkehrbedingung und richtiger Zuordnung. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung spricht den letzten Schritt ausdrücklich aus: Gilt überall dieselbe Vorschrift, genügt dem Hersteller **eine** Fassung. Bei dir steckte das nur indirekt drin. Schreib es in einer Klausur ruhig hin.\n- **C:** Die Musterlösung würde nach einem Fall suchen, in dem eine Auskunft einen Verdacht auf Aufrüstung auslöste und die Staaten ihm gemeinsam nachgingen. Dein Vorschlag mit den französischen Regierungsakten ist ein gleichwertiger anderer Weg.\n- **D:** Die Musterlösung wählt ebenfalls die Schulreparaturen. Auch die Zinssenkung wäre gut begründbar, wenn man die früheren Aufträge stärker gewichtet.\n\nAls Nächstes käme **„Handelsschaffung und Handelsumlenkung unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Handelsschaffung und Handelsumlenkung unterscheiden\n\nDahinter steht die Frage: Wenn ein Land der EU beitritt und dann mehr bei Mitgliedern kauft, ist das für das Land immer ein Gewinn?\n\nWas du früher dazu bearbeitet hast, sehe ich hier nicht. **Was hast du zu diesem Ziel schon gelöst?** Du kannst auch direkt mit dieser neuen Aufgabe zeigen, was du kannst:\n\nDas Modellland Norda tritt der EU bei. Bisher galt für alle Einfuhren ein Zoll von 8 € je Stück. Danach gilt er nur noch für Drittländer. Die Tabelle zeigt die Herstellungskosten je Stück einschließlich Transport, also den Preis ohne Zoll.\n\n| Ware | Norda | EU-Land | Drittland |\n|---|---|---|---|\n| Helm | 35 € | 29 € | 32 € |\n| Toaster | 30 € | 24 € | 19 € |\n| Koffer | 60 € | 50 € | 39 € |\n\n**a)** Von wem kauft Norda jede Ware vor und nach dem Beitritt? Liegt Handelsschaffung, Handelsumlenkung oder keines von beiden vor? Begründe kurz.\n\n**b)** Norda kauft vor und nach dem Beitritt 2 000 Toaster im Jahr. Was bedeutet der Beitritt bei den Toastern für die Käufer, für den Staat und für Norda insgesamt?\n\n**c)** Welche Folgen haben die Änderungen für das EU-Land und für das Drittland?\n\nWenn dir das Thema noch neu oder unsicher ist, sag einfach Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vor und nach dem Beitritt** (Norda nimmt jeweils das billigste Angebot, inklusive Zoll)\n\n| Ware | vorher: Norda / EU / Drittland | nachher: Norda / EU / Drittland | Ergebnis |\n|---|---|---|---|\n| Helm | **35** / 37 / 40 | 35 / **29** / 40 | Norda → EU: Handelsschaffung |\n| Toaster | 30 / 32 / **27** | 30 / **24** / 27 | Drittland → EU: Handelsumlenkung |\n| Koffer | 60 / 58 / **47** | 60 / 50 / **47** | Drittland → Drittland: keines von beiden |\n\n- **Helm:** Die teurere eigene Herstellung (35 €) wird durch den billigeren Import aus der EU (29 €) ersetzt. Es entsteht neuer Handel.\n- **Toaster:** Der günstigste Hersteller (Drittland, 19 €) wird durch einen teureren (EU, 24 €) verdrängt, nur weil auf EU-Waren kein Zoll mehr liegt.\n- **Koffer:** Das Drittland bleibt auch mit Zoll am billigsten.\n\n**b) Toaster, 2 000 Stück**\n- Käufer: Der Preis sinkt von 27 € auf 24 €, also 3 € · 2 000 = **6 000 € Gewinn**.\n- Staat: Die Zolleinnahmen fallen weg, also 8 € · 2 000 = **16 000 € Verlust**.\n- Norda insgesamt: 6 000 € − 16 000 € = **10 000 € Verlust**.\n\nProbe: Ohne Zoll gerechnet bezahlt Norda jetzt 24 € statt 19 € ans Ausland, also 5 € · 2 000 = 10 000 € mehr. Das passt.\n\nMehr bei Mitgliedern zu kaufen ist also nicht automatisch ein Gewinn.\n\n**c) EU-Land und Drittland**\n- EU-Land: Es bekommt neue Aufträge bei Helmen und Toastern. Das bedeutet mehr Produktion und Export und vermutlich mehr Beschäftigung.\n- Drittland: Es verliert den Toasterabsatz in Norda (2 000 Stück), obwohl es am billigsten produziert. Bei den Koffern ändert sich nichts, und Helme hat es vorher auch nicht nach Norda geliefert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **„Handelsschaffung und Handelsumlenkung unterscheiden“ beherrschst du aus meiner Sicht, und das ist gespeichert.**\n\n- **a)** Du hast die Lieferanten über die Preise mit Zoll bestimmt und die Art des Effekts über die Herstellungskosten begründet. Auch den Fall ohne Wechsel (Koffer) hast du richtig erkannt.\n- **b)** Die 10 000 € Verlust stimmen. Deine Probe über die Herstellungskosten zeigt gut, warum der sinkende Preis allein täuscht.\n- **c)** Die Folgen für das EU-Land und das Drittland sind stimmig.\n\nEine Ergänzung zu c): Auch in Norda selbst gibt es Verlierer. Die Helmhersteller verlieren ihre Aufträge, während die Helmkäufer 6 € je Stück sparen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Folgen einer EU-Erweiterung analysieren“.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein erreichtes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest und dieser Zugang abgelaufen ist (er gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "594bf608-182e-5b9c-b982-e12367415692",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "167bfd78-9202-5599-9325-66d7a1579185",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen einer EU-Erweiterung analysieren\n\nDie Frage dahinter: Wenn ein Land mit niedrigen Löhnen der EU beitritt, wandert dann nur Arbeit von einer Seite zur anderen, oder können beide Seiten gewinnen und verlieren?\n\n**Unser Fall (Modelldaten):** Tarsia ist neu in der EU. Die Zölle zwischen Tarsia und den alten Mitgliedstaaten fallen in beide Richtungen weg.\n\n| Pro Arbeitsstunde | Tarsia | alte Mitgliedstaaten |\n|---|---|---|\n| Lohn | 5 € | 20 € |\n| Kabelsätze für Autos je Person (viel Handarbeit) | 1 | 2 |\n\nTarsias Stuhlfabriken haben dagegen alte Maschinen und brauchen sehr viele Arbeitsstunden je Stuhl. Alle übrigen Kosten je Stück sind gleich.\n\n**Deine erste Vermutung:** Was passiert nach dem Beitritt mit den Arbeitsplätzen bei Kabelsätzen und bei Stühlen, jeweils in Tarsia und in den alten Mitgliedstaaten? Begründe kurz, warum.\n\nDu darfst ruhig raten. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Kabelsätze nach Tarsia wandern, weil eine Arbeitsstunde dort pro Stück 5 € kostet und in den alten Staaten 10 € (20 € : 2), also gibt es in Tarsia mehr und in den alten Staaten weniger Jobs. Bei den Stühlen ist es wahrscheinlich umgekehrt: Tarsias alte Fabriken verlieren gegen die Konkurrenz aus den alten Staaten Arbeitsplätze, und dort kommen welche dazu, sodass beide Seiten gewinnen und verlieren.",
+   "coach": [
+    "**Sehr gut, das trägt.** Du hast die Lohnkosten je Stück richtig verglichen (5 € gegen 10 €) und erkannt, dass beide Seiten Stellen gewinnen und verlieren. Zwei Ergänzungen:\n\n- Beim Stuhl zählt nicht der Stundenlohn allein: Braucht Tarsia sehr viele Stunden je Stück, ist der Vorteil des niedrigen Lohns weg.\n- Dass sich die Kabelsätze verlagern, setzt voraus, dass der Zoll den Kostenvorteil bisher aufgehoben hat.\n\nAußer Waren können nach einem Beitritt auch **Kapital und Menschen** über die Grenzen, und der **Wettbewerb** verändert sich. Das probierst du jetzt an einem neuen Fall aus. Wenn du dazu vorher eine Erklärung möchtest, sag Bescheid.\n\n### Käse, Motoren und Krankenhäuser\n\nDas Modellland Sorelia ist vor fünf Jahren der EU beigetreten. Alle Angaben sind Modelldaten.\n\n- **Käse:** Der Zoll auf Käse ist weggefallen. Vor dem Beitritt verkauften in Sorelia 40 heimische Käsereien. Ausländische Käsereien gab es dort wegen des hohen Zolls nicht. Heute verkaufen 25 heimische und 35 Käsereien aus anderen EU-Ländern.\n- **Motoren:** Eine Firma aus einem alten Mitgliedstaat hat in Sorelia ein Werk für kleine Elektromotoren gebaut. Sie verlagert einen Teil ihrer Motorenfertigung aus dem alten Mitgliedstaat nach Sorelia und bestellt die Maschinen für das Werk in alten Mitgliedstaaten.\n- **Krankenhäuser:** Pflegekräfte aus Sorelia dürfen in allen EU-Ländern arbeiten. In den alten Mitgliedstaaten verdienen sie mehr als doppelt so viel.\n\nSo haben sich die Stellen in drei Branchen durch den Beitritt verändert:\n\n| Branche | Sorelia | alte Mitgliedstaaten |\n|---|---|---|\n| Käse | −600 | +350 |\n| Motoren | +900 | −500 |\n| Maschinen für das neue Werk | 0 | +200 |\n\n**a)** Ordne Käse, Motorenwerk und Pflegekräften je eine Freiheit des Binnenmarkts zu. Erkläre dann am Motorenwerk, warum in Sorelia Stellen entstehen und in den alten Mitgliedstaaten Stellen sowohl wegfallen als auch entstehen.\n\n**b)** Berechne für beide Seiten, wie sich die Zahl der Stellen in den drei Branchen zusammen ändert. Erkläre, warum das Ergebnis für eine entlassene Käserin in Sorelia trotzdem keine gute Nachricht sein muss.\n\n**c)** Eine Zeitung schreibt: „Von 40 Käsereien sind nur 25 übrig. Also gibt es beim Käse in Sorelia weniger Wettbewerb.“ Finde den Denkfehler. Nenne auch einen Fall, in dem die Sorge der Zeitung später berechtigt wäre.\n\n**d)** Jetzt rückwärts: Die Krankenhäuser in Sorelia brauchen genauso viele Pflegekräfte wie früher. Trotzdem haben sie deren Löhne stark erhöht. Gib dafür eine plausible Erklärung in zwei Schritten. Nenne außerdem eine mögliche Folge für die alten Mitgliedstaaten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Käse: freier Warenverkehr\n- Motorenwerk: freier Kapitalverkehr (auch Niederlassungsfreiheit, weil die Firma dort ein Werk gründet)\n- Pflegekräfte: Arbeitnehmerfreizügigkeit (freier Personenverkehr)\n\nBeim Motorenwerk vermute ich, dass die Löhne in Sorelia niedriger sind. Die Firma legt dort Kapital an und verlagert einen Teil der Fertigung, weil sie so billiger produziert. Deshalb entstehen in Sorelia Stellen (+900), und in den alten Staaten fallen in der Motorenfertigung welche weg (−500). Gleichzeitig braucht das neue Werk Maschinen, die in den alten Staaten bestellt werden, also entstehen dort auch Stellen (+200).\n\n**b)**\n- Sorelia: −600 + 900 + 0 = **+300**\n- Alte Staaten: +350 − 500 + 200 = **+50**\n\nProbe: Käse zusammen −250, Motoren +400, Maschinen +200, also +350 insgesamt. Das passt zu 300 + 50.\n\nUnter dem Strich gewinnen beide Seiten Stellen, aber das sind nur Summen. Die entlassene Käserin bekommt nicht automatisch eine Stelle im Motorenwerk: Vielleicht braucht man dort eine andere Ausbildung, das Werk liegt in einer anderen Region, oder der Lohn ist schlechter. Dann ist sie trotz des Plus erst mal arbeitslos.\n\n**c)** Der Denkfehler ist, dass die Zeitung nur die heimischen Käsereien zählt. Für den Wettbewerb zählen alle, die in Sorelia verkaufen: früher 40, heute 25 + 35 = **60**. Es gibt also eher mehr Wettbewerb.\n\nBerechtigt wäre die Sorge, wenn später einige große ausländische Firmen die anderen verdrängen oder aufkaufen, sodass nur noch sehr wenige Anbieter übrig sind. Die könnten dann die Preise erhöhen.\n\n**d)**\n1. Weil Pflegekräfte in den alten Staaten mehr als doppelt so viel verdienen und dort jetzt arbeiten dürfen, wandern viele ab (oder drohen damit).\n2. Dadurch wird das Angebot an Pflegekräften in Sorelia knapp, während der Bedarf gleich bleibt. Um Leute zu halten und freie Stellen zu besetzen, müssen die Krankenhäuser mehr zahlen.\n\nEine Folge für die alten Staaten: Offene Pflegestellen können leichter besetzt werden. Dafür könnten die Löhne dort langsamer steigen, als sie es ohne die Zuwanderung getan hätten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. „Folgen einer EU-Erweiterung analysieren“ hast du gemeistert, und das ist gespeichert.**\n\n- **a)** Alle drei Freiheiten stimmen, und beim Werk hast du erklärt, warum in den alten Staaten Stellen wegfallen und zugleich neue entstehen.\n- **b)** +300 und +50 sind richtig, samt Probe. Du trennst sauber zwischen der Summe und dem Schicksal einer einzelnen Person.\n- **c)** Genau: Es zählen alle 60 Anbieter, nicht nur die heimischen. Die Zahl allein sagt aber noch nicht, wie scharf der Wettbewerb ist. Wichtig ist auch, ob Käufer ausweichen und neue Anbieter leicht in den Markt kommen können.\n- **d)** Die Kette aus Abwanderung, Knappheit und höheren Löhnen sitzt, ebenso die Folge für die alten Staaten.\n\nEin Tipp für später: Beschreibe den Wettbewerb ausdrücklich auch für die **alten** Mitgliedstaaten, dort geraten zum Beispiel die Hersteller unter Druck, deren Produktion nun in Sorelia billiger ist.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Kaldia tritt der EU bei“** (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab. Wollen wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "167bfd78-9202-5599-9325-66d7a1579185",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "167bfd78-9202-5599-9325-66d7a1579185",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kaldia tritt der EU bei\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du arbeitest allein und gibst alle Teile (A–D) **einmal vollständig** ab. Vorher prüfe ich nichts und gebe keine Hinweise.\n\n---\n\nDas Modellland Kaldia tritt der EU bei. Alle Angaben sind erfundene Modelldaten. Gleichartige Waren aus verschiedenen Ländern sind gleich gut. Die Herstellungskosten enthalten den Transport, sind zugleich der Preis ohne Zoll und ändern sich durch den Beitritt nicht.\n\n### Material 1: Drei Waren\n\nVor dem Beitritt verlangte Kaldia auf diese drei Waren 10 % Zoll auf den Preis ohne Zoll, gleich aus welchem Land sie kamen. Nach dem Beitritt sind Waren aus der EU zollfrei. Für Drittländer gilt dann der gemeinsame Außenzoll der EU von 20 %.\n\n| Herstellungskosten je Stück in Euro | Kaldia | EU-Land | Drittland |\n|---|---|---|---|\n| Backofen | 330 | 310 | 320 |\n| Solarmodul | 150 | 108 | 100 |\n| Kopfhörer | 90 | 75 | 50 |\n\n### Material 2: Fahrradrahmen\n\nKaldias Fahrradfirmen kaufen jedes Jahr 20 000 Rahmen, vor und nach dem Beitritt gleich viele. In Kaldia selbst stellt niemand Rahmen her. Vorher kamen alle aus einem Drittland, und Kaldias Staat bekam 8 Euro Zoll je Rahmen. Jetzt kommen alle zollfrei aus einem EU-Land. Die Firmen zahlen je Rahmen 3 Euro weniger als vorher. Ein Verband schreibt: „Die Käufer zahlen weniger. Also stellt das EU-Land die Rahmen günstiger her als das Drittland, und ganz Kaldia steht besser da.“\n\n### Material 3: Schuhe und Pumpen\n\nVor dem Beitritt galt in beide Richtungen ein Zoll von 10 Euro je Paar Schuhe oder je Pumpe. Er fällt jetzt weg. Alle übrigen Stückkosten außer den Lohnkosten sind überall gleich. Auf beiden Seiten bestellen Käufer dieselbe Menge wie bisher beim günstigsten Anbieter. Die Betriebe produzieren so viel, wie bestellt wird. Arbeitszeit und Stückzahl je Arbeitsstunde bleiben für jede beschäftigte Person gleich.\n\n| | Kaldia | alte Mitgliedstaaten |\n|---|---|---|\n| Kosten einer Arbeitsstunde | 6 Euro | 24 Euro |\n| Schuhe je Arbeitsstunde | 1 Paar | 2 Paar |\n| Pumpen je Arbeitsstunde | 1 | 6 |\n\nEine Zeitung in einem alten Mitgliedstaat schreibt: „Eine Arbeitsstunde kostet in Kaldia nur ein Viertel. Bald wird alles dort hergestellt, und bei uns fallen nur Stellen weg.“\n\n### Material 4: Elektrikerinnen und Elektriker\n\nDer Beitrittsvertrag könnte eine Übergangsfrist enthalten. Dann dürften Beschäftigte aus Kaldia fünf Jahre lang nur mit besonderer Genehmigung in den alten Mitgliedstaaten arbeiten. Eine erfundene Studie schätzt für diese fünf Jahre:\n\n| | ohne Frist | mit Frist |\n|---|---|---|\n| Elektriker, die von Kaldia in alte Mitgliedstaaten gehen | 6 000 von 40 000 | 500 von 40 000 |\n| Lohnanstieg für Elektriker in Kaldia | 25 % | 8 % |\n| Lohnanstieg für Elektriker in alten Mitgliedstaaten | 6 % | 10 % |\n\nEin Elektriker verdient in Kaldia 1 200 Euro im Monat, in den alten Mitgliedstaaten 3 600 Euro. Dort sind 10 000 Stellen für Elektriker unbesetzt. Kaldia will in diesen Jahren sein Stromnetz ausbauen.\n\n---\n\n### Aufgaben\n\n**A.** Bestimme für jede der drei Waren aus Material 1, von wem Kaldia vor und nach dem Beitritt kauft. Entscheide jeweils, ob Handelsschaffung, Handelsumlenkung oder keines von beiden vorliegt, und begründe es. Gib außerdem für jede Ware an, um wie viel Euro sich der Preis für die Käufer ändert.\n\n**B.** Beurteile die Aussage des Verbands in Material 2. Erschließe dazu aus den Angaben, welches der beiden Länder die Rahmen günstiger herstellt und um wie viel Euro je Stück. Erkläre, ob Kaldia als Ganzes, also Käufer und Staat zusammen, gewinnt oder verliert. Berechne außerdem diesen Betrag für ein Jahr und nenne eine Folge für das Drittland.\n\n**C.** Beurteile die Aussage der Zeitung in Material 3. Berechne für beide Waren die Lohnkosten je Stück auf beiden Seiten. Begründe, wo die Käufer auf beiden Seiten vor und nach dem Wegfall des Zolls bestellen. Erkläre mit den Modellannahmen, wie sich dadurch die Zahl der Stellen in beiden Branchen auf beiden Seiten ändert. Welche heimischen Hersteller geraten jeweils stärker unter Wettbewerbsdruck und warum? Nenne außerdem eine Folge für die Käufer und gib an, wo sie eintritt.\n\n**D.** Beurteile, ob der Beitrittsvertrag die Übergangsfrist aus Material 4 enthalten soll. Erkläre zuerst je eine Folge, die ohne Frist in Kaldia und in den alten Mitgliedstaaten voraussichtlich eintritt. Stütze jede auf eine Angabe aus dem Material und nenne ihren Grund. Wäge dann einen Grund für und einen Grund gegen die Frist gegeneinander ab und entscheide dich. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Vor dem Beitritt kommen auf Einfuhren 10 % Zoll, danach ist die EU zollfrei und auf Drittlandwaren liegen 20 %. Gekauft wird beim günstigsten Anbieter.\n\n| Ware | vorher: Kaldia / EU / Drittland | nachher: Kaldia / EU / Drittland |\n|---|---|---|\n| Backofen | **330** / 341 / 352 | 330 / **310** / 384 |\n| Solarmodul | 150 / 118,80 / **110** | 150 / **108** / 120 |\n| Kopfhörer | 90 / 82,50 / **55** | 90 / 75 / **60** |\n\n- **Backofen:** vorher aus Kaldia, nachher aus dem EU-Land. Das ist **Handelsschaffung**, weil die teurere eigene Herstellung (330) durch günstigere Einfuhr (310) ersetzt wird. Der Preis sinkt um **20 €**.\n- **Solarmodul:** vorher aus dem Drittland, nachher aus dem EU-Land. Das ist **Handelsumlenkung**, weil vom günstigeren Hersteller (100) zum teureren (108) gewechselt wird, nur wegen der Zölle. Der Preis sinkt um **2 €**.\n- **Kopfhörer:** vorher und nachher aus dem Drittland, also **keines von beiden**. Der Preis steigt um **5 €** (55 auf 60) wegen des höheren Außenzolls.\n\n**B.** Mit D als Herstellungskosten im Drittland gilt:\n- Preis vorher: D + 8\n- Preis nachher (EU): D + 8 − 3 = D + 5\n\nDas **Drittland stellt also um 5 € je Rahmen günstiger her**. Der erste Schluss des Verbands ist falsch: Die Käufer zahlen nur weniger, weil der Zoll wegfällt.\n\n- Käufer: 20 000 · 3 € = +60 000 €\n- Staat: 20 000 · 8 € = −160 000 € Zolleinnahmen\n- Zusammen: **−100 000 € pro Jahr** (Probe: 20 000 · 5 € = 100 000 €)\n\nKaldia als Ganzes verliert also, auch wenn die Käufer gewinnen. Das ist Handelsumlenkung. Das Drittland verliert den Absatz von 20 000 Rahmen im Jahr, dort sind deshalb Stellen in der Rahmenherstellung gefährdet.\n\n**C.** Lohnkosten je Stück:\n- Schuhe: Kaldia 6 : 1 = **6 €**, alte Staaten 24 : 2 = **12 €**\n- Pumpen: Kaldia 6 : 1 = **6 €**, alte Staaten 24 : 6 = **4 €**\n\nDie übrigen Kosten sind gleich, deshalb vergleiche ich nur die Lohnkosten.\n\n| | Käufer in Kaldia | Käufer in alten Staaten |\n|---|---|---|\n| Schuhe vorher | Kaldia (6 gegen 12 + 10 = 22) | eigene (12 gegen 6 + 10 = 16) |\n| Schuhe nachher | Kaldia (6 gegen 12) | **Kaldia** (6 gegen 12) |\n| Pumpen vorher | Kaldia (6 gegen 4 + 10 = 14) | eigene (4 gegen 6 + 10 = 16) |\n| Pumpen nachher | **alte Staaten** (4 gegen 6) | eigene (4 gegen 6) |\n\n- **Schuhe:** Kaldia produziert mehr und bekommt Stellen, die alten Staaten verlieren welche.\n- **Pumpen:** Die alten Staaten bekommen Stellen, Kaldia verliert welche.\n\nDas liegt daran, dass die Betriebe so viel herstellen wie bestellt wird und jede Person gleich viel schafft. Mehr Bestellungen bedeuten also mehr Beschäftigte.\n\nDie Zeitung hat damit unrecht: Der Stundenlohn allein reicht nicht, man muss auch die Stückzahl je Stunde beachten. Bei Pumpen ist Kaldia trotz niedrigem Lohn teurer, und in den alten Staaten entstehen dort auch Stellen. Ob unter dem Strich mehr Stellen entstehen oder wegfallen, kann man ohne die Bestellmengen nicht sagen.\n\nStärker unter Druck geraten die **Schuhhersteller in den alten Staaten** (12 gegen 6 €) und die **Pumpenhersteller in Kaldia** (6 gegen 4 €), weil der Zoll sie nicht mehr schützt.\n\nFolge für die Käufer, wenn die Kostenvorteile im Preis ankommen: In den alten Staaten werden Schuhe um 6 € je Paar billiger, in Kaldia Pumpen um 2 € je Stück.\n\n**D.** Folgen ohne Frist:\n- **Kaldia:** 6 000 von 40 000 Elektrikern (15 %) gehen, weil sie drüben das Dreifache verdienen (3 600 statt 1 200 €). Dadurch werden Fachkräfte knapp und die Löhne steigen um 25 % (auf 1 500 €).\n- **Alte Staaten:** Die Löhne steigen nur um 6 % statt 10 %, weil mehr Elektriker kommen und von den 10 000 offenen Stellen mehr besetzt werden können (bis zu 6 000 statt 500). Die Knappheit ist also geringer.\n\nAbwägung:\n- **Für die Frist:** Kaldia behält 5 500 Elektriker mehr, die es für den Ausbau des Stromnetzes braucht. Auch die Lohnkosten dafür steigen weniger.\n- **Gegen die Frist:** Die Elektriker aus Kaldia können fünf Jahre lang kaum die viel besser bezahlten Stellen annehmen, und in den alten Staaten bleiben etwa 9 500 statt 4 000 Stellen offen.\n\n**Entscheidung: keine Übergangsfrist.** Die Frist schränkt die Freizügigkeit stark ein, und der Nutzen auf der anderen Seite ist groß: höhere Einkommen für die Abwandernden und deutlich weniger offene Stellen. 85 % der Elektriker bleiben in Kaldia, und der höhere Lohn kann helfen, sie zu halten und mehr Leute auszubilden. Kaldia sollte deshalb gleichzeitig die Ausbildung ausbauen.\n\n**Einwand dagegen:** Ausbildung dauert mehrere Jahre. Gerade während des Netzausbaus könnten die 6 000 fehlen, dann verzögert er sich oder wird teurer, und darunter leiden auch Haushalte und Betriebe in Kaldia.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Kaldia tritt der EU bei“ ist damit gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Drei Waren | 3 / 3 | Alle Lieferanten und Fälle stimmen. Du begründest mit den Herstellungskosten und nennst alle drei Preisänderungen. |\n| **B** Fahrradrahmen | 3 / 3 | Du erschließt sauber, dass das Drittland 5 € günstiger herstellt, und berechnest den Verlust von 100 000 € im Jahr samt Folge für das Drittland. |\n| **C** Schuhe und Pumpen | 3 / 3 | Lohnstückkosten, Bestellungen vor und nach dem Zollwegfall, Stellen, Wettbewerbsdruck und Käuferfolgen sind vollständig. Gut, dass du beim Gesamtsaldo der Stellen offenlässt, was ohne Bestellmengen nicht bestimmbar ist. |\n| **D** Übergangsfrist | 3 / 3 | Zwei begründete Folgen, eine echte Abwägung, eine klare Entscheidung und ein passender Einwand. |\n\n**Zur Musterlösung:** Bei A bis C kommt sie zu denselben Ergebnissen. Bei D lässt sie beide Urteile gelten. Als Beispiel für die Frist führt sie an, dass vom Stromnetz alle abhängen. Dein Nein zur Frist ist ebenso gut begründet.\n\n**Ein Feinschliff zu D, ohne Punktabzug:** Die „9 500 statt 4 000“ offenen Stellen setzen voraus, dass jeder Zuwanderer eine der freien Stellen besetzt und sich sonst nichts ändert. Schreib besser „höchstens 6 000 bzw. 500 Stellen könnten besetzt werden“.\n\nAls Nächstes käme **„Regionalförderung der EU beurteilen“**: Woran erkennt man, ob Fördergeld einer ärmeren Region wirklich beim Aufholen geholfen hat? Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77022e58-1729-54bf-894b-f3fea2714ba0",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 22.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "4cd99dd7-aa5d-5dae-9610-e83ec43a9f77",
+ "label": "when-new-technologies-replace-old-ones",
+ "title": "Neues verdrängt Altes",
+ "taskId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+ "contentSha256": "sha256:c656c7a60f3df3e6434eb8e2133c2a384a291a382d62de03006e6f239411877d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/manual/walk-manual-transcript-89.json",
+   "finalSha256": "sha256:18d8a05ae48e9822946187c7c7c67ee236a732763e159ec86db1ac5f52e0351b",
+   "sha256": "sha256:14086147150e3cd7d98d906df3f8b3e0516a94fe4d5a71a066bb6d5cc21aa45f",
+   "bytes": 353160,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 48,
+   "firstGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 47
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+     "completed": true,
+     "turn": 53,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 50,
+   "conversation": 9,
+   "stoppedAtGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 51,
+   "newLearningSession": true,
+   "resumedAtGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf3364edceda4ae5c596c2c8c3a45fedf5bd0cc3c7541485c0dad40b3484fe8a",
+    "rubricRevision": "sha256:49d137a863520d282bfc200a2c559bc7a68e97952087873748fe3f6c4ef026d5",
+    "fingerprint": "sha256:19c575096955919b30138085f195df1f3f79a4680de423a216396921fcba14f6",
+    "passedAt": "2026-12-28T22:31:27.179386Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 55,
+   "taskCoverage": 1,
+   "handedInTurn": 56,
+   "evaluatedInTurn": 56,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 56,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 56,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf3364edceda4ae5c596c2c8c3a45fedf5bd0cc3c7541485c0dad40b3484fe8a",
+    "rubricRevision": "sha256:49d137a863520d282bfc200a2c559bc7a68e97952087873748fe3f6c4ef026d5",
+    "fingerprint": "sha256:19c575096955919b30138085f195df1f3f79a4680de423a216396921fcba14f6",
+    "passedAt": "2026-12-28T22:31:27.179386Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "toTitle": "Investitionsalternativen statisch und dynamisch beurteilen",
+   "to": {
+    "block": "appraising-an-investment",
+    "unitId": "9189459d-e529-5920-b66d-74c9862d4ed4"
+   },
+   "turn": 57,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 47,
+   "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:29:18.513Z",
+   "endedAt": "2026-12-28T22:29:42.738Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:29:43.534Z",
+   "endedAt": "2026-12-28T22:31:43.539Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "93420275-6970-50ae-9396-739f9c2cf004": "Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen",
+  "7ce532b7-a93b-5032-a2ea-0f161fb92f25": "Falkental zwischen Auspuff und Akku",
+  "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d": "Investitionsalternativen statisch und dynamisch beurteilen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "15d18bd1-0ae1-58c8-89fd-623bebe12041": "Finanzierungsentscheidungen zielbezogen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5332,
+  "learnerUsd": 0.0979,
+  "totalUsd": 0.6311
+ },
+ "startedAt": "2026-12-28T22:29:18.513Z",
+ "finishedAt": "2026-12-28T22:31:43.539Z",
+ "transcript": [
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen\n\nDer Ökonom Joseph Schumpeter nannte es **schöpferische Zerstörung**: Eine Innovation schafft Neues und verdrängt dadurch Altes. **Strukturpolitik** heißt, dass der Staat gezielt beeinflusst, wie sich eine Region oder ein Wirtschaftszweig verändert.\n\n**Ein Fall (erfunden):** Im Erlental drucken Fabriken Kataloge. Immer mehr Händler zeigen ihre Waren aber nur noch im Internet, deshalb fallen bald 1 200 Stellen weg. Gleichzeitig wollen Betriebe für Versandkartons 900 Leute einstellen. Die Beschäftigten der Druckereien können Kartonmaschinen allerdings noch nicht bedienen.\n\nDas Land überlegt, den Druckereien jedes Jahr 10 000 Euro für jede bedrohte Stelle zu zahlen, die sie behalten.\n\n**Deine erste Einschätzung:** Erleichtert dieser Zuschuss den Übergang zu den neuen Arbeitsplätzen, oder hält er ihn auf? Warum?\n\nEin paar Sätze reichen. Wenn du es lieber erst erklärt haben möchtest oder an diesem Lernziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen\n\nDie Leitfrage dabei: **Erleichtert eine staatliche Hilfe den Übergang von alten zu neuen Arbeitsplätzen, oder hält sie ihn auf?**\n\n**Ein Beispiel:** Im erfundenen Erlental drucken Fabriken Kataloge. Immer mehr Händler zeigen ihre Waren nur noch im Internet, deshalb fallen dort 1 200 Stellen weg. Zugleich wollen Betriebe für Versandkartons 900 Leute einstellen. Die Beschäftigten der Druckereien können Kartonmaschinen aber noch nicht bedienen.\n\nDie Landesregierung überlegt, den Druckereien jedes Jahr Geld für jede bedrohte Stelle zu zahlen, die sie behalten.\n\n**Was meinst du: Hilft dieser Zuschuss dem Wandel im Erlental, oder bremst er ihn? Und warum?**\n\nEine erste Vermutung reicht. Wenn dir die Theorie der schöpferischen Zerstörung noch neu ist oder du dich nicht mehr sicher fühlst, erkläre ich sie dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Zuschuss bremst den Wandel eher: Er hält Stellen in den Druckereien künstlich am Leben, obwohl die Nachfrage nach Katalogen sinkt, und dann fehlen den Kartonbetrieben die Leute. Allerdings können die Beschäftigten die Kartonmaschinen noch nicht bedienen, deshalb wäre Geld für Umschulungen vielleicht sinnvoller.",
+   "coach": [
+    "Deine Vermutung trägt: Du hast den sinkenden Bedarf, das Festhalten der Arbeitskräfte und die Hürde beim Können miteinander verbunden. Eine Umschulung setzt genau dort an.\n\nDahinter steht Joseph Schumpeters Idee der **schöpferischen Zerstörung**: Eine Neuerung, hier die Warenpräsentation im Internet, schafft Neues und verdrängt dadurch Altes. Arbeitskräfte und Hallen werden frei, aber sie gelangen nicht von selbst zu den neuen Betrieben.\n\nProbier das jetzt selbst an einem neuen Fall aus:\n\n### Wenn niemand mehr Filme kauft\n\nIm erfundenen Silbertal stellt die Fabrik Lichtband Filme für Kameras her. Digitale Kameras brauchen keinen Film. Deshalb werden in den nächsten zwei Jahren 500 Stellen bei Lichtband überflüssig. Zwei Medizinbetriebe im selben Tal wollen wachsen und 350 Leute für die Herstellung von Wundpflastern einstellen. Dafür muss man dünne Schichten auf Folie auftragen. Genau das können die Beschäftigten von Lichtband schon. Den Medizinbetrieben fehlen aber Hallen. Die einzigen geeigneten Hallen im Tal gehören Lichtband.\n\nDrei Maßnahmen sind im Gespräch:\n\n- **Kurs:** Das Land bezahlt den Beschäftigten von Lichtband einen Kurs im Beschichten von Folien.\n- **Hallenhilfe:** Das Land kauft Lichtband einen Teil der Hallen ab, baut sie um und vermietet sie an die Medizinbetriebe. Kauf und Umbau kosten zusammen einmalig 8 000 000 Euro.\n- **Zuschuss:** Lichtband bekommt zwei Jahre lang 8 000 Euro im Jahr für jede bedrohte Stelle. Dafür muss die Fabrik alle Stellen und alle Hallen für die Filmproduktion behalten.\n\n**a)** Erkläre mit der Theorie der schöpferischen Zerstörung, was hier verdrängt wird und was neu entsteht. Nenne die Hürde, an der der Übergang hängt.\n\n**b)** Vergleiche den Kurs und die Hallenhilfe. Begründe, welche der beiden Maßnahmen den Übergang erleichtert und welche kaum etwas ändert.\n\n**c)** Der Chef von Lichtband sagt: „Mit dem Zuschuss bleiben alle 500 Stellen erhalten. Mehr kann man für den Wandel im Tal nicht tun.“ Berechne, was der Zuschuss insgesamt kostet. Erkläre den Denkfehler. Schlage dann zwei neue Bedingungen für den Zuschuss vor und erkläre, wie sie den Übergang erleichtern könnten.\n\n**d)** Das Geld reicht nur für die Hallenhilfe oder für den Zuschuss. Stelle den stärksten Grund für jede Seite gegenüber und entscheide dich. Sag, was dein Urteil ändern würde.\n\nSchreib deine Lösung in deinen eigenen Worten, Stichpunkte mit Begründung reichen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen**\n\nDu beurteilst dabei, ob eine staatliche Maßnahme den Übergang von alten zu neuen Arbeitsplätzen **erleichtert oder aufhält**. Ein erfundener Fall zum Einstieg:\n\n> Im Erlental drucken Fabriken Kataloge. Immer mehr Händler zeigen ihre Waren aber nur noch im Internet, deshalb fallen bald **1.200 Stellen** weg. Zugleich wollen Betriebe für Versandkartons **900 Leute** einstellen. Die Beschäftigten der Druckereien können Kartonmaschinen aber noch nicht bedienen.\n>\n> Das Land überlegt zwei Maßnahmen:\n> - **Zuschuss:** Die Druckereien bekommen jedes Jahr Geld für jede bedrohte Stelle, die sie behalten.\n> - **Weiterbildung:** Das Land bezahlt den Beschäftigten einen Kurs an den Kartonmaschinen.\n\n**Was meinst du: Welche Maßnahme erleichtert den Übergang, welche hält ihn eher auf, und warum?**\n\nEine erste Vermutung reicht. Wenn dir „schöpferische Zerstörung“ noch nichts sagt, erkläre ich sie dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Weiterbildung erleichtert den Übergang, weil die Leute aus den Druckereien danach die neuen Stellen beim Kartonhersteller besetzen können. Der Zuschuss hält ihn eher auf, weil er Arbeitsplätze festhält, deren Produkt immer weniger gebraucht wird, und die Beschäftigten dann keinen Anreiz haben zu wechseln.",
+   "coach": [
+    "**Gut vermutet, und richtig begründet.** Die Weiterbildung setzt an der Hürde an: Den Beschäftigten fehlt das **Können** für die neuen Stellen. Der Zuschuss hält Menschen in einer Arbeit, die immer weniger nachgefragt wird. Zwei Dinge gehören dazu: Der Kurs hilft nur, wenn die Kartonbetriebe die Leute auch einstellen. Und selbst dann bleiben 300 ohne neue Stelle.\n\nDahinter steht Joseph Schumpeters Idee der **schöpferischen Zerstörung**: Eine Innovation schafft Neues und verdrängt dadurch Altes.\n\nProbier das jetzt selbst an einem neuen Fall aus:\n\n### Wenn niemand mehr Filme kauft\n\nIm erfundenen Silbertal stellt die Fabrik Lichtband Filme für Kameras her. Digitale Kameras brauchen keinen Film. Deshalb werden in den nächsten zwei Jahren 500 Stellen bei Lichtband überflüssig. Zwei Medizinbetriebe im selben Tal wollen wachsen und 350 Leute für die Herstellung von Wundpflastern einstellen. Dafür muss man dünne Schichten auf Folie auftragen. Genau das können die Beschäftigten von Lichtband schon. Den Medizinbetrieben fehlen aber Hallen. Die einzigen geeigneten Hallen im Tal gehören Lichtband.\n\nDrei Maßnahmen sind im Gespräch:\n\n- **Kurs:** Das Land bezahlt den Beschäftigten von Lichtband einen Kurs im Beschichten von Folien.\n- **Hallenhilfe:** Das Land kauft Lichtband einen Teil der Hallen ab, baut sie um und vermietet sie an die Medizinbetriebe. Kauf und Umbau kosten zusammen einmalig 8.000.000 Euro.\n- **Zuschuss:** Lichtband bekommt zwei Jahre lang 8.000 Euro im Jahr für jede bedrohte Stelle. Dafür muss die Fabrik alle Stellen und alle Hallen für die Filmproduktion behalten.\n\n**a)** Erkläre mit der Theorie der schöpferischen Zerstörung, was hier verdrängt wird und was neu entsteht. Nenne die Hürde, an der der Übergang hängt.\n\n**b)** Vergleiche den Kurs und die Hallenhilfe. Begründe, welche der beiden Maßnahmen den Übergang erleichtert und welche kaum etwas ändert.\n\n**c)** Der Chef von Lichtband sagt: „Mit dem Zuschuss bleiben alle 500 Stellen erhalten. Mehr kann man für den Wandel im Tal nicht tun.“ Berechne, was der Zuschuss insgesamt kostet. Erkläre den Denkfehler. Schlage dann zwei neue Bedingungen für den Zuschuss vor und erkläre, wie sie den Übergang erleichtern könnten.\n\n**d)** Das Geld reicht nur für die Hallenhilfe oder für den Zuschuss. Stelle den stärksten Grund für jede Seite gegenüber und entscheide dich. Sag, was dein Urteil ändern würde.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schöpferische Zerstörung**\n- Verdrängt wird die Filmproduktion für Kameras, weil die Innovation Digitalkamera keinen Film braucht. Damit fallen 500 Stellen bei Lichtband weg.\n- Neu entstehen bzw. wachsen kann im Tal die Herstellung von Wundpflastern mit 350 Stellen. Sie wird nicht durch die Digitalkamera geschaffen, kann aber Arbeitskräfte und Hallen übernehmen, die beim Alten frei werden.\n- Die Hürde sind die fehlenden Hallen. Das Können ist schon da.\n\n**b) Kurs oder Hallenhilfe**\n- Der Kurs ändert kaum etwas, weil die Beschäftigten das Beschichten schon können. Er löst ein Problem, das es hier nicht gibt.\n- Die Hallenhilfe erleichtert den Übergang: Erst mit den Hallen können die Medizinbetriebe wachsen und die 350 Leute einstellen. Voraussetzung ist, dass sie das dann auch wirklich tun. Mindestens 150 Stellen fehlen trotzdem (500 − 350).\n\n**c) Zuschuss**\n- Kosten: 500 Stellen × 8.000 € = 4.000.000 € pro Jahr, mal 2 Jahre = **8.000.000 €**. Das ist genauso viel wie die Hallenhilfe.\n- Denkfehler: Der Chef setzt „Stellen erhalten“ mit „Wandel schaffen“ gleich. Die Nachfrage nach Film kommt durch das Geld nicht zurück. Nach zwei Jahren sind die Stellen wahrscheinlich trotzdem bedroht. Bis dahin sind Leute und Hallen gebunden, die die Medizinbetriebe brauchen.\n- Neue Bedingung 1: Lichtband muss nicht mehr gebrauchte Hallen an die Medizinbetriebe verkaufen oder vermieten. Dann fällt die Hürde schrittweise weg. Allerdings müsste dann vielleicht noch jemand den Umbau bezahlen.\n- Neue Bedingung 2: Den Zuschuss gibt es nur noch für Beschäftigte, bis sie wechseln, und Lichtband muss sie dann gehen lassen. Die Pflicht, alle Stellen zu halten, entfällt. So wird die Zeit bis zum Einzug überbrückt, ohne die Leute festzuhalten.\n\n**d) Urteil**\n- Stärkster Grund für den Zuschuss: Er sichert sofort für zwei Jahre alle 500 Einkommen, auch die der 150, für die es bei den Medizinbetrieben keine Stelle gibt.\n- Stärkster Grund für die Hallenhilfe: Sie schafft die Voraussetzung für 350 Stellen, die auch nach den zwei Jahren eine Zukunft haben.\n- Ich entscheide mich für die **Hallenhilfe**, weil sie bei gleichen Kosten dauerhaft wirkt und der Zuschuss das Problem nur verschiebt. Für die übrigen 150 bräuchte es aber noch eine andere Lösung.\n- Mein Urteil würde sich ändern, wenn die Medizinbetriebe nicht verbindlich einstellen wollen oder der Umbau viel länger als zwei Jahre dauert. Dann könnte ein befristeter Zuschuss mit meinen neuen Bedingungen besser sein, um die Zeit zu überbrücken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Ziel „Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen“ ist gemeistert und gespeichert.** Das war eine starke Lösung:\n\n- **a)** Du hast Verdrängtes, Neues und die Hürde richtig bestimmt. Besonders gut: Die Digitalkamera schafft die Pflasterproduktion nicht selbst, diese kann aber freie Leute und Hallen übernehmen.\n- **b)** Du prüfst jede Maßnahme an der tatsächlichen Hürde: Ein Kurs hilft nicht, wenn das Können schon da ist.\n- **c)** Die 8.000.000 € stimmen, der Denkfehler ist klar erklärt, und beide Bedingungen machen Hallen oder Menschen für den Wechsel frei. Du hast auch selbst gesehen, dass der Umbau noch bezahlt werden müsste.\n- **d)** Du wägst sichere Einkommen für zwei Jahre gegen dauerhafte Stellen ab, benennst die Lücke von 150 Stellen und sagst, wann dein Urteil kippen würde.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Danach würde die Prüfungsaufgabe **„Falkental zwischen Auspuff und Akku“** folgen, die diese Einheit abschließt.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zu deiner Lösung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7ce532b7-a93b-5032-a2ea-0f161fb92f25"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **1 fällige Lernkarte** zu „Neues verdrängt Altes“ ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach **„weiter“**, dann geht es mit der Prüfungsaufgabe **„Falkental zwischen Auspuff und Akku“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "4cd99dd7-aa5d-5dae-9610-e83ec43a9f77",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Falkental zwischen Auspuff und Akku**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D zusammen** ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\n*Alle Orte und Zahlen sind erfundene Modelldaten.*\n\n### Material 1: Die Lage im Falkental\n\nZulieferer im Falkental fertigen Auspuffanlagen für Autos mit Verbrennungsmotor. Immer mehr Menschen kaufen Elektroautos, weil sie im Betrieb günstiger sind. Elektroautos haben keinen Auspuff. Die Zulieferer haben heute 8.000 Stellen. Ohne Hilfe sind es in vier Jahren noch 5.000. Die meisten dieser Stellenverluste fallen in die ersten zwei Jahre. Wer eine Stelle hat, die ohne Hilfe wegfallen würde, gilt hier als „betroffen“. Zugleich wollen Elektronikbetriebe im Tal in den vier Jahren 1.800 neue Stellen schaffen. Sie bauen Teile, die im Elektroauto den Strom steuern. Dafür suchen sie Leute mit Kenntnissen in Elektrotechnik. Fast alle Betroffenen haben bisher nur Metall bearbeitet. Viele Beschäftigte der Zulieferer kaufen im Tal ein. Einige Läden haben nur wenig Geld für Monate mit niedrigen Einnahmen zurückgelegt.\n\n### Material 2: Zwei Maßnahmen\n\nDie Landesregierung kann nur eine Maßnahme bezahlen. Jede kostet insgesamt 60 Millionen Euro. Die Schätzungen zählen nur Stellen in den geförderten Betrieben.\n\n- **Umbauhilfe:** Die Zulieferer bekommen drei Jahre lang Geld, wenn sie ihre Hallen auf die Herstellung von Kühlplatten für Akkus umstellen und den Betroffenen jede Woche einen bezahlten Kurstag in Elektrotechnik geben. Bis zum Ende des dritten Jahres entstehen nach der Schätzung 1.500 Stellen in der neuen Produktion. Alle gehen an Betroffene. Im vierten Jahr kommen im Modell keine weiteren hinzu. Unsicher ist, ob die Autohersteller auf Dauer genug Kühlplatten bestellen.\n- **Batteriewerk:** Ein Unternehmen aus einer anderen Region baut mit dem Geld ein Werk im Falkental. Es öffnet am Ende des vierten Jahres. Bei der Eröffnung besetzt es von seinen 2.000 Stellen 1.700 mit Fachleuten von außerhalb, die mit ihren Familien ins Tal ziehen. Die übrigen 300 Stellen gehen an Betroffene. Das Unternehmen sichert vertraglich zu, das Werk mindestens 15 Jahre lang zu betreiben.\n\n### Material 3: Ein früherer Fall\n\nVor einiger Zeit verdrängten digitale Anzeigen die mechanischen Tachometer. In den Städten Birkau und Lohfeld waren dadurch je 1.000 Stellen bedroht. In jeder Stadt boten neue Betriebe für digitale Anzeigen 700 Stellen an. Sie waren bereit, dafür Beschäftigte aus den alten Betrieben einzustellen. Beide Städte bekamen vier Jahre lang gleich viel Hilfe vom Staat. Welche Bedingungen daran geknüpft waren, ist nicht überliefert. So sah es am Ende der vier Jahre aus:\n\n| Von den 1.000 Beschäftigten | Birkau | Lohfeld |\n|---|---|---|\n| arbeiten noch in der alten Produktion | 900 | 100 |\n| arbeiten in den neuen Betrieben | 50 | 650 |\n| haben keine Stelle | 50 | 250 |\n\nAndere Menschen stellten die neuen Betriebe nicht ein.\n\n### Aufgaben\n\n**A.** Erkläre mit der Theorie der schöpferischen Zerstörung Schritt für Schritt, wie der Elektroantrieb im Falkental Altes verdrängt und Neues entstehen lässt. Begründe dabei, warum die Maschinen für Auspuffanlagen an Wert verlieren, obwohl sie noch laufen. Berechne außerdem, wie viele Stellen ohne Hilfe bei den Zulieferern wegfallen und wie viele davon die neuen Stellen der Elektronikbetriebe rechnerisch nicht ersetzen.\n\n**B.** Zeige mit Zahlen aus Material 3, in welcher Stadt mehr Beschäftigte in die neuen Betriebe wechselten. Schlage für Birkau eine mögliche Förderbedingung vor und erkläre, wie sie zum Erhalt der 900 alten Stellen beigetragen und zugleich den Wechsel gebremst haben könnte. Zeige mit einer anderen plausiblen Erklärung für den Unterschied, warum die Zahlen allein die tatsächliche Förderbedingung offenlassen. Berechne außerdem für jede Stadt, wie viel Prozent der 700 neuen Stellen besetzt wurden.\n\n**C.** Ein Verband sagt: „Weil mit der Umbauhilfe mehr Betroffene wechseln, ist sie für die Beschäftigung im Falkental in jeder Hinsicht besser.“ Prüfe diese Behauptung. Vergleiche für beide Maßnahmen bis zum Ende des vierten Jahres die Wechsel von Betroffenen und die Gesamtzahl neuer Stellen in den geförderten Betrieben. Erkläre, wie die Förderbedingungen der Umbauhilfe einen Wechsel im selben Betrieb ermöglichen. Berechne außerdem, welchen Anteil der neuen Stellen im Batteriewerk Betroffene erhalten.\n\n**D.** Entscheide, welche Maßnahme die Landesregierung bezahlen soll. Entwickle zwei Wirkungen auf Betriebe im Tal, die selbst keine Förderung erhalten. Eine soll für die Umbauhilfe sprechen, die andere für das Batteriewerk. Erkläre für jede Wirkung Ursache, Zwischenschritt und Folge. Verbinde dabei jeweils eine Angabe aus Material 1 mit einer aus Material 2. Wäge beide Wirkungen ab. Beziehe den Wechsel der Betroffenen und die Zeit vor und nach der Werkseröffnung ein. Erkläre, unter welcher Bedingung du anders entscheiden würdest und wie sich dann eine deiner Wirkungsketten ändert. Nenne die zugesagte Mindestdauer des Betriebs."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ce532b7-a93b-5032-a2ea-0f161fb92f25"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schöpferische Zerstörung im Falkental**\n\n1. Die Innovation ist der Elektroantrieb. Elektroautos sind im Betrieb günstiger, deshalb kaufen immer mehr Menschen sie.\n2. Dadurch werden weniger Verbrenner gekauft. Weil Elektroautos keinen Auspuff haben, sinkt die Nachfrage nach Auspuffanlagen.\n3. Die Zulieferer produzieren weniger, und Stellen fallen weg.\n4. Gleichzeitig entsteht Nachfrage nach Teilen, die den Strom steuern. Die Elektronikbetriebe wollen dafür 1.800 Stellen schaffen.\n\nDie Maschinen verlieren an Wert, weil ihr Wert davon abhängt, was man mit ihren Produkten künftig noch verdienen kann. Sie laufen technisch einwandfrei, aber sie stellen etwas her, das immer weniger gekauft wird, und lassen sich vermutlich nicht einfach für etwas anderes nutzen.\n\n- Wegfallende Stellen: 8.000 − 5.000 = **3.000**\n- Rechnerisch nicht ersetzt: 3.000 − 1.800 = **1.200**\n\nWahrscheinlich ist die Lücke sogar größer, weil den meisten Betroffenen die Kenntnisse in Elektrotechnik fehlen.\n\n**B. Birkau und Lohfeld**\n\n- Wechsel: Birkau 50 von 1.000 = **5 %**, Lohfeld 650 von 1.000 = **65 %**. In Lohfeld wechselten also 600 Personen mehr.\n- Besetzte neue Stellen: Birkau 50 / 700 ≈ **7,1 %**, Lohfeld 650 / 700 ≈ **92,9 %**\n\nMögliche Bedingung für Birkau: Die alten Betriebe bekommen Geld für jede Stelle, die in der alten Produktion bleibt. Dann lohnt es sich für sie, die Leute zu halten, auch wenn weniger gebraucht wird. Das kann die 900 Stellen erhalten haben. Die Beschäftigten haben dann wenig Anlass zu wechseln, und die neuen Betriebe finden kaum Personal.\n\nAndere Erklärung: In Birkau könnten die alten Betriebe noch länger Aufträge gehabt haben, etwa für Ersatzteile. Dann wären die Stellen auch ohne eine solche Bedingung geblieben. Die Tabelle zeigt nur das Ergebnis und nicht die Ursache, und die Bedingungen sind nicht überliefert.\n\n**C. Behauptung des Verbands**\n\n| Bis Ende Jahr 4 | Umbauhilfe | Batteriewerk |\n|---|---|---|\n| Wechsel von Betroffenen | 1.500 | 300 |\n| Neue Stellen in geförderten Betrieben | 1.500 | 2.000 |\n\nDie Behauptung stimmt so nicht. Bei den Wechseln liegt die Umbauhilfe um 1.200 vorn, bei der Gesamtzahl neuer Stellen das Batteriewerk um 500. „In jeder Hinsicht besser“ ist also falsch.\n\nWechsel im selben Betrieb: Die Förderung gibt es nur, wenn die Hallen auf Kühlplatten umgestellt werden. So entsteht die neue Arbeit beim bisherigen Arbeitgeber. Der bezahlte Kurstag jede Woche gibt den Betroffenen die fehlenden Kenntnisse in Elektrotechnik, während sie noch beschäftigt sind und Lohn bekommen.\n\nAnteil der Betroffenen im Batteriewerk: 300 / 2.000 = **15 %**\n\n**D. Entscheidung: Umbauhilfe**\n\n*Wirkung für die Umbauhilfe (Läden):*\n- Ursache: Bis Ende des dritten Jahres entstehen 1.500 Stellen, alle für Betroffene (M2).\n- Zwischenschritt: Diese Menschen behalten ein Arbeitseinkommen und kaufen weiter im Tal ein (M1).\n- Folge: Die Läden haben weniger Umsatzausfall. Das ist wichtig, weil einige nur wenig Rücklagen haben (M1).\n\n*Wirkung für das Batteriewerk (Läden, Handwerk, Vermieter):*\n- Ursache: Das Werk holt 1.700 Fachleute mit ihren Familien ins Tal (M2).\n- Zwischenschritt: Es gibt viele zusätzliche Kunden, zusätzlich zu den Beschäftigten, die schon jetzt im Tal einkaufen (M1).\n- Folge: Betriebe ohne Förderung machen mehr Umsatz und können vielleicht selbst Leute einstellen.\n\n*Abwägung:* Die Wirkung des Batteriewerks ist vermutlich größer, weil Menschen neu ins Tal kommen. Sie beginnt aber erst am Ende des vierten Jahres. Die meisten Stellen fallen schon in den ersten zwei Jahren weg (M1). Bis zur Eröffnung könnten Läden mit wenig Rücklagen bereits geschlossen haben, und vom Werk bekommen nur 300 Betroffene eine Stelle. Die Umbauhilfe wirkt früher und erreicht 1.500 Betroffene, also die Hälfte der 3.000. Auch sie schließt die Lücke nicht ganz, und am Anfang sind wahrscheinlich noch nicht alle 1.500 Stellen da.\n\n*Wann ich anders entscheiden würde:* Wenn die Autohersteller keine langfristigen Bestellungen für Kühlplatten zusagen und absehbar ist, dass die Produktion nach der Förderung wieder endet, würde ich das **Batteriewerk** wählen. Es ist vertraglich für **mindestens 15 Jahre** zugesagt. Meine Kette zur Umbauhilfe sähe dann so aus: Die Bestellungen bleiben aus → die 1.500 neuen Stellen fallen wieder weg → die Einkommen sinken → die Läden verlieren doch Umsatz, nur später. Für die Zeit bis zur Werkseröffnung bräuchte es dann aber eine Überbrückung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\n**„Falkental zwischen Auspuff und Akku“ ist gemeistert und gespeichert.**\n\n**A: 3 / 3**\nDie Kette von der Innovation zur sinkenden Nachfrage und zur neuen Arbeit ist vollständig. Den Wertverlust erklärst du richtig mit den künftigen Erträgen, und 3.000 und 1.200 stimmen.\n\n**B: 3 / 3**\nDu belegst den Unterschied mit beiden Wechselzahlen, erklärst, wie deine Bedingung Stellen sichert und den Wechsel bremst, und hältst mit den Ersatzteilaufträgen eine echte Alternative dagegen. 7,1 % und 92,9 % stimmen. Die Musterlösung nennt als Alternative bessere Vorkenntnisse in Lohfeld, deine ist genauso gültig.\n\n**C: 3 / 3**\nDu widerlegst die Behauptung sauber: 1.500 gegenüber 300 Wechseln, aber 1.500 gegenüber 2.000 neuen Stellen. Umbau und Kurstag sind gut erklärt, die 15 % stimmen.\n\n**D: 3 / 3**\nBeide Wirkungsketten haben Ursache, Zwischenschritt und Folge. Du berücksichtigst die Zeit vor und nach der Eröffnung, zeigst, wie sich deine Kette bei ausbleibenden Bestellungen ändert, und nennst die 15 Jahre. Auch die Musterlösung hält die Umbauhilfe für ein mögliches Urteil, ebenso das Batteriewerk bei guter Begründung.\n\n**Ein Gedanke zum Weiterdenken (ohne Punktabzug):** Die Familien im Batteriewerk-Szenario können den früheren Umsatzverlust erst ab der Eröffnung ausgleichen. Läden, die vorher schließen, erreicht diese Kundschaft nicht mehr. Du hast das in deiner Abwägung gesehen, und es ist das stärkste Argument für deine Wahl.\n\nAls Nächstes steht **„Investitionsalternativen statisch und dynamisch beurteilen“** an.\n\n**Sollen wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 21.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Investitionsalternativen statisch und dynamisch beurteilen**\n\nNach dem Strukturwandel geht es jetzt um eine Entscheidung im einzelnen Betrieb:\n\n> Samiras Bäckerei braucht einen neuen Ofen. Beide Modelle kosten **30.000 €**, halten drei Jahre und sind danach nichts mehr wert. Ihr Geld könnte sie auch anders anlegen und damit **10 % pro Jahr** verdienen.\n>\n> | Rückfluss in € | Jahr 1 | Jahr 2 | Jahr 3 | Summe |\n> |---|---|---|---|---|\n> | Ofen A | 16.000 | 12.000 | 8.000 | 36.000 |\n> | Ofen B | 6.000 | 12.000 | 19.200 | 37.200 |\n\nDer *Rückfluss* ist das, was der Ofen in einem Jahr an zusätzlichen Einnahmen und gesparten Ausgaben bringt, abzüglich seiner laufenden Ausgaben.\n\n**Welchen Ofen würdest du spontan nehmen, und warum? Spielt es eine Rolle, *wann* das Geld zurückkommt?**\n\nEine erste Idee reicht, gern auch mit Rechnung. Wenn dir Begriffe wie Amortisationsdauer oder Kapitalwert noch neu sind, sag Bescheid, dann erkläre ich sie dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15d18bd1-0ae1-58c8-89fd-623bebe12041"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,1049 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b2b98351-617f-54f1-bbcb-b5aa3013e826",
+ "label": "how-firms-organise-production",
+ "title": "Wie ein Betrieb herstellt",
+ "taskId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+ "contentSha256": "sha256:32ed40689d839c83b32737fc6a264035884ff96ac4a64d82a1efab8b79a2d5b5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 104 the backend offered 2ccb9f7e-1512-5970-85a1-71ec42734eb9 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 104
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+     "completed": true,
+     "turn": 106,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+     "completed": true,
+     "turn": 111,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+     "completed": true,
+     "turn": 114,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 107,
+   "conversation": 16,
+   "stoppedAtGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 17,
+   "turn": 108,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8e6e13a42de4bffb644ed8886b28801b1d290d2ed7d620360a6a46855c450ae",
+    "rubricRevision": "sha256:e4aebddffcb9150f3c9ad5ef2424498721ceb2af278ebb390bf758367894ff46",
+    "fingerprint": "sha256:9df4aa22e5fb89adab20e18f18a0b7be4d5840b1d2d8282a92c93645b41637a0",
+    "passedAt": "2026-12-28T22:02:15.963760Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 116,
+   "taskCoverage": 1,
+   "handedInTurn": 117,
+   "evaluatedInTurn": 117,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 117,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 117,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8e6e13a42de4bffb644ed8886b28801b1d290d2ed7d620360a6a46855c450ae",
+    "rubricRevision": "sha256:e4aebddffcb9150f3c9ad5ef2424498721ceb2af278ebb390bf758367894ff46",
+    "fingerprint": "sha256:9df4aa22e5fb89adab20e18f18a0b7be4d5840b1d2d8282a92c93645b41637a0",
+    "passedAt": "2026-12-28T22:02:15.963760Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "toTitle": "Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen",
+   "to": {
+    "block": "pay-by-time-or-by-output",
+    "unitId": "ed949f26-8b5b-5fef-b850-c200fa0be5a5"
+   },
+   "turn": 117,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 104,
+   "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 111,
+   "goalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 117,
+   "goalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 16,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:57:45.537Z",
+   "endedAt": "2026-12-28T21:59:53.772Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 17,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:59:54.379Z",
+   "endedAt": "2026-12-28T22:02:23.164Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ccb9f7e-1512-5970-85a1-71ec42734eb9": "Betriebliche Abläufe und Produktion analysieren",
+  "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d": "Fertigungsverfahren vergleichen",
+  "e72b7d19-49cb-528d-8ad9-8138b22e0851": "Produktivität berechnen und deuten",
+  "c6de78c3-9772-5366-96c2-159cfe581cf1": "Zwei Betriebe bauen Regale",
+  "a5009946-62bb-5e6a-8c92-732d02e8fd70": "Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.6352,
+  "learnerUsd": 0.1321,
+  "totalUsd": 0.7673
+ },
+ "startedAt": "2026-12-28T21:57:45.537Z",
+ "finishedAt": "2026-12-28T22:02:23.164Z",
+ "transcript": [
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inselfähre und die neue Brücke\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie dann einmal vollständig ab, schriftlich oder gesprochen. Hinweise und Rückmeldungen gibt es erst nach der Abgabe.\n\n---\n\nAlle Namen und Zahlen sind erfunden. Alle Preise und Kosten gelten für eine Fahrt hin und zurück, alle Mengen für einen Tag.\n\n**Vor dem Bau der Brücke**\n\nZur Insel Lüttsand fährt nur die Fähre der Reederei Möwe. Einen anderen Weg gibt es nicht. Der einzige Anleger der Insel gehört der Reederei. Sie lässt dort kein fremdes Schiff anlegen. Die Fähre hat Platz für alle. Jeder Fahrgast kostet die Reederei zusätzlich 4 Euro. Weitere Kosten gibt es im Modell nicht. Die Reederei verlangt von allen denselben Preis, nämlich 20 Euro.\n\nJede Person fährt genau dann, wenn der Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Berufstätige | 200 | 20 Euro |\n| Tagesgäste | 150 | 12 Euro |\n| Radgruppen | 100 | 8 Euro |\n| Kurzgäste | 60 | 3 Euro |\n\n**Nach dem Bau der Brücke**\n\nEin unabhängiges Busunternehmen fährt nun oft über die Brücke zum Inselhafen. Der Bus ist so schnell wie die Fähre, hat Platz für alle und kostet 9 Euro. Eine App zeigt die Preise von Bus und Fähre nebeneinander. Der Anleger gehört weiterhin der Reederei, und es gibt weiterhin nur eine Fähre. Ihre zusätzlichen Kosten je Fahrgast sind gleich geblieben.\n\n| Einheitlicher Preis der Fähre | Fahrgäste der Fähre nach dem Bau |\n|---|---|\n| 20 Euro | 10 |\n| 12 Euro | 60 |\n| 8 Euro | 250 |\n\n### Aufgaben\n\n**A.** Leite aus drei Bedingungen des Materials ab, wie groß der Spielraum der Reederei beim Preis vor dem Bau der Brücke war. Nach dem Bau sagt ein Sprecher der Reederei: „Wir sind weiterhin die einzige Fähre. Unser Spielraum ist also gleich geblieben.“ Beurteile diese Aussage. Erkläre dazu in zwei Schritten, was sich für die Fahrgäste ändert und was daraus für Preis und Absatz der Fähre folgt. Berechne zum Schluss für jeden der drei Preise in der zweiten Tabelle den Gewinn der Reederei nach dem Bau und gib an, welcher Preis am meisten bringt.\n\n**B.** Berechne für die Zeit vor dem Bau der Brücke den Gewinn der Reederei bei einem einheitlichen Preis von 20 Euro, von 12 Euro und von 8 Euro. Erkläre, warum 20 Euro für die Reederei günstiger waren als 12 Euro. Stelle dazu gegenüber, was sie durch den höheren Preis verlor und was sie gewann. Erkläre, warum trotz dieses Gewinns keine zweite Fähre kam. Wie hätte sich der Preis bei zwei gleichwertigen Verbindungen entwickelt? Nimm an, beide Fähren haben gleiche Kosten und genug Platz. Alle kennen beide Preise und wählen bei einem Preisunterschied die günstigere Fähre.\n\n**C.** Ein Mitglied des Inselrats sagt über die Zeit vor dem Bau der Brücke: „Wegen des Preises von 20 Euro fahren 310 Personen nicht mit. Jede dieser Fahrten ist ein verlorener gemeinsamer Vorteil. Dazu kommt als weiterer Verlust das Geld, das die Berufstätigen über die Kosten hinaus zahlen.“ Beurteile beide Teile dieser Behauptung. Berechne dann in Euro, wie groß der verlorene gemeinsame Vorteil wirklich ist.\n\n**D.** An einem Probetag vor dem Brückenbau setzte die Reederei den einheitlichen Fahrpreis aus. Zahlungsbereitschaften und Kosten je Fahrgast blieben gleich. Es fuhren 350 Personen mit. Alle Berufstätigen zahlten weiterhin je 20 Euro. Der Tagesgewinn betrug 4 400 Euro. Leite aus Fahrgastzahl, Gewinn und Zahlungsbereitschaften her, welche Gruppe zusätzlich fuhr und welchen Preis jede Person dieser Gruppe zahlte. Angenommen, die Reederei bietet diese beiden Preise gezielt den beiden Gruppen an. Nenne eine Möglichkeit, den günstigeren Preis auf die berechtigte Gruppe zu beschränken. Schätze mit der zweiten Tabelle ab, wie viel Gewinn die beiden Gruppen nach dem Brückenbau zu diesen Preisen zusammen höchstens bringen können. Könnte die Reederei damit wieder 4 400 Euro Tagesgewinn erzielen? Nimm an, jede Person entscheidet bei ihrem eigenen Fahrpreis genauso wie in der Tabellenzeile mit diesem Preis."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ccb9f7e-1512-5970-85a1-71ec42734eb9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "ja",
+   "coach": [
+    "Dein aktives Lernziel: Betriebliche Abläufe und Produktion analysieren\n\nHier eine Frage zum Einstieg. Der erfundene Betrieb Lindholz baut Hocker. Am Montag bekommt er eine neue Säge, die doppelt so schnell ist wie die alte. **Am Abend stehen trotzdem nicht mehr Hocker da als sonst.**\n\nJeder Hocker durchläuft nacheinander drei Stationen. An jeder arbeitet eine Person, und alle arbeiten gleichzeitig an verschiedenen Hockern. So war es mit der alten Säge:\n\n| Station | Minuten je Hocker |\n|---|---|\n| Sägen | 6 |\n| Montieren | 12 |\n| Schleifen | 6 |\n\n**Was meinst du: Warum bringt die neue Säge nichts, und was müsste Lindholz stattdessen ändern?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+      "redirect": true,
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das Montieren ist der Engpass: Es dauert 12 Minuten, deshalb wird höchstens alle 12 Minuten ein Hocker fertig, und die schnellere Säge führt nur dazu, dass sich vor dem Montieren Teile stapeln. Lindholz müsste das Montieren beschleunigen, zum Beispiel mit einer zweiten Person dort oder indem ein Teil der Montagearbeit an die anderen beiden Stationen abgegeben wird.",
+   "coach": [
+    "Genau richtig. Das Montieren ist der **Engpass**: Dort werden nur 60 : 12 = 5 Hocker je Stunde fertig, egal wie schnell gesägt wird. Beide Vorschläge setzen an der richtigen Stelle an. Mit einer zweiten Person braucht es dafür auch einen zweiten Montageplatz. Und beim Abgeben von Arbeit darf keine andere Station zum neuen Engpass werden.\n\nJetzt ein neuer Fall, in dem auch Arbeitsteilung, Fertigungstiefe und IT vorkommen.\n\n### Stofftaschen im Stau\n\nDer erfundene Betrieb Packan stellt Stofftaschen her. Jede Tasche durchläuft drei Stationen in dieser Reihenfolge. An jeder Station arbeitet eine Person. Die Stationen bearbeiten gleichzeitig verschiedene Taschen. Ein Arbeitstag hat 8 Stunden, Pausen zählen nicht mit.\n\n| Station | Minuten je Tasche |\n|---|---|\n| Zuschneiden | 4 |\n| Nähen | 15 |\n| Bedrucken | 5 |\n\n**a)** Berechne für jede Station, wie viele Taschen sie in einer Stunde schafft. Bestimme den Engpass und die Zahl der Taschen, die im laufenden Betrieb je Stunde fertig werden. Nenne außerdem einen Vorteil und ein Risiko dieser Arbeitsteilung.\n\n**b)** Die Chefin will einen Drucker kaufen, der nur 2 Minuten je Tasche braucht. Sie sagt: „Dann schaffen wir mehr als doppelt so viele Taschen.“ Finde den Denkfehler.\n\n**c)** Packan verzichtet auf den neuen Drucker. Die Henkel, die es bisher an der Nähstation selbst hergestellt hat, kauft es jetzt fertig ein. Das Nähen dauert dadurch nur noch 10 Minuten je Tasche. Erkläre, wie sich die Fertigungstiefe und die Zahl der fertigen Taschen je Stunde ändern. Nenne einen Nachteil.\n\n**d)** Jetzt rückwärts: Mit den gekauften Henkeln näht die Station am ersten Tag 36 Taschen. Am zweiten Tag zeigt ein neuer Bildschirm den nächsten Auftrag an. Sonst ändert sich nichts. Die Station näht jetzt 45 Taschen. An beiden Tagen beginnt und beendet sie jede Tasche am selben Tag. In der übrigen Zeit wartet sie auf Auftragsangaben. Berechne die Wartezeit an beiden Tagen und erkläre, was der Bildschirm bewirkt hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Taschen je Stunde = 60 : Minuten je Tasche\n- Zuschneiden: 60 : 4 = 15\n- Nähen: 60 : 15 = 4\n- Bedrucken: 60 : 5 = 12\n\nDer Engpass ist das Nähen, deshalb werden im laufenden Betrieb nur **4 Taschen je Stunde** fertig (32 am Tag).\nVorteil der Arbeitsteilung: Jede Person übt nur einen Schritt und wird darin schneller und sicherer.\nRisiko: Fällt eine Station aus, zum Beispiel weil die Näherin krank ist, steht bald alles still.\n\n**b)** Der Drucker schafft dann 60 : 2 = 30 statt 12 Taschen je Stunde. Die Chefin überträgt das auf den ganzen Betrieb. Es kommen aber weiterhin nur 4 Taschen je Stunde aus der Näherei, also wartet der Drucker nur noch länger. Die Ausbringung bleibt bei 4.\n\n**c)** Die Fertigungstiefe sinkt, weil Packan einen Schritt (die Henkel) nicht mehr selbst macht, sondern zukauft. Nähen: 60 : 10 = 6 Taschen je Stunde. Das ist immer noch weniger als 15 und 12, also bleibt Nähen der Engpass, und es werden **6 statt 4 Taschen** fertig (+50 %).\nNachteil: Packan hängt vom Lieferanten ab. Kommen die Henkel zu spät oder in schlechter Qualität, kann nicht fertig genäht werden.\n\n**d)** Ein Tag hat 8 · 60 = 480 Minuten.\n- Tag 1: 36 · 10 = 360 Minuten Nähen, **120 Minuten** Warten\n- Tag 2: 45 · 10 = 450 Minuten Nähen, **30 Minuten** Warten\n\nDer Bildschirm hat das Nähen selbst nicht schneller gemacht (weiter 10 Minuten je Tasche). Er liefert die Auftragsangaben schneller, dadurch fallen 90 Minuten Wartezeit weg, und in dieser Zeit entstehen 90 : 10 = 9 Taschen mehr. Das passt zu 45 − 36 = 9.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war vollständig und richtig. **„Betriebliche Abläufe und Produktion analysieren“ ist damit gemeistert und gespeichert.**\n\n- **Ablauf und Engpass (a, b):** Du hast die Mengen richtig berechnet und erkannt, dass ein schnellerer Drucker außerhalb des Engpasses nichts bringt.\n- **Fertigungstiefe (c):** Du hast gezeigt, dass sie sinkt, die Menge von 4 auf 6 Taschen steigt und Packan dafür vom Lieferanten abhängt.\n- **IT (d):** Du hast aus den Wartezeiten von 120 und 30 Minuten richtig geschlossen, dass der Bildschirm das Warten verkürzt hat und nicht das Nähen selbst.\n\nAls nächstes Thema steht **„Fertigungsverfahren vergleichen“** an. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 16,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, denn die aktuelle Sitzung läuft nach 24 Stunden ab. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 17,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fertigungsverfahren vergleichen\n\nStell dir den (erfundenen) Betrieb Lindholz vor. Er hat zwei Anfragen:\n\n- Eine **Hotelkette** will 600 gleiche Hocker.\n- Ein **Café** will 20 Hocker, jeden in einer anderen Höhe und Farbe.\n\nSoll Lindholz beide Aufträge auf dieselbe Weise bauen?\n\nVier Verfahren stehen zur Wahl, die man auch kombinieren kann:\n\n- **Handarbeit:** Eine Fachkraft baut das Stück mit einfachem Werkzeug.\n- **Fließfertigung:** Das Stück durchläuft feste Stationen, jede übernimmt einen Arbeitsschritt.\n- **Gruppenarbeit:** Ein Team übernimmt einen ganzen Abschnitt, teilt sich die Arbeit selbst ein und prüft sie.\n- **Rechnersteuerung:** Ein Computer lenkt die Maschine.\n\nVerglichen wird nach **Kosten, Durchlaufzeit** (vom Start des Auftrags bis zum letzten fertigen Stück), **Qualität** und **Flexibilität** (wie leicht man auf andere Wünsche umstellt).\n\n**Was ist deine erste Idee:** Wie würdest du die 600 Hocker bauen und wie die 20, und warum? Eine grobe Vermutung reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die 600 gleichen Hocker würde ich in Fließfertigung bauen, vielleicht mit Rechnersteuerung, weil sich das Einrichten bei so vielen Stücken lohnt und es schnell geht. Die 20 verschiedenen würde ich in Handarbeit oder im Team bauen, weil man da leichter auf jede Höhe und Farbe umstellen kann.",
+   "coach": [
+    "Das ist eine gute erste Idee. Bei vielen gleichen Stücken verteilt sich das Einrichten auf viele Hocker, und bei lauter verschiedenen zählt, wie leicht man umstellen kann. Offen ist noch, ob sich das auch **nachrechnen** lässt und wie es bei der **Qualität** aussieht.\n\nProbier das an einem neuen Fall aus. Der (erfundene) Betrieb **Blickfang** stellt Schilder her und hat zwei Aufträge:\n\n- **Parkhaus:** 1 000 gleiche Hinweisschilder, so billig wie möglich.\n- **Ärztehaus:** 40 Türschilder, jedes mit anderem Text und anderer Form. Sie sollen in 5 Tagen fertig sein.\n\nEine Fräse ist eine Maschine, die mit einem drehenden Werkzeug Formen und Buchstaben aus einer Platte schneidet.\n\n| | Handarbeit | Fließfertigung bei Blickfang | rechnergesteuerte Fräse |\n|---|---|---|---|\n| Einrichten | nicht nötig | 4 000 Euro, 3 Tage | 240 Euro, 1 Tag |\n| Kosten je Schild ohne Einrichten | 30 Euro | 10 Euro | 20 Euro |\n| Schilder am Tag | 10 | 200 | 20 |\n| Ergebnis | Buchstaben fallen etwas verschieden aus | diese Linie ist für gleiche Schilder ausgelegt | Buchstaben genau, Kanten rau |\n\nBei der Fräse schleift eine Person die Kanten von Hand glatt. Das ist in Kosten und Zeit schon enthalten.\n\n**a)** Berechne für den Auftrag Parkhaus Kosten und Durchlaufzeit aller drei Verfahren. Wähle ein Verfahren.\n\n**b)** Vergleiche für den Auftrag Ärztehaus Handarbeit und Fräse nach Kosten, Durchlaufzeit, Qualität und Flexibilität. Erkläre, welche Verbindung von Verfahren passt und warum Blickfangs Linie ausscheidet.\n\nSchreib deinen Rechenweg kurz mit auf. Danach folgen noch zwei kürzere Teile."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Parkhaus, 1 000 gleiche Schilder**\n\n| Verfahren | Kosten | Durchlaufzeit |\n|---|---|---|\n| Handarbeit | 1 000 · 30 € = 30 000 € | 1 000 : 10 = 100 Tage |\n| Fließfertigung | 4 000 € + 1 000 · 10 € = 14 000 € | 3 + 1 000 : 200 = 8 Tage |\n| Fräse | 240 € + 1 000 · 20 € = 20 240 € | 1 + 1 000 : 20 = 51 Tage |\n\nIch wähle die **Fließfertigung**, weil sie am billigsten und am schnellsten ist. Das hohe Einrichten verteilt sich auf 1 000 Schilder (nur 4 € je Schild).\n\n**b) Ärztehaus, 40 verschiedene Schilder, 5 Tage Frist**\n\n- **Kosten:** Hand 40 · 30 € = 1 200 €, Fräse 240 € + 40 · 20 € = 1 040 €. Die Fräse ist 160 € billiger.\n- **Durchlaufzeit:** Hand 40 : 10 = 4 Tage, Fräse 1 + 40 : 20 = 3 Tage. Beide halten die Frist, die Fräse hat mehr Puffer.\n- **Qualität:** Bei Handarbeit fallen die Buchstaben etwas verschieden aus. Die Fräse macht sie genau, aber die Kanten sind rau und müssen nachgeschliffen werden.\n- **Flexibilität:** Handarbeit braucht kein Einrichten, Änderungen gehen sofort. Die Fräse kann auch verschiedene Texte und Formen, muss aber erst eingerichtet werden. Ich nehme an, dass die 240 € und der 1 Tag einmal für den ganzen Auftrag gelten.\n\n**Passende Verbindung:** Rechnersteuerung (Fräse) für Buchstaben und Form, dazu Handarbeit zum Glattschleifen. So sind die Buchstaben genau und die Kanten trotzdem sauber.\n\n**Die Linie scheidet aus,** weil sie für gleiche Schilder ausgelegt ist, hier aber jedes anders ist. Selbst wenn es ginge, wäre sie mit 4 000 € + 40 · 10 € = 4 400 € viel teurer.\n\nKurz geprüft: Bei 40 Stück ist Hand minus Fräse 40 · 10 € − 240 € = 160 €, das passt.",
+   "coach": [
+    "Alles richtig gerechnet, und auch die Begründungen tragen. Deine Annahme zum Einrichten passt zur Aufgabe: Es fällt hier einmal für den Auftrag an. Du hast außerdem sauber getrennt, was die Fräse übernimmt und wo noch Handarbeit nötig ist.\n\nJetzt die zwei kürzeren Teile:\n\n**c)** Jemand sagt: „Bei Rechnersteuerung gibt es keine Fehler.“ In einer Zeichnung steht „Ausgnag“ statt „Ausgang“. Erkläre mit **Planung, Steuerung und Fertigung**, was dann geschieht. Schlag vor, wie **Gruppenarbeit** hier helfen kann.\n\n**d)** Jetzt rückwärts: Bei einem dritten Auftrag über gleiche Schilder kosten Handarbeit und Fließfertigung **genau gleich viel**. Bestimme die Zahl der Schilder. Sag, welches Verfahren bei einer größeren Menge billiger ist, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) „Ausgnag“ statt „Ausgang“**\n\n- **Planung:** Hier entsteht die Zeichnung mit Text und Form. Der Tippfehler steckt also schon am Anfang drin.\n- **Steuerung:** Aus der Zeichnung wird das Programm, das der Maschine sagt, was sie tun soll. Der Fehler wird dabei einfach übernommen.\n- **Fertigung:** Die Fräse führt das Programm genau aus und fräst „Ausgnag“, sehr sauber, aber falsch.\n\nDer Satz „Bei Rechnersteuerung gibt es keine Fehler“ stimmt also nicht. Der Computer arbeitet genau nach Vorgabe, merkt aber nicht, ob die Vorgabe richtig ist. Dann muss das Schild neu gemacht werden, was Material und Zeit kostet.\n\n**Gruppenarbeit:** Ein Team übernimmt den ganzen Abschnitt von der Zeichnung bis zum fertigen Schild. Eine zweite Person vergleicht vor dem Fräsen jeden Text mit der Bestellliste des Ärztehauses (Vier-Augen-Prinzip), und im Zweifel fragt das Team beim Kunden nach. So fällt der Fehler auf, bevor gefräst wird. Eine Garantie ist das aber auch nicht.\n\n**d) Gleich teuer**\n\nHandarbeit: 30 · x\nFließfertigung: 4 000 + 10 · x\n\n30x = 4 000 + 10x\n20x = 4 000\n**x = 200 Schilder**\n\nProbe: 200 · 30 € = 6 000 € und 4 000 € + 200 · 10 € = 6 000 €. Passt.\n\n**Bei mehr als 200 Schildern ist die Fließfertigung billiger**, weil jedes weitere Schild dort nur 10 € statt 30 € kostet. Jedes Stück über 200 spart also 20 €, und die 4 000 € Einrichten sind bis dahin schon ausgeglichen. Das gilt nur für den Vergleich dieser beiden Verfahren, die Fräse habe ich hier nicht mitgerechnet.",
+   "coach": [
+    "Auch c) und d) stimmen. Du hast erklärt, wie der Tippfehler von der Planung bis in die Fertigung durchläuft, und mit der Prüfung im Team eine sinnvolle Sicherung vorgeschlagen, ohne sie als Garantie zu verkaufen. Die 200 Schilder sind richtig bestimmt und gut begründet.\n\n**„Fertigungsverfahren vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.** ✅ Du hast Verfahren an neuen Aufträgen selbst durchgerechnet, nach allen vier Kriterien verglichen und eine passende Verbindung begründet.\n\nAls Nächstes käme **„Produktivität berechnen und deuten“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zu den Fertigungsverfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produktivität berechnen und deuten\n\nZwei (erfundene) Betriebe stellen die gleichen Becher her:\n\n| in einer Woche | Tonau | Brennhof |\n|---|---|---|\n| Becher | 800 | 2 000 |\n| Arbeitsstunden aller Beschäftigten | 160 | 200 |\n| Kapital (Halle, Maschinen, Werkzeug) | 40 000 € | 200 000 € |\n\n**Produktivität** sagt, wie viel aus einem eingesetzten Produktionsfaktor entsteht: Man teilt die **Menge durch den Einsatz**. Bei der **Arbeitsproduktivität** ist der Einsatz die Zahl der Arbeitsstunden, bei der **Kapitalproduktivität** das Kapital (hier am besten in 1 000 € gerechnet).\n\n**Probier es zuerst selbst:**\n\n1. Berechne beide Kennzahlen für beide Betriebe, mit Einheit.\n2. Jemand sagt: „Brennhof schafft je Stunde mehr, also sind die Leute dort fleißiger.“ Was meinst du dazu? Begründe mit den Zahlen.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kennzahlen (pro Woche)**\n\n| | Tonau | Brennhof |\n|---|---|---|\n| Arbeitsproduktivität | 800 : 160 = **5 Becher je Stunde** | 2 000 : 200 = **10 Becher je Stunde** |\n| Kapitalproduktivität | 800 : 40 = **20 Becher je 1 000 € Kapital** | 2 000 : 200 = **10 Becher je 1 000 € Kapital** |\n\nKurz geprüft: 5 · 160 = 800 und 10 · 200 = 2 000, beim Kapital 20 · 40 = 800 und 10 · 200 = 2 000. Passt.\n\n**2. Sind die Leute bei Brennhof fleißiger?**\n\nDas kann man aus den Zahlen nicht schließen. Brennhof schafft je Stunde doppelt so viel, setzt aber auch viel mehr Kapital ein: 200 000 € : 200 h = 1 000 € je Arbeitsstunde, bei Tonau nur 40 000 € : 160 h = 250 €. Das ist viermal so viel. Wahrscheinlich liegt der Vorsprung also an mehr oder besseren Maschinen. Dafür holt Brennhof aus je 1 000 € Kapital nur halb so viele Becher heraus wie Tonau.\n\nDie Arbeitsproduktivität teilt zwar durch die Stunden, das Ergebnis hängt aber nicht nur von den Menschen ab, sondern auch von Technik, Organisation und Ausbildung. Ob jemand fleißiger ist, zeigen die Zahlen nicht.",
+   "coach": [
+    "Alles richtig, auch die Einheiten. Du hast den Unterschied mit dem Kapital je Arbeitsstunde erklärt und vorsichtig formuliert: Mehr oder bessere Maschinen sind eine naheliegende Erklärung, über Fleiß sagen die Zahlen nichts.\n\nBisher hast du zwei Betriebe verglichen. Jetzt geht es um **Veränderungen in einem Betrieb**.\n\nDie (erfundene) Kelterei Obstblick presst Äpfel zu Saft und füllt ihn ab. Nach dem ersten Jahr kauft sie eine Abfüllanlage.\n\n| | Jahr eins | Jahr zwei |\n|---|---|---|\n| Saft | 60 000 Liter | 72 000 Liter |\n| Arbeitsstunden | 2 000 | 1 600 |\n| Kapital | 120 000 € | 240 000 € |\n\n**a)** Berechne für beide Jahre die Arbeitsproduktivität in Litern je Stunde und die Kapitalproduktivität in Litern je 1 000 € Kapital.\n\n**b)** Erkläre mit den Angaben der Tabelle, warum sich die beiden Kennzahlen in verschiedene Richtungen verändert haben.\n\n**c)** Der Betriebsleiter vergleicht die beiden Kennzahlen für das zweite Jahr und sagt: „Die Kapitalproduktivität ist viel größer als die Arbeitsproduktivität. Also nutzen wir das Kapital besser als die Arbeit.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Im dritten Jahr sind Arbeitsstunden und Kapital genauso hoch wie im zweiten. Die Arbeitsproduktivität beträgt aber nur noch 36 Liter je Stunde. Berechne die Saftmenge und die Kapitalproduktivität. Nenne eine mögliche Ursache, die nichts mit Fleiß zu tun hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kennzahlen**\n\n| | Jahr eins | Jahr zwei |\n|---|---|---|\n| Arbeitsproduktivität | 60 000 : 2 000 = **30 Liter je Stunde** | 72 000 : 1 600 = **45 Liter je Stunde** |\n| Kapitalproduktivität | 60 000 : 120 = **500 Liter je 1 000 €** | 72 000 : 240 = **300 Liter je 1 000 €** |\n\n**b) Warum in verschiedene Richtungen?**\n\nDie Saftmenge ist um 20 % gestiegen. Die Arbeitsstunden sind gleichzeitig um 20 % gesunken, also kommt mehr Saft auf jede Stunde (+50 %). Das Kapital hat sich aber verdoppelt, die Menge ist dagegen viel weniger gewachsen. Deshalb kommt weniger Saft auf je 1 000 € (−40 %). Die Abfüllanlage hat also offenbar einen Teil der Arbeit ersetzt, dafür ist viel mehr Geld gebunden.\n\n**c) Denkfehler**\n\nDie 300 und die 45 haben verschiedene Einheiten: Liter je 1 000 € und Liter je Stunde. Man kann sie nicht direkt vergleichen. Würde man das Kapital in Euro rechnen, wären es nur 0,3 Liter je Euro, und plötzlich sähe die Zahl viel kleiner aus als 45, obwohl sich im Betrieb nichts geändert hat. Sinnvoll ist, **dieselbe** Kennzahl über die Jahre oder zwischen Betrieben zu vergleichen.\n\n**d) Drittes Jahr**\n\n- Saftmenge: 36 · 1 600 = **57 600 Liter**\n- Kapitalproduktivität: 57 600 : 240 = **240 Liter je 1 000 €**\n- Probe: 57 600 : 1 600 = 36, passt.\n\nEine mögliche Ursache ohne Fleiß: Die Apfelernte war schlecht, sodass es weniger Äpfel zum Pressen gab, die Stunden und die Anlage aber trotzdem gleich geblieben sind. Auch ein längerer Ausfall der Abfüllanlage wäre möglich.",
+   "coach": [
+    "Alles richtig, auch der Rückwärtsschritt in d). Bei b) hast du die Veränderungen als Anteile vom Ausgangswert verglichen, und bei c) zeigt dein Wechsel von 1 000 € auf Euro sehr anschaulich, warum man die 300 und die 45 nicht der Größe nach vergleichen darf. Bei d) sind deine Ursachen mögliche Erklärungen; welche zutrifft, verraten die Zahlen allein nicht.\n\n**„Produktivität berechnen und deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.** ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach suchen wir das nächste Thema aus. Machen wir mit der Karte weiter, oder hast du noch Fragen zur Produktivität?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie direkt in der Kartenansicht. Wenn du fertig bist, schreib einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 59,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das nächste Ziel gestartet, es ist eine Prüfung. Hier ist die Aufgabe.\n\nDein aktives Lernziel: Zwei Betriebe bauen Regale\n\nDas funktioniert wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst **einmal** vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Maximal gibt es **12 Punkte**.\n\n---\n\nAlle Betriebe und Zahlen sind erfunden. Beide Betriebe bauen das gleiche einfache Regal.\n\n**Auental** ist eine Werkstatt. Sie schneidet alle Bretter selbst zu. Seit Kurzem hat sie dafür eine rechnergesteuerte Säge, die jedes Maß direkt aus der Zeichnung am Computer übernimmt. Eine Gruppe baut die Regale von Hand zusammen und prüft sie.\n\n**Nordbrett** arbeitet mit Fließfertigung. Der Betrieb kauft fertig zugeschnittene Bretter. Der Zulieferer braucht für diese Bretter 800 Arbeitsstunden im Monat.\n\n| in einem Monat | Auental vor dem Kauf der Säge | Auental heute | Nordbrett heute |\n|---|---|---|---|\n| Regale | 1 200 | 1 600 | 9 600 |\n| eigene Arbeitsstunden | 800 | 800 | 1 600 |\n| Kapital: Wert von Halle, Maschinen und Werkzeug | 60 000 Euro | 80 000 Euro | 800 000 Euro |\n\n**Das Band bei Nordbrett.** Jedes Regal durchläuft nacheinander drei Stationen. Die Stationen arbeiten gleichzeitig an verschiedenen Regalen. Je Regal dauert das Bohren 30 Sekunden, das Montieren 60 Sekunden und das Verpacken 40 Sekunden. Am Probetag waren statt eines Montageplatzes zwei gleich ausgestattete Montageplätze gleichzeitig besetzt. Die Leitung erwartete im laufenden Betrieb 120 fertige Regale je Stunde. Es wurden aber nur 90. Störungen gab es nicht, und jede Station brauchte je Regal so lange wie sonst.\n\n**Zwei Aufträge.** Der Preis entspricht im Modell den Kosten.\n\n- **Ferienpark:** 2 400 gleiche Regale, fertig in höchstens 10 Arbeitstagen. Auental verlangt 24 Euro je Regal, braucht nichts einzurichten und schafft 80 Regale am Tag. Nordbrett verlangt 1 200 Euro für das Einrichten und 25 Euro je Regal. Das Einrichten dauert 1 Tag, danach schafft das Band 480 Regale am Tag.\n- **Bücherei:** 60 Regale für Nischen in einem alten Haus, fertig in höchstens 15 Arbeitstagen. Fast jede Nische ist anders breit. Auental baut jedes Regal passend, für zusammen 7 200 Euro in 6 Arbeitstagen. Nordbrett bietet drei feste Breiten an, für zusammen 5 100 Euro in 4 Arbeitstagen. Dann bleiben neben manchen Regalen Lücken bis 12 Zentimeter.\n\n### Aufgaben\n\n**A.** Bestimme mit einer Rechnung, welche Station bei Nordbrett vor dem Probetag der Engpass war. Schließe dann vom Ergebnis des Probetags auf die Ursache: Erkläre, warum nur 90 und nicht 120 Regale je Stunde fertig wurden. Gib außerdem an, wie viele Sekunden das Verpacken je Regal höchstens dauern dürfte, damit mit dem zweiten Platz 120 Regale je Stunde möglich sind.\n\n**B.** Berechne für Auental die Arbeitsproduktivität in Regalen je Stunde und die Kapitalproduktivität in Regalen je 1 000 Euro Kapital, jeweils vor dem Kauf der Säge und heute. Erkläre anhand der Produktionsmenge und des jeweiligen Einsatzes, warum sich jede Kennzahl verändert hat oder gleich geblieben ist. Gib außerdem an, wie viele Regale Auental mit dem heutigen Kapital im Monat bauen müsste, damit die Kapitalproduktivität 25 Regale je 1 000 Euro beträgt.\n\n**C.** Eine Beraterin sagt: „Ich teile bei beiden Betrieben die Regale durch die eigenen Arbeitsstunden. Das Ergebnis zeigt genau, wie viel besser der eine Betrieb seine Arbeit organisiert als der andere.“ Berechne für heute die Arbeitsproduktivität beider Betriebe nach dieser Methode. Berechne sie für Nordbrett noch einmal so, dass die Stunden des Zulieferers mitzählen. Beurteile danach die Aussage und erkläre, wie es den Vergleich beeinflusst, dass die Betriebe unterschiedliche Arbeitsschritte selbst erledigen. Nenne eine mögliche Ursache für den verbleibenden Abstand und stütze sie auf das Material.\n\n**D.** Ein Einkäufer sagt: „Nordbrett hat das modernere Verfahren. Also ist es für jeden Auftrag die bessere Wahl.“ Beurteile diesen Schluss. Berechne dazu für den Ferienpark Kosten und Durchlaufzeit bei beiden Betrieben und sag, wer den Auftrag bekommen soll. Vergleiche für die Bücherei Frist, Kosten und Passform. Erkläre, wie Auentals Säge die Maße übernimmt und wie die Gruppe bei wechselnden Breiten Montage und Prüfung aufteilen kann. Entscheide, wer den Auftrag der Bücherei bekommen soll. Begründe, welcher Vorteil für deine Wahl ausschlaggebend ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Engpass am Band**\n\n| Station | Zeit je Regal | Regale je Stunde (3 600 s : Zeit) |\n|---|---|---|\n| Bohren | 30 s | 120 |\n| Montieren | 60 s | 60 |\n| Verpacken | 40 s | 90 |\n\nVor dem Probetag war das **Montieren** der Engpass: Es braucht am längsten, das Band schaffte also nur 60 Regale je Stunde.\n\nMit zwei Montageplätzen schafft die Montage 2 · 60 = 120 je Stunde (im Schnitt alle 30 s ein Regal). Das Verpacken schafft aber weiter nur 90. Da es keine Störungen gab und alle Zeiten wie sonst waren, ist **das Verpacken der neue Engpass**. Der Engpass ist also nur gewandert. Die Leitung hat das Verpacken wohl nicht mitbedacht.\n\nFür 120 Regale je Stunde darf das Verpacken höchstens 3 600 : 120 = **30 Sekunden** dauern. Das Bohren passt mit 30 s gerade noch.\n\n**B. Kennzahlen Auental (je Monat)**\n\n| | vor der Säge | heute |\n|---|---|---|\n| Arbeitsproduktivität | 1 200 : 800 = **1,5 Regale je Stunde** | 1 600 : 800 = **2 Regale je Stunde** |\n| Kapitalproduktivität | 1 200 : 60 = **20 Regale je 1 000 €** | 1 600 : 80 = **20 Regale je 1 000 €** |\n\n- Die Arbeitsproduktivität ist um ein Drittel gestiegen, weil die Menge um ein Drittel gewachsen ist (1 200 auf 1 600), die Stunden aber gleich geblieben sind.\n- Die Kapitalproduktivität ist gleich geblieben, weil Menge und Kapital (60 000 € auf 80 000 €) beide um ein Drittel gewachsen sind.\n\nFür 25 Regale je 1 000 € bräuchte Auental 25 · 80 = **2 000 Regale im Monat**.\n\n**C. Aussage der Beraterin**\n\n- Auental: 1 600 : 800 = **2 Regale je Stunde**\n- Nordbrett, nur eigene Stunden: 9 600 : 1 600 = **6 Regale je Stunde**\n- Nordbrett mit Zulieferer: 9 600 : (1 600 + 800) = **4 Regale je Stunde**\n\nDie Aussage stimmt nicht. Auental schneidet selbst zu, diese Arbeit steckt in seinen 800 Stunden. Nordbrett kauft zugeschnittene Bretter, die Stunden dafür fehlen bei der ersten Rechnung. Dadurch sieht Nordbrett dreimal so gut aus, mit Zulieferer ist es nur noch doppelt so gut. Auch der verbleibende Abstand misst nicht \"genau\" die Organisation, weil er mehrere Ursachen haben kann.\n\nEine mögliche Ursache ist die Ausstattung mit Kapital: Nordbrett hat 800 000 € : 1 600 h = 500 € je eigener Arbeitsstunde, Auental 80 000 € : 800 h = 100 €. Auch die Fließfertigung mit festen Arbeitsschritten gegenüber der Montage von Hand kann eine Rolle spielen. Beweisen lässt sich das mit den Zahlen nicht, und das Kapital des Zulieferers kennen wir nicht.\n\n**D. Ist das modernere Verfahren immer besser?**\n\n*Ferienpark (2 400 Regale, höchstens 10 Tage)*\n\n| | Kosten | Durchlaufzeit |\n|---|---|---|\n| Auental | 2 400 · 24 € = 57 600 € | 2 400 : 80 = 30 Tage |\n| Nordbrett | 1 200 € + 2 400 · 25 € = 61 200 € | 1 + 2 400 : 480 = 6 Tage |\n\n**Nordbrett** soll den Auftrag bekommen. Es ist zwar 3 600 € teurer, aber nur Nordbrett hält die Frist. Auental bräuchte dreimal so lange wie erlaubt.\n\n*Bücherei (60 Regale, höchstens 15 Tage)*\n\n| | Auental | Nordbrett |\n|---|---|---|\n| Frist | 6 Tage, eingehalten | 4 Tage, eingehalten |\n| Kosten | 7 200 € (120 € je Regal) | 5 100 € (85 € je Regal) |\n| Passform | passend für jede Nische | drei Breiten, Lücken bis 12 cm |\n\n**Auental** soll den Auftrag bekommen. Ausschlaggebend ist die **Passform**: Fast jede Nische ist anders breit, und passende Regale nutzen den Platz aus. Beide halten die Frist, deshalb zählen die 2 Tage Vorsprung von Nordbrett wenig. Dafür zahlt die Bücherei 2 100 € mehr. Wäre ihr Geld sehr knapp und wären Lücken egal, könnte man auch anders entscheiden.\n\n*Säge und Gruppe:* Die Nischen werden ausgemessen und die Maße in die Zeichnung am Computer eingetragen. Die Säge übernimmt jedes Maß direkt von dort und schneidet so auch wechselnde Breiten. Ein falsch gemessenes Maß übernimmt sie aber auch. In der Gruppe kann man jedes Brettpaket mit der Nischennummer beschriften. Ein Teil der Gruppe montiert, eine andere Person prüft jedes fertige Regal gegen die Maßliste, und die Aufgaben können wechseln.\n\n*Urteil:* Der Schluss des Einkäufers ist falsch. Welcher Betrieb besser ist, hängt vom Auftrag ab (Menge, Frist, Kosten, Sonderwünsche). Außerdem arbeitet auch Auental mit moderner Technik, nämlich der rechnergesteuerten Säge.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nZum Bestehen waren 10 Punkte nötig. **„Zwei Betriebe bauen Regale“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Engpass** | 3 / 3 | Du hast das Montieren als alten Engpass berechnet, das Verschieben zum Verpacken erklärt und die höchstens 30 Sekunden richtig bestimmt. |\n| **B. Produktivität** | 3 / 3 | Alle vier Werte stimmen. Du hast erklärt, warum die Arbeitsproduktivität steigt und die Kapitalproduktivität gleich bleibt, und die 2 000 Regale angegeben. |\n| **C. Beraterin** | 3 / 3 | Du hast erkannt, dass beim Vergleich der Zuschnitt auf einer Seite fehlt. Die Werte 2, 6 und 4 stimmen, und deine Ursache ist mit dem Material belegt. |\n| **D. Aufträge** | 3 / 3 | Beim Ferienpark entscheidet die Frist, bei der Bücherei hast du Passform gegen Preis abgewogen. Säge und Aufgabenteilung sind erklärt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Bücherei:** Dein Urteil für Auental ist eines der möglichen. Mit guter Begründung wäre auch Nordbrett richtig, etwa wenn die Ersparnis von 2 100 € wichtiger ist als die Lücken. Diese Bedingung hast du selbst genannt.\n- **Kapital in C:** Du hast richtig eingeschränkt, dass das Kapital des Zulieferers unbekannt ist. Deshalb bleibt die höhere Kapitalausstattung nur eine mögliche Erklärung für den Abstand.\n\nAls Nächstes käme **„Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c6de78c3-9772-5366-96c2-159cfe581cf1",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 18.3
+   }
+  }
+ ]
+}

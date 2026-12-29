@@ -1,0 +1,875 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5d2cff83-fb2e-5ea8-94a0-071d8f0bd1c1",
+ "label": "how-the-government-raises-money",
+ "title": "Woher der Staat sein Geld hat",
+ "taskId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+ "contentSha256": "sha256:4d375c8a7d7365c1d67563f22564aab3c9bc413d2dfee0f24440d71ead515389",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6619939eecbad9286d2153f171f103b4d667afdddd28eb63aed0f07522592334"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-26cb648e",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "choosing-a-business-location",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-26cb648e/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:f2a327e2df0320617e7c44d1b81fe2e47a7624c3ec637fcf1d347b7cc1deba83",
+   "sha256": "sha256:4c53f26f5b4342caa2c9fb3fcf21c3827b373f56856baf7fce4e1654bddad3ac",
+   "bytes": 228451,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "chosenBy": "backend",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+     "completed": true,
+     "turn": 48,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 9,
+   "stoppedAtGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:54b266f0792f8d814baa847872fdbd6daf84bcfd07ede75f72960fc5d072eaf0",
+    "rubricRevision": "sha256:4a64e2b01ce5671c9df64f661286f05b0a850169b1bfc387f5e17be0311b5404",
+    "fingerprint": "sha256:8e9fbe88e76cd645ed235405ee83f44e6744c1435c77a099d089b067d3b65805",
+    "passedAt": "2026-12-29T01:06:08.711514Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:54b266f0792f8d814baa847872fdbd6daf84bcfd07ede75f72960fc5d072eaf0",
+    "rubricRevision": "sha256:4a64e2b01ce5671c9df64f661286f05b0a850169b1bfc387f5e17be0311b5404",
+    "fingerprint": "sha256:8e9fbe88e76cd645ed235405ee83f44e6744c1435c77a099d089b067d3b65805",
+    "passedAt": "2026-12-29T01:06:08.711514Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+   "toTitle": "Sozialversicherung und Solidarprinzip erklären",
+   "to": {
+    "block": "sharing-the-cost-of-risk",
+    "unitId": "e253c6ae-252a-5c31-9f4b-094290a5e148"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 51,
+   "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:03:41.634Z",
+   "endedAt": "2026-12-29T01:04:10.891Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:04:11.389Z",
+   "endedAt": "2026-12-29T01:06:15.027Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "151a8446-74f1-5386-8b25-979523e8d693": "Steuern und Ausgaben des Staates ordnen",
+  "0fca5a22-bb93-5100-9d51-044bd89486bb": "Lohnabrechnung, Deich und Buslinie: Modellland und sein Geld",
+  "d36f51d7-de24-5498-952d-4fa4f053340d": "Sozialversicherung und Solidarprinzip erklären",
+  "2dde10d6-1cc8-5761-a142-0ec78bb860a8": "Restaurant oder Hörstudio: Noemi bewirbt sich",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6173,
+  "learnerUsd": 0.1295,
+  "totalUsd": 0.7468
+ },
+ "startedAt": "2026-12-29T01:03:41.634Z",
+ "finishedAt": "2026-12-29T01:06:15.027Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Dienstplan**\n\nDer Dienst geht von 13:00 bis 22:00 Uhr, die Bandprobe von 19:00 bis 21:00 Uhr. Die Probe liegt also komplett im Dienstzeitraum, die Überschneidung ist 2 Stunden. An diesem Freitag könnte Noemi nicht proben. Ob das an anderen Freitagen auch so ist, weiß man nicht, weil sie nur eine Woche gesehen hat.\n\nFrage ans Restaurant: „Wie oft hätte ich freitags Spätdienst, und kann ich freitags fest so eingeteilt werden, dass ich spätestens vor 19:00 Uhr fertig bin?“\n\nEs fehlt die Angabe, wie lang die Pausen an diesem Freitag sind (und wann sie liegen).\n- 13:00 bis 22:00 Uhr sind 9 Stunden.\n- Höchstens 8 Stunden davon dürfen Arbeit sein: 9 h − 8 h = 1 h.\n- Bei mehr als 6 Stunden Arbeit sind auch mindestens 60 Minuten Pause vorgeschrieben.\n\nDie Pausen müssen also zusammen mindestens 60 Minuten dauern. Probe: 9 h − 1 h = 8 h, das ist gerade noch erlaubt.\n\n**B. Empfehlung: Hörstudio Klangfeld**\n\n1. **Arbeitszeit nur tagsüber:** Noemi will freitags abends mit ihrer Band proben. Das geht dort.\n2. **Anschluss Meisterprüfung:** Sie möchte später vielleicht einen eigenen Laden führen, und die Meisterprüfung hilft dabei.\n\nStärkster Grund für das Restaurant: Sie will bald viel eigenes Geld verdienen. Dort bekommt sie im ersten Jahr 1 050 statt 850 Euro (200 Euro mehr im Monat), und die Ausbildung dauert nur 2 statt 3 Jahre. Das wiegt für mich weniger, weil der Vorteil vor allem am Anfang gilt. Nach der Ausbildung sind es im Hörstudio 2 600 statt 2 300 Euro, also 300 Euro mehr. Allerdings verdient sie im Restaurant im dritten Jahr schon fertig ausgebildet, das ist ein echter Nachteil beim Hörstudio. Die freien Freitagabende und der mögliche eigene Laden sind mir trotzdem wichtiger.\n\nRückwärts: Eine andere Person könnte das Restaurant mit gutem Grund wählen, wenn sie sich wünscht, bei der Arbeit viel in Bewegung zu sein statt viel zu sitzen.\n\n**C. Joris' Sätze**\n\n- **Satz 1:** Das sind nur Behauptungen ohne Beleg. Das kann jeder schreiben.\n- **Satz 2:** Das ist falsch. Noemi hat Tische eingedeckt, Getränke gebracht und abgeräumt. Den Service hat eine Kellnerin geleitet.\n- **Satz 3:** Das ist zwar wahr, hat aber mit den Anforderungen im Restaurant nichts zu tun.\n\nJoris hat nicht recht. Ein Anschreiben darf Stärken zeigen, aber nichts größer machen, als es war. Und wenige passende Stärken mit Beleg helfen mehr als viele bloße Wörter.\n\nIm Gespräch könnte man zum Beispiel fragen: „Wie haben Sie den Service eingeteilt?“ Darauf könnte Noemi nicht richtig antworten. Auch bei der Arbeit oder durch Nachfragen beim Café könnte es auffallen. Dann glaubt man ihr vielleicht auch die wahren Angaben nicht mehr.\n\nNeuer Satz 2: „In meinem zweiwöchigen Praktikum in einem Café habe ich auch in der vollen Mittagszeit Tische eingedeckt, Getränke gebracht und abgeräumt, deshalb kann ich bei Ihnen im Team mit anpacken, wenn viel los ist.“\n\n**D. Bewerbung beim Hörstudio**\n\n*Anschreiben (Hauptteil):*\n„Ich suche eine Ausbildung, in der ich jeden Tag mit Menschen spreche und ihnen weiterhelfe. Seit September 2024 helfe ich jeden Mittwoch im Nachbarschaftstreff Holzgasse und erkläre älteren Menschen ihr Handy. Oft erkläre ich dieselbe Sache mehrmals mit anderen Worten. Diese Geduld möchte ich bei der Beratung Ihrer Kunden einsetzen, damit sie ihr Hörgerät gut verstehen. Außerdem löte ich seit September 2025 in der Technik-AG meiner Schule winzige Bauteile auf Platinen. Von meinen letzten zehn Platinen funktionierten neun beim ersten Test. Die ruhige Hand, die ich dabei übe, hilft Ihnen bei Reparaturen an sehr kleinen Teilen.“\n\n*Lebenslauf:*\n„Seit September 2024: Nachbarschaftstreff Holzgasse, jeden Mittwoch Hilfe für ältere Menschen beim Umgang mit dem Handy“\n\n*Antwort im Vorstellungsgespräch:*\n„In der Technik-AG löte ich seit September 2025 sehr kleine Bauteile auf Platinen, neun meiner letzten zehn haben beim ersten Test funktioniert. Das hilft mir, an kleinen Teilen ruhig und genau zu arbeiten, auch wenn ich noch keine Hörgeräte repariert habe. Programme zum Einstellen von Hörgeräten habe ich noch nie benutzt, am Computer habe ich bisher Texte geschrieben. Ich möchte lernen, wie man ein Hörgerät damit auf eine Person einstellt und wie man ihre Rückmeldung, zum Beispiel ‚das klingt zu laut‘, in die richtige Einstellung umsetzt.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** **„Restaurant oder Hörstudio: Noemi bewirbt sich“ hast du gemeistert, und das ist gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Dienstplan | 3/3 | Die Probe liegt ganz im Dienstzeitraum, andere Freitage bleiben offen. 9 Stunden Dienstzeitraum, mindestens 60 Minuten Pause, die Pausendauer fehlt. Deine Frage klärt genau das. |\n| **B** Empfehlung | 3/3 | Zwei Merkmale sind mit Noemis Wünschen verbunden, der Gegengrund ist ehrlich abgewogen, und du nennst einen passenden Wunsch für die andere Wahl. |\n| **C** Joris' Sätze | 3/3 | Jeder Satz hat den richtigen Fehler bekommen: ohne Beleg, unwahr, ohne Bezug. Dein neuer Satz ist wahr und zeigt den Nutzen. |\n| **D** Bewerbung | 3/3 | Zwei Anforderungen sind belegt und mit dem Nutzen verbunden. Die Lebenslaufzeile ist sachlich, und im Gespräch bist du bei der Lücke ehrlich. |\n\n**Zum Vergleich mit der Musterlösung:**\n- In B empfiehlt sie als Beispiel ebenfalls das Hörstudio. Das Restaurant wäre mit passender Begründung genauso richtig gewesen.\n- Gut war, dass du auch den echten Nachteil offen genannt hast: Im Restaurant wäre Noemi schon nach zwei Jahren fertig.\n\nAls Nächstes käme **„Steuern und Ausgaben des Staates ordnen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Steuern und Ausgaben des Staates ordnen\n\nAm Ende kannst du Steuern danach ordnen, was besteuert wird, Ausgaben den Aufgaben des Staates zuordnen und erklären, warum der Staat diese Aufgaben übernimmt und vor allem mit Steuern bezahlt.\n\n**Ein Einstieg:** Samira (15) kauft eine Fahrradlampe für 11,90 €. Auf dem Kassenbon steht: „darin 1,90 € Umsatzsteuer“. Sie zahlt also Steuern, obwohl sie noch keinen Lohn bekommt.\n\nAuf dem Heimweg fährt sie unter einer Straßenlaterne durch, für die sie an keiner Kasse bezahlt hat.\n\n**Was meinst du:** Warum verkauft ein Geschäft Fahrradlampen, während die Straßenlaterne meist der Staat bezahlt?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei der Fahrradlampe bekommt nur wer bezahlt auch die Lampe, deshalb kann ein Geschäft damit Geld verdienen. Die Straßenlaterne leuchtet dagegen für alle, auch für die, die nichts zahlen, also würde kaum jemand freiwillig dafür bezahlen, und deshalb macht das der Staat mit Steuern.",
+   "coach": [
+    "Richtig, das ist der Kern. Wer nicht zahlt, bekommt keine Fahrradlampe. Vom Licht der Laterne lässt sich dagegen niemand ausschließen. Das heißt **fehlende Ausschließbarkeit**.\n\nBei öffentlichen Gütern kommt ein zweites Merkmal dazu, die **fehlende Rivalität**: Wenn du im Licht der Laterne gehst, bleibt für andere nicht weniger Licht übrig.\n\nFür die Übung noch ein kurzer Überblick:\n- **Steuern** ordnet man danach, was besteuert wird: Einkommen und Gewinn, Verbrauch oder Grundbesitz.\n- **Aufgaben des Staates** sind unter anderem: öffentliche Güter bereitstellen, Güter für alle zugänglich machen sowie absichern und ausgleichen.\n\n### Sirenen, Kitas und ein Schwimmbad\nModellstadt hat ihren Haushalt für ein Jahr geplant. Alle Zahlen sind erfunden und stehen in Millionen Euro. Einnahmen und Ausgaben sind gleich hoch.\n\n| Einnahmen | | Ausgaben | |\n|---|---|---|---|\n| Gewerbesteuer | 24 | Kitas | fehlt |\n| Grundsteuer | 10 | Hilfe für Menschen mit wenig Einkommen | 12 |\n| Eintritt ins Schwimmbad | 2 | Schwimmbad | 5 |\n| neue Kredite | 4 | Warnsirenen | 4 |\n| | | Zinsen | 1 |\n\nDie Sirenen warnen bei Gefahr die ganze Stadt.\n\n**a)** Gib für beide Steuern an, was besteuert wird. Erkläre, warum der Eintritt ins Schwimmbad keine Steuer ist.\n\n**b)** Rechne rückwärts: Wie viel gibt die Stadt für Kitas aus? Berechne auch, wie viel Prozent der Einnahmen aus Steuern kommen.\n\n**c)** Prüfe an den Sirenen beide Merkmale eines öffentlichen Gutes. Erkläre dann, warum ein Schwimmbad Eintritt verlangen kann und warum es schwierig sein kann, den Warnton durch freiwillige Zahlungen zu finanzieren.\n\n**d)** Herr Falk hat eine Druckerei und zahlt Gewerbesteuer. Er sagt: „Ich habe keine Kinder in der Kita. Ich will nur für das zahlen, was ich selbst benutze.“ Erkläre, was er an Steuern falsch versteht. Beschreibe, was mit den Kitas und den Sirenen geschehen könnte, wenn alle nur noch so zahlen.\n\n**e)** Ordne die Kitas, die Hilfe und die Sirenen jeweils einer Aufgabe des Staates zu. Zu welcher Gruppe gehören außerdem die Lohnsteuer und die Energiesteuer auf Benzin?\n\nDu kannst auch Teil für Teil antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine Idee zur Straßenlaterne war ein guter Anfang.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Steuern und Ausgaben des Staates ordnen\n\nSamira (15) kauft eine Fahrradlampe für 11,90 €. Auf dem Bon steht: „darin 1,90 € Umsatzsteuer“. Sie zahlt also Steuern, obwohl sie keinen Lohn bekommt.\n\nAm Ende kannst du drei Dinge:\n\n1. **Steuern ordnen:** Was wird eigentlich besteuert?\n2. **Ausgaben zuordnen:** Welche Aufgabe erfüllt der Staat damit?\n3. **Begründen:** Warum übernimmt er diese Aufgaben, und warum bezahlt er sie vor allem aus Steuern?\n\nBeim Ordnen hilft dir die Frage, **worauf** die Steuer erhoben wird:\n\n| Besteuert wird … | Beispiel |\n|---|---|\n| Einkommen und Gewinn | Lohnsteuer auf den Lohn |\n| Verbrauch | Umsatzsteuer beim Einkaufen |\n| Grundbesitz | Grundsteuer auf Grundstücke und Gebäude |\n\n**Deine erste Idee:** Samiras Fahrradlampe bekommt nur, wer sie bezahlt. Eine Straßenlampe wird dagegen meist vom Staat bezahlt. Warum verkauft nicht einfach ein Betrieb das Straßenlicht an die Leute, so wie die Fahrradlampe?\n\nSchreib einfach, was du vermutest, es muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beim Straßenlicht kann man niemanden ausschließen: Wer nicht zahlt, sieht trotzdem etwas, also würden viele nicht zahlen und ein Betrieb würde daran nichts verdienen. Bei der Fahrradlampe bekommt man sie nur, wenn man an der Kasse bezahlt.",
+   "coach": [
+    "Das trifft den Kern. Vom Straßenlicht lässt sich **niemand ausschließen**. Wer auch ohne Zahlung Licht bekommt, kann darauf hoffen, dass andere zahlen. Dann kommt womöglich so wenig Geld zusammen, dass kein Betrieb die Lampe aufstellt.\n\nZu einem öffentlichen Gut gehört noch ein zweites Merkmal, die **fehlende Rivalität**: Wenn du unter der Lampe gehst, bleibt für mich genauso viel Licht. Deine Fahrradlampe kann dagegen nicht gleichzeitig an meinem Rad hängen.\n\nJetzt wende das auf einen neuen Fall an.\n\n### Sirenen, Kitas und ein Schwimmbad\n\nModellstadt hat ihren Haushalt für ein Jahr geplant. Alle Zahlen sind erfunden und stehen in Millionen Euro. Einnahmen und Ausgaben sind gleich hoch.\n\n| Einnahmen | | Ausgaben | |\n|---|---|---|---|\n| Gewerbesteuer | 24 | Kitas | fehlt |\n| Grundsteuer | 10 | Hilfe für Menschen mit wenig Einkommen | 12 |\n| Eintritt ins Schwimmbad | 2 | Schwimmbad | 5 |\n| neue Kredite | 4 | Warnsirenen | 4 |\n| | | Zinsen | 1 |\n\nDie Sirenen warnen bei Gefahr die ganze Stadt.\n\n**a)** Gib für beide Steuern an, was besteuert wird. Erkläre, warum der Eintritt ins Schwimmbad keine Steuer ist.\n\n**b)** Rechne rückwärts: Wie viel gibt die Stadt für Kitas aus? Berechne auch, wie viel Prozent der Einnahmen aus Steuern kommen.\n\n**c)** Prüfe an den Sirenen beide Merkmale eines öffentlichen Gutes. Erkläre dann, warum ein Schwimmbad Eintritt verlangen kann und warum es schwierig sein kann, den Warnton durch freiwillige Zahlungen zu finanzieren.\n\n**d)** Herr Falk hat eine Druckerei und zahlt Gewerbesteuer. Er sagt: „Ich habe keine Kinder in der Kita. Ich will nur für das zahlen, was ich selbst benutze.“ Erkläre, was er an Steuern falsch versteht. Beschreibe, was mit den Kitas und den Sirenen geschehen könnte, wenn alle nur noch so zahlen.\n\nDu kannst die Teile nacheinander bearbeiten. Schreib bei b) auch deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Gewerbesteuer: Besteuert wird der Gewinn von Gewerbebetrieben (gehört zu Einkommen und Gewinn).\n- Grundsteuer: Besteuert wird der Grundbesitz, also Grundstücke und Gebäude.\n- Der Eintritt ins Schwimmbad ist keine Steuer, weil man ihn nur zahlt, wenn man reingeht, und dafür direkt eine Gegenleistung bekommt. Eine Steuer muss man zahlen, ohne dass man eine bestimmte Gegenleistung dafür bekommt.\n\n**b)**\n- Einnahmen: 24 + 10 + 2 + 4 = 40 Mio. €\n- Ausgaben ohne Kitas: 12 + 5 + 4 + 1 = 22 Mio. €\n- Kitas: 40 − 22 = **18 Mio. €** (Probe: 18 + 22 = 40)\n- Steuern: 24 + 10 = 34 Mio. €, und 34 : 40 = 0,85 = **85 %**\n\n**c)**\n- Nichtausschließbarkeit: Wer in der Stadt ist, hört die Sirene, auch wenn er nichts gezahlt hat.\n- Nichtrivalität: Wenn ich den Ton höre, kann mein Nachbar ihn trotzdem genauso gut hören.\n- Also ist die Sirene ein öffentliches Gut.\n- Beim Schwimmbad kann man an der Kasse jeden abweisen, der nicht zahlt. Außerdem wird der Platz knapp, wenn es voll ist. Deshalb kann es Eintritt verlangen.\n- Beim Warnton würden viele hoffen, dass die anderen zahlen, weil sie ihn sowieso hören. Dann kommt vielleicht zu wenig Geld zusammen und die Sirenen werden gar nicht gebaut.\n\n**d)**\nHerr Falk denkt, Steuern wären wie ein Preis für etwas, das man selbst benutzt. Steuern sind aber nicht an eine bestimmte Leistung gebunden, sondern bezahlen gemeinsam die Aufgaben der Stadt.\n\nWenn alle nur für das zahlen, was sie benutzen:\n- **Kitas:** Die Eltern müssten die ganzen Kosten selbst tragen. Familien mit wenig Geld könnten sich das vielleicht nicht leisten, und ihre Kinder hätten dann keinen Platz. Der Staat will aber, dass alle Kinder die Chance auf Betreuung und Bildung haben. Davon hat auch Herr Falk etwas, z. B. wenn seine Angestellten arbeiten können, weil ihre Kinder betreut sind.\n- **Sirenen:** Viele würden sagen, sie „benutzen“ sie nicht oder hören sie auch ohne zu zahlen. Dann fehlt das Geld, und bei Gefahr wird womöglich niemand gewarnt.",
+   "coach": [
+    "Alles richtig, auch die Rechnung: Kitas 18 Mio. €, Steueranteil 85 %. Stark ist, dass du beim Schwimmbad **beide** Merkmale nutzt: Man kann Leute abweisen, und der Platz wird knapp. Bei d) hast du den Unterschied zwischen Steuer und Preis klar getroffen.\n\nEin Teil fehlt noch: die Ausgaben den **Aufgaben des Staates** zuzuordnen. Dafür unterscheidet man drei:\n\n- **öffentliche Güter bereitstellen**\n- **Güter für alle zugänglich machen**\n- **absichern und ausgleichen**\n\n### Ein letzter Fall: Küstenland\n\nKüstenland nimmt Lohnsteuer, Energiesteuer auf Benzin, Grundsteuer und neue Kredite ein. Es bezahlt damit:\n\n- Deiche gegen Sturmfluten\n- Grundschulen ohne Schulgeld\n- einen Mietzuschuss für Familien mit wenig Einkommen\n\n**a)** Was wird bei jeder der drei Steuern besteuert?\n\n**b)** Ordne jede der drei Ausgaben einer Aufgabe zu und begründe jeweils in einem Satz.\n\n**c)** Eine Politikerin sagt: „Schafft die Steuern ab, wir bezahlen das alles jedes Jahr mit Krediten.“ Warum funktioniert das auf Dauer nicht?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)**\n- Lohnsteuer: Besteuert wird das Einkommen, hier der Arbeitslohn.\n- Energiesteuer: Besteuert wird der Verbrauch, hier von Benzin.\n- Grundsteuer: Besteuert wird der Grundbesitz, also Grundstücke und Gebäude.\n\n**b)**\n- **Deiche → öffentliche Güter bereitstellen:** Man kann niemanden hinter dem Deich vom Schutz ausschließen, und wenn ich geschützt bin, ist mein Nachbar deshalb nicht weniger geschützt.\n- **Grundschulen ohne Schulgeld → Güter für alle zugänglich machen:** Man könnte zwar Kinder ausschließen, die nicht zahlen, aber alle sollen unabhängig vom Geld der Eltern zur Schule gehen können.\n- **Mietzuschuss → absichern und ausgleichen:** Familien mit wenig Einkommen werden unterstützt, damit sie sich eine Wohnung leisten können und der Unterschied zu Familien mit mehr Geld kleiner wird.\n\n**c)**\n- Kredite muss man zurückzahlen, und dazu kommen noch Zinsen.\n- Wenn man jedes Jahr alles auf Kredit bezahlt, wächst der Schuldenberg und damit auch die Zinsen. Dann bleibt immer weniger für Deiche, Schulen und Zuschüsse übrig.\n- Ohne Steuern hätte der Staat auch kaum Einnahmen, um das zurückzuzahlen. Er müsste neue Kredite für die alten aufnehmen, und irgendwann würde ihm wahrscheinlich niemand mehr Geld leihen.\n- Kredite verschieben das Bezahlen also nur auf später, sie ersetzen die Steuern nicht.",
+   "coach": [
+    "Sehr gut gelöst. **„Steuern und Ausgaben des Staates ordnen“ ist nach meiner Einschätzung geschafft und gespeichert.**\n\n- **Steuern ordnen:** Lohn-, Energie- und Grundsteuer hast du richtig nach dem eingeteilt, was besteuert wird.\n- **Aufgaben zuordnen:** Alle drei Zuordnungen stimmen. Bei der Grundschule hast du genau den Punkt getroffen: Ausschließen *könnte* man, aber man will es nicht.\n- **Begründen:** Du hast erklärt, warum Kredite die Steuern nicht ersetzen. Sie verschieben das Bezahlen nur, und die Zinsen kommen dazu.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du zwischen diesen beiden wählen:\n\n- **„Sozialversicherung und Solidarprinzip erklären“**, das nächste Lernthema\n- **„Lohnabrechnung, Deich und Buslinie: Modellland und sein Geld“**, eine Prüfungsaufgabe, die du allein bearbeitest\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0fca5a22-bb93-5100-9d51-044bd89486bb"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "1 Lernkarte aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "5d2cff83-fb2e-5ea8-94a0-071d8f0bd1c1",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist jetzt gestartet, hier kommt die ganze Aufgabe.\n\nDein aktives Lernziel: Lohnabrechnung, Deich und Buslinie: Modellland und sein Geld\n\nDu kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib einmal gesammelt ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfunden und vereinfacht.\n\n### Material 1: Zwei Belege\n\nTarek arbeitet als Tischler in Modellland. Ines wohnt auch dort. Sie geht noch zur Schule und bekommt keinen Lohn. Das Benzin bezahlt sie von ihrem Ersparten.\n\n| Tareks Lohnabrechnung für März | Euro |\n|---|---|\n| Lohn vor allen Abzügen | 3 000 |\n| Lohnsteuer | 320 |\n| Beiträge zur Kranken-, Renten- und Arbeitslosenversicherung | 630 |\n| ausgezahlter Lohn | 2 050 |\n\n| Tankbeleg von Ines vom 14. März | Euro |\n|---|---|\n| Preis für das Benzin | 47,60 |\n| darin Energiesteuer | 18,00 |\n| darin Umsatzsteuer | 7,60 |\n\n### Material 2: Der Haushalt\n\nDie Tabelle zeigt den Haushalt von Modellland für ein Jahr. Die Zahlen stehen in Milliarden Euro. Beide Seiten sind gleich hoch.\n\n| Einnahmen | | Ausgaben | |\n|---|---|---|---|\n| Lohnsteuer und Steuern auf Gewinne | 44 | Kindergeld und Hilfe bei wenig Einkommen | 52 |\n| Umsatzsteuer | 32 | Schulen und Büchereien | 26 |\n| Energiesteuer | 8 | Verteidigung | 24 |\n| Grundsteuer | 4 | Zinsen | 8 |\n| Gebühren | 11 | | |\n| neue Kredite | fehlt | | |\n\nGebühren sind Zahlungen für eine bestimmte Leistung, zum Beispiel für einen neuen Ausweis.\n\n### Material 3: Das Dorf Auental\n\nIn Auental leben 300 Haushalte. Alle Häuser stehen hinter derselben Stelle am Fluss. Ein Unternehmen will dort einen Deich bauen. Das ist ein Erdwall gegen Hochwasser. Er kostet 60 000 Euro. In einer Umfrage sagt jeder Haushalt ehrlich, dass ihm der Schutz 500 Euro wert ist. Das Unternehmen bittet jeden Haushalt um einen Beitrag von 250 Euro. Alle könnten so viel zahlen, aber niemand muss. Nur 24 Haushalte zahlen den Beitrag. Der Deich wird nicht gebaut. Dasselbe Unternehmen betreibt im Dorf ein Kino. Dort deckt der Eintritt alle Kosten.\n\n### Material 4: Die Buslinie\n\nDie Linie kostet im Monat 30 000 Euro. Die Fahrgäste machen zusammen 5 000 Fahrten im Monat. Ein Ticket für eine Fahrt kostet 2 Euro. Ohne Ticket darf niemand mitfahren. Den Rest der Kosten bezahlt der Staat aus Steuern. Morgens ist der Bus oft so voll, dass Menschen an der Haltestelle zurückbleiben. Mila macht eine Ausbildung und bekommt im Monat 800 Euro ausgezahlt. Sie hat kein Auto und braucht den Bus für 40 Fahrten im Monat.\n\nEine Abgeordnete sagt: „Der Bus ist kein öffentliches Gut. Deshalb ist er auch keine Aufgabe des Staates. Die Fahrgäste sollen die ganzen Kosten selbst tragen.“\n\n---\n\n### Aufgaben\n\n**A.** Ordne alle Steuerposten in Material 2 danach, was besteuert wird. Erkläre damit, warum Ines beim Tanken auch ohne Lohn zwei Steuern zahlt. Ein Abzug auf Tareks Lohnabrechnung ist keine Steuer. Nenne ihn und begründe, warum er keine ist. Berechne außerdem, wie viel Euro Steuern auf den beiden Belegen zusammen stehen.\n\n**B.** Berechne die neuen Kredite und den Anteil aller Steuern an den Einnahmen in Prozent. Drei der vier Ausgaben gehören jeweils zu einer der drei Aufgaben des Staates, die du gelernt hast. Ordne sie zu und begründe jede Zuordnung kurz. Nenne die Ausgabe, die zu keiner dieser drei Aufgaben gehört. Erkläre mit dem Steueranteil und zwei Ausgaben aus der Tabelle, warum Modellland seinen Haushalt insgesamt vor allem aus Steuern finanziert.\n\n**C.** Vergleiche, wie viel der Deich allen Haushalten zusammen wert ist und wie viel er kostet. Erschließe dann, warum trotzdem so wenige Haushalte gezahlt haben könnten. Nutze dazu den erbetenen Beitrag pro Haushalt und einen Unterschied zwischen Deich und Kino. Erkläre zum Schluss, warum der Staat mit Steuern das Problem lösen kann, an dem das Unternehmen gescheitert ist.\n\n**D.** Prüfe den ersten Satz der Abgeordneten mit beiden Merkmalen eines öffentlichen Gutes. Beurteile dann, ob ihr zweiter Satz daraus folgt, und begründe dein Urteil mit einer Aufgabe des Staates und mit Milas Lage. Berechne dazu, was Mila im Monat zahlen müsste, wenn die Fahrgäste die ganzen Kosten tragen, jede Fahrt gleich viel kostet und es bei 5 000 Fahrten bleibt. Nenne zum Schluss einen Grund, der für den Vorschlag der Abgeordneten spricht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fca5a22-bb93-5100-9d51-044bd89486bb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fca5a22-bb93-5100-9d51-044bd89486bb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nSteuern aus Material 2 nach dem, was besteuert wird:\n- **Einkommen und Gewinn:** Lohnsteuer und Steuern auf Gewinne (44 Mrd. €)\n- **Verbrauch:** Umsatzsteuer (32 Mrd. €) und Energiesteuer (8 Mrd. €)\n- **Grundbesitz:** Grundsteuer (4 Mrd. €)\n\nGebühren und neue Kredite sind keine Steuern.\n\nInes zahlt ohne Lohn Steuern, weil Energiesteuer und Umsatzsteuer nicht am Einkommen hängen, sondern am Verbrauch. Wer Benzin kauft, zahlt sie mit dem Preis, egal woher das Geld kommt.\n\nKeine Steuer sind die **Beiträge zur Kranken-, Renten- und Arbeitslosenversicherung (630 €)**. Tarek bekommt dafür einen Anspruch auf bestimmte Leistungen, z. B. Behandlung bei Krankheit oder später eine Rente. Eine Steuer hat keine solche bestimmte Gegenleistung.\n\nSteuern auf beiden Belegen: 320 + 18,00 + 7,60 = **345,60 €**\n\n**B.**\n\n- Ausgaben: 52 + 26 + 24 + 8 = 110 Mrd. €\n- Einnahmen ohne Kredite: 44 + 32 + 8 + 4 + 11 = 99 Mrd. €\n- **Neue Kredite:** 110 − 99 = **11 Mrd. €**\n- Steuern: 44 + 32 + 8 + 4 = 88 Mrd. €\n- **Steueranteil:** 88 : 110 = 0,8 = **80 %**\n\nZuordnung:\n- **Verteidigung → öffentliche Güter bereitstellen:** Vom Schutz kann man niemanden im Land ausschließen, und wenn einer geschützt ist, wird der andere nicht weniger geschützt.\n- **Schulen und Büchereien → Güter für alle zugänglich machen:** Man könnte Leute ausschließen, aber alle sollen lernen können, auch mit wenig Geld.\n- **Kindergeld und Hilfe bei wenig Einkommen → absichern und ausgleichen:** Familien und Menschen mit wenig Geld werden unterstützt.\n- **Zu keiner Aufgabe gehören die Zinsen.** Sie sind die Kosten für frühere Kredite.\n\nWarum vor allem Steuern: 80 % der Einnahmen sind Steuern. Bei der Verteidigung würde kaum jemand freiwillig zahlen, weil er auch ohne Zahlung geschützt ist. Bei der Hilfe bei wenig Einkommen kann man von den Empfängern kein Geld dafür verlangen, sonst wäre es keine Hilfe. Deshalb müssen alle gemeinsam und verpflichtend zahlen. Gebühren bringen nur 11 von 110 Mrd. €, und Kredite muss man mit Zinsen zurückzahlen.\n\n**C.**\n\n- Wert für alle: 300 · 500 € = 150 000 €\n- Kosten: 60 000 €\n- Der Deich ist den Haushalten also 90 000 € mehr wert, als er kostet (das 2,5-Fache).\n- Mit 250 € pro Haushalt hätten 60 000 : 250 = 240 Haushalte gereicht. Gezahlt haben nur 24 (8 %), das sind 6 000 €.\n\nWarum so wenige: Jedem ist der Schutz 500 € wert, also mehr als die 250 €. Am Wert liegt es also nicht, und am Geld auch nicht. Alle Häuser stehen aber hinter derselben Stelle: Wird der Deich gebaut, ist auch geschützt, wer nichts gezahlt hat. Dann lohnt es sich für den Einzelnen, nicht zu zahlen und auf die anderen zu hoffen. Manche denken vielleicht auch, dass ihr Geld verloren ist, wenn nicht genug mitmachen. Beim Kino geht das nicht, weil ohne Eintritt niemand reinkommt.\n\nDer Staat kann alle Haushalte zur Zahlung verpflichten. Bei gleicher Verteilung wären das 60 000 : 300 = 200 € pro Haushalt, also weniger als die 500 €, die der Schutz jedem wert ist. So kann sich niemand drücken und der Deich wird gebaut.\n\n**D.**\n\nErster Satz:\n- **Ausschließbarkeit:** Ohne Ticket darf niemand mitfahren, man kann also ausschließen.\n- **Rivalität:** Morgens ist der Bus voll. Wer einen Platz hat, nimmt ihn jemand anderem weg. Es gibt also Rivalität (zumindest morgens, in einem leeren Bus kaum).\n- **Ergebnis:** Der erste Satz stimmt, der Bus ist kein öffentliches Gut.\n\nZweiter Satz: Er **folgt nicht** daraus. Der Staat stellt nicht nur öffentliche Güter bereit, er macht auch Güter für alle zugänglich. Bei Schulen könnte man auch ausschließen, und trotzdem bezahlt er sie.\n\nMila:\n- Kosten pro Fahrt: 30 000 : 5 000 = 6 €\n- Ohne Staat: 40 · 6 € = **240 €** im Monat, das sind 30 % von 800 €\n- Jetzt: 40 · 2 € = 80 €, das sind 10 %\n- Sie müsste also 160 € mehr zahlen.\n\nSie hat kein Auto und braucht den Bus, vermutlich auch für die Ausbildung. 240 € wären für sie sehr viel. Deshalb finde ich, dass der Staat den Bus weiter mitbezahlen sollte, damit ihn auch Leute mit wenig Geld nutzen können.\n\nEin Grund für den Vorschlag: Wer nie Bus fährt, müsste nicht mehr über Steuern dafür mitzahlen, und der Staat könnte die 20 000 € im Monat (30 000 − 5 000 · 2) für etwas anderes ausgeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist nach meiner Einschätzung geschafft und gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Steuern und Belege | 3 / 3 | Alle Steuern richtig geordnet, Ines' Verbrauchsteuern und die Versicherungsbeiträge erklärt, 345,60 € berechnet |\n| **B** Haushalt | 3 / 3 | 11 Mrd. € Kredite und 80 % Steueranteil, alle Zuordnungen samt Zinsen begründet, Steuerfinanzierung an zwei Ausgaben erklärt |\n| **C** Deich | 3 / 3 | 150 000 € Wert gegen 60 000 € Kosten, Hoffen auf die Zahlung anderer erklärt, Unterschied zum Kino und Lösung durch Pflichtzahlung |\n| **D** Buslinie | 3 / 3 | Ausschließbarkeit und Rivalität geprüft, Fehlschluss erkannt, 240 € für Mila, Gegenargument genannt |\n\n**Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Lösung mit ihr. Deine Zusatzrechnungen in C (240 Haushalte hätten gereicht, als Pflichtbeitrag wären es 200 € pro Haushalt) machen das Argument noch anschaulicher.\n\n**Zu D:** Beim Urteil sind beide Richtungen möglich. Man kann auch den vollen Fahrpreis für gerechter halten, weil dann zahlt, wer fährt. Dafür braucht man aber einen eigenen Grund. „Der Bus ist kein öffentliches Gut“ allein reicht nicht.\n\nAls Nächstes käme **„Sozialversicherung und Solidarprinzip erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fca5a22-bb93-5100-9d51-044bd89486bb",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 19
+   }
+  }
+ ]
+}

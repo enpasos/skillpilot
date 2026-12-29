@@ -8,13 +8,14 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
 /** How a course looks in the choice of courses (`CourseArt`). */
-export type CourseLook = 'biology' | 'chemistry' | 'mathematics' | 'physics' | 'linear-algebra' | 'radiation'
+export type CourseLook = 'biology' | 'chemistry' | 'economics' | 'mathematics' | 'physics' | 'linear-algebra' | 'radiation'
 
 const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
   '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics', look: 'mathematics' },
   '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a': { de: 'Physik', en: 'Physics', look: 'physics' },
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry', look: 'chemistry' },
   '08a43a1b-d97e-522c-9dfa-c950a493364e': { de: 'Biologie', en: 'Biology', look: 'biology' },
+  '605bdaf6-32d5-56fd-8d92-5a80c2fd2901': { de: 'Wirtschaftswissenschaften', en: 'Economics', look: 'economics' },
 }
 /** Courses outside the school, each with the school subject it belongs to. The package-consumer edition carries no repository curriculum, so its start page leads to the choice of curricula instead. */
 const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; look: CourseLook; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
@@ -124,7 +125,9 @@ export function publicMapStart(search: string, language: Language) {
   const chosen = schoolCourse(search)
   const isHere = ({ landscapeId, course }: SchoolCourse) => landscapeId === chosen?.landscapeId && course === chosen.course
   const unfinished = !!chosen && !FINISHED_SCHOOL_COURSES.some(isHere)
-  const subjects = Object.entries(SCHOOL_SUBJECTS).map(([id, titles]) => ({ id, title: titles[language], look: titles.look }))
+  // A subject that is still being worked on is no choice yet, unless the address names one of its courses.
+  const subjects = Object.entries(SCHOOL_SUBJECTS).filter(([id]) => id === chosen?.landscapeId || FINISHED_SCHOOL_COURSES.some(course => course.landscapeId === id))
+    .map(([id, titles]) => ({ id, title: titles[language], look: titles.look }))
     .sort((a, b) => a.title.localeCompare(b.title, language))
   const university = { de: 'Hochschule', en: 'University' }[language]
   const levels: { id: CourseLevel; title: string }[] = [

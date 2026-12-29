@@ -31,7 +31,8 @@ line here only when nearly every task depends on it, and this file stays at abou
 
 **Wirtschaftswissenschaften** and then **Politik und Wirtschaft** go to **M9 as whole courses**: grades 8 to 10, GK and
 LK, each without a Land. The Product Owner ordered it on 28 December 2026. Read the
-[working plan](docs/dev/m9-wirtschaft.md) first, and one of the four finished subjects as a pattern.
+[working plan](docs/dev/m9-wirtschaft.md) first, and one of the four finished subjects as a pattern. All 217 blocks of
+Wirtschaftswissenschaften have M9; the subject follows when 29 of its goals have their place in Politik und Wirtschaft.
 
 **Finished with M8 and M9:** Chemistry, Biology (27 December 2026), Mathematics and Physics (28 December 2026), each with
 its order (GitHub issues #668 to #671) and its working plan: [Chemistry](docs/dev/m9-chemie.md),

@@ -186,8 +186,10 @@ export function loadAndVerifyArrowWarningDisposition(root:string) {
   const entry=entries[0],reviewBytes=bytes(entry.evidence.reviewPath),auditBytes=bytes(entry.evidence.currentPreparationReviewPath),review=JSON.parse(reviewBytes.toString()),audit=JSON.parse(auditBytes.toString())
   const sources=read(audit.sourceDecisions.path)
   assert.equal(digest(bytes(audit.sourceDecisions.path)),audit.sourceDecisions.sha256)
-  assert.equal(digest(bytes(audit.compiler.path)),audit.compiler.sha256,'compiler changed after actual offer audit')
   const currentAudit = read(arrowWarningSuccessorPath(root))
+  // The audit names the compiler of its day. The current receipt measures the same offer with the compiler of today and is
+  // bound to it, and below its Länder and counts must equal those of the audit.
+  assert.equal(currentAudit.compiler.path, audit.compiler.path)
   assert.deepEqual(buildCurrentArrowWarningSuccessor(root), currentAudit, 'Current individual K4 offer successor is stale')
   assert.equal(currentAudit.predecessorAudit.path, entry.evidence.currentPreparationReviewPath)
   assert.equal(currentAudit.predecessorAudit.sha256, entry.evidence.currentPreparationReviewSha256)

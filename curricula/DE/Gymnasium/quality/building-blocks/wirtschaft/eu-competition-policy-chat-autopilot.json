@@ -1,0 +1,596 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f0cfcedf-43d2-5316-90d8-1494ab19a211",
+ "label": "eu-competition-policy",
+ "title": "Wettbewerbspolitik der Europäischen Union",
+ "taskId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+ "contentSha256": "sha256:31d485c021f96d721e0b39d7bf301bc3a25d73ca95626aa2a846bfb239969215",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Wettbewerbspolitik der Europäischen Union: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:8717538b2b4b2ef5c688a9e09c9ee09df3ecc87ef2ee266100668f7f89d6ba6e",
+   "sha256": "sha256:d8dc55025367d2d6f1b04ec1908a51abc4ec456dbd6f31c4cea940fd4f416db2",
+   "bytes": 302514,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63f5680817e6dab88946dfeb7b13ce7d3c4240fa9d346e241048b26271658762",
+    "rubricRevision": "sha256:cb00e5a54acdeadab1e2645b852100d4d5312df1c805c7ed97abfa884d40680b",
+    "fingerprint": "sha256:b1d6ec5969cc74c4a5792759742e77662606f2cb72e5a116d7bf7a6bc4be638f",
+    "passedAt": "2026-12-28T22:24:45.190980Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63f5680817e6dab88946dfeb7b13ce7d3c4240fa9d346e241048b26271658762",
+    "rubricRevision": "sha256:cb00e5a54acdeadab1e2645b852100d4d5312df1c805c7ed97abfa884d40680b",
+    "fingerprint": "sha256:b1d6ec5969cc74c4a5792759742e77662606f2cb72e5a116d7bf7a6bc4be638f",
+    "passedAt": "2026-12-28T22:24:45.190980Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "toTitle": "Das Leitbild der Konsumentensouveränität beurteilen",
+   "to": {
+    "block": "how-much-power-buyers-have",
+    "unitId": "bc1adac0-ea44-537a-917b-c2d161047696"
+   },
+   "turn": 26,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:23:18.097Z",
+   "endedAt": "2026-12-28T22:23:59.266Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:24:00.080Z",
+   "endedAt": "2026-12-28T22:24:54.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6ac71ad7-5680-594d-bcf3-43a7c525b837": "Die Wettbewerbspolitik der Europäischen Union beurteilen",
+  "990335cb-9235-50f2-b5a3-dbeef747f1e2": "Zwei Fährenbauer und das Nein aus Brüssel",
+  "e38f901c-33b3-54fa-bb73-c6797eb68e9e": "Das Leitbild der Konsumentensouveränität beurteilen",
+  "436335d7-fc30-50eb-becd-d8bbcd93c33e": "Heizöl und Streusalz: Modellland besteuert den Winter"
+ },
+ "cost": {
+  "coachUsd": 0.4229,
+  "learnerUsd": 0.1029,
+  "totalUsd": 0.5258
+ },
+ "startedAt": "2026-12-28T22:23:18.097Z",
+ "finishedAt": "2026-12-28T22:24:54.330Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Heizöl**\n\n*Zeichnung* (ein Foto kann ich gerade nicht hochladen, deshalb beschreibe ich sie):\n- Waagerechte Achse: Menge in Einheiten zu je 100 Litern pro Monat. Senkrechte Achse: Preis in Euro je Einheit.\n- Nachfrage: fallende Gerade durch (10 000 | 80) und (9 000 | 100).\n- Angebot: steigende Gerade durch (7 000 | 60) und (10 000 | 80).\n- Gleichgewicht ohne Steuer: 80 Euro, 10 000 Einheiten.\n- Die Steuer passt als senkrechte Strecke von 20 Euro bei **9 250 Einheiten** zwischen die Kurven, oben an der Nachfrage bei 95 Euro, unten am Angebot bei 75 Euro.\n\n*Rechnung:* Nachfrage Q = 14 000 − 50·P, Angebot Q = 150·P − 2 000. Mit Käuferpreis = Verkäuferpreis + 20 gilt:\n14 000 − 50·(P + 20) = 150·P − 2 000, also P = 75.\n\n- Meldung 1 stimmt: Die Händler behalten 75 Euro.\n- Meldung 2 stimmt nicht: Es werden **9 250** Einheiten gekauft. Bei 9 000 wäre der Käuferpreis 100, der Händler bekäme 80 und würde 10 000 anbieten. Das passt nicht zusammen.\n- Käuferpreis: **95 Euro**. Die Käufer tragen 15 von 20 Euro (**75 %**), die Händler 5 Euro (**25 %**).\n- Aufkommen: 20 · 9 250 = **185 000 Euro**\n- Wohlfahrtsverlust: ½ · 20 · 750 = **7 500 Euro**\n\nVerloren gehen die Vorteile aus 750 Einheiten, die nicht mehr gehandelt werden, obwohl sie den Käufern mehr wert wären, als ihre Bereitstellung kostet. Das Aufkommen gehört nicht dazu, weil das Geld nur von Käufern und Händlern zum Staat wandert.\n\n**Teil B: Streusalz**\n\n- Nachfrage: Menge −800/4 000 = −20 %, Preis +1/10 = +10 %, Elastizität **−2** (elastisch)\n- Angebot: Menge −20 %, Preis −4/10 = −40 %, Elastizität **0,5** (unelastisch)\n\nDie **Anbieter** können schlechter ausweichen. Sie tragen 4 Euro (80 %), die Käufer nur 1 Euro (20 %). Würde man den Käufern viel mehr aufschlagen, ginge die Nachfrage stark zurück und es bliebe Salz unverkauft. Die Anbieter verringern ihre Menge auch bei sinkendem Erlös nur wenig, deshalb bleibt der größte Teil bei ihnen.\n\nMögliche Gründe: Die Käufer können auf Splitt oder Sand umsteigen. Die Anbieter haben Anlagen und Lager, die sie kaum anders nutzen können.\n\n**Teil C: Erhöhung auf 40 Euro**\n\n14 000 − 50·(P + 40) = 150·P − 2 000, also P = 70. Käuferpreis **110 Euro**, Menge 8 500.\nAufkommen: 40 · 8 500 = **340 000 Euro**.\n\n- „Das Aufkommen verdoppelt sich“ ist falsch. Verdoppelt wären es 370 000 Euro. Es steigt nur auf etwa das 1,84-Fache, weil die Menge von 9 250 auf 8 500 sinkt.\n- „Die Haushalte merken nichts“ ist falsch. Der Käuferpreis steigt von 95 auf 110 Euro, also um 15 der zusätzlichen 20 Euro.\n\nDer höhere Käuferpreis gibt den Anreiz, weniger zu kaufen, und der niedrigere Nettoerlös (70 statt 75) den Anreiz, weniger anzubieten. Wer überweist, sagt nichts darüber, wer die Steuer trägt. Das hängt davon ab, wie stark beide Seiten ausweichen können und wie sich die Preise dadurch ändern.\n\n*Pension:* Schwelle 6 % von 10 000 = 600 Euro im Jahr.\n- Bei 20 Euro Steuer: 6 · 95 = 570 Euro < 600, sie **dämmt nicht**.\n- Bei 40 Euro Steuer: 6 · 110 = 660 Euro ≥ 600, sie **dämmt**.\n\nDie Steuer macht Heizöl teurer, dadurch ist das Sparen mehr wert und die Investition lohnt sich.\n\n**Teil D: Rückgabe**\n\nMehrausgaben bei 15 Euro Preisanstieg: Demir 2 · 15 = 30 Euro, Falk 3 · 15 = 45 Euro.\nSteuersenkung um 1 Prozentpunkt: Demir 20 Euro, Falk 60 Euro.\n\n| | Pauschale | Steuersenkung |\n|---|---|---|\n| Demir | +30 − 30 = **0 Euro** | +20 − 30 = **−10 Euro** |\n| Falk | +30 − 45 = **−15 Euro** | +60 − 45 = **+15 Euro** |\n\n*Entscheidung: die Pauschale.*\n- Verteilung (für die Pauschale): Der Haushalt mit dem kleineren Einkommen wird voll entlastet. Bei der Steuersenkung verliert Demir, während Falk mit dem dreifachen Einkommen sogar gewinnt.\n- Arbeitsanreiz (für die Steuersenkung): Von jedem zusätzlichen Euro bleiben 81 statt 80 Cent, die Pauschale ändert daran nichts.\n\nDie Verteilung wiegt für mich schwerer. Ein Cent mehr je Euro ist ein sehr kleiner Anreiz, und wegen der zwei gegenläufigen Wirkungen ist nicht einmal sicher, dass mehr gearbeitet wird. Die Belastung für Demir ist dagegen sicher. Das ist eine Wertung, bei der mir der Schutz kleiner Einkommen wichtiger ist.\n\n*Annahme:* Die Haushalte arbeiten so viel wie vorher, die Einkommen bleiben also gleich. Falls die Steuersenkung doch deutlich mehr Arbeit auslöst, steigen Einkommen und Steuereinnahmen. Dann spräche mehr für die Steuersenkung, besonders wenn auch Haushalte wie Demir mehr arbeiten und so ihren Verlust von 10 Euro ausgleichen könnten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 11,5 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung beherrschst du die Prüfungsaufgabe „Heizöl und Streusalz“, und das ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A: Heizöl | 2,5 / 3 | Inhaltlich richtig, die Zeichnung fehlt |\n| B: Streusalz | 3 / 3 | vollständig |\n| C: Erhöhung und Pension | 3 / 3 | vollständig |\n| D: Rückgabe | 3 / 3 | vollständig |\n\n**A:** Du hast beide Meldungen richtig geprüft: 75 Euro stimmen, richtig sind 9 250 statt 9 000 Einheiten. Auch Käuferpreis, Lastverteilung (75 % zu 25 %), Aufkommen und Wohlfahrtsverlust sind korrekt. Der halbe Punkt Abzug liegt nur daran, dass die verlangte Zeichnung nicht vorlag. Deine Beschreibung war richtig, ersetzt sie aber nicht.\n\n**B:** Beide Elastizitäten (−2 und 0,5) stimmen, ebenso der Schluss, dass die Anbieter schlechter ausweichen können, und deine Gründe. Noch knapper geht die Erklärung so: Beide Mengen sinken um 20 %. Dafür genügen bei den Käufern 10 % Preisanstieg, bei den Anbietern muss der Erlös aber um 40 % fallen.\n\n**C:** Du hast beide Sätze der Abgeordneten widerlegt und die Entscheidung der Pension mit 570 und 660 Euro gegenüber der Schwelle von 600 Euro richtig begründet.\n\n**D:** Alle vier Beträge stimmen. Du hast Verteilung und Arbeitsanreiz gegeneinander abgewogen, deine Wertung offengelegt und eine Annahme geprüft. In der Musterlösung zählt auch das Urteil für die Steuersenkung, wenn es entsprechend begründet ist.\n\nAls nächstes Thema steht **„Die Wettbewerbspolitik der Europäischen Union beurteilen“** an. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "expectedStateVersion": 18,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "436335d7-fc30-50eb-becd-d8bbcd93c33e",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.5,
+    "learner": 24.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Wettbewerbspolitik der Europäischen Union beurteilen**\n\n**Was hast du zu diesem Ziel schon gelöst?** Frühere Gespräche sehe ich hier nicht. Wenn du noch nichts oder wenig dazu gemacht hast oder lieber erst eine Erklärung möchtest, sag es einfach. Sonst kannst du direkt mit dieser Übung loslegen.\n\n### Fliesen, Milch und Fahrräder\n\nAlle Angaben sind erfunden. Die Modellstaaten Norvia, Sudria und Westria gehören in dieser Übung zur EU.\n\n- **Fliesen:** Drei Hersteller aus Norvia, Sudria und Westria vereinbaren heimlich Mindestpreise für alle drei Länder.\n- **Milch:** Die Molkereien Weidora und Kremmel wollen fusionieren. Die Tabelle zeigt ihre Jahresumsätze in Millionen Euro.\n- **Fahrräder:** Norvia will der Fabrik Tretwerk 80 Millionen Euro schenken, damit sie nicht schließt. Kein anderer Betrieb bekommt etwas. Tretwerk verkauft die Hälfte seiner Räder in andere EU-Staaten.\n\n| Molkerei | weltweit | in der EU | davon in Norvia |\n|---|---|---|---|\n| Weidora | 4 000 | 2 000 | 1 500 |\n| Kremmel | 3 000 | 1 200 | 600 |\n\n**a)** Ordne jedem der drei Fälle das passende Instrument der EU-Wettbewerbspolitik zu. Begründe bei Fliesen und Fahrrädern, warum die EU zuständig sein kann.\n\n**b)** Prüfe für die Molkereien beide Umsatzschwellen und die Ausnahme. Wer prüft die Fusion? Rechne dann rückwärts: Wie viel Umsatz müsste Kremmel bei gleichem EU-Umsatz in Norvia machen, damit die Ausnahme gilt?\n\n**c)** Ein Minister aus Norvia sagt: „Das Geld für Tretwerk kommt aus unserem eigenen Haushalt. Also geht es die EU nichts an.“ Finde den Denkfehler. Erkläre die Wirkung auf andere Staaten in einer Kette mit mindestens drei Schritten.\n\n**d)** Die Kommission verbietet die Hilfe für Tretwerk. Sie sieht keinen Grund für eine Ausnahme. In der Fabrik arbeiten 900 Menschen. Eine Fahrradfabrik in Sudria mit 700 Beschäftigten arbeitet ohne Staatshilfe. Beurteile das Verbot. Nenne den stärksten Grund dafür und den stärksten Grund dagegen. Wäge beide ab und sag, ob dein Urteil eher an einer Tatsache oder an einem Wert hängt.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e38f901c-33b3-54fa-bb73-c6797eb68e9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache alles auf einmal.\n\n**a) Instrumente**\n- **Fliesen:** Kartellverbot (Art. 101 AEUV), weil es eine heimliche Preisabsprache ist. Die EU ist zuständig, weil die Mindestpreise in drei Mitgliedstaaten gelten und damit den Handel zwischen ihnen beeinträchtigen.\n- **Milch:** Fusionskontrolle.\n- **Fahrräder:** Beihilfenkontrolle (Art. 107 AEUV). Die EU ist zuständig, weil nur Tretwerk Staatsgeld bekommt und die Hälfte der Räder ins EU-Ausland geht. Das kann den Wettbewerb und den Handel verzerren.\n\n**b) Schwellen**\n- Weltweit zusammen: 4 000 + 3 000 = 7 000 Mio. €, das ist mehr als 5 000.\n- In der EU einzeln: 2 000 und 1 200 Mio. €, beide mehr als 250.\n- Ausnahme (beide machen mehr als zwei Drittel ihres EU-Umsatzes im selben Staat): Weidora 1 500 / 2 000 = 75 %, ja. Kremmel 600 / 1 200 = 50 %, nein. Die Ausnahme gilt also nicht, und die **EU-Kommission** prüft.\n- Rückwärts: 2/3 · 1 200 = 800. Kremmel müsste **mehr als** 800 Mio. € in Norvia machen, genau 800 reichen nicht.\n\nIch meine, es gibt noch eine zweite, niedrigere Schwelle für Fälle, die die erste verfehlen. Die brauche ich hier nicht, weil die erste schon erfüllt ist.\n\n**c) Denkfehler**\nDer Minister schaut nur darauf, woher das Geld kommt. Entscheidend ist aber, wo es wirkt.\nKette: Tretwerk bekommt 80 Mio. € → kann seine Räder billiger anbieten oder trotz Verlusten weiterproduzieren → Fabriken in anderen Staaten, die ohne Hilfe arbeiten, verlieren Aufträge → dort sinken Gewinne und Stellen sind in Gefahr → diese Staaten zahlen vielleicht auch Subventionen, und es entsteht ein Subventionswettlauf.\n\n**d) Urteil zum Verbot**\n- **Stärkster Grund dafür:** Gleiche Wettbewerbsbedingungen. Sonst könnte die Fabrik in Sudria mit 700 Beschäftigten verdrängt werden, obwohl sie vielleicht effizienter ist. Die Arbeitslosigkeit würde dann nur verschoben.\n- **Stärkster Grund dagegen:** 900 Menschen können ihre Arbeit verlieren, was auch die Region um das Werk hart treffen kann.\n- **Abwägung:** Ich halte das Verbot für richtig. Die 80 Mio. € helfen nur einem Betrieb, und ich sehe nichts, was zeigt, dass er danach allein bestehen kann. Den Beschäftigten könnte man eher direkt helfen, z. B. mit Umschulungen.\n- **Tatsache oder Wert:** Eher an einer Tatsache, nämlich ob Tretwerk nur vorübergehend in Schwierigkeiten ist oder dauerhaft nicht wettbewerbsfähig. Ein Wert spielt trotzdem mit: wie viel einem die Jobs vor Ort im Vergleich zu fairem Wettbewerb wert sind.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Die Wettbewerbspolitik der Europäischen Union beurteilen“ ist damit für mich erreicht und gespeichert.**\n\n- **a)** Alle drei Instrumente stimmen, und du hast die Zuständigkeit mit dem Handel zwischen den Mitgliedstaaten begründet.\n- **b)** Schwellen, Ausnahme und Rückrechnung sind richtig, auch das „mehr als 800“. Die zweite Schwellenregel gibt es tatsächlich.\n- **c)** Du hast den Denkfehler getroffen: Es zählt, wo das Geld wirkt, nicht, woher es kommt. Deine Kette ist schlüssig.\n- **d)** Du wägst klar ab und trennst Tatsachenfrage und Wertfrage sauber.\n\n**Ein Tipp für die Prüfung:** Sag bei der Tatsachenfrage auch, wie dein Urteil ausfiele, wenn die Annahme nicht stimmt. Zum Beispiel: „Wäre Tretwerk nur vorübergehend in Not, käme eher eine Ausnahme mit Auflagen in Betracht.“\n\nAls Nächstes steht die Prüfung **„Zwei Fährenbauer und das Nein aus Brüssel“** an (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, die Rückmeldung kommt danach.\n\n**Sollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ac71ad7-5680-594d-bcf3-43a7c525b837",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim Ziel zur EU-Wettbewerbspolitik ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Fährenbauer und das Nein aus Brüssel\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab.\n\n---\n\nAlle Angaben zum Fall sind erfundene Modelldaten. Die Modellstaaten Arland und Belland gehören in dieser Aufgabe zur EU.\n\n**Der Plan.** Brandholm aus Arland und Levanta aus Belland bauen Fähren. Sie wollen fusionieren. Ihre Käufer sitzen in 12 EU-Staaten.\n\n**Tabelle Umsatz:** Jahresumsatz in Millionen Euro\n\n| Firma | weltweit | in der EU | davon in Arland | davon in Belland |\n|---|---|---|---|---|\n| Brandholm | 3 600 | 1 500 | 1 200 | 100 |\n| Levanta | 1 900 | 900 | 90 | 630 |\n\n**Zwei Märkte.** Hochseefähren fahren lange Strecken auf dem Meer. Elektrofähren fahren kurze Strecken in Häfen. Kein Käufer kann den einen Typ durch den anderen ersetzen. Bei einer Ausschreibung fordert ein Käufer Angebote an. In diesem Fall bekommt immer das günstigste Angebot den Auftrag.\n\n**Tabelle Ausschreibungen:** Käufer in der EU, letzte 5 Jahre\n\n| Angabe | Hochseefähren | Elektrofähren |\n|---|---|---|\n| Ausschreibungen insgesamt | 50 | 40 |\n| davon: Brandholm und Levanta machten die zwei günstigsten Angebote | 5 | 30 |\n| davon: Auftrag ging an eine Werft von außerhalb der EU | 30 | 0 |\n| Jahre, bis eine neue Werft die nötige Zulassung bekommt | 1 | 6 |\n\n**Die Entscheidung.** Die EU-Kommission untersagt die Fusion. In einem der beiden Märkte sieht sie keine Gefahr, im anderen eine erhebliche Behinderung des Wettbewerbs. Die Firmen hatten angeboten, Levantas Geschäft in diesem Markt an die kleine Werft Sundo zu verkaufen. Sundo hat erst 2 Schiffe dieser Art gebaut. Der Kommission genügt das nicht.\n\n**Die Regierungen.** Arland und Belland hatten die Fusion unterstützt. Sie schätzen, dass beide Firmen zusammen ihre Schiffe im Durchschnitt um 6 % billiger bauen könnten. So könnten sie sich gegen Werften von außerhalb der EU behaupten, die Geld von ihren Staaten bekommen. Das sichere 2 000 Arbeitsplätze in beiden Ländern.\n\n**Die Steuerpläne.** Nach dem Nein plant Arland zwei Maßnahmen. Der Kommission hat es davon noch nichts gesagt.\n- **Plan Brandholm:** Nur Brandholm muss 60 Millionen Euro Steuern auf seinen Gewinn nicht zahlen. Damit soll es seine Fähren in der ganzen EU billiger anbieten.\n- **Plan Alle:** Der Steuersatz auf Gewinne sinkt für alle Unternehmen in Arland gleich, in jeder Branche und bei jeder Größe.\n\n### Gesetzesauszug\n„Gemeinschaftsweit“ heißt hier EU-weit. „Gemeinsamer Markt“ meint den Binnenmarkt.\n\n- **EG-Fusionskontrollverordnung, Artikel 1 Absatz 2:** „Ein Zusammenschluss hat gemeinschaftsweite Bedeutung, wenn folgende Umsätze erzielt werden: a) ein weltweiter Gesamtumsatz aller beteiligten Unternehmen zusammen von mehr als 5 Mrd. EUR und b) ein gemeinschaftsweiter Gesamtumsatz von mindestens zwei beteiligten Unternehmen von jeweils mehr als 250 Mio. EUR; dies gilt nicht, wenn die beteiligten Unternehmen jeweils mehr als zwei Drittel ihres gemeinschaftsweiten Gesamtumsatzes in ein und demselben Mitgliedstaat erzielen.“ Fusionen mit gemeinschaftsweiter Bedeutung prüft grundsätzlich die Kommission.\n- **EG-Fusionskontrollverordnung, Artikel 2 Absatz 3:** „Zusammenschlüsse, durch die wirksamer Wettbewerb im Gemeinsamen Markt oder in einem wesentlichen Teil desselben erheblich behindert würde, […] sind für mit dem Gemeinsamen Markt unvereinbar zu erklären.“\n- **AEUV, Artikel 107 Absatz 1:** „Soweit in den Verträgen nicht etwas anderes bestimmt ist, sind staatliche oder aus staatlichen Mitteln gewährte Beihilfen gleich welcher Art, die durch die Begünstigung bestimmter Unternehmen oder Produktionszweige den Wettbewerb verfälschen oder zu verfälschen drohen, mit dem Binnenmarkt unvereinbar, soweit sie den Handel zwischen Mitgliedstaaten beeinträchtigen.“\n- **AEUV, Artikel 108 Absatz 3:** „Die Kommission wird von jeder beabsichtigten Einführung oder Umgestaltung von Beihilfen so rechtzeitig unterrichtet, dass sie sich dazu äußern kann. […] Der betreffende Mitgliedstaat darf die beabsichtigte Maßnahme nicht durchführen, bevor die Kommission einen abschließenden Beschluss erlassen hat.“ Befreiungen von dieser Regel gibt es, sie spielen hier aber keine Rolle.\n\n### Aufgaben\n\n**A.** Das Ministerium von Arland sagt: „Beide Firmen machen mehr als zwei Drittel ihres EU-Umsatzes in nur einem Staat. Also war die Kommission gar nicht zuständig.“ Prüfe mit Artikel 1 und der Tabelle Umsatz beide Umsatzschwellen und die Ausnahme. Berechne dafür den gemeinsamen weltweiten Umsatz und für jede Firma den Anteil ihres stärksten Staates am EU-Umsatz. Beurteile dann die Aussage. Erkläre außerdem, warum es hier auch wirtschaftlich sinnvoll ist, dass nicht Arland allein entscheidet.\n\n**B.** Erschließe aus der Tabelle Ausschreibungen, in welchem Markt die Kommission die Gefahr sieht. Berechne und vergleiche dazu für beide Märkte den Anteil der Ausschreibungen, bei denen Brandholm und Levanta die zwei günstigsten Angebote machten. Gib die Anteile in Prozent an. Vergleiche außerdem entweder die Erfolge der Werften von außerhalb der EU oder die Dauer der Zulassung. Erkläre Schritt für Schritt, wie die Fusion im gefährdeten Markt zu höheren Preisen führen kann.\n\n**C.** Eine Ministerin aus Arland sagt über den Plan Brandholm: „Wir überweisen der Firma keinen Cent. Außerdem liegen 60 Millionen Euro weit unter den Umsatzschwellen der EU. Also ist die Kommission nicht zuständig.“ Nenne das Instrument der EU-Wettbewerbspolitik, um das es hier geht, und beurteile beide Begründungen der Ministerin. Zeige dabei mit Artikel 107, wie der Plan den Wettbewerb in anderen EU-Staaten beeinflussen kann. Erkläre dann, warum der Plan Alle anders zu behandeln ist. Gib zum Schluss an, was Arland beim Plan Brandholm tun muss, bevor es ihn umsetzen darf.\n\n**D.** Beurteile, ob die Untersagung der Fusion überzeugt. Stelle dazu einen starken Grund für das Nein und einen starken Grund dagegen einander gegenüber. Stütze beide auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Annahme über Tatsachen, von der dein Urteil abhängt, und gib an, wie sich dein Urteil ändert, wenn sie nicht stimmt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e38f901c-33b3-54fa-bb73-c6797eb68e9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuständigkeit**\n\n*Schwelle a (weltweit):* 3 600 + 1 900 = 5 500 Mio. Euro. Das sind mehr als 5 000 Mio., also ist sie erfüllt.\n\n*Schwelle b (EU):* Brandholm hat 1 500 Mio. und Levanta 900 Mio. Beide liegen über 250 Mio., also ist sie erfüllt.\n\n*Ausnahme:*\n- Brandholm: stärkster Staat ist Arland mit 1 200 / 1 500 = 80 %.\n- Levanta: stärkster Staat ist Belland mit 630 / 900 = 70 %.\n\nBeide liegen über zwei Dritteln (66,7 %), aber in **verschiedenen** Staaten. Die Ausnahme verlangt „ein und denselben Mitgliedstaat“ und greift deshalb nicht.\n\n*Urteil:* Die Aussage des Ministeriums ist falsch. Die Fusion hat gemeinschaftsweite Bedeutung, und die Kommission war zuständig.\n\n*Wirtschaftlich:* Die Käufer sitzen in 12 EU-Staaten. Höhere Preise würden also auch Käufer außerhalb von Arland treffen. Arland hätte den Anreiz, vor allem die Gewinne und Arbeitsplätze der eigenen Firma zu sehen und die Nachteile für Käufer anderswo zu wenig zu beachten.\n\n**B. Welcher Markt ist gefährdet?**\n\n- Hochseefähren: 5 / 50 = 10 %\n- Elektrofähren: 30 / 40 = 75 %\n\nAußerdem gingen bei Hochseefähren 30 / 50 = 60 % der Aufträge an Werften von außerhalb der EU, bei Elektrofähren 0 %. Die Gefahr liegt also bei den **Elektrofähren**.\n\n*Wirkungskette:*\n1. In 75 % der Ausschreibungen sind die beiden die engsten Konkurrenten.\n2. Bisher muss jeder den anderen unterbieten, um den Auftrag zu bekommen.\n3. Nach der Fusion fällt dieser Druck weg, weil es nur noch ein Angebot der beiden gibt.\n4. Die fusionierte Firma kann ihren Preis bis knapp unter das nächstgünstige Angebot (bisher das drittbeste) anheben und bekommt trotzdem den Auftrag.\n5. Die Käufer können nicht auf Hochseefähren ausweichen, und eine neue Werft braucht 6 Jahre für die Zulassung. Die höheren Preise können also lange bestehen.\n\n**C. Die Steuerpläne**\n\nDas Instrument ist die **Beihilfenkontrolle** (Art. 107 und 108 AEUV).\n\n*„Wir überweisen keinen Cent“:* Das überzeugt nicht. Art. 107 erfasst Beihilfen „gleich welcher Art“ aus staatlichen Mitteln. Wenn Arland auf 60 Mio. Euro Steuern verzichtet, fehlt das Geld im Staatshaushalt, und Brandholm hat 60 Mio. mehr. Das wirkt wie eine Überweisung.\n\n*„Unter den Umsatzschwellen“:* Das überzeugt auch nicht. Die Schwellen aus Art. 1 gelten nur für die Fusionskontrolle, nicht für Beihilfen. Außerdem sind 60 Mio. ein Steuerbetrag und kein Umsatz.\n\n*Wirkung nach Art. 107:* Nur Brandholm wird begünstigt. Die Firma kann ihre Fähren in der ganzen EU billiger anbieten. Werften in anderen Staaten, etwa Levanta in Belland, können dann Ausschreibungen verlieren, obwohl sie nicht teurer produzieren. Das verfälscht den Wettbewerb und beeinträchtigt den Handel zwischen den Mitgliedstaaten.\n\n*Plan Alle:* Die Steuersenkung gilt für alle Unternehmen in jeder Branche und Größe. Es werden also keine „bestimmten Unternehmen oder Produktionszweige“ begünstigt. Sie ist deshalb keine Beihilfe im Sinn von Art. 107, sondern allgemeine Steuerpolitik.\n\n*Was Arland tun muss:* Es muss den Plan Brandholm vorher der Kommission melden (Art. 108 Abs. 3) und darf ihn nicht durchführen, bevor die Kommission abschließend entschieden hat.\n\n**D. Überzeugt die Untersagung?**\n\n*Grund für das Nein:* Bei Elektrofähren waren die beiden in 30 von 40 Ausschreibungen die zwei Günstigsten, keine Werft von außerhalb der EU bekam einen Auftrag, und neue Anbieter brauchen 6 Jahre. Der Wettbewerb würde also stark und lange geschwächt. Sundo mit erst 2 gebauten Schiffen kann Levanta wahrscheinlich nicht ersetzen.\n\n*Grund dagegen:* Die Firmen könnten laut Regierungen um 6 % billiger bauen, sich so gegen staatlich unterstützte Werften behaupten und 2 000 Arbeitsplätze sichern.\n\n*Abwägung:* Das Nein wiegt für mich schwerer. Die 6 % sind nur eine Schätzung von Regierungen, die die Fusion unterstützen. Ohne Konkurrenzdruck ist auch nicht sicher, dass die Ersparnis bei den Käufern ankommt. Die Konkurrenz von außerhalb der EU zeigt sich bisher nur bei Hochseefähren (60 %), nicht im gefährdeten Markt (0 %). Die Arbeitsplätze sind wichtig, aber nach dem Gesetzesauszug (Art. 2 Abs. 3) kommt es auf die Behinderung des Wettbewerbs an.\n\n*Annahme:* Mein Urteil hängt davon ab, dass Werften von außerhalb der EU auch in den nächsten Jahren nicht in den Markt für Elektrofähren kommen. Wenn sie dort bald zugelassen wären und günstig mitbieten würden, gäbe es trotz Fusion Preisdruck. Dann würde ich die Fusion eher erlauben, weil die Kostenvorteile von 6 % mehr Gewicht hätten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Zuständigkeit** | 3 / 3 | Beide Schwellen geprüft, 5 500 Mio. Euro, 80 % und 70 % berechnet. Du hast den entscheidenden Punkt getroffen: Die zwei Drittel müssten in *demselben* Staat liegen. Auch der wirtschaftliche Grund stimmt. |\n| **B. Gefährdeter Markt** | 3 / 3 | 10 % gegen 75 % richtig verglichen. Deine Wirkungskette zeigt, warum der Preisdruck wegfällt, statt nur auf die Firmengröße zu verweisen. |\n| **C. Steuerpläne** | 3 / 3 | Beide Begründungen der Ministerin sauber widerlegt, die Wirkung auf andere EU-Staaten erklärt, Plan Alle klar abgegrenzt und die Meldepflicht genannt. |\n| **D. Urteil** | 3 / 3 | Grund und Gegengrund aus dem Material, eine begründete Abwägung und eine Annahme samt geändertem Urteil. |\n\n**Zum Feinschliff (ohne Abzug)**\n- **B:** Dein Preisspielraum „bis knapp unter das nächstgünstige Angebot“ gilt für die 30 Ausschreibungen, in denen beide vorn lagen. Wie groß er ist, verrät die Rangfolge allein nicht, weil die Tabelle keine Preise enthält.\n- **C:** Noch genauer wäre: Arland darf den Plan erst umsetzen, wenn die Kommission ihn *erlaubt* hat. Eine abschließende Entscheidung könnte auch ein Nein sein.\n\n**Vergleich mit der Musterlösung**\n\nSie kommt in A bis C zum selben Ergebnis. In D hält auch sie das Nein für vertretbar, hängt das Urteil aber an **Sundo**: Könnte Sundo mit Levantas Geschäft rasch gleichwertige Angebote machen, wäre eine Fusion mit Verkauf vertretbar. Du hast stattdessen auf künftige Konkurrenz von außerhalb der EU gesetzt, was ebenso zählt. Sundo hattest du nur kurz erwähnt. Das Verkaufsangebot ist aber das naheliegende Gegenargument gegen ein Verbot und lohnt in einer Klausur ein paar Sätze mehr.\n\nAls nächstes Thema steht **„Das Leitbild der Konsumentensouveränität beurteilen“** an. Ist es in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "990335cb-9235-50f2-b5a3-dbeef747f1e2",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 15.7
+   }
+  }
+ ]
+}

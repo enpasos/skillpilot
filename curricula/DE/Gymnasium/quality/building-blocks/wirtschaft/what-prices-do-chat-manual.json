@@ -1,0 +1,1046 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "e9b8ce46-b83e-5e13-8363-6d932b574e98",
+ "label": "what-prices-do",
+ "title": "Was Preise leisten",
+ "taskId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+ "contentSha256": "sha256:4607169b15dbfb34a2bb7cb0d93728a34b79a00e123ed7af5bc606aad117e65e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-prices-do: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 64,
+   "firstGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 63
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+     "completed": true,
+     "turn": 66,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+     "completed": true,
+     "turn": 72,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 9,
+   "stoppedAtGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f32c33888b3a3322539675332aeb03e2ae2147e0fa1474bccb9b8dee34f9e7b7",
+    "rubricRevision": "sha256:226ee9e80e79bdef9a5d090089366487a5c3308ed8918090b0c3d69c6c4481a3",
+    "fingerprint": "sha256:9920563e3465091b660e2a45c45d325b4616b37b99b13192a2d3c30c84084a12",
+    "passedAt": "2026-12-28T21:50:42.081119Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 74,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f32c33888b3a3322539675332aeb03e2ae2147e0fa1474bccb9b8dee34f9e7b7",
+    "rubricRevision": "sha256:226ee9e80e79bdef9a5d090089366487a5c3308ed8918090b0c3d69c6c4481a3",
+    "fingerprint": "sha256:9920563e3465091b660e2a45c45d325b4616b37b99b13192a2d3c30c84084a12",
+    "passedAt": "2026-12-28T21:50:42.081119Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c3512617-8522-5751-8660-5241a6379790",
+   "toTitle": "Nachfragereaktionen mit der Preiselastizität erklären",
+   "to": {
+    "block": "how-strongly-buyers-respond",
+    "unitId": "1298406e-23e1-5d2f-8165-d35bddeca6d0"
+   },
+   "turn": 76,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 63,
+   "goalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "c3512617-8522-5751-8660-5241a6379790",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:47:43.415Z",
+   "endedAt": "2026-12-28T21:48:37.793Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:48:38.371Z",
+   "endedAt": "2026-12-28T21:50:59.196Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3bcb976d-3e45-5c62-81ac-5ed909df202b": "Preisfunktionen und dezentrale Koordination erklären",
+  "50e07b86-428c-5f9c-8c7e-0d0669343af5": "Marktgleichgewicht und Gesamtwohlfahrt bestimmen",
+  "d5457e56-cdfd-583c-848a-ce9606d34e80": "Alte Fahrräder, neue Preise: ein Markt in Modellstadt",
+  "c3512617-8522-5751-8660-5241a6379790": "Nachfragereaktionen mit der Preiselastizität erklären",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7": "Spielraum der Anbieter bei Preis und Absatz ableiten"
+ },
+ "cost": {
+  "coachUsd": 0.6772,
+  "learnerUsd": 0.1318,
+  "totalUsd": 0.809
+ },
+ "startedAt": "2026-12-28T21:47:43.415Z",
+ "finishedAt": "2026-12-28T21:50:59.196Z",
+ "transcript": [
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Preisfunktionen und dezentrale Koordination erklären\n\nBisher ging es darum, wie einzelne Menschen entscheiden. Jetzt die nächste Frage: Wie passen die Entscheidungen **vieler** zusammen, ohne dass jemand alles steuert?\n\n**Ein Beispiel (alle Zahlen erfunden):**\nIn Modellland verkaufen viele Höfe Haselnüsse. Ein Kilogramm kostet 6 Euro, pro Saison werden 1.000 Tonnen gehandelt. Dann zerstört Frost viele Blüten.\n\n| Preis je kg | nachgefragte Tonnen | angebotene Tonnen nach dem Frost |\n|---|---|---|\n| 6 Euro | 1.000 | 600 |\n| 8 Euro | 750 | 750 |\n\nDer Preis steigt auf 8 Euro. Weit weg vom Frost sitzt eine Eisdiele, die von ihm nichts gehört hat.\n\n**Was meinst du: Was erfährt die Eisdiele durch den höheren Preis, und was könnte sie jetzt tun?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "50e07b86-428c-5f9c-8c7e-0d0669343af5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Preisfunktionen und dezentrale Koordination erklären\n\nStell dir Modellland vor: Viele Höfe verkaufen Haselnüsse für 6 € je Kilogramm, und in einer Saison werden 1 000 Tonnen gehandelt. Dann zerstört Frost viele Blüten. Alle Zahlen sind erfunden.\n\n| Preis je kg | nachgefragt | angeboten nach dem Frost |\n|---|---|---|\n| 6 € | 1 000 t | 600 t |\n| 8 € | 750 t | 750 t |\n\nWeit weg vom Frost gibt es eine Eisdiele, die von ihm nie gehört hat. **Woher „weiß“ sie trotzdem, dass sie jetzt Nüsse sparen sollte? Und was könnte sie tun?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "50e07b86-428c-5f9c-8c7e-0d0669343af5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Eisdiele merkt es am Preis, weil der Händler jetzt 8 € statt 6 € je Kilo verlangt, auch wenn sie vom Frost gar nichts weiß. Sie könnte dann weniger Nüsse kaufen, zum Beispiel kleinere Portionen Nusseis machen, andere Sorten anbieten oder den Preis fürs Nusseis erhöhen.",
+   "coach": [
+    "Das ist eine gute erste Idee, und der Kern stimmt: Die Eisdiele muss vom Frost nichts wissen, der höhere Preis reicht ihr als Signal. Deine Reaktionen passen auch. Erhöht sie den Eispreis, gibt sie das Signal sogar an ihre Kundschaft weiter.\n\nErgänzen kann man, **was** der Preis meldet: Haselnüsse sind knapper geworden, gemessen an dem, was alle kaufen wollen. Den Grund nennt er nicht.\n\nBisher ging es um eine Käuferin und das, was sie schnell ändern kann. Jetzt kannst du das auf einen neuen Fall übertragen, auch mit Anbietern, längerer Frist und staatlicher Zuteilung.\n\n### Paletten werden knapp\n\nIn Modellland brennen mehrere Sägewerke ab, die Holzpaletten herstellen. Vorher kostete eine Palette 10 Euro, und im Monat wurden 8 000 Stück verkauft. Nach dem Brand bieten die übrigen Sägewerke zu 10 Euro nur noch 5 000 Stück an. Die Käufer wollen zu diesem Preis weiter 8 000 Stück. Der Preis steigt auf 14 Euro. Nun werden im Monat 6 000 Paletten verkauft. Alle Zahlen sind erfunden.\n\nVier Beobachtungen:\n\n- Die Spedition Nord flickt beschädigte Paletten, statt neue zu kaufen.\n- Die Getränkehändlerin Aylin kauft weiter so viele Paletten wie bisher.\n- Das Sägewerk Tann lässt nun auch samstags arbeiten.\n- Das Möbelhaus Linde entwickelt ein Gestell aus Metall, das in zwei Jahren seine Paletten ersetzen soll.\n\n**a)** Erkläre, welche Information der höhere Preis den Käufern vermittelt. Nenne auch etwas, das er ihnen nicht verrät.\n\n**b)** Gib für jede Beobachtung an, ob ein Käufer oder ein Anbieter reagiert und ob es um die kurze oder die lange Frist geht. Erkläre jedes Verhalten mit dem Preis.\n\n**c)** Eine Beamtin schlägt vor: „Wir schreiben 10 Euro vor. Dann bekommen alle wieder so viele Paletten wie früher.“ Finde den Denkfehler und belege ihn mit einer Rechnung. Nenne dann, was eine Behörde bei Käufern und bei Sägewerken herausfinden müsste, um die Paletten zuzuteilen.\n\n**d)** Jetzt rückwärts: Das Sägewerk Tann sagt: „14 Euro sind ein guter Preis. Trotzdem baue ich keine neue Halle.“ Erschließe, was das Sägewerk über die Zukunft annehmen könnte. Begründe.\n\nStichworte mit kurzer Begründung reichen. Wenn dir etwas davon noch ganz neu ist, etwa „kurze und lange Frist“, frag gern, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Preis sagt den Käufern: Paletten sind knapper geworden, das Angebot reicht nicht für alles, was man zum alten Preis haben will. Also lohnt sich Sparen oder ein Ersatz. Er verrät aber nicht, warum (den Brand), und auch nicht, wie lange es so bleibt.\n\n**b)**\n- Spedition Nord: Käufer, kurze Frist. Flicken ist jetzt im Vergleich zu einer neuen Palette für 14 € billiger, und es geht sofort.\n- Aylin: Käuferin, kurze Frist. Sie reagiert mit der Menge (noch) nicht. Vielleicht braucht sie die Paletten dringend und hat keinen Ersatz, oder die 4 € mehr fallen bei ihr kaum ins Gewicht. Sie zahlt also mehr, und andere müssen dafür stärker sparen.\n- Sägewerk Tann: Anbieter, kurze Frist. Bei 14 € lohnt sich die Samstagsarbeit trotz höherer Löhne, und die vorhandenen Maschinen werden länger genutzt.\n- Möbelhaus Linde: Käufer, lange Frist. Wenn Paletten teuer sind, rechnet sich die Entwicklung eines Metallgestells eher. Es wirkt aber erst in zwei Jahren.\n\n**c)** Der Denkfehler: Ein vorgeschriebener Preis macht keine einzige Palette mehr. Bei 10 € wollen die Käufer 8 000, angeboten werden aber nur 5 000.\n8 000 − 5 000 = 3 000 Paletten fehlen.\nAlso bekommen nicht alle so viele wie früher. Es werden sogar 1 000 weniger verkauft als bei 14 € (6 000 − 5 000). Probe: 5 000 + 3 000 = 8 000, passt.\n\nZum Zuteilen müsste die Behörde bei den Käufern wissen: Wer braucht wie viele, wie dringend, wer kann flicken oder etwas anderes nehmen und wie teuer wäre das für ihn? Und ob die Angaben stimmen, weil vermutlich jeder mehr angibt. Bei den Sägewerken: Wie viel können sie herstellen, was kostet zusätzliche Produktion (z. B. samstags), und gibt es genug Holz und Personal?\n\n**d)** Tann könnte annehmen, dass die 14 € nicht lange bleiben. Die abgebrannten Sägewerke werden vielleicht wieder aufgebaut, dann steigt das Angebot und der Preis sinkt. Oder Käufer wie Linde steigen auf Metall um, dann sinkt die Nachfrage. Eine neue Halle kostet viel und muss sich über viele Jahre lohnen. Samstagsarbeit kann man dagegen einfach wieder beenden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark gelöst. **In meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **a)** Du hast die Knappheit als Information erkannt und richtig gesagt, dass der Preis weder Ursache noch Dauer verrät.\n- **b)** Alle vier Fälle sind richtig zugeordnet. Bei Aylin hast du gut gesehen, dass auch wenig Reaktion erklärbar ist.\n- **c)** Die Lücke von 3 000 Paletten stimmt, ebenso der Vergleich mit 14 €. Auch dass Käufer vermutlich übertreiben, ist ein wichtiger Punkt.\n- **d)** Du hast die Halle sauber mit unsicheren künftigen Preisen begründet und von der leicht umkehrbaren Samstagsarbeit unterschieden.\n\nEine kleine Ergänzung zu c): Bei 10 € müsste die Behörde nicht nur wissen, was die Sägewerke herstellen *könnten*. Sie müsste ihnen auch einen Anreiz dafür geben, etwa durch einen Zuschuss.\n\nAls Nächstes käme **„Marktgleichgewicht und Gesamtwohlfahrt bestimmen“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Preisen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "50e07b86-428c-5f9c-8c7e-0d0669343af5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Marktgleichgewicht und Gesamtwohlfahrt bestimmen\n\nIn Modellstadt verkaufen viele kleine Imkereien gleich guten Honig an viele Kunden. Alle Zahlen sind erfunden und gelten für einen Tag.\n\n| Preis je Glas | nachgefragte Gläser | angebotene Gläser |\n|---|---|---|\n| 3 € | 450 | 0 |\n| 6 € | 300 | 300 |\n| 9 € | 150 | 600 |\n| 12 € | 0 | 900 |\n\nBei 6 € passen Angebot und Nachfrage zusammen: 300 Gläser. Das ist das **Gleichgewicht**. Neu ist die Frage, **wem dieser Handel wie viel nützt**.\n\nNimm an, eine Kundin wäre bereit, für ein Glas bis zu 10 € zu zahlen. Bei der Imkerin würde dieses Glas 4 € zusätzliche Kosten verursachen. Verkauft wird es für 6 €.\n\n**Welchen Vorteil hat die Kundin, welchen die Imkerin? Und was passiert mit den beiden Vorteilen, wenn der Preis bei diesem Verkauf 7 € statt 6 € wäre?**\n\nRate ruhig. Wenn du lieber zuerst eine Erklärung mit dem Diagramm und den Begriffen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c3512617-8522-5751-8660-5241a6379790"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Für das nächste Mal wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Marktgleichgewicht und Gesamtwohlfahrt bestimmen**\n\nDahinter steckt die Frage: Wem nützt ein Markt eigentlich, den Käufern, den Verkäufern oder beiden?\n\nIn Modellstadt verkaufen viele kleine Imkereien gleich guten Honig an viele Kunden. Alle Zahlen sind erfunden und gelten für einen Tag.\n\n| Preis in € je Glas | nachgefragte Gläser | angebotene Gläser |\n|---|---|---|\n| 3 | 450 | 0 |\n| 6 | 300 | 300 |\n| 9 | 150 | 600 |\n| 12 | 0 | 900 |\n\nZwischen den Zeilen ändern sich die Mengen gleichmäßig.\n\n**Dein erster Gedanke:** Welcher Preis bringt Angebot und Nachfrage zusammen? Und was hat ein Käufer davon, der für ein Glas bis zu 10 € zahlen würde, es aber zu diesem Preis bekommt?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst das Diagramm und die beiden „Renten“. Falls du an diesem Ziel schon gearbeitet hast: Ich sehe frühere Gespräche nicht, schreib mir also kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c3512617-8522-5751-8660-5241a6379790"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei 6 € passt es, weil dann 300 Gläser nachgefragt und auch 300 angeboten werden. Wer bis zu 10 € gezahlt hätte, hat einen Vorteil von 10 € − 6 € = 4 €, weil er das Geld sozusagen spart.",
+   "coach": [
+    "**Beides stimmt.** Bei 6 € sind nachgefragte und angebotene Menge gleich (je 300 Gläser): Das ist das **Gleichgewicht**. Und 10 € − 6 € = 4 € ist der Vorteil dieses Käufers.\n\n**Daraus werden die Renten:**\n- **Käufer:** Addiert man die Vorteile aller verkauften Gläser, erhält man die **Konsumentenrente**. Im Diagramm (Menge nach rechts, Preis nach oben) ist das die Fläche zwischen Nachfragekurve und Preislinie.\n- **Verkäufer:** Auch sie haben einen Vorteil, wenn der Preis über ihren zusätzlichen Kosten liegt. Die Fläche zwischen Preislinie und Angebotskurve heißt **Produzentenrente**.\n- Beide zusammen ergeben die **Gesamtwohlfahrt**. Bei geraden Linien sind die Flächen Dreiecke.\n\n**Jetzt du, an einem neuen Markt**\n\nAuf einem erfundenen Blumenmarkt verkaufen viele Gärtnereien gleiche Sträuße an viele Kunden. Alle Preise sind bekannt, Unbeteiligte sind nicht betroffen. Die Mengen gelten für einen Tag und werden als stufenlos behandelt. Zwischen den Zeilen ändern sie sich gleichmäßig.\n\n| Preis in € je Strauß | nachgefragte Sträuße | angebotene Sträuße |\n|---|---|---|\n| 2 | 600 | 0 |\n| 3 | 500 | 200 |\n| 5 | 300 | 600 |\n| 8 | 0 | 1 200 |\n\n**a)** Zeichne beide Kurven auf Papier. Beschreibe deine Zeichnung: Achsen mit Einheit, Anfangspunkt jeder Kurve an der Preisachse, Verlauf und Schnittpunkt. Nenne Gleichgewichtspreis und Gleichgewichtsmenge.\n\n**b)** Berechne Konsumentenrente, Produzentenrente und Gesamtwohlfahrt. Sag bei jeder Rente, zwischen welchen Linien ihre Fläche liegt.\n\nSchreib deinen Rechenweg dazu. Danach schauen wir, warum die Gesamtwohlfahrt gerade im Gleichgewicht so besonders ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeichnung**\n- Achsen: nach rechts die Menge in Sträußen pro Tag (0 bis 1 200), nach oben der Preis in € je Strauß (0 bis 8).\n- Nachfrage: Sie beginnt an der Preisachse bei (0 Sträuße | 8 €) und fällt gerade bis (600 | 2 €). Pro 1 € weniger werden 100 Sträuße mehr nachgefragt.\n- Angebot: Es beginnt an der Preisachse bei (0 | 2 €) und steigt gerade bis (1 200 | 8 €). Pro 1 € mehr werden 200 Sträuße mehr angeboten.\n- Schnittpunkt: Der Preis steht nicht in der Tabelle, deshalb rechne ich ihn aus:\n  - Nachfrage: x = 800 − 100p\n  - Angebot: x = 200p − 400\n  - 800 − 100p = 200p − 400, also 1 200 = 300p und **p = 4 €**\n  - x = 800 − 400 = **400 Sträuße**\n  - Probe: 200 · 4 − 400 = 400, passt.\n\n**b) Renten**\n- Konsumentenrente: Das Dreieck liegt zwischen der Nachfragekurve, der Preislinie bei 4 € und der Preisachse.\n  ½ · 400 · (8 € − 4 €) = **800 €**\n- Produzentenrente: Das Dreieck liegt zwischen der Preislinie bei 4 €, der Angebotskurve und der Preisachse.\n  ½ · 400 · (4 € − 2 €) = **400 €**\n- Gesamtwohlfahrt: 800 € + 400 € = **1 200 € pro Tag**\n  Probe über das große Dreieck: ½ · 400 · (8 € − 2 €) = 1 200 €, passt.",
+   "coach": [
+    "**a) und b) sind vollständig richtig.** Stark, dass du den Gleichgewichtspreis, der nicht in der Tabelle steht, selbst aus den Geradengleichungen bestimmt hast. Auch beide Flächen sind richtig abgegrenzt.\n\nJetzt zur Frage, was passiert, wenn weniger oder mehr als im Gleichgewicht gehandelt wird. Es bleibt beim Blumenmarkt.\n\n**c)** Jetzt rückwärts: Bei derselben Menge liegt die Nachfragekurve bei **3 € je Strauß** und die Angebotskurve bei **4,50 € je Strauß**. Erschließe die Menge aus den Kurvenhöhen. Erkläre, ob eine weitere kleine Mengenerhöhung dort die Gesamtwohlfahrt hebt oder senkt.\n\n**d)** Ein Besucher sagt: „Ein Strauß sollte höchstens 3 € kosten. Dann spart jeder Kunde Geld, und die Gesamtwohlfahrt wächst.“ Finde den Denkfehler. Berechne, um wie viel sich die Gesamtwohlfahrt gegenüber dem Gleichgewicht ändert. Nimm an, dass die Sträuße an die Kunden mit der höchsten Zahlungsbereitschaft gehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 6
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Menge aus den Kurvenhöhen**\n- Nachfragekurve als Preis: p = 8 − x/100. Aus 3 = 8 − x/100 folgt **x = 500 Sträuße**.\n- Probe mit dem Angebot: p = 2 + x/200 = 2 + 500/200 = 4,50 €, passt.\n\nEine kleine Erhöhung der Menge **senkt** dort die Gesamtwohlfahrt. Ein zusätzlicher Strauß ist dem Käufer nur etwa 3 € wert, kostet die Gärtnerei aber etwa 4,50 €. Das sind ungefähr 1,50 € Verlust je Strauß. Die 500 liegen schon über der Gleichgewichtsmenge von 400.\n\n**d) Höchstpreis von 3 €**\n\nDer Denkfehler ist, dass nicht jeder Kunde spart, weil nicht mehr jeder einen Strauß bekommt. Bei 3 € werden 500 Sträuße nachgefragt, aber nur 200 angeboten. Gehandelt werden also nur 200 statt 400. Außerdem ist das, was Kunden durch den niedrigeren Preis sparen, bei den Gärtnereien eine Einnahme weniger. Das ist nur eine Umverteilung.\n\n- Zahlungsbereitschaft beim 200. Strauß: 8 − 200/100 = 6 €\n- Konsumentenrente (Trapez): (5 € + 3 €) / 2 · 200 = 800 €\n- Produzentenrente (Dreieck): ½ · 200 · (3 € − 2 €) = 100 €\n- Gesamtwohlfahrt: 900 €\n- Änderung: 900 € − 1 200 € = **−300 € pro Tag**\n- Probe über das verlorene Dreieck: ½ · (400 − 200) · (6 € − 3 €) = 300 €, passt.\n\nMir fällt auf, dass die Konsumentenrente mit 800 € genauso groß bleibt wie vorher. Die Käufer insgesamt gewinnen hier also nichts, und die Gärtnereien verlieren 300 €.",
+   "coach": [
+    "**c) und d) sind richtig. Das Lernziel „Marktgleichgewicht und Gesamtwohlfahrt bestimmen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Zeichnung und Renten:** Gleichgewicht (4 €, 400 Sträuße) und beide Flächen hast du sauber bestimmt.\n- **Mehr als im Gleichgewicht:** Du hast richtig begründet, dass ein weiterer Strauß dort mehr kostet, als er den Käufern wert ist.\n- **Höchstpreis:** Du hast die Umverteilung vom echten Verlust getrennt und die 300 € doppelt geprüft.\n\nDeine Beobachtung zur Konsumentenrente lässt sich noch aufschlüsseln: Die Käufer, die weiterhin einen Strauß bekommen, sparen 200 · 1 € = 200 €. Genauso viel geht den Käufern insgesamt verloren, weil 200 Sträuße nicht mehr gehandelt werden (½ · 200 · 2 € = 200 €). Dass sich beides genau aufhebt, liegt an diesen Zahlen. Allgemein kann die Konsumentenrente durch einen Höchstpreis auch steigen oder sinken.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Alte Fahrräder, neue Preise: ein Markt in Modellstadt“** dran.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Marktgleichgewicht?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d5457e56-cdfd-583c-848a-ce9606d34e80"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie bitte **in der Lernkartenansicht**: Antworte erst im Kopf, decke dann auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der nächsten Aufgabe weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 57,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Alte Fahrräder, neue Preise: ein Markt in Modellstadt**\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**, die wie eine Klassenarbeit läuft. Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Schick zu A auch ein gut lesbares Foto deiner Zeichnung mit.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Alle Mengen gelten für einen Monat.\n\nIn Modellstadt bereiten viele kleine Werkstätten alte Fahrräder auf und verkaufen sie an viele Käufer. Alle Räder sind gleich gut, alle Preise sind bekannt. Unbeteiligte sind nicht betroffen. Im Frühjahr, im Herbst und ein Jahr später bilden sich Preis und Menge jeweils im freien Marktgleichgewicht. Die Angebotskurve steigt zu jedem dieser Zeitpunkte.\n\n**Frühjahr.** Beide Kurven sind gerade Linien. Das Modell behandelt die Menge als stufenlos.\n- Nachfrage: Bei 240 Euro je Rad will niemand kaufen. Je 10 Euro, die der Preis darunter liegt, wollen die Käufer 5 Räder mehr.\n- Angebot: Bei 60 Euro je Rad bietet niemand ein Rad an. Je 10 Euro, die der Preis darüber liegt, bieten die Werkstätten 10 Räder mehr an.\n\n**Zwei Meinungen zur Menge im Frühjahr**\n- Frau Reuter: „Selbst bei einer Menge von 80 Rädern liegt die Nachfragekurve noch über null. Mit 80 Rädern ist die Gesamtwohlfahrt deshalb größer als im Gleichgewicht.“\n- Herr Sadik: „Bei nur 40 Rädern ist der gemeinsame Vorteil je Rad im Durchschnitt größer als im Gleichgewicht. Also ist auch die Gesamtwohlfahrt bei 40 Rädern größer.“\n\nNimm für beide Mengen an: Die Räder gehen an die Käufer mit der höchsten Zahlungsbereitschaft. Aufbereitet werden sie dort, wo die zusätzlichen Kosten am niedrigsten sind.\n\n**Herbst.** Es werden weniger alte Räder abgegeben. Die meisten Käufer wissen das nicht. Bei jedem Preis fragen die Käufer genauso viele Räder nach wie im Frühjahr. Ein Rad kostet jetzt 150 Euro, mehr als im Frühjahr. Verkauft werden 45 Räder.\n\n**Ein Jahr später.** Es werden immer noch genauso wenige alte Räder abgegeben wie im Herbst. Ein Rad kostet 140 Euro. Verkauft werden 50 Räder.\n\n**Ein Vorschlag aus dem Herbst.** Er wurde nicht umgesetzt. Ein Rad sollte höchstens 130 Euro kosten, und ein Amt sollte die Räder zuteilen. Das Amt machte dazu eine Umfrage. Zu 130 Euro wollten 55 Menschen ein Rad. Davon kreuzten 52 an: „Ich brauche es sehr dringend.“ Die Werkstätten wollten zu diesem Preis zusammen 25 Räder anbieten. Eine Stadträtin sagte: „Jetzt weiß das Amt alles, was auch der Preis zeigt. Es kann die Räder genauso gut verteilen. Und es gibt genauso viele Räder wie bei 150 Euro.“\n\n---\n\n### Aufgaben\n\n**A.** Zeichne das Preis-Mengen-Diagramm für das Frühjahr auf Papier. Beschreibe deine Zeichnung: beide Achsen mit Einheit, den Anfangspunkt jeder Kurve an der Preisachse und ihren Verlauf. Bestimme Gleichgewichtspreis und Gleichgewichtsmenge. Berechne Konsumentenrente, Produzentenrente und Gesamtwohlfahrt. Gib bei beiden Renten an, zwischen welchen Linien die Fläche liegt.\n\n**B.** Beurteile die Schlüsse von Frau Reuter und Herrn Sadik. Vergleiche dazu bei den Mengen von 80 und 40 Rädern jeweils die Zahlungsbereitschaft mit den zusätzlichen Kosten je Rad. Begründe damit, bei welcher Menge die Gesamtwohlfahrt am größten ist. Berechne außerdem für einen der beiden Vorschläge deiner Wahl als Fläche im Diagramm, wie stark die Gesamtwohlfahrt vom Wert im Gleichgewicht abweicht. Zeige deinen Rechenweg.\n\n**C.** Erkläre, welche Information der höhere Preis im Herbst den Käufern vermittelt, obwohl sie den Grund nicht kennen. Begründe je eine mögliche kurzfristige Reaktion eines Käufers und einer Werkstatt. Ein Jahr später sagt ein Käufer: „Die Räder sind billiger als im Herbst, weil weniger Leute eins wollen.“ Prüfe, ob das allein die Veränderung erklären kann. Vergleiche dazu die verkaufte Menge mit der Menge, die bei diesem Preis auf der Herbstkurve angeboten worden wäre. Schließe daraus auf eine mögliche langfristige Reaktion der Werkstätten. Nenne außerdem eine mögliche langfristige Reaktion von Käufern auf teure Räder.\n\n**D.** Beurteile die Aussage der Stadträtin in zwei Punkten. Was zeigen die 52 gleichen Angaben zur Dringlichkeit, und was zeigt ein Kauf zu 150 Euro? Was müsste das Amt zusätzlich über die Käufer wissen, um die knappen Räder zuzuteilen? Erkläre dann, warum die Werkstätten bei 130 Euro weniger Räder anbieten. Begründe eine Maßnahme, mit der das Amt das Angebot wieder auf die Menge bei 150 Euro bringen könnte. Gib an, was das Amt über einzelne Werkstätten wissen müsste, falls es die zusätzliche Aufbereitung gezielt vergeben will. Nenne außerdem einen Grund, der trotzdem für eine Zuteilung durch das Amt sprechen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d5457e56-cdfd-583c-848a-ce9606d34e80"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c3512617-8522-5751-8660-5241a6379790"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Frühjahr**\n\n*Zeichnung* (ein Foto kann ich gerade nicht anhängen, deshalb beschreibe ich sie):\n- Achsen: nach rechts die Menge in Rädern pro Monat (0 bis 120), nach oben der Preis in Euro je Rad (0 bis 240).\n- Nachfrage: p = 240 − 2x. Sie beginnt an der Preisachse bei (0 | 240) und fällt gerade bis (120 | 0).\n- Angebot: p = 60 + x. Es beginnt bei (0 | 60) und steigt gerade, zum Beispiel durch (60 | 120).\n\n*Gleichgewicht:* 240 − 2x = 60 + x, also 180 = 3x. Damit ist **x = 60 Räder** und **p = 120 Euro**.\n\n*Renten:*\n- Konsumentenrente (zwischen Nachfragekurve, Preislinie bei 120 und Preisachse): ½ · 60 · 120 = **3 600 Euro**\n- Produzentenrente (zwischen Preislinie, Angebotskurve und Preisachse): ½ · 60 · 60 = **1 800 Euro**\n- Gesamtwohlfahrt: **5 400 Euro pro Monat**\n\n**B. Reuter und Sadik**\n\n- Bei 80 Rädern: Zahlungsbereitschaft 240 − 160 = 80 Euro, zusätzliche Kosten 60 + 80 = 140 Euro. Das letzte Rad kostet also 60 Euro mehr, als es dem Käufer wert ist. Frau Reuter liegt falsch: Es reicht nicht, dass die Nachfrage über null liegt, sie muss über den Kosten liegen.\n- Bei 40 Rädern: Zahlungsbereitschaft 160 Euro, zusätzliche Kosten 100 Euro. Ein weiteres Rad würde noch etwa 60 Euro Vorteil bringen. Herr Sadik liegt auch falsch: Der Durchschnitt je Rad ist zwar höher (4 800 / 40 = 120 Euro statt 5 400 / 60 = 90 Euro), aber es zählt die Summe.\n\nAm größten ist die Gesamtwohlfahrt bei **60 Rädern**. Bis dahin ist jedes Rad mehr wert, als es kostet, danach ist es umgekehrt.\n\nAbweichung bei 80: ½ · (80 − 60) · (140 − 80) = **600 Euro weniger**, also 4 800 Euro.\n\n**C. Herbst und ein Jahr später**\n\nDer höhere Preis sagt den Käufern, dass Räder knapper geworden sind (oder begehrter) und jedes Rad jetzt mehr \"kostet\". Den Grund müssen sie nicht kennen, um darauf zu reagieren.\n- Käufer kurzfristig: Er repariert sein altes Rad oder fährt Bus und verschiebt den Kauf, weil ihm das Rad keine 150 Euro wert ist.\n- Werkstatt kurzfristig: Sie bereitet auch ein aufwendigeres Rad auf, etwa mit Überstunden, weil sich das bei 150 Euro lohnt.\n\n*Aussage \"weniger Leute wollen eins\":* Auf der Herbstkurve werden bei 150 Euro 45 Räder angeboten. Weil die Kurve steigt, wären es bei 140 Euro **weniger als 45**. Verkauft werden aber 50. Wäre nur die Nachfrage gesunken, müssten Preis und Menge beide sinken. Das allein kann es also nicht erklären: Das Angebot muss gestiegen sein (nach rechts verschoben). Nebenbei: 50 ist genau die Frühjahrsnachfrage bei 140 Euro, (240 − 140) / 2 = 50. Die Zahlen passen also zu einer unveränderten Nachfrage.\n\n- Werkstätten langfristig: Obwohl nicht mehr alte Räder abgegeben werden, können sie mehr anbieten, zum Beispiel indem sie stärker beschädigte Räder retten, Ersatzteile besser nutzen oder schneller arbeiten lernen. Auch neue Werkstätten sind möglich.\n- Käufer langfristig: Sie pflegen ihr Rad besser, damit es länger hält, oder steigen auf ein Abo oder Leihrad um.\n\n**D. Die Stadträtin**\n\n*Zuteilung:* Die 52 Kreuze zeigen kaum Unterschiede. Das Kreuz kostet nichts, und jeder, der ein Rad will, hat einen Grund, es zu setzen. Bei nur 25 Rädern hilft das nicht. Ein Kauf zu 150 Euro zeigt dagegen, dass dem Käufer das Rad mindestens so viel wert ist, dass er dafür auf 150 Euro für anderes verzichtet. Er zeigt aber nicht sicher die Dringlichkeit, weil das auch vom Einkommen abhängt. Das Amt müsste nachprüfbar wissen, wer wie stark auf ein Rad angewiesen ist: Arbeitsweg, Busverbindung, vorhandenes Rad, Einkommen und wie viel den Leuten das Rad wert ist.\n\n*Angebot:* Es gibt eben nicht gleich viele Räder, sondern 25 statt 45. Bei 130 Euro lohnen sich die Räder nicht mehr, deren zusätzliche Kosten über 130 Euro liegen.\n\n*Maßnahme:* Ein Zuschuss von **20 Euro je Rad** an die Werkstätten. Die Käufer zahlen 130, die Werkstatt bekommt 150 und bietet deshalb wie auf der Herbstkurve 45 Räder an. Das kostet bei Zahlung für alle Räder 45 · 20 = 900 Euro, die jemand bezahlen muss, etwa die Steuerzahler. Nachgefragt werden bei 130 Euro aber (240 − 130) / 2 = 55, also gehen immer noch 10 Menschen leer aus.\n\nWill das Amt gezielt vergeben, muss es wissen, welche Werkstatt wie viele zusätzliche Räder zu welchen zusätzlichen Kosten aufbereiten kann. Dann beauftragt es die günstigsten.\n\n*Grund für die Zuteilung trotzdem:* Gerechtigkeit. Jemand mit wenig Geld, der das Rad dringend für den Arbeitsweg braucht, ginge bei 150 Euro vielleicht leer aus. Das Amt kann ihn bevorzugen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten.** Die Aufgabe ist damit aus meiner Sicht erreicht und gespeichert. Starke Leistung!\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Diagramm und Renten | **2,5 / 3** | Gleichgewicht (60 Räder, 120 €), Renten (3 600 € und 1 800 €), Gesamtwohlfahrt (5 400 €) und beide Flächen sind richtig. |\n| **B** Reuter und Sadik | **3 / 3** | Beide Fehlschlüsse hast du an Zahlungsbereitschaft und Kosten widerlegt, das Maximum begründet und die 600 € berechnet. |\n| **C** Herbst und ein Jahr später | **3 / 3** | Knappheitssignal, Reaktionen und der Nachweis, dass ein Nachfragerückgang allein nicht reicht, sind überzeugend. |\n| **D** Stadträtin | **3 / 3** | Umfrage gegen Kauf, fehlende Informationen, Zuschuss von 20 €, gezielte Vergabe und Gerechtigkeit sind vollständig. |\n\n**Der halbe Punkt Abzug bei A:** Verlangt war eine Zeichnung auf Papier, und die lag mir nicht vor. Deine Beschreibung ist inhaltlich richtig, ersetzt die Zeichnung aber nicht.\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Du hättest auch den Fall mit 40 Rädern rechnen können. Dort gehen ebenfalls 600 € verloren: ½ · 20 · (160 − 100). Sadiks höherer Durchschnitt ändert daran nichts.\n- **C:** Die Musterlösung nennt als Beispiel neue Maschinen, mit denen sich auch sehr kaputte Räder günstig aufbereiten lassen. Deine Erklärungen passen genauso.\n- **D:** Deine Ergänzung, dass trotz Zuschuss 10 Nachfragende leer ausgehen, ist richtig und geht über die Musterlösung hinaus. Beachte nur: „Wie viel den Leuten das Rad wert ist“ kann das Amt schwer nachprüfen, weil jeder einen hohen Wert angeben kann. Das ist dasselbe Problem wie bei den Kreuzen.\n\nAls Nächstes schlägt SkillPilot **„Nachfragereaktionen mit der Preiselastizität erklären“** vor.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+      "expectedStateVersion": 59,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5457e56-cdfd-583c-848a-ce9606d34e80",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c3512617-8522-5751-8660-5241a6379790"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 25.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Nachfragereaktionen mit der Preiselastizität erklären**\n\nBeim Honig und bei den Sträußen wusstest du, *dass* bei höherem Preis weniger gekauft wird. Jetzt geht es darum, *wie stark* die Käufer reagieren.\n\nIn Modellstadt steigt der Benzinpreis dauerhaft von 2,00 € auf 2,20 € je Liter (erfundene Zahlen). Alle Autofahrer zusammen kaufen:\n\n| Zeitpunkt | Liter pro Monat |\n|---|---|\n| vorher | 500 000 |\n| im ersten Monat danach | 485 000 |\n| einige Jahre später | 460 000 |\n\n**Die Idee:** Liter und Euro lassen sich nicht direkt vergleichen. Deshalb vergleicht man **prozentuale Änderungen**, jeweils bezogen auf den alten Wert:\n\n$$E=\\frac{\\text{Änderung der Menge in \\%}}{\\text{Änderung des Preises in \\%}}$$\n\nIm ersten Monat ist das −3 % / +10 % = **−0,3**. Die Menge reagiert also schwächer als der Preis. Man nennt die Nachfrage dann **unelastisch**. Ist der Betrag größer als 1, heißt sie **elastisch**.\n\n**Deine Idee dazu:** Welchen Wert hat E einige Jahre später, und warum reagieren die Autofahrer dann wohl anders als im ersten Monat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3512617-8522-5751-8660-5241a6379790",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,884 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ce088c18-8bbd-5aef-8f12-1dbccf65e897",
+ "label": "when-one-side-knows-more",
+ "title": "Wenn eine Seite mehr weiß",
+ "taskId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+ "contentSha256": "sha256:b95bc4d923e53c7664df4e8670708e947e941766b56131ae4164b9cb176c8549",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 84,
+   "firstGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "chosenBy": "backend",
+   "startedInTurn": 83
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+     "completed": true,
+     "turn": 90,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 16,
+   "stoppedAtGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 17,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4f1237574be94056edace06a4dba78260904944f36b3c6baa7e28b3399fbc826",
+    "rubricRevision": "sha256:8960205c3b0e10250d9e12c16afd682ea683dd92d8c8de191fbbbbffb98ad06c",
+    "fingerprint": "sha256:c1c15fa7501ce6a16d17746bad50b2b712306cfeeb961dfce09d578105c65b4a",
+    "passedAt": "2026-12-28T21:54:58.377161Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 92,
+   "taskCoverage": 1,
+   "handedInTurn": 93,
+   "evaluatedInTurn": 93,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 93,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 93,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4f1237574be94056edace06a4dba78260904944f36b3c6baa7e28b3399fbc826",
+    "rubricRevision": "sha256:8960205c3b0e10250d9e12c16afd682ea683dd92d8c8de191fbbbbffb98ad06c",
+    "fingerprint": "sha256:c1c15fa7501ce6a16d17746bad50b2b712306cfeeb961dfce09d578105c65b4a",
+    "passedAt": "2026-12-28T21:54:58.377161Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+   "toTitle": "Fusion, Kooperation und Kartell unterscheiden",
+   "to": {
+    "block": "when-firms-join-forces",
+    "unitId": "6280d688-6f2d-57fe-8410-fb0c9e040a59"
+   },
+   "turn": 93,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 83,
+   "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 92,
+   "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 93,
+   "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 16,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:52:42.027Z",
+   "endedAt": "2026-12-28T21:53:08.560Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 17,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:53:09.489Z",
+   "endedAt": "2026-12-28T21:55:05.263Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a2fa1186-df35-5954-a9a9-e311a55e218f": "Marktversagen durch Informationsasymmetrien erklären",
+  "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1": "Gebrauchte Handys auf drei Marktplätzen",
+  "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad": "Fusion, Kooperation und Kartell unterscheiden",
+  "997f0293-0e43-5015-8402-eb472b0d83f2": "Zwei Dörfer und ihr Grundwasser",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5614,
+  "learnerUsd": 0.116,
+  "totalUsd": 0.6774
+ },
+ "startedAt": "2026-12-28T21:52:42.027Z",
+ "finishedAt": "2026-12-28T21:55:05.263Z",
+ "transcript": [
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage des Ratsmitglieds**\n\nDie Aussage stimmt nur für die Sirene. Dass man kaum jemanden ausschließen kann, reicht nicht, man muss auch die Rivalität prüfen.\n\n- **Grundwasser: Allmendegut.**\n  - Ausschluss kaum möglich: Man kann auf jedem Grundstück bohren, und von außen fällt das kaum auf.\n  - Rival: Pumpt ein Dorf mehr, sinkt der Wasserspiegel auch in den Brunnen des anderen.\n- **Warnung durch die Sirene: öffentliches Gut.**\n  - Ausschluss kaum möglich: Man hört sie in jedem Haus.\n  - Nicht rival: Wenn ein Haus die Warnung hört, hören die anderen nicht weniger davon.\n- **Wasser im Kanister: privates Gut.**\n  - Ausschluss leicht: Nur wer bezahlt, bekommt einen Kanister.\n  - Rival: Was einer mitnimmt und trinkt, kann kein anderer mehr trinken.\n\n**B. Ohne Abgabe und Regel** (in Euro pro Jahr)\n\n| Fall | Oberau | Niederau |\n|---|---|---|\n| keine Pumpe | 0 | 0 |\n| nur Oberau | 60 000 − 40 000 = **+20 000** | **−40 000** |\n| nur Niederau | **−40 000** | 50 000 − 40 000 = **+10 000** |\n| beide | 60 000 − 80 000 = **−20 000** | 50 000 − 80 000 = **−30 000** |\n\n- **Oberau:** Pumpt Niederau nicht, ist +20 000 besser als 0. Pumpt Niederau, ist −20 000 besser als −40 000. Oberau pumpt also in beiden Fällen.\n- **Niederau:** Pumpt Oberau nicht, ist +10 000 besser als 0. Pumpt Oberau, ist −30 000 besser als −40 000. Niederau pumpt also auch in beiden Fällen.\n\nErgebnis: Beide pumpen. Der Grund ist, dass ein Dorf den Überschuss seiner Pumpe ganz bekommt, vom Schaden aber nur die Hälfte trägt (40 000 von insgesamt 80 000). Die andere Hälfte trifft das Nachbardorf. Gegenüber dem Fall ohne Pumpen stehen beide schlechter da (−20 000 und −30 000 statt 0).\n\n**C. Probejahr**\n\nAusgeblieben ist die Pumpe in **Niederau**. Die eigene Pumpe verbessert die Lage, unabhängig vom anderen Dorf, um:\n\n- Oberau: 60 000 − 40 000 = 20 000\n- Niederau: 50 000 − 40 000 = 10 000\n\nEin Dorf lässt die Pumpe aus, wenn die Abgabe höher ist als dieser Betrag. Niederaus Vorteil ist kleiner, deshalb wird er zuerst aufgezehrt. Beispiel mit 15 000 Euro Abgabe:\n\n- Oberau: 20 000 − 15 000 = +5 000, es pumpt weiter.\n- Niederau: 10 000 − 15 000 = −5 000, es pumpt nicht.\n\nDie Abgabe lag also **mindestens bei 10 000 Euro und höchstens bei 20 000 Euro**. Genau an den Grenzen wäre das jeweilige Dorf gleichgültig. Damit das Ergebnis sicher eintritt, muss sie dazwischen liegen.\n\n**D. Regeln**\n\n*Stimmt die Aussage der Bürgerin?* Nein. Oberaus Vorteil durch die eigene Pumpe, wenn Niederau nicht pumpt (ohne Regelkosten):\n\n- Zähler: 60 000 − 40 000 = **+20 000**. Oberau pumpt trotzdem.\n- Ausgleich: 60 000 − 40 000 − 40 000 = **−20 000**. Oberau lässt die Pumpe aus.\n\nDer Zähler macht nur sichtbar, wer pumpt, ändert aber weder Überschuss noch Schaden. Beim Ausgleich lässt auch Niederau die Pumpe aus (50 000 − 40 000 − 40 000 = −30 000). Wenn das andere Dorf pumpt, ändert sich daran nichts.\n\n*Entscheidung:* Die Dörfer sollten die **Regel Ausgleich** wählen.\n\n- **Wirkung:** Keine zusätzliche Pumpe läuft. Jedes Dorf hat nur die Regelkosten, also −6 000. Mit dem Zähler pumpen beide, und es ergibt sich für Oberau −21 000 und für Niederau −31 000.\n- **Kosten:** Der Ausgleich ist zwar teurer (zusammen 12 000 statt 2 000), insgesamt stehen die Dörfer aber bei −12 000 statt bei −52 000. Beide gewinnen also gegenüber dem Zähler.\n- **Gerechtigkeit:** Wer trotzdem pumpt, muss dem Nachbarn genau den Schaden von 40 000 ersetzen, den er dort verursacht.\n\n*Einwand:* Die 6 000 Euro je Dorf fallen jedes Jahr an, auch wenn niemand pumpt und nie eine Zahlung fließt. Die Dörfer stehen damit schlechter da als in dem Fall, dass beide freiwillig verzichten (0 Euro). Darauf kann man sich im Modell aber nicht verlassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Güterarten** | 3/3 | Du hast die Aussage für das Grundwasser zurückgewiesen, Rivalität und Ausschluss bei allen drei Gütern geprüft und mit dem Material belegt. |\n| **B: vier Fälle** | 3/3 | Alle Werte stimmen. Du hast für beide Möglichkeiten des Nachbarn verglichen und die Übernutzung damit erklärt, dass ein Dorf nur einen Teil des Schadens selbst trägt. |\n| **C: Probejahr** | 3/3 | Niederau ist richtig, die Begründung über den kleineren Vorteil passt, und die Spanne von 10 000 bis 20 000 € hat beide Grenzen. |\n| **D: Regelvergleich** | 3/3 | Du hast gezeigt, dass Zähler allein nichts an der Rechnung ändern, deine Wahl mit Wirkung, Kosten und Gerechtigkeit begründet und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf demselben Weg zu denselben Zahlen. Bei D wäre auch die Wahl der Regel Zähler möglich gewesen, etwa weil Vertrauen und der Ruf beim Nachbarn eine Rolle spielen, was das Modell weglässt. Ein weiterer Einwand gegen den Ausgleich: Er kostet jedes Dorf jährlich 5 000 € mehr als der Zähler, auch wenn sich alle daran halten.\n\nAls Nächstes käme **„Marktversagen durch Informationsasymmetrien erklären“**: Was passiert, wenn eine Seite die Qualität besser kennt als die andere? **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Marktversagen durch Informationsasymmetrien erklären**\n\nEs geht darum, warum gute Angebote vom Markt verschwinden können, wenn eine Seite die Qualität besser kennt als die andere, und was dagegen hilft.\n\n**Ein Fall mit erfundenen Zahlen:** Vera will ihren guten Gebrauchtwagen verkaufen. Auf dem Markt stehen 10 Wagen, die alle gleich aussehen. 5 sind gut, 5 haben einen versteckten Schaden.\n\n| Wagen | Wert für Käufer | Verkäufer wollen mindestens |\n|---|---|---|\n| gut | 8 000 € | 7 000 € |\n| schlecht | 4 000 € | 3 000 € |\n\nDie Verkäufer kennen den Zustand ihres Wagens. Die Käufer kennen nur die Tabelle und wissen, dass es je 5 Wagen sind. Sie bieten für jeden Wagen den durchschnittlichen Wert der angebotenen Wagen.\n\n**Was glaubst du: Wird Vera ihren Wagen verkaufen? Und was passiert danach auf dem Markt?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon daran gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Vera verkauft nicht. Die Käufer bieten den Durchschnitt, also (5 · 8 000 + 5 · 4 000) : 10 = 6 000 €, das liegt unter ihren 7 000 €. Dann ziehen wohl alle Besitzer guter Wagen ab, die Käufer merken das und bieten nur noch 4 000 €, sodass nur die schlechten Wagen gehandelt werden.",
+   "coach": [
+    "**Genau richtig, auch mit Rechnung.** Du hast die ganze Kette erklärt: Weil die Käufer die Qualität nicht erkennen, bieten sie nur den Durchschnitt. Die guten Wagen verschwinden, und danach sinkt das Gebot. Dass eine Seite mehr über die Qualität weiß als die andere, heißt **Informationsasymmetrie**.\n\nJetzt probierst du das an einem neuen Fall aus, einschließlich der Frage, was dagegen hilft.\n\n### Apfelbäume im Topf\n\nAuf einem erfundenen Pflanzenmarkt bieten Gärtnereien 10 junge Apfelbäume in Töpfen an. Alle sehen gleich aus. Davon haben 6 gesunde Wurzeln und 4 geschädigte Wurzeln. Die Gärtnereien wissen, welche Bäume gesund sind. Die Käufer kennen nur die Tabelle und die Anzahlen. Sie bieten für jeden Baum den durchschnittlichen Wert der angebotenen Bäume. Erreicht das Gebot den Mindestpreis nicht, zieht die Gärtnerei den Baum zurück.\n\n| Wurzeln | Wert für Käufer | Gärtnereien wollen mindestens |\n|---|---|---|\n| gesund | 45 € | 35 € |\n| geschädigt | 15 € | 10 € |\n\n**a)** Berechne das erste Gebot der Käufer. Gib an, welche Bäume danach vom Markt verschwinden und wie viel die Käufer dann noch höchstens bieten.\n\n**b)** Erkläre am Beispiel eines gesunden Baums, warum hier Marktversagen vorliegt.\n\n**c)** Gärtner Halil hängt an seine gesunden Bäume ein selbst geschriebenes Schild: „Nur gesunde Wurzeln!“ Er sagt: „Jetzt zahlen die Käufer bestimmt 45 €.“ Finde seinen Denkfehler. Ein unabhängiges Labor würde die Wurzeln für 4 € je Baum prüfen und einen Bericht schreiben. Halil müsste die Prüfung bezahlen. Bestimme, bei welchen Preisen ein Verkauf mit Bericht keiner Seite schadet, und erkläre, warum der Bericht mehr bewirkt als das Schild.\n\n**d)** Jetzt rückwärts: Auf einem Nachbarmarkt gelten dieselben Werte, Mindestpreise und Handelsregeln. Auch dort erkennen die Käufer gesunde Bäume nicht, und es gibt weder Berichte noch Garantien. Trotzdem bleiben die gesunden Bäume im Angebot. Erschließe, was dort anders sein muss, und belege es mit einer Rechnung für 10 Bäume.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 16,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Marktversagen durch Informationsasymmetrien erklären\n\nEs geht um eine Frage aus dem Alltag: **Warum wird man manchmal gute Ware nicht zu einem fairen Preis los?**\n\nVera will ihren Gebrauchtwagen verkaufen. Sie weiß, dass er gut ist, die Käufer können das aber nicht erkennen. In unserem Modell mit erfundenen Zahlen sehen 10 Wagen gleich aus:\n\n| Wagen | Anzahl | Wert für Käufer | Verkäufer wollen mindestens |\n|---|---|---|---|\n| gut | 5 | 8 000 € | 7 000 € |\n| mit verstecktem Schaden | 5 | 4 000 € | 3 000 € |\n\nDie Käufer kennen diese Tabelle, wissen aber bei keinem einzelnen Wagen, zu welcher Sorte er gehört.\n\n**Was glaubst du: Wie viel würden die Käufer für einen dieser Wagen bieten, und was macht Vera dann?** Eine erste Vermutung mit kurzer Begründung reicht, sie muss noch nicht stimmen.\n\nWenn dir das Thema ganz neu ist, erkläre ich es dir lieber zuerst. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Käufer wissen nicht, welche Sorte sie erwischen, und rechnen deshalb mit dem Durchschnitt, also 0,5 · 8 000 € + 0,5 · 4 000 € = 6 000 €. Vera will für ihren guten Wagen aber mindestens 7 000 €, also verkauft sie nicht.",
+   "coach": [
+    "Genau richtig: Du hast das Gebot als Durchschnitt berechnet und mit Veras Mindestpreis verglichen. Deshalb zieht sie ihren Wagen zurück. Entscheidend ist dabei, dass sie mehr über die Qualität weiß als die Käufer. Das nennt man **Informationsasymmetrie**.\n\nDenk die Geschichte jetzt weiter. Die Käufer kennen auch die Mindestpreise der Verkäufer.\n\n1. Was passiert mit den schlechten Wagen, und wie viel bieten die Käufer, nachdem sie das durchschaut haben?\n2. Warum ist das Ergebnis ein **Marktversagen**? Es werden ja weiterhin Autos verkauft. Begründe es an Veras Wagen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Käufer wissen, dass für 6 000 € kein Besitzer eines guten Wagens verkauft, denn die wollen mindestens 7 000 €. Also sind nur noch die schlechten Wagen im Angebot. Deshalb bieten die Käufer höchstens 4 000 €. Die Verkäufer der schlechten Wagen wollen mindestens 3 000 € und verkaufen also, irgendwo zwischen 3 000 € und 4 000 €.\n\n2. Es ist ein Marktversagen, weil ein Tausch nicht zustande kommt, von dem beide etwas hätten. Veras Wagen ist den Käufern 8 000 € wert und sie würde ihn ab 7 000 € abgeben. Bei z. B. 7 500 € hätten beide je 500 € Vorteil. Weil die Käufer die Qualität aber nicht erkennen können, geht dieser Vorteil verloren. Bei allen 5 guten Wagen sind das 5 · (8 000 € − 7 000 €) = 5 000 €. Die guten Wagen werden also von den schlechten vom Markt verdrängt, obwohl Autos verkauft werden.",
+   "coach": [
+    "Beides sitzt. Du hast die zweite Runde richtig durchdacht: Weil die guten Wagen weg sind, sinkt das Gebot auf 4 000 €. Und du hast das Marktversagen am entgangenen Vorteil festgemacht, nicht daran, dass gar nichts mehr verkauft wird. Mit deinen 500 € für jede Seite und den 5 000 € insgesamt ist das sauber belegt.\n\nOffen ist noch, **wie so ein Kauf trotzdem gelingen kann**. Das probierst du an einem neuen Fall aus:\n\n**Apfelbäume im Topf**\nAuf einem erfundenen Pflanzenmarkt bieten Gärtnereien 10 junge Apfelbäume in Töpfen an. Alle sehen gleich aus. Davon haben 6 gesunde Wurzeln und 4 geschädigte Wurzeln. Die Gärtnereien wissen, welche Bäume gesund sind. Die Käufer kennen nur die Tabelle und die Anzahlen. Sie bieten für jeden Baum den durchschnittlichen Wert der angebotenen Bäume. Erreicht das Gebot den Mindestpreis nicht, zieht die Gärtnerei den Baum zurück.\n\n| Wurzeln | Wert für Käufer | Gärtnereien wollen mindestens |\n|---|---|---|\n| gesund | 45 € | 35 € |\n| geschädigt | 15 € | 10 € |\n\nGärtner Halil hängt an seine gesunden Bäume ein selbst geschriebenes Schild: „Nur gesunde Wurzeln!“ Er sagt: „Jetzt zahlen die Käufer bestimmt 45 €.“\n\n1. Finde seinen Denkfehler.\n2. Ein unabhängiges Labor würde die Wurzeln für 4 € je Baum prüfen und einen Bericht schreiben. Halil müsste die Prüfung bezahlen. Bei welchen Preisen schadet ein Verkauf mit Bericht keiner Seite?\n3. Warum bewirkt der Bericht mehr als das Schild?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 17,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Halils Denkfehler:**\nEr glaubt, dass die Käufer seinem Schild vertrauen. Das Schild kostet aber fast nichts, und auch eine Gärtnerei mit geschädigten Bäumen könnte es aufhängen. Die Käufer können es nicht prüfen und wissen deshalb nicht mehr als vorher.\n\nSie bieten also weiter den Durchschnitt: 6/10 · 45 € + 4/10 · 15 € = 27 € + 6 € = 33 €. Das liegt unter 35 €, deshalb werden die gesunden Bäume zurückgezogen. Dann sind nur noch die geschädigten da, und das Gebot fällt auf 15 €.\n\n**2. Preise mit Laborbericht:**\n- Halil braucht mindestens 35 € für den Baum plus 4 € für die Prüfung, also 39 €.\n- Die Käufer zahlen für einen nachweislich gesunden Baum höchstens 45 €.\n\nZwischen **39 € und 45 €** schadet der Verkauf keiner Seite. Zur Probe bei 42 €: Halil hat 42 − 4 − 35 = 3 € Vorteil und die Käufer 45 − 42 = 3 €. Genau bei 39 € oder 45 € hat eine Seite keinen Vorteil, aber auch keinen Nachteil.\n\n**3. Warum der Bericht mehr bewirkt:**\nDas Labor ist unabhängig und prüft die Wurzeln wirklich. Einen guten Bericht bekommt nur ein gesunder Baum, das Schild kann dagegen jeder aufhängen. Der Bericht verringert also die Informationsasymmetrie, und der Tausch, von dem beide etwas haben, kann zustande kommen. Allerdings gehen 4 € für die Prüfung drauf: Vom möglichen Vorteil von 10 € je Baum bleiben nur 6 €.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Marktversagen durch Informationsasymmetrien erklären“ ist gemeistert und gespeichert.**\n\n- **Schild:** Du hast erkannt, dass es nichts beweist, weil es jeder aufhängen kann, und den Zusammenbruch bis zum Gebot von 15 € durchgerechnet.\n- **Preisspanne:** 39 € bis 45 € stimmt, weil du die Prüfkosten richtig auf Halils Seite eingerechnet hast.\n- **Bericht:** Du hast seine Glaubwürdigkeit begründet und auch den Haken gesehen: Die Prüfung zehrt 4 € vom möglichen Vorteil auf.\n\nAls Nächstes steht **1 fällige Lernkarte** aus dieser Einheit an. Danach kannst du dir ein neues Thema aussuchen. **Ist es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen zu den Informationsasymmetrien?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** dieser Einheit ist fällig. Übe sie im Lernkartenfenster und schreib mir danach „fertig“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe das nächste Ziel geladen. Es ist eine Prüfungsaufgabe, hier kommt sie vollständig.\n\nDein aktives Lernziel: Gebrauchte Handys auf drei Marktplätzen\n\nSie läuft wie eine Klausur: Du bearbeitest A bis D allein und gibst alles **zusammen in einem Mal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Maximal erreichbar sind **12 Punkte**.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Marktplatz Mitte\n\nAuf dem Online-Marktplatz Mitte bieten Privatleute zu Beginn 40 gebrauchte Handys an. Alle sind gleich alt und sehen gleich aus. Sie unterscheiden sich nur im Akku.\n\n| Akku | Zahl der Handys | Wert für Käufer | Verkäufer wollen mindestens | Ausfälle im ersten Jahr nach dem Kauf, im Durchschnitt |\n|---|---|---|---|---|\n| stark | 20 | 300 Euro | 240 Euro | 1 von 10 Akkus |\n| mittel | 10 | 200 Euro | 160 Euro | 5 von 10 Akkus |\n| schwach | 10 | 100 Euro | 60 Euro | 8 von 10 Akkus |\n\nDer Wert für Käufer berücksichtigt schon, dass Akkus ausfallen können. Fällt der Akku aus, ist das Handy nichts mehr wert.\n\nSo läuft der Handel im Modell:\n- Die Verkäufer kennen den Akku ihres Handys. Die Käufer kennen die Tabelle, aber nicht den Akku des einzelnen Handys.\n- Die Käufer bieten für jedes Handy gleich viel. Sie bieten den durchschnittlichen Wert aller Handys, die gerade angeboten werden.\n- Liegt das Gebot unter dem Mindestpreis eines Verkäufers, zieht er sein Handy zurück. Die Käufer schließen aus den Mindestpreisen, welche Gruppe fehlt, und rechnen neu.\n- Es gibt genug Käufer. Einen guten Ruf und gesetzliche Rechte lässt das Modell weg.\n\n### Material: Marktplätze Nord und Süd\n\nFür die Handys auf Nord und Süd gilt dieselbe Tabelle. Auf beiden Marktplätzen dürfen Verkäufer einen blauen Stern in ihre Anzeige setzen. Eine Gebühr kostet das nicht, und niemand prüft den Akku. Auf dem einen Marktplatz gilt die Regel Aussage, auf dem anderen die Regel Rückzahlung.\n\n- **Regel Aussage:** Der Stern bedeutet: „Mein Akku ist stark.“ Stimmt das nicht, hat es für den Verkäufer keine Folgen.\n- **Regel Rückzahlung:** Der Stern bedeutet: „Fällt der Akku im ersten Jahr aus, zahle ich als Verkäufer den ganzen Preis zurück.“ Einige Käufer mussten auf dieses Geld lange warten.\n\nDas lässt sich beobachten:\n- **Nord:** Nach wenigen Wochen tragen fast alle Anzeigen den Stern, auch die Anzeigen für schwache Handys. Käufer zahlen für ein Handy mit Stern nicht mehr als für eines ohne Stern.\n- **Süd:** Der Stern steht fast nur an starken Handys. Käufer zahlen für ein Handy mit Stern 290 Euro.\n\n### Material: Zwei Mittel für Mitte\n\nMitte will die Käufer besser schützen und genau eines von zwei Mitteln einführen.\n\n- **Mittel Werkstatt:** Eine unabhängige Werkstatt prüft jedes Handy vor dem Verkauf. Das Ergebnis steht in der Anzeige. Es zeigt den Zustand des Akkus am Tag der Prüfung. Der Verkäufer zahlt dafür 30 Euro je Handy.\n- **Mittel Stern:** Mitte führt den blauen Stern mit derselben Regel wie in Süd ein.\n\n### Aufgaben\n\n**A.** Untersuche den Marktplatz Mitte ohne Stern und ohne Prüfung. Berechne das erste Gebot der Käufer. Verfolge dann Schritt für Schritt, wie sich Angebot und Gebot verändern, bis kein Verkäufer mehr sein Handy zurückzieht. Begründe jeden Rückzug mit einem Vergleich von Gebot und Mindestpreis. Gib an, welche Handys am Ende noch angeboten werden, wie hoch das letzte Gebot ist und warum es den übrigen Verkäufern reicht.\n\n**B.** Ein Kommentar lautet: „Auf Mitte geht nichts verloren. Wer sein Handy nicht verkauft, behält es ja, und die Käufer behalten ihr Geld.“ Beurteile diese Behauptung für den ganzen Marktplatz. Berechne dazu zweimal den gemeinsamen Vorteil, den alle Verkäufe zusammen beiden Seiten bringen: einmal für die Handys, die nach deinem Ergebnis aus A am Ende verkauft werden, und einmal für die Handys, die verkauft würden, wenn die Käufer jeden Akku erkennen könnten. Erkläre, woher der Unterschied kommt, und entscheide, ob Marktversagen vorliegt.\n\n**C.** Schließe von den Beobachtungen auf die Ursache: Welche Regel gilt in Nord, und welche gilt in Süd? Begründe beides damit, wie sich die Verkäufer schwacher Handys verhalten. Erkläre dann, für wen sich in Süd ein Verkauf mit Stern für 290 Euro lohnt: für Verkäufer starker Handys, für Verkäufer schwacher Handys oder für beide. Rechne dazu mit 10 starken und mit 10 schwachen Handys und vergleiche die durchschnittlichen Erlöse nach Rückzahlungen mit den Mindestpreisen.\n\n**D.** Entscheide, welches der beiden Mittel Mitte einführen soll. Nenne für jedes Mittel einen Grund, der dafür spricht, und stütze beide Gründe auf das Material. Begründe, welcher Grund für dich schwerer wiegt. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mitte ohne Stern und Prüfung**\n\n1. Erstes Gebot: (20 · 300 + 10 · 200 + 10 · 100) / 40 = 9 000 / 40 = **225 €**.\n2. 225 € < 240 €, also ziehen die 20 Verkäufer starker Handys zurück. Für die mittleren (160 €) und schwachen (60 €) reicht es noch.\n3. Neues Gebot: (10 · 200 + 10 · 100) / 20 = **150 €**.\n4. 150 € < 160 €, also ziehen die 10 Verkäufer mittlerer Handys zurück.\n5. Neues Gebot: **100 €**.\n\nAm Ende werden nur die 10 schwachen Handys angeboten. Ihren Verkäufern reicht das Gebot, weil 100 € über ihrem Mindestpreis von 60 € liegen.\n\n**B. Geht nichts verloren?**\n\nGemeinsamer Vorteil = Wert für Käufer − Mindestpreis.\n\n- Nach A: 10 · (100 − 60) = **400 €**\n- Bei erkennbaren Akkus: 20 · 60 + 10 · 40 + 10 · 40 = 1 200 + 400 + 400 = **2 000 €**\n\nDie Behauptung ist falsch. Zwar verliert niemand Handy oder Geld, aber es gehen **1 600 €** an möglichem Vorteil verloren. 30 Handys wechseln nicht den Besitzer, obwohl sie den Käufern mehr wert sind als den Verkäufern. Der Grund ist die Informationsasymmetrie: Die Käufer bieten nur den Durchschnitt, und die besseren Handys werden deshalb zurückgezogen. Also liegt Marktversagen vor.\n\n**C. Nord und Süd**\n\n- **Nord hat die Regel Aussage.** Der Stern kostet nichts und eine falsche Angabe hat keine Folgen. Deshalb setzen ihn auch die Verkäufer schwacher Handys. Er sagt nichts mehr aus, und die Käufer zahlen nicht mehr dafür.\n- **Süd hat die Regel Rückzahlung.** Für schwache Handys wäre der Stern teuer, weil oft zurückgezahlt werden muss. Deshalb lassen diese Verkäufer ihn weg.\n\nRechnung bei 290 €:\n\n- 10 starke: 2 900 € − 1 · 290 € = 2 610 €, im Schnitt **261 €**. Das ist mehr als 240 €, der Verkauf lohnt sich.\n- 10 schwache: 2 900 € − 8 · 290 € = 580 €, im Schnitt **58 €**. Das ist weniger als 60 €, der Verkauf mit Stern lohnt sich nicht.\n\nEr lohnt sich also nur für die starken.\n\n**D. Entscheidung: Ich würde den Stern einführen.**\n\n*Grund für den Stern:* Er kostet keine Gebühr und ist trotzdem glaubwürdig (siehe Süd). Die starken Handys kommen zurück auf den Markt. Die schwachen werden ohne Stern weiter für 100 € verkauft. Die mittleren bleiben draußen, denn mit Stern bekämen sie nur 290 · 0,5 = 145 € < 160 €, und ohne Stern bei 150 € auch zu wenig. Gemeinsamer Vorteil: 20 · 60 + 10 · 40 = **1 600 €**. Die Rückzahlungen verschieben nur Geld zwischen Käufer und Verkäufer und ändern die Summe nicht.\n\n*Grund für die Werkstatt:* Die Käufer kennen den Zustand schon vor dem Kauf, und alle drei Sorten können gehandelt werden, auch die mittleren. Jeder Preis kann Mindestpreis plus 30 € decken: stark 270 € ≤ 300 €, mittel 190 € ≤ 200 €, schwach 90 € ≤ 100 €. Ich nehme dabei an, dass der Bericht die drei Sorten unterscheidet. Gemeinsamer Vorteil: 2 000 € − 40 · 30 € = **800 €**.\n\n*Was wiegt schwerer:* der Grund für den Stern. Die Werkstatt bringt zwar mehr Handys in den Handel, aber die Prüfungen kosten 1 200 €. Beim Stern bleibt doppelt so viel Vorteil übrig (1 600 € statt 800 €).\n\n*Einwand:* In Süd mussten einige Käufer lange auf ihr Geld warten. Wenn Verkäufer schlecht oder gar nicht zahlen, verliert der Stern seine Glaubwürdigkeit, und auch Besitzer schwacher Handys könnten ihn setzen. Außerdem bleiben die mittleren Handys unverkauft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze 10). Die Aufgabe ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Rückzugsschritte (225 € → 150 € → 100 €) sind jeweils mit dem Mindestpreis begründet, und du erklärst, warum dann Schluss ist. |\n| **B** | 3 / 3 | 400 € gegenüber 2 000 € stimmt. Du nennst das fehlende Wissen der Käufer als Ursache und folgerst Marktversagen. |\n| **C** | 3 / 3 | Beide Regeln sind aus dem Verhalten der Verkäufer erschlossen und mit 261 € und 58 € gegen die Mindestpreise belegt. |\n| **D** | 3 / 3 | Du stellst zwei belegte Gründe gegenüber, gewichtest sie und nennst einen passenden Einwand. |\n\n**Zum Vergleich mit der Musterlösung bei D:** Als Beispielurteil wählt sie die Werkstatt, weil die Käufer vorab Bescheid wissen und alle drei Sorten wieder gehandelt werden. Sie lässt den Stern aber ausdrücklich genauso gelten. Dein Vergleich der gemeinsamen Vorteile (1 600 € gegenüber 800 €) geht über das Verlangte hinaus und ist ein starkes Argument: Mehr verkaufte Handys bedeuten nicht automatisch mehr Vorteil, wenn die Prüfung viel kostet.\n\nAls Nächstes käme **„Fusion, Kooperation und Kartell unterscheiden“**. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 19.5
+   }
+  }
+ ]
+}

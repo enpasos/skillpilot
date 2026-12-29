@@ -1,0 +1,674 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "369bb7b6-9e12-50da-b4ca-e08a679a16e0",
+ "label": "from-coal-and-steel-to-the-euro",
+ "title": "Von Kohle und Stahl zum Euro",
+ "taskId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+ "contentSha256": "sha256:d9d1c2d0b65fe2de23f5c000b8ac47425b6bd48b6e4c5ddc9577e37f031d3599",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "chosenBy": "backend",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e25c531b812fdfc03910d982ce17eb4cef7babce2dcc7711a73b3ed8f96d7849",
+    "rubricRevision": "sha256:4f5347f73a6e5c35fa0b81de6b8c94890211ac29b997e8009ffd39fcb04c6fab",
+    "fingerprint": "sha256:5b018dde5851833cd83b98d277bb886b4f09550c5480cb50df0d5b80f7c563f1",
+    "passedAt": "2026-12-28T22:39:28.038856Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e25c531b812fdfc03910d982ce17eb4cef7babce2dcc7711a73b3ed8f96d7849",
+    "rubricRevision": "sha256:4f5347f73a6e5c35fa0b81de6b8c94890211ac29b997e8009ffd39fcb04c6fab",
+    "fingerprint": "sha256:5b018dde5851833cd83b98d277bb886b4f09550c5480cb50df0d5b80f7c563f1",
+    "passedAt": "2026-12-28T22:39:28.038856Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+   "toTitle": "Handelsschaffung und Handelsumlenkung unterscheiden",
+   "to": {
+    "block": "eu-enlargement",
+    "unitId": "594bf608-182e-5b9c-b982-e12367415692"
+   },
+   "turn": 52,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:37:34.704Z",
+   "endedAt": "2026-12-28T22:38:00.417Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:38:01.251Z",
+   "endedAt": "2026-12-28T22:39:34.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "887a6766-ba8a-5681-a668-19f3084e3c05": "Schritte der europäischen Wirtschaftsintegration erklären",
+  "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585": "Vier Blätter ohne Datum",
+  "efcd4e13-5876-5c8f-b3d1-f355400b90fc": "Handelsschaffung und Handelsumlenkung unterscheiden",
+  "4883f730-29e1-5f28-beb6-8792ec272fa6": "Das Pfund im September 1992"
+ },
+ "cost": {
+  "coachUsd": 0.4839,
+  "learnerUsd": 0.1032,
+  "totalUsd": 0.5871
+ },
+ "startedAt": "2026-12-28T22:37:34.704Z",
+ "finishedAt": "2026-12-28T22:39:34.950Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trilemma**\n\n- **Vor dem 16. September** verzichtete Großbritannien auf die **eigene Geldpolitik**. Der Kurs war gebunden (mindestens 2,7780 DM je Pfund), und Geld durfte frei über die Grenze.\n- **Ab dem 17. September** verzichtete es auf den **festen Wechselkurs**. Die Teilnahme am Wechselkursmechanismus war ausgesetzt, und der Kurs fiel bis zum 18. auf 2,6100 DM, also klar unter die alte Grenze. Der Zins sank auf 10 %.\n\n**Warum kein viel niedrigerer Zins als in Deutschland?** Niedrigerer britischer Zins → Anleger tauschen Pfund in DM → das Pfund gerät an die Untergrenze → die Bank of England muss Pfund mit Devisen kaufen → die Reserven sind begrenzt → sie muss den Zins anheben oder den Kurs aufgeben.\n\n**Neuer Leitkurs:** Das allein hätte keinen dauerhaften Spielraum geschaffen. Der Kurs wäre danach wieder gebunden und das Geld weiter frei, also gilt dasselbe Trilemma. Wenn die Anleger den neuen Kurs für sicher halten, kann der Druck vorübergehend nachlassen. Liegt der britische Zins aber wieder weit unter dem deutschen, fließt erneut Geld ab.\n\n**B. Der Angriff**\n\nDer Kurs sank nur von 2,7812 auf 2,7784 DM, liegt damit aber fast genau auf der Untergrenze. Gleichzeitig kaufte die Bank of England für rund 22 Mrd. $ Pfund. Also war das **Angebot an Pfund viel größer als die private Nachfrage**. Der Kurs hielt nur, weil die Bank den Überschuss aufkaufte. Ohne diese Käufe wäre er wahrscheinlich deutlich gefallen.\n\nSo kam es dazu:\n1. Die Wirtschaft ist schwach, die Arbeitslosigkeit steigt, und hohe Zinsen treffen die Haushalte mit Hauskrediten schnell.\n2. Wegen der Bindung muss der Zins trotzdem hoch bleiben, weil die Bundesbank ihre Zinsen hoch hält.\n3. Anleger zweifeln, dass die Regierung das durchhält, und erwarten eine Abwertung, obwohl sie diese ausgeschlossen hat.\n4. Sie verkaufen Pfund oder leihen sich welche und tauschen sie in DM. Verlieren können sie dabei wenig, gewinnen viel.\n5. Je mehr verkaufen, desto wahrscheinlicher wird die Abwertung, und noch mehr verkaufen. Die Zinserhöhung auf 12 % und die angekündigten 15 % nahm man der Regierung offenbar nicht ab.\n\n**Nicht beliebig lange**, weil die Bank die Pfund mit Devisen bezahlt. Diese kann sie nicht selbst schaffen. Die Reserven und auch die Kredite dafür sind begrenzt.\n\n**C. Die 15 %**\n\nKursverlust: (2,7812 − 2,6100) / 2,7812 = 0,1712 / 2,7812 ≈ **6,16 %**\n\nZinsen für drei Tage: 15 % · 3 / 365 ≈ **0,12 %**\n\nDie Begründung **stützt die Behauptung nicht**. Sie vergleicht einen Zins für ein ganzes Jahr mit einem Verlust in drei Tagen. Wer sich Pfund leiht und in DM tauscht, zahlt etwa 0,12 % Zinsen und gewinnt beim Rücktausch rund 6 %. Das lohnt sich weiterhin deutlich.\n\nOb die 15 % den Kurs trotzdem hätten halten können, zeigt die Rechnung allein nicht. Der Kurs vom 18. September gilt für den Fall, dass die Bindung schon aufgegeben ist.\n\n**Mögliche Folge:** Die Raten für Hauskredite steigen schnell, die Haushalte können weniger konsumieren, und die Arbeitslosigkeit steigt weiter.\n\n**D. Goldstandard und Bretton Woods**\n\n| | Goldstandard | Bretton Woods |\n|---|---|---|\n| Wechselkurs | jede Währung in Gold festgelegt, daraus folgen feste Kurse | feste, aber anpassbare Kurse zum Dollar mit schmalem Band; Dollar für Zentralbanken zu 35 $ je Unze in Gold einlösbar |\n| Defizit ausgleichen | Gold fließt ab → Geldmenge sinkt, Zinsen steigen → Preise und Löhne sinken → Exporte steigen | vorübergehend mit Reserven und Krediten des IWF; bei grundlegendem Ungleichgewicht Kurs ändern |\n| Zins | kaum frei, muss dem Goldabfluss folgen | etwas freier, weil Kapitalverkehrskontrollen erlaubt waren |\n\n**1931:** Viele Menschen waren arbeitslos. Um das Gold zu halten, hätte Großbritannien hohe Zinsen und sinkende Löhne gebraucht, was die Lage verschlimmert hätte. Die Anleger zweifelten daran, dass das durchgehalten wird, und tauschten Pfund in Gold. Die Goldreserven schrumpften, und die Regierung beendete den Umtausch.\n\n**1971:** Ausländische Zentralbanken besaßen sehr viele Dollar, mehr als die USA mit ihrem Gold zum festen Preis hätten einlösen können. Damit wurde zweifelhaft, ob das Einlöseversprechen hält, und es drohte ein Ansturm auf das Gold. Die USA wollten auch nicht ihre Wirtschaft mit hohen Zinsen bremsen, um das zu verhindern. Deshalb setzten sie die Einlösung aus.\n\n**Urteil:** Ich stimme eher **Stimme Zwei** zu. Das Ungleichgewicht ist grundlegend, und bei Bretton Woods darf man dann den Kurs ändern, statt das Defizit über sinkende Löhne und noch mehr Arbeitslosigkeit auszugleichen. Die Grenze ist, dass auch Bretton Woods am Ende nicht hielt. Wird eine Abwertung erwartet und zu spät vorgenommen, kann ebenfalls spekuliert werden, vor allem wenn die Kontrollen Lücken haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Zum Bestehen waren 10 nötig. Nach meiner Einschätzung beherrschst du **„Das Pfund im September 1992“**, und es ist als gemeistert gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Trilemma | 3/3 | Beide aufgegebenen Ziele sind belegt, die Wirkungskette stimmt, und du hast gezeigt, dass ein neuer Leitkurs den Konflikt nicht löst. |\n| **B** Angriff | 3/3 | Du hast aus dem ruhigen Kurs nicht auf einen ruhigen Markt geschlossen, sondern das Überangebot an Pfund erkannt. Die Kette führt sauber von der schwachen Wirtschaft zu den Verkäufen. |\n| **C** 15 % | 3/3 | Du vergleichst rund 6,2 % Kursverlust mit 0,12 % Zinsen für denselben Zeitraum und nennst eine passende Folge. |\n| **D** Währungssysteme | 3/3 | Der Vergleich deckt Kurse, Ausgleich und Zinsspielraum ab, beide historischen Entscheidungen sind erklärt, und dein Urteil stützt sich auf einen Unterschied. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie macht den Gewinn greifbar: Pro geliehenem Pfund bleiben rund 0,168 DM übrig, vor weiteren Kosten. Deine Einschränkung, dass die Rechnung nicht zeigt, ob die 15 % den Kurs gerettet hätten, steht dort auch. Am 16. September kannte niemand den späteren Kurs.\n- **D:** Auch Stimme Eins wäre vertretbar gewesen: Eine glaubwürdige Goldbindung gibt Betrieben Planungssicherheit für ihre Verträge. Dein Einwand, dass auch Bretton Woods am Ende nicht hielt, ist eine gute Ergänzung.\n\nAls nächstes Thema folgt **„Schritte der europäischen Wirtschaftsintegration erklären“**, also der Weg von Kohle und Stahl zum Euro.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 23.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schritte der europäischen Wirtschaftsintegration erklären\n\nEs geht darum, die Schritte von der Montanunion bis zum Euro zu ordnen und jeweils zu erklären, **welches Problem** gelöst werden sollte und **welche Entscheidung** die Staaten dafür gemeinsam trafen.\n\n**Paris, 9. Mai 1950.** Der Krieg ist erst fünf Jahre vorbei. Der französische Außenminister Robert Schuman schlägt vor, die Kohle und den Stahl Frankreichs und Westdeutschlands von einer gemeinsamen Hohen Behörde beaufsichtigen zu lassen. Andere europäische Länder sollen beitreten können. Ein neuer Krieg zwischen beiden soll so unmöglich werden.\n\n**Was meinst du: Warum gibt ein Staat die Aufsicht über so wichtige Industrien aus der Hand, und warum gerade über Kohle und Stahl?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir an der Quelle. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "efcd4e13-5876-5c8f-b3d1-f355400b90fc"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ohne Kohle und Stahl konnte man damals keine Waffen bauen und keinen Krieg führen. Wenn beide Länder die Aufsicht gemeinsam abgeben, kann keines heimlich aufrüsten, und Frankreich behält so auch Einfluss auf die deutsche Industrie, ohne Deutschland dauerhaft kleinzuhalten.",
+   "coach": [
+    "Das ist eine starke Erklärung. Du nennst das Problem (Kriegsgefahr), das Mittel (gemeinsame Aufsicht) und den Grund, warum es gerade Kohle und Stahl traf. Auch dein letzter Punkt trägt: Frankreich bekommt Einblick und Mitsprache, unterwirft aber zugleich seine eigenen Industrien derselben Aufsicht. Gerade diese Gegenseitigkeit unterscheidet den Plan vom einseitigen Kleinhalten.\n\nZwei Präzisierungen:\n- Abgegeben wurde die **Aufsicht**, nicht das Eigentum an den Werken.\n- Schumans Erklärung belegt die **Absicht**. Ob der Plan gewirkt hat, müssten spätere Quellen zeigen.\n\nJetzt der nächste Schritt. Probier es selbst. Wenn dir bei a) Daten fehlen, rate ruhig oder frag nach einem Überblick.\n\n### Der Umweg über Bori\n\n**Quelle eins**, sinngemäß nach dem Vertrag über die Europäische Wirtschaftsgemeinschaft (EWG) von 1957: Die sechs Staaten sollen die Zölle untereinander abschaffen. Für dieselbe Ware aus demselben Land außerhalb der Gemeinschaft soll an jeder Außengrenze derselbe Zoll gelten. Die Wirtschaftsgemeinschaft soll den Lebensstandard erhöhen.\n\n**Quelle zwei**, erfunden: Ein Händler im Modellland Alba erzählt: „Zwischen Alba und Bori gibt es keine Zölle mehr. Für Waren aus Übersee verlangt Alba 20 % Zoll, Bori nur 5 %. Man zahlt nur dort, wo die Ware zuerst ankommt. Ich brauche eine Maschine aus Übersee. Der Zoll wird auf den Kaufpreis von 1 000 Euro berechnet. Für den Umweg über Bori kommen danach 50 Euro hinzu.“\n\n**a)** Ordne zeitlich: Beginn des Binnenmarkts, Vertrag über die Montanunion, Vollendung der Zollunion, Beginn der gemeinsamen Geldpolitik mit dem Euro, Vertrag über die EWG.\n\n**b)** Nenne mit Quelle eins das Problem und die Entscheidung, die gemeinsam wird. Erkläre in zwei Schritten, wie weniger Zölle den Lebensstandard erhöhen sollen.\n\n**c)** Berechne für den Händler die Kosten auf dem direkten Weg und über Bori. Erschließe daraus, warum beide Länder über den Zoll nach außen gemeinsam entscheiden sollten. Prüfe deine Antwort mit einem gemeinsamen Zoll von 12 %.\n\n**d)** Eine Schülerin sagt: „Quelle eins beweist, dass der Lebensstandard durch die Zollunion gestiegen ist.“ Finde den Denkfehler. Nenne danach ein Mittel, das Alba nach der Einführung des gemeinsamen Zolls fehlt, und erkläre, für wen in Alba das ein Problem sein kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Erklärung zur Montanunion war ein guter Einstieg. Das Lernziel ist noch nicht als beherrscht gespeichert.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden. Sag mir dann auch kurz, was du von der Aufgabe „Der Umweg über Bori“ vielleicht schon gelöst hast.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schritte der europäischen Wirtschaftsintegration erklären\n\nEs geht um den Weg von der Montanunion bis zum Euro: Welches Problem sollte jeder Schritt lösen, und was haben die Staaten dafür gemeinsam entschieden? Falls du daran schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast.\n\n**Der Anfang: Paris, 9. Mai 1950**\n\nDer Krieg ist erst fünf Jahre vorbei. Der französische Außenminister Robert Schuman wirbt für einen Plan, hier sinngemäß:\n\n> Eine gemeinsame Hohe Behörde soll die Kohle und den Stahl Frankreichs und Westdeutschlands beaufsichtigen. Andere Länder Europas sollen beitreten können. Ein neuer Krieg zwischen beiden soll so unmöglich werden.\n\n**Was meinst du:** Warum sollte ausgerechnet die gemeinsame Aufsicht über Kohle und Stahl einen Krieg verhindern helfen? Und was kann Frankreich oder Westdeutschland danach nicht mehr allein entscheiden?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "efcd4e13-5876-5c8f-b3d1-f355400b90fc"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Kohle und Stahl braucht man für Waffen und Rüstung. Wenn eine gemeinsame Behörde sie beaufsichtigt, kann keines der beiden Länder heimlich aufrüsten, und Frankreich und Westdeutschland können nicht mehr allein entscheiden, wie diese Industrien gesteuert werden, also zum Beispiel über Produktion und Verkauf.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du hast das Problem (Rüstung und Kriegsgefahr), den Weg (gemeinsame Aufsicht) und das, was kein Staat mehr allein steuert, richtig verbunden.\n\nZwei Feinheiten:\n- Heimliches Aufrüsten wird durch die Aufsicht nicht sicher unmöglich, aber leichter erkennbar und schwerer.\n- Schumans Erklärung belegt eine **Absicht**. Ob der Plan gewirkt hat, müssten spätere Quellen zeigen.\n\n**Jetzt die nächsten Schritte.** Versuch es zuerst selbst. Wenn dir etwas davon neu ist, sag es, dann erkläre ich es.\n\n> **Quelle**, sinngemäß nach dem Vertrag über die Europäische Wirtschaftsgemeinschaft (EWG) von 1957: Die sechs Staaten sollen die Zölle untereinander abschaffen. Für dieselbe Ware aus demselben Land außerhalb der Gemeinschaft soll an jeder Außengrenze derselbe Zoll gelten. Die Wirtschaftsgemeinschaft soll den Lebensstandard erhöhen.\n\n**a)** Ordne zeitlich:\n- Beginn des Binnenmarkts\n- Vertrag über die Montanunion\n- Vollendung der Zollunion\n- Beginn der gemeinsamen Geldpolitik mit dem Euro\n- Vertrag über die EWG\n\n**b)** Nenne mit der Quelle das Problem und die Entscheidung, die gemeinsam wird. Erkläre in zwei Schritten, wie weniger Zölle den Lebensstandard erhöhen sollen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Reihenfolge:\n1. Vertrag über die Montanunion (1951)\n2. Vertrag über die EWG (1957)\n3. Vollendung der Zollunion (1968)\n4. Beginn des Binnenmarkts (1993)\n5. Beginn der gemeinsamen Geldpolitik mit dem Euro (1999)\n\nKurz geprüft: Die Zollunion muss nach dem EWG-Vertrag kommen, weil er sie erst beschließt. Der Euro kommt zuletzt. Bei den Jahreszahlen verlasse ich mich auf mein Schulwissen.\n\n**b)** **Problem:** Zölle zwischen den sechs Staaten verteuern Waren aus den Nachbarländern und bremsen den Handel. Dadurch bleibt der Lebensstandard niedriger, als er sein könnte. Dass die Zölle das Problem sind, lese ich aus dem Ziel der Quelle heraus, direkt steht es dort nicht.\n\n**Gemeinsame Entscheidung:** Die Zölle untereinander werden abgeschafft, und nach außen gilt ein gemeinsamer Zoll. Kein Staat kann seinen Zollsatz also mehr allein festlegen.\n\n**Zwei Schritte zum Lebensstandard:**\n1. Ohne Zölle werden Waren aus den Partnerländern billiger, es wird mehr gehandelt, und die Unternehmen stehen stärker im Wettbewerb.\n2. Deshalb spezialisieren sie sich und produzieren für einen größeren Markt günstiger. Die Menschen können sich mit ihrem Einkommen mehr leisten.\n\nDas ist aber nur eine erwartete Wirkung. Manche Betriebe, die vorher durch Zölle geschützt waren, könnten auch verlieren und Leute entlassen.",
+   "coach": [
+    "**Das Lernziel „Schritte der europäischen Wirtschaftsintegration erklären“ ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Reihenfolge:** Alle fünf Schritte und Jahreszahlen stimmen.\n- **Problem und Entscheidung:** Du hast beides für die Montanunion und die EWG richtig erklärt. Bei der EWG hast du auch beide Teile genannt: keine Zölle untereinander und ein gemeinsamer Zoll nach außen.\n- **Wirkungskette:** Von billigeren Waren über Handel und Wettbewerb zur Spezialisierung ist sie schlüssig begründet.\n- **Quellenarbeit:** Besonders stark war, dass du getrennt hast, was in der Quelle steht und was du erschließt. Auch erwartete und belegte Wirkung hast du nicht verwechselt, und du hast an mögliche Verlierer gedacht.\n\nAls Nächstes steht die Prüfungsaufgabe **„Vier Blätter ohne Datum“** an. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, Hinweise gibt es vorher nicht.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen klären, etwa zum Binnenmarkt oder zum Euro?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Blätter ohne Datum\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie vollständig in einer Abgabe ab.\n\n---\n\nEine Ausstellung zeigt vier Blätter zur wirtschaftlichen Einigung Europas. Die Stimmen sind erfunden. Jede beschreibt die Lage vor einem historischen Schritt. Die Daten fehlen.\n\n**Blatt Ahorn, ein Lampenhersteller:** „Zoll zahle ich an der Grenze zu unseren Partnerländern schon lange nicht mehr. Trotzdem baue ich jede Lampe in mehreren Fassungen, weil jedes Land andere Vorschriften hat.“\n\n**Blatt Birke, eine Lehrerin:** „Zweimal haben unsere Länder in diesem Jahrhundert aufeinander geschossen. Das letzte Mal ist erst wenige Jahre her. Kohle und Stahl waren für die Rüstung wichtig. Die sechs Staaten haben ihre Kohle- und Stahlindustrie noch nicht der geplanten gemeinsamen Hohen Behörde unterstellt.“\n\n**Blatt Eiche, eine Möbelhändlerin:** „Dank gemeinsamer Vorschriften verkaufe ich dieselben Möbel ohne Umbau in alle Partnerländer. Neulich habe ich einen Preis in der Währung des Nachbarlandes vereinbart. Bis zur Zahlung fiel ihr Kurs, und mein Gewinn war weg. Die Zentralbanken wollten die Kurse in einem Band halten, aber das ging nicht immer gut. Bald soll es zwischen uns gar keine Kurse mehr geben.“\n\n**Blatt Linde, ein Tuchhändler:** „Zwei Industrien lassen unsere sechs Staaten schon gemeinsam beaufsichtigen. Für meine Stoffe hilft das nicht. An jeder Grenze zahle ich Zoll. Nun wollen die sechs ihre Zölle untereinander abschaffen. Für denselben Stoff aus demselben Land außerhalb der Gemeinschaft soll an jeder Außengrenze derselbe Zoll gelten.“\n\n**Historische Quelle zu B, sinngemäß nach der Einheitlichen Europäischen Akte:** Für viele gemeinsame Vorschriften für Waren kann der Rat künftig mit qualifizierter Mehrheit entscheiden. Zuvor war dafür Einstimmigkeit nötig.\n\n**Sachnotiz der Ausstellung:** Die Hohe Behörde durfte von Kohle- und Stahlwerken Auskünfte verlangen. Nach ihrer Gründung führten Frankreich und die Bundesrepublik keinen Krieg mehr gegeneinander.\n\n**Aus dem Besucherbuch:** „Die Sachnotiz beweist, dass die gemeinsame Aufsicht einen weiteren Krieg verhindert hat.“\n\n**Tafel am Ausgang, erfundenes Modell:** Nera und Sola haben alle vier Schritte mitgemacht. Jetzt ist Frühjahr. In Sola haben Bau- und Montagebetriebe wenig zu tun. Firmen in Sola brauchen für geplante Umbauten Kredite, Montagearbeiten vor Ort und Maschinen aus Nera. Neras Maschinenhersteller sind ausgelastet. Ihre Preise sind im letzten Jahr um 5 % gestiegen.\n\nZur Wahl steht, den Leitzins jetzt zu senken oder ihn unverändert zu lassen und in Sola bereits eingeplante Schulreparaturen vorzuziehen. Die Reparaturaufträge gehen frühestens im Herbst an Betriebe in Sola. Dafür sind keine neuen Maschinen nötig.\n\n---\n\n### Aufgaben\n\n**A.** Ordne die vier Blätter zeitlich, beginnend mit dem ältesten. Gib für zwei der drei späteren Blätter je eine Textstelle an, die auf einen früheren der vier Ausstellungsschritte hinweist, und sag, was laut dieser Stelle schon erreicht war. Nenne außerdem zu jedem der vier Blätter den Namen des Schrittes, der bevorsteht.\n\n**B.** Erkläre mit Blatt Ahorn, warum das Ende der Zölle das Problem des Lampenherstellers nicht gelöst hat. Erkläre mit der historischen Quelle, worüber die Staaten künftig leichter gemeinsam entscheiden können und warum die neue Abstimmungsregel dabei hilft. Nenne außerdem einen Nachteil, den diese Abstimmungsregel für einen einzelnen Staat haben kann.\n\n**C.** Prüfe den Eintrag im Besucherbuch. Erkläre mit Blatt Birke und der Sachnotiz, wie das Auskunftsrecht der Hohen Behörde helfen sollte, einen Krieg zu verhindern. Beurteile, wie weit die Sachnotiz diese Wirkung belegt. Nenne eine konkrete Beobachtung, nach der du in späteren Quellen suchen würdest, um den vermuteten Zusammenhang zu prüfen.\n\n**D.** Empfiehl eine der beiden Möglichkeiten auf der Tafel. Leite aus den Angaben der Tafel zwei gegenläufige Wirkungen der Zinssenkung her. Erkläre bei jeder Wirkung die Ursache, den Zwischenschritt und die Folge. Vergleiche diese Wirkungen mit denen der vorgezogenen Schulreparaturen und begründe, was für deine Wahl schwerer wiegt. Nenne eine konkrete Bedingung, unter der du anders entscheiden würdest, und erkläre, warum. Ordne außerdem den Vorschlag, über den Sola nicht allein entscheiden kann, einem der vier Ausstellungsschritte zu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Reihenfolge und nächste Schritte**\n\nReihenfolge: **Birke → Linde → Ahorn → Eiche**\n\n| Blatt | Bevorstehender Schritt |\n|---|---|\n| Birke | Montanunion |\n| Linde | EWG mit Zollunion |\n| Ahorn | Binnenmarkt |\n| Eiche | Währungsunion mit dem Euro |\n\nTextstellen:\n- **Linde:** „Zwei Industrien lassen unsere sechs Staaten schon gemeinsam beaufsichtigen.“ Erreicht war die Montanunion, also die gemeinsame Aufsicht über Kohle und Stahl.\n- **Ahorn:** „Zoll zahle ich an der Grenze zu unseren Partnerländern schon lange nicht mehr.“ Erreicht war die Abschaffung der Binnenzölle durch die Zollunion.\n\nKurze Prüfung: Linde setzt Birkes Schritt voraus, Ahorn den von Linde. Eiche verkauft schon ohne Umbau, also liegt Ahorns Problem hinter ihr.\n\n**B. Zölle, Vorschriften, Abstimmung**\n\nEin Zoll ist eine Abgabe an der Grenze. Die unterschiedlichen nationalen Vorschriften bleiben bestehen, wenn er wegfällt. Der Lampenhersteller muss deshalb weiter mehrere Fassungen bauen, was Kosten verursacht und den Handel bremst.\n\nNach der Quelle können die Staaten leichter über **gemeinsame Vorschriften für Waren** entscheiden. Bei Einstimmigkeit kann ein einziger Staat alles blockieren. Bei qualifizierter Mehrheit reicht es, wenn genügend Staaten bzw. Stimmen dafür sind, ein einzelnes Nein stoppt den Beschluss also nicht.\n\nNachteil: Ein Staat kann überstimmt werden und muss dann eine Vorschrift übernehmen, die er ablehnt, etwa eine, die für seine Betriebe teure Umstellungen bedeutet.\n\n**C. Besucherbuch**\n\nWirkungsweg: Kohle und Stahl waren wichtig für die Rüstung (Birke). Die Hohe Behörde durfte von den Werken Auskünfte verlangen (Sachnotiz). Dadurch konnte auffallen, wenn ein Land ungewöhnlich viel für Rüstung produziert. Heimliches Aufrüsten wurde schwerer, die anderen konnten früh reagieren, und das Misstrauen konnte sinken.\n\nUrteil: „Beweist“ ist zu stark. Die Sachnotiz zeigt nur, dass es das Recht gab und dass danach kein Krieg kam. Ein Nacheinander ist noch keine Ursache. Sie zeigt nicht einmal, dass das Recht für Rüstungsfragen genutzt wurde. Auch andere Gründe sind möglich, nach meinem Schulwissen zum Beispiel das westliche Bündnis, die US-Truppen in Europa und der Ost-West-Konflikt.\n\nBeobachtung, nach der ich suchen würde: Regierungsakten aus Frankreich, die zeigen, dass man wegen der Auskünfte der Behörde weniger Angst vor deutscher Aufrüstung hatte und deshalb auf eigene Gegenmaßnahmen verzichtete.\n\n**D. Empfehlung: Leitzins unverändert lassen, Schulreparaturen vorziehen**\n\n*Wirkung 1 der Zinssenkung (hilft Sola):* Ursache: Kredite werden billiger. Zwischenschritt: Firmen in Sola setzen eher ihre Umbauten um. Folge: Bau- und Montagebetriebe bekommen mehr Aufträge, die Beschäftigung wird gestützt.\n\n*Wirkung 2 (Preisdruck):* Ursache: Die Umbauten brauchen Maschinen aus Nera. Zwischenschritt: Die Nachfrage trifft auf ausgelastete Hersteller, die kaum mehr liefern können. Folge: Die Preise steigen weiter, nach schon 5 %. Das kann auch Solas Umbauten verteuern oder verzögern.\n\n*Vergleich:* Die Reparaturen bringen Aufträge direkt zu Betrieben in Sola und brauchen keine neuen Maschinen, erhöhen also den Preisdruck in Nera kaum. Dafür wirken sie frühestens ab Herbst, die Flaute ist aber schon jetzt da. Außerdem helfen sie vielleicht nur manchen Gewerken, und die Firmenumbauten werden dadurch nicht angeschoben.\n\nFür mich wiegt schwerer, dass eine Zinssenkung für beide Länder gilt und in Nera den Preisanstieg verstärken kann. Die Verzögerung in Sola ist ein echter Nachteil, den ich in Kauf nehme. Auch die Zinssenkung würde nicht sofort wirken, weil erst Kredite aufgenommen und Umbauten begonnen werden müssen.\n\n*Anders entscheiden würde ich,* wenn in Nera die Auslastung deutlich sinkt und der Preisanstieg klar zurückgeht. Dann könnten die Maschinenhersteller die zusätzlichen Aufträge annehmen, ohne die Preise stark zu erhöhen, und die Zinssenkung würde Sola helfen.\n\n*Zuordnung:* Über den **Leitzins** kann Sola nicht allein entscheiden. Er gehört zur gemeinsamen Geldpolitik, also zum Schritt **Währungsunion mit dem Euro**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten 🎉\n\nDie Prüfung **„Vier Blätter ohne Datum“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Reihenfolge und alle vier Schritte stimmen. Beide Textstellen sind passend gewählt und erklärt. |\n| **B** | 3 / 3 | Vorschriften bleiben auch ohne Zoll bestehen, ein einzelnes Nein blockiert nicht mehr, und ein Staat kann überstimmt werden. |\n| **C** | 3 / 3 | Die Wirkungskette ist klar, „beweist“ hast du begründet zurückgewiesen, und deine Beobachtung prüft die Kette gezielt. |\n| **D** | 3 / 3 | Beide gegenläufigen Wirkungen sind vollständig hergeleitet, sauber abgewogen, mit Umkehrbedingung und richtiger Zuordnung. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung spricht den letzten Schritt ausdrücklich aus: Gilt überall dieselbe Vorschrift, genügt dem Hersteller **eine** Fassung. Bei dir steckte das nur indirekt drin. Schreib es in einer Klausur ruhig hin.\n- **C:** Die Musterlösung würde nach einem Fall suchen, in dem eine Auskunft einen Verdacht auf Aufrüstung auslöste und die Staaten ihm gemeinsam nachgingen. Dein Vorschlag mit den französischen Regierungsakten ist ein gleichwertiger anderer Weg.\n- **D:** Die Musterlösung wählt ebenfalls die Schulreparaturen. Auch die Zinssenkung wäre gut begründbar, wenn man die früheren Aufträge stärker gewichtet.\n\nAls Nächstes käme **„Handelsschaffung und Handelsumlenkung unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c376a8c7-7cd1-55c3-9e8e-0cfcc2c1c585",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efcd4e13-5876-5c8f-b3d1-f355400b90fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 18.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "645e1849-f114-517e-89b0-948080c07086",
+ "label": "reading-the-business-cycle",
+ "title": "Konjunktur erkennen",
+ "taskId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+ "contentSha256": "sha256:1c25fccdcfc3d85ee1456f563dfee98593d4641d0c5eb14f476476c9dd2fae9a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b987977627c4219ca476afcaeaa20fee91cc67b1a5e291e2982d60fd5196a4c",
+    "rubricRevision": "sha256:a4b4ec06cbf1cf2813c858495398492427da29e46ef82a6047395823ef12fb55",
+    "fingerprint": "sha256:b896aa5dfeefd83d8707cd27075ce3cbb24a2e519f056f5efa5763f9e82e86fe",
+    "passedAt": "2026-12-28T21:56:50.971843Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b987977627c4219ca476afcaeaa20fee91cc67b1a5e291e2982d60fd5196a4c",
+    "rubricRevision": "sha256:a4b4ec06cbf1cf2813c858495398492427da29e46ef82a6047395823ef12fb55",
+    "fingerprint": "sha256:b896aa5dfeefd83d8707cd27075ce3cbb24a2e519f056f5efa5763f9e82e86fe",
+    "passedAt": "2026-12-28T21:56:50.971843Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+   "toTitle": "Wirtschaftspolitische Ziele an Daten prüfen",
+   "to": {
+    "block": "how-economic-policy-objectives-interact",
+    "unitId": "978757ca-8b89-5da0-a086-5fe61133fe14"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:54:23.429Z",
+   "endedAt": "2026-12-28T21:55:21.134Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:55:21.821Z",
+   "endedAt": "2026-12-28T21:57:14.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a773d8a6-3b0d-5ab5-a914-ca234e7fb813": "Konjunkturindikatoren nutzen",
+  "0e5b12a1-68bd-5838-8e70-02b3e7f2518a": "Konjunkturprognosen einschätzen",
+  "123a7d25-d8e8-5c30-a16a-a25474a725e3": "Ein Modellland zwischen Zahlen und Vorhersagen",
+  "6f1f4654-35ab-5ba6-a329-b19b994e84cc": "Wirtschaftspolitische Ziele an Daten prüfen",
+  "bc3f895f-38d7-534b-998d-8d60fcbbb900": "Einen Nachfrageausfall im Modell berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.5662,
+  "learnerUsd": 0.092,
+  "totalUsd": 0.6582
+ },
+ "startedAt": "2026-12-28T21:54:23.429Z",
+ "finishedAt": "2026-12-28T21:57:14.507Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturindikatoren nutzen\n\nDie Konjunkturphasen kennst du schon. Jetzt geht es darum, wie man erkennt, in welcher Phase eine Wirtschaft gerade steckt und wohin sie sich wohl bewegt.\n\n**Ein Fall zum Einstieg:** Ein Möbelwerk in einem Modellland bekommt weniger Bestellungen. Trotzdem laufen die Maschinen, und das Werk sucht sogar noch Leute.\n\n**Beginnt hier gerade ein Abschwung? Und warum ändern sich Bestellungen, Produktion und Personal wohl nicht gleichzeitig?**\n\nSchreib einfach deine erste Vermutung, sie muss nicht perfekt sein. Wenn dir das Thema noch neu ist, sag „erklär mir das“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a773d8a6-3b0d-5ab5-a914-ca234e7fb813"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f1f4654-35ab-5ba6-a329-b19b994e84cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass noch nicht sicher ein Abschwung beginnt: Die Bestellungen gehen zuerst zurück, aber das Werk kann noch alte Aufträge abarbeiten, deshalb laufen die Maschinen weiter. Beim Personal dauert es wohl noch länger, weil man Leute nicht so schnell einstellt oder entlässt, und ein einzelnes Werk sagt auch noch nichts über die ganze Wirtschaft.",
+   "coach": [
+    "Das ist gut begründet, und zwar in allen drei Punkten:\n\n- **Die Reihenfolge stimmt:** Erst fehlen Bestellungen, dann sinkt die Produktion, zuletzt ändert sich beim Personal etwas. Dazu kommt: Bevor ein Werk kündigt, streicht es meist erst Überstunden.\n- **Deine Vorsicht ist berechtigt:** Ein einzelnes Werk zeigt noch nicht die Lage der ganzen Wirtschaft. Dafür braucht man gesamtwirtschaftliche Daten, und am besten mehrere zugleich.\n\nSolche Messgrößen heißen **Konjunkturindikatoren**:\n\n| Gruppe | Beispiele | ändert die Richtung meist |\n|---|---|---|\n| früh | Auftragseingang, Erwartungen der Betriebe | vor der Produktion |\n| gleichlaufend | Industrieproduktion, reales BIP | mit der Produktion |\n| spät | Zahl der Arbeitslosen und der Beschäftigten | nach der Produktion |\n\nFür die Lage zählt vor allem die **Richtung**, nicht die Höhe eines Werts.\n\n### Jetzt du: Baugenehmigungen und ein düsterer Zeitungstitel\n\nEin anderes Modellland veröffentlicht diese Modelldaten. Schwankungen durch die Jahreszeit sind herausgerechnet. Eine Baugenehmigung ist die Erlaubnis des Amtes, ein Haus zu bauen.\n\n| Quartal | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| genehmigte Wohnungen in Tausend | 22 | 19 | 21 | 25 |\n| reales BIP in Milliarden Euro | 84 | 82 | 81 | 82 |\n| Arbeitslose in Tausend | 310 | 325 | 340 | 350 |\n\n**a)** Ordne die drei Indikatoren den Gruppen früh, gleichlaufend und spät zu. Erkläre, warum die Baugenehmigungen in ihre Gruppe gehören.\n\n**b)** Bestimme die Lage der Wirtschaft in Quartal 4. Begründe mit allen drei Indikatoren.\n\n**c)** Eine Zeitung titelt in Quartal 4: „So viele Arbeitslose wie nie in diesem Jahr: Der Abschwung wird schlimmer!“ Erkläre den Denkfehler.\n\n**d)** Jetzt rückwärts: In einem dritten Modellland beginnt ein Abschwung. Drei Reihen haben ihre Namen verloren. Reihe X hat ihren höchsten Wert in Quartal 5, Reihe Y in Quartal 2 und Reihe Z in Quartal 4. Es sind der Auftragseingang, die Industrieproduktion und die Zahl der Beschäftigten. Ordne die Namen zu, wie es typisch wäre, und begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Baugenehmigungen: früh\n- Reales BIP: gleichlaufend\n- Arbeitslose: spät\n\nDie Genehmigung kommt, bevor gebaut wird. Erst danach bekommen Baufirmen und Handwerker Aufträge und produzieren etwas. Deshalb zeigen die Genehmigungen schon vorher, wohin es beim Bauen wahrscheinlich geht.\n\n**b) Lage in Quartal 4: Beginn eines Aufschwungs**\n- Genehmigungen: 22 → 19 → 21 → 25. Sie steigen schon seit Quartal 3, der Tiefpunkt war in Quartal 2.\n- BIP: 84 → 82 → 81 → 82. In Quartal 4 steigt es zum ersten Mal wieder (+1 Milliarde), der Tiefpunkt war in Quartal 3.\n- Arbeitslose: 310 → 325 → 340 → 350. Sie steigen noch, das passt aber zu einem späten Indikator, der noch auf den Abschwung davor reagiert.\n\nGanz sicher ist das nicht, weil das BIP erst ein Quartal lang gestiegen ist.\n\n**c) Denkfehler der Zeitung**\nSie schließt aus einem späten Indikator, und dazu aus seiner Höhe, auf die jetzige Richtung der Wirtschaft. Die vielen Arbeitslosen sind noch eine Folge des früheren Rückgangs. BIP und Genehmigungen steigen schon wieder, der Abschwung wird also gerade nicht schlimmer. Für die Arbeitslosen selbst ist die Lage natürlich trotzdem schlecht.\n\n**d) Zuordnung**\n- Y (höchster Wert in Quartal 2): Auftragseingang\n- Z (Quartal 4): Industrieproduktion\n- X (Quartal 5): Zahl der Beschäftigten\n\nDer höchste Wert ist hier der Punkt, an dem die Reihe nach unten dreht. Zuerst gehen die Bestellungen zurück. Die Produktion sinkt später, weil noch alte Aufträge abgearbeitet werden. Die Beschäftigung sinkt zuletzt, weil Betriebe erst Überstunden abbauen und nicht sofort kündigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das sitzt: **Alle vier Teile sind richtig.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **a)** Die Zuordnung stimmt, und du hast die Baugenehmigungen überzeugend mit der Abfolge begründet: erst Erlaubnis, dann Aufträge und Bau.\n- **b)** Du hast alle drei Indikatoren zusammengeführt und am Richtungswechsel den beginnenden Aufschwung erkannt. Dein Vorbehalt, dass ein Quartal BIP-Anstieg noch keine Sicherheit gibt, ist genau richtig.\n- **c)** Du hast beide Fehler benannt: Die Zeitung nimmt einen späten Indikator und schaut auf die Höhe statt auf die Richtung der Wirtschaft.\n- **d)** Aus der Reihenfolge der höchsten Werte hast du richtig auf die Namen geschlossen.\n\nAls Nächstes käme **Konjunkturprognosen einschätzen**: warum verschiedene Institute für dasselbe Jahr Unterschiedliches vorhersagen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Indikatoren?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a773d8a6-3b0d-5ab5-a914-ca234e7fb813",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0e5b12a1-68bd-5838-8e70-02b3e7f2518a"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturprognosen einschätzen\n\n**Der Fall:** Unser Modellland mit dem Möbelwerk steht am Beginn eines Abschwungs. Zwei erfundene Institute sagen voraus, wie stark das reale BIP im nächsten Jahr wächst: **Nord nennt 1,6 %, Süd nur 0,6 %.**\n\nSo kommen sie zu ihren Zahlen: Von je 100 Euro realem BIP im Ausgangsjahr stammen 80 Euro aus heimischer Produktion für den Inlandsmarkt und 20 Euro aus heimischer Produktion für den Auslandsmarkt.\n\n| Angenommenes Wachstum im nächsten Jahr | Nord | Süd |\n|---|---|---|\n| Produktion für den Inlandsmarkt | +1 % | +1 % |\n| Produktion für den Auslandsmarkt | +4 % | −1 % |\n\nDie Industrie des Landes verkauft vor allem ins Ausland. Nord hat gerechnet, als nur die Daten bis Quartal 2 vorlagen (Auftragseingang: Index 108). Süd hat nach Quartal 4 gerechnet (Auftragseingang: Index 97).\n\n**Hat sich eines der Institute verrechnet? Oder woran liegt der Unterschied?**\n\nProbier es mit einer kurzen Rechnung und deiner Vermutung. Du kannst auch „erklär mir das“ sagen, dann rechne ich es dir zuerst vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f1f4654-35ab-5ba6-a329-b19b994e84cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\n**Konjunkturindikatoren nutzen** ist als beherrscht gespeichert. **Konjunkturprognosen einschätzen** haben wir erst angefangen; dort kannst du beim nächsten Mal weitermachen.\n\nWähle dafür auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturprognosen einschätzen\n\nEin Modellland steht am Beginn eines Abschwungs, und das dortige Möbelwerk möchte wissen, was nächstes Jahr kommt. Zwei erfundene Institute sagen das Wachstum des realen BIP voraus: **Nord nennt 1,6 %, Süd nur 0,6 %.** Hat sich eines verrechnet?\n\nVon je 100 € Wirtschaftsleistung im Ausgangsjahr stammen **80 € aus der Produktion für das Inland** und **20 € aus der Produktion für das Ausland**, jeweils zu unveränderten Preisen.\n\n| Annahme für nächstes Jahr | Nord | Süd |\n|---|---|---|\n| Wachstum der Produktion für das Inland | +1 % | +1 % |\n| Wachstum der Produktion für das Ausland | +4 % | −1 % |\n\n**Dein erster Versuch:** Rechne beide Prognosen nach. Woran liegt der Unterschied, und hat sich jemand verrechnet?\n\nEine Vermutung reicht völlig. Wenn du nicht weißt, wie du anfangen sollst, rechne ich dir Nord als Beispiel vor. Und falls du zu diesem Lernziel früher schon Aufgaben gelöst hast, sag mir kurz welche, damit wir dort anknüpfen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f1f4654-35ab-5ba6-a329-b19b994e84cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne beide einfach nach, mit 80 € Inland und 20 € Ausland:\n\n**Nord:** 80 · 1,01 = 80,80 € und 20 · 1,04 = 20,80 €, zusammen 101,60 €, also **+1,6 %**.\n\n**Süd:** 80 · 1,01 = 80,80 € und 20 · 0,99 = 19,80 €, zusammen 100,60 €, also **+0,6 %**.\n\nProbe über die Anteile: Nord 0,8 · 1 % + 0,2 · 4 % = 1,6 %, Süd 0,8 · 1 % + 0,2 · (−1 %) = 0,6 %. Passt.\n\nVerrechnet hat sich also keiner. Der Unterschied von 1 Prozentpunkt kommt nur von der Annahme zum Ausland: 0,2 · (4 % − (−1 %)) = 1 Prozentpunkt. Wer recht hat, kann man durch Nachrechnen nicht sagen. Das hängt davon ab, welche Annahme über die Auslandsnachfrage eher eintritt.",
+   "coach": [
+    "Alles richtig, auch die Probe über die Anteile. Du hast den Abstand sauber auf die Auslandsannahme zurückgeführt. Und du hast recht: Nachrechnen allein entscheidet nicht, welche Prognose eintrifft.\n\nJetzt geht es darum, **woher** die verschiedenen Annahmen kommen und wie sicher das Ergebnis ist. Die Industrie des Modelllands verkauft vor allem ins Ausland. Beide Institute haben auf ihren Auftragseingang (ein Index) geschaut, aber zu verschiedenen Zeitpunkten:\n\n- **Nord** rechnete nach dem 2. Quartal. Der letzte bekannte Wert war **108**.\n- **Süd** rechnete nach dem 4. Quartal. Der letzte bekannte Wert war **97**.\n\n**a)** Welcher Befund wiegt für die Frage „Wie läuft der Verkauf ins Ausland im nächsten Jahr?“ mehr? Begründe das.\n\n**b)** Nenne einen möglichen Umstand, unter dem du diesem Befund deutlich weniger trauen würdest.\n\n**c)** Jemand sagt: „Süd hat richtig gerechnet und die neueren Zahlen. Also wächst die Wirtschaft nächstes Jahr sicher um 0,6 %.“ Was stimmt daran nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Für mich wiegt Süds Wert von 97 mehr, weil er neuer ist. Aufträge von heute sind die Produktion und Verkäufe von morgen, und bei einer Industrie, die vor allem ins Ausland liefert, sagen sie direkt etwas über das nächste Jahr. Nords 108 war nach dem 2. Quartal richtig, ist aber inzwischen überholt. Der Rückgang von 108 auf 97 sind 11 Indexpunkte, also rund 10 % (11 / 108 ≈ 0,102). Das passt zu einem beginnenden Abschwung.\n\n**b)** Ich würde dem Wert deutlich weniger trauen, wenn er durch einen einmaligen Effekt verzerrt ist. Ein Beispiel: Im 2. Quartal kam ein riesiger Großauftrag herein, etwa für Schiffe oder Flugzeuge, oder im 4. Quartal haben Kunden wegen eines Streiks Bestellungen nur verschoben. Dann zeigt der Sprung nach unten keinen echten Trend. Auch ein einzelner Quartalswert allein kann zufällig schwanken.\n\n**c)** Richtig gerechnet heißt nur, dass die 0,6 % aus den Annahmen folgen: +1 % Inland und −1 % Ausland. Ob diese Annahmen eintreten, weiß niemand. Neuere Zahlen machen die Prognose vermutlich besser, aber nicht sicher. Die Auslandsnachfrage kann sich noch drehen, z. B. durch neue Zölle, Wechselkurse oder eine Erholung im Ausland, und auch das Inland kann anders laufen. Außerdem sagt der Auftragsindex nicht direkt „−1 %“. Besser wäre: „Unter diesen Annahmen erwartet Süd etwa 0,6 %.“",
+   "coach": [
+    "**Das Lernziel „Konjunkturprognosen einschätzen“ ist gemeistert und gespeichert.** 🎉\n\n- **Vergleich:** Du hast beide Prognosen richtig berechnet und den Abstand von 1 Prozentpunkt allein auf die Auslandsannahme zurückgeführt.\n- **Daten:** Süds Wert wiegt mehr, weil er neuer ist und der Auftragseingang nach vorn zeigt. Der unterschiedliche Datenstand kann also erklären, warum die Institute Verschiedenes annehmen.\n- **Verzerrungen:** Dein Beispiel mit dem Großauftrag trifft es. Ist die 108 dadurch aufgebläht, wirkt der Rückgang stärker, als er wirklich ist.\n- **Unsicherheit:** Du trennst sauber zwischen „richtig gerechnet“ und „trifft sicher ein“. Auch dein Hinweis ist wichtig, dass aus dem Index nicht direkt „−1 %“ folgt.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Ein Modellland zwischen Zahlen und Vorhersagen“** vor. Sie schließt diese Einheit ab: Lage anhand von Indikatoren bestimmen, einen Regierungsvorschlag beurteilen und Prognosen erklären und rückblickend prüfen. Du bearbeitest sie allein und ohne Hilfen und gibst sie einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "123a7d25-d8e8-5c30-a16a-a25474a725e3"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Modellland zwischen Zahlen und Vorhersagen\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Schwankungen durch die Jahreszeit sind herausgerechnet.\n\n### Material: Vier Indikatoren aus Jahr 1\n\n| Quartal | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Auftragseingang der Industrie (Index) | 102 | 107 | 104 | 99 |\n| Anteil der Betriebe, die bessere Geschäfte erwarten | 46 % | 52 % | 45 % | 37 % |\n| reales BIP in Milliarden Euro | 98,5 | 99,9 | 100,6 | 101,0 |\n| Arbeitslose in Tausend | 640 | 625 | 605 | 590 |\n\nDie Industrie des Landes verkauft fast alle Waren ins Ausland.\n\n### Material: Ein Vorschlag am Ende von Jahr 1\n\nEin Mitglied der Regierung sagt: „Es zählt nur die Arbeitslosigkeit. Solange sie sinkt, droht der Wirtschaft nichts. Ein Hilfsprogramm bereiten wir deshalb erst vor, wenn sie steigt.“ Die Vorbereitung dauert sechs Monate. Sie bindet viele Fachleute, die dann an anderer Stelle fehlen.\n\n### Material: Zwei Prognosen für Jahr 2\n\nBeide Institute rechnen gleich. Von je 100 Euro heimischer Wirtschaftsleistung in Jahr 1 entfallen im Modell 60 Euro auf den Absatz im Inland und 40 Euro auf den Absatz im Ausland. Beide Teile werden zu unveränderten Preisen gerechnet.\n\n| | Institut Ahorn | Institut Birke |\n|---|---|---|\n| neueste bekannte Daten | Quartal 2 von Jahr 1 | Quartal 4 von Jahr 1 |\n| Annahme: Wachstum der heimischen Wirtschaftsleistung für den Inlandsmarkt | +1 % | +1 % |\n| Annahme: Wachstum der heimischen Wirtschaftsleistung für den Auslandsmarkt | +3 % | fehlt im Bericht |\n| Prognose: Wachstum des realen BIP | 1,8 % | 0,2 % |\n\n### Material: Rückblick am Ende von Jahr 2\n\nDie heimische Wirtschaftsleistung für den Inlandsmarkt ist um 4 % gestiegen, die für den Auslandsmarkt um 2 % gesunken. Mit derselben Aufteilung ergibt das ein Wachstum von 1,6 %. Im Februar von Jahr 2 beschädigte ein Sturm viele Häuser. Der Sturm war in beiden Prognosen unberücksichtigt. Heimische Betriebe reparierten viele Häuser noch in Jahr 2. Dadurch stieg ihre Wirtschaftsleistung für den Inlandsmarkt. Eine Zeitung schreibt: „Ahorn lag fast richtig, Birke weit daneben. Also waren Ahorns Annahmen richtig. Künftig brauchen wir nur noch Ahorn.“\n\n---\n\n## Aufgaben\n\n**A.** Ordne jeden der vier Indikatoren der Gruppe früh, gleichlaufend oder spät zu. Berechne, um wie viele Milliarden Euro sich das reale BIP von Quartal zu Quartal verändert. Bestimme dann, wo die Wirtschaft in Quartal 4 von Jahr 1 im Konjunkturverlauf steht. Begründe mit allen drei Gruppen.\n\n**B.** Erkläre in zwei Schritten, warum die Arbeitslosigkeit später reagieren kann als der Auftragseingang. Beurteile damit den Satz „Solange sie sinkt, droht der Wirtschaft nichts“. Entscheide danach, ob die Regierung das Hilfsprogramm am Ende von Jahr 1 vorbereiten oder noch warten soll. Begründe deine Entscheidung mit einer Angabe aus dem Material. Nenne zum Schluss einen Grund, der gegen deine Entscheidung spricht. Benutze nur, was man am Ende von Jahr 1 wissen konnte.\n\n**C.** Berechne, welche Wachstumsrate Birke für die heimische Wirtschaftsleistung für den Auslandsmarkt angenommen haben muss. Erkläre, woher der Unterschied zwischen den beiden Prognosen kommt. Zeige anhand der Indikatorentabelle, wie die jeweils bekannten Auftragsdaten die Annahme des Instituts zum Auslandsmarkt stützen.\n\n**D.** Vergleiche Ahorns zwei Annahmen mit dem Rückblick. Erkläre mit einer Rechnung, warum Ahorns Prognose trotzdem fast passt. Beurteile dann die beiden Schlüsse der Zeitung. Nenne außerdem das Ereignis aus dem Rückblick, das in beiden Prognosen unberücksichtigt war, und gib an, welche Annahme es durchkreuzt hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f1f4654-35ab-5ba6-a329-b19b994e84cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Indikatoren und Lage**\n\n- **Früh:** Auftragseingang und Anteil der Betriebe, die bessere Geschäfte erwarten\n- **Gleichlaufend:** reales BIP\n- **Spät:** Arbeitslose\n\nVeränderung des realen BIP:\n- Q1→Q2: 99,9 − 98,5 = **+1,4 Mrd. €**\n- Q2→Q3: 100,6 − 99,9 = **+0,7 Mrd. €**\n- Q3→Q4: 101,0 − 100,6 = **+0,4 Mrd. €**\n\n**Lage in Q4:** späte Aufschwungphase bzw. Hochkonjunktur, nahe am oberen Wendepunkt und im Übergang zum Abschwung.\n- Die Frühindikatoren sinken seit Q2: Aufträge 107 → 104 → 99, Erwartungen 52 % → 45 % → 37 %.\n- Das BIP wächst noch, aber immer langsamer. Eine Rezession ist das also noch nicht.\n- Die Arbeitslosigkeit sinkt noch (640 → 590 Tausend). Als Spätindikator zeigt sie noch den früheren Aufschwung.\n\n**B. Regierungsvorschlag**\n\n1. Gehen weniger Aufträge ein, arbeiten die Betriebe zuerst noch den alten Auftragsbestand ab. Die Produktion sinkt also erst später.\n2. Auch dann entlassen sie nicht sofort. Sie bauen erst Überstunden ab oder stellen niemanden neu ein, und bei Entlassungen gibt es Kündigungsfristen. Die Arbeitslosigkeit steigt deshalb noch später.\n\nDer Satz „Solange sie sinkt, droht nichts“ ist deshalb falsch. Sinkende Arbeitslosigkeit sagt vor allem etwas über die Vergangenheit, und ein Abschwung kann schon begonnen haben.\n\n**Entscheidung: jetzt vorbereiten.** Der Auftragseingang ist von 107 in Q2 auf 99 in Q4 gefallen. Die Vorbereitung dauert sechs Monate. Wartet man, bis die Arbeitslosigkeit steigt, kommt die Hilfe erst ein halbes Jahr danach und damit wahrscheinlich zu spät. Vorbereiten heißt außerdem noch nicht, das Programm auch zu starten.\n\n**Gegengrund:** Die Vorbereitung bindet viele Fachleute, die anderswo fehlen. Frühindikatoren können Fehlalarm geben, und das BIP wächst noch. Dann wäre der Aufwand umsonst gewesen.\n\n**C. Die zwei Prognosen**\n\n0,6 · 1 % + 0,4 · x = 0,2 %\n0,4 · x = 0,2 % − 0,6 % = −0,4 %\n**x = −1 %**\n\nProbe: 0,6 − 0,4 = 0,2 %. Bei Ahorn: 0,6 · 1 + 0,4 · 3 = 1,8 %. Passt.\n\nDer Unterschied von 1,6 Prozentpunkten kommt nur vom Auslandsmarkt: 0,4 · (3 − (−1)) = 1,6.\n\nDie Industrie verkauft fast alles ins Ausland, deshalb sagt der Auftragseingang hier viel über den Auslandsmarkt.\n- **Ahorn** kannte nur Q1 und Q2: Anstieg von 102 auf 107. Das stützt die Annahme +3 %.\n- **Birke** kannte bis Q4: Rückgang von 107 über 104 auf 99, also 8 Punkte bzw. rund 7,5 %. Das stützt die Annahme −1 %.\n\nDie genaue Prozentzahl folgt aus dem Index aber nicht, er stützt vor allem die Richtung.\n\n**D. Rückblick**\n\n| | Ahorn angenommen | eingetreten | Abweichung |\n|---|---|---|---|\n| Inland | +1 % | +4 % | 3 Punkte zu niedrig |\n| Ausland | +3 % | −2 % | 5 Punkte zu hoch |\n\nTatsächlich: 0,6 · 4 + 0,4 · (−2) = 2,4 − 0,8 = 1,6 %.\n\nAhorn passt fast, weil sich zwei Fehler größtenteils aufheben:\n- Inland: 0,6 · 3 = 1,8 Punkte unterschätzt\n- Ausland: 0,4 · 5 = 2,0 Punkte überschätzt\n- Zusammen: 1,8 % + 1,8 − 2,0 = 1,6 %. Es bleiben nur 0,2 Punkte Abstand.\n\n**Schluss 1 („Ahorns Annahmen waren richtig“)** ist falsch. Beide Annahmen lagen deutlich daneben, beim Ausland sogar in der Richtung. Birke war mit −1 % dort viel näher an den −2 %.\n\n**Schluss 2 („Wir brauchen nur noch Ahorn“)** ist auch nicht begründet. Ein einziges Jahr mit einem Treffer durch ausgleichende Fehler sagt wenig über die Qualität aus. Man sollte mehrere Jahre und auch die einzelnen Annahmen vergleichen.\n\n**Unberücksichtigtes Ereignis:** der Sturm im Februar von Jahr 2. Er hat die Annahme zum **Inlandsmarkt** (+1 % bei beiden) durchkreuzt, weil die Reparaturen die Leistung für das Inland erhöht haben. Wie viel von den +4 % auf den Sturm zurückgeht, steht aber nicht im Material.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist damit aus meiner Sicht gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Indikatoren und Lage | 3 / 3 | Alle Indikatoren richtig zugeordnet, Zuwächse 1,4 / 0,7 / 0,4 Mrd. € korrekt, Lage mit allen drei Gruppen begründet |\n| **B** Regierungsvorschlag | 3 / 3 | Verzögerung in zwei Schritten erklärt, Entscheidung mit den Auftragsdaten belegt, Gegengrund genannt |\n| **C** Zwei Prognosen | 3 / 3 | −1 % richtig hergeleitet, Unterschied allein dem Auslandsmarkt zugeordnet, Richtung der Aufträge mit beiden Annahmen verknüpft |\n| **D** Rückblick | 3 / 3 | Sich aufhebende Fehler vorgerechnet, beide Schlüsse der Zeitung widerlegt, Sturm dem Inlandsmarkt zugeordnet |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie formuliert etwas vorsichtiger: ein schwächer werdender Aufschwung, dem ein Abschwung folgen *kann*. Deine Formulierung „nahe am oberen Wendepunkt“ ist vertretbar. Ob und wann das Hoch kommt, bleibt aber offen, weil Frühindikatoren falsch warnen können.\n- **B:** Du könntest die Kette noch schließen: Die Arbeitslosigkeit steigt vor allem dann, wenn Entlassene keine neue Stelle finden. Auch „noch warten“ wäre mit passender Begründung möglich gewesen.\n- **D:** Besonders gut ist, dass du offenlässt, wie viel von den +4 % auf den Sturm zurückgeht.\n\nAls Nächstes schlage ich **„Wirtschaftspolitische Ziele an Daten prüfen“** vor. Dabei geht es um die vier Ziele des Stabilitäts- und Wachstumsgesetzes.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6f1f4654-35ab-5ba6-a329-b19b994e84cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftspolitische Ziele an Daten prüfen\n\nWar das Jahr wirklich so gut, wie die Schlagzeile klingt? Dafür nennt das **Stabilitäts- und Wachstumsgesetz** vier Ziele, die gleichzeitig angestrebt werden sollen. Zahlen nennt das Gesetz nicht, deshalb braucht jedes Ziel einen gewählten Maßstab.\n\n### Ein Rekordjahr?\n\nAlle Angaben sind erfundene Modelldaten. In einem Modellland stieg das nominale BIP von **400 auf 420 Mrd. €**. Alle Preise stiegen um **5 %**. Von **20 Mio.** Menschen, die arbeiten oder Arbeit suchen, waren **0,8 Mio.** arbeitslos. Die Exporte betrugen **130 Mrd. €**, die Importe **126 Mrd. €**.\n\n**Maßstäbe für dieses Jahr:**\n- Die Preise steigen um 1 bis 3 %.\n- Die Arbeitslosenquote beträgt höchstens 5 %.\n- Exporte minus Importe liegen zwischen −3 und 3 % des nominalen BIP.\n- Das reale BIP wächst um 1 bis 3 %.\n\n**a)** Nenne zu jedem Maßstab das Ziel aus dem Gesetz. Prüfe dann, welche Ziele erreicht sind.\n\n**b)** Ein Regierungssprecher sagt: „Das BIP ist um 5 % gewachsen. Das Wachstumsziel ist sogar übertroffen.“ Erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Im nächsten Jahr steigt das nominale BIP von 420 auf 436,8 Mrd. €. Real wächst es um 2 %. Wieder steigen alle Preise gleich stark. Bestimme den Preisanstieg und prüfe, ob das Preisziel nun erreicht ist.\n\n**d)** Eine Forscherin verlangt eine Arbeitslosenquote von höchstens 3 %. Gib an, welches Urteil aus a) sich dadurch ändert. Erkläre, warum beide Urteile zum Gesetz passen können.\n\nVersuch es einfach. Wenn dir die vier Ziele oder das Herausrechnen der Preise noch neu sind, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bc3f895f-38d7-534b-998d-8d60fcbbb900"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.7
+   }
+  }
+ ]
+}

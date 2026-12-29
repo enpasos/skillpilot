@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5e7f83f3-c83b-5d5d-af70-54f0bb1afe85",
+ "label": "disagreements-over-environmental-policy",
+ "title": "Streit um die Umweltpolitik",
+ "taskId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+ "contentSha256": "sha256:f60cdaaec49d593d0daeab5e5c1811456728a85f6bed0965c37d8a0d520baa7e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f5935d60d1a9f92131ac4c4e5c0c4d0e9a556e20969d02a4d2fe8661d1832b9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8b59fe73",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "what-companies-owe-society"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-8b59fe73/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:512abb6b88210910355a8fa1a0934b01de1d5baf73c3eb97c63d02c16523086b",
+   "sha256": "sha256:fe171c7cfaf68136d21c259028c105d82744127ea34e5fe816a6b50314fd3717",
+   "bytes": 218384,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 21,
+   "conversation": 3,
+   "stoppedAtGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 22,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b1d73e7d3543ed6f07541340e270ea816fb43ee8293a277c2b3e16214cbb788",
+    "rubricRevision": "sha256:5fcf540571b7952a3fd970034fb205649e854d9899369e0c1680538498ccff21",
+    "fingerprint": "sha256:fc6bc844d209fc43ef31b24c64272db729713339004197ed1aaeb48cbdd0d244",
+    "passedAt": "2026-12-29T01:01:03.756785Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 30,
+   "taskCoverage": 1,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b1d73e7d3543ed6f07541340e270ea816fb43ee8293a277c2b3e16214cbb788",
+    "rubricRevision": "sha256:5fcf540571b7952a3fd970034fb205649e854d9899369e0c1680538498ccff21",
+    "fingerprint": "sha256:fc6bc844d209fc43ef31b24c64272db729713339004197ed1aaeb48cbdd0d244",
+    "passedAt": "2026-12-29T01:01:03.756785Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "toTitle": "Armutsindikatoren vergleichen und Unterschiede erklären",
+   "to": {
+    "block": "measuring-development",
+    "unitId": "32e4816f-6fd3-560d-aca1-b56f5e9e5de6"
+   },
+   "turn": 31,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:57:25.463Z",
+   "endedAt": "2026-12-29T00:58:24.393Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T00:58:25.039Z",
+   "endedAt": "2026-12-29T01:01:11.878Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f5d76508-c5bb-5782-8b39-2ba21d7fe539": "Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären",
+  "e3cd6940-26f0-55a9-a348-4a90c245266c": "Konflikte in der Umweltpolitik herausarbeiten",
+  "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0": "Eine wirtschaftliche Position im Gespräch vertreten",
+  "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19": "Anhörung in Weidenstadt: Parkgebühr und Busse",
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären",
+  "1d7b29de-b317-5db1-b12c-3b652a7b7569": "Parken, Tanken, Busfahren in Modellstadt"
+ },
+ "cost": {
+  "coachUsd": 0.6868,
+  "learnerUsd": 0.1919,
+  "totalUsd": 0.8787
+ },
+ "startedAt": "2026-12-29T00:57:25.463Z",
+ "finishedAt": "2026-12-29T01:01:11.878Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Aufgabe A\n\n**Frage:** „Wie veränderte sich die durchschnittliche Zahl der geparkten Autos je Tag in der Innenstadt von Modellstadt von April 2025 (1 Euro je Stunde) zu Mai 2025 (2 Euro je Stunde)?“\n\n- **Messgröße:** geparkte Autos je Tag, als Monatsdurchschnitt\n- **Zusammenhang:** Höhe der Parkgebühr und Zahl der geparkten Autos\n- **Vergleich:** April (vorher) mit Mai (nachher)\n- **Gebiet und Zeitraum:** Innenstadt, April und Mai 2025\n\n**Was die Antwort zeigen muss:** die Durchschnitte beider Monate sowie Richtung und Größe der Änderung. Ich nehme Werte je Tag, weil April 30 und Mai 31 Tage hat. Ob die Gebühr „gut für Modellstadt“ ist, beantwortet das nicht.\n\n**Nutzen von Nord:** Dort blieb die Gebühr gleich. Ändert sich die Zahl dort auch, spricht das für andere Einflüsse wie Wetter oder Feiertage, die nichts mit der Gebühr zu tun haben.\n\n## Aufgabe B\n\n**Hypothese:** „In der Innenstadt parkten im Mai 2025 im Durchschnitt je Tag weniger Autos als im April 2025.“\n\n**Grund:** Parken ist teurer geworden. Deshalb steigen manche auf Bus oder Rad um, parken woanders oder kommen seltener.\n\n(Die folgenden Zahlen sind nur ausgedachte Beispiele.)\n- **Stützender Befund:** Innenstadt April 1 000 und Mai 850 Autos je Tag, Nord etwa unverändert.\n- **Widersprechender Befund:** Innenstadt im Mai gleich viele oder mehr Autos als im April, z. B. 1 000 und 1 020.\n\n**Rückwärts:** Ihre Hypothese kann gelautet haben: „In Nord parkten im Mai 2025 je Tag mehr Autos als im April 2025, weil wegen der höheren Gebühr manche von der Innenstadt nach Nord ausweichen.“ Gleich viele Autos widersprechen dem.\n\n## Aufgabe C\n\n| Angabe | Wert | Herausgeber | Fundstelle |\n|---|---|---|---|\n| Mittlerer Benzinpreis Januar 2025 | 1,65 Euro je Liter | Preisamt Modellland | Auszug 1, Abschnitt „Modellstadt“ |\n| Einstiege Stadtbusse Januar 2025 | 589 000 Einstiege | Verkehrsbetrieb Modellstadt | Auszug 3, Abschnitt „Stadtbusse“ |\n\n**Vergleich:** Die Benzinpreise sind schon Monatsmittel, also kann Jule sie direkt vergleichen. Die Einstiege teilt sie durch die Tage des Monats. Januar: 589 000 / 31 = 19 000 Einstiege je Tag (Probe: 19 000 · 31 = 589 000).\n\n**Oskars Rat:** Er passt hier nicht. Der Amtsbericht nennt nur eine Summe für das Gesamtjahr 2025, also keinen Januarwert. Außerdem sind Bus und Bahn zusammengefasst, und gezählt werden Fahrten statt Einstiege. Dass er von einem Amt kommt, ändert daran nichts.\n\n## Aufgabe D\n\n| Monat | Rechnung | Einstiege je Tag | Benzinpreis |\n|---|---|---|---|\n| Februar | 560 000 / 28 | 20 000 | 1,70 € |\n| März | 620 000 / 31 | 20 000 | 1,80 € |\n| April | 660 000 / 30 | 22 000 | 1,90 € |\n\n- **Februar → März:** Der Preis stieg um 0,10 €, die Einstiege je Tag blieben gleich. Das widerspricht der Hypothese.\n- **März → April:** Der Preis stieg um 0,10 €, die Einstiege je Tag stiegen um 2 000 (+10 %). Das passt zur Hypothese.\n\n**Jules Schluss** ist falsch. Sie hat Monatssummen verglichen, und der Anstieg von Februar zu März kommt nur von den drei zusätzlichen Tagen. Auch ein passender Verlauf wäre kein Beweis.\n\n**Mein Ergebnis:** Die Zahlen bestätigen die Hypothese nicht durchgängig. Nur einer der beiden Wechsel passt zu ihr, der andere widerspricht ihr.\n\n**Annahme:** Die Einstiege wurden in allen Monaten gleich gezählt (gleiche Linien, gleiche Zählweise, Umstiege immer mitgezählt).\n\n**Antwort an Oskar:** „Richtig ist, dass die Monatskarte seit April 10 Euro weniger kostet. Das kann den Anstieg im April ganz oder teilweise erklären, deshalb kann man ihn nicht sicher dem Benzinpreis zuordnen. Daraus folgt aber nicht, dass der Benzinpreis nichts damit zu tun hat. Beides kann gleichzeitig wirken, und mit diesen Zahlen lässt es sich nicht trennen.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung **„Parken, Tanken, Busfahren in Modellstadt“** ist gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Untersuchungsfrage | 3 / 3 | Eine beantwortbare Frage mit Messgröße, Zusammenhang, Vergleich, Gebiet und Zeitraum, dazu der Sinn von Nord als Vergleich |\n| **B** Hypothese | 3 / 3 | Klare Richtung, wirtschaftlicher Grund, stützender und widersprechender Befund; die Rückwärtsfrage zu Nord ist richtig gelöst |\n| **C** Quellensuche | 3 / 3 | 1,65 Euro je Liter und 589 000 Einstiege sauber belegt; Oskars Rat mit dem fehlenden Januarwert entkräftet |\n| **D** Ergebnis und Einwand | 3 / 3 | 20 000, 20 000 und 22 000 Einstiege je Tag, Jules Fehler erklärt, Annahme genannt und den Einwand zur Monatskarte differenziert beantwortet |\n\n**Zur Musterlösung:** Sie fragt in A und B nach dem Tagesumsatz der Läden. Deine Frage nach den geparkten Autos ist ausdrücklich genauso richtig. C und D stimmen inhaltlich mit ihr überein.\n\n**Ein Gedanke zum Weiterdenken, ohne Abzug:** Du nutzt Nord in A als Vergleich ohne Gebührenänderung und vermutest in B, dass Autofahrer dorthin ausweichen. Trifft das zu, hat die Gebühr auch Nord beeinflusst. Dann ist Nord kein unberührtes Vergleichsgebiet mehr, und Veränderungen dort müssen nicht von anderen Ursachen wie dem Wetter kommen.\n\nAls Nächstes käme **„Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären\n\nEs geht um die Frage: **Kostet Umweltschutz Wachstum?**\n\n**Ein Beispiel (Modelldaten):** Papierfabriken leiten Abwasser in den Grünsee. Die Fische sterben, und Baden ist verboten. Nun beschließt das Parlament, dass jede Fabrik ihr Abwasser reinigen muss.\n\nDabei treffen zwei Ziele aufeinander:\n\n- **Wirtschaftswachstum:** Das reale BIP, also die preisbereinigte Wirtschaftsleistung, steigt.\n- **Lebenswerte Umwelt:** zum Beispiel sauberes Wasser und lebendige Natur.\n\nFördert ein Schritt beide Ziele, spricht man von **Zielharmonie**. Bringt er das eine voran und schadet dem anderen, ist das ein **Zielkonflikt**.\n\n**Deine erste Idee:** Wie könnte die Reinigungspflicht das Wachstum **bremsen**, und wie könnte sie es **fördern**? Beschreibe je eine Wirkungskette, etwa so: „Die Auflage führt zu …, deshalb …, und darum sinkt oder steigt das BIP.“\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, nenne sie kurz, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3cd6940-26f0-55a9-a348-4a90c245266c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung:\n\n- **Bremsen:** Die Auflage führt zu höheren Kosten für die Fabriken (Filteranlagen), deshalb werden die Preise höher oder es wird weniger produziert und investiert, und darum wächst das reale BIP langsamer.\n- **Fördern:** Die Auflage führt dazu, dass Kläranlagen gebaut werden müssen, deshalb bekommen die Hersteller Aufträge und der sauberere See kann wieder für Fischerei und Tourismus genutzt werden, und darum steigt das BIP.",
+   "coach": [
+    "**Das ist richtig, beide Ketten tragen.** Bremsen läuft über Kosten, Preise und weniger Produktion. Beim Fördern hast du sogar zwei Wege genannt: die Aufträge für Kläranlagen und den sauberen See, von dem Fischerei und Tourismus leben. Beim zweiten Weg hilft eine bessere Umwelt selbst dem Wachstum. Welche Wirkung am Ende überwiegt, muss man im Einzelfall prüfen.\n\nJetzt ein neuer Fall, den du selbstständig bearbeitest:\n\n### Warme Häuser, weniger Straßen\n\nModellland zahlt eine Subvention, wenn Eigentümer ihr altes Haus dämmen. Dämmen heißt: Wände und Dach so verkleiden, dass weniger Wärme verloren geht. Das Geld dafür nimmt der Staat aus dem Straßenbau. Alle Zahlen sind Modelldaten.\n\n- Durch die Subvention werden 20 000 Häuser zusätzlich gedämmt. Jedes stößt danach im Jahr 3 Tonnen Kohlendioxid aus. Ohne Subvention wären es 5 Tonnen.\n- Im Vergleich zu einem Modellland ohne Subvention ändert sich das reale BIP im Jahr so: Handwerk +40 Millionen Euro, Handel mit Heizöl −15 Millionen Euro, Straßenbau −20 Millionen Euro.\n\n**a)** Berechne, wie viel Kohlendioxid die Maßnahme im Jahr einspart und wie sich das reale BIP insgesamt ändert.\n\n**b)** Wähle einen Bereich, dessen Beitrag zum realen BIP mit Subvention höher ist als ohne, und einen, dessen Beitrag niedriger ist. Erkläre beide Unterschiede mit je einer Wirkungskette.\n\n**c)** Jetzt rückwärts: Zehn Jahre später ist die Wirtschaft gewachsen. Alle Wohnhäuser zusammen stoßen nun mehr Kohlendioxid aus als vor der Maßnahme. Die gedämmten Häuser stoßen aber weiter nur je 3 Tonnen aus. Schließe auf eine mögliche Ursache und erkläre, welche beiden Ziele hier in Konflikt geraten.\n\n**d)** Eine Zeitung schreibt: „Das BIP ist durch die Subvention nur wenig höher. Also hat sie sich nicht gelohnt.“ Finde den Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 3
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Einsparung je Haus: 5 t − 3 t = 2 t im Jahr\n- Insgesamt: 20 000 · 2 t = **40 000 t CO₂ im Jahr**\n- BIP: +40 − 15 − 20 = **+5 Millionen Euro im Jahr** gegenüber dem Land ohne Subvention\n- Probe: 100 000 t ohne − 60 000 t mit Subvention = 40 000 t\n\n**b)**\n- **Höher, Handwerk (+40 Mio. €):** Die Subvention macht das Dämmen für Eigentümer billiger, deshalb vergeben mehr von ihnen Aufträge, die Handwerksbetriebe leisten mehr, und darum steigt ihr Beitrag zum BIP.\n- **Niedriger, Heizölhandel (−15 Mio. €):** Gedämmte Häuser verlieren weniger Wärme, deshalb brauchen die Bewohner weniger Heizöl, der Handel verkauft weniger, und darum sinkt sein Beitrag zum BIP.\n\n**c)** Eine mögliche Ursache: Durch das Wirtschaftswachstum haben die Menschen mehr Einkommen, bauen zusätzliche Häuser und wohnen auf größerer Fläche (oder heizen mehr). Die zusätzlichen Häuser und das Mehrheizen stoßen mehr CO₂ aus, als die Dämmung einspart. Die gedämmten Häuser bleiben zwar bei je 3 t, aber die Gesamtmenge steigt trotzdem.\n\nHier stehen **Wirtschaftswachstum** und **lebenswerte Umwelt** (Klimaschutz) im Konflikt. Das heißt aber nicht, dass die Dämmung nichts gebracht hat, denn ohne sie wäre der Ausstoß bei sonst gleichen Bedingungen noch höher.\n\n**d)** Der Denkfehler ist, den Erfolg nur am BIP zu messen. Das BIP erfasst die Wirtschaftsleistung, aber nicht, wie gut die Umwelt ist. Die eingesparten 40 000 t CO₂ tauchen in den +5 Mio. € gar nicht auf. Die Subvention soll ja vor allem die Umwelt schützen, und hier steigt sogar beides, also Zielharmonie im Vergleich zum Land ohne Subvention. Ob sie sich insgesamt lohnt, hängt außerdem davon ab, was sie kostet und worauf man beim Straßenbau verzichtet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **a)** 40 000 t weniger CO₂ und 5 Millionen Euro mehr BIP sind richtig, und deine Probe bestätigt die Einsparung.\n- **b)** Beide Wirkungsketten sind lückenlos.\n- **c)** Du hast eine plausible Ursache gefunden und die beiden Ziele benannt. Stark ist dein Zusatz, dass die Dämmung trotzdem wirkt, weil der Ausstoß ohne sie noch höher wäre.\n- **d)** Das BIP misst den Gewinn für die Umwelt nicht. Du hast auch richtig erkannt, dass für das Gesamturteil die Kosten und der Verzicht beim Straßenbau zählen.\n\nEine Richtung fehlt noch. Du hast gezeigt, dass Umweltschutz das Wachstum bremsen oder fördern kann und dass Wachstum der Umwelt schaden kann.\n\n**Letzte Frage:** Modellland wächst über mehrere Jahre. Wie kann gerade dieses Wachstum der Umwelt **helfen**? Erkläre es mit einer Wirkungskette und nenne eine Bedingung, ohne die die Hilfe ausbleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wirkungskette:** Modellland wächst, deshalb steigen die Einkommen und damit auch die Steuereinnahmen. Staat und Unternehmen können dadurch mehr in Umwelttechnik investieren, zum Beispiel in bessere Kläranlagen oder in neue Maschinen, die für die gleiche Produktion weniger Energie brauchen. Dadurch sinken Schadstoffe und CO₂ je produzierter Einheit, und die Umwelt wird entlastet.\n\n**Bedingung:** Das zusätzliche Geld muss auch wirklich in sauberere Technik fließen, etwa weil der Staat Auflagen macht oder sie fördert. Sonst wird einfach nur mehr produziert.\n\n**Kurze Prüfung:** Damit der Ausstoß insgesamt sinkt, muss er je Einheit stärker fallen, als die Produktion steigt. Wenn die Produktion zum Beispiel um 10 % wächst, der Ausstoß je Einheit aber um 20 % sinkt, ergibt das 1,10 · 0,80 = 0,88, also 12 % weniger Ausstoß. Sinkt er je Einheit nur um 5 %, sind es 1,10 · 0,95 = 1,045, also trotzdem 4,5 % mehr.",
+   "coach": [
+    "**Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist gespeichert.**\n\n- **Wirkungskette:** Sie führt schlüssig vom Wachstum über höhere Einnahmen und Investitionen in Umwelttechnik zu weniger Schadstoffen.\n- **Bedingung:** Richtig, das Geld hilft der Umwelt nur, wenn es wirklich in sauberere Technik fließt.\n- **Prüfung:** Deine Rechnung zeigt sehr klar, dass weniger Ausstoß je Einheit noch nicht weniger Ausstoß insgesamt bedeutet. Das ging über die Frage hinaus.\n\nAls Nächstes käme **„Konflikte in der Umweltpolitik herausarbeiten“**: Wer erwartet von einer Umweltmaßnahme welche Folgen, und worüber wird eigentlich gestritten?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zu Wirtschaftswachstum und Umweltqualität ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, da die aktuelle Lernsitzung nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konflikte in der Umweltpolitik herausarbeiten\n\nDie Leitfrage dazu: **Warum streiten Menschen über eine Umweltmaßnahme, obwohl alle mehr Klimaschutz wollen?**\n\n**Ein erfundenes Beispiel:** Modellstadt plant eine Klimaabgabe. Wer mit Gas oder Öl heizt, soll 50 Euro je Tonne CO₂ zahlen. Alle drei wollen weniger CO₂-Ausstoß:\n\n- **Carla**, Mieterin mit alter Gasheizung, müsste bei 4 Tonnen im Jahr 200 Euro zahlen. Die Heizung kann sie nicht selbst austauschen. Sie will erst einen Ausgleich.\n- **Emil**, ihr Vermieter, soll eine neue Heizung für 20.000 Euro einbauen. Das möchte er vermeiden.\n- **Nele** von einer Klimagruppe will die Abgabe sofort, weil jedes Jahr zählt.\n\nDabei helfen zwei Begriffe:\n- Ein **Interesse** ist ein Vorteil, den jemand sucht, oder ein Nachteil, den jemand vermeiden will.\n- Ein **Ziel** ist ein Zustand, den jemand erreichen will.\n\n**Dein erster Versuch:** Wo siehst du hier einen Konflikt um **Interessen** und wo einen um **Ziele**, und zwischen wem jeweils?\n\nEine erste Vermutung reicht. Wenn dir das noch neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du zu diesem Lernziel früher schon etwas gelöst hast, schreib kurz dazu, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ein Interessenkonflikt besteht zwischen Carla und Emil, weil beide Kosten vermeiden wollen (die 200 € Abgabe bzw. die 20.000 € für die Heizung), und einen Zielkonflikt sehe ich zwischen Nele, die sofort CO₂ senken will, und Carla, die zuerst einen sozialen Ausgleich erreichen möchte.",
+   "coach": [
+    "Das passt, beide Konflikte hast du den richtigen Personen zugeordnet.\n\nEin Punkt macht deine Begründung zum Interessenkonflikt noch stärker: Dass beide Kosten vermeiden wollen, ist noch kein Streit. Er entsteht, weil **der Vorteil des einen die andere etwas kostet**. Die Heizung gehört Emil. Behält er sein Geld und tauscht sie nicht aus, kann Carla ihren Verbrauch dadurch nicht senken und zahlt die Abgabe weiter.\n\nBeim Zielkonflikt wollen beide Klimaschutz. Sie gewichten aber **Tempo** und **gerechte Verteilung** unterschiedlich.\n\n**Nächster Schritt:** Manchmal streitet man nicht darüber, was man will, sondern darüber, was passieren wird.\n\n- Nele sagt: „Wird Heizen teurer, verbrauchen die Leute deutlich weniger Gas.“\n- Emil sagt: „Nein, sie zahlen nur mehr.“\n\n**Welche Tatsachenfrage ist hier strittig, und wie könnte man sie prüfen, nachdem Modellstadt die Abgabe eingeführt hat?** Beschreib auch, worauf man achten müsste, damit der Vergleich fair ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die strittige Tatsachenfrage ist: **Sinkt durch die Abgabe der Gasverbrauch wirklich, oder zahlen die Leute nur mehr?** Darüber kann man sich streiten, auch wenn alle dasselbe Ziel haben.\n\n**Prüfen:** Man vergleicht den Gasverbrauch der Haushalte in Modellstadt vor und nach der Einführung, zum Beispiel ein Jahr davor mit einem Jahr danach.\n\n**Fair ist der Vergleich nur, wenn man andere Einflüsse berücksichtigt:**\n- **Wetter:** Nach einem milden Winter sinkt der Verbrauch auch ohne Abgabe, deshalb müsste man ihn witterungsbereinigen.\n- **Gaspreis:** Wenn Gas gleichzeitig auf dem Weltmarkt teurer wird, weiß man nicht, was die Abgabe bewirkt hat.\n- **Vergleichsstadt:** Man nimmt eine ähnliche Stadt ohne Abgabe. Sinkt der Verbrauch in Modellstadt stärker als dort, spricht das für eine Wirkung der Abgabe.\n- **Gleiche Gruppe:** Man sollte ähnliche Haushalte und Wohnflächen vergleichen, damit Zu- oder Wegzüge das Ergebnis nicht verzerren.\n\nKurzer Check mit Zahlen (ausgedacht): Sinkt der Verbrauch in Modellstadt um 10 % und in der Vergleichsstadt um 6 %, kann man nur etwa 4 Prozentpunkte der Abgabe zurechnen, nicht die ganzen 10. Außerdem könnte die Wirkung nach einem Jahr noch klein sein, weil Heizungen nicht so schnell ausgetauscht werden.",
+   "coach": [
+    "Sehr gut, das ist ein sauberer Prüfplan. Mit dem Vergleich zur ähnlichen Stadt und den 4 Prozentpunkten trennst du die Wirkung der Abgabe von dem, was ohnehin passiert wäre. Eine kleine Feinheit: Ein Weltmarktpreis, der **beide** Städte gleich trifft, wird durch die Vergleichsstadt schon weitgehend aufgefangen. Problematisch sind vor allem Unterschiede zwischen den Städten.\n\nJetzt kommt ein neuer Fall, den du selbst löst.\n\n### Windräder auf dem Hügel\nAuf dem Hügel beim erfundenen Dorf Hohenfeld sollen fünf Windräder entstehen. Alle drei Befragten wünschen sich mehr Klimaschutz.\n\n- **Rieke Brandt, Landwirtin:** „Drei Windräder kämen auf mein Land. Dafür bekäme ich 30.000 Euro Pacht im Jahr. Unser Problem ist, dass der Strom noch aus Kohle kommt. Urlaubsgäste stört ein Windrad nicht. Es kommen genauso viele wie bisher.“\n- **Joris Lang, Besitzer einer Pension:** „Ich lebe von Gästen, die freie Sicht wollen. Stehen dort Windräder, bleiben viele weg. Unser Problem ist, dass alle zu viel Strom verbrauchen.“\n- **Amira Falk, Naturschutzgruppe:** „Auf dem Hügel brütet der Rotmilan, ein seltener Greifvogel. Er kann in die Rotorblätter fliegen. Auch seltene Tiere müssen geschützt werden.“\n\n*Pacht ist Geld dafür, dass jemand ein Grundstück nutzen darf.*\n\n**a)** Nenne für jede Person die Folge, die sie erwartet, und ihr Interesse oder ihr Ziel.\n\n**b)** Erkläre einen Interessenkonflikt und einen Zielkonflikt in diesem Streit.\n\n**c)** Formuliere die Tatsachenfrage, bei der sich Rieke und Joris widersprechen, und beschreibe, wie man sie prüfen könnte. Entscheide dann: Ist „Zählt das Klima mehr als der Rotmilan?“ eine Tatsachenfrage oder eine Wertfrage?\n\n**d)** Jetzt rückwärts: Im Dorf gibt es zwei Vorschläge. Der erste lautet: „Jeder Haushalt soll Strom sparen.“ Der zweite lautet: „Die Stromerzeuger sollen auf Windkraft umstellen.“ Schließe von jedem Vorschlag auf die **Problemdeutung** dahinter, also die Erklärung, woher das Problem kommt. Sag auch, wer nach dem jeweiligen Vorschlag handeln soll."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Folgen, Interessen und Ziele**\n- **Rieke:** Sie erwartet 30.000 € Pacht im Jahr und gleich viele Urlaubsgäste. Ihr Interesse ist die Pachteinnahme. Ihr Ziel ist Strom ohne Kohle, also mehr Klimaschutz.\n- **Joris:** Er erwartet, dass bei Windrädern viele Gäste wegbleiben. Sein Interesse ist, seine Einnahmen aus der Pension nicht zu verlieren. Sein Ziel ist Klimaschutz, und das Problem sieht er beim zu hohen Stromverbrauch.\n- **Amira:** Sie erwartet, dass der Rotmilan in die Rotorblätter fliegen kann. Ihr Ziel ist, seltene Tiere zu schützen (neben dem Klimaschutz).\n\n**b) Konflikte**\n- **Interessenkonflikt (Rieke – Joris):** Rieke verdient an den Windrädern, Joris würde nach seiner Erwartung dadurch Gäste und Geld verlieren. Ihr Vorteil kostet also ihn etwas.\n- **Zielkonflikt (Rieke – Amira):** Beide wollen Klimaschutz, aber Rieke will Windstrom auf diesem Hügel, und Amira will auch den Rotmilan dort schützen. An diesem Standort lässt sich vielleicht nicht beides voll erreichen.\n\n**c) Tatsachenfrage:** Kommen weniger Urlaubsgäste, wenn auf dem Hügel Windräder stehen?\n\nPrüfen: Da die Räder noch nicht stehen, schaut man sich ähnliche Urlaubsorte an, die schon Windräder bekommen haben. Man vergleicht die Übernachtungen einige Jahre vorher und nachher und dazu ähnliche Orte ohne Windräder im selben Zeitraum, damit Wetter, Wirtschaftslage oder eine allgemeine Reiseflaute nicht den Windrädern zugerechnet werden. Zusätzlich könnte man Joris' Gäste befragen. Das zeigt aber nur, was sie sagen, nicht unbedingt, was sie tun.\n\n„Zählt das Klima mehr als der Rotmilan?“ ist eine **Wertfrage**. Messen kann man z. B., wie viele Vögel zu Schaden kommen oder wie viel CO₂ gespart wird, aber nicht, was davon wichtiger ist.\n\n**d) Rückwärts**\n- **„Jeder Haushalt soll Strom sparen“:** Die Problemdeutung ist, dass das Problem vom zu hohen Stromverbrauch kommt (das ist Joris' Sicht). Handeln sollen die Haushalte, also die Verbraucher.\n- **„Die Stromerzeuger sollen auf Windkraft umstellen“:** Die Problemdeutung ist, dass das Problem von der Art der Stromerzeugung kommt, nämlich aus Kohle (Riekes Sicht). Handeln sollen die Stromerzeuger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen. Besonders gut ist, dass du bei c) an Orte denkst, die schon Windräder bekommen haben, und dass du zwischen dem, was Gäste sagen, und dem, was sie tun, unterscheidest. Auch der Schluss von den Vorschlägen auf die Ursache und die Verantwortlichen sitzt.\n\nEin Aspekt des Lernziels fehlt noch: **Lassen sich Wirtschaftswachstum und Klimaschutz vereinen?** Dafür hilft dieser Zusammenhang:\n\n**Gesamtausstoß = reales BIP × CO₂-Ausstoß je Euro reales BIP**\n\n**Neuer Fall (erfunden):** In Modellland wächst das reale BIP in einem Jahr um 4 %. Gleichzeitig sinkt der CO₂-Ausstoß je Euro um 3 %. Ein Minister sagt: „Wir sparen je Euro CO₂ ein, also sinkt unser Ausstoß trotz Wachstum.“\n\n**Hat er recht? Rechne nach und begründe kurz.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, er hat nicht recht: Der Ausstoß **steigt** um etwa 0,9 %.\n\n**Rechnung** (Ausgangswert jeweils 100 %):\n- Reales BIP: 1,04\n- CO₂ je Euro: 0,97\n- Gesamtausstoß: 1,04 × 0,97 = 1,0088, also **+0,88 %**\n\n**Check mit Zahlen:** 100 Euro BIP mit je 1 kg CO₂ ergeben 100 kg. Danach sind es 104 Euro mit je 0,97 kg, also 100,88 kg.\n\n**Begründung:** Je Euro wird zwar weniger ausgestoßen, aber es wird mehr produziert, und das Wachstum (4 %) ist stärker als die Einsparung (3 %). Damit der Ausstoß sinkt, müsste der CO₂-Ausstoß je Euro um mehr als etwa 3,85 % sinken (1 / 1,04 ≈ 0,9615).\n\nWachstum und Klimaschutz lassen sich also grundsätzlich vereinen, aber nur, wenn der Ausstoß je Euro schnell genug sinkt. In diesem Fall reicht es nicht.",
+   "coach": [
+    "Richtig: Der Ausstoß **steigt um 0,88 %**, also hat der Minister nicht recht. Du hast außerdem die Schwelle bestimmt: Je Euro müsste der Ausstoß um mehr als etwa 3,85 % sinken, damit er insgesamt zurückgeht.\n\n✅ **„Konflikte in der Umweltpolitik herausarbeiten“ ist nach meiner Einschätzung gemeistert und gespeichert.** Du hast Interessen- und Zielkonflikte getrennt, die Tatsachenfrage mit einem fairen Vergleich prüfbar gemacht, sie von der Wertfrage unterschieden und Wachstum gegen Einsparung richtig verrechnet.\n\nAls Nächstes folgt **„Eine wirtschaftliche Position im Gespräch vertreten“**: Du begründest eine Position und reagierst passend auf Rückfragen und Einwände.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine wirtschaftliche Position im Gespräch vertreten\n\nDie Leitfrage: **Passt dieselbe Antwort für alle, die bei deiner Position nachhaken?**\n\n**Ein erfundenes Beispiel:** In Wellenstadt berät der Stadtrat über eine Steuer von 20 Cent auf jeden Einwegbecher. Samira aus dem Jugendrat ist dafür. Ihre Position hat drei Bausteine:\n\n- **Was soll geschehen?** Die Steuer soll kommen.\n- **Grund:** Weggeworfene Becher verursachen externe Kosten, also Kosten, die auch Unbeteiligte tragen. Das Aufräumen bezahlen alle.\n- **Beleg:** In einer ähnlich großen Nachbarstadt sank die Zahl der Einwegbecher nach der Steuer von 50.000 auf 30.000 im Monat.\n\nWenn jemand nachhakt, hilft eine Unterscheidung:\n\n- Eine **Rückfrage** will etwas wissen. Man beantwortet genau diese Frage und sagt ehrlich, was man nicht weiß.\n- Ein **Einwand** bestreitet etwas. Man sagt, was daran stimmt, geht auf den Punkt ein und erklärt, was für die eigene Position folgt.\n\n**Dein erster Versuch:** Herr Kern, der Besitzer eines Kaffeestands, sagt zu Samira: „Dann kaufen die Leute weniger Kaffee bei mir.“\n\n**Was würdest du ihm an Samiras Stelle antworten?** Zwei bis vier Sätze reichen, so wie du am Stand wirklich reden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "„Da ist was dran, Herr Kern: Mit 20 Cent mehr im Einwegbecher könnten manche seltener bei Ihnen kaufen, und ich kann nicht versprechen, dass das gar nicht passiert. Die Steuer trifft aber nicht den Kaffee, sondern den Wegwerfbecher: Wer seinen eigenen Becher mitbringt oder bei Ihnen einen Pfandbecher bekommt, zahlt die 20 Cent nicht. Ich bleibe deshalb für die Steuer, weil das Aufräumen sonst alle bezahlen, aber sie sollte so gestaltet sein, dass Mehrweg an Ihrem Stand einfach geht. In der Nachbarstadt gab es danach weniger Einwegbecher; ob dort auch weniger Kaffee verkauft wurde, weiß ich allerdings nicht.“",
+   "coach": [
+    "Eine starke Antwort. Du gibst ihm recht, wo er recht haben kann, gehst auf seine Sorge ein, bleibst begründet bei deiner Position und sagst offen, was du nicht weißt. Auch die Sprache passt an den Kaffeestand.\n\nJetzt ein neuer Fall, den du ganz selbst löst. Hier geht es auch um Rückfragen und um verschiedene Gegenüber.\n\n### Ein Abo für die Fahrradwerkstatt\nJuna arbeitet in der erfundenen Werkstatt Kettenglück. Sie schlägt ein Abo vor.\n\n- Ein Abo kostet die Kundschaft 60 Euro im Jahr. Dafür gibt es zwei Inspektionen. Eine Inspektion ohne Abo kostet 40 Euro.\n- Ein Abo verursacht in der Werkstatt Kosten von 45 Euro im Jahr.\n- Von 400 befragten Stammkunden hätten 240 gern ein Abo. Juna rechnet vorsichtig mit 200 Abos.\n\n**a)** Juna notiert für die Besprechung: „Die Abos bringen uns 12.000 Euro Gewinn im Jahr.“ Finde den Fehler im Fachbegriff und berichtige den Satz mit einer Rechnung.\n\n**b)** Formuliere Junas Position für die Besprechung in drei bis vier Sätzen. Sag, was geschehen soll, und nenne einen Grund und einen Beleg.\n\n**c)** Zwei Menschen stellen Juna eine Rückfrage. Die Chefin fragt in der Besprechung: „Woher nehmen Sie die 200 Abos?“ Ein Kunde fragt an der Theke: „Lohnt sich das für mich?“ Schreib für beide eine passende Antwort in zwei bis vier Sätzen. Erkläre danach, warum sich die Antworten unterscheiden.\n\n**d)** Jetzt rückwärts: In der Pause sagt ein Kollege etwas gegen das Abo. Juna antwortet: „Stimmt, im Frühling ist die Werkstatt voll. Deshalb soll eine der beiden Inspektionen im Winter stattfinden. Dann verteilt sich die Arbeit besser.“ Erschließe den Einwand des Kollegen. Zeige an Junas Worten, warum ihre Antwort gut ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Fehler im Fachbegriff**\n\nDie 12.000 Euro sind nicht der Gewinn, sondern der **Umsatz** (Erlös). Gewinn ist Umsatz minus Kosten.\n\n- Umsatz: 200 × 60 € = 12.000 €\n- Kosten: 200 × 45 € = 9.000 €\n- Gewinn: 12.000 € − 9.000 € = **3.000 €** (Check: 200 × 15 € = 3.000 €)\n\nBerichtigt: „Die Abos bringen uns bei 200 Stück 12.000 Euro Umsatz und voraussichtlich 3.000 Euro Gewinn im Jahr.“\n\n**b) Junas Position**\n\n„Ich schlage vor, dass wir ein Abo mit zwei Inspektionen für 60 Euro im Jahr einführen. Es kann uns zusätzlichen Gewinn bringen und die Stammkundschaft an uns binden. In der Befragung hätten 240 von 400 Stammkunden gern ein Abo, und schon bei 200 Abos blieben nach Kosten 3.000 Euro im Jahr.“\n\n**c) Zwei Rückfragen**\n\nZur Chefin: „Wir haben 400 Stammkunden befragt, 240 davon hätten gern ein Abo, das sind 60 %. Ich rechne vorsichtig nur mit 200, weil „hätte gern“ noch kein Vertrag ist. Ob wirklich so viele unterschreiben, weiß ich noch nicht.“\n\nZum Kunden: „Wenn Sie zweimal im Jahr zur Inspektion kommen, ja: Einzeln zahlen Sie 80 Euro, im Abo 60, Sie sparen also 20 Euro. Kommen Sie nur einmal, lohnt es sich nicht, denn dann zahlen Sie einzeln nur 40 Euro.“\n\nDie Antworten unterscheiden sich, weil beide etwas anderes wissen wollen. Die Chefin muss für den Betrieb entscheiden und fragt, wie sicher die Zahl ist. Der Kunde fragt nach seinem eigenen Geldbeutel, der Gewinn der Werkstatt hilft ihm dabei nicht.\n\nDabei ist mir aufgefallen: Die 3.000 Euro sind nur dann *zusätzlicher* Gewinn, wenn die Abo-Kunden bisher nicht sowieso einzeln zur Inspektion kamen. Sonst geht Geld verloren, das man vorher eingenommen hat. Das sollte Juna vor der Besprechung prüfen.\n\n**d) Rückwärts**\n\nDer Einwand war vermutlich: „Mit dem Abo kommen noch mehr Inspektionen dazu, aber im Frühling ist die Werkstatt schon voll. Das schaffen wir nicht.“\n\nJunas Antwort ist gut, weil sie\n- sagt, was daran stimmt: „Stimmt, im Frühling ist die Werkstatt voll.“\n- auf genau diesen Punkt eingeht: „eine der beiden Inspektionen im Winter“\n- erklärt, was folgt: „Dann verteilt sich die Arbeit besser.“ Sie behält das Abo bei, ändert aber die Gestaltung.\n\nOffen bleibt, ob die andere Inspektion im Frühling noch hineinpasst und ob die Kundschaft im Winter auch wirklich kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen.\n\n- **a)** Du hast Umsatz und Gewinn sauber getrennt und richtig gerechnet.\n- **b)** Forderung, Grund und Beleg sind klar.\n- **c)** Die Chefin bekommt Auskunft über die Verlässlichkeit der Zahl, der Kunde über seinen eigenen Vorteil, samt dem Fall, in dem sich das Abo nicht lohnt.\n- **d)** Du hast den Einwand schlüssig erschlossen.\n\nBesonders stark ist dein Hinweis, dass die 3.000 Euro nicht automatisch **zusätzlicher** Gewinn sind. Zahlt jemand bisher zweimal einzeln 80 Euro und künftig 60 Euro im Abo, fehlen der Werkstatt 20 Euro Einnahmen.\n\n✅ **„Eine wirtschaftliche Position im Gespräch vertreten“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\nAls Nächstes kommt eine **Prüfungsaufgabe: „Anhörung in Weidenstadt: Parkgebühr und Busse“** mit maximal 12 Punkten. Du bearbeitest alle Teile allein und gibst sie einmal gesammelt ab, ohne Hinweise vorab.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anhörung in Weidenstadt: Parkgebühr und Busse\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\n---\n\n*Alle Orte, Personen und Zahlen sind erfunden.*\n\nIn Weidenstadt kostet das Parken in der Innenstadt bisher nichts. Der Stadtrat plant eine Gebühr von 4 Euro am Tag. Mit den Einnahmen will er zusätzliche Busse bezahlen. Sie sollen zwischen 6:00 und 20:00 Uhr fahren. Ob sie schon am ersten Tag der Gebühr starten, ist offen. Vor dem Beschluss gibt es eine öffentliche Anhörung.\n\n### Erfahrungen aus zwei Nachbarstädten\nNord und Süd haben vor einem Jahr die gleiche Gebühr eingeführt. Eine der beiden Städte ließ mit den Einnahmen vom ersten Tag an zusätzliche Busse fahren. Die andere zahlte damit alte Schulden zurück und änderte am Busverkehr nichts. Sonst hat sich in beiden Städten nichts Wichtiges geändert.\n\n| | Nord vorher | Nord nachher | Süd vorher | Süd nachher |\n|---|---|---|---|---|\n| Autofahrten in die Innenstadt am Tag | 10.000 | 8.000 | 10.000 | 9.000 |\n| Besuche in der Innenstadt am Tag, mit allen Verkehrsmitteln | 14.000 | 14.700 | 14.000 | 13.100 |\n| Kohlendioxid aus dem gesamten Verkehr in die Innenstadt, in Kilogramm am Tag | 20.000 | 17.000 | 20.000 | 18.200 |\n| Beitrag der Innenstadt zum realen BIP, in Millionen Euro im Jahr | 50 | 52 | 50 | 47 |\n\n### Das ganze Land\nIm selben Jahr stieg das reale BIP des ganzen Landes um 5 %. Je Euro des realen BIP wurden im Land 4 % weniger Kohlendioxid ausgestoßen als vorher.\n\n### Stimmen aus der Anhörung\nAlle drei wollen, dass Weidenstadt weniger Kohlendioxid ausstößt.\n\n- **Mara Vogt** wohnt auf dem Land und arbeitet in einer Klinik in der Innenstadt: „Meine Schicht endet um 22:00 Uhr. Ich muss an 200 Tagen im Jahr mit dem Auto kommen und dort parken. Wer keine Wahl hat, soll nicht am meisten zahlen. Die Leute fahren Auto, weil die Stadt zu wenige Busse fahren lässt.“\n- **Timo Hartwig** hat eine kleine Buchhandlung in der Innenstadt: „Viele meiner Kunden kommen mit dem Auto und wollen günstig parken. Mit der Gebühr gibt es weniger Besuche in der Innenstadt.“\n- **Lene Sommer** wohnt in der Innenstadt: „Ich will saubere Luft und weniger Autos vor meinem Fenster. Für das Klima zählt jedes Jahr. Die Leute fahren Auto, weil Parken zu billig ist. Mit der Gebühr gibt es sogar mehr Besuche in der Innenstadt, weil sie schöner wird.“\n\n### Aufgaben\n\n**A.** Welche Stadt hat wahrscheinlich zusätzliche Busse eingesetzt, oder lässt du die Zuordnung offen? Begründe deine Antwort mit der Tabelle. Erkläre für jede Stadt mit einer möglichen Wirkungskette von der Gebühr bis zum BIP-Beitrag, wie die beobachtete Entwicklung zustande gekommen sein könnte. Ordne sie anhand von BIP-Beitrag und Ausstoß als Zielharmonie oder Zielkonflikt ein. Berechne die prozentuale Änderung des Gesamtausstoßes im Land und prüfe damit, ob Wachstum und Klimaschutz im Modell zusammenkamen. Erkläre, was bei diesem Wachstum für einen sinkenden Gesamtausstoß nötig gewesen wäre.\n\n**B.** Arbeite den Streit in Weidenstadt heraus. Nenne einen Interessenkonflikt zwischen zwei Personen und gib an, welche Folge jede der beiden von der Gebühr erwartet. Erkläre dann einen Konflikt zwischen zwei Zielen. Formuliere als Frage, bei welcher Tatsache sich Timo Hartwig und Lene Sommer widersprechen. Begründe außerdem kurz, ob die Antwort auf diese Frage auch schon zeigt, ob Timo Hartwigs Buchhandlung Kunden verliert.\n\n**C.** Ein Ratsmitglied stellt zwei Behauptungen auf. Die erste lautet: „Alle drei wollen Klimaschutz. Wir müssen Mara Vogt nur die Zahlen aus Nord und Süd zeigen, dann ist sie für unseren Plan.“ Die zweite lautet: „Die Höhe der Gebühr steht fest. Also steht auch fest, wie viel Kohlendioxid wir einsparen.“ Beurteile die erste Behauptung. Vergleiche dazu, wie Mara Vogt und Lene Sommer das Problem deuten. Erkläre für jede Deutung, wer handeln könnte und welche Maßnahme dazu passt. Begründe dann, ob die Zahlen genügen, um Mara Vogt zu überzeugen. Beurteile die zweite Behauptung kurz. Nenne dabei das umweltpolitische Instrument, dem die Gebühr ähnelt.\n\n**D.** Du sprichst selbst in der Anhörung. Viele Menschen im Saal haben kein wirtschaftliches Fachwissen. Schreib deinen Beitrag so auf, wie du ihn sagen würdest. Sag, ob der Rat den Plan annehmen, ändern oder ablehnen soll. Nenne zwei Gründe und stütze beide auf das Material: einen dazu, ob sich Wachstum und lebenswerte Umwelt in Weidenstadt vereinen lassen, und einen dazu, wen die Kosten treffen. Verwende mindestens einen wirtschaftlichen Fachbegriff und erkläre ihn in einfachen Worten.\n\nDanach meldet sich jemand aus dem Saal. Schreib eine kurze Antwort. Sie soll zur Person und zum Anlass passen.\n- Soll der Rat den Plan **annehmen oder ändern**, dann antworte Timo Hartwig. Er sagt: „Einige meiner Kunden kommen aus Dörfern, in denen kein Bus hält. Wenn sie wegbleiben, hält mein kleiner Laden das nicht lange durch.“\n- Soll der Rat den Plan **ablehnen**, dann antworte Lene Sommer. Sie sagt: „Dann fahren die Autos weiter an meinem Fenster vorbei. Sie lassen uns mit den Abgasen allein.“"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nord und Süd**\n\n| | Nord | Süd |\n|---|---|---|\n| Autofahrten | −20 % | −10 % |\n| Besuche | +5 % | ca. −6,4 % |\n| CO₂ | −15 % | −9 % |\n| BIP-Beitrag | +4 % | −6 % |\n\n**Wahrscheinlich hat Nord die zusätzlichen Busse eingesetzt:** Die Autofahrten sinken dort stärker, und trotzdem steigen die Besuche. Sicher bewiesen ist das mit nur zwei Städten aber nicht.\n\n- **Nord (mögliche Wirkungskette):** Gebühr → Autofahren wird teurer, die Busse bieten eine Alternative → viele steigen um, und es kommen sogar mehr Menschen → mehr Einkäufe → BIP-Beitrag steigt. Der Ausstoß sinkt und das BIP wächst: **Zielharmonie**.\n- **Süd:** Gebühr → Autofahren wird teurer, es gibt aber keine neue Alternative → manche zahlen, andere bleiben weg → weniger Einkäufe → BIP-Beitrag sinkt. Der Ausstoß sinkt, das BIP aber auch: **Zielkonflikt**.\n\n**Ganzes Land:** 1,05 × 0,96 = 1,008, also **+0,8 % Gesamtausstoß**. Wachstum und Klimaschutz kamen hier nicht zusammen. Bei 5 % Wachstum hätte der Ausstoß je Euro um mehr als etwa **4,8 %** sinken müssen (1 / 1,05 ≈ 0,952).\n\n**B. Der Streit**\n\n- **Interessenkonflikt Mara – Lene:** Mara erwartet, dass sie zahlen muss, nämlich 200 × 4 € = 800 € im Jahr, und will das vermeiden. Lene erwartet weniger Autos, sauberere Luft vor ihrem Fenster und mehr Besuche. Lenes Vorteil kostet also Mara Geld.\n- **Zielkonflikt:** schneller Klimaschutz (Lene: „jedes Jahr zählt“) gegen eine gerechte Lastenverteilung (Mara: „Wer keine Wahl hat, soll nicht am meisten zahlen“). Führt man die Gebühr sofort ein, bevor passende Busse fahren, hilft das dem ersten Ziel und schadet dem zweiten.\n- **Tatsachenfrage:** Gibt es mit der Gebühr weniger oder mehr Besuche in der Innenstadt?\n- **Timos Laden:** Die Antwort zeigt das noch nicht. Die Zahl gilt für die ganze Innenstadt und alle Verkehrsmittel. Selbst bei mehr Besuchen könnten gerade seine Autokunden wegbleiben, oder die neuen Besucher kaufen keine Bücher.\n\n**C. Die Behauptungen des Ratsmitglieds**\n\n**Erste Behauptung: Sie stimmt so nicht.**\n\n- **Mara** deutet das Problem als fehlendes Angebot (zu wenige Busse). Handeln kann die Stadt, indem sie mehr Busse fahren lässt, auch spät abends.\n- **Lene** deutet es als zu billiges Parken. Handeln kann der Stadtrat mit der Parkgebühr, und darauf sollen die Autofahrer reagieren.\n\nDie Zahlen genügen nicht. Sie zeigen Durchschnitte für Nord und Süd, aber nichts über Maras Lage. Ihre Schicht endet um 22 Uhr, die neuen Busse fahren nur bis 20 Uhr. Sie müsste also weiter mit dem Auto kommen und zahlen. Dass sie dasselbe Klimaziel hat, ändert daran nichts.\n\n**Zweite Behauptung: Sie stimmt auch nicht.** Die Gebühr ähnelt einer **Umweltabgabe** (Lenkungssteuer), also einem Preisinstrument. Festgelegt ist damit der Preis, nicht die Menge CO₂. Wie viel eingespart wird, hängt davon ab, wie die Leute reagieren: Bei gleicher Gebühr waren es in Nord 15 % und in Süd 9 %.\n\n**D. Mein Beitrag in der Anhörung**\n\n„Ich meine: Der Rat soll den Plan **ändern**. Die zusätzlichen Busse sollen vom ersten Tag an fahren, und wer nach Schichtende keinen Bus mehr hat, soll keine oder eine kleinere Gebühr zahlen.\n\nErstens: Eine lebenswerte Innenstadt und eine gute Wirtschaft können zusammengehen. In einer Nachbarstadt, die vermutlich neue Busse hatte, gab es 15 % weniger CO₂ aus dem Verkehr, mehr Besuche und ein Plus bei der Wirtschaftsleistung. In der anderen gingen Besuche und Wirtschaftsleistung zurück. Versprechen kann das für uns aber niemand.\n\nZweitens: Die Kosten treffen auch Menschen, die keine Wahl haben. Frau Vogt müsste etwa 800 Euro im Jahr zahlen, und der neue Bus hilft ihr um 22 Uhr nicht. Autoverkehr verursacht zwar **externe Kosten**, das sind Schäden wie Abgase, die andere mittragen, ohne dafür Geld zu bekommen. Dafür zu zahlen ist sinnvoll, aber es muss auch fair sein.“\n\n**Antwort an Timo Hartwig:**\n\n„Herr Hartwig, ich verstehe, dass es für Sie um Ihren Laden geht. Sie haben recht: Wo kein Bus hält, helfen auch zusätzliche Fahrten in der Stadt nicht. Ich schlage deshalb vor, dass der Rat einen kostenlosen Parkplatz am Stadtrand mit Bus in die Innenstadt prüft und nach einem Jahr nachsieht, ob Kunden wegbleiben. Ob das für Ihren Laden reicht, kann ich Ihnen nicht versprechen.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\nZum Bestehen waren 10 Punkte nötig. **„Anhörung in Weidenstadt“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Nord, Süd, Land | 3/3 | Die Busse sind vorsichtig Nord zugeordnet, beide Wirkungsketten sind schlüssig, Zielharmonie und Zielkonflikt stimmen. Gesamtausstoß +0,8 % und die Schwelle von etwa 4,8 % sind richtig. |\n| **B** Streit | 3/3 | Interessenkonflikt, Zielkonflikt und Tatsachenfrage sind klar getrennt. Du erkennst auch, warum die Besucherzahl nichts Sicheres über Timos Laden sagt. |\n| **C** Behauptungen | 3/3 | Beide Problemdeutungen führen zu passenden Maßnahmen. Die Gebühr legt den Preis fest, nicht die CO₂-Menge. |\n| **D** Anhörung | 3/3 | Klare Position, zwei belegte Gründe, externe Kosten verständlich erklärt. Die Antwort an Herrn Hartwig greift seine Sorge auf und verspricht nicht zu viel. |\n\n### Vergleich mit der Musterlösung\nDeine Lösung deckt sich im Kern mit ihr. Zwei Ideen daraus können deinen Vorschlag schärfen:\n- **Für Frau Vogt:** Die Musterlösung verlangt zusätzlich eine Verbindung von der Klinik ins Umland **nach 22 Uhr**. Damit hätte sie eine echte Alternative, statt nur weniger zu zahlen.\n- **Für Herrn Hartwig:** Sie schlägt eine **kostenlose erste Parkstunde** vor, sofern das Geld dann noch für die Busse reicht. Dein Parkplatz am Stadtrand ist genauso möglich. Dort müsste man noch klären, wie er bezahlt wird und bis wann der Bus fährt.\n\nAls Nächstes folgt **„Armutsindikatoren vergleichen und Unterschiede erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.9
+   }
+  }
+ ]
+}

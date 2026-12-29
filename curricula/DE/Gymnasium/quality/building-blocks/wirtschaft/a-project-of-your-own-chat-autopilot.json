@@ -1,0 +1,697 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "805624ac-637f-5ba3-88db-3c0736590ef9",
+ "label": "a-project-of-your-own",
+ "title": "Ein eigenes Projekt",
+ "taskId": "b1ea436f-701a-5983-b2be-8059143fa389",
+ "contentSha256": "sha256:7b093c117e55fb357315e777f0c2efde9e367899c4ffe046aa5e4c4939d11af7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "sharing-the-cost-of-risk",
+   "how-the-government-raises-money",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/autopilot/walk-autopilot-transcript-159.json",
+   "finalSha256": "sha256:0fd902afc5d07e29fa0fc12923ad8460f13607b92359a2fb3dcdc236fba9a18f",
+   "sha256": "sha256:27ac18b032b9086569352834d7ff57a7a887c43961b3ec00b30564886fedb0e0",
+   "bytes": 601313,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 150,
+   "firstGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "chosenBy": "backend",
+   "startedInTurn": 149
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+     "completed": true,
+     "turn": 156,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 152,
+   "conversation": 33,
+   "stoppedAtGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 153,
+   "newLearningSession": true,
+   "resumedAtGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fc5b22895a42cad423f61c62b7dd548b76d3be099897b2a1ecfd998bf3d1baf",
+    "rubricRevision": "sha256:5595f64cf31d8dc2e6c3b1188ffc539e4c3fb929af0dfff99b9345f3108d15b9",
+    "fingerprint": "sha256:54aae02bc5e8778250ac29940417b8c8ef6f062dca5a5ee63031a6802ce68523",
+    "passedAt": "2026-12-28T21:54:18.678326Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 157,
+   "taskCoverage": 1,
+   "handedInTurn": 158,
+   "evaluatedInTurn": 158,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 158,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 158,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fc5b22895a42cad423f61c62b7dd548b76d3be099897b2a1ecfd998bf3d1baf",
+    "rubricRevision": "sha256:5595f64cf31d8dc2e6c3b1188ffc539e4c3fb929af0dfff99b9345f3108d15b9",
+    "fingerprint": "sha256:54aae02bc5e8778250ac29940417b8c8ef6f062dca5a5ee63031a6802ce68523",
+    "passedAt": "2026-12-28T21:54:18.678326Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+   "toTitle": "Abschluss 3: Eine Maschine für die Großküche",
+   "to": {
+    "outside": true
+   },
+   "turn": 158,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 149,
+   "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 156,
+   "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 158,
+   "goalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:52:20.063Z",
+   "endedAt": "2026-12-28T21:52:43.101Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T21:52:44.013Z",
+   "endedAt": "2026-12-28T21:54:25.687Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "596c02e3-6263-5084-8593-c5f51808326b": "Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen",
+  "b1ea436f-701a-5983-b2be-8059143fa389": "Was bewirkt das Reparaturcafé?",
+  "6a5081a9-9d67-5e06-b621-cc5d7792c1ba": "Abschluss 3: Eine Maschine für die Großküche",
+  "1b1fafaf-5585-5ace-9985-74763e555b24": "Grüne Farbe an der Fahrradwerkstatt"
+ },
+ "cost": {
+  "coachUsd": 0.4176,
+  "learnerUsd": 0.1256,
+  "totalUsd": 0.5432
+ },
+ "startedAt": "2026-12-28T21:52:20.063Z",
+ "finishedAt": "2026-12-28T21:54:25.687Z",
+ "transcript": [
+  {
+   "index": 149,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tatbestand von § 303 Abs. 2 StGB**\n\n- **Fremde Sache:** Das Haus mit der Vorderwand gehört Herrn Sommer, nicht Ronja.\n- **Erscheinungsbild verändert:** Sie hat ein grünes Zeichen auf die Wand gesprüht.\n- **Unbefugt:** Erlaubt war nur die Rückwand im Hof. Er hatte sogar gesagt, dass die Vorderwand weiß bleibt. Ihr erster Einwand hilft ihr also nicht.\n- **Nicht nur unerheblich:** Das Zeichen ist 3 Meter breit.\n- **Nicht nur vorübergehend:** Regen und Wasser lösen die Lackfarbe nicht. Dass eine Fachfirma sie entfernen kann, ändert daran nichts. Sie verschwindet nicht von selbst, und es braucht einen Tag und Spezialgeräte. Damit ist auch der zweite Einwand widerlegt.\n- **Vorsatz:** Am 8. März schrieb sie, ihr Zeichen komme auf die Vorderwand, „auch wenn die weiß bleiben soll“. Sie wusste es und wollte es.\n\n**Ergebnis:** Der Tatbestand ist erfüllt. „Ebenso“ meint: Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe. Das ist der Rahmen im StGB. Bei Jugendlichen richten sich die Folgen aber nach dem JGG.\n\n**B. Kenos Fleck**\n\n*Grund 1: Keno war noch keine 14 (z. B. 12).*\n- Keine Straffolge, weil er nach § 19 StGB strafrechtlich nicht verantwortlich ist.\n- Er zahlt trotzdem, weil er nach § 828 BGB ab 7 Jahren verantwortlich ist, wenn er die nötige Einsicht hatte. Außerdem muss er den Schaden nach § 823 vorsätzlich oder fahrlässig verursacht haben.\n\n*Grund 2: Er hat den Fleck nur fahrlässig verursacht (z. B. ist er gestolpert, weil er mit der offenen Dose herumgerannt ist).*\n- Keine Straffolge, weil Sachbeschädigung nur bei Vorsatz strafbar ist. Das steht nicht im Auszug, das weiß ich aus dem Unterricht.\n- Er zahlt trotzdem, weil § 823 BGB auch Fahrlässigkeit erfasst (mit der nötigen Einsicht nach § 828, falls er minderjährig ist).\n\nDer **Schadenersatz** soll den Schaden von Herrn Sommer ausgleichen. Das **Jugendstrafrecht** soll vor allem neuen Straftaten entgegenwirken, vor allem durch Erziehung.\n\n**C. Verantwortlichkeit**\n\nAlter am Tattag: Sie ist am 2. Juni 2008 geboren und hatte am 10. März 2026 noch nicht Geburtstag gehabt. Sie war also **17**.\n\n- **Schluss 1 ist falsch:** Nach § 1 Abs. 2 zählt das Alter zur Zeit der Tat. Sie war Jugendliche, also gilt § 3, auch wenn sie beim Prozess 18 ist.\n- **Schluss 2 ist falsch:** § 3 fragt nach der Reife zur Zeit der Tat. Der Brief kam vier Monate später, und die Einsicht kann auch erst danach gekommen sein. Außerdem sagt er nichts darüber, ob sie damals nach der Einsicht handeln konnte.\n\nEigene Prüfung:\n- **Einsicht:** Ja. Im Februar sagte sie zum Garagentor: „Das gehört uns nicht, das ist nicht in Ordnung.“\n- **Danach handeln:** Ja. Damals ging sie auch nach Hause, obwohl ihre Freunde sprühen wollten. Dass sie am 10. März bewundert werden wollte, zeigt nicht, dass sie nicht anders konnte.\n\n**Ergebnis:** Ronja ist strafrechtlich verantwortlich.\n\n**D. Arrest oder Team**\n\n**Reicht das Team?** Ich denke, voraussichtlich ja. Nach § 5 Abs. 2 kommt ein Zuchtmittel wie Arrest nur infrage, wenn Erziehungsmaßregeln nicht ausreichen. Gegen das Ausreichen spricht, dass sie 2025 schon verwarnt wurde und trotzdem wieder gesprüht hat. Dafür spricht, dass sie im Februar Nein gesagt hat, den Brief geschrieben und eine Ausbildung begonnen hat. Eine solche Weisung mit Bezug zur Tat wurde in den Angaben bei ihr auch noch nicht versucht.\n\n**Vergleich nach der Ausbildung:** Beim Arrest fehlt sie 5 Tage, das könnte die Ausbildung gefährden, die ihr Halt gibt. Das Team findet an 8 Samstagen statt und stört die Ausbildung wahrscheinlich nicht.\n\n**Am schwersten wiegt für mich,** dass das Team genau an ihrem Problem ansetzt. Sie sagt, sie habe nicht überlegt, wie viel Arbeit Herr Sommer hat. Im Team macht sie diese Arbeit selbst und hört Betroffene. Das kann eher neue Taten verhindern als eine Woche Arrest mit nur 2 Gesprächen. Deshalb halte ich den **Vorschlag Team** für besser.\n\n**Einwand:** Nach den Modelldaten haben 4 der letzten 10 Jugendlichen vorzeitig aufgehört. Zusammen mit der erfolglosen Verwarnung könnte man sagen, dass das Team nicht sicher genug wirkt und etwas Spürbareres nötig ist. Allerdings haben 6 von 10 durchgehalten, und die Zahl sagt nicht, wie es bei Ronja läuft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Aus meiner Sicht hast du „Grüne Farbe an der Fahrradwerkstatt“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Tatbestand | 3 / 3 | Alle Merkmale und den Vorsatz mit Tatsachen belegt, beide Einwände widerlegt, Strafe richtig genannt |\n| **B** Kenos Fleck | 3 / 3 | Zwei unabhängige Gründe (unter 14, nur fahrlässig), jeweils Straffreiheit und Zahlungspflicht erklärt, beide Ziele genannt |\n| **C** Verantwortung | 3 / 3 | Beide Schlüsse mit Blick auf die Tatzeit widerlegt, Einsicht und Handeln getrennt belegt, Alter 17 |\n| **D** Rechtsfolge | 3 / 3 | Geprüft, ob das Team reicht, nach der Ausbildung verglichen, gewichtet und einen Einwand genannt |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Dass nur vorsätzliche Sachbeschädigung strafbar ist, stand nicht im Auszug. Du hast es richtig aus eigenem Wissen ergänzt.\n- **C:** Die Verwarnung von 2025 wäre ein zusätzliches Indiz dafür, dass Ronja das Unrecht einsehen konnte.\n- **D:** Dass das Team die Ausbildung nicht stört, gilt nur, wenn Ronja samstags frei hat. Auch ein Urteil für den Arrest wäre möglich gewesen, wenn man gut begründet, warum die Weisung nicht ausreicht.\n\nAls Nächstes käme das Lernziel **„Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "earnedPoints": 12,
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 19
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen\n\nStell dir vor: Nele, Can und Mateo sehen, dass am Schulkiosk kaum jemand Obst kauft. Sie fragen sich: **„Ist gesundes Essen zu teuer?“** In einem kleinen Projekt wollen sie darauf eine ehrliche Antwort finden.\n\n**Deine erste Idee:** Warum lässt sich diese Frage so noch schlecht untersuchen? Und wie würdest du sie enger stellen, damit man an gesammeltem Material eine Antwort ablesen kann?\n\nEin Versuch in ein, zwei Sätzen reicht. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehe ich es mit dir an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "„Zu teuer“ ist schwammig, weil unklar ist, für wen, verglichen womit und ob der Preis überhaupt der Grund ist, warum kaum jemand Obst kauft. Enger wäre: „Kostet eine Portion Obst an unserem Schulkiosk mehr als ein süßer Snack, und nennen die Schülerinnen und Schüler unserer Stufe den Preis als wichtigsten Grund, kein Obst zu kaufen?“, dafür könnte man Preise aufschreiben und eine kurze Umfrage machen.",
+   "coach": [
+    "Das ist stark. Du hast die drei Unklarheiten erkannt (für wen, verglichen womit, ist es wirklich der Preis) und zu jeder Teilfrage passendes Material genannt: Preise und Umfrage.\n\nEine Feinheit: Eine Umfrage zeigt, welchen Grund die Leute **nennen**. Ob sie bei einem niedrigeren Preis wirklich mehr Obst kaufen würden, zeigt sie noch nicht.\n\nJetzt ein neuer Fall, den du selbst durchspielst:\n\n### Soll das Jugendzentrum sonntags öffnen?\n\nSamira, Jannik und Ole wollen etwas über das erfundene Jugendzentrum in ihrem Ort herausfinden. Ihre erste Idee ist die Frage: „Was wollen Jugendliche?“ Später sammeln sie dieses Material:\n\n- **Umfrage:** An einem Mittwoch fragen sie im Jugendzentrum $40$ Gäste: „Würdest du auch sonntags kommen?“ $30$ von ihnen sagen Ja.\n- **Probe:** An einem Sonntag öffnet das Zentrum zur Probe. Es kommen $12$ Gäste. An diesem Tag regnet es stark.\n\n**a)** Erkläre, warum die erste Frage zu weit ist. Formuliere eine engere Frage, zu der das Material passt. Stelle dann für die Umfrage einen Plan mit drei Schritten für $5$ Tage auf. Gib zu jedem Schritt an, wer zuständig ist, an welchen Tagen er stattfindet und worauf er wartet.\n\n**b)** Berechne, wie viel Prozent der Befragten Ja sagen. Vergleiche die Zahl der Ja-Antworten mit der Zahl der Gäste am Probesonntag. Erkläre mit der Knappheit von Zeit, warum weniger kommen könnten, als Ja gesagt haben. Nenne einen Punkt, der offen bleibt.\n\n**c)** Jannik schreibt: „$\\frac{3}{4}$ aller Jugendlichen im Ort wollen, dass das Zentrum sonntags öffnet.“ Finde den Denkfehler und verbessere den Satz.\n\n**d)** Jetzt rückwärts: Im Bericht soll stehen: „Sonntags kommen im Durchschnitt mehr Gäste als mittwochs.“ Welches Material braucht die Gruppe, um diesen Satz zu prüfen? Was sollte an beiden Tagen gleich sein, wenn die Gruppe den Unterschied mit dem Wochentag erklären möchte? Nenne eine Bedingung.\n\nStichpunkte sind völlig in Ordnung. Du kannst alles auf einmal schicken oder Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine engere Frage zum Schulkiosk war ein guter Einstieg. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Falls es in einem neuen Chat ist, kopiere dir gern den Fall zum Jugendzentrum, falls du schon daran tüfteln möchtest.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen\n\nEs geht darum, wie du zu einer **ehrlichen** Antwort kommst: eine Frage stellen, das Vorgehen planen, Material auswerten und sagen, was offen bleibt.\n\n**Ein Einstieg:** Nele, Can und Mateo sehen, dass am Schulkiosk kaum jemand Obst kauft. Sie fragen sich: „Ist gesundes Essen zu teuer?“\n\nSo lässt sich das noch schlecht untersuchen. **Wie würdest du die Frage enger stellen, und welches Material würdest du dafür sammeln?**\n\nEine erste Idee reicht. Du kannst auch zuerst eine Erklärung mit Beispiel bekommen. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde enger fragen: „Kaufen Schülerinnen und Schüler an unserem Schulkiosk weniger Obst, weil es ihnen im Vergleich zu anderen Snacks zu teuer ist?“ Dafür würde ich die Preise am Kiosk vergleichen, eine Woche lang die Verkäufe zählen und eine kurze Umfrage machen, warum jemand Obst kauft oder nicht (z. B. Preis, Geschmack, Angebot).",
+   "coach": [
+    "Das ist deutlich enger: Du nennst den Ort, die Personen und den vermuteten Grund. Gut ist auch, dass du **Verhalten** (Verkäufe zählen) und **Aussagen** (Umfrage) kombinierst. Die Umfrage kann außerdem andere Gründe als den Preis sichtbar machen.\n\nSchärfen kannst du noch das „weniger“: weniger als was?\n\nJetzt stell dir vor, deine Zählwoche ist vorbei: Der Kiosk hat **15 Äpfel für je 1 €** und **80 Schokoriegel für je 0,80 €** verkauft.\n\n1. **Weißt du damit, dass der Preis der Grund ist?** Begründe kurz.\n2. **Was würdest du an deinem Vorgehen ändern oder ergänzen, um die Wirkung des Preises besser zu prüfen?** Schreib dafür einen kleinen Plan: Welche Schritte gibt es, in welcher Reihenfolge, und welcher muss auf einen anderen warten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nein, damit weiß ich das noch nicht.** Es werden zwar viel mehr Schokoriegel verkauft (80 gegenüber 15 Äpfeln, also gut 5-mal so viele), und der Apfel ist 0,20 € bzw. 25 % teurer (0,20 : 0,80). Das kann aber auch am Geschmack liegen, daran, dass ein Riegel satter macht, dass Leute Obst von zu Hause mitbringen oder dass die Äpfel schlecht sichtbar sind. Ich habe nur *einen* Preis beobachtet und weiß nicht, was bei einem anderen passieren würde.\n\nMit „weniger“ meine ich: weniger Äpfel als bei einem niedrigeren Preis.\n\n**2. Mein Plan:**\n1. Den Kioskbetreiber fragen, ob wir den Apfelpreis eine Woche lang senken dürfen. Ohne sein Okay geht Schritt 4 nicht.\n2. Vergleichswoche zum alten Preis (1 €) festhalten. Das ist die schon gezählte Woche.\n3. Eine kurze Umfrage vorbereiten und mit 3 Leuten testen, ob die Fragen verständlich sind.\n4. Testwoche: Äpfel für 0,60 € verkaufen und wieder zählen. Sonst soll möglichst alles gleich bleiben (gleiche Wochentage, gleicher Platz, gleiche Sorte, genug Vorrat, Riegel weiter 0,80 €). Das geht erst nach 1 und 2.\n5. Umfrage durchführen, auch mit Leuten, die nichts am Kiosk kaufen. Das geht nach 3, am besten erst nach der Testwoche, damit die Fragen nach dem Preis das Kaufverhalten nicht beeinflussen.\n6. Auswerten: Verkäufe beider Wochen und Antworten vergleichen. Das geht erst nach 4 und 5.\n\nSchritt 1 bis 3 kann man teilweise gleichzeitig machen.\n\nWenn dann deutlich mehr Äpfel verkauft werden, spricht das dafür, dass der Preis eine Rolle spielt. Ganz sicher wäre es aber nicht, weil eine Woche kurz ist und z. B. das Wetter oder die Neugier auf die Aktion auch mitwirken können.",
+   "coach": [
+    "**Ein starker Plan.** Deine Rechnungen stimmen, die Abhängigkeiten passen, und du hältst möglichst alles außer dem Preis gleich. Auch die Grenze hast du selbst benannt: Eine Woche beweist noch nicht sicher, dass es am Preis lag.\n\nJetzt fehlt noch die Auswertung. Angenommen, dein Projekt liefert dieses Material:\n\n| | Vergleichswoche | Testwoche |\n|---|---|---|\n| Preis pro Apfel | 1,00 € | 0,60 € |\n| verkaufte Äpfel | 15 | 24 |\n| verkaufte Riegel (0,80 €) | 80 | 74 |\n\n- **Notiz von Can:** In der Testwoche standen die Äpfel in einem neuen Korb direkt an der Kasse.\n- **Umfrage:** 40 Personen nennen ihren wichtigsten Grund, keinen Apfel am Kiosk zu kaufen: 9 „zu teuer“, 17 „Riegel schmeckt mir besser“, 14 „bringe Obst von zu Hause mit“.\n\n**Werte das Material aus:**\n1. Was hat sich verändert? Rechne dort, wo es hilft.\n2. Wie lässt sich das mit deinem Wissen aus der Wirtschaft erklären?\n3. Welche Antwort auf deine Projektfrage ist erlaubt, und was bleibt offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Was hat sich verändert?**\n- **Apfelpreis:** 1,00 € → 0,60 €, also −0,40 € bzw. −40 %.\n- **Äpfel:** 15 → 24, also +9 Stück bzw. +60 % (9 : 15).\n- **Riegel:** 80 → 74, also −6 Stück bzw. −7,5 % (6 : 80).\n- **Einnahmen Äpfel:** 15 · 1 € = 15 €, danach 24 · 0,60 € = 14,40 €. Das sind 0,60 € weniger, obwohl mehr Äpfel verkauft wurden.\n- **Umfrage:** „zu teuer“ 9 von 40 = 22,5 %, „Riegel schmeckt besser“ 17 von 40 = 42,5 %, „Obst von zu Hause“ 14 von 40 = 35 %. Zusammen sind das 100 %.\n\n**2. Wirtschaftliche Erklärung**\nDas passt zum Gesetz der Nachfrage: Sinkt der Preis, wird mehr nachgefragt. Äpfel und Riegel könnten auch Ersatzgüter sein. Wird der Apfel billiger, greifen manche lieber zum Apfel statt zum Riegel. Die 9 zusätzlichen Äpfel und die 6 fehlenden Riegel würden dazu passen, aber ich weiß nicht, ob das dieselben Leute waren.\n\n**3. Antwort und offene Fragen**\nErlaubt ist: „In der Testwoche wurden beim niedrigeren Preis mehr Äpfel verkauft. Der Preis spielt wahrscheinlich für einen Teil der Leute eine Rolle, er ist aber in der Umfrage nicht der häufigste Grund.“\n\nNicht erlaubt ist: „Die +60 % kommen allein vom Preis.“ Laut Cans Notiz standen die Äpfel nämlich in einem neuen Korb direkt an der Kasse. Es haben sich also zwei Dinge gleichzeitig geändert, und ich kann die Wirkungen nicht trennen. Außerdem ist offen, ob das Wetter oder die Neugier mitgewirkt haben, ob der Effekt länger anhält und ob die 40 Befragten für die ganze Schule stehen.\n\nUm das zu klären, würde ich eine weitere Woche testen: Der Korb bleibt an der Kasse, aber der Apfel kostet wieder 1 €. Bleiben die Verkäufe bei etwa 24, lag es eher am Platz. Fallen sie Richtung 15, eher am Preis.",
+   "coach": [
+    "**Das Lernziel ist geschafft und gespeichert.** 🎉\n\nDu hast selbst ein Projekt geplant, das Material ausgewertet und klar getrennt, was es zeigt und was nicht:\n\n- **Rechnungen:** Alles stimmt. Gut war dein Blick auf die Einnahmen: mehr Äpfel, aber 0,60 € weniger Geld.\n- **Erklärung:** Nachfrage und Ersatzgüter passen. Du hast auch richtig eingeschränkt, dass nicht feststeht, ob dieselben Leute gewechselt haben.\n- **Grenzen:** Du hast erkannt, dass sich mit Korb und Preis zwei Dinge gleichzeitig geändert haben. Dein Zusatztest (Korb bleibt, Preis wieder 1 €) ist eine sehr gute Idee, um beides zu trennen.\n\nAls Nächstes käme die Prüfung **„Was bewirkt das Reparaturcafé?“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, die Rückmeldung kommt danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Kiosk-Projekt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was bewirkt das Reparaturcafé?\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen **in einer Abgabe** ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Das Reparaturcafé**\n\nTarek, Lotte und Emil untersuchen das Reparaturcafé in Modellstadt. Dort reparieren Helferinnen und Helfer an einem Samstag im Monat kaputte Dinge. Jeder Gast bringt genau $1$ Gegenstand mit. Seit Juni gibt es einen Annahmetisch: Eine Person empfängt dort die Gäste und schreibt auf, was kaputt ist. Vorher haben die Reparierenden das selbst gemacht.\n\n**Liste des Cafés**\n\n„Repariert“ heißt: Der Gegenstand funktionierte am Ende des Tages wieder.\n\n| | März: gebracht | März: repariert | November: gebracht | November: repariert |\n|---|---|---|---|---|\n| Fahrräder | $10$ | $8$ | $30$ | $24$ |\n| Elektrogeräte | $30$ | $12$ | $10$ | $4$ |\n| zusammen | $40$ | $20$ | $40$ | $28$ |\n\n**Umfrage der Gruppe**\n\nIm November hat die Gruppe $25$ der $40$ Gäste im Café gefragt: „Was hätten Sie ohne das Café mit Ihrem Gegenstand gemacht?“\n\n| Antwort | Zahl der Gäste |\n|---|---|\n| weggeworfen | $15$ |\n| in eine Werkstatt gebracht | $6$ |\n| kaputt behalten | $4$ |\n\nDie Gruppe hat nicht aufgeschrieben, ob die Gegenstände der Befragten am Ende repariert waren.\n\n---\n\n**Aufgaben**\n\n**A.** Die Gruppe will danach ein zweites Projekt machen. Ihre erste Idee ist die Frage: „Ist Reparieren besser als Neukaufen?“ Dafür hat sie $10$ Schultage Zeit. Grenze diese Frage so ein, dass die drei sie in dieser Zeit untersuchen können. Stelle dann einen Plan mit vier Schritten auf. Gib zu jedem Schritt an, was getan wird, wer zuständig ist und an welchen Tagen. Begründe, warum das geplante Material zu deiner Frage passt. Nenne außerdem einen Schritt, der auf einen anderen warten muss, und sage, warum.\n\n**B.** Lotte sagt: „Im November wurde ein größerer Anteil der Dinge repariert als im März. Der Grund dafür ist der Annahmetisch.“ Berechne für jeden der beiden Monate, wie viel Prozent aller gebrachten Dinge repariert wurden. Beurteile dann, ob die Liste Lottes zweiten Satz stützt. Nutze dafür auch die Zeilen für Fahrräder und Elektrogeräte.\n\n**C.** Emil möchte in den Bericht schreiben: „Mit dem Annahmetisch wenden die Reparierenden im Durchschnitt weniger eigene Arbeitszeit je Fahrrad auf. Gemeint ist ihre Zeit für Annahme, Notizen und Reparatur zusammen.“ Dafür hat die Gruppe noch kein Material. Erkläre in zwei Schritten mit deinem Wissen über Arbeitsteilung, warum Emils Vermutung stimmen könnte. Schließe dann von der Vermutung auf das Material: Welche Zeiten muss die Gruppe je Fahrrad erfassen? Welche beiden Durchschnittswerte muss sie vergleichen? Nenne außerdem eine Bedingung, die in beiden Fällen gleich sein muss.\n\n**D.** Die Gruppe fragt: „Hat das Reparaturcafé im November Dinge vor dem Müll bewahrt?“ Berechne, wie viel Prozent der Befragten ihren Gegenstand weggeworfen hätten. Schreibe dann die Antwort für den Bericht. Sage darin, welche Antwort Liste und Umfrage zusammen zulassen. Nenne auch zwei Punkte, die offen bleiben, und begründe jeden mit dem Material."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zweites Projekt**\n\n**Eingegrenzte Frage:** „Ist bei einem gesprungenen Handydisplay für Jugendliche an unserer Schule die Reparatur günstiger als ein vergleichbares neues Handy, und wofür würden sie sich entscheiden?“ „Besser“ heißt hier vor allem günstiger. Die Umwelt untersuchen wir nicht.\n\n| Schritt | Was wird getan? | Wer? | Tage |\n|---|---|---|---|\n| 1 | 3 häufige Handymodelle festlegen und eine kurze Umfrage vorbereiten und testen | Tarek | 1–2 |\n| 2 | Für diese Modelle Preise für die Displayreparatur und für ein vergleichbares neues Gerät sammeln | Lotte | 3–5 |\n| 3 | Jugendliche befragen: „Reparieren oder neu kaufen, und warum?“, mit den Preisen aus Schritt 2 | Emil und Tarek | 6–7 |\n| 4 | Preise und Antworten auswerten, Bericht mit Grenzen schreiben | alle drei | 8–10 |\n\n**Warum passt das Material?** Die Preise zeigen, was günstiger ist. Die Umfrage zeigt, wie sich die Jugendlichen nach eigener Aussage entscheiden würden und welche Gründe außer dem Preis zählen.\n\n**Abhängigkeit:** Schritt 3 muss auf Schritt 2 warten, weil wir in der Umfrage die echten Preise nennen wollen.\n\n**B. Lottes Aussage**\n\n- März: 20 : 40 = **50 %**\n- November: 28 : 40 = **70 %**\n\nDer erste Satz stimmt (+20 Prozentpunkte).\n\n- Fahrräder: März 8 : 10 = 80 %, November 24 : 30 = 80 %\n- Elektrogeräte: März 12 : 30 = 40 %, November 4 : 10 = 40 %\n\nDie Liste stützt den zweiten Satz **nicht**. Bei beiden Arten ist der Anteil gleich geblieben. Der Gesamtanteil ist nur gestiegen, weil im November viel mehr Fahrräder gebracht wurden (30 statt 10), die öfter repariert werden können.\n\nProbe: Mit den März-Anteilen ergäbe der November-Mix 30 · 0,8 + 10 · 0,4 = 28. Das passt genau.\n\n**C. Emils Vermutung**\n\n1. Durch den Annahmetisch wird die Arbeit geteilt: Eine Person übernimmt Annahme und Notizen. Die Reparierenden müssen das nicht mehr selbst tun und werden seltener unterbrochen.\n2. Die Annahmeperson spezialisiert sich und bekommt Übung. Wenn sie den Fehler klar notiert, können die Reparierenden schneller mit der Reparatur anfangen und müssen weniger suchen.\n\nDas muss aber nicht so sein: Bei schlechten Notizen müssten sie nachfragen.\n\n**Material:** Je Fahrrad die eigene Zeit der Reparierenden für Annahme, Notizen (auch Lesen und Nachfragen) und Reparatur erfassen, einmal mit und einmal ohne Annahmetisch. Für die Zeit ohne Tisch gibt es noch keine Daten, man müsste also z. B. an einem Termin ohne Tisch arbeiten.\n\n**Vergleich:** durchschnittliche Gesamtzeit der Reparierenden je Fahrrad **ohne** Tisch gegen **mit** Tisch.\n\n**Gleiche Bedingung:** die gleiche Art von Schäden (z. B. nur platte Reifen), sonst liegt der Unterschied vielleicht an der Schwierigkeit.\n\n**D. Vor dem Müll bewahrt?**\n\n15 : 25 = **60 %** der Befragten hätten ihren Gegenstand weggeworfen.\n\n**Antwort für den Bericht:** „Ja, im November hat das Café sehr wahrscheinlich Dinge vor dem Müll bewahrt. 28 von 40 Gegenständen wurden repariert, also wurden nur 12 nicht repariert. 15 Befragte hätten ihren Gegenstand weggeworfen. Selbst wenn alle 12 nicht reparierten zu diesen 15 gehören, wurden mindestens 3 davon repariert. Das gilt, wenn die Antworten zutreffen. Wie viele es insgesamt waren, wissen wir nicht.“\n\n**Offen bleibt:**\n- **Die genaue Zahl:** Nur 25 von 40 Gästen wurden gefragt, und bei ihnen wurde nicht notiert, ob ihr Gegenstand repariert wurde. Man darf also nicht einfach 60 % von 28 rechnen und das als sicher ausgeben.\n- **Ob die Dinge dauerhaft nicht im Müll landen:** „Repariert“ heißt laut Liste nur, dass der Gegenstand am Ende des Tages funktionierte. Er kann kurz darauf wieder kaputtgehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zweites Projekt | 3 / 3 | Enge, prüfbare Frage mit klarem Maßstab (günstiger). Vier Schritte mit Zuständigen und Tagen, passendes Material und eine begründete Abhängigkeit. |\n| **B** Lottes Aussage | 3 / 3 | 50 % und 70 % stimmen. Du zeigst, dass die Anteile je Gerätearten gleich blieben und sich nur die Mischung geändert hat. Deine Probe mit den März-Anteilen ist ein sehr guter Zusatz. |\n| **C** Emils Vermutung | 3 / 3 | Arbeitsteilung erklärt, alle eigenen Zeiten erfasst, Vergleich mit und ohne Tisch und eine passende gleiche Bedingung. |\n| **D** Vor dem Müll bewahrt? | 3 / 3 | 60 % stimmt. Du verbindest Liste und Umfrage, findest die Mindestzahl 3 und begründest zwei offene Punkte. |\n\n**Ein Hinweis zu D, ohne Punktabzug:** „Ja, sehr wahrscheinlich“ ist etwas zu sicher. Die mindestens 3 Gegenstände funktionierten am Abend wieder. Ob die Gäste sie behalten haben und sie ohne das Café wirklich weggeworfen hätten, zeigt das Material nicht. Vorsichtiger wäre: „Die Angaben sprechen dafür, dass das Café manche Dinge vor dem Müll bewahrt haben **könnte**.“\n\n**Zum Vergleich mit der Musterlösung:** Sie fragt in A nur nach den Preisen (Reparatur gegen Neukauf desselben Modells). Du hast zusätzlich nach der Entscheidung der Jugendlichen gefragt. Das geht auch, braucht aber mehr Material. In B bis D kommt sie auf dieselben Ergebnisse wie du.\n\nAls Nächstes käme **„Abschluss 3: Eine Maschine für die Großküche“** (15 Punkte, etwa 45 Minuten, mit Taschenrechner).\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zum Reparaturcafé?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "expectedStateVersion": 67,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 19.3
+   }
+  }
+ ]
+}

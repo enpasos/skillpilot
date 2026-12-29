@@ -1,0 +1,695 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ecf4928f-4f54-53a4-97c1-e6531cdc7d5e",
+ "label": "goods-that-benefit-everyone",
+ "title": "Güter, die allen nützen",
+ "taskId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+ "contentSha256": "sha256:c872bed93d1feedf6bb5b5e8ce4579c7f460fd0c47c84f86e945163d98b39704",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 66,
+   "firstGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "chosenBy": "backend",
+   "startedInTurn": 65
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+     "completed": true,
+     "turn": 71,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 12,
+   "stoppedAtGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 13,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2ef113911adfed6f75e2533cfc4c4b80310b341baa967da0f6844e7671e9d175",
+    "rubricRevision": "sha256:b1825ac3dec1e4e6e975bc7dc420e4f1c61d9439bb7fda976ea17771550d1356",
+    "fingerprint": "sha256:23c33114b660154f224fc49f7aa593d741a46f87cd9e52de6eac11e6bd1951df",
+    "passedAt": "2026-12-28T21:50:29.794387Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2ef113911adfed6f75e2533cfc4c4b80310b341baa967da0f6844e7671e9d175",
+    "rubricRevision": "sha256:b1825ac3dec1e4e6e975bc7dc420e4f1c61d9439bb7fda976ea17771550d1356",
+    "fingerprint": "sha256:23c33114b660154f224fc49f7aa593d741a46f87cd9e52de6eac11e6bd1951df",
+    "passedAt": "2026-12-28T21:50:29.794387Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "toTitle": "Die Übernutzung von Allmendegütern erklären",
+   "to": {
+    "block": "when-anyone-can-use-a-resource",
+    "unitId": "f2574cfd-a947-5cf6-bec8-c4beef7de4b9"
+   },
+   "turn": 73,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 65,
+   "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 73,
+   "goalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 12,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:48:41.316Z",
+   "endedAt": "2026-12-28T21:49:08.692Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 13,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:49:09.283Z",
+   "endedAt": "2026-12-28T21:50:36.624Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "df17fd21-e9b7-598f-970e-8f541d059694": "Finanzierungsprobleme öffentlicher Güter erklären",
+  "a73ac1d9-cf85-5d40-8e6a-771a0fb83507": "Licht am Weg und ein Filmraum: Siedlung Lindenhang",
+  "f6fe2616-0bc9-5887-8d20-45e06b74d0f6": "Die Übernutzung von Allmendegütern erklären",
+  "7eb4344c-63f8-5398-9237-4240835e296e": "Leder, Honig und die Nachbarn",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.4397,
+  "learnerUsd": 0.0978,
+  "totalUsd": 0.5375
+ },
+ "startedAt": "2026-12-28T21:48:41.316Z",
+ "finishedAt": "2026-12-28T21:50:36.624Z",
+ "transcript": [
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die fünf Folgen**\n\n1. **Externe Kosten (7 €):** Die Fischzuchten sind am Ledergeschäft nicht beteiligt, verlieren Geld und bekommen keinen Ersatz.\n2. **Externe Kosten (5 €):** Das Flussbad ist unbeteiligt und bleibt auf den Reinigungskosten sitzen.\n3. **Kein externer Effekt:** Die Beschäftigten sind am Geschäft beteiligt, und der Zuschlag gleicht die Belastung ganz aus. Die 4 € stecken schon in den Kosten der Gerbereien.\n4. **Externer Nutzen:** Die Obstbauern ernten mehr und zahlen Yara nichts dafür.\n5. **Kein externer Effekt:** Die Familien sind Käufer und bezahlen den Marktpreis für ihren Nutzen.\n\nExterne Kosten je Haut: 7 € + 5 € = **12 €**\n\n**B. Yaras Bienenvölker**\n\nYara allein vergleicht 150 € Einnahmen mit ihren Kosten. Volk 3 lohnt sich (150 > 140), Volk 4 nicht (150 < 160). Sie hält also **3 Völker**.\n\nZusammen zählen Einnahmen plus Vorteil der Obstbauern:\n\n| Volk | Nutzen zusammen | Kosten | lohnt sich? |\n|---|---|---|---|\n| 1 | 240 | 100 | ja |\n| 2 | 230 | 120 | ja |\n| 3 | 210 | 140 | ja |\n| 4 | 200 | 160 | ja |\n| 5 | 190 | 180 | ja |\n| 6 | 170 | 200 | nein |\n\nAm besten sind **5 Völker**. Die Zahlen sind verschieden, weil Yara den Vorteil der Obstbauern nicht mitrechnet.\n\nGeld braucht sie nur für die Völker 4 und 5:\n- **Volk 4:** mehr als 10 € (160 − 150) und höchstens 50 € (so viel ist es den Obstbauern wert).\n- **Volk 5:** mehr als 30 € (180 − 150) und höchstens 40 €.\n\nZum Beispiel je 35 € für Volk 4 und Volk 5. Ein sechstes Volk hält sie dann nicht (150 + 35 = 185 < 200).\n\n**C. Die Maßnahme der Regierung**\n\nDie Kunden zahlen 52 €, die Gerbereien behalten 46 €. Das ist eine **Mengensteuer von 6 € je Haut**. Das passt zur Tabelle: Bei 360 Häuten ist die Zahlungsbereitschaft 52 € und die Kosten sind 46 €.\n\nDie Menge von 360 ist **zu groß**. Die 360. Haut kostet alle zusammen 46 + 12 = 58 €, ist den Kunden aber nur 52 € wert, also 6 € Verlust. Die Steuer ist nur halb so hoch wie der Schaden.\n\nBeste Menge: Zahlungsbereitschaft = Kosten + 12 €. Bei 320 Häuten gilt 54 = 42 + 12. Die beste Menge ist also **320 Häute**.\n\n**D. Der feste Betrag**\n\nOhne Maßnahme werden 400 Häute verkauft (50 € = 50 €). Der Schaden ist 400 · 12 = 4 800 € pro Woche.\n\n**Die Behauptung ist falsch.** Der feste Betrag ist gleich hoch, egal ob eine Gerberei eine Haut mehr oder weniger verarbeitet. Die Kosten der zusätzlichen Haut ändern sich also nicht. Da alle weiterarbeiten, bleibt die Menge bei 400 Häuten und der Preis bei 50 €. Der Schaden bleibt bei 4 800 €. Der Staat bekommt zwar so viel Geld, aber die 400. Haut kostet alle zusammen weiterhin 62 € und ist nur 50 € wert. Ob Fischzuchten und Bad etwas von dem Geld bekommen, steht auch nicht im Vorschlag.\n\n**Änderung:** Die Gerbereien zahlen **12 € je verarbeiteter Haut** statt eines festen Betrags. Dann kostet jede weitere Haut die Gerberei 12 € mehr, genau so viel wie ihr Schaden. Produziert wird nur noch, wenn die Zahlungsbereitschaft Kosten und Schaden deckt. Die Menge sinkt auf **320 Häute**, die Kunden zahlen 54 € und den Gerbereien bleiben 42 €.\n\nKontrolle: Der Schaden ist dann 320 · 12 = 3 840 €, genauso viel wie die Einnahmen des Staates. Ein Rest an Schaden bleibt, weil sich diese 320 Häute trotz Schaden lohnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Leder, Honig und die Nachbarn“ hast du damit gemeistert, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Folgen zuordnen | 3/3 | Alle fünf richtig begründet, externe Kosten 12 € je Haut. |\n| **B** Bienenvölker | 3/3 | 3 Völker allein, 5 zusammen, mit richtiger Erklärung und passender Zahlung. |\n| **C** Maßnahme erschließen | 3/3 | Abgabe von 6 € erkannt, Menge noch zu groß, beste Menge 320 Häute. |\n| **D** Fester Betrag | 3/3 | Behauptung widerlegt, Menge bleibt bei 400, sinnvoll auf 12 € je Haut geändert. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort steht eine einheitliche Förderung je Volk (zum Beispiel 40 €, möglich ist mehr als 30 € bis höchstens 50 €). Deine Zahlung nur für die Völker 4 und 5 passt genauso, denn die Frage war, für welche Völker Yara Geld bekommen könnte.\n- **D:** Auch eine Abgabe, die mit der Menge des schädlichen Abwassers steigt, wäre richtig. Sie hätte einen Vorteil: Gerbereien könnten dann auch durch saubereres Wasser sparen, nicht nur durch weniger Häute.\n\nAls nächstes Lernziel folgt **„Finanzierungsprobleme öffentlicher Güter erklären“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Finanzierungsprobleme öffentlicher Güter erklären\n\nWir sind beim Abschnitt „Güter, die allen nützen“: Warum fehlt manchmal das Geld für etwas, von dem alle etwas haben?\n\n**Ein Beispiel mit erfundenen Zahlen:** Ein Dorf am Fluss hat 100 Haushalte und braucht einen Deich.\n\n- Jeder Haushalt soll 300 Euro spenden.\n- Jede Spende macht den ganzen Deich einen Zentimeter höher.\n- Jeder Zentimeter ist jedem Haushalt 5 Euro wert.\n- Der Deich schützt auch die Häuser der Haushalte, die nichts gespendet haben.\n\n**Was meinst du: Kommt das Geld zusammen?** Versetz dich in Familie Brandt, der es nur um ihren eigenen Vorteil geht: Würde sie spenden, und warum?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das Geld kommt nicht zusammen: Familie Brandt zahlt 300 Euro, hat durch ihren einen Zentimeter aber nur 5 Euro Nutzen, also 295 Euro Verlust, und von den Spenden der anderen wird sie auch ohne eigenen Beitrag geschützt. Obwohl sich der Deich für alle zusammen lohnen würde (eine Spende bringt 100 × 5 = 500 Euro Nutzen bei 300 Euro Kosten), würde sie deshalb nicht spenden.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du vergleichst, was die Spende der Familie selbst bringt (5 Euro), mit dem, was sie allen bringt (500 Euro). Und du siehst den Knackpunkt: Die Brandts werden auch ohne Beitrag geschützt. Wer so ein Gut nutzt, ohne mitzuzahlen, heißt **Trittbrettfahrer**.\n\nJetzt ein neuer Fall, wieder mit erfundenen Zahlen:\n\n**Die Sirene im Tal**\n\nIn einem Tal leben 80 Haushalte. Eine Sirene warnt vor Hochwasser. Man hört sie in jedem Haus. Ihre Wartung wird aus Spenden bezahlt. Eine Spende beträgt 40 Euro und macht die Sirene ein Stück zuverlässiger. Dieses Stück ist jedem der 80 Haushalte 1 Euro wert. Mit 80 Spenden ist die Wartung vollständig. Im letzten Jahr gab es nur 25 Spenden.\n\nDie Gemeinde betreibt auch ein Hallenbad. Der Eintritt kostet 4 Euro. Bis zu 120 Gäste können baden, ohne einander zu stören.\n\n**a)** Prüfe für die Sirene und für das Hallenbad, ob Rivalität besteht und ob man jemanden ausschließen kann. Nenne jeweils die Güterart. Beurteile dann den Satz: „Das Hallenbad gehört der Gemeinde, also ist es ein öffentliches Gut.“\n\n**b)** Jemand sagt: „Jede Spende bringt allen zusammen mehr, als sie kostet. Also kommt das Geld von allein zusammen.“ Finde den Denkfehler. Erkläre dabei, warum hier eine Unterversorgung vorliegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Sirene im Tal können wir beim nächsten Mal angehen. Wenn die Sitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzierungsprobleme öffentlicher Güter erklären**\n\nEs geht darum, warum etwas, das allen nützt, trotzdem oft nicht zustande kommt, wenn jeder freiwillig zahlen soll.\n\n**Ein Beispiel** (alle Zahlen sind erfunden):\n\nEin Dorf am Fluss hat 100 Haushalte und braucht einen Deich.\n- Jeder Haushalt soll **300 Euro** spenden.\n- Jede einzelne Spende macht den ganzen Deich **1 cm höher**.\n- Jeder Zentimeter ist jedem Haushalt **5 Euro** wert.\n\n**Was meinst du: Kommt das Geld zusammen?** Überlege aus Sicht der Familie Brandt, der es nur um ihren eigenen Vorteil geht: Würde sie spenden? Und warum oder warum nicht?\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Familie Brandt würde nicht spenden: Sie zahlt 300 Euro, ihr eigener Nutzen ist aber nur 1 cm mal 5 Euro, also 5 Euro. Außerdem profitiert sie auch dann vom Deich, wenn nur die anderen zahlen, obwohl es für das Dorf zusammen gut wäre (100 · 5 Euro = 500 Euro Nutzen pro Spende von 300 Euro).",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast zwei Rechnungen sauber getrennt:\n- **Für Brandts selbst:** 300 Euro Kosten, nur 5 Euro Nutzen aus der eigenen Spende.\n- **Für das Dorf:** 500 Euro Nutzen bei 300 Euro Kosten.\n\nJetzt noch die Fachbegriffe dazu:\n- **Nicht-Ausschließbarkeit:** Der Deich schützt auch die, die nichts zahlen. Wer das ausnutzt, ist ein **Trittbrettfahrer**. Diesen Punkt hast du schon beschrieben.\n- **Nicht-Rivalität:** Schützt der Deich das Haus der Brandts, ist der Nachbar deshalb nicht schlechter geschützt.\n- Ein Gut mit beiden Eigenschaften ist ein **öffentliches Gut**.\n\nProbier es nun selbst an einem neuen Fall. Alle Zahlen sind wieder erfunden.\n\n### Die Sirene im Tal\n\nIn einem Tal leben 80 Haushalte. Eine Sirene warnt vor Hochwasser. Man hört sie in jedem Haus. Ihre Wartung wird aus Spenden bezahlt. Eine Spende beträgt 40 Euro und macht die Sirene ein Stück zuverlässiger. Dieses Stück ist jedem der 80 Haushalte 1 Euro wert. Mit 80 Spenden ist die Wartung vollständig. Im letzten Jahr gab es nur 25 Spenden.\n\nDie Gemeinde betreibt auch ein Hallenbad. Der Eintritt kostet 4 Euro. Bis zu 120 Gäste können baden, ohne einander zu stören.\n\n**a)** Prüfe für die Sirene und für das Hallenbad, ob Rivalität besteht und ob man jemanden ausschließen kann. Nenne jeweils die Güterart. Beurteile dann den Satz: „Das Hallenbad gehört der Gemeinde, also ist es ein öffentliches Gut.“\n\n**b)** Haushalt Voss hat noch nie gespendet. Berechne, wie viel eine Spende ihm selbst bringt und wie viel sie allen Haushalten zusammen bringt. Erkläre, warum er im Modell nichts gibt, wenn für ihn nur der eigene Vorteil zählt.\n\n**c)** Jemand sagt: „Jede Spende bringt allen zusammen mehr, als sie kostet. Also kommt das Geld von allein zusammen.“ Finde den Denkfehler. Erkläre dabei, warum hier eine Unterversorgung vorliegt.\n\n**d)** Jetzt rückwärts: Im Nachbartal gibt es die gleiche Sirene, ebenso viele Haushalte und die gleichen Werte. Die Menschen dort rechnen genau wie Haushalt Voss. Trotzdem zahlt jeder Haushalt jedes Jahr 40 Euro. Erschließe, welche Regel dort gelten könnte. Berechne den Vorteil je Haushalt und nenne einen Nachteil der Regel.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Güterarten**\n- **Sirene:** Es gibt keine Rivalität, denn wenn ein Haus sie hört, hören die anderen sie nicht schlechter. Ausschließen kann man niemanden, weil man sie in jedem Haus hört. Sie ist also ein **öffentliches Gut**.\n- **Hallenbad:** Bis 120 Gäste gibt es keine Rivalität. Man kann aber durch den Eintritt von 4 Euro Leute ausschließen. Das ist ein **Klubgut**. Bei mehr als 120 Gästen würde Rivalität entstehen.\n- **Der Satz ist falsch.** Wem etwas gehört, entscheidet nicht über die Güterart. Es kommt auf Rivalität und Ausschließbarkeit an, und beim Hallenbad kann man ausschließen.\n\n**b) Haushalt Voss**\n- Für ihn selbst: 1 € Nutzen − 40 € Kosten = **−39 €**\n- Für alle zusammen: 80 · 1 € = 80 € Nutzen, 80 € − 40 € = **+40 €**\n\nEr gibt nichts, weil er 40 € zahlt und nur 1 € zurückbekommt. Die Sirene hört er trotzdem, wenn andere spenden. Er ist dann Trittbrettfahrer.\n\n**c) Denkfehler**\nDer Satz verwechselt den Vorteil für alle mit dem Vorteil für den Einzelnen. Gespendet wird aber von einzelnen Haushalten, und für jeden gilt 1 € < 40 €.\n\nUnterversorgung liegt vor, weil sich alle 80 Spenden für die Gemeinschaft lohnen (je 80 € Nutzen bei 40 € Kosten), es aber nur 25 gab. Es fehlen 55 Spenden, und damit entgehen dem Tal 55 · 40 € = 2.200 €.\n\nDass überhaupt 25 spenden, passt nicht ganz zum reinen Eigennutz-Modell. Vielleicht haben sie noch andere Motive, z. B. Verantwortungsgefühl.\n\n**d) Nachbartal**\nDort gilt vermutlich eine **Pflichtabgabe**: Jeder Haushalt muss 40 € im Jahr zahlen.\n- Nutzen je Haushalt: 80 Spenden · 1 € = 80 €\n- Vorteil: 80 € − 40 € = **40 € je Haushalt**, verglichen damit, dass niemand zahlt\n- Probe: 80 Haushalte · 40 € = 3.200 € Vorteil insgesamt, das sind 80 Spenden · 40 € Überschuss.\n\nEin Nachteil ist der Zwang: Auch wem die Sirene weniger wert ist, etwa weil das Haus hoch am Hang liegt, muss genauso viel zahlen. Im Beispiel sind die Werte zwar gleich, in Wirklichkeit aber oft nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Finanzierungsprobleme öffentlicher Güter erklären“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast beide Güter sauber nach Rivalität und Ausschluss bestimmt, nicht nach dem Eigentümer.\n- **b)** Beide Rechnungen stimmen (−39 € für Voss, +40 € für alle), und das Trittbrettfahren ist klar erklärt.\n- **c)** Du hast den Denkfehler getroffen: Der Vorteil für alle entscheidet nicht, was der einzelne Haushalt tut. Auch die 2.200 € entgangener Vorteil stimmen.\n- **d)** Pflichtabgabe, 40 € Vorteil je Haushalt und der Zwang als Nachteil passen.\n\nStark ist auch dein Hinweis zu den 25 Spendern. Das Modell zeigt eine **Gefahr**, keine sichere Vorhersage: Verantwortungsgefühl oder Fairness lässt es weg.\n\nAls Nächstes steht die Prüfungsaufgabe **„Licht am Weg und ein Filmraum: Siedlung Lindenhang“** an. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal alles zusammen ab. Sie bringt bis zu 12 Punkte.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Deich oder zur Sirene bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Licht am Weg und ein Filmraum: Siedlung Lindenhang**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n### Material: Licht am Weg\n\nIn der Siedlung Lindenhang wohnen 60 Haushalte. Ein Weg führt von der Bushaltestelle zu den Häusern. Er ist von allen Seiten offen. Bei gleicher Lampenzahl ist der Weg für jede Person gleich hell, ob 5 oder 50 Menschen unterwegs sind. Am Weg stehen 4 Lampen. Jede Lampe kostet im Betrieb 600 Euro im Jahr. Sie leuchtet nur, wenn dieser Betrag vollständig bezahlt ist. Die Lampen werden der Reihe nach eingeschaltet.\n\nDie Tabelle zeigt, wie viel jede Lampe einem einzelnen Haushalt im Jahr wert ist. Die Werte sind für alle Haushalte gleich. Leuchten mehrere Lampen, werden ihre Werte addiert.\n\n| Lampe | Wert für einen Haushalt im Jahr |\n|---|---|\n| erste | 24 Euro |\n| zweite | 20 Euro |\n| dritte | 15 Euro |\n| vierte | 8 Euro |\n\nIm letzten Jahr ließ der Siedlungsverein jedem Haushalt die Wahl, für die Beleuchtung genau 30 Euro zu spenden oder nichts zu geben. Hätten alle gespendet, hätte das Geld genau für 3 Lampen gereicht. Es spendeten aber nur 20 Haushalte je 30 Euro. Die übrigen gaben nichts. So leuchtete nur die erste Lampe.\n\n### Material: Filmraum\n\nDer Verein betreibt auch einen Filmraum mit 25 Sitzplätzen. Hinein kommt nur, wer eine Jahreskarte hat. Sie kostet 30 Euro je Haushalt. Bisher kamen höchstens 20 Menschen zu einer Vorstellung. 54 Haushalte haben eine Karte gekauft. Jedem von ihnen ist sie 40 Euro im Jahr wert. Die übrigen 6 Haushalte schauen keine Filme. Die Einnahmen decken die Kosten.\n\n---\n\n### Aufgaben\n\n**A.** Prüfe für das Licht am Weg die beiden Eigenschaften, an denen man ein öffentliches Gut erkennt. Nenne jede Eigenschaft mit ihrem Fachbegriff und begründe dein Ergebnis jeweils mit einer Angabe aus dem Material. Der Verein überlegt nun, am Weg einen Automaten aufzustellen, an dem man eine Lichtkarte kaufen kann. Sonst bleibt am Weg alles, wie es ist. Gib an, ob das Licht dadurch zum Clubgut wird, und begründe deine Antwort.\n\n**B.** Nimm für diesen Teil an, dass für jeden Haushalt nur der eigene Vorteil zählt. Der Vorteil ist der Wert des Lichts für diesen Haushalt minus seine Spende. Berechne den Vorteil im letzten Jahr für einen Haushalt, der gespendet hat, und für einen Haushalt, der nichts gegeben hat. Erkläre dann, warum Trittbrettfahren bei der Wahl zwischen diesen beiden Möglichkeiten naheliegt. Gehe dabei auch auf diesen Fall ein: Genau 19 andere Haushalte haben schon gespendet, und erst die nächste Spende bringt die erste Lampe zum Leuchten.\n\n**C.** Für den Filmraum zahlen fast alle Haushalte, für das Licht nur wenige. Eine Bewohnerin vermutet: „Der Filmraum ist den Leuten eben mehr wert.“ Prüfe die Vermutung für einen Haushalt mit Jahreskarte. Vergleiche den Wert der Karte zuerst mit dem Wert des Lichts im letzten Jahr und dann mit dem Wert der ersten 3 Lampen zusammen. Gib jeweils an, ob die Vermutung stimmt. Nimm danach wieder an, dass nur der eigene Vorteil zählt. Erschließe, welche Eigenschaft der beiden Güter erklären kann, dass ein Haushalt die Karte kauft, für das Licht aber nichts gibt. Erkläre, was diese Eigenschaft an seiner Entscheidung ändert.\n\n**D.** Ein Nachbar sagt: „Die meisten haben nichts gegeben. Also ist ihnen mehr Licht das Geld nicht wert. Genau 1 Lampe lohnt sich für alle zusammen.“ Vergleiche für die zweite, die dritte und die vierte Lampe jeweils den Wert für alle Haushalte zusammen mit den Kosten. Beurteile damit die Aussage des Nachbarn und gehe auch darauf ein, was die fehlenden Spenden über den Wert des Lichts aussagen. Der Verein schlägt nun vor, dass jeder Haushalt 30 Euro im Jahr zahlen muss und davon die ersten 3 Lampen leuchten. Nimm an, dass er das beschließen darf. Entscheide, ob du den Vorschlag befürwortest. Nenne dafür einen Grund, der sich auf Zahlen aus dem Material stützt, und einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Licht am Weg**\n- **Nicht-Rivalität:** Ja. Der Weg ist bei gleicher Lampenzahl für jede Person gleich hell, ob 5 oder 50 Menschen unterwegs sind.\n- **Nicht-Ausschließbarkeit:** Ja. Der Weg ist von allen Seiten offen, also kann man niemanden vom Licht fernhalten.\n- Damit ist das Licht ein **öffentliches Gut**.\n- **Lichtkarte:** Dadurch wird es **kein Clubgut**. Wer keine Karte kauft, kann trotzdem den Weg benutzen und hat das Licht. Ein Automat allein schließt niemanden aus.\n\n**B. Vorteil im letzten Jahr** (nur Lampe 1, Wert 24 €)\n- Mit Spende: 24 € − 30 € = **−6 €**\n- Ohne Spende: 24 € − 0 € = **24 €**\n\nWer nichts gibt, steht um 30 € besser da und hat dasselbe Licht. Deshalb liegt Trittbrettfahren nahe.\n\n**Fall mit 19 anderen Spenden:** Es sind 19 · 30 € = 570 € da, es fehlen genau 30 €.\n- Ich spende: Lampe 1 leuchtet, 24 € − 30 € = −6 €\n- Ich spende nicht: Lampe 1 bleibt aus, 0 € − 0 € = 0 €\n\nSelbst wenn es auf meine Spende ankommt, ist Nichtgeben besser (0 € > −6 €), weil mir die Lampe allein weniger wert ist als die 30 €.\n\n**C. Vermutung zum Filmraum**\n- Gegen das Licht im letzten Jahr: 40 € > 24 €. Hier **stimmt** die Vermutung.\n- Gegen die ersten 3 Lampen: 24 + 20 + 15 = 59 €, und 40 € < 59 €. Hier **stimmt sie nicht**.\n\nDie erklärende Eigenschaft ist die **Ausschließbarkeit**. Beim Filmraum kommt man ohne Karte nicht hinein: Mit Karte ist der Vorteil 40 € − 30 € = 10 €, ohne Karte 0 €. Also lohnt sich der Kauf. Beim Licht bekommt man auch ohne Zahlung alles, was die anderen finanzieren. Die eigenen 30 € entscheiden nicht darüber, ob man das Licht nutzen darf, deshalb behält man sie lieber.\n\n**D. Lohnen sich die weiteren Lampen?** (Kosten je 600 €)\n\n| Lampe | Wert für alle 60 Haushalte | Vergleich |\n|---|---|---|\n| zweite | 60 · 20 € = 1.200 € | > 600 €, lohnt sich |\n| dritte | 60 · 15 € = 900 € | > 600 €, lohnt sich |\n| vierte | 60 · 8 € = 480 € | < 600 €, lohnt sich nicht |\n\nDie erste lohnt sich auch (60 · 24 € = 1.440 €). Die Aussage des Nachbarn ist also **falsch**: Für alle zusammen lohnen sich **3 Lampen**. Die fehlenden Spenden zeigen nicht, dass den Leuten das Licht wenig wert ist. Sie können auch durch Trittbrettfahren entstehen, weil man das Licht ohne Zahlung bekommt.\n\n**Vorschlag:** Ich **befürworte** ihn.\n- Grund: Jeder Haushalt hat dann 59 € − 30 € = **29 € Vorteil**. Letztes Jahr waren es −6 € für Spender (35 € weniger) und 24 € für Nichtspender (5 € weniger). Also stellt sich jeder besser. Zusammen sind es 60 · 29 € = 1.740 €. Die Kosten sind gedeckt (60 · 30 € = 1.800 € = 3 · 600 €).\n- Einwand: Es ist ein **Zwang**. Die gleichen Werte sind nur eine Modellannahme. Wer den Weg kaum nutzt, dem ist das Licht vielleicht weniger als 30 € wert, und er muss trotzdem zahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfungsaufgabe „Licht am Weg und ein Filmraum“ ist damit aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Eigenschaften mit Fachbegriff und Angabe aus dem Material belegt. Auch richtig: Ein Automat allein macht kein Clubgut, weil er niemanden ausschließt. |\n| **B** | 3 / 3 | −6 € und 24 € stimmen. Du hast erklärt, dass man das bezahlte Licht ohne Spende mitnutzt und dass sich selbst die entscheidende Spende nicht lohnt. |\n| **C** | 3 / 3 | Beide Vergleiche (24 € und 59 €) richtig beurteilt und die Ausschließbarkeit als Erklärung erschlossen. |\n| **D** | 3 / 3 | Drei Lampen lohnen sich. Fehlende Spenden beweisen keinen fehlenden Wert. Urteil mit Zahlen begründet und Einwand genannt. |\n\n**Ein Tipp:** In C hätte noch ein Satz gutgetan: Auch wenn die eigene Spende eine weitere Lampe ermöglicht, ist diese dem Haushalt höchstens 24 € wert, also weniger als 30 €. Da du den Gedanken in B gezeigt hast, gibt es keinen Abzug.\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Beim Pflichtbeitrag wäre auch eine Ablehnung voll gewertet worden, zum Beispiel so: Bisherige Nichtspender gewinnen nur 5 € im Jahr (29 € statt 24 €), und dafür ist der Eingriff in die Freiheit zu groß.\n\nAls Nächstes käme **„Die Übernutzung von Allmendegütern erklären“**. Beim Deich und beim Licht geben die Einzelnen zu wenig, dort geht es darum, warum sie zu viel nehmen.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 14.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8be0dbcc-7cc1-5360-8344-6a52f150ddac",
+ "label": "explanations-of-inflation",
+ "title": "Erklärungen der Inflation",
+ "taskId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+ "contentSha256": "sha256:e593f57a41da936014a4c05a5be82ebabc8df5ca80653406876c246d79262ab9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "chosenBy": "backend",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+     "completed": true,
+     "turn": 41,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 39,
+   "conversation": 9,
+   "stoppedAtGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 40,
+   "newLearningSession": true,
+   "resumedAtGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac197b8dcf503fb98727ef4cdd327b5afd1304d63fa241d93cb0aa2b119ca23b",
+    "rubricRevision": "sha256:b0e99724f2c5ba58725e5c381fc49e03b5f82918fffc98504d866ed5488b9604",
+    "fingerprint": "sha256:c289b38499a11259279eb1ea72bfe3100e5463c3154916e39aa071392e8b856b",
+    "passedAt": "2026-12-28T22:28:45.074191Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 42,
+   "taskCoverage": 1,
+   "handedInTurn": 43,
+   "evaluatedInTurn": 43,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 43,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 43,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac197b8dcf503fb98727ef4cdd327b5afd1304d63fa241d93cb0aa2b119ca23b",
+    "rubricRevision": "sha256:b0e99724f2c5ba58725e5c381fc49e03b5f82918fffc98504d866ed5488b9604",
+    "fingerprint": "sha256:c289b38499a11259279eb1ea72bfe3100e5463c3154916e39aa071392e8b856b",
+    "passedAt": "2026-12-28T22:28:45.074191Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "toTitle": "Zinssteuerung und Inflationsziel erklären",
+   "to": {
+    "block": "how-monetary-policy-reaches-the-economy",
+    "unitId": "84bc5929-4ac9-5e23-9545-a781d99f8d45"
+   },
+   "turn": 43,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 43,
+   "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:26:51.867Z",
+   "endedAt": "2026-12-28T22:27:26.782Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:27:27.470Z",
+   "endedAt": "2026-12-28T22:28:52.893Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5": "Inflationstheorien vergleichen",
+  "da38ad6b-ca93-574c-bead-4a5d44c8452d": "Geld, Energie und Preise im Euroraum",
+  "676684da-5ba2-5c2a-ba7e-a8413915c29c": "Zinssteuerung und Inflationsziel erklären",
+  "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d": "Zwei Banken im Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.4645,
+  "learnerUsd": 0.096,
+  "totalUsd": 0.5605
+ },
+ "startedAt": "2026-12-28T22:26:51.867Z",
+ "finishedAt": "2026-12-28T22:28:52.893Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Montag (in Mio. €)**\n\n**Vorgang 1 (Kredit ans Solarunternehmen)**\n- Kranichbank: Kredite +15, Einlagen +15\n- Reiherbank und Zentralbank: keine Änderung\n\n**Vorgang 2 (Überweisungen)**\n- 9 an den Kunden der Reiherbank:\n  - Kranichbank: Einlagen −9, Zentralbankguthaben −9\n  - Reiherbank: Zentralbankguthaben +9, Einlagen +9\n  - Zentralbank: Guthaben Kranichbank −9, Guthaben Reiherbank +9\n- 4 an den Kunden der Kranichbank: Bei der Kranichbank wird nur innerhalb der Einlagen vom Solarunternehmen zum anderen Kunden umgebucht. Kein Posten ändert seine Höhe.\n\n**Vorgang 3 (Tilgung des Hotels)**\n- Reiherbank: Kredite −5, Einlagen −5\n- Kranichbank und Zentralbank: keine Änderung\n\n**Bilanzen am Montagabend**\n\n| Bilanz | Aktiva | Passiva | Summe |\n|---|---|---|---|\n| Kranichbank | Zentralbankguthaben 3, Kredite 155 | Einlagen 144, Eigenkapital 14 | 158 |\n| Reiherbank | Zentralbankguthaben 27, Kredite 85 | Einlagen 100, Eigenkapital 12 | 112 |\n| Zentralbank | Wertpapiere 60 | Guthaben Kranichbank 3, Guthaben Reiherbank 27, Banknoten 30 | 60 |\n\n**Buchgeld:** vorher 138 + 96 = 234, nachher 144 + 100 = 244, also **+10**. Probe: +15 Kredit − 5 Tilgung = +10.\n\n**B. Aussage des Kunden**\n\nDie Aussage ist falsch. Bei der Gutschrift entstehen gleichzeitig eine Forderung (Kredite +15) und eine neue Einlage (+15). Die Einlagen der Sparer bleiben unverändert, und Zentralbankguthaben wird dafür nicht gebraucht. Die Bank schafft das Buchgeld neu.\n\nWichtig wird das Zentralbankguthaben erst, wenn das Geld die Bank verlässt, also bei Überweisungen an eine andere Bank oder bei Barabhebungen. Bei einer Überweisung von 15 an die Reiherbank hat die Kranichbank nur 12, **es fehlen 3 Mio. €**. Diese müsste sie sich beschaffen, zum Beispiel als Kredit bei der Zentralbank oder bei der Reiherbank.\n\n**C. Dienstag**\n\n**Geschäft X:** Die Zentralbank leiht der Kranichbank 8 Mio. € Zentralbankgeld. Bei der Kranichbank steigen das Guthaben und die Verbindlichkeit gegenüber der Zentralbank, bei der Zentralbank die Kredite an Banken und das Guthaben der Kranichbank. Einlagen ändern sich nicht, also **Buchgeld ±0**.\n\n**Geschäft Y:** Ein Kunde der Kranichbank zahlt von seinem Girokonto einen eigenen Kredit über 6 Mio. € bei der Reiherbank zurück.\n- Die Einlagen der Kranichbank sinken um 6, der Zahler hat also dort sein Konto.\n- Zentralbankguthaben wandert von der Kranichbank zur Reiherbank.\n- Bei der Reiherbank steigen die Einlagen nicht, sondern die Kredite sinken um 6. Das Geld wird also keinem Kunden gutgeschrieben, sondern tilgt den Kredit.\n\n**Buchgeld −6.**\n\n**D. Ein Jahr später**\n\n**Die Buchung allein:** Bei jeder Bank steigen Zentralbankguthaben und Verbindlichkeiten gegenüber der Zentralbank um 10. Bei der Zentralbank steigen die Kredite an Banken um 20 und die Guthaben der Banken um 20. Einlagen ändern sich nicht, also ändert sich das **Buchgeld um 0**. Zentralbankguthaben zählt hier nicht zum Buchgeld.\n\n**Prognose:** Sie ist falsch. Zentralbankguthaben führt nicht automatisch zu Krediten, und beide Banken haben davon ohnehin schon reichlich (25 und 30).\n\n- **Kranichbank:** Hier begrenzt das Eigenkapital. 14 / 0,08 = 175 sind höchstens an Krediten erlaubt. Ausstehend sind 174, also darf sie **höchstens 1 Mio. € zusätzlich** verleihen, obwohl die Kunden 10 möchten. Mehr Zentralbankguthaben erhöht das Eigenkapital nicht, weil gleichzeitig eine gleich hohe Verbindlichkeit entsteht.\n- **Reiherbank:** Hier begrenzt die fehlende Nachfrage. Nach der Regel dürfte sie 12 / 0,08 = 150 an Krediten haben, also 70 mehr. Die Unternehmen wollen aber nichts leihen, weil Maschinen stillstehen. Mehr Zentralbankguthaben ändert daran nichts, denn es schafft für die Unternehmen keinen Grund zu investieren.\n\nStatt um 20 kann das Buchgeld durch neue Kredite also höchstens um **1 Mio. €** wachsen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Prüfung „Zwei Banken im Modellland“ ist bestanden.** Nach meiner Einschätzung ist sie sicher gelöst, und sie ist als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Montag und Abendbilanzen | 3 / 3 | Alle drei Vorgänge richtig gebucht, alle Bilanzen stimmen, Buchgeld +10. Die 4 Mio. € innerhalb der Kranichbank hast du richtig ohne Zentralbankgeld behandelt. |\n| **B** Aussage des Kunden | 3 / 3 | Aussage klar widerlegt, Forderung und neue Einlage erklärt, Bedarf an Zentralbankgeld begründet, 3 Mio. € Fehlbetrag. |\n| **C** Geschäfte X und Y | 3 / 3 | X ist der Zentralbankkredit (Buchgeld ±0), Y die Tilgung bei der anderen Bank (−6). |\n| **D** Prognose des Kommentators | 3 / 3 | Für jede Bank die richtige Grenze (Eigenkapital bzw. fehlende Nachfrage), höchstens 1 Mio. € zusätzlich. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Der Knackpunkt war Y: Zentralbankgeld kommt bei der Reiherbank an, aber keine Einlage steigt. Genau daran hast du die Tilgung erkannt. Bei einer Zahlung an einen Kunden dort hätte dessen Guthaben wachsen müssen.\n\nAls Nächstes käme **„Inflationstheorien vergleichen“**. Dort geht es darum, wann mehr Geld tatsächlich zu höheren Preisen führt und wann nicht.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Inflationstheorien vergleichen**\n\nIn einem Modellland steigen die Preise in einem Jahr um rund 6 %. Eine Zeitung schreibt: **„Schuld ist das viele Geld.“** Passt das zu den Daten?\n\n| Größe | Veränderung bzw. Lage |\n|---|---|\n| Geldmenge | +8 % |\n| reale Produktion | +2 % |\n| Energiepreise | +1 % |\n| Auslastung der Betriebe | fast voll, sie können kaum mehr herstellen |\n\nDrei Erklärungen stehen zur Wahl:\n\n- **Nachfrageinflation:** Die Nachfrage wächst schneller, als die Betriebe ihr Angebot ausweiten können.\n- **Angebotsinflation:** Die Betriebe geben höhere Kosten über die Preise weiter.\n- **Quantitätstheorie:** Die Geldmenge wächst schneller als die Produktion, während die Umlaufgeschwindigkeit etwa gleich bleibt. Die Umlaufgeschwindigkeit sagt, wie oft ein Euro im Jahr für den Kauf der Endproduktion genutzt wird.\n\n**Dein erster Gedanke:** Welche Erklärungen passen zu diesem Fall und welche eher nicht? Stütze dich auf die Daten, und nenne auch, was sie deiner Meinung nach offenlassen.\n\nEine grobe Vermutung reicht für den Anfang. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Nachfrageinflation und Quantitätstheorie gut passen: Die Betriebe sind fast voll ausgelastet, und 8 % Geldmenge minus 2 % Produktion ergibt ungefähr die 6 % Preisanstieg. Angebotsinflation passt eher nicht, weil Energie nur 1 % teurer wurde, aber offen bleibt, ob z. B. Löhne gestiegen sind, ob die Umlaufgeschwindigkeit wirklich gleich blieb und ob das viele Geld die Ursache ist oder nur mitgewachsen ist.",
+   "coach": [
+    "Das passt gut. Du hast die Nachfrageinflation mit der Auslastung begründet, die Quantitätstheorie mit 8 % − 2 % ≈ 6 % und die Zweifel an der Angebotsinflation mit den Energiepreisen. Auch die offenen Punkte zu Löhnen und zur Ursache sind richtig.\n\nEine Präzisierung zur Umlaufgeschwindigkeit: Für das Jahr insgesamt verraten die Zahlen etwas über sie. Aus 6 ≈ 8 + Änderung von V − 2 folgt, dass V ungefähr gleich blieb. Offen bleibt, warum die Geldmenge wuchs: Sie kann die höhere Nachfrage ausgelöst haben oder ihr gefolgt sein, etwa durch neue Kredite.\n\nDamit ist diese Aufgabe gelöst. Für das ganze Lernziel möchte ich noch sehen, wie du mit einem anders gelagerten Fall umgehst.\n\n**Talland (Modellland, ein Jahr)**\n\n| Größe | Veränderung bzw. Lage |\n|---|---|\n| Inflationsrate | 5 % |\n| Geldmenge | +3 % |\n| reale Produktion | −2 % |\n| Energiepreise | +30 % |\n| Auslastung der Betriebe (im Vergleich zum Höchstmöglichen) | 80 % |\n\nJemand sagt: **„Die Quantitätsgleichung geht in Talland auf. Also war das zusätzliche Geld der Auslöser der Inflation.“**\n\n1. Welche Erklärung passt hier am besten, und welche Daten sprechen dafür?\n2. Was ist an der Aussage falsch oder voreilig?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Talland-Aufgabe musst du jetzt nicht mehr beantworten.\n\nDas Lernziel „Inflationstheorien vergleichen“ ist noch nicht als gemeistert gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Inflationstheorien vergleichen**\n\nDu weißt schon, was Inflation auslösen kann. Jetzt geht es darum, an Daten zu prüfen, **welche Erklärung zu einem konkreten Fall passt**.\n\n**Der Fall:** In einem Modellland steigen die Preise in einem Jahr um rund 6 %. Eine Zeitung schreibt: „Schuld ist das viele Geld.“\n\n| Größe | Änderung bzw. Lage |\n|---|---|\n| Geldmenge | +8 % |\n| Reale Produktion | +2 % |\n| Energiepreise | +1 % |\n| Auslastung der Betriebe | fast voll |\n\nDrei Erklärungen stehen zur Wahl:\n- **Nachfrageinflation:** Die Nachfrage wächst schneller als das Angebot.\n- **Angebotsinflation:** Höhere Kosten werden auf die Preise aufgeschlagen.\n- **Quantitätstheorie:** Die Geldmenge wächst schneller als die Produktion.\n\n**Wie würdest du der Zeitung antworten?** Welche Erklärungen passen, an welchen Daten erkennst du das, und was lassen die Daten offen?\n\nEin erster Gedanke reicht. Wenn du magst, erkläre ich dir vorher die Quantitätsgleichung an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde der Zeitung sagen: „Das viele Geld“ ist nur ein Teil der möglichen Erklärung und durch diese Daten nicht bewiesen.\n\n**Quantitätstheorie:** M · V = P · Y, also näherungsweise in Wachstumsraten: %M + %V ≈ %P + %Y. Eingesetzt: 8 % + %V ≈ 6 % + 2 %, also %V ≈ 0. Das passt rechnerisch genau, **wenn** die Umlaufgeschwindigkeit konstant ist. Die steht aber nicht in der Tabelle, ich habe sie nur aus den anderen Werten ausgerechnet. Außerdem ist die Gleichung immer erfüllt und sagt allein noch nicht, ob das Geld die Preise treibt oder ob z. B. wegen steigender Preise mehr Kredite aufgenommen werden und die Geldmenge deshalb wächst.\n\n**Nachfrageinflation:** Dafür spricht, dass die Betriebe fast voll ausgelastet sind. Wenn die Nachfrage dann weiter steigt, kann die Produktion kaum mitwachsen (nur 2 %), und die Preise steigen. Direkte Daten zur Nachfrage fehlen aber. Die höhere Geldmenge könnte der Grund für die höhere Nachfrage sein, dann würden sich Quantitätstheorie und Nachfrageinflation ergänzen.\n\n**Angebotsinflation:** Energie ist mit +1 % kaum teurer geworden, obwohl die Preise insgesamt um 6 % steigen. Das spricht gegen Energie als Ursache. Andere Kosten wie Löhne, Importpreise oder Gewinnaufschläge kennen wir aber nicht, deshalb kann man Angebotsinflation nicht ganz ausschließen.\n\nAm besten passt für mich also Nachfrageinflation, eventuell angetrieben durch die Geldmenge. Um das zu prüfen, bräuchte ich Daten zu Konsum, Investitionen, Staatsausgaben, Löhnen und zur Geldmenge in den Jahren davor.",
+   "coach": [
+    "Sehr gut gelöst. **In meiner Einschätzung beherrschst du „Inflationstheorien vergleichen“, und das ist jetzt gespeichert.**\n\nDas ist dir gelungen:\n- **Richtig gerechnet:** Du hast erkannt, dass V etwa gleich geblieben ist, und dass du diesen Wert nur erschlossen und nicht beobachtet hast.\n- **Gleichung und Ursache getrennt:** Die Quantitätsgleichung sagt nicht, was die Preise antreibt. Auch die umgekehrte Richtung über Kredite hast du bedacht.\n- **Mit Daten abgewogen:** Die Auslastung spricht für Nachfrageinflation, die kaum teurere Energie gegen Energie als Ursache. Andere Kosten hast du zu Recht offengelassen.\n- **Erklärungen verbunden:** Geldmenge und Nachfrage können sich ergänzen, statt sich auszuschließen.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Geld, Energie und Preise im Euroraum“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab.\n\n**Möchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geld, Energie und Preise im Euroraum**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung vollständig auf einmal.\n\n---\n\n## Material: Daten zum Euroraum\n\nDie Tabelle zeigt ausgewählte Jahre. Alle Werte sind Veränderungen gegenüber dem Vorjahr in Prozent (EZB und Eurostat, Stand Ende 2026).\n\n| Jahr | Geldmenge M3 | reales BIP | Verbraucherpreise | darunter Energie |\n|---|---|---|---|---|\n| 2012 | 3,3 | −0,9 | 2,5 | 7,6 |\n| 2015 | 4,7 | 2,1 | 0,2 | −6,8 |\n| 2016 | 5,0 | 1,8 | 0,2 | −5,1 |\n| 2020 | 12,3 | −6,0 | 0,3 | −6,8 |\n| 2021 | 6,9 | 6,4 | 2,6 | 13,0 |\n| 2022 | 4,1 | 3,7 | 8,4 | 37,0 |\n| 2023 | 0,1 | 0,4 | 5,4 | −2,0 |\n\n**So liest du die Tabelle**\n- M3 umfasst Bargeld, Bankguthaben und einige Anlagen, die man schnell zu Geld machen kann. Verglichen wird jeweils der Dezember mit dem Dezember davor.\n- Das reale BIP ist die reale Produktion eines Jahres.\n- Die beiden Preisspalten vergleichen Jahresdurchschnitte. Energie ist ein Teil des Verbraucherwarenkorbs.\n- Zur realen Produktion gehört ein Preisindex für die im Euroraum produzierten Endgüter und Dienstleistungen. Als Näherung dafür dient hier der Verbraucherpreisindex. Der Dezemberwert von M3 steht näherungsweise für den durchschnittlichen Geldbestand des Jahres. Rechnungen mit diesen Daten liefern deshalb nur grobe Schätzungen.\n\n**Hintergrund**\nIm Jahr 2020 waren wegen der Corona-Pandemie viele Geschäfte, Hotels und Restaurants zeitweise geschlossen. Nach dem russischen Angriff auf die Ukraine im Februar 2022 lieferte Russland deutlich weniger Gas nach Europa.\n\n---\n\n## Aufgaben\n\n**A.** Untersuche das Jahr 2012. Gib für Nachfrageinflation, Angebotsinflation und Quantitätstheorie jeweils an, welches Muster in den Daten du erwarten würdest, und vergleiche es mit der Tabelle. Berechne dabei, welche Inflationsrate die Quantitätstheorie bei gleicher Umlaufgeschwindigkeit ungefähr erwarten ließe. Prüfe dann, ob die Energiepreise für Verbraucher beweisen, dass die Kosten der Betriebe stark gestiegen sind. Begründe damit, was du über die Ursache der Inflation sagen kannst und was offenbleibt.\n\n**B.** Ein Kommentar behauptet: „Im Jahr 2020 wuchs die Geldmenge kräftig, aber die Preise stiegen kaum. Damit ist die Quantitätsgleichung widerlegt.“ Berechne mit der Faustformel oder mit Wachstumsfaktoren, um wie viel Prozent sich die Umlaufgeschwindigkeit im Jahr 2020 ungefähr geändert hat. Nenne deine Rechenmethode. Beurteile dann den Kommentar. Unterscheide dabei zwischen der Quantitätsgleichung und der Quantitätstheorie. Erkläre auch, welches Verhalten von Haushalten oder Betrieben zu deinem Ergebnis passen könnte.\n\n**C.** Im Jahr 2023 wurde Energie billiger, und M3 wuchs kaum noch. Trotzdem stiegen die Verbraucherpreise deutlich. Schließe von dieser Wirkung auf mögliche Ursachen: Erkläre zwei Ursachen, die zu allen drei Beobachtungen passen, jeweils als Wirkungskette. Berechne außerdem den Energiepreisindex im Jahresdurchschnitt 2023, wenn du den Jahresdurchschnitt 2021 gleich 100 setzt.\n\n**D.** Eine Abgeordnete sagt: „Im Jahr 2020 wuchs die Geldmenge stark, und im Jahr 2022 war die Inflation hoch. Damit ist bewiesen, dass das Geld die einzige Ursache war.“ Beurteile diese Aussage. Nenne einen Datenbefund, der mit einem Einfluss der Geldmenge vereinbar ist. Erkläre, wie daraus über die Ausgaben höhere Preise entstehen konnten. Ziehe einen zweiten Befund für Angebotsinflation oder Nachfrageinflation heran. Wäge anhand der beiden Befunde ab, welche Erklärung oder Verbindung von Erklärungen zu 2021 und zu 2022 am besten passt. Erkläre, was die Daten über die Ursachen offenlassen, und nenne eine zusätzliche Angabe, die hier weiterhelfen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jahr 2012**\n\n| Erklärung | Erwartetes Muster | Befund 2012 |\n|---|---|---|\n| Nachfrageinflation | BIP wächst kräftig, Betriebe ausgelastet, Preise steigen | BIP −0,9 %: passt schlecht |\n| Angebotsinflation | Kosten steigen, Preise steigen, Produktion stagniert oder sinkt | Preise +2,5 %, Energie +7,6 %, BIP −0,9 %: passt gut |\n| Quantitätstheorie | Inflation ≈ Wachstum M − Wachstum Y | 3,3 − (−0,9) = **4,2 %** erwartet, tatsächlich 2,5 % |\n\nDie Quantitätstheorie überschätzt die Inflation also. V ist demnach nicht konstant geblieben, sondern um etwa 1,7 % gesunken (2,5 − 0,9 − 3,3).\n\nDie Energiepreise für Verbraucher **beweisen nicht**, dass die Kosten der Betriebe stark gestiegen sind. Sie messen, was Haushalte zahlen, etwa für Sprit und Heizung, einschließlich Steuern und Margen. Betriebe haben andere Tarife und Verträge. Außerdem hängen ihre Kosten auch von Löhnen und anderen Vorleistungen ab.\n\nFazit: Angebotsinflation passt am besten, ist aber nicht belegt. Dafür bräuchte man Erzeugerpreise, Importpreise und Lohnstückkosten.\n\n**B. Jahr 2020**\n\nMethode mit Wachstumsfaktoren, weil die Änderungen groß sind und die Faustformel dann ungenau wird:\n\nV neu / V alt = (P · Y) / M = 1,003 · 0,94 / 1,123 = 0,9428 / 1,123 ≈ 0,840\n\n**V sank also um etwa 16 %.** Zum Vergleich ergäbe die Faustformel 0,3 − 6,0 − 12,3 = −18 %.\n\nDer Kommentar ist falsch. Die Quantitätsgleichung M · V = P · Y ist eine Identität: V wird so bestimmt, dass sie immer stimmt. Sie kann deshalb nicht widerlegt werden. Die Quantitätstheorie nimmt dagegen an, dass V konstant oder stabil ist und M die Preise treibt. Diese Annahme passt für 2020 nicht. Ein einzelnes Jahr sagt aber noch nichts über die lange Frist.\n\nPassendes Verhalten: Haushalte konnten wegen der Schließungen weniger ausgeben und sparten aus Vorsicht. Betriebe nahmen Kredite als Liquiditätsreserve auf und verschoben Investitionen. Das Geld blieb auf den Konten liegen.\n\n**C. Jahr 2023**\n\n1. **Verzögerte Weitergabe:** Energie und Vorprodukte 2022 stark verteuert → alte Verträge und Lagerbestände, Preise werden erst nach und nach angepasst → Betriebe schlagen die Kosten 2023 auf Waren und Dienstleistungen auf → Verbraucherpreise steigen. Energie ist zwar 2 % billiger als 2022, aber immer noch viel teurer als 2021.\n2. **Löhne (Zweitrundeneffekt):** Hohe Inflation 2022 → Kaufkraftverlust → höhere Lohnabschlüsse → höhere Lohnkosten je Stück → höhere Preise. Das geht auch bei kaum wachsender Geldmenge und Produktion.\n\nEnergiepreisindex: 2021 = 100; 2022: 100 · 1,37 = 137; 2023: 137 · 0,98 = **134,26**. Energie war also noch rund 34 % teurer als 2021.\n\n**D. Aussage der Abgeordneten**\n\nDie Aussage ist so nicht haltbar. Dass erst die Geldmenge wächst und später die Preise steigen, beweist keine Ursache und schon gar nicht die einzige.\n\n**Befund für einen Geldeinfluss:** M3 wuchs 2020 um 12,3 % und 2021 noch um 6,9 %. Wirkungskette: mehr Kredite und staatliche Hilfen → höhere Guthaben, während der Schließungen angespart → nach den Öffnungen mehr Ausgaben → Nachfrage trifft auf begrenztes Angebot → Preise steigen.\n\n**Zweiter Befund:** Die Energiepreise stiegen 2021 um 13 % und 2022 um 37 %. Das spricht für Angebotsinflation, verstärkt durch die geringeren Gaslieferungen.\n\n**Abwägung:**\n- **2021:** Eine Verbindung aus beidem. Das BIP wuchs um 6,4 %, die Nachfrage erholte sich also, und Energie wurde teurer. Allerdings lag das BIP damit erst wieder ungefähr auf dem Stand von 2019 (0,94 · 1,064 ≈ 1,000). Eine starke Überhitzung sehe ich deshalb nicht.\n- **2022:** Vor allem Angebotsinflation wegen des Energieschocks. Nachfrage aus dem angesparten Geld kann mitgewirkt haben. M3 (4,1 %) minus BIP (3,7 %) ergäbe bei konstantem V nur etwa 0,4 % Inflation statt 8,4 %. V stieg also um rund 8 % (1,084 · 1,037 / 1,041 ≈ 1,080). Das passt dazu, dass früher gehaltenes Geld nun ausgegeben wurde, beweist es aber nicht.\n\n**Offen** bleibt, wie groß die Anteile von Geld, Nachfrage und Angebot sind. Weiterhelfen würde die Kerninflation (ohne Energie und Lebensmittel): Sie zeigt, wie breit der Preisanstieg über Energie hinaus war. Auch dann müsste man noch prüfen, ob dahinter Nachfrage oder weitergegebene Kosten stehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung beherrschst du „Geld, Energie und Preise im Euroraum“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** (2012) | 3 / 3 | Alle drei Muster verglichen, 4,2 % richtig berechnet und Verbraucherpreise für Energie klar von den Kosten der Betriebe getrennt. |\n| **B** (2020) | 3 / 3 | Methode benannt und begründet, V um rund 16 % gesunken, Gleichung und Theorie sauber unterschieden, Verhalten plausibel erklärt. |\n| **C** (2023) | 3 / 3 | Zwei schlüssige Wirkungsketten und Index 134,26 richtig. |\n| **D** (Abgeordnete) | 3 / 3 | Beide Jahre begründet gewichtet, Offenes benannt und mit der Kerninflation eine passende Zusatzangabe gewählt. |\n\nBesonders stark war der Vergleich mit 2019 in D: Das Wachstum von 6,4 % war vor allem eine Erholung und deshalb allein kein Zeichen für Überhitzung.\n\n**Noch genauer ginge es hier (ohne Punktabzug):**\n- **A:** M3 und Verbraucherpreise sind nur Ersatzgrößen. Der Abstand von 1,7 Punkten und der daraus erschlossene Rückgang von V sind deshalb unsicherer, als deine Formulierung klingt.\n- **C:** Wenn M3 kaum wächst, die Preise aber um 5,4 % steigen, muss V gestiegen sein, nach der Faustformel um etwa 5,7 %. Das hätte deine Ketten mit der Geldmenge verbunden. Außerdem übertreffen die übrigen Preisanstiege den Rückgang bei Energie erst dann, wenn man die Gewichte im Warenkorb mitrechnet.\n\n**Vergleich mit der Musterlösung:** Sie nennt in C neben höheren Löhnen nachgeholte Käufe aus angesparten Guthaben. Deine verzögerte Weitergabe der Kosten ist ein ebenso gültiger Weg. In D schlägt sie als Zusatzangabe die Auslastung der Betriebe vor. Sie hilft, den Nachfragesog einzuschätzen, während deine Kerninflation zeigt, wie breit der Preisanstieg war.\n\nAls Nächstes folgt das Lernziel **„Zinssteuerung und Inflationsziel erklären“**. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 19.6
+   }
+  }
+ ]
+}

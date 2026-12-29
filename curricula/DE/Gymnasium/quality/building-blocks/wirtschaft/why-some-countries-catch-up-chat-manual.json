@@ -1,0 +1,794 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2d2aaafb-0eda-5b28-9175-3ad57d2fe7a9",
+ "label": "why-some-countries-catch-up",
+ "title": "Warum manche Länder aufholen",
+ "taskId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+ "contentSha256": "sha256:a2a29987d730e6d4f82c470b4e9356d0f380bba2d16c9d2ecc91d97e577e2ba0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 163,
+   "firstGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 162
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+     "completed": true,
+     "turn": 168,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 165,
+   "conversation": 29,
+   "stoppedAtGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 166,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf73ddcd1a7aed433d4fe9f23ab17d209a7a053a5e02fc48cfec5029e7ef7f1a",
+    "rubricRevision": "sha256:1d68b4f6df287099f88e4297650f6d594a926b49f88275dbb7ddb6dbac50b87b",
+    "fingerprint": "sha256:495257c77b509fbe740bc2276261c7551e81271a248b25022c0d9a03569bb6e6",
+    "passedAt": "2026-12-28T23:11:00.536463Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 169,
+   "taskCoverage": 1,
+   "handedInTurn": 170,
+   "evaluatedInTurn": 170,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 170,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 170,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf73ddcd1a7aed433d4fe9f23ab17d209a7a053a5e02fc48cfec5029e7ef7f1a",
+    "rubricRevision": "sha256:1d68b4f6df287099f88e4297650f6d594a926b49f88275dbb7ddb6dbac50b87b",
+    "fingerprint": "sha256:495257c77b509fbe740bc2276261c7551e81271a248b25022c0d9a03569bb6e6",
+    "passedAt": "2026-12-28T23:11:00.536463Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "toTitle": "Folgen der Abwanderung von Fachkräften analysieren",
+   "to": {
+    "block": "when-skilled-workers-emigrate",
+    "unitId": "55279dca-6c1b-52f5-b695-1543f278c12e"
+   },
+   "turn": 171,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 162,
+   "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 169,
+   "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 171,
+   "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:09:02.851Z",
+   "endedAt": "2026-12-28T23:09:30.199Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:09:31.229Z",
+   "endedAt": "2026-12-28T23:11:20.925Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850": "Bedingungen für das Aufholen eines Landes begründen",
+  "3eae4fcf-828f-5d6e-ae8a-07521715560d": "Ondava und Tirsan: zwanzig Jahre im Vergleich",
+  "6de44afa-7f91-5fa4-9292-ec06e86e97a4": "Folgen der Abwanderung von Fachkräften analysieren",
+  "b8c7458a-7642-53bf-b20e-d2a715ff6ed7": "Die Wirkung eines Entwicklungsprogramms beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5444,
+  "learnerUsd": 0.0947,
+  "totalUsd": 0.6391
+ },
+ "startedAt": "2026-12-28T23:09:02.851Z",
+ "finishedAt": "2026-12-28T23:11:20.925Z",
+ "transcript": [
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen\n\nHier geht es um die Frage, ob ein ärmeres Land zu einem reicheren aufschließt und was das begünstigen kann. Du kannst es direkt an einem Fall versuchen. Falls dir das neu ist, sag „erklär es mir“, dann gehe ich es zuerst an einem Beispiel mit dir durch.\n\n## Sova und Maruna: erst näher, dann weiter weg?\n\nDiesmal ist das reichere Land ein Schwellenland. Verglichen wird das Entwicklungsland Sova mit dem Schwellenland Maruna. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner in internationalen Dollar | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an. Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt. Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen? Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen\n\nDie Frage dahinter: **Warum schließen manche ärmeren Länder zu reicheren auf und andere nicht?** Du lernst, das Aufholen zu berechnen und mit Daten zu begründen, welche Bedingungen es begünstigen können.\n\nZum Einstieg ein Fall mit Modelldaten. Palura (ein Schwellenland) und Lorun (ein Entwicklungsland) wollen zum reichen Arvia aufschließen.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | Arvia | Palura | Lorun |\n|---|---|---|---|\n| 2005 | 40 000 | 8 000 | 2 000 |\n| 2015 | 44 000 | 13 200 | 2 200 |\n| 2025 | 50 000 | 20 000 | 2 500 |\n\n„Real“ heißt, dass Preisänderungen herausgerechnet sind. Internationale Dollar gleichen Preisunterschiede zwischen den Ländern aus.\n\n**Deine erste Einschätzung:** Jemand sagt: „Lorun ist von 2 000 auf 2 500 Dollar reicher geworden, also holt es auf.“ Stimmt das? Und wie sieht es bei Palura aus? Begründe kurz, am besten mit einer Rechnung.\n\nDu darfst ruhig erst einmal vermuten. Wenn dir das Thema neu ist, erkläre ich dir zuerst an einem Beispiel, wie man Aufholen misst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, Lorun holt nicht auf: Es bleibt bei 5 % von Arvias Einkommen (2000/40000 = 2500/50000), und der Abstand wächst sogar von 38 000 auf 47 500 Dollar. Palura holt dagegen auf, weil es von 20 % auf 40 % steigt, auch wenn der absolute Abstand mit 32 000 (2005) und 30 000 Dollar (2025) nur wenig kleiner geworden ist.",
+   "coach": [
+    "Richtig, und gut begründet. Du vergleichst den **Anteil** am reicheren Einkommen und nicht bloß den Zuwachs oder den Dollarabstand. Bei Lorun wächst das Einkommen nur genauso schnell wie in Arvia (beide +25 %), bei Palura schneller.\n\nJetzt kommt die zweite Frage: **Welche Bedingungen können ein Aufholen begünstigen?** Probier es an einem neuen Fall.\n\n### Sova und Maruna: erst näher, dann weiter weg?\n\nDiesmal ist das reichere Land ein Schwellenland. Verglichen wird das Entwicklungsland Sova mit dem Schwellenland Maruna. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner in internationalen Dollar | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an. Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt. Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen? Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler.\n\nEine **Wirkungskette** zeigt Schritt für Schritt, wie eins zum anderen führt: Angabe → … → … → Einkommen je Einwohner. Wenn du dafür erst ein Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel bleibt noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen\n\nDie Kernfrage lautet: **Wann holt ein ärmeres Land gegenüber einem reicheren auf, und woran kann das liegen?**\n\nDazu ein erster Fall mit Modelldaten. Palura (ein Schwellenland) und Lorun (ein Entwicklungsland) wollen zum reichen Arvia aufschließen.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Arvia | 40 000 | 44 000 | 50 000 |\n| Palura | 8 000 | 13 200 | 20 000 |\n| Lorun | 2 000 | 2 200 | 2 500 |\n\n„Real“ heißt, dass Preisänderungen über die Zeit herausgerechnet sind. Internationale Dollar gleichen Preisunterschiede zwischen den Ländern aus.\n\n**Deine erste Einschätzung:** Lorun ist von 2 000 auf 2 500 Dollar gewachsen. Holt es damit gegenüber Arvia auf? Begründe kurz mit einer Rechnung, wenn du eine Idee hast.\n\nWenn dir das neu ist, erkläre ich es dir zuerst. Falls du an diesem Lernziel schon gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht: Lorun ist um 500/2 000 = 25 % gewachsen, Arvia um 10 000/40 000 = auch 25 %, also bleibt Lorun bei 5 % von Arvias Einkommen (2 000/40 000 = 2 500/50 000). Der absolute Abstand ist sogar größer geworden, von 38 000 auf 47 500 Dollar.",
+   "coach": [
+    "**Genau richtig.** Beide Einkommen sind um 25 % gewachsen, deshalb bleibt Loruns Anteil bei 5 %. Du hast auch gut getrennt: Der Abstand in Dollar kann wachsen, ohne dass sich der Anteil ändert.\n\nJetzt geht es um die Frage, *warum* ein Land aufholt. Bearbeite dazu selbstständig diesen neuen Fall. Du kannst auch Teil für Teil antworten.\n\n## Sova und Maruna: erst näher, dann weiter weg?\n\nDiesmal ist das reichere Land ein Schwellenland. Verglichen wird das Entwicklungsland Sova mit dem Schwellenland Maruna. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an. Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt. Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen? Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteil von Sova an Maruna**\n- 2005: 1 500 / 6 000 = 25 %\n- 2015: 2 800 / 8 000 = 35 %\n- 2025: 3 600 / 12 000 = 30 %\n\nSova holte im Jahrzehnt 2005 bis 2015 auf. Von 2015 bis 2025 fiel es wieder zurück, obwohl sein Einkommen weiter stieg. Kontrolle: Von 2015 bis 2025 wuchs Sova um 800/2 800 ≈ 29 %, Maruna um 50 %.\n\n**b) Was das Aufholen begünstigt haben kann (2005 bis 2015)**\n- **Wirtschaftlich:** Die Investitionsquote stieg von 15 % auf 24 %. Dadurch gibt es mehr Maschinen und Infrastruktur, jede Arbeitskraft kann mehr herstellen, die Produktivität steigt und damit das Einkommen je Einwohner.\n- **Sozial:** Die Schuljahre stiegen von 4 auf 6. Die Menschen sind besser qualifiziert und können neue Techniken eher anwenden. Das erhöht die Produktivität und damit das Einkommen je Einwohner.\n\n**c) Rückwärts (2015 bis 2025)**\n\nMögliche Kette: Mehr Betriebe werden nach Bestechungsgeld gefragt (15 % → 40 %). Dadurch steigen Kosten und Unsicherheit, Unternehmen investieren weniger (24 % → 16 %), der Kapitalstock und die Produktivität wachsen langsamer, und das Einkommen je Einwohner wächst langsamer als in Maruna.\n\nExportanteil: Er blieb bei 22 %. Die Exporte sind also ungefähr im gleichen Tempo wie das BIP gewachsen. Ein sinkender Exportanteil kann den Rückfall damit nicht erklären. Offen bleibt, was exportiert wurde, zu welchen Preisen und ob andere Länder ihre Exporte stärker steigern konnten. Auch dass Exporte keine Rolle spielen, ist damit nicht bewiesen.\n\nKein Beweis: Die Tabelle zeigt nur, dass sich die Größen gleichzeitig verändert haben. Die Richtung könnte auch umgekehrt sein (schwaches Wachstum führt zu mehr Korruption), oder eine dritte Ursache wie eine politische Krise wirkt auf beides.\n\n**d) Denkfehler**\n\nDie Zeitung schaut nur auf den absoluten Abstand (6 000 − 1 500 = 4 500 und 8 000 − 2 800 = 5 200). Für das Aufholen zählt aber der Anteil, und der stieg von 25 % auf 35 %. Sova wuchs um etwa 87 %, Maruna nur um etwa 33 %. Der Dollarabstand kann trotzdem größer werden, weil Maruna von einem viel höheren Ausgangswert wächst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Alle drei Anteile stimmen (25 %, 35 %, 30 %). Du hast erkannt, dass Sova nur bis 2015 aufholte und danach zurückfiel, obwohl sein Einkommen stieg.\n- **b)** Beide Wirkungsketten führen schlüssig bis zum Einkommen je Einwohner.\n- **c)** Die Kette von der Bestechung zum langsameren Wachstum ist gut begründet. Du hast auch sauber getrennt, was der gleichbleibende Exportanteil zeigt und was er offenlässt. Umgekehrte Richtung und dritte Ursache sind zwei starke Gründe, warum das kein Beweis ist.\n- **d)** Du hast den Denkfehler getroffen: Dollarabstand und Anteil sind verschiedene Maße.\n\nEine kleine Ergänzung zu c): Der Exportanteil bezieht sich auf das gesamte BIP. Wie schnell die Exporte je Einwohner wuchsen, hängt deshalb auch davon ab, wie sich das Einkommen je Einwohner entwickelt hat.\n\nAls Nächstes steht die Prüfungsaufgabe **„Ondava und Tirsan: zwanzig Jahre im Vergleich“** an, die diese Einheit abschließt. Du bearbeitest sie allein und ohne Hilfen und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zum Aufholen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3eae4fcf-828f-5d6e-ae8a-07521715560d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ondava und Tirsan: zwanzig Jahre im Vergleich\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bewertet wird erst danach.\n\n---\n\nOndava ist ein Entwicklungsland, Tirsan ein Schwellenland und Helmark ein reiches Land. Alle Angaben sind erfundene Modelldaten.\n\n**Tabelle 1: Reales Einkommen je Einwohner in internationalen Dollar**\n\n| Land | 2004 | 2014 | 2024 |\n|---|---|---|---|\n| Ondava | 2 000 | 3 000 | 6 000 |\n| Tirsan | 10 000 | 20 000 | 24 000 |\n| Helmark | 40 000 | 50 000 | 60 000 |\n\n**Tabelle 2: Bedingungen in Ondava und Tirsan**\n\n| Angabe | Ondava 2004 | Ondava 2014 | Ondava 2024 | Tirsan 2004 | Tirsan 2014 | Tirsan 2024 |\n|---|---|---|---|---|---|---|\n| Investitionen, Anteil am BIP | 14 % | 15 % | 26 % | 28 % | 32 % | 22 % |\n| Exporte, Anteil am BIP | 8 % | 9 % | 22 % | 25 % | 40 % | 41 % |\n| Schuljahre der Erwachsenen im Durchschnitt | 3 | 6 | 7 | 7 | 9 | 10 |\n| Betriebe, die bei Streit um Verträge den Gerichten vertrauen (Umfrage) | 20 % | 20 % | 55 % | 60 % | 62 % | 35 % |\n\n**Was in den Ländern geschah**\n- Ondava darf seine Waren seit 2015 zollfrei nach Helmark verkaufen, also ohne Abgabe an der Grenze. Seit 2016 gibt es neue Gerichte für Streit zwischen Betrieben.\n- Tirsan darf seine Waren schon seit 2003 zollfrei nach Helmark verkaufen. Seit 2017 ändert die Regierung die Regeln für Betriebe oft und ohne Ankündigung.\n\n**Zwei Vorschläge für Tirsan**\n\nTirsans Regierung will, dass das Land in den nächsten zehn Jahren näher an Helmark heranrückt. Beide Vorschläge kosten gleich viel. Das Geld reicht nur für einen.\n- **Vorschlag Zuschuss:** Betriebe bekommen fünf Jahre lang Geld für neue Maschinen. Die ersten Maschinen laufen nach etwa einem Jahr. An den Gerichten und Regeln ändert sich nichts.\n- **Vorschlag Regeln:** Der Staat stellt mehr Richterinnen und Richter ein. Neue Regeln für Betriebe muss er zwei Jahre vorher ankündigen. Fachleute erwarten, dass das Vertrauen der Betriebe erst nach etwa vier Jahren wieder wächst.\n\n## Aufgaben\n\n**A.** Berechne für Ondava und für Tirsan, wie viel Prozent von Helmarks Einkommen sie 2004, 2014 und 2024 erreichten. Eine Zeitung schreibt: „Von 2014 bis 2024 stieg das Einkommen je Einwohner in Tirsan um 4 000 Dollar, in Ondava nur um 3 000 Dollar. Also hat Tirsan in dieser Zeit stärker zu Helmark aufgeholt.“ Beurteile diesen Schluss mit deinen Ergebnissen. Berechne außerdem, wie viel Prozent von Tirsans Einkommen Ondava 2004 und 2014 erreichte, und gib an, ob Ondava in dieser Zeit gegenüber Tirsan aufholte oder zurückfiel.\n\n**B.** Gib an, um wie viele Jahre die Schuljahre in Ondava in jedem der beiden Jahrzehnte stiegen. Vergleiche das mit dem Jahrzehnt, in dem Ondava stärker zu Helmark aufholte. Schließe dann von der Wirkung auf mögliche Ursachen: Erkläre mit einer wirtschaftlichen und einer politischen Angabe aus Tabelle 2, welche Bedingungen sich in diesem Jahrzehnt deutlich verbesserten und wie sie das Aufholen begünstigt haben können. Erkläre dabei auch, wie sie mit der Bildung zusammenwirken können.\n\n**C.** Ein Verband schreibt: „Seit 2015 verkauft Ondava zollfrei nach Helmark, und seitdem ist sein Einkommen je Einwohner gewachsen. Das beweist: Der freie Zugang zum Markt hat das Wachstum verursacht. Jedes ärmere Land, das zollfrei in ein reiches Land verkaufen darf, holt in jedem Jahrzehnt auf.“ Erkläre, wie der Zugang zum Markt das Wachstum in Ondava begünstigt haben kann. Beurteile, ob die Angaben die Ursache beweisen. Zeige dazu, wie eine andere Veränderung in Ondava auch ohne den Zollabbau zum Wachstum beigetragen haben könnte. Prüfe zum Schluss den letzten Satz des Verbands an Tirsan. Berechne dazu, um wie viel Prozent das reale Einkommen je Einwohner in Tirsan und in Helmark von 2014 bis 2024 jeweils wuchs.\n\n**D.** Nenne für die Zeit von 2014 bis 2024 eine Veränderung aus Tabelle 2 mit beiden Werten, die zu Tirsans Entwicklung gegenüber Helmark passt. Entscheide, welchen Vorschlag Tirsan für sein Zehnjahresziel wählen soll. Erkläre für jeden Vorschlag, wie er das reale Einkommen je Einwohner erhöhen könnte. Wäge je einen Grund aus dem Material für den Zuschuss und für die neuen Regeln gegeneinander ab. Begründe dabei, wie der gewählte Vorschlag Tirsan helfen könnte, beim Einkommen je Einwohner über die zehn Jahre prozentual schneller zu wachsen als Helmark."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteile an Helmark**\n\n| | 2004 | 2014 | 2024 |\n|---|---|---|---|\n| Ondava | 2 000/40 000 = 5 % | 3 000/50 000 = 6 % | 6 000/60 000 = 10 % |\n| Tirsan | 10 000/40 000 = 25 % | 20 000/50 000 = 40 % | 24 000/60 000 = 40 % |\n\nDer Schluss der Zeitung ist falsch. Sie vergleicht Zuwächse in Dollar, für das Aufholen zählt aber der Anteil an Helmark. Tirsan blieb von 2014 bis 2024 bei 40 % und hat also gar nicht aufgeholt. Ondava stieg von 6 % auf 10 % und hat aufgeholt, weil sich sein Einkommen verdoppelt hat.\n\nOndava im Vergleich zu Tirsan: 2004 waren es 2 000/10 000 = 20 %, 2014 nur 3 000/20 000 = 15 %. Ondava fiel gegenüber Tirsan zurück, obwohl es gegenüber Helmark leicht aufholte.\n\n**B. Bildung und andere Bedingungen in Ondava**\n\nDie Schuljahre stiegen 2004–2014 um 3 Jahre (3 auf 6), 2014–2024 nur um 1 Jahr (6 auf 7). Stärker aufgeholt hat Ondava aber im zweiten Jahrzehnt (+4 Prozentpunkte statt +1). Der große Bildungszuwachs und das starke Aufholen fallen also nicht zusammen. Möglich ist, dass Bildung verzögert wirkt oder erst zusammen mit anderen Bedingungen.\n\n- **Wirtschaftlich:** Die Investitionsquote stieg von 15 % auf 26 %. Mehr Maschinen und Anlagen erhöhen die Produktivität je Arbeitskraft und damit das Einkommen je Einwohner. Zusammenwirken mit Bildung: Besser ausgebildete Menschen können neue Maschinen bedienen und warten, dadurch bringen die Investitionen mehr.\n- **Politisch:** Das Vertrauen in die Gerichte stieg von 20 % auf 55 %. Wenn Verträge durchsetzbar sind, gehen Betriebe eher langfristige Geschäfte und Investitionen ein. Das erhöht Produktivität und Einkommen. Zusammenwirken mit Bildung: Wo investiert wird, entstehen Stellen, in denen Qualifikationen auch genutzt werden.\n\n**C. Aussage des Verbands**\n\n**Wirkung des Marktzugangs:** Ohne Zoll sind Waren aus Ondava in Helmark billiger und lassen sich besser verkaufen. Der Absatzmarkt wird größer, Betriebe können mehr und kostengünstiger produzieren und es lohnt sich, zu investieren. Produktivität und Einkommen steigen. Dazu passt, dass der Exportanteil von 9 % auf 22 % stieg.\n\n**Kein Beweis:** Dass das Wachstum nach dem Zollabbau kam, zeigt nur eine zeitliche Abfolge. Seit 2016 gibt es auch neue Gerichte. Auch ohne Zollabbau könnten sie das Vertrauen erhöht haben (20 % auf 55 %), sodass Betriebe mehr investieren, produktiver werden und das Einkommen steigt. Wie groß der Beitrag jeder Veränderung ist, lässt sich mit den Angaben nicht trennen.\n\n**Prüfung an Tirsan:**\n- Tirsan: (24 000 − 20 000)/20 000 = 20 %\n- Helmark: (60 000 − 50 000)/50 000 = 20 %\n\nTirsan verkauft seit 2003 zollfrei nach Helmark, ist aber von 2014 bis 2024 nur genauso schnell gewachsen und hat nicht aufgeholt. Der Satz „jedes Land holt in jedem Jahrzehnt auf“ ist damit widerlegt. Das heißt nicht, dass der Marktzugang nutzlos ist (2004–2014 holte Tirsan auf), er reicht aber allein nicht sicher aus.\n\n**D. Tirsan**\n\n**Passende Veränderung:** Das Vertrauen in die Gerichte sank von 62 % auf 35 % (auch die Investitionsquote fiel, von 32 % auf 22 %). Das passt dazu, dass Tirsan nicht mehr aufholte.\n\n**Wirkung der Vorschläge:**\n- Zuschuss: Betriebe kaufen mehr Maschinen, der Kapitalstock wächst, jede Arbeitskraft stellt mehr her, das Einkommen je Einwohner steigt.\n- Regeln: Mehr Richter und angekündigte Regeln machen die Planung sicherer. Das Vertrauen wächst, Betriebe investieren wieder mehr, Produktivität und Einkommen steigen.\n\n**Abwägung:** Für den Zuschuss spricht, dass er schnell wirkt, weil die ersten Maschinen schon nach etwa einem Jahr laufen. Bei den Regeln dauert es etwa vier Jahre, bis das Vertrauen wächst. Für die Regeln spricht, dass sie an dem Problem ansetzen, das seit 2017 besteht (häufige Änderungen ohne Ankündigung, gesunkenes Vertrauen). Der Zuschuss ändert daran nichts und läuft nach fünf Jahren aus.\n\n**Entscheidung: Regeln.** Auch wenn die Wirkung später beginnt, bleiben von den zehn Jahren danach noch etwa sechs, und die Verbesserung läuft nicht aus. Wenn Betriebe wieder verlässlich planen, kann die Investitionsquote wieder in Richtung der früheren 32 % steigen. Tirsan hat mit 10 Schuljahren und 41 % Exportanteil gute Voraussetzungen, damit sich Investitionen lohnen. Zum Aufholen muss das Einkommen je Einwohner über die zehn Jahre um mehr wachsen als das von Helmark (zuletzt 20 %). Sicher ist das nicht, weil es von der Erwartung der Fachleute und von Helmarks künftigem Wachstum abhängt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht bestanden und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Alle Anteile stimmen. Du hast den Zeitungsschluss mit den Anteilen widerlegt und Ondavas Rückfall gegenüber Tirsan erkannt. |\n| **B** | 3/3 | Du hast Investitionen und Gerichtsvertrauen begründet, beides mit Bildung verknüpft und gesehen, dass Bildungszuwachs und Aufholen zeitlich auseinanderfallen. |\n| **C** | 3/3 | Wirkungsweg, alternative Erklärung und Gegenbeispiel Tirsan mit je 20 % Wachstum sind vollständig. |\n| **D** | 3/3 | Du hast beide Vorschläge erklärt, gegeneinander abgewogen und deine Wahl begründet, mit passender Unsicherheit am Ende. |\n\n**Zum Vergleich mit der Musterlösung, ohne Punktabzug:**\n- **A:** Ondava holte nicht schon wegen der Verdopplung auf, sondern weil sein Einkommen mit 100 % schneller wuchs als Helmarks mit 20 %.\n- **C:** Ohne Zoll werden die Waren nur billiger, wenn die Anbieter die Ersparnis an die Käufer weitergeben.\n- **D:** Ein weiteres Argument gegen den Zuschuss wäre: Waren die Maschinenkäufe ohnehin geplant, bringt er allein keine zusätzliche Produktion. Auch die Wahl des Zuschusses hätte sich mit seiner frühen Wirkung begründen lassen.\n\nDamit ist die Einheit „Warum manche Länder aufholen“ mit ihrer Prüfung abgeschlossen. Als Nächstes würde **„Folgen der Abwanderung von Fachkräften analysieren“** folgen.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "expectedStateVersion": 101,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 19
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Abwanderung von Fachkräften analysieren\n\nDie Kernfrage: **Wer gewinnt und wer verliert, wenn ausgebildete Menschen auswandern, und was folgt daraus für eine Anwerberegel?** Die Abwanderung heißt auch Brain Drain. Geld, das Ausgewanderte an ihre Familien schicken, heißt Rücküberweisung.\n\nDu kannst es direkt an diesem Fall versuchen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\n## Softwarefachkräfte verlassen Brisa\n\nBrisa und Nordal sind erfundene Länder, alle Zahlen sind Modelldaten. Brisa hat 5 Millionen Einwohner. Vor vier Jahren arbeiteten dort 10 000 Softwarefachkräfte. Seitdem ist Folgendes geschehen:\n\n- 2 400 Softwarefachkräfte wanderten nach Nordal aus. 400 arbeiten wieder als Softwarefachkräfte in Brisa. Die übrigen arbeiten weiter als Softwarefachkräfte in Nordal.\n- 800 Menschen haben den Beruf nur gelernt, weil sie auf eine Stelle im Ausland hofften. Sie sind dann doch in Brisa geblieben und arbeiten dort.\n- Alle übrigen Zugänge und Abgänge gleichen sich aus. Die Einwohnerzahl ist gleich geblieben.\n- Die Ausgewanderten überweisen ihren Familien zusammen 9 Millionen Euro im Jahr.\n- Eine Ausbildung kostet den Staat Brisa 12 000 Euro.\n- In Nordal würden ohne die Zugewanderten 8 000 Softwarefachkräfte fehlen.\n\n**a)** Berechne, wie viele Softwarefachkräfte heute in Brisa arbeiten. Gib auch an, wie viele es vor vier Jahren und heute je 10 000 Einwohner sind. Berechne dann, um wie viel Prozent die Lücke in Nordal geschrumpft ist.\n\n**b)** Erkläre, wem die Rücküberweisungen helfen und warum durch die Zahlungen allein nicht mehr Softwarefachkräfte in Brisa arbeiten.\n\n**c)** Eine Zeitung in Brisa schreibt: „Hätte niemand auswandern können, hätten wir heute 2 400 Softwarefachkräfte mehr.“ Finde den Denkfehler und berechne den richtigen Unterschied.\n\n**d)** Brisa plant eine Regel: „Wer die staatlich bezahlte Ausbildung macht, muss danach drei Jahre in Brisa arbeiten oder 12 000 Euro an den Staat zurückzahlen.“ Erschließe zuerst, welche Folgen der Abwanderung die Regel mildern soll. Nenne dann einen Grund dafür und einen dagegen. Begründe, welcher für dich schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

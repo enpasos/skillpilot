@@ -1,0 +1,961 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "cbb53aff-5d70-5778-8890-df3043334ad2",
+ "label": "who-bears-the-cost-of-a-tariff",
+ "title": "Wer einen Zoll bezahlt",
+ "taskId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+ "contentSha256": "sha256:9ecfb8a950b0a95d3a762ad62c0e142707018b6a8085c13d95c7227c331a2159",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+     "completed": true,
+     "turn": 43,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+     "completed": true,
+     "turn": 48,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 7,
+   "stoppedAtGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a2bdce9c07a1876daf704bd10dc3acef97d99eef918ca001275c5a6fba99bb32",
+    "rubricRevision": "sha256:3c0ed2cc975769a1cdc7ebbc9ffba1ae4364ba938a6958ad89cc6ac063706191",
+    "fingerprint": "sha256:1ecd3f12a6b496e80d01cce32291e903d7e4d5e68065ef1fb948ec682f83c022",
+    "passedAt": "2026-12-28T22:29:53.950853Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a2bdce9c07a1876daf704bd10dc3acef97d99eef918ca001275c5a6fba99bb32",
+    "rubricRevision": "sha256:3c0ed2cc975769a1cdc7ebbc9ffba1ae4364ba938a6958ad89cc6ac063706191",
+    "fingerprint": "sha256:1ecd3f12a6b496e80d01cce32291e903d7e4d5e68065ef1fb948ec682f83c022",
+    "passedAt": "2026-12-28T22:29:53.950853Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+   "toTitle": "Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden",
+   "to": {
+    "block": "rules-for-world-trade",
+    "unitId": "ca267777-f801-5638-9f3f-8936215386dd"
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:27:03.934Z",
+   "endedAt": "2026-12-28T22:28:10.853Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:28:11.479Z",
+   "endedAt": "2026-12-28T22:30:11.104Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b6db337-3fc6-5c30-860d-c8fbd535cb5c": "Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen",
+  "87ee2b5a-8d10-51e4-a288-539e5ac251ea": "Gewinner und Verlierer der Handelspolitik bestimmen",
+  "ecfd4dd4-4b08-59f4-9841-159f68043259": "Modellland streitet über ausländische Fahrräder",
+  "e7542590-40e7-5d06-99f3-f295be1f9e12": "Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden",
+  "54049ed4-9364-5564-a55a-3959193d9018": "Einen Handelskonflikt analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.6793,
+  "learnerUsd": 0.1289,
+  "totalUsd": 0.8082
+ },
+ "startedAt": "2026-12-28T22:27:03.934Z",
+ "finishedAt": "2026-12-28T22:30:11.104Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen**\n\nEs geht um die Frage: Wer bezahlt eigentlich einen Zoll?\n\n**Der Fall**\n\nIn Modellland kostet ein Elektroauto 30.000 €, egal ob es aus dem Inland oder dem Ausland kommt, und alle Autos sind gleich gut. Nun verlangt der Staat **6.000 € Zoll** je ausländischem Auto, also eine Abgabe auf eingeführte Waren. Alle Zahlen sind erfunden.\n\n| Preis (Tsd. €) | Nachfrage | heimisches Angebot | ausländisches Angebot |\n|---|---|---|---|\n| 28 | 104 | 36 | 44 |\n| 30 | 100 | 40 | 60 |\n| 34 | 92 | 48 | 92 |\n| 36 | 88 | 52 | 108 |\n\nDie Mengen sind in Tausend Autos pro Jahr angegeben. Zwischen den Werten verlaufen die Kurven geradlinig.\n\nEine wichtige Lesehilfe: Für ausländische Anbieter zählt der **Erlös**, also das, was ihnen nach Abzug des Zolls je Auto bleibt. Ihr Angebot liest du deshalb in der Zeile ihres Erlöses ab, nicht in der Zeile des Ladenpreises.\n\n**Deine erste Idee:** Kostet ein Auto nach dem Zoll 36.000 €, also genau 6.000 € mehr? Prüfe mit der Tabelle, ob Angebot und Nachfrage dann zusammenpassen, und schätze, welcher Preis sich stattdessen einstellt.\n\nWenn dir Zölle neu sind, erkläre ich dir zuerst an einem Beispiel, wie man das angeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen**\n\nDie Kernfrage dabei ist: **Wer bezahlt eigentlich einen Zoll?**\n\nStell dir vor, in Modellland kostet ein Elektroauto 30.000 Euro, egal ob es aus dem Inland oder dem Ausland kommt. Alle Autos sind gleich gut, und es herrscht Freihandel. Nun verlangt der Staat 6.000 Euro Zoll je ausländischem Auto.\n\n**Was vermutest du: Steigt der Preis für die Käufer um die vollen 6.000 Euro, um weniger oder gar nicht? Und warum?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch zuerst am Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Preis steigt für die Käufer, aber nicht unbedingt um die vollen 6.000 Euro. Die inländischen Hersteller können ihre Preise zwar auch anheben, aber vielleicht senken die ausländischen Anbieter ihren Preis etwas, um nicht zu viele Kunden zu verlieren, und tragen so einen Teil des Zolls selbst.",
+   "coach": [
+    "**Deine Vermutung trifft hier zu, und dein Grund ist ein wichtiger Teil der Erklärung.** Ob und wie stark sich der Zoll aufteilt, hängt davon ab, wie gut beide Seiten ausweichen können.\n\nAm Beispiel mit erfundenen Zahlen (Preise in Euro, Autos pro Jahr):\n\n| Käuferpreis | gesucht | heimisches Angebot | Erlös der Ausländer nach Zoll | ausländisches Angebot |\n|---|---|---|---|---|\n| 30.000 (vorher, ohne Zoll) | 100.000 | 40.000 | 30.000 | 60.000 |\n| 34.000 (mit Zoll) | 92.000 | 48.000 | 28.000 | 44.000 |\n\n- **Der neue Preis** liegt dort, wo Nachfrage und Angebot wieder zusammenpassen: 48.000 + 44.000 = 92.000.\n- **Die Last:** Die Käufer tragen 4.000 Euro, die ausländischen Anbieter 2.000 Euro.\n- **Die heimischen Hersteller** bekommen ebenfalls 34.000 Euro und verkaufen mehr.\n- **Der Staat** nimmt 6.000 Euro je *eingeführtem* Auto ein, also 264 Millionen Euro.\n\nJetzt du, mit einem Fall, in dem die ausländischen Anbieter anders reagieren können.\n\n**Zoll auf Waschmaschinen**\n\nModellland Nord führt Waschmaschinen ein. Alle Maschinen sind gleich gut. Ausländische Anbieter liefern Nord jede gewünschte Menge, solange ihnen 400 Euro je Maschine bleiben. Für weniger liefern sie nicht, denn auf anderen Märkten bekommen sie ebenfalls 400 Euro je Maschine. Alle Zahlen sind erfunden, die Mengen gelten für ein Jahr.\n\n| Preis in Euro | gesuchte Maschinen | heimisches Angebot |\n|---|---|---|\n| 400 | 90.000 | 30.000 |\n| 450 | 80.000 | 45.000 |\n| 500 | 70.000 | 60.000 |\n| 520 | 66.000 | 66.000 |\n\nBisher gilt Freihandel, und eine Maschine kostet 400 Euro. Nun kommt ein Zoll von 50 Euro je eingeführter Maschine.\n\n**a)** Bestimme mit Zoll:\n- den Preis für die Käufer\n- den Erlös der ausländischen Anbieter je Maschine\n- die gekaufte, die heimische und die eingeführte Menge\n- die Einnahmen des Staates\n\nZeichne dazu das Diagramm auf Papier. Beschreibe die Achsen, zwei Punkte je Linie, die waagerechten Linien und die Fläche der Einnahmen. Du kannst auch ein Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die ausländischen Anbieter liefern nur, wenn ihnen 400 Euro bleiben. Deshalb können sie den Zoll nicht mittragen.\n\n- **Käuferpreis:** 400 + 50 = **450 Euro**\n- **Erlös der Ausländer:** 450 − 50 = **400 Euro** je Maschine\n- **Gekaufte Menge:** bei 450 Euro laut Tabelle **80.000**\n- **Heimische Menge:** **45.000**\n- **Einfuhr:** 80.000 − 45.000 = **35.000** (vorher 90.000 − 30.000 = 60.000)\n- **Staatseinnahmen:** 50 · 35.000 = **1.750.000 Euro**\n\nKurz geprüft: 45.000 + 35.000 = 80.000, das passt. Bei 520 Euro wäre gar keine Einfuhr nötig, aber so hoch steigt der Preis nicht, weil die Ausländer schon für 450 Euro liefern.\n\n**Diagramm:**\n- **Achsen:** waagerecht die Menge (Maschinen pro Jahr), senkrecht der Preis in Euro\n- **Nachfrage (fallend):** durch (90.000 | 400) und (70.000 | 500)\n- **Heimisches Angebot (steigend):** durch (30.000 | 400) und (60.000 | 500)\n- **Waagerechte Linien:** bei 400 Euro (Weltmarktpreis) und bei 450 Euro (mit Zoll)\n- **Fläche der Einnahmen:** Rechteck zwischen 400 und 450 Euro, von der Menge 45.000 bis 80.000\n\nHier bezahlen also die Käufer den ganzen Zoll, anders als beim Elektroauto, weil die ausländischen Anbieter auf andere Märkte ausweichen können.",
+   "coach": [
+    "**a) ist vollständig richtig**, auch das Diagramm. Du hast den entscheidenden Punkt selbst erkannt: Die ausländischen Anbieter können auf andere Märkte ausweichen, deshalb bleibt der ganze Zoll bei den Käufern.\n\nJetzt die restlichen Teile:\n\n**b)** Jetzt rückwärts: Betrachte **Modellland Süd** getrennt von Nord. Süd hat andere ausländische Anbieter. Sie können ihre Maschinen nur dort verkaufen. Je mehr ihnen je Maschine bleibt, desto mehr liefern sie. Süd erhebt 50 Euro Zoll je eingeführter Maschine. Die Einfuhr geht weiter, und der Käuferpreis steigt von 400 auf 420 Euro.\nBestimme den Erlös der ausländischen Anbieter je Maschine. Erschließe aus der Aufteilung des Zolls, wer dort schlechter ausweichen kann.\n\n**c)** Modellland **Nord** ersetzt den Zoll durch ein Kontingent: Höchstens 35.000 Maschinen dürfen ins Land. Die Erlaubnis dafür verschenkt der Staat an Importfirmen.\nBestimme den Preis. Vergleiche mit dem Zoll, wohin die 50 Euro je Maschine fließen.\n\n**d)** Jemand sagt: „Ein doppelt so hoher Zoll bringt Modellland Nord doppelt so hohe Einnahmen.“\nPrüfe das mit einer Rechnung. Gib auch an, ab welchem Zoll der Staat gar nichts mehr einnimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b) Modellland Süd**\n\n- Erlös der Ausländer: 420 − 50 = **370 Euro** je Maschine\n- Von den 50 Euro Zoll tragen die Käufer 420 − 400 = **20 Euro** und die ausländischen Anbieter 400 − 370 = **30 Euro**.\n\n**Die ausländischen Anbieter können schlechter ausweichen**, weil sie den größeren Teil tragen. Das passt dazu, dass sie ihre Maschinen nur in Süd verkaufen können.\n\n**c) Kontingent in Nord**\n\nGesucht ist der Preis, bei dem Nachfrage minus heimisches Angebot genau 35.000 ergibt:\n\n- bei 400: 90.000 − 30.000 = 60.000 (mehr als erlaubt)\n- bei 450: 80.000 − 45.000 = **35.000** (passt)\n\nDer Preis ist also **450 Euro**, wie beim Zoll, und auch die Mengen sind gleich. Die ausländischen Anbieter bekommen weiter 400 Euro, denn sie haben sich ja nicht verändert.\n\nDer Unterschied ist, wohin die 50 Euro gehen: Beim Zoll bekommt sie der Staat. Beim Kontingent bekommen sie die **Importfirmen**, die für 400 Euro einkaufen und für 450 Euro verkaufen: 50 · 35.000 = **1.750.000 Euro**. Der Staat bekommt nichts, weil er die Erlaubnis verschenkt.\n\n**d) Doppelter Zoll**\n\n- Zoll 100 Euro: Preis 400 + 100 = 500 Euro\n- Einfuhr: 70.000 − 60.000 = 10.000\n- Einnahmen: 100 · 10.000 = **1.000.000 Euro**\n\n**Die Aussage ist falsch.** Doppelt so viel wären 3.500.000 Euro, tatsächlich sinken die Einnahmen sogar. Der Satz je Maschine verdoppelt sich zwar, aber die Einfuhr fällt von 35.000 auf 10.000.\n\nGar nichts nimmt der Staat **ab 120 Euro Zoll** ein: Dann kostet eine eingeführte Maschine 520 Euro, und bei diesem Preis decken die heimischen Anbieter die ganze Nachfrage (66.000 = 66.000). Die Einfuhr ist null. Auch bei einem noch höheren Zoll bleibt der Preis bei 520 Euro.",
+   "coach": [
+    "**Stark gelöst, b) bis d) sind alle richtig.** Meiner Einschätzung nach beherrschst du das Lernziel, und es ist als gemeistert gespeichert.\n\n- **Rückwärts gedacht (b):** Aus dem Käuferpreis hast du die Aufteilung 20 zu 30 Euro erschlossen und richtig gefolgert, wer schlechter ausweichen kann.\n- **Zoll und Kontingent (c):** Preis und Mengen sind hier gleich, aber die 1,75 Millionen Euro gehen an die Importfirmen statt an den Staat.\n- **Doppelter Zoll (d):** Du hast nicht nur die Behauptung widerlegt, sondern auch die Grenze von 120 Euro begründet, ab der nichts mehr eingeführt wird.\n\nAls Nächstes würde **„Gewinner und Verlierer der Handelspolitik bestimmen“** gut anschließen: Wie treffen Zoll und Freihandel Käufer, heimische Anbieter, Beschäftigte und Staat, und wie ist diese Verteilung zu beurteilen?\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zu den Zöllen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "87ee2b5a-8d10-51e4-a288-539e5ac251ea"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Gewinner und Verlierer der Handelspolitik bestimmen**\n\nBleiben wir beim Elektroauto. Durch den Zoll ist der Preis von 30.000 auf 34.000 Euro gestiegen.\n\n- **Karla** will ein Auto kaufen und ärgert sich.\n- **Emre** arbeitet in einer heimischen Autofabrik und ist froh.\n\n**Was meinst du: Wer gewinnt und wer verliert durch den Zoll noch, außer Karla und Emre? Und findest du diese Verteilung vertretbar?**\n\nEine erste Einschätzung in wenigen Sätzen reicht. Wenn du lieber zuerst eine Erklärung hören oder direkt eine Übungsaufgabe lösen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gewinner und Verlierer der Handelspolitik bestimmen\n\nDu kennst schon die Wirkungen von Zöllen. Jetzt geht es darum, **wen** sie wie treffen und ob diese Verteilung vertretbar ist.\n\nKarla und Emre leben beide in Modellland. Karla will ein Elektroauto kaufen, Emre arbeitet in einer heimischen Autofabrik. Ein Zoll von 6 000 € auf eingeführte Autos hat den Preis von 30 000 € auf 34 000 € steigen lassen. Alle Autos gelten als gleich gut.\n\n| pro Jahr | Freihandel | mit Zoll |\n|---|---|---|\n| Preis je Auto | 30 000 € | 34 000 € |\n| gekaufte Autos | 100 000 | 92 000 |\n| davon heimische | 40 000 | 48 000 |\n| Zolleinnahmen des Staates | keine | 264 Mio. € |\n\n**Deine erste Einschätzung:** Wer gewinnt durch den Zoll und wer verliert? Denk an Käufer, heimische Anbieter, Beschäftigte und den Staat, gern auch mit einer ersten Vermutung.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Karla als Käuferin verliert, weil das Auto 4 000 € teurer ist, während die heimischen Autofirmen, Beschäftigte wie Emre und der Staat (264 Mio. € Zolleinnahmen) gewinnen. Insgesamt geht aber wahrscheinlich etwas verloren, weil auch 8 000 Autos weniger gekauft werden.",
+   "coach": [
+    "Das passt gut: Karla verliert, während die heimischen Autofirmen, Emre und der Staat gewinnen. Auch dein Hinweis auf die 8 000 Autos ist wichtig: Diese Käufe, die sich beim Freihandel gelohnt haben, finden nicht mehr statt.\n\nZwei Ergänzungen:\n\n- **Alle Käufer zahlen mehr**, auch die von heimischen Autos. Deren Anbieter können jetzt ebenfalls 34 000 € verlangen.\n- **„Beschäftigte“ sind nicht eine einzige Gruppe.** In Emres Fabrik entstehen Stellen. Anderswo können aber welche wegfallen, etwa in Autohäusern oder, bei einem Gegenzoll, in der Ausfuhr.\n\nJetzt bist du an einem neuen Fall dran, diesmal in umgekehrter Richtung.\n\n### Der Schuhzoll fällt weg\n\nModellland hat bisher 20 € Zoll auf jedes eingeführte Paar Schuhe erhoben und schafft ihn nun ab. Alle Schuhe sind gleich gut. Die Zahlen sind erfunden und gelten für ein Jahr.\n\n| | mit Zoll | ohne Zoll |\n|---|---|---|\n| Preis je Paar | 80 € | 65 € |\n| gekaufte Paare | 10 Mio. | 12 Mio. |\n| heimische Paare | 4 Mio. | 3 Mio. |\n| eingeführte Paare | 6 Mio. | 9 Mio. |\n\nHeimische Schuhfabriken brauchen eine Stelle je 1 000 Paare im Jahr. Sie liegen alle in einer Region mit wenig anderer Arbeit. Handel und Transport brauchen eine Stelle je 5 000 verkaufte Paare, egal woher diese kommen. Diese Stellen verteilen sich über das ganze Land.\n\n**a)** Bestimme, wie die Abschaffung Käufer, heimische Hersteller, Beschäftigte und Staat trifft. Nenne zu jeder Gruppe eine passende Zahl. Berechne dabei, wie sich die Zahl der Stellen in jedem der beiden Bereiche ändert und welche Einnahmen dem Staat fehlen.\n\n**b)** Eine Zeitung schreibt: „Schuhe werden billiger. Freihandel ist also für alle ein Gewinn.“ Finde den Denkfehler.\n\n**c)** Eine Frau aus Modellland sagt: „Ich kaufe Schuhe jetzt billiger und habe trotzdem mehr verloren als gewonnen.“ Erschließe zwei verschiedene Gruppen, zu denen sie gehören könnte, und begründe.\n\n**d)** Beurteile, ob die Abschaffung zu einer vertretbaren Verteilung führt. Wäge einen Grund dafür und einen Grund dagegen ab. Sag dann, was der Staat für die Verlierer tun könnte und welchen Nachteil das hat.\n\nDu kannst in Stichpunkten antworten, deine Rechnungen aber bitte mit angeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Käufer gewinnen:** 80 € − 65 € = 15 € weniger je Paar. Bei den 10 Mio. Paaren, die sie vorher schon gekauft haben, sind das 150 Mio. € Ersparnis. Dazu kommen 2 Mio. Paare, die sich jetzt erst lohnen.\n- **Heimische Hersteller verlieren:** 1 Mio. Paare weniger und ein niedrigerer Preis. Umsatz vorher 4 Mio. · 80 € = 320 Mio. €, nachher 3 Mio. · 65 € = 195 Mio. €, also −125 Mio. € (Umsatz, nicht Gewinn).\n- **Beschäftigte in den Fabriken:** vorher 4 Mio. : 1 000 = 4 000 Stellen, nachher 3 000, also **−1 000**.\n- **Handel und Transport:** vorher 10 Mio. : 5 000 = 2 000 Stellen, nachher 12 Mio. : 5 000 = 2 400, also **+400**.\n- Insgesamt sind das 6 000 → 5 400 Stellen, also −600.\n- **Staat verliert:** 6 Mio. eingeführte Paare · 20 € = **120 Mio. €** fehlen (ohne Zoll gibt es keine Einnahmen mehr).\n\n**b)** Der Fehler ist, von den billigeren Schuhen auf „alle“ zu schließen. Die Zeitung schaut nur auf die Käufer. Die Hersteller, die 1 000 Fabrikbeschäftigten und der Staat verlieren. Auch wenn die Gesellschaft insgesamt gewinnt, gewinnt nicht jeder Einzelne.\n\n**c)**\n1. Eine Arbeiterin aus einer Schuhfabrik, die ihre Stelle verliert: Sie spart vielleicht 30 € bei zwei Paar im Jahr, verliert aber ihren Lohn. In der Region gibt es wenig andere Arbeit, und die neuen Stellen im Handel sind über das ganze Land verteilt.\n2. Eine Ladenbesitzerin oder Bäckerin in der Schuhregion: Wenn dort Leute arbeitslos werden, kaufen sie weniger bei ihr ein, und ihr Einkommen sinkt.\n\n**d)**\n- **Dafür:** Alle Käufer sparen, zusammen mindestens 150 Mio. €. Das hilft besonders Haushalten mit wenig Geld, weil Schuhe bei ihnen einen größeren Teil der Ausgaben ausmachen. Die 150 Mio. € sind auch mehr als die fehlenden 120 Mio. € beim Staat.\n- **Dagegen:** Die Verluste treffen wenige Menschen in einer Region sehr hart, während der Vorteil je Person klein ist.\n- **Mein Urteil:** Vertretbar finde ich die Abschaffung nur, wenn den Verlierern geholfen wird.\n- **Hilfe:** Der Staat könnte Umschulungen bezahlen und neue Betriebe in der Region fördern.\n- **Nachteil:** Das kostet Geld, obwohl schon 120 Mio. € Einnahmen fehlen, also braucht man höhere Steuern oder muss woanders sparen. Außerdem klappt eine Umschulung nicht bei allen, zum Beispiel bei Älteren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Das Lernziel **„Gewinner und Verlierer der Handelspolitik bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle Zahlen und Richtungen stimmen. Gut ist auch dein Hinweis, dass die 125 Mio. € Umsatz sind und nicht Gewinn.\n- **b)** Du hast den Denkfehler getroffen: Aus dem Vorteil der Käufer folgt nicht der Vorteil aller.\n- **c)** Beide Rollen sind schlüssig. Besonders die Ladenbesitzerin zeigt, dass Verluste auch Leute treffen, die nichts mit Schuhherstellung zu tun haben.\n- **d)** Du hast abgewogen, klar geurteilt und eine Hilfe samt Nachteil genannt.\n\nEine Feinheit zu d): Dass die Käufer 150 Mio. € sparen und dem Staat nur 120 Mio. € fehlen, ist noch keine Gesamtbilanz. Dafür müsste man auch die Verluste der Hersteller und Beschäftigten einbeziehen.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Modellland streitet über ausländische Fahrräder“** vor. Dort bearbeitest du einen Zoll ohne Hilfestellung, unter anderem mit einem Diagramm, und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87ee2b5a-8d10-51e4-a288-539e5ac251ea",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ecfd4dd4-4b08-59f4-9841-159f68043259"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modellland streitet über ausländische Fahrräder\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Füge auch ein gut lesbares Foto deiner Zeichnung bei.\n\n---\n\nAlle Angaben sind erfundene Modelldaten und gelten für ein Jahr.\n\n**Der Markt.** In Modellland werden heimische und ausländische Fahrräder verkauft. Alle Räder sind gleich gut und kosten gleich viel. Bisher gilt Freihandel, und ein Rad kostet 600 Euro. Die Tabelle nennt Mengen in Tausend Rädern. Zwischen den Zeilen ändern sie sich gleichmäßig.\n\n| Betrag je Rad in Euro | gesuchte Räder | heimisches Angebot | ausländisches Angebot |\n|---|---|---|---|\n| 500 | 180 | 30 | 75 |\n| 520 | 174 | 34 | 80 |\n| 540 | 168 | 38 | 85 |\n| 560 | 162 | 42 | 90 |\n| 580 | 156 | 46 | 95 |\n| 600 | 150 | 50 | 100 |\n| 620 | 144 | 54 | 105 |\n| 640 | 138 | 58 | 110 |\n| 660 | 132 | 62 | 115 |\n\nFür die gesuchten Räder und das heimische Angebot zählt der Preis, den die Käufer zahlen. Für das ausländische Angebot zählt der Erlös je Rad, also der Betrag, der den ausländischen Anbietern nach Zoll oder zusätzlichen Kosten bleibt.\n\n**Plan Zoll.** Modellland erhebt 120 Euro Zoll auf jedes eingeführte Rad.\n\n**Plan Vorschrift.** Statt des Zolls schreibt Modellland eine zusätzliche Prüfung der Bremsen vor. Heimische Räder erfüllen die Vorschrift schon und haben keine neuen Kosten. Ausländischen Anbietern entstehen je Rad gleich hohe Mehrkosten, die sie an eine private Prüffirma zahlen. Fachleute haben mit der Tabelle berechnet: Mit der Vorschrift werden 90 000 Räder eingeführt.\n\n**Die Menschen.** Heimische Fahrradfabriken brauchen eine Stelle für je 50 hergestellte Räder. Sie liegen in einer Region mit wenig anderer Arbeit. Fahrradläden brauchen eine Stelle für je 200 verkaufte Räder, egal woher diese kommen. Familien mit kleinem Einkommen kaufen ebenso viele Räder wie Familien mit großem Einkommen. Wofür der Staat Einnahmen aus dem Zoll verwenden würde, ist offen. Ein Nachbarland überlegt, auf den Plan Zoll mit einem Gegenzoll auf Käse aus Modellland zu antworten.\n\n---\n\n### Aufgaben\n\n**A.** Für das Diagramm zum Plan Zoll gibt es zwei Vorschläge, wie das Gesamtangebot mit Zoll verläuft. Beide Linien sind gerade. Die erste Zahl ist die Menge in Tausend Rädern, die zweite der Preis für die Käufer in Euro.\n- Linie K geht durch (129 | 620) und (147 | 660).\n- Linie L geht durch (105 | 620) und (123 | 660).\n\nWähle die richtige Linie und begründe deine Wahl mit der Tabelle. Zeichne das Marktdiagramm auf Papier. Bestimme damit den Preis für die Käufer, den Erlös der ausländischen Anbieter je Rad sowie die gekaufte, die heimische und die eingeführte Menge. Beschreibe dein Diagramm so, dass man es nachzeichnen kann: beide Achsen mit Einheit, je zwei Punkte für Nachfrage und heimisches Angebot, die gewählte Linie mit ihrem Schnittpunkt mit der Nachfrage und die waagerechte Linie für den Erlös. Gib außerdem mit ihren Grenzen die Fläche an, die die Einnahmen des Staates zeigt.\n\n**B.** Erschließe aus der eingeführten Menge, welchen Preis die Käufer beim Plan Vorschrift zahlen und wie hoch die Mehrkosten je ausländischem Rad sind. Vergleiche die Vorschrift dann mit einem Zoll, der genauso hoch ist wie diese Mehrkosten: Was ist bei Preis und Mengen gleich, und wohin fließt das Geld jeweils? Berechne außerdem, wie viel der Staat durch diesen gleich hohen Zoll einnehmen würde.\n\n**C.** Ein Minister wirbt für den Plan Zoll: „Wir führen im Jahr 100 000 Räder ein. Der Zoll bringt uns also 12 Millionen Euro. Bezahlt wird er ganz vom Ausland. In Modellland verliert deshalb niemand.“ Beurteile diese Behauptung. Gib an, wie sich die 120 Euro auf Käufer und ausländische Anbieter verteilen. Vergleiche mit der Tabelle, wie Einfuhrbedarf und ausländisches Angebot auf eine gleich große Preisänderung reagieren. Erkläre damit, warum die beiden Seiten genau diese Beträge tragen. Nenne eine Gruppe in Modellland, die verliert. Erkläre außerdem, welcher Fehler in der Rechnung des Ministers steckt, und berechne die richtigen Einnahmen des Staates.\n\n**D.** Gib an, ob Käufer, heimische Hersteller und Staat durch den Plan Zoll gewinnen oder verlieren. Berechne, wie sich die Zahl der Stellen in den Fabriken und in den Läden ändert. Eine Abgeordnete sagt: „In beiden Branchen zusammen gibt es mit dem Zoll mehr Stellen. Das reicht als Grund, ihn einzuführen.“ Beurteile das: Wäge den Gewinn an Stellen gegen einen Nachteil für eine Gruppe ab, die in ihrer Rechnung nicht vorkommt. Stütze beide Gründe auf das Material oder deine Ergebnisse. Entscheide dann, ob Modellland den Zoll einführen oder beim Freihandel bleiben soll, und begründe, warum der eine Grund für dich schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Plan Zoll**\n\n**Linie K ist richtig.** Mit Zoll bekommen die ausländischen Anbieter 120 € weniger, als die Käufer zahlen. Das heimische Angebot richtet sich weiter nach dem Käuferpreis.\n- Bei 620 €: 54 heimisch + 75 ausländisch (Erlös 500 €) = 129\n- Bei 660 €: 62 heimisch + 85 ausländisch (Erlös 540 €) = 147\n\nLinie L ist falsch: 105 = 30 + 75. Dort wurde auch das heimische Angebot so behandelt, als müssten die heimischen Anbieter Zoll zahlen.\n\n**Gleichgewicht:** Bei 620 € werden 144 gesucht und 129 angeboten, das ist zu wenig. Bei 640 € werden 138 gesucht und 58 + 80 = 138 angeboten, das passt.\n- Käuferpreis: **640 €**\n- Erlös der Ausländer: 640 − 120 = **520 €**\n- gekauft: **138 000**, heimisch: **58 000**, eingeführt: **80 000**\n\n**Diagramm** (ein Foto hänge ich nicht an, deshalb die Beschreibung zum Nachzeichnen):\n- x-Achse: Menge in Tausend Rädern, y-Achse: Preis bzw. Betrag je Rad in Euro\n- Nachfrage: Gerade durch (180 | 500) und (132 | 660)\n- Heimisches Angebot: Gerade durch (30 | 500) und (62 | 660)\n- Linie K (Gesamtangebot mit Zoll): durch (129 | 620) und (147 | 660), schneidet die Nachfrage bei (138 | 640)\n- Waagerechte Linie für den Erlös bei 520 €\n- **Staatseinnahmen:** Rechteck zwischen den Mengen 58 und 138 und zwischen 520 € und 640 €\n\n**B. Plan Vorschrift**\n\nEinfuhr = Nachfrage − heimisches Angebot. Bei 620 € ist das 144 − 54 = 90. Also zahlen die Käufer **620 €**.\n90 000 Räder bieten die Ausländer bei einem Erlös von 560 € an. Die **Mehrkosten** sind also 620 − 560 = **60 €**.\n\nEin Zoll von 60 € ergibt dasselbe: Preis 620 €, Erlös 560 €, 144 000 gekauft, 54 000 heimisch, 90 000 eingeführt.\nDer Unterschied liegt beim Geld: Beim Zoll geht es an den Staat, bei der Vorschrift an die private Prüffirma. Der Staat bekommt dann nichts.\nEinnahmen beim 60-€-Zoll: 90 000 · 60 € = **5,4 Mio. €**\n\n**C. Behauptung des Ministers**\n\nDie Behauptung ist falsch.\n\n**Verteilung der 120 €:** Die Käufer zahlen 40 € (600 → 640 €), die ausländischen Anbieter tragen 80 € (600 → 520 €).\n\n**Reaktion je 20 € Preisänderung:**\n- Einfuhrbedarf: Die Nachfrage ändert sich um 6 000, das heimische Angebot um 4 000, zusammen also um **10 000**.\n- Ausländisches Angebot: **5 000**\n\nDer Einfuhrbedarf reagiert doppelt so stark. Die Käufer können besser ausweichen (nicht kaufen oder heimische Räder nehmen) und tragen deshalb nur halb so viel wie die Ausländer. Probe: 40 € · 10 000/20 € = 20 000 weniger Bedarf, und 80 € · 5 000/20 € = 20 000 weniger Angebot. Beides passt zum Rückgang von 100 000 auf 80 000.\n\n**Verlierer in Modellland:** die Käufer. Sie zahlen 40 € mehr je Rad, auch für heimische, und 12 000 Räder werden weniger gekauft.\n\n**Rechenfehler:** Der Minister rechnet mit der Einfuhr beim Freihandel (100 000), obwohl sie durch den Zoll sinkt. Richtig sind 80 000 · 120 € = **9,6 Mio. €**.\n\n**D. Stellen und Entscheidung**\n\n- Käufer **verlieren**, heimische Hersteller **gewinnen**, der Staat **gewinnt** (9,6 Mio. €).\n- Fabriken: 50 000/50 = 1 000 → 58 000/50 = 1 160, also **+160**\n- Läden: 150 000/200 = 750 → 138 000/200 = 690, also **−60**\n- zusammen **+100 Stellen**\n\n**Dafür:** Es entstehen netto 100 Stellen, und die 160 Fabrikstellen liegen in einer Region, in der es wenig andere Arbeit gibt.\n**Dagegen:** Familien mit kleinem Einkommen kommen in der Rechnung der Abgeordneten nicht vor. Sie kaufen ebenso viele Räder wie reiche Familien, die 40 € Aufschlag belasten sie also im Verhältnis zum Einkommen stärker.\n\nDie Abgeordnete hat damit zu kurz gedacht: Mehr Stellen allein reichen nicht als Grund. Außerdem könnte der Gegenzoll auf Käse dort Stellen kosten.\n\n**Meine Entscheidung: beim Freihandel bleiben.** Die Belastung trifft alle Käufer im Land, bei den 138 000 noch gekauften Rädern sind das 138 000 · 40 € = 5,52 Mio. € im Jahr. Dem stehen nur 100 Stellen netto gegenüber, das sind rund 55 000 € je Stelle. Die Zolleinnahmen könnten einen Teil ausgleichen, aber ihre Verwendung ist offen. Der Region würde ich lieber gezielt helfen, auch wenn das Geld kostet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Diagramm | 3 / 3 | Linie K mit der Tabelle begründet und L widerlegt. 640 €, 520 € sowie 138 000, 58 000 und 80 000 Räder stimmen, ebenso die Einnahmenfläche. |\n| **B** Vorschrift | 3 / 3 | 620 € und 60 € Mehrkosten richtig erschlossen. Gleiche Preise und Mengen erkannt, aber anderer Geldfluss. 5,4 Mio. € stimmen. |\n| **C** Minister | 3 / 3 | Aufteilung 40 € zu 80 € aus den Mengenreaktionen erklärt, Verlierer genannt, Rechenfehler gefunden, 9,6 Mio. € berechnet. |\n| **D** Urteil | 3 / 3 | Alle Wirkungen und die Stellen (+160, −60) richtig, beide Gründe gestützt und klar abgewogen. |\n\n**Zur Zeichnung:** Ich hatte zusätzlich um ein Foto gebeten. Gewertet habe ich deine Beschreibung, weil man das Diagramm damit vollständig nachzeichnen kann und die Bewertungsvorgaben das zulassen. In einer Klausur solltest du die Zeichnung trotzdem immer mit abgeben.\n\n**Zum Vergleich mit der Musterlösung:**\n- In C kannst du neben den Käufern auch die Beschäftigten der Fahrradläden als Verlierer nennen.\n- In D sind beide Entscheidungen möglich. Für den Zoll ließe sich sagen, dass eine Stelle ein ganzes Einkommen sichert und in dieser Region schwer zu ersetzen ist.\n- Deine rund 55 000 € je Stelle sind ein anschauliches Argument. Sie messen aber nur den Aufschlag der Käufer je zusätzlicher Stelle, nicht die Kosten für das ganze Land. Ein Teil des Geldes geht ja an heimische Hersteller und den Staat.\n\nAls Nächstes ist **„Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e7542590-40e7-5d06-99f3-f295be1f9e12"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.8,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden\n\nBeim Zoll hast du gesehen, was er bewirkt. Jetzt geht es darum, wer bei solchen Streitfällen und anderen grenzüberschreitenden Problemen helfen kann, und wo diese Hilfe endet.\n\n**Marland** ist ein erfundenes Land, das vom Tee lebt. In einem Jahr kommen vier Sorgen zusammen:\n\n1. **Zoll:** Bergland verlangt auf Tee aus Marland 20 % Zoll, auf gleichartigen Tee aus anderen Ländern nur 5 %.\n2. **Geld:** Nach einer Missernte fehlt fremdes Geld, um Medikamente aus dem Ausland zu bezahlen.\n3. **Hafen:** Das Land braucht einen größeren Hafen. Der Bau dauert Jahre.\n4. **Meer:** Alle Länder der Region fangen zu viel Fisch.\n\nZur Auswahl stehen die Welthandelsorganisation (WTO), der Internationale Währungsfonds (IWF), die Weltbank und die Vereinten Nationen (UN).\n\n**Deine erste Idee:** Wer könnte bei welcher Sorge helfen? Frag dich dabei nicht zuerst, wer Geld hat, sondern was für ein Problem vorliegt. Vermutungen sind völlig in Ordnung.\n\nWenn dir die Institutionen noch wenig sagen, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54049ed4-9364-5564-a55a-3959193d9018"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.8
+   }
+  }
+ ]
+}

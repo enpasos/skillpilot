@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "749d5d7c-9d89-5bb7-ba2d-27a6ea9e071d",
+ "label": "when-choices-depart-from-the-model",
+ "title": "Wenn Menschen anders entscheiden",
+ "taskId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+ "contentSha256": "sha256:b4a1ca6ce41e4ee5a61f4892222dbf0d73daa40efa0a299c8f66661f156bfe55",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 41,
+   "firstGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+   "chosenBy": "backend",
+   "startedInTurn": 40
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+     "completed": true,
+     "turn": 44,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+     "completed": true,
+     "turn": 49,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+     "completed": true,
+     "turn": 52,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 7,
+   "stoppedAtGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4681a280dca6fae817323034cfc371ecfb749a9db17b544724149803f8c4d499",
+    "rubricRevision": "sha256:69658f19e37a5f951c4a5005cc62dc49f5079046dee798bb76560a641960547e",
+    "fingerprint": "sha256:e6fb736fd928c81cea09d391b1ad9f3d3077f3ea5f29702980e1f496819cb91c",
+    "passedAt": "2026-12-28T21:45:59.522972Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4681a280dca6fae817323034cfc371ecfb749a9db17b544724149803f8c4d499",
+    "rubricRevision": "sha256:69658f19e37a5f951c4a5005cc62dc49f5079046dee798bb76560a641960547e",
+    "fingerprint": "sha256:e6fb736fd928c81cea09d391b1ad9f3d3077f3ea5f29702980e1f496819cb91c",
+    "passedAt": "2026-12-28T21:45:59.522972Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+   "toTitle": "Preisfunktionen und dezentrale Koordination erklären",
+   "to": {
+    "block": "what-prices-do",
+    "unitId": "e9b8ce46-b83e-5e13-8363-6d932b574e98"
+   },
+   "turn": 54,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 40,
+   "goalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:43:13.496Z",
+   "endedAt": "2026-12-28T21:44:09.958Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:44:10.655Z",
+   "endedAt": "2026-12-28T21:46:05.580Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "13b6317a-d42a-5a13-8358-c85d883cb4c7": "Begrenzte Rationalität in Entscheidungen erklären",
+  "eef95305-c811-50a4-9157-bfd4e5780c24": "Entscheidungsfehler beim Konsum erkennen",
+  "0e397f08-e472-50f4-a05b-81d76dd6d3fa": "Verhaltensökonomische Experimente auswerten",
+  "9c9558f4-da84-58f7-b2b6-b2dc046d7994": "Trinkgeld am Bildschirm",
+  "3bcb976d-3e45-5c62-81ac-5ed909df202b": "Preisfunktionen und dezentrale Koordination erklären",
+  "d7963d35-e878-5d08-88c9-bf43b1c8ddf3": "Soll der Imbiss länger öffnen?",
+  "8dcc6254-214c-5d3c-9d74-821b3e8091bd": "Lernkarten - Blickwinkel und Modelle der Wirtschaft"
+ },
+ "cost": {
+  "coachUsd": 0.5898,
+  "learnerUsd": 0.1272,
+  "totalUsd": 0.717
+ },
+ "startedAt": "2026-12-28T21:43:13.496Z",
+ "finishedAt": "2026-12-28T21:46:05.580Z",
+ "transcript": [
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zusätzliche Stunde von 19 bis 20 Uhr**\n\n- Zusätzliche Einnahmen: 1 030 − 960 = **70 € pro Tag**\n- Zusätzliche Kosten: 845 − 800 = **45 € pro Tag** (Zutaten 23 € + Löhne 17 € + Strom 5 €, Miete 0 €)\n- Zusätzlicher Überschuss: 70 − 45 = **+25 €**, die Stunde lohnt sich also.\n\nDie 90 € aus der Kasse sind nicht die zusätzlichen Einnahmen, weil die Tageseinnahmen nur um 70 € gestiegen sind. Offenbar wären 20 € auch ohne die längere Öffnung eingenommen worden, nur früher. Manche Kunden kommen wahrscheinlich einfach später.\n\nDurchschnittliche Einnahmen je Stunde bei 9 Stunden: 1 030 : 9 ≈ **114,44 €**\n\n**B. Jaros Aussage zur Miete**\n\n- 8 Stunden: 96 : 8 = **12,00 €** je Stunde\n- 9 Stunden: 96 : 9 ≈ **10,67 €** je Stunde\n\n1. Die Miete je Stunde sinkt, weil derselbe feste Betrag auf mehr Stunden verteilt wird. Der Imbiss spart dadurch aber nichts, denn er zahlt weiterhin 96 € pro Tag.\n2. Die Miete ist kein Grund, länger zu öffnen. Sie ist im Voraus bezahlt, wird nicht erstattet und ist mit und ohne die zusätzliche Stunde gleich hoch. Für die Entscheidung zählen nur die 70 € gegen die 45 €.\n\n**C. Merets Schluss**\n\nÜberschüsse:\n- 8 Stunden: 960 − 800 = 160 €\n- 9 Stunden: 1 030 − 845 = 185 €\n- 10 Stunden: 175 €\n\nMeret vergleicht die falschen Tage. 175 € sind zwar mehr als 160 €, aber darin steckt der Gewinn der ersten zusätzlichen Stunde. Für die zweite Stunde muss man 10 mit 9 Stunden vergleichen: 175 − 185 = **−10 €**. Sie lohnt sich nicht.\n\nRückschluss auf die Einnahmen:\n- Kosten bei 10 Stunden: 845 + 30 = 875 €\n- Einnahmen bei 10 Stunden: 175 + 875 = 1 050 €\n- Zusätzliche Einnahmen der zweiten Stunde: 1 050 − 1 030 = **20 €**\n\nKontrolle: 20 − 30 = −10 €, das passt.\n\n**D. Angebot des Chors**\n\nRichtig ist, dass die Miete schon bezahlt ist und in keinem Fall zurückkommt. Sie spielt für die Entscheidung keine Rolle.\n\nFalsch ist, dass der Raum am Abend deshalb nichts kostet und das Angebot nichts ändert. Wenn der Imbiss selbst öffnet, verzichtet er auf die 30 € vom Chor. Das sind Opportunitätskosten.\n\n- Selbst öffnen: 70 − 45 = 25 € zusätzlich, Tagesüberschuss 185 €\n- Raum an den Chor: 30 € zusätzlich, Tagesüberschuss 160 + 30 = 190 €\n\nFrau Sander sollte im Modell also **den Raum dem Chor geben**, das bringt 5 € mehr pro Tag. Mit den Opportunitätskosten gerechnet: 70 € Einnahmen < 45 € + 30 € = 75 €.\n\nEine Folge, die in den Zahlen fehlt und für das Selbstöffnen sprechen könnte: Mit der Zeit könnte sich herumsprechen, dass der Imbiss abends länger offen hat. Dann kämen mehr Stammkunden und die Einnahmen der Abendstunde würden steigen. Schon 5 € mehr pro Tag würden den Unterschied ausgleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung „Soll der Imbiss länger öffnen?“ ist nach meiner Bewertung gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 70 € gegen 45 € richtig verglichen, die 90 € aus der Kasse erklärt und den Durchschnitt von rund 114 € berechnet |\n| **B** | 3 / 3 | Verteilen und Sparen klar getrennt, beide Werte je Stunde richtig |\n| **C** | 3 / 3 | 10 Stunden mit 9 Stunden verglichen und die 20 € Zusatzeinnahmen korrekt zurückgerechnet |\n| **D** | 3 / 3 | Bezahlte Miete und entgangene 30 € sauber unterschieden, Entscheidung für den Chor begründet und eine passende Gegenfolge genannt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. In A rechnet sie den Effekt der Kasse ganz aus: Vor 19 Uhr kamen nur 1 030 − 90 = **940 €** herein, also 20 € weniger als bisher. Du hast diese 20 € richtig als vorgezogenen Umsatz gedeutet. Die Daten zeigen den Rückgang vor 19 Uhr, dass Kunden einfach später kommen, ist eine plausible Erklärung dafür.\n\nAls Nächstes käme das Lernziel **„Begrenzte Rationalität in Entscheidungen erklären“**: Warum greifen Menschen oft zum Erstbesten, und wann ist das gar kein Fehler?\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begrenzte Rationalität in Entscheidungen erklären\n\nDie Frage dahinter: Ist jede Wahl, die nicht die beste ist, gleich ein Fehler? Falls du dazu früher schon etwas bearbeitet hast, sag mir kurz, was du gelöst hast. Sonst starten wir mit diesem Fall:\n\n> Emre (20) kauft auf dem Weg zum Bus Müsli. Im Regal stehen 40 Sorten, jede Packung kostet 4 Euro. Er will wenig Zucker, guten Geschmack und seinen Bus bekommen. Er greift zur Packung auf Augenhöhe. Zu Hause liest er, dass sie viel Zucker enthält. Ganz unten im Regal stand eine Sorte, die ihm genauso gut schmeckt und wenig Zucker hat.\n\n**War Emres Griff ein Fehler?** Und was hat ihn daran gehindert, die bessere Sorte zu nehmen?\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eef95305-c811-50a4-9157-bfd4e5780c24"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ein richtiger Fehler war es eher nicht, auch wenn die Wahl nicht die beste war, denn Emre hatte es eilig und konnte nicht 40 Sorten vergleichen. Gehindert haben ihn die Zeitnot und die große Auswahl, deshalb hat er einfach zur Packung auf Augenhöhe gegriffen.",
+   "coach": [
+    "Das ist ein guter Start. Du hast das Ergebnis vom Urteil getrennt: Die Wahl war nicht die beste, aber wegen der Zeitnot nicht unbedingt ein Fehler. Das nennt man **begrenzte Rationalität**: Man verfolgt seine Ziele, kann aber nicht alles prüfen.\n\nNeben der Zeit spielen hier noch zwei Grenzen mit:\n- **Information:** Der Zuckergehalt steht klein auf der Rückseite, Emre kennt ihn beim Zugreifen nicht.\n- **Aufmerksamkeit:** Man achtet nur auf weniges zugleich, und was auf Augenhöhe steht, fällt zuerst auf.\n\nOb schnelles Zugreifen vernünftig ist, hängt auch davon ab, ob sich weiteres Suchen **gelohnt hätte**. Dazu zwei neue Fragen:\n\n1. Angenommen, Emre will gleich **10 Packungen** kaufen. Er schätzt, dass ihm die Suche je Packung 1 Euro Vorteil bringt. Den Bus nicht zu verpassen ist ihm 3 Euro wert, und beim Suchen würde er ihn verpassen. Wie beurteilst du es jetzt, wenn er trotzdem einfach zugreift?\n2. Im Supermarkt werden Sorten auf Augenhöhe insgesamt öfter gekauft. Wie kommt es, dass **viele Menschen in dieselbe Richtung** vom rationalen Modell abweichen? Erkläre es Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zehn Packungen**\n\n- Nutzen der Suche: 10 · 1 € = 10 €\n- Kosten der Suche (Bus verpassen): 3 €\n- 10 € − 3 € = 7 € Vorteil, wenn er sucht\n\nJetzt würde ich das einfache Zugreifen eher als Fehler sehen, weil sich die Suche nach seiner eigenen Schätzung gelohnt hätte. Bei nur einer Packung wäre es 1 € − 3 € = −2 €, da war Zugreifen vernünftig.\n\n**2. Warum viele in dieselbe Richtung abweichen**\n\n1. Im rationalen Modell würde jeder alle Sorten vergleichen, und der Platz im Regal wäre egal.\n2. In Wirklichkeit haben die Leute nur begrenzt Zeit und Aufmerksamkeit und prüfen nicht alles.\n3. Die Packungen auf Augenhöhe fallen fast allen zuerst auf.\n4. Viele nehmen dann die erste, die gut genug erscheint, und suchen nicht weiter.\n5. Weil alle vor demselben Regal mit derselben Anordnung stehen, gleichen sich die Abweichungen nicht zufällig aus. Sie gehen alle zu den Sorten auf Augenhöhe, deshalb werden diese öfter verkauft.\n\nIch vermute, dass Hersteller und Supermärkte das auch ausnutzen.",
+   "coach": [
+    "Beides stimmt.\n\n- **Zehn Packungen:** Du hast Nutzen und Kosten richtig verglichen und dein Urteil angepasst. Entscheidend ist, dass du dich auf seine eigene Schätzung vor dem Kauf stützt.\n- **Viele Menschen:** Dein wichtigster Punkt ist Schritt 5. Weil alle dieselbe Anordnung sehen, heben sich die Abweichungen nicht gegenseitig auf.\n\nDeine Vermutung passt auch: Ein guter Regalplatz hilft beim Verkaufen, und das können Anbieter nutzen.\n\nZeig das jetzt noch ohne Hilfe an einem neuen Fall. Alle Angaben sind erfunden.\n\n**Das Zimmer ganz oben auf der Liste**\n\nMarek (24) sucht ein Zimmer für eine Nacht, weil er ein Konzert besucht. Er will höchstens 70 € zahlen und höchstens 15 Minuten zum Konzert laufen. Passen mehrere Zimmer, nimmt er am liebsten das billigste. Ein Portal zeigt 80 Zimmer in einer langen Liste ohne Filter. Marek hat nur eine kurze Pause. Er sieht sich die ersten drei Zimmer an und bucht Zimmer 1.\n\n| Zimmer in der Liste | Preis je Nacht | Fußweg |\n|---|---|---|\n| 1 | 68 € | 12 Minuten |\n| 2 | 75 € | 5 Minuten |\n| 3 | 60 € | 25 Minuten |\n| 41 | 62 € | 12 Minuten |\n\nDie übrigen Zimmer passen schlechter zu Mareks Zielen. Klein am Rand steht: „Vermieter können für einen Platz weit oben bezahlen.“\n\n**a)** Prüfe, wie gut Zimmer 1 zu Mareks Zielen passt. Vergleiche es mit den anderen Zimmern, die er gesehen hat, und mit Zimmer 41.\n\n**b)** Die ersten Zimmer der Liste werden viel öfter gebucht als die mittleren. Erkläre das Schritt für Schritt mit begrenzter Zeit, Information oder Aufmerksamkeit. Zeige dabei, warum viele Menschen in dieselbe Richtung abweichen.\n\n**c)** Ole sagt: „Marek hat 77 Zimmer gar nicht angesehen. Seine Wahl war also ein Fehler.“ Erkläre Oles Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Passt Zimmer 1 zu Mareks Zielen?**\n\nSeine Grenzen sind höchstens 70 € und höchstens 15 Minuten, unter den passenden Zimmern will er das billigste.\n\n- Zimmer 1: 68 € ≤ 70 € und 12 min ≤ 15 min, passt\n- Zimmer 2: 75 € > 70 €, passt nicht (zu teuer)\n- Zimmer 3: 25 min > 15 min, passt nicht (zu weit)\n- Zimmer 41: 62 € und 12 min, passt auch\n\nVon den drei gesehenen Zimmern ist Zimmer 1 das einzige passende. Zimmer 41 ist aber bei gleichem Fußweg 68 € − 62 € = 6 € billiger. Zimmer 1 ist also gut genug, aber nicht die beste Wahl.\n\n**b) Warum die ersten Zimmer viel öfter gebucht werden**\n\n1. Im rationalen Modell würde man alle 80 Zimmer vergleichen, dann wäre der Listenplatz egal.\n2. Die Leute haben aber nur begrenzt Zeit und Aufmerksamkeit, und ohne Filter ist der Vergleich mühsam.\n3. Deshalb fangen sie oben an und sehen sich nur wenige Zimmer an.\n4. Sie buchen oft das erste, das gut genug ist. Die Zimmer weiter unten kennen sie gar nicht.\n5. Alle sehen die Liste in derselben Reihenfolge (ich nehme an, sie ist für alle gleich). Darum gleichen sich die Abweichungen nicht aus, sondern gehen alle in Richtung der oberen Plätze.\n\nWeil Vermieter für einen Platz oben bezahlen können, ist oben auch nicht unbedingt das Beste für die Suchenden.\n\n**c) Oles Denkfehler**\n\nOle tut so, als wäre jede Wahl ein Fehler, bei der man nicht alles geprüft hat. Suchen kostet aber Zeit, und Marek hatte nur eine kurze Pause. Ob weiteres Suchen sinnvoll gewesen wäre, hängt davon ab, ob der erwartete Vorteil größer ist als der Aufwand, und zwar nach dem, was er beim Buchen wusste. Dass Zimmer 41 um 6 € billiger ist, wusste er da nicht. Er hat ein Zimmer gefunden, das seine Grenzen einhält. Aus den 77 ungesehenen Zimmern allein folgt also kein Fehler. Es folgt aber auch nicht, dass die Wahl sicher richtig war: Dafür müsste man wissen, wie viel ihm die Zeit wert war und was er sich vom Weitersuchen erhoffen konnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Begrenzte Rationalität in Entscheidungen erklären“ ist gemeistert und gespeichert.**\n\n- **Passung prüfen (a):** Du hast jedes Zimmer an beiden Grenzen gemessen und „gut genug“ von „beste Wahl“ unterschieden: Zimmer 41 wäre 6 € billiger gewesen.\n- **Ähnliche Abweichungen (b):** Deine Kette führt schlüssig von Zeit und Aufmerksamkeit über das Anfangen oben zur gleichen Richtung bei vielen. Gut, dass du die Annahme „gleiche Reihenfolge für alle“ offengelegt hast.\n- **Oles Denkfehler (c):** Du beurteilst die Wahl nach dem, was Marek beim Buchen wusste. Ebenso richtig ist, dass seine Wahl damit noch nicht sicher die richtige war.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit „Entscheidungsfehler beim Konsum erkennen“ weiter.\n\nIst es okay, so weiterzumachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zur begrenzten Rationalität ist gespeichert. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e397f08-e472-50f4-a05b-81d76dd6d3fa"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "8dcc6254-214c-5d3c-9d74-821b3e8091bd",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entscheidungsfehler beim Konsum erkennen\n\nEs geht darum, warum Menschen beim Kaufen manchmal anders entscheiden, obwohl sich an ihrem Bedarf nichts geändert hat. Ein Beispiel (alle Angaben sind erfunden):\n\n> Selma (20) braucht einen Schlafsack für eine Radtour und will höchstens **70 Euro** ausgeben. Im Onlineshop steht: „**Statt 160 Euro nur 80 Euro.** **90 % der Käufer sind zufrieden.**“ Im Warenkorb ist **Expressversand für 6 Euro** schon ausgewählt. Am Ende zahlt Selma 86 Euro.\n\n**Was könnte ihre Wahl verschoben haben?** Nenne, was dir auffällt, und wie es auf Selma wirken könnte. Fachbegriffe brauchst du noch nicht, und eine erste Vermutung reicht.\n\nWenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e397f08-e472-50f4-a05b-81d76dd6d3fa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, durch das „statt 160 Euro“ wirken 80 Euro wie ein Schnäppchen, obwohl sie über ihrem Limit von 70 Euro liegen, und die „90 % zufrieden“ geben ihr zusätzlich Sicherheit. Den Expressversand nimmt sie wahrscheinlich nur mit, weil er schon ausgewählt ist und sie ihn nicht extra abwählt.",
+   "coach": [
+    "Das passt, du hast alle drei Einflüsse gefunden und jeweils erklärt, wie sie wirken:\n\n- **Ankereffekt:** Die 160 Euro werden zum Maßstab. Dadurch wirken 80 Euro billig, obwohl sie über Selmas Limit liegen.\n- **Hang zum Bestehenden:** Der voreingestellte Expressversand bleibt, weil sie ihn aktiv abwählen müsste.\n- **90 % zufrieden:** Hier geht es um **Framing**, also um die Darstellung einer Information. Das schauen wir uns noch genauer an.\n\n**Neuer Fall** (alle Angaben erfunden): Mia kauft ein Handy. Beide Läden in ihrer Stadt bieten dieselbe Versicherung zum selben Preis an.\n\n- Laden A sagt: „Von 100 Handys gehen im ersten Jahr 5 kaputt.“\n- Laden B sagt: „Von 100 Handys überstehen 95 das erste Jahr heil.“\n\n1. Sagen die beiden Läden dasselbe? Begründe.\n2. In welchem Laden würde Mia die Versicherung wohl eher abschließen, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ja, beide sagen dasselbe: Wenn von 100 Handys 5 kaputtgehen, bleiben 100 − 5 = 95 heil. Das Risiko ist also in beiden Läden 5 %, nur einmal als Schaden und einmal als Erfolg dargestellt.\n\n2. Ich denke, Mia schließt die Versicherung eher in Laden A ab. „5 gehen kaputt“ lenkt den Blick auf den möglichen Verlust, und man stellt sich eher vor, dass das eigene Handy dabei ist. „95 überstehen das Jahr heil“ klingt dagegen beruhigend, sodass die Versicherung weniger nötig wirkt. Sicher ist das aber nicht, es ist nur wahrscheinlicher, weil sich an den Zahlen und am Preis ja nichts unterscheidet.",
+   "coach": [
+    "Beides ist richtig.\n\n- **Gleiche Information:** Du hast gezeigt, dass sich der eine Satz aus dem anderen ergibt (100 − 5 = 95, und umgekehrt).\n- **Wirkung:** „5 gehen kaputt“ lenkt den Blick auf den Verlust, „95 bleiben heil“ beruhigt. Dass du das nur als wahrscheinlich und nicht als sicher bezeichnest, ist eine gute Einschränkung. Genau das ist **Framing**.\n\nZusammen mit deiner Erklärung zu Selma ist **„Entscheidungsfehler beim Konsum erkennen“ damit gemeistert und gespeichert.**\n\nAls Nächstes kommt **„Verhaltensökonomische Experimente auswerten“**. Dort geht es darum, wie man mit Versuchen prüft, ob solche Effekte wirklich auftreten.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensökonomische Experimente auswerten\n\nDu hast vorhin vorsichtig formuliert, dass eine Wirkung nur wahrscheinlich ist. Mit einem Experiment kann man so eine Vermutung prüfen. Ein Beispiel (Modelldaten):\n\nEine Konzertkasse verkauft Karten im Internet und bietet eine Ticketversicherung für 3 Euro an. Ein Computer lost 400 Käufer in zwei Gruppen:\n\n| Gruppe | Feld „Ticketversicherung“ | Käufer | davon versichert |\n|---|---|---|---|\n| A | leer | 200 | 30 |\n| B | schon angekreuzt | 200 | 90 |\n\nPreis, Text und Zeitraum sind in beiden Gruppen gleich.\n\n**Was liest du daraus?**\n1. Unterscheiden sich die Ergebnisse, und wie stark?\n2. Darf man sagen, dass das Kreuz die Ursache ist? Woran machst du das fest?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag „erklär es mir“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ja, deutlich: In Gruppe A sind es 30 : 200 = 15 % Versicherte, in Gruppe B 90 : 200 = 45 %. Das sind 30 Prozentpunkte mehr, also dreimal so viele (45 : 15 = 3).\n\n2. Ich würde sagen ja, weil der Computer die Käufer zufällig aufgeteilt hat. Dadurch sollten die Gruppen ungefähr gleich zusammengesetzt sein, und da Preis, Text und Zeitraum gleich sind, unterscheidet sie nur das Kreuz. Ein bisschen Zufall kann immer dabei sein, aber bei so einem großen Unterschied halte ich das für unwahrscheinlich. Das gilt allerdings erst mal nur für diese Konzertkasse und diese Versicherung, ob es woanders genauso stark wirkt, weiß man damit nicht.",
+   "coach": [
+    "Das ist sauber begründet: Du hast den Unterschied richtig berechnet, die Zufallsaufteilung und die gleichen Bedingungen als Grund für den Schluss genannt und die Grenzen mitgedacht.\n\nJetzt ein Fall, in dem du die Bedingungen selbst herausfiltern musst (Modelldaten):\n\n> Ein Team zeigt Passanten dieselbe Wanduhr und lässt sie den Preis schätzen.\n> - **Morgens am Bahnhof** fragen sie 150 Leute zuerst: „Kostet die Uhr mehr oder weniger als **20 Euro**?“ Die durchschnittliche Schätzung ist danach **30 Euro**.\n> - **Abends im Theaterfoyer** fragen sie 150 Leute zuerst: „Kostet die Uhr mehr oder weniger als **120 Euro**?“ Die durchschnittliche Schätzung ist danach **80 Euro**.\n>\n> Das Team sagt: „50 Euro Unterschied. Damit ist bewiesen, dass die genannte Zahl ihn verursacht.“\n\n1. Stimmt dieser Schluss? Begründe anhand der Bedingungen der beiden Gruppen.\n2. Wie müsste das Team den Versuch ändern, damit es etwas über die Wirkung der Zahl sagen kann?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, der Schluss stimmt so nicht. Die Gruppen unterscheiden sich nicht nur in der genannten Zahl (20 oder 120 Euro), sondern auch im Ort (Bahnhof oder Theaterfoyer) und in der Tageszeit (morgens oder abends). Außerdem wurde nicht zufällig zugeteilt. Im Theaterfoyer sind vielleicht eher Leute mit mehr Geld, die Uhren teurer einschätzen, und am Bahnhof sind morgens viele in Eile. Die 80 − 30 = 50 Euro Unterschied können also von der Zahl kommen, von den Leuten und der Situation oder von beidem. Wie groß der Anteil der Zahl ist, weiß man nicht.\n\n2. Das Team sollte am selben Ort und im selben Zeitraum fragen und bei jedem Passanten per Los (z. B. mit einem Münzwurf) entscheiden, ob er die 20 oder die 120 Euro genannt bekommt. Uhr, Frage und Ablauf bleiben gleich, nur die Zahl ist verschieden. Dann sollten die Gruppen ungefähr gleich zusammengesetzt sein, und ein deutlicher Unterschied ließe sich auf die Zahl zurückführen. Gut wäre auch, wenn die Befragten die Antworten der anderen nicht hören. Das Ergebnis gilt dann aber erst mal nur für diese Uhr und diese Passanten.",
+   "coach": [
+    "Richtig, und gut begründet:\n\n- **Schluss des Teams:** Neben der Zahl unterscheiden sich auch Ort und Tageszeit, und es wurde nicht gelost. Die 50 Euro Unterschied lassen sich deshalb nicht allein der Zahl zuschreiben.\n- **Besserer Versuch:** Gleicher Ort und Zeitraum, Zuteilung per Los, und nur die Zahl ist verschieden. Dass die Befragten einander nicht hören sollten, ist eine sinnvolle Ergänzung.\n\n**„Verhaltensökonomische Experimente auswerten“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes kommt die Prüfung **„Trinkgeld am Bildschirm“** (12 Punkte). Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Bewertet wird erst danach.\n\nWillst du die Prüfung jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e397f08-e472-50f4-a05b-81d76dd6d3fa",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trinkgeld am Bildschirm\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und schick mir deine Lösung einmal vollständig.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n## Material: Café Mole\n\nIm Café Mole bezahlen die Gäste an einem Bildschirm. Dort wählen sie auch das Trinkgeld: 0 Euro, 1 Euro oder 2 Euro. Einer dieser Beträge ist schon markiert. Mit einem Tippen kann man einen anderen wählen.\n\n**Jonna** kennt alle drei Beträge und hat genug Geld dabei. Sie bedankt sich gern beim Personal. Das Tippen macht ihr keine Mühe. Der Nutzen ist in Euro gemessen, also danach, wie viel er ihr höchstens wert ist.\n\n| Trinkgeld | Jonnas Gesamtnutzen |\n|---|---|\n| 0 Euro | 0 Euro |\n| 1 Euro | 1,50 Euro |\n| 2 Euro | 2,10 Euro |\n\n**Der Versuch.** Im November entschied bei 600 Gästen das Los, welche Markierung sie sahen. In Gruppe Null waren 0 Euro markiert, in Gruppe Eins 1 Euro. Beide Gruppen kamen an denselben Tagen. Alles andere am Bildschirm war gleich.\n\n| Gewähltes Trinkgeld | Gäste in Gruppe Null | Gäste in Gruppe Eins |\n|---|---|---|\n| 0 Euro | 180 | 90 |\n| 1 Euro | 75 | 180 |\n| 2 Euro | 45 | 30 |\n| zusammen | 300 | 300 |\n\n**Zwei Monate.** Im April waren bei allen Gästen 0 Euro markiert. Sie gaben im Durchschnitt 0,50 Euro. Im Dezember war bei allen Gästen 1 Euro markiert. Sie gaben im Durchschnitt 0,95 Euro.\n\n**Zwei Gäste aus Gruppe Eins.** Beide gaben 1 Euro.\n- Herr Talib spart und wollte kein Trinkgeld geben. Hinter ihm wartete eine lange Schlange. Er tippte schnell auf „Bezahlen“ und bemerkte den Euro erst auf dem Beleg.\n- Frau Wilke sah die Markierung. Ob sie 0 Euro oder 1 Euro gibt, ist ihr fast gleich recht. Sie hatte beide Hände voll und ließ den Betrag deshalb stehen.\n\n## Material: Café Ufer\n\nHier tippen die Gäste ihr Trinkgeld selbst als Zahl ein. Nichts ist markiert. Das Los verteilt sie auf drei Fassungen des Bildschirms.\n\n- **Erste Fassung:** Über dem Eingabefeld steht „4 von 10 Gästen geben kein Trinkgeld.“ Die Gäste geben im Durchschnitt 0,60 Euro.\n- **Zweite Fassung:** Nur dieser Satz ist anders formuliert. Er enthält genau dieselbe Information. Die Gäste geben im Durchschnitt 0,90 Euro.\n- **Dritte Fassung:** Der Satz lautet wie in der ersten Fassung. Neu ist eine kurze Zeile, die man vor dem Eintippen liest. Sie nennt einen Geldbetrag zum Vergleich. Die Gäste geben im Durchschnitt 1,10 Euro.\n\n---\n\n## Aufgaben\n\n**A.** Ein Freund sagt: „2 Euro Trinkgeld bringen Jonna mehr Nutzen, als sie kosten. Also gibt sie 2 Euro.“ Prüfe das und sag vorher, wie viel Jonna gibt. Vergleiche dazu den zusätzlichen Nutzen mit den zusätzlichen Kosten oder den Vorteil aller drei Beträge. Vorteil heißt hier Nutzen minus Kosten. Begründe, ob das Modell für sie bei beiden Markierungen dieselbe Wahl vorhersagt. Gib außerdem an, wie viel Euro Vorteil ihr diese Wahl bringt.\n\n**B.** Eine Mitarbeiterin vergleicht April und Dezember und sagt: „Das Trinkgeld ist um 0,45 Euro je Gast gestiegen. So viel bringt also die Markierung.“ Beurteile diese Behauptung. Erkläre dazu, was die beiden Gruppen im Versuch unterscheidet und was April und Dezember unterscheiden kann. Begründe, welcher der beiden Vergleiche einen Schluss auf die Ursache zulässt. Berechne außerdem für beide Gruppen des Versuchs das durchschnittliche Trinkgeld je Gast und den Unterschied.\n\n**C.** Erschließe, wie die zweite und die dritte Fassung im Café Ufer aussehen könnten. Schreib für die zweite Fassung einen Satz, der dieselbe Information anders darstellt. Schreib für die dritte eine Zeile, die einen Geldbetrag zum Vergleich nennt. Erkläre für jede Fassung in zwei Schritten, wie der Satz oder die Zahl die Wahl einzelner Gäste beeinflussen und so das durchschnittliche Trinkgeld erhöhen könnte. Nenne außerdem für jede den Fachbegriff des Effekts.\n\n**D.** Der Leiter des Café Mole sagt: „In Gruppe Eins haben viele den markierten Euro stehen lassen. Wer das getan hat, hat einen Fehler gemacht.“ Beurteile diesen Schluss. Prüfe dazu bei Herrn Talib und bei Frau Wilke, wie gut die Entscheidung zu ihren Zielen und Möglichkeiten passt. Erkläre auch, warum viele eilige Gäste ähnlich handeln könnten wie Herr Talib, und nenne den Fachbegriff des Effekts, der dazu passt. Gib zum Schluss an, was sich nach dem Versuch besser vorhersagen lässt: wie sich eine große Gruppe ähnlicher Gäste verteilt oder was ein einzelner Gast wählt. Belege das mit einer Zahl aus der Tabelle zum Versuch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jonna**\n\nZusätzlicher Nutzen gegen zusätzliche Kosten:\n- Von 0 auf 1 Euro: 1,50 Euro mehr Nutzen für 1 Euro mehr Kosten. Das lohnt sich.\n- Von 1 auf 2 Euro: 2,10 − 1,50 = 0,60 Euro mehr Nutzen für 1 Euro mehr Kosten. Das lohnt sich nicht.\n\nKontrolle über den Vorteil: 0 € → 0; 1 € → 1,50 − 1 = 0,50 €; 2 € → 2,10 − 2 = 0,10 €.\n\nJonna gibt also **1 Euro** und hat davon **0,50 Euro Vorteil**. Der Freund hat zwar recht, dass 2 Euro mehr Nutzen bringen (2,10 €), als sie kosten. Er übersieht aber, dass 1 Euro noch besser ist.\n\nDas Modell sagt bei beiden Markierungen 1 Euro voraus. Jonna kennt alle Beträge, hat genug Geld und das Tippen macht ihr keine Mühe. Die Markierung ändert weder Nutzen noch Kosten.\n\n**B. April und Dezember**\n\n- Gruppe Null: (75 · 1 € + 45 · 2 €) : 300 = 165 € : 300 = 0,55 €\n- Gruppe Eins: (180 · 1 € + 30 · 2 €) : 300 = 240 € : 300 = 0,80 €\n- Unterschied: **0,25 € je Gast**\n\nDie Behauptung ist so nicht haltbar. Zwischen April und Dezember (0,95 − 0,50 = 0,45 €) ändert sich nicht nur die Markierung. Im Dezember können die Leute wegen der Weihnachtszeit großzügiger sein, es können andere Gäste kommen, und Angebot, Wetter oder Personal können anders sein.\n\nIm Versuch hat dagegen das Los entschieden, beide Gruppen kamen an denselben Tagen und alles andere war gleich. Sie unterscheiden sich planmäßig nur in der Markierung, abgesehen vom Zufall. Deshalb lässt nur dieser Vergleich einen Schluss auf die Ursache zu. Die 0,25 € gelten erst mal für dieses Café im November. Dass die restlichen 0,20 € genau auf Weihnachten zurückgehen, kann man daraus nicht ableiten.\n\n**C. Café Ufer** (meine Vermutungen, wie die Fassungen aussehen könnten)\n\nZweite Fassung: „6 von 10 Gästen geben Trinkgeld.“ Effekt: **Framing**\n1. Der Satz lenkt den Blick auf die, die geben (10 − 4 = 6), sodass Trinkgeldgeben als das Übliche erscheint.\n2. Manche, die sonst 0 € getippt hätten, geben dann eher etwas, und so steigt der Durchschnitt.\n\nDritte Fassung: „4 von 10 Gästen geben kein Trinkgeld.“ Davor die Zeile: „Zum Vergleich: Ein Stück Kuchen kostet hier 4 Euro.“ Effekt: **Ankereffekt**\n1. Die 4 Euro werden zum Maßstab, daneben wirken 1 oder 2 Euro Trinkgeld klein.\n2. Manche tippen deshalb einen höheren Betrag ein als ohne die Zahl, und so steigt der Durchschnitt.\n\nOb genau diese Sätze so wirken, müsste man testen.\n\n**D. „Wer den Euro stehen ließ, hat einen Fehler gemacht“**\n\nDer Schluss ist so pauschal falsch.\n- **Herr Talib:** Er wollte sparen und nichts geben, hat aber 1 Euro bezahlt, ohne es zu merken. Das passt nicht zu seinem Ziel, bei ihm kann man von einem Fehler sprechen. Er hätte nur einmal tippen müssen, stand aber durch die Schlange unter Zeitdruck.\n- **Frau Wilke:** Ihr ist es fast gleich, ob 0 oder 1 Euro, und mit vollen Händen wäre das Ändern mühsam gewesen. Den Betrag stehen zu lassen passt zu ihren Zielen und Möglichkeiten und ist kein Fehler.\n\nViele Eilige könnten wie Herr Talib handeln, weil die Markierung ohne zusätzlichen Schritt gilt und man unter Zeitdruck weniger genau hinschaut. Das ist der **Hang zum Bestehenden** (Voreinstellungseffekt).\n\nBesser vorhersagen lässt sich die **Verteilung einer großen Gruppe** ähnlicher Gäste. In Gruppe Eins gaben 180 von 300, also 60 %, 1 Euro. Für einen einzelnen Gast läge man mit dem Tipp „1 Euro“ aber immer noch in etwa 40 % der Fälle falsch, denn 30 % gaben 0 € und 10 % gaben 2 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung **„Trinkgeld am Bildschirm“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Jonna | 3 / 3 | Du hast jeden Euro einzeln verglichen, mit dem Vorteil aller drei Beträge kontrolliert, 1 Euro mit 0,50 Euro Vorteil vorhergesagt und begründet, warum die Markierung im Modell nichts ändert. |\n| **B** Vergleiche | 3 / 3 | Du hast 0,55 €, 0,80 € und 0,25 € richtig berechnet und erklärt, warum nur der Losversuch auf die Ursache schließen lässt. |\n| **C** Café Ufer | 3 / 3 | Beide Fassungen passen, mit Wirkung in zwei Schritten und den Begriffen Framing und Ankereffekt. |\n| **D** Fehler? | 3 / 3 | Du hast Talib und Wilke getrennt nach ihren Zielen beurteilt, den Hang zum Bestehenden erklärt und die bessere Vorhersage für Gruppen mit Zahlen belegt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** Dort steht als Ankerzeile zum Beispiel „Betrag zum Vergleich: 2 Euro“. Deine Kuchen-Zeile ist auch zulässig, weil sie einen Geldbetrag zum Vergleich nennt. Ein Anker direkt in Trinkgeldhöhe wäre allerdings naheliegender. Ob 4 Euro für Kuchen das Trinkgeld wirklich anheben, müsste man testen, wie du selbst geschrieben hast.\n- **D:** Bei Frau Wilke ergänzt die Musterlösung eine Bedingung: Wäre ihr das Sparen den zusätzlichen Tipp wert gewesen, fiele das Urteil anders aus.\n\nAls Nächstes kommt **„Preisfunktionen und dezentrale Koordination erklären“**: Was verrät ein steigender Preis, wenn eine Ware knapp wird? Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c9558f4-da84-58f7-b2b6-b2dc046d7994",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bcb976d-3e45-5c62-81ac-5ed909df202b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.9
+   }
+  }
+ ]
+}

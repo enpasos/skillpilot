@@ -1,0 +1,1039 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a2cb008d-e887-5977-a1a9-e57dc0297e48",
+ "label": "who-takes-part-in-financial-markets",
+ "title": "Wer am Finanzmarkt handelt",
+ "taskId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+ "contentSha256": "sha256:6279e10c9abcdf6aa67b19a50433ec7030e4a85c296020f8f2f2a7f6cfe649ab",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 122,
+   "firstGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 121
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+     "completed": true,
+     "turn": 125,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+     "completed": true,
+     "turn": 131,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 128,
+   "conversation": 21,
+   "stoppedAtGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 129,
+   "newLearningSession": true,
+   "resumedAtGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:de6fae8cea7732a63b44c7498207dcdf4f0a9e3ae3889a677b1a36e1a852eb87",
+    "rubricRevision": "sha256:86b1bf1d40da365231e0f677cc67699b49f81b3771773743a3fd623c5717c20b",
+    "fingerprint": "sha256:178db9a01f99ac00e41d8b8fc3e43c5145e57af3f4fa7b48ae51031578432b35",
+    "passedAt": "2026-12-28T22:50:33.196219Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 132,
+   "taskCoverage": 1,
+   "handedInTurn": 133,
+   "evaluatedInTurn": 133,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 133,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 133,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:de6fae8cea7732a63b44c7498207dcdf4f0a9e3ae3889a677b1a36e1a852eb87",
+    "rubricRevision": "sha256:86b1bf1d40da365231e0f677cc67699b49f81b3771773743a3fd623c5717c20b",
+    "fingerprint": "sha256:178db9a01f99ac00e41d8b8fc3e43c5145e57af3f4fa7b48ae51031578432b35",
+    "passedAt": "2026-12-28T22:50:33.196219Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "toTitle": "Leistungen und Grenzen freier Finanzmärkte beurteilen",
+   "to": {
+    "block": "what-share-prices-tell-us",
+    "unitId": "6acc5645-6a6e-5445-8c08-00985271b724"
+   },
+   "turn": 134,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 121,
+   "goalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 127,
+   "goalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 132,
+   "goalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:47:43.210Z",
+   "endedAt": "2026-12-28T22:49:05.322Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:49:06.031Z",
+   "endedAt": "2026-12-28T22:50:50.974Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6f75cdff-7d32-533b-8fe9-3d003b7af241": "Akteure des Geld- und Kapitalmarkts analysieren",
+  "667b75ad-2d20-5f22-ad57-46be5b7c53c7": "Akteure im Weltfinanzsystem vergleichen",
+  "c18d0d87-fcb3-5d49-a255-b1c700a2b454": "Valdoria: fünf Vorgänge und eine Anleihe in US-Dollar",
+  "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a": "Leistungen und Grenzen freier Finanzmärkte beurteilen",
+  "9ea7d847-7425-5157-a827-ee5f8c2e8c0a": "Binnenmarktmechanismen analysieren",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.6652,
+  "learnerUsd": 0.1312,
+  "totalUsd": 0.7964
+ },
+ "startedAt": "2026-12-28T22:47:43.210Z",
+ "finishedAt": "2026-12-28T22:50:50.974Z",
+ "transcript": [
+  {
+   "index": 121,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Akteure des Geld- und Kapitalmarkts analysieren\n\nDie Leitfrage: **Woher bekommt ein Unternehmen Geld, und wer sorgt dafür, dass es fließt?**\n\nEin erfundenes Beispiel: Die Brisenta AG baut Wärmepumpen.\n- Sie braucht 60 Millionen Euro für eine neue Fabrik.\n- Außerdem fehlen ihr für drei Monate 5 Millionen Euro, bis Kunden ihre Rechnungen bezahlen.\n\nDafür gibt es zwei Märkte, den **Geldmarkt** und den **Kapitalmarkt**. Zu den wichtigen Akteuren gehören Unternehmen, Banken, Fonds, Staaten und Zentralbanken.\n\n**Deine erste Einschätzung:**\n1. Welchen der beiden Beträge würdest du welchem Markt zuordnen, und woran machst du das fest?\n2. Elif hat neue Brisenta-Aktien direkt vom Unternehmen gekauft und verkauft sie zwei Wochen später mit Gewinn an Henrik. Wer bekommt Henriks Geld, und auf welchem Markt findet das statt?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Akteure des Geld- und Kapitalmarkts analysieren**\n\nEs geht darum, wer am Finanzmarkt handelt, welche Aufgabe diese Akteure haben und warum die Wirtschaft sie braucht.\n\nStell dir die (erfundene) Brisenta AG vor, die Wärmepumpen baut. Sie hat zwei Geldprobleme:\n\n1. Sie braucht **60 Millionen Euro** für eine neue Fabrik.\n2. Ihr fehlen **5 Millionen Euro** für drei Monate, bis Kunden ihre Rechnungen bezahlt haben.\n\n**Was meinst du: Woher könnte Brisenta das Geld jeweils bekommen, und worin unterscheiden sich die beiden Fälle?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst Geld- und Kapitalmarkt. Falls du schon Aufgaben zu diesem Ziel gelöst hast, schreib kurz dazu, welche, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die 60 Millionen für die Fabrik holt sich Brisenta langfristig, etwa über neue Aktien, Anleihen oder einen großen Bankkredit, und die 5 Millionen kurzfristig über einen Überbrückungskredit bei der Bank. Der Unterschied liegt vor allem in der Laufzeit: Die Fabrik bringt erst über viele Jahre Geld ein, die offenen Rechnungen sind dagegen schon in drei Monaten bezahlt.",
+   "coach": [
+    "Genau richtig, auch mit der Begründung: Die Finanzierung soll zeitlich dazu passen, wann das Geld zurückfließt.\n\nDazu gehören zwei Fachbegriffe:\n\n- **Geldmarkt:** Geld wird kurzfristig gegeben, bis zu einem Jahr, wie bei deinem Überbrückungskredit.\n- **Kapitalmarkt:** Geld wird langfristig gegeben, über ein Jahr, etwa über Anleihen oder langfristige Kredite. Auch Aktien zählen dazu, denn sie haben keinen Rückzahlungstermin.\n\nEntscheidend ist also, für wie lange das Geld gegeben wird, nicht wer handelt.\n\nJetzt du: **Brücken, Banken und eine Schlagzeile**\n\nIn einem Modellland geschehen vier Dinge.\n\n| Nr. | Vorgang |\n|---|---|\n| 1 | Der Staat gibt Anleihen über 800 Millionen Euro mit zehn Jahren Laufzeit aus und erneuert damit Brücken. Ein Fonds kauft alle. |\n| 2 | Zwei Wochen später verkauft der Fonds einen Teil dieser Anleihen für 30 Millionen Euro an eine Versicherung. |\n| 3 | Eine Bank leiht einer anderen Bank 50 Millionen Euro bis zum nächsten Morgen. |\n| 4 | Ein Spielzeughändler leiht sich 2 Millionen Euro für vier Monate, um vor dem Winter Ware zu kaufen. |\n\n**a)** Ordne jeden Vorgang dem Geldmarkt oder dem Kapitalmarkt zu. Begründe jeweils mit der Laufzeit.\n\n**b)** Gib für die Vorgänge 1 und 2 an, wer das Geld erhält. Erkläre, welche Aufgabe der Fonds für den Staat und für die Sparer erfüllt.\n\n**c)** Die Pelikor AG hat bei ihrer Gründung vor einigen Jahren 4 Millionen Aktien zu je 15 Euro ausgegeben und seitdem keine weiteren. Heute steht der Kurs bei 45 Euro. Im letzten Jahr flossen Pelikor 12 Millionen Euro aus neuen Bankkrediten und 8 Millionen Euro aus einer neuen Anleihe zu. Eine Schlagzeile lautet: „Anleger haben Pelikor 180 Millionen Euro gegeben.“ Finde den Denkfehler. Berechne dann, welcher Anteil des neuen Geldes im letzten Jahr aus Bankkrediten kam.\n\n**d)** Jetzt rückwärts: An einem Morgen trauen sich die Banken des Landes nicht mehr, einander Geld zu leihen. Einigen Banken fehlt deshalb Geld für die Überweisungen ihrer Kunden. Trotzdem kommen am Nachmittag alle Löhne pünktlich an. Erschließe, welcher Akteur dabei geholfen haben könnte und wie. Erkläre, warum das für Betriebe wichtig ist.\n\nArbeite in Ruhe. Du kannst alles auf einmal schicken oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Geldmarkt oder Kapitalmarkt?**\n1. Kapitalmarkt, weil die Anleihen zehn Jahre laufen.\n2. Kapitalmarkt, weil es dieselben langfristigen Anleihen sind. Sie laufen nach zwei Wochen noch fast zehn Jahre, auch wenn der Fonds sie nur kurz hatte.\n3. Geldmarkt, weil das Geld nur bis zum nächsten Morgen verliehen wird.\n4. Geldmarkt, weil vier Monate weniger als ein Jahr sind.\n\n**b) Wer bekommt das Geld?**\nBei Vorgang 1 bekommt der Staat die 800 Millionen Euro. Bei Vorgang 2 bekommt der Fonds die 30 Millionen, der Staat erhält nichts Neues, weil nur eine schon vorhandene Anleihe den Besitzer wechselt.\n\nDer Fonds sammelt das Geld vieler Sparer ein und macht daraus große Beträge. Der Staat muss so nicht bei tausenden Leuten einzeln Geld leihen. Die Sparer können schon mit kleinen Summen mitmachen, und ihr Risiko wird verteilt, wenn der Fonds verschiedene Papiere hält.\n\n**c) Pelikor**\nDer Denkfehler: 4 Mio. × 45 € = 180 Mio. € ist nur der heutige Börsenwert aller Aktien. Pelikor hat damals 4 Mio. × 15 € = 60 Mio. € bekommen. Wenn der Kurs später steigt, fließt der Firma kein zusätzliches Geld zu. Den Gewinn haben die Aktionäre, wenn sie verkaufen, und bezahlt wird er von den Käufern.\n\nNeues Geld im letzten Jahr: 12 Mio. + 8 Mio. = 20 Mio. €\nAnteil Bankkredite: 12 / 20 = 0,6 = **60 %**\nProbe: 60 % von 20 Mio. sind 12 Mio.\n\n**d) Rückwärts**\nIch denke, die Zentralbank hat geholfen. Sie hat den Banken, denen Geld fehlte, kurzfristig welches geliehen, wahrscheinlich gegen Sicherheiten wie Wertpapiere. So konnten die Überweisungen trotzdem ausgeführt werden, obwohl die Banken sich untereinander nichts mehr leihen wollten.\n\nFür Betriebe ist das wichtig, weil Löhne und Rechnungen pünktlich bezahlt werden müssen. Sonst haben die Beschäftigten kein Geld, Lieferanten liefern vielleicht nicht mehr, und auch ein eigentlich gesunder Betrieb kann in Schwierigkeiten kommen.",
+   "coach": [
+    "**Alles richtig.** Besonders gut ist, dass du bei Vorgang 2 die Laufzeit des Papiers von der Haltezeit des Fonds trennst. Auch den Unterschied zwischen Börsenwert und zugeflossenem Geld hast du sauber erklärt.\n\nZum Abschluss des Lernziels fehlen noch die Größe der Märkte und die Aufgaben von Banken, Unternehmen und Staat.\n\n**Zwei Zahlen:** Ende 2025 lag der Börsenwert der weltweit von der OECD erfassten Aktien bei rund **150 Billionen US-Dollar**. Der erfasste Bestand an Staats- und Unternehmensanleihen betrug rund **109 Billionen US-Dollar**.\n\n**a)** Angenommen, alle erfassten Aktienkurse fallen um 20 %, die Zahl der Aktien bleibt gleich. Wie viel Wert geht verloren? Erkläre, wie das auch einen Betrieb treffen kann, der selbst gar keine Aktien ausgegeben hat.\n\n**b)** Jemand behauptet: „Der Anleihemarkt ist nur etwas für Finanzprofis, für die übrige Wirtschaft ist er egal.“ Widersprich mithilfe der Größenangabe und erkläre dabei, wozu **Unternehmen** und **Staaten** Anleihen ausgeben.\n\n**c)** Jonas hat 3.000 Euro übrig, die er jederzeit abheben können möchte. Bäckerin Aylin braucht 40.000 Euro für einen neuen Ofen und will den Betrag über fünf Jahre zurückzahlen. Welche Aufgabe übernimmt eine **Bank** zwischen Menschen wie den beiden, und warum ist das für die Wirtschaft wichtig?\n\n**d)** Neben dem Ausgeben von Anleihen hat der **Staat** am Finanzmarkt noch eine weitere Aufgabe. Welche ist das, und warum würden ohne sie vermutlich weniger Menschen ihr Geld anlegen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kursverlust**\n20 % von 150 Billionen = 0,2 × 150 = **30 Billionen US-Dollar**.\nProbe: Es bleiben 120 Billionen, das sind 80 % von 150.\n\nTreffen kann das auch einen Betrieb ohne eigene Aktien, zum Beispiel ein Möbelgeschäft. Haushalte mit Aktien fühlen sich ärmer und verschieben größere Käufe, also sinkt sein Umsatz. Außerdem könnten Banken, die selbst Verluste haben oder vorsichtiger werden, ihm schwerer einen Kredit geben.\n\n**b) Anleihemarkt nur für Profis?**\nDas stimmt nicht. 109 Billionen US-Dollar sind rund 73 % des Aktienwerts (109 / 150 ≈ 0,73), also riesig.\nUnternehmen geben Anleihen aus, um sich langfristig Geld zu leihen, etwa für Fabriken oder Maschinen, ohne neue Miteigentümer aufzunehmen. Staaten finanzieren damit Ausgaben, die die Steuern gerade nicht decken, zum Beispiel Brücken, und lösen alte Schulden ab. Daran hängen also Arbeitsplätze und öffentliche Einrichtungen. Auch Leute ohne Fachwissen sind oft indirekt beteiligt, etwa über Versicherungen oder Fonds.\n\n**c) Aufgabe der Bank**\nDie Bank vermittelt zwischen Sparern und Kreditnehmern. Sie sammelt viele kleine Einlagen wie die 3.000 Euro von Jonas und kann daraus größere Kredite wie die 40.000 Euro für Aylin vergeben. Jonas kann trotzdem jederzeit abheben, obwohl Aylin fünf Jahre braucht, weil nicht alle Sparer gleichzeitig ihr Geld holen. Außerdem prüft die Bank, ob Aylin zurückzahlen kann, und trägt das Ausfallrisiko, das auf viele Kredite verteilt ist.\nFür die Wirtschaft ist das wichtig, weil sonst Investitionen wie der Ofen oft gar nicht zustande kämen.\n\n**d) Weitere Aufgabe des Staates**\nDer Staat setzt Regeln und beaufsichtigt den Finanzmarkt, in Deutschland zum Beispiel durch die BaFin. Dazu gehört auch die vorgeschriebene Einlagensicherung. Ohne Regeln und Kontrolle müsste man viel eher Angst vor Betrug, falschen Angaben oder dem Verlust des Ersparten bei einer Bankpleite haben. Dann würden vermutlich weniger Menschen ihr Geld anlegen, und es stünde weniger für Kredite und Investitionen bereit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, du hast das Lernziel „Akteure des Geld- und Kapitalmarkts analysieren“ nach meiner Einschätzung gemeistert, und es ist gespeichert.**\n\n- **a)** 30 Billionen US-Dollar stimmt. Die Wirkung auf das Möbelgeschäft hast du schlüssig über Nachfrage und Kredite erklärt, und zu Recht vorsichtig formuliert („könnten“).\n- **b)** Du hast die Größe mit den Aufgaben von Unternehmen und Staaten verbunden.\n- **c)** Du hast den wichtigen Punkt erkannt: Die Bank macht aus jederzeit verfügbaren Einlagen einen Kredit über fünf Jahre. Das funktioniert, solange nicht zu viele Sparer gleichzeitig abheben.\n- **d)** Regeln und Aufsicht schaffen Vertrauen, und ohne Vertrauen wird weniger Geld angelegt.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach würde als nächstes Thema **„Akteure im Weltfinanzsystem vergleichen“** folgen.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "667b75ad-2d20-5f22-ad57-46be5b7c53c7"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach **„fertig“**, dann geht es mit **„Akteure im Weltfinanzsystem vergleichen“** weiter. Falls keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 75,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "**Dein aktives Lernziel: Akteure im Weltfinanzsystem vergleichen**\n\nBisher ging es darum, wer Geld für wie lange gibt. Jetzt geht es darum, wer in einer Krise helfen **kann** und wer helfen **will**.\n\n**Der Fall:** Das erfundene Inselland Talora lebt vom Tourismus. Nach einem Sturm bleiben die Gäste aus, und es kommen weniger US-Dollar ins Land. Im März muss der Staat eine Anleihe über 2 Milliarden US-Dollar an einen ausländischen Fonds zurückzahlen.\n\nUm die Akteure zu vergleichen, stellst du allen dieselben drei Fragen:\n\n- **Interesse:** Was will der Akteur erreichen?\n- **Mittel:** Womit kann er etwas bewirken?\n- **Verantwortung:** Wem muss er Rechenschaft geben, und wofür steht er ein?\n\n**Was vermutest du:** Würde der private Fonds Talora jetzt noch einmal Geld leihen? Und würde der Internationale Währungsfonds (IWF) anders entscheiden? Begründe mit ihren Interessen.\n\nWenn dir das noch neu ist, erkläre ich dir den Fall zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "667b75ad-2d20-5f22-ad57-46be5b7c53c7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\nDu hast heute „Akteure des Geld- und Kapitalmarkts analysieren“ abgeschlossen. „Akteure im Weltfinanzsystem vergleichen“ ist begonnen, aber noch nicht abgeschlossen.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist. Sie gilt höchstens 24 Stunden. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Akteure im Weltfinanzsystem vergleichen**\n\nAm Ende kannst du an einem Fall zeigen, wer im Finanzsystem was will, was er bewirken kann und wofür er geradestehen muss.\n\n**Ein Fall zum Einstieg (erfunden):** Das Inselland Talora lebt vom Tourismus. Nach einem Sturm bleiben die Gäste aus, und es kommen weniger US-Dollar ins Land.\n\n- Im März muss der Staat eine Anleihe über 2,0 Milliarden US-Dollar an einen ausländischen Fonds zurückzahlen.\n- Bis zum Sommer braucht das Land für Medikamente und Treibstoff 0,9 Milliarden US-Dollar mehr, als es einnimmt.\n- Die Zentralbank hat einen Vorrat von 1,2 Milliarden US-Dollar.\n\nEs fehlen also 2,0 + 0,9 − 1,2 = **1,7 Milliarden US-Dollar**. Selbst drucken kann die Zentralbank sie nicht, denn sie kann nur das eigene Geld des Landes schaffen.\n\n**Deine erste Idee:** Ein privater Fonds und der Internationale Währungsfonds (IWF) werden um neues Geld gebeten. Wer von beiden wird eher helfen, und warum?\n\nDu darfst einfach vermuten. Wenn dir das Thema noch neu ist, sag „Erklär es mir“. Falls du zu diesem Lernziel schon Aufgaben gelöst hast, sag mir kurz, welche, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, eher der IWF hilft, weil er dafür da ist, Ländern in Zahlungsnot zu leihen, verlangt dafür aber wohl Reformen. Ein privater Fonds will Rendite und wird bei dem hohen Ausfallrisiko kaum neues Geld geben, höchstens zu sehr hohen Zinsen.",
+   "coach": [
+    "Ja, deine Begründung trifft den Kern. Du hast bei beiden das **Interesse** genannt und beim IWF auch schon ein **Mittel**: Kredit mit Auflagen.\n\nZwei Ergänzungen:\n\n- **Verantwortung** ist die dritte Vergleichsfrage: Wem muss ein Akteur Rechenschaft geben? Der Fonds seinen Anlegern, der IWF seinen Mitgliedsländern.\n- **Die Folge:** Für den einzelnen Fonds ist es vernünftig, kein neues Geld zu geben. Handeln viele so, verschärft sich aber die Krise. Auch deshalb kann der IWF leihen, wenn private Anleger gehen.\n\nJetzt du an einem neuen Fall.\n\n### Ein Solarpark mit drei Geldgebern\n\nDas erfundene Land Merunien baut einen Solarpark für 500 Millionen US-Dollar. Alle Bedingungen sind erfunden.\n\n- Eine **private Bank** leiht 200 Millionen US-Dollar für acht Jahre. Der Zins beträgt 9 % im Jahr. Sie sagt: „Unsere Eigentümer und Sparer verlassen sich auf uns. Zahlt Merunien nicht, verlieren wir Geld.“\n- Die **Regierung** gibt 100 Millionen US-Dollar aus Steuern. Sie legt auch den Strompreis fest. Sie sagt: „Wir haben dem Parlament bezahlbaren Strom versprochen.“\n- Die **Weltbank** leiht 200 Millionen US-Dollar für 25 Jahre. Der Zins beträgt 3 % im Jahr. Sie verlangt, dass auch arme Dörfer einen Anschluss bekommen. Sie sagt: „Wir handeln im Auftrag unserer Mitgliedsländer.“\n\n**a)** Vergleiche die drei Akteure in einer Tabelle nach Interesse, Mitteln und Verantwortung.\n\n**b)** Die private Bank wünscht sich einen hohen Strompreis. Erkläre, warum das zu ihrem Interesse passt und warum die Regierung dadurch in einen Konflikt gerät.\n\n**c)** Jemand sagt: „Die Weltbank ist eine Bank. Also will sie möglichst viel Zins verdienen.“ Berechne für beide Kredite den Zins im ersten Jahr. Rechne dabei mit der vollen Kreditsumme für das ganze Jahr. Zeig dann den Denkfehler mit zwei Angaben aus dem Fall.\n\n**d)** Jetzt rückwärts: Drei Jahre später steigt der Ölpreis stark. Merunien fehlen US-Dollar für wichtige Einfuhren. Eine internationale Institution leiht Geld auf Zeit und verlangt, dass der Staat weniger ausgibt. Erschließe, welche Institution am ehesten geholfen hat. Begründe, warum ihre Aufgabe hier besser passt als die der Weltbank.\n\nStichworte in der Tabelle reichen. Du kannst alles auf einmal schicken oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n| Akteur | Interesse | Mittel | Verantwortung |\n|---|---|---|---|\n| Private Bank | Gewinn durch Zinsen, Geld sicher zurück | Kredit (200 Mio., 8 Jahre, 9 %), kann auch Nein sagen oder die Bedingungen bestimmen | gegenüber Eigentümern und Sparern |\n| Regierung | bezahlbarer Strom, Versorgung im Land | Steuergeld (100 Mio.), legt den Strompreis fest | gegenüber Parlament und damit den Bürgern |\n| Weltbank | Entwicklung, auch Anschluss für arme Dörfer | langer, günstiger Kredit (200 Mio., 25 Jahre, 3 %) mit Bedingungen | gegenüber den Mitgliedsländern |\n\nKontrolle: 200 + 100 + 200 = 500 Mio., das passt zu den Kosten.\n\n**b)** Ein hoher Strompreis bringt dem Solarpark mehr Einnahmen. Dann ist es wahrscheinlicher, dass Zinsen und Tilgung bezahlt werden, also sinkt das Risiko für die Bank. Die Regierung hat aber bezahlbaren Strom versprochen. Setzt sie den Preis hoch, bricht sie das Versprechen. Setzt sie ihn niedrig, reichen die Einnahmen vielleicht nicht, und der Staat muss eventuell mit Steuergeld nachhelfen oder die Bank gibt keinen Kredit.\n\n**c)**\n- Private Bank: 200 Mio. · 0,09 = 18 Mio. US-Dollar\n- Weltbank: 200 Mio. · 0,03 = 6 Mio. US-Dollar\n\nDer Denkfehler ist, vom Namen „Bank“ auf das Ziel zu schließen. Die Weltbank verlangt nur 3 % statt 9 %, also 12 Mio. weniger im ersten Jahr. Außerdem verlangt sie den Anschluss armer Dörfer, was vermutlich eher Geld kostet als Gewinn bringt. Wollte sie möglichst viel Zins, würde sie beides nicht so machen.\n\n**d)** Am ehesten war es der IWF (Internationaler Währungsfonds). Merunien fehlen kurzfristig US-Dollar für Einfuhren, das ist ein Zahlungsbilanzproblem. Dafür ist der IWF da: Er leiht auf Zeit und knüpft das an Auflagen wie weniger Staatsausgaben. Die Weltbank finanziert eher langfristige Entwicklung und Projekte wie den Solarpark, was bei einer akuten Dollarknappheit nicht so gut passt.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Akteure im Weltfinanzsystem vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast alle drei Akteure nach denselben drei Fragen und mit Angaben aus dem Fall verglichen, samt passender Kontrolle der 500 Millionen.\n- **b)** Der Konflikt ist klar: Ein hoher Preis sichert die Rückzahlung, ein niedriger hält das Versprechen.\n- **c)** 18 und 6 Millionen US-Dollar stimmen. Du hast den Denkfehler mit dem Zins und dem Dorfanschluss widerlegt.\n- **d)** Der IWF passt, weil es um eine kurzfristige Knappheit an US-Dollar geht und nicht um ein langfristiges Projekt.\n\nAls Nächstes ist die Prüfungsaufgabe **„Valdoria: fünf Vorgänge und eine Anleihe in US-Dollar“** vorgeschlagen, die deine aktuelle Lerneinheit abschließt. Du bearbeitest sie wie eine Klausur allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zu den Akteuren klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "667b75ad-2d20-5f22-ad57-46be5b7c53c7",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c18d0d87-fcb3-5d49-a255-b1c700a2b454"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Valdoria: fünf Vorgänge und eine Anleihe in US-Dollar**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und kommentiere keine Teillösungen.\n\n---\n\nValdoria ist ein erfundenes Land. Es zahlt mit Kronen. Alle Angaben sind Modelldaten.\n\n### Material 1: Fünf Vorgänge im Januar\n\n| Nr. | Vorgang |\n|---|---|\n| 1 | Die Akkuna AG will eine Batteriefabrik bauen. Sie gibt 5 Millionen neue Aktien zu je 40 Kronen aus. Der Fonds Lindenhof kauft alle. |\n| 2 | Drei Tage später verkauft der Fonds Lindenhof 1 Million dieser Aktien zu je 46 Kronen an eine Versicherung. |\n| 3 | Die Zentralbank von Valdoria leiht der Hafenbank 90 Millionen Kronen für eine Woche. Die Hafenbank braucht das Geld für Überweisungen an andere Banken. |\n| 4 | Der Staat gibt Anleihen über 600 Millionen Kronen für eine Bahnstrecke aus. Er zahlt sie nach zwölf Jahren zurück. |\n| 5 | Der Staat gibt Papiere über 150 Millionen Kronen aus, um Gehälter zu zahlen, bis Steuern eingehen. Er zahlt sie nach sechs Monaten zurück. |\n\n### Material 2: Finanzierung der Unternehmen im Vorjahr, in Milliarden Kronen\n\n| | Bestand am Jahresende | im Jahr neu an Unternehmen geflossen |\n|---|---|---|\n| Bankkredite | 310 | 56 |\n| Unternehmensanleihen | 90 | 10 |\n| Aktien | 500 (Börsenwert) | 4 |\n\nEin Blogger schreibt: „Der Aktienmarkt ist 500 Milliarden Kronen groß. Er versorgt die Unternehmen also mit dem meisten Geld. Würden die Banken kaum noch Kredite geben, würden die Unternehmen das wenig merken.“\n\n### Material 3: Stimmen im April\n\nDer Preis für Kupfer fällt. Kupfer ist Valdorias wichtigstes Exportgut. Im Juni muss der Staat eine Anleihe in US-Dollar an ausländische Fonds zurückzahlen.\n\n- **Fonds Fernblick (Ausland):** „Uns haben 40 000 Menschen ihre Ersparnisse anvertraut. Valdoria soll pünktlich zahlen. Neue Anleihen des Landes kaufen wir nicht. Anderswo bekommen wir ähnlich viel Zins bei weniger Risiko.“\n- **Finanzministerin, für die Regierung:** „Wir können Steuern erhöhen und Ausgaben kürzen. Aber die Krankenhäuser müssen offen bleiben. Dafür stehen wir vor dem Parlament gerade.“\n- **Internationaler Währungsfonds (IWF):** „Wir können einem Land Kredit auf Zeit geben, wenn die Regierung Auflagen einhält. Unser Geld stammt von den Mitgliedsländern und muss zurückkommen. Gerät Valdoria in Not, kann das auch Nachbarländer treffen.“\n\nIm Parlament liegt ein Vorschlag vor: „Der Staat gibt für die Krankenhäuser 25 % weniger aus. Dann kann er seine Schulden sicherer zurückzahlen.“\n\n### Material 4: US-Dollar von Anfang April bis Ende September, in Milliarden\n\n| Posten | Betrag |\n|---|---|\n| Vorrat der Zentralbank Anfang April | 1,4 |\n| Einnahmen aus dem Ausland, ohne Kredite | 2,1 |\n| Zahlungen für Einfuhren | 2,4 |\n| Rückzahlung der Anleihe im Juni | 3,0 |\n| Vorrat der Zentralbank Ende September | 0,3 |\n\nDazu kam in dieser Zeit ein einziger Kredit in US-Dollar. Er floss in den Vorrat und diente nur dazu, die laufenden Zahlungen ans Ausland zu sichern. Andere Einnahmen oder Zahlungen in US-Dollar gab es nicht.\n\nEine Journalistin schreibt: „Für den Kredit an die Hafenbank konnte unsere Zentralbank im Januar selbst Kronen schaffen. Genauso konnte sie im Juni die fehlenden US-Dollar selbst schaffen.“\n\n---\n\n### Aufgaben\n\n**A.** Ordne die fünf Vorgänge dem Geldmarkt oder dem Kapitalmarkt zu. Prüfe die Regel „Papiere des Staates sind immer langfristig“ daran, wofür und für wie lange der Staat jeweils Geld aufnimmt. Prüfe die Regel „Wer ein Papier nur drei Tage hält, handelt am Geldmarkt“ am Verkauf des Fonds. Erkläre, wie der Fonds Ersparnisse für die Fabrik bündelt und wer beim Weiterverkauf das Geld erhält. Berechne dabei den gesamten Zufluss an Akkuna aus den Vorgängen 1 und 2.\n\n**B.** Beurteile die Behauptung des Bloggers. Erkläre, was die 500 Milliarden Kronen am Jahresende messen und ob man daran ablesen kann, wie viel neues Geld die Unternehmen im Vorjahr erhielten. Berechne den Anteil der Bankkredite am neu geflossenen Geld. Nimm dann an, dass geplante Investitionen ohne neue Bankkredite kurzfristig unfinanziert bleiben. Erkläre, wie das im Modell über die Aufträge der Unternehmen die Lohneinkommen bei ihren Lieferanten beeinflussen kann.\n\n**C.** Vergleiche den Fonds Fernblick, die Regierung und den IWF nach Interesse, Mitteln und Verantwortung. Stütze dich auf Material 3. Eine Tabelle ist erlaubt. Beurteile aus den drei Rollen den Vorschlag zur Krankenhausfinanzierung. Wäge zwei Gründe ab: die mögliche Wirkung auf die Rückzahlung in US-Dollar und die Folgen für die Versorgung. Nenne zum Schluss eine andere Maßnahme aus Material 3, die der Regierung mehr Spielraum im Haushalt gibt.\n\n**D.** Berechne aus Material 4, wie hoch der Kredit in US-Dollar gewesen sein muss. Erschließe, welcher Akteur ihn am ehesten gegeben hat, und begründe das mit der Aufgabe dieses Akteurs. Beurteile die Behauptung der Journalistin. Erkläre dazu, was der Kronenkredit der Hafenbank ermöglicht und ob Valdorias Zentralbank die fehlenden US-Dollar selbst schaffen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Fünf Vorgänge**\n\n| Nr. | Markt | Grund |\n|---|---|---|\n| 1 Aktienausgabe | Kapitalmarkt | Aktien sind Geld für die Firma ohne Ende der Laufzeit, für eine langfristige Fabrik |\n| 2 Weiterverkauf | Kapitalmarkt | es bleibt eine Aktie |\n| 3 Zentralbankkredit für eine Woche | Geldmarkt | sehr kurz, für Zahlungsfähigkeit |\n| 4 Bahnanleihe, 12 Jahre | Kapitalmarkt | langfristig |\n| 5 Staatspapiere, 6 Monate | Geldmarkt | kurzfristig (bis etwa ein Jahr) |\n\n- **\"Staatspapiere sind immer langfristig\":** Das ist falsch. Für die Bahnstrecke nimmt der Staat Geld für 12 Jahre auf, für die Gehälter bis zum Steuereingang nur für 6 Monate. Es kommt auf Zweck und Laufzeit an, nicht darauf, wer das Papier ausgibt.\n- **\"Drei Tage gehalten = Geldmarkt\":** Auch falsch. Entscheidend ist die Art und Laufzeit des Papiers, nicht wie lange jemand es hält. Die Aktie hat kein Ablaufdatum.\n- **Bündeln:** Viele Anleger geben dem Fonds Lindenhof kleinere Beträge. Er legt sie zusammen und kann so alle Aktien für die Fabrik kaufen.\n- **Geldfluss:** Vorgang 1: 5 Mio. · 40 = 200 Mio. Kronen an Akkuna. Vorgang 2: 1 Mio. · 46 = 46 Mio. Kronen an den Fonds, nicht an Akkuna. **Zufluss an Akkuna insgesamt: 200 Mio. Kronen.**\n\n**B. Der Blogger**\n\nDie Behauptung stimmt nicht. Die 500 Mrd. sind der Börsenwert aller Aktien am Jahresende, also Anzahl mal aktueller Kurs. Darin stecken auch alte Aktien und Kursgewinne. Man kann daran nicht ablesen, wie viel neues Geld geflossen ist.\n\nNeu geflossen sind 56 + 10 + 4 = 70 Mrd. Anteil Bankkredite: 56 / 70 = **80 %**. Aktien sind nur 4 / 70, etwa 5,7 %. Probe: Anleihen 14,3 %, zusammen 100 %.\n\nWirkungskette unter der Annahme: keine neuen Bankkredite → geplante Investitionen bleiben kurzfristig unfinanziert → Unternehmen bestellen z. B. weniger Maschinen und Bauleistungen → Lieferanten haben weniger Aufträge → Kurzarbeit, weniger Überstunden oder Stellen → geringere Lohneinkommen. Die Unternehmen würden das also sehr wohl merken. Wie stark, hängt davon ab, ob Anleihen, Aktien oder eigene Gewinne einen Teil ersetzen können.\n\n**C. Drei Akteure**\n\n| Akteur | Interesse | Mittel | Verantwortung |\n|---|---|---|---|\n| Fonds Fernblick | pünktliche Rückzahlung, gute Rendite bei wenig Risiko | kauft keine neuen Anleihen, legt anderswo an | gegenüber 40 000 Anlegern |\n| Regierung | zahlungsfähig bleiben, Krankenhäuser offen halten | Steuern erhöhen, Ausgaben kürzen | gegenüber dem Parlament |\n| IWF | Krise abwenden, auch für Nachbarländer, Geld zurückbekommen | Kredit auf Zeit mit Auflagen | gegenüber den Mitgliedsländern |\n\n**Vorschlag (25 % weniger für Krankenhäuser):**\n- Für den Vorschlag: Der Haushalt wird entlastet. Das könnte dem Fonds gefallen und eine IWF-Auflage erleichtern. Aber die Anleihe ist in US-Dollar. Gesparte Kronen sind noch keine Dollar. Es hilft nur, wenn man damit Dollar kaufen kann oder wenn dadurch weniger importiert wird. Die Wirkung auf die Rückzahlung ist also begrenzt und unsicher.\n- Dagegen: Ein Viertel weniger trifft die Versorgung stark, mit längeren Wartezeiten, geschlossenen Stationen und weniger Personal. Die Regierung muss das vor dem Parlament verantworten.\n\n**Mein Urteil:** Ich lehne den Vorschlag so ab. Der sichere Schaden für die Versorgung ist größer als der unsichere Nutzen für die Rückzahlung. Auch dem IWF nützt es wenig, wenn dadurch Unruhe entsteht und die Auflagen nicht durchgehalten werden.\n\n**Andere Maßnahme aus Material 3:** Steuern erhöhen.\n\n**D. Dollar**\n\n1,4 + 2,1 + K − 2,4 − 3,0 = 0,3\n3,5 + K − 5,4 = 0,3\n**K = 2,2 Mrd. US-Dollar**\n\nProbe: 1,4 + 2,1 + 2,2 − 5,4 = 0,3. Passt.\n\nAm ehesten kam der Kredit vom **IWF**. Er ist dafür da, Ländern mit Zahlungsbilanzproblemen auf Zeit Devisen zu leihen. Der Kredit sollte nur die laufenden Zahlungen ans Ausland sichern und kein Projekt finanzieren, deshalb passt die Weltbank schlechter. Private Fonds wie Fernblick wollen keine neuen Anleihen kaufen.\n\n**Journalistin:** Sie liegt falsch. Kronen ist die eigene Währung, die kann die Zentralbank selbst schaffen. Mit dem Kronenkredit kann die Hafenbank ihre Überweisungen an andere Banken ausführen und bleibt zahlungsfähig. US-Dollar kann Valdorias Zentralbank nicht schaffen. Sie muss sie aus dem Vorrat nehmen, durch Einnahmen aus dem Ausland bekommen, am Markt kaufen oder leihen. Ohne den Kredit hätte es so ausgesehen: 0,3 − 2,2 = −1,9 Mrd., also hätten 1,9 Mrd. US-Dollar gefehlt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Valdoria“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Märkte und Fonds | 3 / 3 | Alle fünf Vorgänge sind richtig zugeordnet und beide Regeln mit den passenden Fällen widerlegt. Bündelung und Geldfluss stimmen, ebenso die 200 Millionen Kronen für Akkuna. |\n| **B** Der Blogger | 3 / 3 | Du trennst Börsenwert und neu geflossenes Geld, berechnest 80 % und erklärst die Kette bis zu den Löhnen Schritt für Schritt. |\n| **C** Drei Akteure | 3 / 3 | Der Vergleich ist vollständig. Du erkennst, dass gesparte Kronen noch keine Dollar sind, begründest dein Urteil und nennst Steuererhöhungen als andere Maßnahme. |\n| **D** US-Dollar | 3 / 3 | 2,2 Milliarden sind richtig, der IWF ist aus seiner Aufgabe begründet, und du trennst klar zwischen Kronen und Dollar. |\n\n**Zwei Ergänzungen aus der Musterlösung (ohne Abzug):**\n- **Zu C:** Auch das gegenteilige Urteil wäre möglich gewesen. Dann müsste die Kürzung tatsächlich Dollar verfügbar machen und die Versorgung trotzdem gesichert bleiben.\n- **Zu D:** Die Zahlungsbilanz geht auch in der Krise rechnerisch auf: 2,1 Einnahmen + 1,1 aus dem Vorrat + 2,2 Kredit = 5,4 Milliarden US-Dollar. Das entspricht Einfuhren plus Anleihe. Die Krise zeigt sich darin, dass ohne Kredit 1,9 Milliarden gefehlt hätten.\n\nAls Nächstes ist **„Leistungen und Grenzen freier Finanzmärkte beurteilen“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+      "expectedStateVersion": 79,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c18d0d87-fcb3-5d49-a255-b1c700a2b454",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Leistungen und Grenzen freier Finanzmärkte beurteilen**\n\nDie Lerneinheit fragt: **Wissen Kurse mehr als wir?**\n\n**Ein Fall (erfunden):** Die Halmora AG macht Verpackungen aus Stroh.\n\n- Sie zahlt ihren ganzen Gewinn an die Aktionäre aus.\n- Die Anleger verlangen jährlich 5 % auf den Kaufpreis.\n- Anfangs erwarten sie für jedes künftige Jahr 2 Euro je Aktie. Dazu passt ein Kurs von 40 Euro, denn 5 % von 40 Euro sind 2 Euro.\n\nDann nutzen immer mehr Läden Strohschalen. Die Anleger erwarten nun 3 Euro je Aktie. Später steigt der Kurs auf 150 Euro, obwohl die Erwartung bei 3 Euro bleibt.\n\n**Deine erste Idee:** Ist die Aktie bei 150 Euro wirklich fast viermal so viel wert wie bei 40 Euro? Und warum könnte trotzdem jemand zu diesem Preis kaufen?\n\nVermute ruhig. Oder sag „Erklär es mir“, dann gehen wir den Fall zusammen durch. Falls du zu diesem Lernziel schon Aufgaben gelöst hast, nenn sie mir kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2722c771-9340-5795-bc37-471e22ccb558",
+ "label": "when-should-the-government-intervene",
+ "title": "Eingreifen oder laufen lassen",
+ "taskId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+ "contentSha256": "sha256:659f3bc37d5a91ab0f6d4ecb774b071d06ce130baaaabb2cdbc6c1c363423d7e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 63,
+   "firstGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 62
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+     "completed": true,
+     "turn": 66,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+     "completed": true,
+     "turn": 71,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 13,
+   "stoppedAtGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:95a5f990b481053e66ef2071731a4ded517e8d763972cbb68d716b6dc103f066",
+    "rubricRevision": "sha256:d902c9bc147b277f19b31f1092c1266fb53e288b001bdc6781b6cec85f4839f2",
+    "fingerprint": "sha256:1afee2070584c50a166ec230dcb7b9ee4ab3b426d36354cbadaa2fbd2991a773",
+    "passedAt": "2026-12-28T21:32:53.166649Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:95a5f990b481053e66ef2071731a4ded517e8d763972cbb68d716b6dc103f066",
+    "rubricRevision": "sha256:d902c9bc147b277f19b31f1092c1266fb53e288b001bdc6781b6cec85f4839f2",
+    "fingerprint": "sha256:1afee2070584c50a166ec230dcb7b9ee4ab3b426d36354cbadaa2fbd2991a773",
+    "passedAt": "2026-12-28T21:32:53.166649Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "58fb076d-d7db-5e51-96c4-ec04aa067e62",
+   "toTitle": "Gründe für den internationalen Handel erklären",
+   "to": {
+    "block": "why-goods-travel-the-world",
+    "unitId": "c0b125a9-5cd8-5f4e-a28e-5b31a332cff8"
+   },
+   "turn": 74,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 62,
+   "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "58fb076d-d7db-5e51-96c4-ec04aa067e62",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:30:24.095Z",
+   "endedAt": "2026-12-28T21:31:23.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:31:24.073Z",
+   "endedAt": "2026-12-28T21:33:09.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "65d9f38e-d35d-5d84-8b66-3c05e388734f": "Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen",
+  "6600f5f0-0b30-5458-b144-b2468d897087": "Einen staatlichen Eingriff in den Markt abwägen",
+  "82652e6b-be9e-504a-8db4-45f57ffe848b": "Die Werft Sundhafen braucht Geld",
+  "58fb076d-d7db-5e51-96c4-ec04aa067e62": "Gründe für den internationalen Handel erklären",
+  "11c57203-1619-5bba-8905-9c10d7f77d57": "Eine globale Wertschöpfungskette beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.5678,
+  "learnerUsd": 0.1148,
+  "totalUsd": 0.6826
+ },
+ "startedAt": "2026-12-28T21:30:24.095Z",
+ "finishedAt": "2026-12-28T21:33:09.505Z",
+ "transcript": [
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen\n\nJetzt geht es um den Abschnitt „Eingreifen oder laufen lassen“: Was bewirkt eine staatliche Regel bei einem Betrieb, und wem nützt oder schadet sie?\n\n**Zum Einstieg:** Aylin bedruckt in ihrem Betrieb T-Shirts. Reste giftiger Farbe laufen dabei in den Fluss. Ab Januar verbietet das eine neue Regel. Aylin will möglichst viel Gewinn erzielen.\n\n**Was könnte Aylin jetzt tun, und wessen Interessen stoßen dabei zusammen?** Eine erste Idee reicht.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen**\n\nEs geht darum, was eine Regel wie Umwelt- oder Kündigungsschutz an den Entscheidungen eines Betriebs ändert, wessen Interessen dabei zusammenstoßen und wie du die Regel begründet beurteilst.\n\nFalls du daran schon gearbeitet hast: Frühere Gespräche kann ich hier nicht sehen. **Was hast du zu diesem Ziel schon selbst gelöst, zum Beispiel zum Umweltschutz, zum Kündigungsschutz oder zu einem eigenen Urteil?**\n\nWenn du noch nichts gelöst hast oder unsicher bist, schreib das einfach. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dazu noch nichts selbst gelöst. Kannst du es mir zuerst an einem Beispiel erklären?",
+   "coach": [
+    "Klar. Aylin bedruckt mit 12 Vollzeitkräften T-Shirts, und Reste giftiger Farbe laufen in den Fluss. Eine neue Regel verbietet das ab Januar.\n\n**1. Was ändert die Regel an der Entscheidung?**\n\n| Weg | Zusatzkosten im Jahr | ab Januar erlaubt? | Gewinn |\n|---|---|---|---|\n| weiter wie bisher | 0 € | nein | 20.000 € |\n| Filter einbauen | 9.000 € | ja | 11.000 € |\n| ungiftige Farben kaufen | 6.000 € | ja | 14.000 € |\n\nWir nehmen an, dass der Umsatz überall gleich bleibt und Aylin möglichst viel Gewinn will. Ohne Regel macht sie weiter wie bisher. Mit Regel kauft sie die ungiftigen Farben, den günstigsten *erlaubten* Weg. Die Regel schließt also einen Weg aus, entscheiden muss Aylin trotzdem selbst.\n\n**2. Wessen Interessen stoßen zusammen?**\nDie Angler wollen sauberes Wasser, Aylin will niedrige Kosten.\n\n**3. Wie urteilt man?**\nFrag: Erreicht die Regel ihr Ziel, und wen kostet sie etwas?\n- **Dafür:** Es gelangt keine giftige Farbe mehr in den Fluss.\n- **Dagegen:** Aylin verliert 6.000 € Gewinn im Jahr, die ihr etwa für eine neue Maschine fehlen.\n- **Urteil:** Ich halte die Regel für richtig, weil Schäden am Fluss viele treffen und schwer rückgängig zu machen sein können. Das wiegt für mich schwerer als der kleinere, aber immer noch vorhandene Gewinn. Das ist eine Wertentscheidung, man kann mit guten Gründen auch anders gewichten.\n\n**Und der Kündigungsschutz?**\nEine neue Maschine soll die Arbeit von Tom übernehmen, der seit 3 Jahren bei Aylin ist. Der allgemeine Kündigungsschutz gilt hier, weil der Betrieb mehr als 10 Vollzeitkräfte hat (ohne Auszubildende) und Tom länger als 6 Monate dort arbeitet.\n\nKündigen ist dann **nicht verboten, braucht aber einen anerkannten Grund**: in der Person, im Verhalten oder dringende betriebliche Erfordernisse. Aylin muss also auch prüfen, ob Tom etwas anderes im Betrieb tun kann. Hier stößt Toms Wunsch nach sicherem Einkommen auf Aylins Wunsch, sich schnell anzupassen.\n\nHast du dazu Fragen? Wenn nicht, bekommst du als Nächstes einen neuen Fall aus einer Kletterhalle, den du selbst löst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich habe keine Fragen. Gib mir gern den Fall aus der Kletterhalle.",
+   "coach": [
+    "**Die elfte Stelle in der Kletterhalle**\n\nMarek beschäftigt in seiner Kletterhalle seit 2 Jahren dieselben 10 Vollzeitkräfte. Niemand im Team macht eine Ausbildung. Seit dem Winter kommen viel mehr Gäste. Marek weiß nicht, ob das so bleibt. Er hat zwei Möglichkeiten:\n\n| Möglichkeit | zusätzlicher Umsatz im Jahr | zusätzliche Kosten im Jahr |\n|---|---|---|\n| Nele dauerhaft als Vollzeitkraft einstellen | 45.000 € | 36.000 € |\n| Überstunden des alten Teams bezahlen | 20.000 € | 16.000 € |\n\nDie Zahlen gelten nur, solange so viele Gäste kommen wie jetzt.\n\n*Kündigungsschutzgesetz, §§ 1 und 23, vereinfacht für diesen Fall:* Der allgemeine Kündigungsschutz gilt, wenn der Betrieb regelmäßig mehr als 10 Vollzeitkräfte beschäftigt, die keine Ausbildung machen. Geschützt ist dann, wer dort schon länger als 6 Monate ohne Unterbrechung arbeitet. Eine Kündigung braucht dann einen Grund in der Person, im Verhalten oder dringende betriebliche Erfordernisse.\n\n**a)** Berechne für beide Möglichkeiten den zusätzlichen Gewinn. Welche wählt Marek, wenn er nur auf den Gewinn achtet und sicher ist, dass die Gäste bleiben?\n\n**b)** Erkläre, was sich für das alte Team ändert, wenn Nele dazukommt. Begründe dann, warum Marek trotz deines Ergebnisses aus a) zögern kann. Nenne zwei Gruppen, deren Interessen hier zusammenstoßen.\n\n**c)** Marek sagt: „Mit 11 Leuten kann ich niemandem mehr kündigen, auch wenn die Halle leer bleibt.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Modellland hat die Grenze von 10 Beschäftigten geändert. Danach stellten kleine Betriebe mehr Menschen ein. Sie kündigten aber auch öfter. Welche Änderung könnte beides erklären, eine höhere oder eine niedrigere Grenze? Begründe deine Vermutung für beide Folgen. Beurteile eine solche Änderung mit einem Grund dafür und einem Grund dagegen und sag, welcher schwerer wiegt.\n\nSchick mir deine Lösung in eigenen Worten, gern auch Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zusätzlicher Gewinn = zusätzlicher Umsatz − zusätzliche Kosten**\n- Nele einstellen: 45.000 € − 36.000 € = 9.000 €\n- Überstunden: 20.000 € − 16.000 € = 4.000 €\n\nWenn Marek sicher ist, dass die Gäste bleiben, stellt er Nele ein, weil das 5.000 € mehr Gewinn bringt.\n\n**b)** Mit Nele sind es 11 Vollzeitkräfte ohne Azubis, also mehr als 10. Dann gilt der allgemeine Kündigungsschutz. Die 10 alten Leute sind schon 2 Jahre da, also länger als 6 Monate, und sind damit sofort geschützt. Nele ist erst nach 6 Monaten geschützt.\n\nMarek kann trotzdem zögern, weil er nicht weiß, ob die vielen Gäste bleiben. Die Zahlen aus a) gelten nur dann. Bleiben sie weg, zahlt er Nele weiter, und für Kündigungen braucht er jetzt bei allen Geschützten einen Grund. Überstunden kann er vermutlich leichter wieder streichen.\n\nHier stoßen Mareks Interesse, flexibel zu bleiben, und das Interesse des alten Teams an sicheren Arbeitsplätzen zusammen. Das Team will vielleicht auch nicht dauernd Überstunden machen.\n\n**c)** Der Denkfehler ist, dass Kündigungsschutz kein Kündigungsverbot ist. Bleibt die Halle dauerhaft leer und fällt dadurch Arbeit weg, kann das ein dringendes betriebliches Erfordernis sein. Dann darf er kündigen, muss den Grund aber haben und vorher prüfen, ob die Person anders weiterarbeiten kann.\n\n**d)** Ich vermute, die Grenze wurde **erhöht**, zum Beispiel von 10 auf 20.\n- Mehr Einstellungen: Ein Betrieb mit 10 Leuten kann jetzt weitere einstellen, ohne unter den Kündigungsschutz zu fallen. Das Risiko, die Leute bei schlechter Lage nicht mehr loszuwerden, ist kleiner.\n- Mehr Kündigungen: In Betrieben zwischen 11 und 20 Leuten braucht man nun keinen solchen Grund mehr, also wird leichter gekündigt.\n\nDafür spricht, dass mehr Menschen eine Stelle finden. Dagegen spricht, dass die Beschäftigten in diesen Betrieben weniger Sicherheit haben und schlechter planen können, etwa bei Miete oder Kredit.\n\nMein Urteil: Ich halte die Erhöhung für vertretbar, weil eine Stelle zu bekommen für Arbeitslose mehr ändert als der zusätzliche Schutz für die, die schon eine haben. Das gilt aber nur, wenn die Einstellungen deutlich stärker steigen als die Kündigungen. Wenn vor allem Leute ausgetauscht werden, würde ich anders entscheiden. Wer Sicherheit höher gewichtet, kann auch dagegen sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen“ ist damit erreicht und gespeichert.**\n\n- **a)** Beide Gewinne (9.000 € und 4.000 €) und die Wahl von Nele stimmen.\n- **b)** Du hast die Schwelle richtig angewendet, auch den Unterschied zwischen dem alten Team (sofort geschützt) und Nele (erst nach 6 Monaten). Du hast auch erkannt, dass die unsichere Gästezahl Marek zögern lässt, und den Interessenkonflikt benannt.\n- **c)** Genau: Kündigungsschutz ist kein Kündigungsverbot. Du hast auch an die Prüfung einer anderen Beschäftigung gedacht.\n- **d)** Eine höhere Grenze erklärt beide Folgen. Besonders gut ist, dass dein Urteil eine Bedingung nennt, unter der du anders entscheiden würdest.\n\nAls Nächstes schlage ich **„Einen staatlichen Eingriff in den Markt abwägen“** vor. Dort prüfst du an einem Fall, ob ein Eingriff sein Ziel erreicht und ob die Vorteile die Nachteile überwiegen.\n\nSollen wir damit weitermachen, oder möchtest du noch bei Fragen zum Kündigungsschutz bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6600f5f0-0b30-5458-b144-b2468d897087"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen staatlichen Eingriff in den Markt abwägen**\n\nJetzt geht es darum, wie weit ein Eingriff sein Ziel erreicht und ob die Vorteile für die Betroffenen die Nachteile überwiegen. Ein Fall zum Einstieg:\n\nDas Radwerk Talberg baut Fahrräder und hat 500 Beschäftigte. Ein Hochwasser hat die Halle beschädigt. Für Reparatur und Löhne braucht das Werk einen Kredit von 10 Millionen Euro, aber der Bank ist das zu riskant. Nun wird überlegt, ob der Staat für 70 % des Kredits **bürgt**. Das heißt: Kann das Werk nicht zurückzahlen, steht der Staat für diesen Anteil ein, und die Bank gibt den Kredit.\n\n**Was meinst du: Sollte der Staat hier bürgen, und wovon würde das für dich abhängen?**\n\nEine erste Idee genügt. Wenn du es lieber wie vorhin zuerst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen“ hast du heute geschafft, und das ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen staatlichen Eingriff in den Markt abwägen\n\nEs geht um die Frage **„Eingreifen oder laufen lassen?“** Hier ist ein Fall dazu:\n\nDas Radwerk Talberg baut Fahrräder und hat 500 Beschäftigte. Ein Hochwasser hat die Halle beschädigt. Für Reparatur und Löhne braucht das Werk 10 Millionen Euro Kredit, aber der Bank ist das zu riskant. Ohne Kredit muss das Werk schließen. 200 Beschäftigte hätten dann sofort eine neue Stelle, die anderen zunächst nicht.\n\nDer Staat überlegt, für 70 % des Kredits zu **bürgen**: Kann das Werk nicht zurückzahlen, übernimmt der Staat bis zu diesem Anteil den Schaden. Dann würde die Bank den Kredit geben.\n\n**Was meinst du: Soll der Staat helfen?** Nenne einen Grund, der dafür spricht, und einen, der dagegen spricht. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon einmal daran gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher helfen, weil sonst 300 Leute erst mal keine Stelle haben und das Werk ja nur durch das Hochwasser in Not geraten ist, nicht unbedingt, weil es schlecht gewirtschaftet hat. Dagegen spricht, dass am Ende die Steuerzahler zahlen (bis zu 7 Millionen Euro, also 70 % von 10 Millionen), wenn das Werk den Kredit nicht zurückzahlen kann, und dass andere Firmen dann vielleicht auch so eine Hilfe erwarten.",
+   "coach": [
+    "Das ist ein guter Start. Du hast verglichen, was mit und ohne Hilfe passiert, und die 300 betroffenen Stellen und das Risiko von bis zu 7 Millionen Euro richtig bestimmt. Auch die Folge, dass andere Firmen ebenfalls Hilfe erwarten könnten, ist ein starkes Argument.\n\nEins kannst du noch schärfen: Die Bürgschaft sichert die Stellen nur dann auf Dauer, wenn das Werk nach der Reparatur **genug Räder verkauft**. Dass das Hochwasser die Not ausgelöst hat, spricht dafür, beweist es aber noch nicht. Am Ende gehört außerdem ein Urteil dazu, welcher Grund schwerer wiegt und warum.\n\nProbier das jetzt selbst an einem neuen Fall. Alle Angaben sind erfundene Modelldaten.\n\n### Ein Bonus für jede Reparatur\n\nModellstadt will weniger Elektromüll. Deshalb bekommt jeder, der ein kaputtes Gerät reparieren lässt, von der Stadt einen Zuschuss von 20 Euro. Er heißt Reparaturbonus.\n\n| | ohne Bonus | mit Bonus |\n|---|---|---|\n| Reparaturen im Monat | 500 | 800 |\n| was die Kunden nach Abzug des Bonus selbst zahlen | 60 Euro | 48 Euro |\n\nDie Stadt nimmt an, dass sich ohne den Bonus nichts geändert hätte. Ein Laden für gebrauchte Geräte verkauft weniger, seit es den Bonus gibt. Für dasselbe Geld könnte die Stadt den Jugendtreff an zwei Abenden mehr öffnen.\n\n**a)** Berechne, was der Bonus die Stadt im Monat kostet. Berechne auch, wie viele Reparaturen durch ihn dazukommen.\n\n**b)** Der Bürgermeister sagt: „Unser Bonus hat 800 Geräte im Monat vor dem Müll gerettet.“ Finde den Denkfehler. Berechne dann, wie viel die Stadt für jede zusätzliche Reparatur ausgibt.\n\n**c)** Jetzt rückwärts: Der Bonus beträgt 20 Euro, aber die Kunden sparen weniger. Erschließe, wie viel die Werkstätten nun für eine Reparatur verlangen. Erkläre mit Angebot und Nachfrage, wie der Preis gestiegen sein könnte.\n\n**d)** Soll die Stadt den Bonus weiter zahlen? Nenne einen Grund dafür und einen dagegen aus dem Fall. Begründe, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kosten und zusätzliche Reparaturen**\nDie Stadt zahlt den Bonus für alle Reparaturen: 800 · 20 € = **16.000 € im Monat**.\nDazugekommen sind 800 − 500 = **300 Reparaturen**.\n\n**b) Denkfehler**\n500 Geräte wären auch ohne Bonus repariert worden, die darf er also nicht dem Bonus zurechnen. Durch den Bonus kommen nur 300 dazu. Außerdem ist nicht sicher, dass jedes dieser 300 Geräte sonst im Müll gelandet wäre, vielleicht wäre es auch in der Schublade geblieben.\nPro zusätzlicher Reparatur: 16.000 € : 300 ≈ **53,33 €**.\nProbe: 300 · 53,33 € ≈ 16.000 €.\n\n**c) Preis der Werkstätten**\nDie Kunden zahlen nach Abzug 48 €, also verlangt die Werkstatt 48 € + 20 € = **68 €**. Vorher waren es 60 €. Der Preis ist um 8 € gestiegen, und die Kunden sparen nur 12 € statt 20 €.\nErklärung: Durch den Bonus wollen bei jedem Werkstattpreis mehr Leute reparieren lassen, die Nachfrage steigt also. Die Werkstätten haben aber nur begrenzt Zeit und Personal und bieten mehr Reparaturen nur zu einem höheren Preis an. Deshalb steigt der Preis, und ein Teil des Bonus kommt bei den Werkstätten an.\n\n**d) Urteil**\nDafür: Es werden 300 Geräte mehr im Monat repariert, das kann Elektromüll vermeiden.\nDagegen: Das kostet 16.000 € im Monat, also über 53 € pro zusätzlicher Reparatur, und mit dem Geld könnte der Jugendtreff an zwei Abenden mehr öffnen.\nIch würde den Bonus **so nicht weiter zahlen**. Das Gegenargument wiegt für mich schwerer, weil ein großer Teil des Geldes an Reparaturen geht, die es sowieso gegeben hätte (500 · 20 € = 10.000 €), und ein Teil über den höheren Preis bei den Werkstätten landet. Dass der Gebrauchtladen weniger verkauft, spricht auch dagegen, weil gebraucht kaufen ja auch Müll vermeidet. Anders würde ich entscheiden, wenn der Stadt die Müllvermeidung sehr wichtig ist und es keinen billigeren Weg dafür gibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Richtig gelöst, alle vier Teile. Das Lernziel „Einen staatlichen Eingriff in den Markt abwägen“ ist damit gemeistert und gespeichert.**\n\n- **a)** 16.000 € Kosten und 300 zusätzliche Reparaturen stimmen.\n- **b)** Du hast den Denkfehler erkannt: 500 Reparaturen hätte es auch ohne Bonus gegeben. Auch dein Zusatz ist gut, dass nicht jedes der 300 Geräte sonst im Müll gelandet wäre. Die rund 53,33 € sind richtig.\n- **c)** 68 € stimmt. Du hast den Preisanstieg mit höherer Nachfrage und begrenzter Zeit und Personal in den Werkstätten erklärt.\n- **d)** Du hast beide Seiten gewichtet, dein Urteil begründet und gesagt, wann du anders entscheiden würdest. Genau dieses Abwägen hatte beim Radwerk noch gefehlt.\n\nAls Nächstes ist **„Die Werft Sundhafen braucht Geld“** vorgeschlagen. Das ist eine Prüfungsaufgabe zu einer Umweltregel, den Folgen einer Werftschließung und zwei Vorschlägen für staatliche Hilfe. Du bearbeitest sie ohne Hilfen und gibst einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Bonus oder zum Radwerk?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6600f5f0-0b30-5458-b144-b2468d897087",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "82652e6b-be9e-504a-8db4-45f57ffe848b"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Werft Sundhafen braucht Geld\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einem Mal ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Die Umweltregel.** Die Werft Sundhafen baut Fähren und hat 900 Beschäftigte. Außerdem lässt sie jedes Jahr von 10 Schiffen die alte Farbe entfernen. Dabei entsteht giftiger Staub. Früher geschah das im Freien am eigenen Hafen. Seit letztem Jahr ist es dort nur noch in einer geschlossenen Halle mit Filter erlaubt. Die Regel soll erreichen, dass weniger giftiger Staub in die Umwelt gelangt. Seitdem schickt die Werft alle 10 Schiffe in einen fremden Hafen, in dem die Regel nicht gilt. Dort wird im Freien und ohne Filter gearbeitet.\n\n| Ort der Arbeit | Kosten je Schiff |\n|---|---|\n| eigener Hafen, im Freien | 20.000 Euro |\n| eigener Hafen, Halle mit Filter | 50.000 Euro |\n| fremder Hafen, Fahrt eingerechnet | 35.000 Euro |\n\n**Die Geldnot.** Die Werft baut gerade 3 Fähren. Die Käufer zahlen erst bei der Lieferung in einem Jahr. Bis dahin fehlen der Werft 40 Millionen Euro für Material und Löhne. Ohne einen Kredit wird sie zahlungsunfähig und schließt. Aufträge für die Zeit nach den 3 Fähren hat sie noch nicht.\n\n**Die Beschäftigten.** Jede Person bekommt 30.000 Euro Lohn im Jahr ausgezahlt. Schließt die Werft, finden 300 von ihnen sofort eine gleich bezahlte Stelle in der Region. Die anderen 600 werden arbeitslos. Sie bekommen im ersten Jahr von der Arbeitslosenversicherung 60 % dieses Lohns.\n\n**Die Konkurrenz.** Im Nachbarort baut die Werft Kranich mit 200 Beschäftigten ebenfalls Fähren. Sie hat nie Hilfe vom Staat bekommen. Beide Werften bewerben sich um dieselben künftigen Aufträge.\n\n**Zwei Vorschläge.** Der Staat will, dass die Beschäftigten der Werft Sundhafen dauerhaft Arbeit und Einkommen haben. Er kann nur einen Vorschlag umsetzen.\n- **Vorschlag Bürgschaft:** Die Bank gibt der Werft den Kredit über 40 Millionen Euro, und der Staat bürgt für 80 % davon.\n- **Vorschlag Umschulung:** Der Staat bürgt nicht, und die Werft schließt. Er bezahlt den 600 Arbeitslosen eine Umschulung von einem Jahr. Das kostet 6 Millionen Euro aus Steuern. Danach finden 450 von ihnen eine neue Stelle in der Region.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre mit den Kosten, warum die Werft die Farbe früher im Freien am eigenen Hafen entfernen ließ und warum sie die Schiffe jetzt in den fremden Hafen schickt. Berechne, wie viel Euro sie dadurch im Jahr gegenüber der Halle mit Filter spart. Nenne zwei Gruppen, deren Interessen bei dieser Regel zusammenstoßen, und sag, was jede will. Beurteile, wie weit die Regel ihr Ziel erreicht hat.\n\n**B.** Eine Stadträtin sagt: „Eine Schließung trifft nur die Beschäftigten der Werft. Für eine Bäckerei in der Stadt und für die Steuereinnahmen ändert sich nichts.“ Berechne zuerst, wie viel weniger Geld die bisherigen Beschäftigten im ersten Jahr nach einer Schließung zusammen haben. Zeige dann mit zwei Wirkungsketten, warum die Aussage nicht überzeugt: eine bis zur Bäckerei und eine bis zu den Steuereinnahmen. Begründe jeden Schritt und nenne zusätzliche Annahmen, falls du welche brauchst. Gib eine Steuer an, die auf dem erklärten Weg weniger einbringen kann.\n\n**C.** Stell dir vor, der Staat hat die Bürgschaft übernommen. Einige Jahre später sind zwei Ausgänge denkbar.\n- **Erster Ausgang:** Der Staat musste der Bank nichts zahlen. Trotzdem gibt es die Werft nicht mehr.\n- **Zweiter Ausgang:** Der Staat musste der Bank den ganzen verbürgten Betrag zahlen.\n\nErschließe aus dem Material für jeden Ausgang, was mit den 3 Fähren und mit dem Kredit geschehen sein kann. Erkläre beim ersten Ausgang auch, warum die Werft trotzdem geschlossen haben kann und wie weit die Bürgschaft ihr Ziel erreicht hat. Berechne den Betrag, den der Staat beim zweiten Ausgang zahlt.\n\n**D.** Entscheide, welchen der beiden Vorschläge der Staat umsetzen soll. Sag, wie weit dein Vorschlag das Ziel des Staates erreichen kann und wo seine Grenze liegt. Stelle dann zwei Gründe aus dem Material gegenüber, die für verschiedene Vorschläge sprechen. Ein Grund betrifft die Beschäftigten der Werft Sundhafen. Der andere betrifft das Steuergeld oder die Werft Kranich. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Angabe, die im Material fehlt, und sag, wie sie dein Urteil ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Umweltregel**\n\n- **Früher:** Im eigenen Hafen im Freien war es mit 20.000 € je Schiff am billigsten (gegenüber 35.000 € im fremden Hafen und 50.000 € in der Halle).\n- **Jetzt:** Im Freien ist es am eigenen Hafen verboten. Es bleiben Halle (50.000 €) oder fremder Hafen (35.000 €), und der fremde Hafen ist billiger.\n- **Ersparnis:** (50.000 € − 35.000 €) · 10 = **150.000 € im Jahr**.\n- **Interessen:** Die Werft will niedrige Kosten. Die Menschen, die am Hafen wohnen oder arbeiten (und Umweltschützer), wollen, dass kein giftiger Staub in die Umwelt kommt.\n- **Ziel:** Nur am eigenen Hafen wurde es erreicht. Insgesamt kaum oder gar nicht, denn alle 10 Schiffe werden weiter im Freien ohne Filter bearbeitet, nur woanders. Durch die Fahrt entstehen wahrscheinlich noch zusätzliche Abgase.\n\n**B. Die Aussage der Stadträtin**\n\n- Vorher: 900 · 30.000 € = 27.000.000 €\n- Nachher: 300 · 30.000 € = 9.000.000 €, dazu 600 · 18.000 € (60 %) = 10.800.000 €, zusammen 19.800.000 €\n- **Weniger: 7.200.000 € im ersten Jahr**\n\n**Kette zur Bäckerei:** Die Werft schließt → 600 Leute werden arbeitslos und haben weniger Einkommen → sie müssen sparen und geben weniger aus → sie kaufen z. B. seltener Kuchen oder belegte Brötchen → die Bäckerei hat weniger Umsatz und Gewinn.\nAnnahme: Die Beschäftigten wohnen in der Stadt und haben bisher auch dort eingekauft.\n\n**Kette zu den Steuern:** Weniger Einkommen → weniger Konsum → bei jedem nicht gemachten Kauf fällt keine **Umsatzsteuer** an → der Staat nimmt weniger ein.\nAnnahme: Das Geld wird nicht stattdessen von anderen ausgegeben. Außerdem zahlen die Arbeitslosen keine Lohnsteuer mehr auf ihren früheren Lohn.\n\n**C. Zwei Ausgänge**\n\n**Erster Ausgang (Staat zahlt nichts):** Die 3 Fähren wurden fertig und geliefert, die Käufer haben bezahlt, und die Werft hat den Kredit vollständig zurückgezahlt. Geschlossen hat sie trotzdem, weil es vermutlich keine neuen Aufträge gab, z. B. weil Kranich oder andere sie bekommen haben. Das Ziel wurde nur für eine begrenzte Zeit erreicht: Die Leute hatten länger Arbeit, aber nicht dauerhaft. Dafür hat es den Staat hier nichts gekostet.\n\n**Zweiter Ausgang (Staat zahlt alles Verbürgte):** 80 % von 40 Mio. € = **32 Mio. €**.\nDie Fähren wurden wohl nicht fertig oder nicht abgenommen und bezahlt, und die Werft wurde zahlungsunfähig. Vom Kredit wurde nichts zurückgezahlt, sonst müsste der Staat weniger als 32 Mio. € zahlen. Die Bank verliert die restlichen 8 Mio. €.\n\n**D. Entscheidung: Umschulung**\n\n**Reichweite und Grenze:** Nach einem Jahr haben 300 + 450 = 750 von 900 wieder Arbeit. Die Grenze: 150 haben keine neue Stelle, und im ersten Jahr haben die 600 weniger Einkommen (ich nehme an, sie bekommen während der Umschulung weiter die 60 %).\n\n**Grund für die Bürgschaft (Beschäftigte):** Alle 900 behalten erst einmal ihre Stelle und den vollen Lohn, solange die Fähren gebaut werden. Keiner wird sofort arbeitslos.\n\n**Grund für die Umschulung (Steuergeld):** Sie kostet sicher 6 Mio. €. Bei der Bürgschaft können es bis zu 32 Mio. € werden.\n\n**Gewichtung:** Das Steuergeld-Argument wiegt für mich schwerer. Der Staat will *dauerhaft* Arbeit, und ohne Anschlussaufträge ist der volle Lohn für 900 Leute vielleicht nach einem Jahr wieder weg. Dann hätte man viel riskiert und das Problem nur verschoben. Außerdem wäre die Hilfe unfair gegenüber Kranich, die nie etwas bekommen hat und um dieselben Aufträge kämpft.\n\n**Fehlende Angabe:** Wie wahrscheinlich die Werft nach den 3 Fähren neue Aufträge bekommt. Wenn gute Chancen auf genug Aufträge für viele Jahre bestehen, würde ich eher für die Bürgschaft entscheiden, weil dann alle 900 ihre Stelle behalten könnten und das Risiko für den Staat kleiner wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** „Die Werft Sundhafen braucht Geld“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Umweltregel | 3 / 3 | Du hast beide Entscheidungen mit den Kosten erklärt und die 150.000 € richtig berechnet. Du hast erkannt, dass der Staub vor allem verlagert wird und nicht verschwindet. |\n| **B** Stadträtin | 3 / 3 | 7,2 Mio. € stimmen. Beide Wirkungsketten sind Schritt für Schritt begründet, mit offengelegten Annahmen und passender Steuer. |\n| **C** Zwei Ausgänge | 3 / 3 | Beide Abläufe sind schlüssig. Du hast klar gesagt, dass die Arbeit nur vorübergehend gesichert war, und die 32 Mio. € richtig berechnet. |\n| **D** Entscheidung | 3 / 3 | Dein Urteil ist begründet, nennt Reichweite und Grenze, wägt zwei Gründe ab und sagt, welche fehlende Angabe es ändern könnte. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie nennt ausdrücklich auch die Menschen am fremden Hafen, die ebenfalls saubere Luft wollen. Sie sind jetzt die Betroffenen.\n- **D:** Die Musterlösung zeigt beide Urteile als möglich. Für die Bürgschaft spricht dort, dass die Fähren schon bestellt sind und der Staat bei guter Abwicklung gar nichts zahlt. Deine Entscheidung für die Umschulung ist genauso gültig.\n- **Zum Weiterdenken:** Die 6 Mio. € fallen sicher an, die 32 Mio. € nur im schlechtesten Fall. Wie wahrscheinlich dieser Fall ist, würde den Vergleich noch schärfer machen.\n\nAls Nächstes ist **„Gründe für den internationalen Handel erklären“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82652e6b-be9e-504a-8db4-45f57ffe848b",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gründe für den internationalen Handel erklären\n\nNach der Werft geht es jetzt darum, **warum Waren um die Welt reisen**.\n\nStell dir zwei erfundene Länder vor: **Nordland** ist kühl und hat viele Maschinenfabriken. **Sonnland** ist warm, dort wächst Kaffee. Nordland könnte in geheizten Gewächshäusern auch selbst Kaffee anbauen.\n\n| Arbeitsstunden für | Nordland | Sonnland |\n|---|---|---|\n| einen Sack Kaffee | 60 | 20 |\n| eine Wasserpumpe | 20 | 50 |\n\n**Warum könnte es sich für beide Länder lohnen, Kaffee gegen Pumpen zu tauschen? Und welches Risiko gehen sie dabei ein?**\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58fb076d-d7db-5e51-96c4-ec04aa067e62",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58fb076d-d7db-5e51-96c4-ec04aa067e62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11c57203-1619-5bba-8905-9c10d7f77d57"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58fb076d-d7db-5e51-96c4-ec04aa067e62",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.5
+   }
+  }
+ ]
+}

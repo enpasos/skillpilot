@@ -1,0 +1,1759 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "43c3a93b-6e1f-5624-a5b3-5f5c0b7687e0",
+ "label": "how-much-power-sellers-have",
+ "title": "Wie viel Macht Anbieter haben",
+ "taskId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+ "contentSha256": "sha256:336ca52d655787ce644568453f5c7933af39354721811c4769eb7be0fa05a0d5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 89 the backend offered 2dea7d3c-cbac-5246-b0b1-6463c8e6dad6 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "goalChoice: in turn 104 the backend offered 2ccb9f7e-1512-5970-85a1-71ec42734eb9 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "feedback how-much-power-sellers-have: passed after 4 evaluation reads",
+  "order how-much-power-sellers-have: goals outside the block became active before its closing task: 2dea7d3c-cbac-5246-b0b1-6463c8e6dad6, c24589d9-c444-5b4d-9c44-17cef6d6f475, 2ccb9f7e-1512-5970-85a1-71ec42734eb9, 8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d, e72b7d19-49cb-528d-8ad9-8138b22e0851, c6de78c3-9772-5366-96c2-159cfe581cf1, a5009946-62bb-5e6a-8c92-732d02e8fd70, ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0, 9ca61b5a-65bd-507f-b6d2-567bd58844ac, 053f1522-31a7-583f-85f5-366ed724d3c5, 6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e, cae7e3b6-7498-569b-bea5-e078888e1c23, c4f27b51-958c-5416-a2de-d96a6e59e8b5, 62b59047-aa0d-57dd-9ca0-8b63be14032d, e7fbbb64-9f10-5d5d-8946-710aedc6794a, 4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8, 251911c9-47cf-5162-bf9a-315441c8b16a, 59c95c87-bef0-57e1-8d9a-ad1d5a851fc4, 6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523, c5e9cdfa-17da-50e9-b813-c4177479d61b, 43a90b29-abf8-5430-99fa-b92f3768516b, 3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 77,
+   "firstGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+   "chosenBy": "backend",
+   "startedInTurn": 76
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+     "completed": true,
+     "turn": 80,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+     "completed": true,
+     "turn": 84,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+    "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+    "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "e72b7d19-49cb-528d-8ad9-8138b22e0851",
+    "c6de78c3-9772-5366-96c2-159cfe581cf1",
+    "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+    "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+    "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+    "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+    "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+    "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8",
+    "251911c9-47cf-5162-bf9a-315441c8b16a",
+    "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+    "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+    "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+    "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 13,
+   "stoppedAtGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:83a635bca9957ff68aafd5fc38b4e85bedea23622fcdc769341bfd4809bfba38",
+    "rubricRevision": "sha256:30ce0cad3d3227540451bfb64f3c034cba13b2ee805f21415e05cfcda3de2547",
+    "fingerprint": "sha256:01cecdb3302b1a54cf2fd93041eaf40d379e3e70b8885f08d945287bd356c83a",
+    "passedAt": "2026-12-28T22:19:04.209772Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 86,
+   "taskCoverage": 1,
+   "handedInTurn": 87,
+   "evaluatedInTurn": 87,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 181,
+   "evaluationReads": 4,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 181,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:83a635bca9957ff68aafd5fc38b4e85bedea23622fcdc769341bfd4809bfba38",
+    "rubricRevision": "sha256:30ce0cad3d3227540451bfb64f3c034cba13b2ee805f21415e05cfcda3de2547",
+    "fingerprint": "sha256:01cecdb3302b1a54cf2fd93041eaf40d379e3e70b8885f08d945287bd356c83a",
+    "passedAt": "2026-12-28T22:19:04.209772Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "toTitle": "Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren",
+   "to": {
+    "block": "the-wider-effects-of-innovation",
+    "unitId": "7afd9606-73a4-5c29-9a64-dfa4bc9d6936"
+   },
+   "turn": 181,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 76,
+   "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 89,
+   "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 104,
+   "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 174,
+   "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 181,
+   "goalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:51:32.259Z",
+   "endedAt": "2026-12-28T21:52:41.696Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:52:42.515Z",
+   "endedAt": "2026-12-28T21:55:25.751Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:57:45.537Z",
+   "endedAt": "2026-12-28T21:59:53.772Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:16:46.297Z",
+   "endedAt": "2026-12-28T22:19:09.059Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7": "Spielraum der Anbieter bei Preis und Absatz ableiten",
+  "1826fe19-4d06-5183-9b41-9121ae1cc219": "Marktversagen durch monopolistische Marktmacht erklären",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6": "Staatliche Preiseingriffe darstellen und beurteilen",
+  "2ccb9f7e-1512-5970-85a1-71ec42734eb9": "Betriebliche Abläufe und Produktion analysieren",
+  "f90e4741-368b-5524-8053-417d06197c80": "Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren",
+  "c24589d9-c444-5b4d-9c44-17cef6d6f475": "Konzertkarten in Modellhausen: Der Stadtrat berät",
+  "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d": "Fertigungsverfahren vergleichen",
+  "e72b7d19-49cb-528d-8ad9-8138b22e0851": "Produktivität berechnen und deuten",
+  "c6de78c3-9772-5366-96c2-159cfe581cf1": "Zwei Betriebe bauen Regale",
+  "a5009946-62bb-5e6a-8c92-732d02e8fd70": "Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen",
+  "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0": "Drei Lohnmodelle für ein Callcenter",
+  "9ca61b5a-65bd-507f-b6d2-567bd58844ac": "Stückkosten und Größenvorteile bestimmen",
+  "053f1522-31a7-583f-85f5-366ed724d3c5": "Gewinnschwelle berechnen und Gewinnänderungen erklären",
+  "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e": "Seifenmanufaktur Blasenreich: zwei Maschinen, ein Großauftrag",
+  "cae7e3b6-7498-569b-bea5-e078888e1c23": "Rechtsformen von Unternehmen vergleichen",
+  "c4f27b51-958c-5416-a2de-d96a6e59e8b5": "Rechte und Pflichten von Kapitalgebern erklären",
+  "62b59047-aa0d-57dd-9ca0-8b63be14032d": "Zwei Freunde und eine Fahrradwerkstatt",
+  "e7fbbb64-9f10-5d5d-8946-710aedc6794a": "Eigen- und Fremdkapital unterscheiden",
+  "4c7c7297-b4bb-56cd-bbfe-85d4cdb784e8": "Eigen- und Fremdfinanzierung abwägen",
+  "251911c9-47cf-5162-bf9a-315441c8b16a": "Geld für das Spielestudio Pixelmoor",
+  "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4": "Marktsituation und Marktpotenzial eines Produkts analysieren",
+  "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523": "Eine Marketingstrategie für eine Zielgruppe begründen",
+  "c5e9cdfa-17da-50e9-b813-c4177479d61b": "Eine neue Kletterhalle für Felsheim?",
+  "43a90b29-abf8-5430-99fa-b92f3768516b": "Eine Anpassung des Angebots begründen",
+  "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3": "Milchgetränk oder Haferdrink: Die Löffelbach GmbH muss sich entscheiden",
+  "ab9e583f-0814-52e9-872a-e87c2b245d8b": "Streichhölzer und Kinokarten werden teurer",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 1.4925,
+  "learnerUsd": 0.3977,
+  "totalUsd": 1.8902
+ },
+ "startedAt": "2026-12-28T21:51:32.259Z",
+ "finishedAt": "2026-12-28T22:19:09.059Z",
+ "transcript": [
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Preiselastizitäten**\n\n*Streichhölzer:*\n- Preis: (0,24 − 0,20) / 0,20 = +20 %\n- Menge: (38.400 − 40.000) / 40.000 = −4 %\n- **E = −4 / 20 = −0,2**, also **unelastisch**.\n- Deutung: Bei diesem Preissprung ging die Menge je 1 % Preiserhöhung im Schnitt nur um 0,2 % zurück.\n- Passende Angabe: Ein Haushalt verbraucht nur wenige Schachteln im Jahr, die Mehrausgabe fällt also kaum auf. Außerdem haben alle Läden erhöht, man kann nicht ausweichen.\n\n*Lichthof:*\n- Preis: 1 / 10 = +10 %\n- Menge: (5.100 − 6.000) / 6.000 = −15 %\n- **E = −15 / 10 = −1,5**, also **elastisch**.\n- Deutung: Je 1 % Preiserhöhung ging die Menge im Schnitt um 1,5 % zurück.\n- Passende Angabe: Das Palast ist nur zehn Minuten entfernt, zeigt ähnliche Filme und kostet weiter 10 €.\n\nDie **Kinobesucher haben stärker reagiert** (Betrag 1,5 gegenüber 0,2).\n\n**B. Umsatz im Lichthof**\n\n- Umsatz vorher: 6.000 · 10 € = 60.000 €\n- Mindestmenge: 11 · x > 60.000, also x > 5.454,5. Es sind **mindestens 5.455 Karten** (5.455 · 11 = 60.005 €, bei 5.454 wären es nur 59.994 €).\n- Umsatz nachher: 5.100 · 11 € = 56.100 €, also **3.900 € weniger im Monat**.\n\nZusammenspiel: Die 5.100 verbliebenen Karten bringen je 1 € mehr (+5.100 €). Dafür fallen 900 Karten zu je 10 € weg (−9.000 €). Zusammen sind das −3.900 €.\n\nDie Leiterin hat **unrecht**: Sie sieht nur den höheren Preis je Karte und übersieht, dass weniger Karten verkauft werden. Verkauft wurden 5.100, also weniger als die nötigen 5.455.\n\n**C. Rondell**\n\n- Preis: 0,40 / 8 = +5 %\n- Modellmenge: −1,2 · 5 % = −6 %, also 4.000 · 0,94 = **3.760 Karten**\n- Tatsächlich waren es 4.320, das sind **560 Karten mehr** als im Modell.\n- Möglicher Grund (eine Vermutung, steht nicht im Material): In dem Monat lief ein besonders beliebter Film.\n\nDer Leiter rechnet +8 % Menge / +5 % Preis = +1,6. Die Rechnung stimmt, aber der Wert ist keine Preiselastizität. Er verstößt gegen die Annahme, dass **sich nur der Preis ändert (ceteris paribus)**. Offenbar hat noch etwas anderes die Nachfrage erhöht. Dass der höhere Preis Gäste anlockt, folgt daraus nicht. Nach dem Modell hätte er allein 240 Karten gekostet.\n\n**D. Preis für 18 Monate**\n\n*Beobachtung:* Solange das Palast offen war, brachte die Erhöhung 15 % weniger Karten und 3.900 € weniger Umsatz im Monat.\n\n*Erwartung für 10 € (vor allem die ersten 6 Monate):* Viele Stammgäste probieren gerade erst das Palast und Filmabende aus. Wenn sie sich daran gewöhnen, kann die Reaktion auf 11 € noch stärker werden. Manche kommen dann vielleicht auch nach dem Umbau nicht zurück.\n\n*Erwartung für 11 € (12 Monate Umbau):* Der nächste ähnliche Ersatz fällt weg. Die Nachfrage im Lichthof dürfte dann weniger elastisch sein. Vielleicht wird sie unelastisch, dann bringen 11 € mehr Umsatz als 10 €.\n\n**Entscheidung: bei 11 € bleiben.** Der Umbau betrifft 12 der 18 Monate, deshalb wiegt der fehlende Ersatz für mich schwerer.\n\nDas gilt aber nur unter einer Bedingung. Verliert man in den ersten 6 Monaten weiter 3.900 € monatlich, sind das 23.400 €. Die 12 Umbaumonate müssten das ausgleichen, also je 1.950 € Plus bringen. Geht man ohne Erhöhung weiter von 6.000 Karten aus, braucht man 61.950 € Umsatz, also rund 5.632 Karten. Der Rückgang durch 11 € dürfte dann nur etwa 6 % statt 15 % betragen. Ich halte das ohne das Palast für möglich, sicher ist es nicht, weil der Filmabend zu Hause als Ersatz bleibt.\n\n*Fehlende Information:* Wie stark reagieren die Gäste auf den Preis, wenn das Palast geschlossen ist (z. B. aus einer Befragung der Stammgäste)?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Streichhölzer und Kinokarten werden teurer“ damit geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Elastizitäten | 3 / 3 | Beide Werte richtig (−0,2 und −1,5), gedeutet und verglichen, je mit passender Angabe aus dem Material |\n| **B** Umsatz Lichthof | 3 / 3 | Mindestmenge 5.455, Preis- und Mengenwirkung getrennt, Aussage widerlegt, −3.900 € |\n| **C** Rondell | 3 / 3 | Modellmenge 3.760, Abstand 560, möglicher Grund genannt, Verstoß gegen „nur der Preis ändert sich“ erkannt |\n| **D** Preisentscheidung | 3 / 3 | Je ein Grund pro Preis, Beobachtung und Erwartung getrennt, begründet entschieden, fehlende Information genannt |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A bis C** stimmen inhaltlich mit ihr überein.\n- **D:** Die Musterlösung entscheidet sich beispielhaft für **10 €**, weil sich Stammgäste an Filmabende zu Hause gewöhnen könnten. Deine Entscheidung für **11 €** zählt genauso, weil du sie begründet hast.\n- **Besonders stark** war, dass du ausgerechnet hast, wann sich 11 € lohnen (rund 5.632 Karten im Monat während des Umbaus).\n- **Eine Feinheit, ohne Punktabzug:** Deine Schwelle setzt voraus, dass bei 10 € auch während des Umbaus 6.000 Karten verkauft würden. Ohne das Palast könnten es mehr sein, dann läge die Hürde für 11 € höher.\n\nAls Nächstes kommt **„Spielraum der Anbieter bei Preis und Absatz ableiten“**. Dort geht es darum, wovon es abhängt, wie stark ein Anbieter seinen Preis anheben kann.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "earnedPoints": 12,
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spielraum der Anbieter bei Preis und Absatz ableiten\n\n**Die Leitfrage:** Wie stark kann ein Anbieter den Preis erhöhen, ohne dass ihm fast alle Käufer weglaufen?\n\n**Ein Beispiel (erfundene Zahlen, je ein Tag):** Tarek und Nele verkaufen gleich guten Kaffee mit gleichen Kosten.\n\n- **Tarek** steht auf dem Marktplatz direkt neben einem gleich großen zweiten Stand. Beide Preise hängen aus, und jeder darf dort einen Stand eröffnen.\n- **Nele** steht allein an einem Badesee. Der Kiosk dort hat nur Limonade, das nächste Café ist weit weg, und die Gemeinde erlaubt nur einen Kaffeestand.\n\nBeide erhöhen den Preis von 1 € auf 2 €. Tareks Nachbar bleibt bei 1 €.\n\n| Preis je Becher | Tarek verkauft | Nele verkauft |\n|---|---|---|\n| 1 € | 160 Becher | 160 Becher |\n| 2 € | 10 Becher | 120 Becher |\n\nNele hat also viel mehr **Spielraum**: Sie kann teurer werden und behält trotzdem viele Käufer.\n\nUm diesen Spielraum abzuleiten, prüfst du fünf Bedingungen:\n1. Zahl und Größe der Anbieter\n2. Gleichartigkeit der Produkte\n3. Informationen der Käufer\n4. Ausweichmöglichkeiten\n5. Marktzutritt, also ob neue Anbieter hinzukommen können\n\n**Jetzt du:** Angenommen, Tareks Nachbar hat nur ganz wenig Kaffee und ist schon nach 20 Bechern ausverkauft. Was passiert dann mit Tareks Spielraum, wenn er 2 € verlangt, und warum?\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung zu den fünf Bedingungen möchtest, sag Bescheid. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Tareks Spielraum wird größer. Nach 20 Bechern ist der Nachbar ausverkauft, und wer dann noch Kaffee will, kann nicht mehr zu ihm ausweichen. Deshalb kaufen vermutlich mehr Leute bei Tarek für 2 € als nur die 10, solange ihnen der Kaffee das wert ist.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Entscheidend ist, dass die Käufer schlechter Ersatz finden: Der Nachbar hat zwar den gleichen Kaffee zum niedrigeren Preis, kann aber nicht alle bedienen. Darum zählt nicht nur, wie viele Anbieter es gibt, sondern auch, wie groß sie sind. Gut ist auch deine Einschränkung „solange ihnen der Kaffee das wert ist“, denn manche Gäste verzichten dann lieber ganz.\n\n**Jetzt ein neuer Fall: zwei Kletterhallen**\n\nIn Modellstadt gibt es zwei Kletterhallen mit verschiedenen Besitzern. Die Halle **Steilwand** hat Platz für 300 Gäste am Tag, die Halle **Blockwerk** nur für 20. Die Kletterwände sind ähnlich gut. Blockwerk nennt seine Preise nur an der Kasse. Die nächste andere Halle liegt 50 Kilometer entfernt. Eine neue Halle zu bauen ist teuer und dauert Jahre.\n\n**a)** Prüfe die fünf Bedingungen für die Halle Steilwand. Leite daraus ab, ob ihr Spielraum beim Preis eher groß oder eher klein ist.\n\n**b)** Kaya sagt: „Es gibt zwei ähnliche Hallen. Wenn Steilwand teurer wird, gehen fast alle zu Blockwerk.“ Finde den Denkfehler.\n\nSchreib ruhig in Stichpunkten, aber jeweils mit einem „weil“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Steilwand, die fünf Bedingungen:**\n1. **Zahl und Größe:** eher großer Spielraum, weil es nur zwei Hallen gibt und Steilwand mit 300 Plätzen viel größer ist als Blockwerk mit 20.\n2. **Gleichartigkeit:** spricht für kleineren Spielraum, weil die Kletterwände ähnlich gut sind und ein Wechsel für die Gäste kaum ein Nachteil wäre.\n3. **Information:** eher größerer Spielraum, weil man den Preis von Blockwerk erst an der Kasse erfährt und deshalb schlecht vergleichen kann.\n4. **Ausweichmöglichkeiten:** großer Spielraum, weil Blockwerk nur wenige aufnehmen kann und die nächste andere Halle 50 km weg ist.\n5. **Marktzutritt:** großer Spielraum, weil eine neue Halle teuer ist und Jahre dauert, also so schnell keine Konkurrenz dazukommt.\n\n**Ergebnis:** Der Spielraum ist eher groß, weil vier Punkte dafür sprechen und nur die Gleichartigkeit dagegen. Die nützt den Gästen wenig, wenn sie bei Blockwerk keinen Platz bekommen. Unbegrenzt ist er aber nicht, weil man auch seltener klettern oder etwas anderes machen kann.\n\n**b) Kayas Denkfehler:** Sie schaut nur darauf, dass es zwei ähnliche Hallen gibt, aber nicht auf die Größe. Bei Blockwerk passen nur 20 Gäste am Tag rein. Selbst wenn die Halle ganz leer wäre, könnten von 300 Gästen höchstens 20 wechseln, das sind nur etwa 7 % (20 : 300). „Fast alle“ geht also nicht. Die anderen müssen den höheren Preis zahlen, weit fahren oder verzichten.",
+   "coach": [
+    "**Sehr stark.** Du hast alle fünf Bedingungen geprüft, abgewogen und erkannt, dass die ähnlichen Kletterwände wenig nützen, wenn bei Blockwerk kein Platz ist. Auch Kayas Denkfehler hast du getroffen.\n\nZwei Feinheiten:\n- **300 ist die Zahl der Plätze, nicht der Gäste.** Deine 7 % gelten, wenn Steilwand voll ist. Hätte die Halle nur 30 Gäste, könnten 20 davon schon zwei Drittel sein. „Fast alle“ ist also nicht grundsätzlich unmöglich, sondern nur bei vielen Gästen.\n- **Nicht nur Punkte zählen.** „Vier gegen eins“ ist ein erster Überblick. Entscheidend ist, wie leicht Käufer Ersatz finden, denn eine einzelne Bedingung kann viel mehr wiegen als die anderen.\n\n**c) Ein Preis für alle oder gestaffelte Preise?**\n\nAm Dienstag ist Blockwerk voll. Bei Steilwand würden 60 Erwachsene bis zu 16 € und 40 Minderjährige bis zu 10 € zahlen. Jeder Gast kostet Steilwand zusätzlich 2 €. Weitere Kosten gibt es im Modell nicht. Gewinn heißt Einnahmen minus Kosten.\n\n1. Vergleiche die Gewinne bei 16 € für alle, 10 € für alle und 16 € für Erwachsene mit 10 € für Minderjährige.\n2. Nenne eine Voraussetzung für die Staffelung.\n\nFür Freitag kennt Steilwand nur die Gesamtzahlen: Bei einheitlich 16 € kämen 30 Gäste, bei einheitlich 10 € kämen 70. Die Kosten je Gast bleiben gleich. Bei gestaffelten Preisen entscheidet jeder Gast genauso wie beim einheitlichen Preis in gleicher Höhe.\n\n3. Schätze mit den Gesamtzahlen ab, wie viel Gewinn jede Gruppe höchstens bringen kann. Kann die Halle mit der Staffelung 1 000 € Gewinn erreichen?\n4. Erkläre auch, warum deine Obergrenze nicht erreicht werden muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) 1. Dienstag** (Gewinn je Gast = Preis − 2 €)\n\n- **16 € für alle:** Nur die 60 Erwachsenen kommen, weil die Minderjährigen höchstens 10 € zahlen. 60 · 14 € = **840 €**\n- **10 € für alle:** Alle 100 kommen. 100 · 8 € = **800 €**\n- **Gestaffelt:** 60 · 14 € + 40 · 8 € = 840 € + 320 € = **1 160 €**\n\nDie Staffelung bringt am meisten, und 100 Gäste passen in die Halle (300 Plätze).\n\n**2. Voraussetzung:** Steilwand muss die Gruppen unterscheiden können, z. B. durch eine Ausweiskontrolle. Sonst zahlen auch Erwachsene nur 10 €. Außerdem darf man die günstige Karte nicht weitergeben können.\n\n**3. Freitag**\n\n- **Erwachsene (16 €):** Bei 16 € für alle kämen insgesamt 30, also sind es höchstens 30 Erwachsene. 30 · 14 € = **höchstens 420 €**\n- **Minderjährige (10 €):** Bei 10 € für alle kämen insgesamt 70, also sind es höchstens 70 Minderjährige. 70 · 8 € = **höchstens 560 €**\n\nZusammen sind das höchstens 980 €. Das ist weniger als 1 000 €, also **kann die Halle die 1 000 € nicht erreichen**.\n\n**4. Warum die 980 € nicht erreicht werden müssen:** Beide Höchstwerte sind einzeln geschätzt. Für 420 € müssten alle 30, die 16 € zahlen, Erwachsene sein. Diese 30 kämen aber auch bei 10 €, gehören also zu den 70. Dann bleiben höchstens 40 Minderjährige: 420 € + 40 · 8 € = **740 €**. Beide Höchstwerte gehen also nicht gleichzeitig. Dabei nehme ich an, dass jeder, der für 16 € kommt, auch für 10 € kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: 840 €, 800 € und 1 160 € am Dienstag, und am Freitag sind die 1 000 € nicht erreichbar.** In meiner Einschätzung beherrschst du das Lernziel „Spielraum der Anbieter bei Preis und Absatz ableiten“, und das ist jetzt gespeichert.\n\n- **Fünf Bedingungen:** Du hast aus ihnen den Spielraum abgeleitet und erklärt, was sich ändert, wenn der Nachbar nur wenig Kaffee hat.\n- **Staffelung:** Deine Rechnung stimmt, und du hast die Voraussetzungen genannt, nämlich Gruppen unterscheiden und keine Weitergabe.\n- **Obergrenze:** Deine 740 € gehen sogar über die Frage hinaus. Unter deiner Annahme ist das eine schärfere Grenze als 980 €, weil du berücksichtigst, dass dieselben Personen nicht zugleich als Erwachsene und als Minderjährige zählen können.\n\nAls Nächstes käme **„Marktversagen durch monopolistische Marktmacht erklären“**. Dort geht es darum, warum viel Spielraum dazu führen kann, dass Käufe ausfallen, die beiden Seiten genützt hätten.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim letzten Lernziel ist gespeichert.\n\nWenn du später weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). Bis bald und einen schönen Tag!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Marktversagen durch monopolistische Marktmacht erklären\n\nDie Frage dahinter: **Warum kann es sich für einen Anbieter lohnen, weniger zu verkaufen, und wem schadet das?**\n\nNele verkauft als Einzige Kaffee am Badesee, denn die Gemeinde lässt keine anderen Stände zu. Jeder Becher kostet sie zusätzlich 1 € (ihr Arbeitslohn ist eingerechnet), weitere Kosten gibt es im Modell nicht. Alle Gäste zahlen denselben Preis.\n\n| Preis je Becher | Becher am Tag |\n|---|---|\n| 1 € | 160 |\n| 2 € | 120 |\n| 3 € | 80 |\n| 4 € | 40 |\n\n**Probier es zuerst selbst, eine erste Idee genügt:**\n\n1. Welchen dieser vier Preise wird Nele wählen, wenn sie möglichst viel Gewinn machen will? Zeig kurz deine Rechnung.\n2. Was geht dabei im Vergleich zu einem Preis von 1 € verloren, und für wen?\n\nWenn dir das Thema noch neu ist oder du hängst, sag einfach „Erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Preis:** Gewinn = (Preis − 1 €) · Becher\n\n- 1 €: 0 · 160 = 0 €\n- 2 €: 1 · 120 = 120 €\n- 3 €: 2 · 80 = 160 €\n- 4 €: 3 · 40 = 120 €\n\nSie wählt also **3 €**.\n\n**2. Was geht verloren?** Bei 3 € werden 80 Becher weniger verkauft als bei 1 € (80 statt 160). Das trifft die Gäste, die den Kaffee für 1 € oder 2 € gekauft hätten, denen 3 € aber zu teuer sind. Sie bekommen keinen, obwohl ein Becher nur 1 € kostet.\n\nDie 80 Gäste, die trotzdem kaufen, zahlen 2 € mehr, zusammen 160 €. Das ist für sie auch ein Verlust, aber das Geld ist nicht ganz weg, weil es bei Nele als Gewinn landet.",
+   "coach": [
+    "Das stimmt, und du hast den wichtigsten Unterschied selbst gesehen: Die 160 € wandern nur von den Gästen zu Nele. Für beide Seiten zusammen verloren ist der Vorteil aus den 80 Bechern, die nicht mehr verkauft werden.\n\nGenauer gesagt trifft das die Gäste, denen ein Becher mindestens 1 €, aber weniger als 3 € wert ist.\n\n**Jetzt ein neuer Fall:** Der erfundene Betrieb Falkrad baut Lastenräder. In diese Räder passt nur der Akku von Falkrad. Der Stecker ist rechtlich geschützt, deshalb darf kein anderer Betrieb passende Akkus herstellen. Jeder Akku kostet Falkrad zusätzlich 100 €, weitere Kosten gibt es im Modell nicht. Alle Käufer zahlen denselben Preis.\n\n| Preis je Akku | verkaufte Akkus im Monat |\n|---|---|\n| 100 € | 400 |\n| 150 € | 300 |\n| 200 € | 200 |\n| 250 € | 100 |\n\nDazwischen ändern sich die Mengen gleichmäßig.\n\n**a)** Falkrad erhöht den Preis von 150 € auf 200 €. Berechne, was der Betrieb durch die wegfallenden Käufe verliert und was er an den übrigen gewinnt.\n\n**b)** Nimm nun an, andere Betriebe dürfen mit Falkrad konkurrieren. Alle haben genug gleichwertige Akkus und dieselben zusätzlichen Kosten je Akku. Die Käufer kennen die Preise und wählen das günstigste Angebot. Erkläre, was mit dem Preis passiert und warum.\n\n**c)** In einem anderen Markt verlangt der einzige Anbieter 50 € für ein Gerät, das ihn zusätzlich 30 € kostet. Trotzdem entfällt kein Kauf, der beiden Seiten nützen würde. Was muss dann für die Zahlungsbereitschaften gelten?\n\n**d)** Nenne eine Marktregel, die bei Falkrad entfallene Käufe zurückbringen könnte, und begründe sie mit ihrer Wirkung auf Preis und Menge."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Bei 150 €: (150 − 100) · 300 = 15.000 € Gewinn\n- Bei 200 €: (200 − 100) · 200 = 20.000 € Gewinn\n- Verlust durch wegfallende Käufe: 100 Akkus · 50 € = **5.000 €**\n- Zugewinn an den übrigen Käufen: 200 Akkus · 50 € = **10.000 €**\n\nProbe: 10.000 − 5.000 = 5.000 €, das passt zu 20.000 − 15.000. Die Erhöhung lohnt sich also für Falkrad.\n\n**b)** Der Preis sinkt bis auf 100 €. Solange ein Anbieter mehr verlangt, kann ein anderer ihn knapp unterbieten, bekommt die Käufer und verdient trotzdem noch etwas an jedem Akku. Unter 100 € geht keiner, weil er dann Verlust macht. Bei 100 € werden 400 Akkus verkauft.\n\n**c)** Niemand darf eine Zahlungsbereitschaft von mindestens 30 €, aber unter 50 € haben. Jeder ist also entweder bereit, die 50 € zu zahlen und kauft, oder ihm ist das Gerät weniger wert als die 30 € Zusatzkosten. Dann würde der Kauf auch nicht beiden nützen.\n\n**d)** Eine Preisobergrenze von 150 € je Akku. Falkrad darf dann nicht mehr 200 € verlangen, und bei 150 € werden 300 statt 200 Akkus verkauft. 100 Käufe kommen also zurück, und Falkrad macht immer noch 15.000 € Gewinn.\n\nBei einer Grenze von 100 € wären es sogar 400 Akkus. Dann bliebe Falkrad aber nichts übrig, und wenn es Entwicklungskosten gab (die im Modell nicht vorkommen), lohnt sich Neues vielleicht weniger.",
+   "coach": [
+    "Alles richtig. **Damit ist „Marktversagen durch monopolistische Marktmacht erklären“ in meiner Bewertung gemeistert und gespeichert.**\n\n- **a)** Du hast Verlust und Zugewinn sauber getrennt und mit den Gewinnen gegengeprüft.\n- **b)** Die Unterbietung hast du schlüssig erklärt. Der Preis sinkt bis 100 €, weil die Käufer wechseln und andere Betriebe dieselben Kosten haben.\n- **c)** Dein Schluss stimmt: Keine Zahlungsbereitschaft liegt bei mindestens 30 € und unter 50 €.\n- **d)** Die Obergrenze von 150 € bringt 100 Käufe zurück. Gut ist auch dein Hinweis auf den Zielkonflikt: Ein sehr niedriger Höchstpreis kann den Anreiz für Neuentwicklungen schwächen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Die würde ich zuerst machen und danach mit dem nächsten Thema weitermachen.\n\nIst das für dich in Ordnung, oder hast du noch Fragen zur Marktmacht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist 1 Lernkarte aus dieser Einheit fällig. Übe sie direkt in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt. Als Nächstes kommt eine Prüfungsaufgabe, hier ist sie vollständig.\n\nDein aktives Lernziel: Die Inselfähre und die neue Brücke\n\n**Das läuft wie eine Klausur:** Bearbeite alle Teile allein und gib sie **zusammen in einem Mal** ab. Vorher prüfe oder bespreche ich nichts. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n## Die Inselfähre und die neue Brücke\n\nAlle Namen und Zahlen sind erfunden. Alle Preise und Kosten gelten für eine Fahrt hin und zurück, alle Mengen für einen Tag.\n\n### Vor dem Bau der Brücke\n\nZur Insel Lüttsand fährt nur die Fähre der Reederei Möwe. Einen anderen Weg gibt es nicht. Der einzige Anleger der Insel gehört der Reederei. Sie lässt dort kein fremdes Schiff anlegen. Die Fähre hat Platz für alle. Jeder Fahrgast kostet die Reederei zusätzlich 4 Euro. Weitere Kosten gibt es im Modell nicht. Die Reederei verlangt von allen denselben Preis, nämlich 20 Euro.\n\nJede Person fährt genau dann, wenn der Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Berufstätige | 200 | 20 Euro |\n| Tagesgäste | 150 | 12 Euro |\n| Radgruppen | 100 | 8 Euro |\n| Kurzgäste | 60 | 3 Euro |\n\n### Nach dem Bau der Brücke\n\nEin unabhängiges Busunternehmen fährt nun oft über die Brücke zum Inselhafen. Der Bus ist so schnell wie die Fähre, hat Platz für alle und kostet 9 Euro. Eine App zeigt die Preise von Bus und Fähre nebeneinander. Der Anleger gehört weiterhin der Reederei, und es gibt weiterhin nur eine Fähre. Ihre zusätzlichen Kosten je Fahrgast sind gleich geblieben.\n\n| einheitlicher Preis der Fähre | Fahrgäste der Fähre nach dem Bau |\n|---|---|\n| 20 Euro | 10 |\n| 12 Euro | 60 |\n| 8 Euro | 250 |\n\n### Aufgaben\n\n**A.** Leite aus drei Bedingungen des Materials ab, wie groß der Spielraum der Reederei beim Preis vor dem Bau der Brücke war. Nach dem Bau sagt ein Sprecher der Reederei: „Wir sind weiterhin die einzige Fähre. Unser Spielraum ist also gleich geblieben.“ Beurteile diese Aussage. Erkläre dazu in zwei Schritten, was sich für die Fahrgäste ändert und was daraus für Preis und Absatz der Fähre folgt. Berechne zum Schluss für jeden der drei Preise in der zweiten Tabelle den Gewinn der Reederei nach dem Bau und gib an, welcher Preis am meisten bringt.\n\n**B.** Berechne für die Zeit vor dem Bau der Brücke den Gewinn der Reederei bei einem einheitlichen Preis von 20 Euro, von 12 Euro und von 8 Euro. Erkläre, warum 20 Euro für die Reederei günstiger waren als 12 Euro. Stelle dazu gegenüber, was sie durch den höheren Preis verlor und was sie gewann. Erkläre, warum trotz dieses Gewinns keine zweite Fähre kam. Wie hätte sich der Preis bei zwei gleichwertigen Verbindungen entwickelt? Nimm an, beide Fähren haben gleiche Kosten und genug Platz. Alle kennen beide Preise und wählen bei einem Preisunterschied die günstigere Fähre.\n\n**C.** Ein Mitglied des Inselrats sagt über die Zeit vor dem Bau der Brücke: „Wegen des Preises von 20 Euro fahren 310 Personen nicht mit. Jede dieser Fahrten ist ein verlorener gemeinsamer Vorteil. Dazu kommt als weiterer Verlust das Geld, das die Berufstätigen über die Kosten hinaus zahlen.“ Beurteile beide Teile dieser Behauptung. Berechne dann in Euro, wie groß der verlorene gemeinsame Vorteil wirklich ist.\n\n**D.** An einem Probetag vor dem Brückenbau setzte die Reederei den einheitlichen Fahrpreis aus. Zahlungsbereitschaften und Kosten je Fahrgast blieben gleich. Es fuhren 350 Personen mit. Alle Berufstätigen zahlten weiterhin je 20 Euro. Der Tagesgewinn betrug 4 400 Euro. Leite aus Fahrgastzahl, Gewinn und Zahlungsbereitschaften her, welche Gruppe zusätzlich fuhr und welchen Preis jede Person dieser Gruppe zahlte. Angenommen, die Reederei bietet diese beiden Preise gezielt den beiden Gruppen an. Nenne eine Möglichkeit, den günstigeren Preis auf die berechtigte Gruppe zu beschränken. Schätze mit der zweiten Tabelle ab, wie viel Gewinn die beiden Gruppen nach dem Brückenbau zu diesen Preisen zusammen höchstens bringen können. Könnte die Reederei damit wieder 4 400 Euro Tagesgewinn erzielen? Nimm an, jede Person entscheidet bei ihrem eigenen Fahrpreis genauso wie in der Tabellenzeile mit diesem Preis."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spielraum vor und nach dem Brückenbau**\n\nVor dem Bau kamen drei Bedingungen zusammen:\n1. Die Reederei war die einzige Anbieterin.\n2. Es gab keinen anderen Weg zur Insel, also keinen Ersatz.\n3. Der einzige Anleger gehört ihr, und sie ließ kein fremdes Schiff anlegen. Es konnte also auch niemand neu dazukommen.\n\nDie Fahrgäste konnten nur zahlen oder zu Hause bleiben. Der Spielraum beim Preis war deshalb groß.\n\nDie Aussage des Sprechers ist falsch. Die Reederei ist zwar weiterhin die einzige Fähre, aber nicht mehr die einzige Verbindung.\n- Schritt 1: Die Fahrgäste haben mit dem Bus einen gleich schnellen Ersatz für 9 € mit genug Platz, und die App macht den Vergleich leicht.\n- Schritt 2: Verlangt die Fähre mehr als der Bus, wechseln viele. Der Absatz reagiert also viel stärker auf den Preis, und hohe Preise lohnen sich nicht mehr. Bei 20 € bleiben nur noch 10 Fahrgäste.\n\nGewinn nach dem Bau, (Preis − 4 €) · Fahrgäste:\n- 20 €: 16 · 10 = 160 €\n- 12 €: 8 · 60 = 480 €\n- 8 €: 4 · 250 = **1.000 €**\n\n8 € bringt am meisten. Der Spielraum ist also deutlich kleiner geworden.\n\n**B. Gewinne vor dem Bau**\n\n- 20 €: 16 · 200 = **3.200 €**\n- 12 €: 8 · (200 + 150) = 8 · 350 = **2.800 €**\n- 8 €: 4 · (200 + 150 + 100) = 4 · 450 = **1.800 €**\n\n20 € statt 12 €:\n- Verlust: 150 Tagesgäste fahren nicht mehr, 150 · 8 € = 1.200 €.\n- Gewinn: 200 Berufstätige zahlen 8 € mehr, 200 · 8 € = 1.600 €.\n- Netto +400 €, passt zu 3.200 − 2.800.\n\nTrotz des Gewinns kam keine zweite Fähre, weil sie nirgends anlegen konnte. Der einzige Anleger gehört der Reederei.\n\nBei zwei gleichwertigen Fähren würden sie sich gegenseitig unterbieten, bis der Preis bei etwa **4 €** liegt, also bei den zusätzlichen Kosten. Darunter würde jede Fahrt Verlust bringen. Dann würden 450 Personen fahren.\n\n**C. Behauptung des Ratsmitglieds**\n\nErster Teil: Die Zahl 310 stimmt (150 + 100 + 60), aber nicht jede dieser Fahrten ist ein Verlust. Den 60 Kurzgästen ist die Fahrt nur 3 € wert, sie kostet aber 4 €. Da geht kein gemeinsamer Vorteil verloren. Es sind nur 250 Fahrten.\n\nZweiter Teil: Das ist falsch. Die 200 · 16 € = 3.200 € wandern von den Berufstätigen zur Reederei. Für die Berufstätigen ist das ein Nachteil, für beide zusammen aber kein Verlust.\n\nVerlorener gemeinsamer Vorteil:\n150 · (12 − 4) + 100 · (8 − 4) = 1.200 + 400 = **1.600 €**\n\n**D. Probetag**\n\n350 − 200 Berufstätige = 150 zusätzliche Personen. Das passt zu den **Tagesgästen**.\n\nGewinn der Berufstätigen: 3.200 €. Rest: 4.400 − 3.200 = 1.200 €. Je Person 1.200 / 150 = 8 € Überschuss, plus 4 € Kosten = **12 €**. Das entspricht genau ihrer Zahlungsbereitschaft.\n\nBeschränkung: Die 12-€-Karte gilt nur für die Hinfahrt ab 10 Uhr. Wer zur Arbeit muss, kann sie dann nicht nutzen (vorausgesetzt, die Berufstätigen fahren früher).\n\nNach dem Brückenbau:\n- Berufstätige zu 20 €: Laut Tabelle fahren bei 20 € insgesamt nur 10, also höchstens 10 · 16 € = 160 €.\n- Tagesgäste zu 12 €: Bei 12 € fahren insgesamt 60, also höchstens 60 · 8 € = 480 €.\n- Zusammen **höchstens 640 €**.\n\n4.400 € sind damit **nicht** mehr erreichbar. Zwei Preise helfen nicht gegen den Bus, denn beide liegen über den 9 € und viele wechseln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 9 von 12 Punkten, noch nicht bestanden\n\nZum Bestehen sind 10 Punkte nötig. Fast alles war richtig, der Abzug liegt an einer fehlenden Begründung in D. An deinem Lernstand ändert sich nichts, und du kannst die Prüfung beliebig oft wiederholen.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Drei Bedingungen genannt, den Sprecher über den Wechsel zum Bus widerlegt, Gewinne 160 €, 480 € und 1.000 € richtig, 8 € gewählt. |\n| **B** | 3 / 3 | Alle Gewinne richtig, Verlust (1.200 €) und Zugewinn (1.600 €) gegenübergestellt, gesperrter Anleger und Unterbieten bis etwa 4 € erklärt. |\n| **C** | 3 / 3 | Beide Teile richtig beurteilt (Kurzgäste, Umverteilung), 1.600 € richtig. |\n| **D** | 0 / 3 | Die zentrale Herleitung ist unvollständig (siehe unten). |\n\n## Was in D gefehlt hat\n\nDeine Ergebnisse stimmen: Tagesgäste, je 12 €. Du hast die Gruppe aber vor allem daran erkannt, dass die Zahl 150 passt, und aus dem **Durchschnitt** von 12 € auf den Preis **jeder einzelnen Person** geschlossen. Beides ist so noch nicht bewiesen. 150 Personen könnten auch gemischt sein, und ein Durchschnitt von 12 € kann aus verschiedenen Preisen entstehen.\n\nDer fehlende Schritt:\n1. Außer den Berufstätigen ist niemand bereit, **mehr als 12 €** zu zahlen.\n2. Hätte jemand von den 150 weniger als 12 € gezahlt, müsste jemand anderes mehr als 12 € zahlen, damit der Durchschnitt stimmt. Das geht nicht.\n3. Also zahlten alle 150 genau 12 €. Dazu sind nur die Tagesgäste bereit.\n\nDie Bewertung von D verlangt diese Herleitung als Kern. Fehlt er, zählen auch die richtigen übrigen Teile dieses Abschnitts nicht.\n\n**Richtig waren in D außerdem:**\n- Deine Obergrenze von 640 € und der Schluss, dass 4.400 € nicht erreichbar sind.\n- Deine Beschränkung über die Uhrzeit, mit der genannten Annahme. Ein Nachweis beim Einstieg, dass man Tagesgast ist, wäre sicherer.\n\nHast du Fragen zur Aufgabe oder zur Bewertung, oder möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.9,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Die Inselfähre ist noch offen, du hast zwei Möglichkeiten:\n\n1. **Weiterlernen mit „Staatliche Preiseingriffe darstellen und beurteilen“.** Die Prüfung holst du später nach. Das würde ich empfehlen, weil du die Lösung zu D gerade erst gesehen hast und ein zweiter Versuch mit etwas Abstand mehr über dein Können zeigt.\n2. **Die Prüfung gleich wiederholen.** Du bearbeitest wieder alle Teile A bis D und gibst sie zusammen ab.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Staatliche Preiseingriffe darstellen und beurteilen\n\nEben ging es darum, was ein Anbieter mit Marktmacht verlangt. Jetzt greift der Staat selbst beim Preis ein. Die Frage: **Wenn eine Stadt die Mieten deckelt, wem hilft das wirklich?**\n\nIn Modellstadt vermieten viele Eigentümer gleich gute Wohnungen für 800 € im Monat. Damit Wohnen bezahlbar wird, erlaubt die Stadt nun höchstens 600 €. Die Zahlen sind erfunden.\n\n| Miete | gesuchte Wohnungen | angeboten im ersten Jahr | angeboten nach Jahren |\n|---|---|---|---|\n| 600 € | 1.200 | 950 | 800 |\n| 800 € | 1.000 | 1.000 | 1.000 |\n| 1.000 € | 800 | 1.050 | 1.200 |\n\nDazwischen ändern sich die Mengen gleichmäßig.\n\n**Deine erste Einschätzung:**\n1. Wie viele Wohnungen werden bei 600 € im ersten Jahr und nach Jahren vermietet, und wie viele Gesuche gehen leer aus?\n2. Wer gewinnt durch die Obergrenze, und wer verliert?\n\nWenn du magst, skizziere dazu das Diagramm: waagerecht die Zahl der Wohnungen, senkrecht die Miete. Wenn dir das Thema neu ist, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 52,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfungsaufgabe, meine Abgabe**\n\n## A. Zeichnung\n\n**Achsen:** waagerecht die Menge in Karten je Monat (0 bis 4.000), senkrecht der Preis in € je Karte (0 bis 45).\n\n**Linien (beide Geraden, je 100 Karten pro Euro):**\n- Nachfrage, fallend: von (0 | 45 €) über (2.000 | 25 €) und (2.500 | 20 €) bis (4.000 | 5 €)\n- Angebot, steigend: von (0 | 5 €) über (1.500 | 20 €) und (2.000 | 25 €) bis (4.000 | 45 €)\n\n**Gleichgewicht:** (2.000 | 25 €).\n\n**Höchstpreis:** waagerechte Linie bei 20 €. Sie schneidet das Angebot bei (1.500 | 20 €) und die Nachfrage bei (2.500 | 20 €).\n\n**Verkauft werden 1.500 Karten**, weil nicht mehr angeboten wird und niemand die Veranstalter zum Verkauf zwingen kann. **Es fehlen** 2.500 − 1.500 = **1.000 Karten**.\n\n**Der Satz des Veranstalters ist falsch.** Bisher wurden 2.000 Karten verkauft, jetzt 1.500, also nur 500 weniger. Die anderen 500 der Lücke sind zusätzliche Nachfrage wegen des niedrigeren Preises.\n\n## B. Elastizität\n\nElastizität = prozentuale Mengenänderung : prozentuale Preisänderung. Der Preis ändert sich um −5 / 25 = −20 %.\n\n- Junge Leute: +400 / 1.000 = +40 %, also 40 : (−20) = **−2** (elastisch)\n- Übrige: +100 / 1.000 = +10 %, also 10 : (−20) = **−0,5** (unelastisch)\n\n**Verlosung:** 1.500 Karten für 2.500 Nachfragen, jede hat eine Aussicht von 60 %.\n- Junge Leute: 0,6 × 1.400 = **840 Karten**\n- Übrige: 0,6 × 1.100 = 660 Karten (Summe 1.500, passt)\n\n**Urteil:** Die Folgerung ist falsch. Junge Leute reagieren zwar stärker, aber 400 mehr *nachgefragte* Karten sind keine 400 mehr *verkauften*. Im Durchschnitt bekommen sie 840 statt 1.000 Karten, also **160 weniger**. Das Ziel würde verfehlt.\n\n## C. Modelltal\n\n- Früher: 300 × (30 − 15) € = **4.500 €**\n- Höchstpreis: 500 × (20 − 15) € = **2.500 €**\n\n**Mögliche Ursache:** Bei vielen Anbietern, die den Preis nicht bestimmen, würde ein Höchstpreis die Verkäufe nicht erhöhen. Vermutlich gibt es also nur einen Anbieter (oder mehrere, die sich absprechen), der den Preis setzen kann. Dazu passt, dass 30 € den höchsten Gewinn bringen (bei 35 € sind es 4.000 €, bei 25 € auch 4.000 €). Er hat die Menge knapp gehalten. Mit dem Höchstpreis kann er nicht mehr als 20 € verlangen, und jede Karte bringt noch 5 € über den Kosten. Deshalb verkauft er alle 500 nachgefragten.\n\n**Vergleich:**\n- **Modellhausen:** Der Höchstpreis *verhindert* 500 Käufe (Karte 1.501 bis 2.000). Sie sind den Kunden 25 bis 30 € wert und kosten nur 20 bis 25 € zusätzlich. Verlust bis zu 500 × 10 € : 2 = 2.500 €, bei einer Verlosung eher noch mehr.\n- **Modelltal:** Er *ermöglicht* 200 Käufe, die den Kunden 20 bis 30 € wert sind und nur 15 € kosten.\n\nAlso erreichte **Modellhausen** schon vor dem Eingriff die größtmögliche Gesamtwohlfahrt, Modelltal nicht.\n\n## D. Varianten\n\n**Weiterverkauf:** Von 1.500 Karten gehen 1.200 an junge Leute und 300 an die Übrigen.\n- Von den Übrigen würden 1.000 sogar 25 € zahlen. Mindestens 700 davon haben keine Karte.\n- Von den jungen Leuten wollen bei 25 € nur 1.000 eine Karte. Mindestens 200 der 1.200 ist ihre Karte also weniger als 25 € wert.\n\nVerkaufen sie zum Beispiel für 25 € weiter, haben beide Seiten etwas davon, und am Eingang merkt es niemand. **Für das Ziel** heißt das: Die 1.200 Karten für junge Leute sind nicht gleich 1.200 Besuche. Die Besuche sinken, vielleicht sogar unter die bisherigen 1.000.\n\n**Kosten für die Stadt je Monat:**\n- Höchstpreis: **500 €**\n- Gutschein: 1.240 × 5 € + 800 € = **7.000 €**\n\n**Gegenüberstellung:**\n- Für den Höchstpreis: Er kostet die Stadt 6.500 € weniger.\n- Für den Gutschein: Die jungen Leute kommen wirklich. 1.240 statt 1.000 Besuche, durch die Namensprüfung abgesichert.\n\n**Entscheidung:** Ich wähle den **Gutschein**. Der Grund mit den gesicherten Besuchen wiegt für mich schwerer, weil das Ziel mehr Konzertbesuche junger Leute sind und eine billige Maßnahme wenig nützt, wenn sie das durch Weiterverkauf nicht sicher erreicht. Nachteile sind die hohen Kosten und dass die Übrigen mehr zahlen (27 statt 25 €) und 40 Karten weniger kaufen. Wäre das Geld der Stadt sehr knapp, könnte man anders werten.\n\n**Änderung beim Höchstpreis:** Auf jede reservierte Karte kommt ein Name, der am Eingang mit dem Ausweis geprüft wird. Das kostet vermutlich mehr als die bisherigen 500 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Diagramm | 3 / 3 | Linien, Gleichgewicht und Schnittpunkte stimmen. Du hast 1.500 verkaufte und 1.000 fehlende Karten begründet und den Satz des Veranstalters widerlegt (nur 500 weniger). |\n| **B** Verlosung | 3 / 3 | Elastizitäten −2 und −0,5, dazu 840 statt 1.000 Karten. Du hast „nachgefragt“ und „verkauft“ sauber getrennt. |\n| **C** Zwei Orte | 3 / 3 | Gewinne 4.500 € und 2.500 €, die Marktmacht erschlossen und richtig verglichen, wo Käufe verhindert und wo sie ermöglicht werden. |\n| **D** Varianten | 3 / 3 | Anreiz zum Weiterverkauf, Kosten von 500 € und 7.000 €, abgewogenes Urteil und eine passende Änderung. |\n\n**Eine Feinheit zu C**, ohne Punktabzug: Du schreibst, der Verlust in Modellhausen sei „bis zu“ 2.500 €. Es sind **mindestens** 2.500 €. Dieser Wert gilt schon im günstigsten Fall, wenn die 1.500 Karten an die Leute mit der höchsten Zahlungsbereitschaft gehen. Bei einer Verlosung wird der Verlust größer, wie du selbst angedeutet hast.\n\n**Zum Vergleich mit der Musterlösung bei D:** Sie kommt ebenfalls zum Gutschein, lässt aber auch den Höchstpreis gelten, wenn man die gesparten 6.500 € stärker gewichtet. Sie rechnet außerdem ein Beispiel: Werden 200 reservierte Karten an die Übrigen weiterverkauft und wechseln sonst keine Karten die Gruppe, bleiben 1.000 Besuche junger Leute, also so viele wie bisher.\n\nAls Nächstes wäre die Prüfung **„Die Inselfähre und die neue Brücke“** dran.\n\nIst es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zu den Konzertkarten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "expectedStateVersion": 54,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 25.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inselfähre und die neue Brücke\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie dann einmal vollständig ab, schriftlich oder gesprochen. Hinweise und Rückmeldungen gibt es erst nach der Abgabe.\n\n---\n\nAlle Namen und Zahlen sind erfunden. Alle Preise und Kosten gelten für eine Fahrt hin und zurück, alle Mengen für einen Tag.\n\n**Vor dem Bau der Brücke**\n\nZur Insel Lüttsand fährt nur die Fähre der Reederei Möwe. Einen anderen Weg gibt es nicht. Der einzige Anleger der Insel gehört der Reederei. Sie lässt dort kein fremdes Schiff anlegen. Die Fähre hat Platz für alle. Jeder Fahrgast kostet die Reederei zusätzlich 4 Euro. Weitere Kosten gibt es im Modell nicht. Die Reederei verlangt von allen denselben Preis, nämlich 20 Euro.\n\nJede Person fährt genau dann, wenn der Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Berufstätige | 200 | 20 Euro |\n| Tagesgäste | 150 | 12 Euro |\n| Radgruppen | 100 | 8 Euro |\n| Kurzgäste | 60 | 3 Euro |\n\n**Nach dem Bau der Brücke**\n\nEin unabhängiges Busunternehmen fährt nun oft über die Brücke zum Inselhafen. Der Bus ist so schnell wie die Fähre, hat Platz für alle und kostet 9 Euro. Eine App zeigt die Preise von Bus und Fähre nebeneinander. Der Anleger gehört weiterhin der Reederei, und es gibt weiterhin nur eine Fähre. Ihre zusätzlichen Kosten je Fahrgast sind gleich geblieben.\n\n| Einheitlicher Preis der Fähre | Fahrgäste der Fähre nach dem Bau |\n|---|---|\n| 20 Euro | 10 |\n| 12 Euro | 60 |\n| 8 Euro | 250 |\n\n### Aufgaben\n\n**A.** Leite aus drei Bedingungen des Materials ab, wie groß der Spielraum der Reederei beim Preis vor dem Bau der Brücke war. Nach dem Bau sagt ein Sprecher der Reederei: „Wir sind weiterhin die einzige Fähre. Unser Spielraum ist also gleich geblieben.“ Beurteile diese Aussage. Erkläre dazu in zwei Schritten, was sich für die Fahrgäste ändert und was daraus für Preis und Absatz der Fähre folgt. Berechne zum Schluss für jeden der drei Preise in der zweiten Tabelle den Gewinn der Reederei nach dem Bau und gib an, welcher Preis am meisten bringt.\n\n**B.** Berechne für die Zeit vor dem Bau der Brücke den Gewinn der Reederei bei einem einheitlichen Preis von 20 Euro, von 12 Euro und von 8 Euro. Erkläre, warum 20 Euro für die Reederei günstiger waren als 12 Euro. Stelle dazu gegenüber, was sie durch den höheren Preis verlor und was sie gewann. Erkläre, warum trotz dieses Gewinns keine zweite Fähre kam. Wie hätte sich der Preis bei zwei gleichwertigen Verbindungen entwickelt? Nimm an, beide Fähren haben gleiche Kosten und genug Platz. Alle kennen beide Preise und wählen bei einem Preisunterschied die günstigere Fähre.\n\n**C.** Ein Mitglied des Inselrats sagt über die Zeit vor dem Bau der Brücke: „Wegen des Preises von 20 Euro fahren 310 Personen nicht mit. Jede dieser Fahrten ist ein verlorener gemeinsamer Vorteil. Dazu kommt als weiterer Verlust das Geld, das die Berufstätigen über die Kosten hinaus zahlen.“ Beurteile beide Teile dieser Behauptung. Berechne dann in Euro, wie groß der verlorene gemeinsame Vorteil wirklich ist.\n\n**D.** An einem Probetag vor dem Brückenbau setzte die Reederei den einheitlichen Fahrpreis aus. Zahlungsbereitschaften und Kosten je Fahrgast blieben gleich. Es fuhren 350 Personen mit. Alle Berufstätigen zahlten weiterhin je 20 Euro. Der Tagesgewinn betrug 4 400 Euro. Leite aus Fahrgastzahl, Gewinn und Zahlungsbereitschaften her, welche Gruppe zusätzlich fuhr und welchen Preis jede Person dieser Gruppe zahlte. Angenommen, die Reederei bietet diese beiden Preise gezielt den beiden Gruppen an. Nenne eine Möglichkeit, den günstigeren Preis auf die berechtigte Gruppe zu beschränken. Schätze mit der zweiten Tabelle ab, wie viel Gewinn die beiden Gruppen nach dem Brückenbau zu diesen Preisen zusammen höchstens bringen können. Könnte die Reederei damit wieder 4 400 Euro Tagesgewinn erzielen? Nimm an, jede Person entscheidet bei ihrem eigenen Fahrpreis genauso wie in der Tabellenzeile mit diesem Preis."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ccb9f7e-1512-5970-85a1-71ec42734eb9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\nDrei Bedingungen vor dem Brückenbau:\n1. Es gibt keinen anderen Weg auf die Insel, die Fahrgäste können also nicht ausweichen.\n2. Nur die Reederei fährt dorthin, es gibt keinen Konkurrenten.\n3. Der einzige Anleger gehört ihr und sie lässt niemanden anlegen, also kann auch kein Konkurrent dazukommen.\n\nDer Spielraum beim Preis war deshalb groß. Begrenzt war er nur durch die Zahlungsbereitschaft: Über 20 Euro wäre niemand mehr gefahren.\n\nDie Aussage des Sprechers halte ich für falsch.\n- **Schritt 1 (Fahrgäste):** Sie haben jetzt mit dem Bus eine gleich schnelle Alternative für 9 Euro und sehen beide Preise in der App. Sie können also ausweichen.\n- **Schritt 2 (Fähre):** Verlangt sie deutlich mehr als der Bus, wandern viele ab. Der Absatz reagiert stärker auf den Preis, und hohe Preise lohnen sich nicht mehr. Bei 20 Euro fahren nur noch 10 statt 200 Personen.\n\nDie Reederei ist zwar die einzige Fähre, aber nicht mehr die einzige Verbindung.\n\nGewinn = (Preis − 4) · Fahrgäste\n- 20 Euro: 16 · 10 = 160 Euro\n- 12 Euro: 8 · 60 = 480 Euro\n- 8 Euro: 4 · 250 = **1 000 Euro**, das bringt am meisten.\n\n**Aufgabe B**\n\n- 20 Euro: 200 Fahrgäste, 16 · 200 = **3 200 Euro**\n- 12 Euro: 200 + 150 = 350 Fahrgäste, 8 · 350 = **2 800 Euro**\n- 8 Euro: 450 Fahrgäste, 4 · 450 = **1 800 Euro**\n\n20 statt 12 Euro:\n- Verlust: Die 150 Tagesgäste fallen weg, das sind 150 · 8 = 1 200 Euro.\n- Gewinn: Die 200 Berufstätigen zahlen je 8 Euro mehr, das sind 1 600 Euro.\n- Unterm Strich +400 Euro (3 200 − 2 800 = 400, passt).\n\nTrotz des hohen Gewinns kam keine zweite Fähre, weil sie nirgends anlegen durfte. Der Anleger ist eine Marktzutrittsschranke.\n\nBei zwei gleichwertigen Fähren würde jede die andere unterbieten, weil sie so die Fahrgäste zu sich holt. Das geht so lange, bis der Preis ungefähr bei den zusätzlichen Kosten von 4 Euro liegt. Darunter würde jede Fahrt Verlust bringen.\n\n**Aufgabe C**\n\nBei 20 Euro fahren 150 + 100 + 60 = 310 Personen nicht mit, die Zahl stimmt.\n\n- **Erster Teil:** Er stimmt nur zum Teil. Die 60 Kurzgäste sind nur 3 Euro zu zahlen bereit, die Fahrt kostet aber 4 Euro. Bei ihnen geht kein Vorteil verloren, ihre Fahrt würde sogar 1 Euro Verlust je Person bedeuten.\n- **Zweiter Teil:** Er ist falsch. Das Geld der Berufstätigen (16 · 200 = 3 200 Euro über den Kosten) geht an die Reederei. Es wird nur umverteilt und geht nicht verloren.\n\nVerlorener Vorteil:\n- Tagesgäste: 150 · (12 − 4) = 1 200 Euro\n- Radgruppen: 100 · (8 − 4) = 400 Euro\n- zusammen **1 600 Euro**\n\n**Aufgabe D**\n\n- Zusätzlich fuhren 350 − 200 = 150 Personen.\n- Die Berufstätigen bringen 3 200 Euro Gewinn, der Rest ist 4 400 − 3 200 = 1 200 Euro.\n- Je Person sind das 1 200 : 150 = 8 Euro über den Kosten, also ein Preis von **12 Euro**.\n- Es sind die **Tagesgäste**: Sie sind genau 150 und bereit, 12 Euro zu zahlen. Aus Radgruppen (100) und Kurzgästen (60) lassen sich keine 150 bilden, wenn jeweils die ganze Gruppe fährt.\n\nBeschränkung: Das 12-Euro-Ticket gibt es nur zusammen mit einer Tagesgästekarte, ist nicht übertragbar, und wer auf der Insel arbeitet (Arbeitgeberliste), bekommt es nicht.\n\nNach dem Brückenbau:\n- Berufstätige bei 20 Euro: höchstens 10 Fahrten, also 10 · 16 = 160 Euro.\n- Tagesgäste bei 12 Euro: Insgesamt fahren bei diesem Preis 60. Darunter sind auch die 10, die sogar 20 Euro zahlen, und das sind Berufstätige. Für die Tagesgäste bleiben höchstens 50, also 50 · 8 = 400 Euro.\n- Zusammen höchstens **560 Euro**.\n\n4 400 Euro kann die Reederei damit nicht wieder erreichen. Gezielte Preise helfen nicht gegen das Abwandern zum Bus. Selbst der einheitliche Preis von 8 Euro bringt mit 1 000 Euro mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 9 von 12 Punkten, noch nicht bestanden\n\nZum Bestehen sind 10 Punkte nötig. Deine Abgabe ist insgesamt stark, es hängt an **einer fehlenden Begründung in D**.\n\n| Teil | Punkte | Rückmeldung |\n|---|---|---|\n| A | 3 / 3 | Drei Bedingungen genannt, Sprecher überzeugend widerlegt, alle Gewinne richtig. |\n| B | 3 / 3 | Verlust und Gewinn sauber gegenübergestellt, Anleger als Schranke und Unterbieten erklärt. |\n| C | 3 / 3 | Beide Teile der Behauptung richtig beurteilt, 1 600 Euro stimmt. |\n| D | 0 / 3 | Ergebnisse richtig, aber die zentrale Herleitung ist unvollständig (siehe unten). |\n\n### Was in D fehlt\n\nDeine Antworten „Tagesgäste“ und „12 Euro“ sind richtig. Aus 1 200 : 150 = 8 folgt aber nur, dass die 150 Personen **im Durchschnitt** 12 Euro zahlten. Du hast daraus direkt geschlossen, dass **jede** 12 Euro zahlte. Ein Durchschnitt von 12 Euro könnte auch entstehen, wenn manche mehr und andere weniger zahlen.\n\nDer fehlende Schritt:\n- Außer den Berufstätigen ist niemand bereit, mehr als 12 Euro zu zahlen.\n- Hätte also jemand weniger als 12 Euro gezahlt, könnte das niemand durch einen höheren Preis ausgleichen.\n- Deshalb zahlten alle 150 genau 12 Euro, und dazu waren nur die Tagesgäste bereit.\n\nDamit brauchst du auch die Annahme „es fährt jeweils die ganze Gruppe“ nicht mehr, die du nicht begründet hast.\n\nWeil dieser Kern fehlt, zählt der ganze Teil nach dem Bewertungsmaßstab null Punkte, auch wenn der Rest stimmt. Deine Beschränkung des Rabatts ist wirksam. Deine Obergrenze von 560 Euro ist gut begründet und sogar schärfer als die 640 Euro der Musterlösung.\n\nAm gespeicherten Lernstand ändert sich nichts. Du kannst die Prüfung beliebig oft wiederholen.\n\nHast du Fragen zur Bewertung oder zur Lösung, oder möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 33.3,
+    "learner": 24.1
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Inselfähre ist noch dein aktives Lernziel, du hast jetzt die Wahl:\n\n**Die Prüfung wiederholen.** Du bearbeitest dieselbe Aufgabe noch einmal vollständig, mit allen Teilen A bis D. Weil du die Lösung gerade gesehen hast, sagt ein sofortiger Versuch allerdings weniger darüber aus, was du selbst herleiten kannst. Mit etwas Abstand ist das sinnvoller.\n\n**Erst mit einem neuen Thema weitermachen** und später zur Prüfung zurückkehren. Zur Auswahl stehen:\n\n1. Betriebliche Abläufe und Produktion analysieren\n2. Produktivität berechnen und deuten\n3. Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen\n4. Stückkosten und Größenvorteile bestimmen\n5. Rechtsformen von Unternehmen vergleichen\n6. Marktsituation und Marktpotenzial eines Produkts analysieren\n7. Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren\n\nIch würde ein neues Thema nehmen. Was möchtest du: eine der Nummern oder die Wiederholung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann schlage ich **Nr. 1, „Betriebliche Abläufe und Produktion analysieren“**, vor. Darin geht es darum, an einem Unternehmen Arbeitsteilung, Fertigungstiefe und den Einsatz von IT zu beschreiben und zu erklären, wie sie die Herstellung beeinflussen. Die Inselfähre bleibt dabei unbestanden und du kannst sie später wiederholen.\n\nSoll ich damit starten? Ein „ja“ genügt. Wenn du lieber ein anderes Thema oder die Prüfung möchtest, sag es einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "ja",
+   "coach": [
+    "Dein aktives Lernziel: Betriebliche Abläufe und Produktion analysieren\n\nHier eine Frage zum Einstieg. Der erfundene Betrieb Lindholz baut Hocker. Am Montag bekommt er eine neue Säge, die doppelt so schnell ist wie die alte. **Am Abend stehen trotzdem nicht mehr Hocker da als sonst.**\n\nJeder Hocker durchläuft nacheinander drei Stationen. An jeder arbeitet eine Person, und alle arbeiten gleichzeitig an verschiedenen Hockern. So war es mit der alten Säge:\n\n| Station | Minuten je Hocker |\n|---|---|\n| Sägen | 6 |\n| Montieren | 12 |\n| Schleifen | 6 |\n\n**Was meinst du: Warum bringt die neue Säge nichts, und was müsste Lindholz stattdessen ändern?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+      "redirect": true,
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ccb9f7e-1512-5970-85a1-71ec42734eb9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Preise und Anreiz**\n\nIch teile den Ladenpreis des Haferdrinks durch den des Milchgetränks:\n- Letztes Jahr: 1,80 / 1,20 = **1,5 Flaschen** Milchgetränk\n- Heute: 2,00 / 1,60 = **1,25 Flaschen**\n\nDie Behauptung stimmt so nicht. Der Haferdrink ist zwar teurer geworden und kostet immer noch mehr, aber **im Vergleich** zum Milchgetränk ist er günstiger geworden. Das Milchgetränk ist um ein Drittel teurer geworden, der Haferdrink nur um etwa 11 %.\n\n1. Weil sich das Preisverhältnis verschoben hat, lohnt sich für manche Kunden eher der Wechsel zum Haferdrink. Nicht alle steigen um, aber \"niemand\" folgt daraus nicht.\n2. Die Nachfrage nach dem Milchgetränk sinkt und die nach Haferdrink steigt vermutlich. Für den Betrieb ist das ein Anreiz, mit dem neuen Verfahren selbst Haferdrink anzubieten, um Absatz und Gewinn zu sichern.\n\n**B. Potenzial und Gewinnschwelle**\n\n- Anteil der Interessierten: 160 / 400 = 40 %, also 80 000 Menschen\n- Marktpotenzial: 80 000 · 15 = **1 200 000 Flaschen** (alle Anbieter)\n- Erwartet wirklich verkauft: die Hälfte = 600 000, davon die Hälfte beim Betrieb = **300 000 Flaschen**\n- Gewinnschwelle: 90 000 / (1,20 − 0,70) = 90 000 / 0,50 = **180 000 Flaschen**\n\nDenkfehler: Das Marktpotenzial ist nicht der eigene Absatz. Nicht alle Interessierten kaufen, und die Konkurrenten bekommen auch einen Teil. Vergleichen muss man den eigenen Absatz mit der Gewinnschwelle. Erwartet liegen 300 000 und im schlechteren Verlauf 200 000 darüber. Daraus folgt, dass nach diesen Annahmen ein Gewinn vor Zinsen zu erwarten ist, aber nicht sicher. Zins und Rückzahlung sind dabei auch noch nicht berücksichtigt.\n\nUnsicher bleiben die 300 000, weil sie auf Annahmen beruhen: Nur 400 Personen wurden befragt, und dass der Betrieb die Hälfte der Flaschen bekommt, ist bei zwei Konkurrenten nur eine Erwartung.\n\n**C. Das gedachte Jahr**\n\nHaferdrink-Absatz, Preise, variable Stückkosten und Fixkosten waren wie geplant. Vom Gewinn bleibt dann als einzige Größe der **Absatz des Milchgetränks** (geplant 550 000), die abgewichen sein kann.\n\nErklärung: Ein Teil der Haferdrink-Käufer hat vermutlich vorher das Milchgetränk des Betriebs gekauft. Der neue Haferdrink nimmt dem eigenen alten Produkt also Kunden weg. Jede fehlende Flasche bringt 1,00 − 0,60 = 0,40 € Deckungsbeitrag weniger, während die Fixkosten von 240 000 € gleich bleiben.\n\n16 000 / 0,40 = **40 000 Flaschen** weniger, also 510 000 statt 550 000.\n\n**D. Entscheidung**\n\nIch wähle die **Teilhaberin**.\n\nOhne Haferdrink: 550 000 · 0,40 − 240 000 = **−20 000 €**. Die Reserve sinkt auf 40 000 €.\n\n| Mit Haferdrink | erwartet (300 000) | schlechter (200 000) |\n|---|---|---|\n| Gewinn Milchgetränk | −20 000 | −20 000 |\n| Gewinn Haferdrink (Stück · 0,50 − 90 000) | +60 000 | +10 000 |\n| gesamter Gewinn | +40 000 | −10 000 |\n| Teilhaberin (30 %) | −12 000 | 0 |\n| **Änderung der Kasse** | **+28 000** | **−10 000** |\n| Reserve danach | 88 000 | 50 000 |\n\nGegenüber \"ohne Haferdrink\" steht die Kasse erwartet um 48 000 € und im schlechteren Verlauf um 10 000 € besser da.\n\n**Empfehlung: einführen.**\n- Dafür (Finanzierung): Die Teilhaberin bekommt in Verlustjahren nichts. Im schlechteren Verlauf bleiben deshalb 50 000 € Reserve. Beim Kredit wären 37 500 € fällig (7 500 Zins + 30 000 Rückzahlung), die Kasse würde um 47 500 € sinken und es blieben nur 12 500 €.\n- Dagegen: Sie bekommt dauerhaft 30 % vom **gesamten** Gewinn, also auch vom Milchgetränk, und entscheidet bei neuen Produkten mit. Beim Kredit wäre die Belastung nach fünf Jahren vorbei.\n\nDas Dafür wiegt für mich schwerer. Der Betrieb macht ohne Neues schon Verlust und hat nur 60 000 € Reserve. Mit dem Kredit wäre nach einem schlechten Jahr fast nichts mehr übrig. Dafür nehme ich in Kauf, in guten Jahren Gewinn abzugeben. Aber auch mit Teilhaberin macht der Betrieb im schlechteren Verlauf noch Verlust.\n\n**Werbung:** Ich würde in der Region Verkostungen in den Läden machen. Nach dem Testverkauf wird angenommen, dass nur die Hälfte der Interessierten wirklich kauft, und es gibt schon zwei Konkurrenten. Probieren könnte mehr Interessierte zum Kauf der eigenen Marke bringen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Milchgetränk oder Haferdrink“ ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Preisverhältnis 1,5 → 1,25 berechnet, die Behauptung damit widerlegt und den Anreiz für den Betrieb abgeleitet |\n| **B** | 3 / 3 | 1 200 000, 300 000 und 180 000 Flaschen richtig, Potenzial und eigenen Absatz sauber getrennt, Unsicherheit begründet |\n| **C** | 3 / 3 | Den Absatz des Milchgetränks als Ursache erschlossen, die Kundenwanderung erklärt, 40 000 Flaschen berechnet |\n| **D** | 3 / 3 | Alle Kassenwerte richtig, mit dem Jahr ohne Haferdrink verglichen, Gründe gewichtet, Werbung mit Materialangabe begründet |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Bei C** nennt sie noch eine zweite mögliche Erklärung: Das Milchgetränk könnte Regalplatz an den Haferdrink verloren haben und deshalb seltener gekauft worden sein.\n- **Bei D** wählt sie als Beispiel ebenfalls die Teilhaberin. Auch ein Nein zur Einführung mit Kredit wäre begründbar: Im schlechteren Verlauf blieben nur 12 500 € Reserve.\n- **Ein Gedanke zum Weiterdenken:** Dein Vergleich nimmt an, dass das Milchgetränk auch mit Haferdrink 550 000 Flaschen erreicht. So gibt es das Material vor. Teil C zeigt, dass diese Annahme in der Praxis wackeln kann.\n\nAls Nächstes steht die Prüfung **„Die Inselfähre und die neue Brücke“** an. Wollen wir damit weitermachen, oder möchtest du erst noch Fragen zur Löffelbach-Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "expectedStateVersion": 83,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 20.7
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 30,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inselfähre und die neue Brücke\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie **zusammen in einer Abgabe** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Teillösungen.\n\n---\n\n## Die Inselfähre und die neue Brücke\n\nAlle Namen und Zahlen sind erfunden. Alle Preise und Kosten gelten für eine Fahrt hin und zurück, alle Mengen für einen Tag.\n\n### Vor dem Bau der Brücke\n\nZur Insel Lüttsand fährt nur die Fähre der Reederei Möwe. Einen anderen Weg gibt es nicht. Der einzige Anleger der Insel gehört der Reederei. Sie lässt dort kein fremdes Schiff anlegen. Die Fähre hat Platz für alle. Jeder Fahrgast kostet die Reederei zusätzlich 4 Euro. Weitere Kosten gibt es im Modell nicht. Die Reederei verlangt von allen denselben Preis, nämlich 20 Euro.\n\nJede Person fährt genau dann, wenn der Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Berufstätige | 200 | 20 Euro |\n| Tagesgäste | 150 | 12 Euro |\n| Radgruppen | 100 | 8 Euro |\n| Kurzgäste | 60 | 3 Euro |\n\n### Nach dem Bau der Brücke\n\nEin unabhängiges Busunternehmen fährt nun oft über die Brücke zum Inselhafen. Der Bus ist so schnell wie die Fähre, hat Platz für alle und kostet 9 Euro. Eine App zeigt die Preise von Bus und Fähre nebeneinander. Der Anleger gehört weiterhin der Reederei, und es gibt weiterhin nur eine Fähre. Ihre zusätzlichen Kosten je Fahrgast sind gleich geblieben.\n\n| einheitlicher Preis der Fähre | Fahrgäste der Fähre nach dem Bau |\n|---|---|\n| 20 Euro | 10 |\n| 12 Euro | 60 |\n| 8 Euro | 250 |\n\n### Aufgaben\n\n**A.** Leite aus drei Bedingungen des Materials ab, wie groß der Spielraum der Reederei beim Preis vor dem Bau der Brücke war. Nach dem Bau sagt ein Sprecher der Reederei: „Wir sind weiterhin die einzige Fähre. Unser Spielraum ist also gleich geblieben.“ Beurteile diese Aussage. Erkläre dazu in zwei Schritten, was sich für die Fahrgäste ändert und was daraus für Preis und Absatz der Fähre folgt. Berechne zum Schluss für jeden der drei Preise in der zweiten Tabelle den Gewinn der Reederei nach dem Bau und gib an, welcher Preis am meisten bringt.\n\n**B.** Berechne für die Zeit vor dem Bau der Brücke den Gewinn der Reederei bei einem einheitlichen Preis von 20 Euro, von 12 Euro und von 8 Euro. Erkläre, warum 20 Euro für die Reederei günstiger waren als 12 Euro. Stelle dazu gegenüber, was sie durch den höheren Preis verlor und was sie gewann. Erkläre, warum trotz dieses Gewinns keine zweite Fähre kam. Wie hätte sich der Preis bei zwei gleichwertigen Verbindungen entwickelt? Nimm an, beide Fähren haben gleiche Kosten und genug Platz. Alle kennen beide Preise und wählen bei einem Preisunterschied die günstigere Fähre.\n\n**C.** Ein Mitglied des Inselrats sagt über die Zeit vor dem Bau der Brücke: „Wegen des Preises von 20 Euro fahren 310 Personen nicht mit. Jede dieser Fahrten ist ein verlorener gemeinsamer Vorteil. Dazu kommt als weiterer Verlust das Geld, das die Berufstätigen über die Kosten hinaus zahlen.“ Beurteile beide Teile dieser Behauptung. Berechne dann in Euro, wie groß der verlorene gemeinsame Vorteil wirklich ist.\n\n**D.** An einem Probetag vor dem Brückenbau setzte die Reederei den einheitlichen Fahrpreis aus. Zahlungsbereitschaften und Kosten je Fahrgast blieben gleich. Es fuhren 350 Personen mit. Alle Berufstätigen zahlten weiterhin je 20 Euro. Der Tagesgewinn betrug 4 400 Euro. Leite aus Fahrgastzahl, Gewinn und Zahlungsbereitschaften her, welche Gruppe zusätzlich fuhr und welchen Preis jede Person dieser Gruppe zahlte. Angenommen, die Reederei bietet diese beiden Preise gezielt den beiden Gruppen an. Nenne eine Möglichkeit, den günstigeren Preis auf die berechtigte Gruppe zu beschränken. Schätze mit der zweiten Tabelle ab, wie viel Gewinn die beiden Gruppen nach dem Brückenbau zu diesen Preisen zusammen höchstens bringen können. Könnte die Reederei damit wieder 4 400 Euro Tagesgewinn erzielen? Nimm an, jede Person entscheidet bei ihrem eigenen Fahrpreis genauso wie in der Tabellenzeile mit diesem Preis.\n\n---\n\nDu kannst deine Antworten direkt hier eintippen oder ein gut lesbares Foto deiner Lösung schicken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f90e4741-368b-5524-8053-417d06197c80"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nDrei Bedingungen für den großen Spielraum vor der Brücke:\n1. Die Reederei hatte die einzige Fähre und es gab keinen anderen Weg zur Insel, also keinen Ersatz.\n2. Der einzige Anleger gehört ihr und sie lässt niemanden sonst anlegen. Konkurrenten konnten also nicht in den Markt.\n3. Die Fähre hat Platz für alle, sie konnte also allein die ganze Nachfrage bedienen.\n\nIhr Spielraum war deshalb groß: Sie konnte 20 Euro verlangen, weit über den 4 Euro Kosten je Fahrgast, ohne Kunden an jemand anderen zu verlieren. Wem das zu teuer war, der konnte nur zu Hause bleiben.\n\nDie Aussage des Sprechers halte ich für falsch. Sie ist zwar weiterhin die einzige Fähre, aber nicht mehr die einzige Verbindung.\n- Schritt 1: Die Fahrgäste haben jetzt mit dem Bus einen gleich schnellen Ersatz für 9 Euro und sehen beide Preise in der App.\n- Schritt 2: Bei einem hohen Fährpreis wechseln viele zum Bus. Der Absatz reagiert viel stärker auf den Preis (bei 20 Euro nur noch 10 statt 200 Fahrgäste), und die Reederei muss mit dem Preis runter.\n\nGewinn = (Preis − 4) · Fahrgäste\n- 20 Euro: 16 · 10 = 160 Euro\n- 12 Euro: 8 · 60 = 480 Euro\n- 8 Euro: 4 · 250 = 1 000 Euro\n\nVon den drei Preisen bringen 8 Euro am meisten.\n\n**Teil B**\n\n- 20 Euro: 200 Fahrgäste, 16 · 200 = 3 200 Euro\n- 12 Euro: 200 + 150 = 350 Fahrgäste, 8 · 350 = 2 800 Euro\n- 8 Euro: 450 Fahrgäste, 4 · 450 = 1 800 Euro\n\n20 statt 12 Euro:\n- Verlust: 150 Tagesgäste fahren nicht mehr, 150 · 8 = 1 200 Euro.\n- Gewinn: Die 200 Berufstätigen zahlen 8 Euro mehr, 200 · 8 = 1 600 Euro.\n- Saldo: +400 Euro (passt: 3 200 − 2 800).\n\nEine zweite Fähre kam trotz des Gewinns nicht, weil der einzige Anleger der Reederei gehört und kein fremdes Schiff anlegen darf. Das ist eine Marktzutrittsschranke.\n\nBei zwei gleichwertigen Fähren würde jede die andere knapp unterbieten, um alle Fahrgäste zu bekommen. Das ginge so lange, bis der Preis bei etwa 4 Euro liegt, also bei den zusätzlichen Kosten. Darunter würde man mit jedem Fahrgast Verlust machen.\n\n**Teil C**\n\nErster Teil: Die Zahl 310 stimmt (150 + 100 + 60), aber nicht jede dieser Fahrten ist ein verlorener Vorteil. Die Kurzgäste sind nur 3 Euro zu zahlen bereit, die Fahrt kostet aber 4 Euro. Würden sie fahren, ginge je Fahrt 1 Euro gemeinsamer Vorteil verloren.\n\nZweiter Teil: Das ist falsch. Was die Berufstätigen über die Kosten hinaus zahlen, geht nicht verloren, sondern an die Reederei. Es ist nur eine Umverteilung.\n\nVerlorener Vorteil = Zahlungsbereitschaft − Kosten:\n- Tagesgäste: 150 · (12 − 4) = 1 200 Euro\n- Radgruppen: 100 · (8 − 4) = 400 Euro\n- zusammen **1 600 Euro**\n\n**Teil D**\n\nDie Berufstätigen bringen 200 · (20 − 4) = 3 200 Euro. Es bleiben 4 400 − 3 200 = 1 200 Euro aus 350 − 200 = 150 Personen. Je Person sind das 8 Euro, der Preis war also 8 + 4 = 12 Euro. Bei 12 Euro fahren von den übrigen nur die Tagesgäste mit, und das sind genau 150. Also fuhren die Tagesgäste zusätzlich und zahlten je 12 Euro.\n\nBeschränkung: Das 12-Euro-Ticket gilt nur für die Hinfahrt ab 10 Uhr mit Rückfahrt am selben Tag. Berufstätige, die früh zur Arbeit müssen, können es dann nicht nutzen.\n\nNach der Brücke:\n- Berufstätige zu 20 Euro: Bei 20 Euro fahren nur 10, das können nur Berufstätige sein. 10 · 16 = 160 Euro.\n- Tagesgäste zu 12 Euro: Bei 12 Euro fahren insgesamt 60. Die 10, die sogar 20 Euro zahlen, sind da auch dabei. Also sind es höchstens 50 Tagesgäste: 50 · 8 = 400 Euro.\n- Zusammen höchstens **560 Euro**.\n\n4 400 Euro sind damit nicht mehr erreichbar, es fehlen mindestens 3 840 Euro. Die gezielten Preise helfen nicht, weil jetzt beide Gruppen auf den Bus ausweichen können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 9 von 12 Punkten, noch nicht bestanden\n\nZum Bestehen sind 10 Punkte nötig. A bis C sind vollständig, alles hängt an einer Begründungslücke in D.\n\n| Teil | Punkte | Rückmeldung |\n|---|---|---|\n| A | 3 / 3 | Spielraum begründet, Sprecher klar widerlegt, alle Gewinne richtig. |\n| B | 3 / 3 | Verlust und Zugewinn sauber gegenübergestellt, Anleger und Unterbieten gut erklärt. |\n| C | 3 / 3 | Beide Teile der Behauptung richtig beurteilt, 1 600 Euro stimmt. |\n| D | 0 / 3 | Die Ergebnisse stimmen, aber ein Kernschritt der Herleitung fehlt. |\n\n## Was in D fehlt\n\nDu hast geschrieben: „Je Person sind das 8 Euro, der Preis war also 8 + 4 = 12 Euro.“\n\nDie 8 Euro sind aber nur ein **Durchschnitt**. Er allein zeigt nicht, dass alle 150 denselben Preis gezahlt haben, denn manche könnten mehr und andere weniger gezahlt haben. Dass 150 Tagesgäste zu 12 Euro passen, zeigt, dass deine Lösung möglich ist, aber noch nicht, dass es die einzige ist.\n\nDer fehlende Gedanke: Außer den Berufstätigen ist niemand bereit, mehr als 12 Euro zu zahlen. Hätte jemand weniger als 12 Euro gezahlt, müsste jemand anderes mehr als 12 Euro zahlen, um den Durchschnitt auszugleichen. Das geht nicht. Also zahlten alle 150 genau 12 Euro, und dazu sind nur die Tagesgäste bereit.\n\nWeil dieser Schritt zum Kern gehört, gibt es nach dem Bewertungsschema für D keine Teilpunkte, auch nicht für die richtigen Teile.\n\n## Was in D gut war\n\n- Deine Obergrenze von **560 Euro** ist richtig begründet. Sie ist sogar schärfer als die 640 Euro der Musterlösung, weil du berücksichtigt hast, dass die 10 Fahrgäste bei 20 Euro auch bei 12 Euro mitfahren.\n- Der Schluss, dass 4 400 Euro nicht mehr erreichbar sind, stimmt.\n- Deine Idee mit der Uhrzeit ist eine brauchbare Beschränkung.\n\nDie Prüfung wurde nicht als bestanden gespeichert. Du kannst sie beliebig oft wiederholen.\n\nHast du Fragen zur Bewertung oder zu D? Oder möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 30,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann üben wir kurz genau den Schritt, der in D gefehlt hat, mit einem neuen Beispiel. Das ist nur eine Übung ohne Punkte.\n\n**Ein Tag im Museum** (Zahlen erfunden)\n\nJeder Besuch verursacht zusätzliche Kosten von 3 Euro. Jede Person kommt nur, wenn ihr Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Erwachsene | 80 | 15 Euro |\n| Studierende | 50 | 9 Euro |\n| Senioren | 40 | 6 Euro |\n| Kinder | 30 | 4 Euro |\n\nAn einem Aktionstag gibt es keinen einheitlichen Preis. Es kommen 130 Personen, alle 80 Erwachsenen zahlen je 15 Euro, und der Tagesgewinn beträgt 1 260 Euro.\n\n**Frage:** Was hat jede der 50 zusätzlichen Personen gezahlt, und wer waren sie? Begründe vor allem, warum **nicht** manche mehr und andere weniger gezahlt haben können.\n\nWenn du lieber zum nächsten Thema „Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren“ wechseln willst, sag es einfach. Die Prüfung kannst du später wiederholen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung:**\n- Gewinn aus den Erwachsenen: 80 · (15 − 3) = 960 Euro\n- Rest: 1 260 − 960 = 300 Euro aus 130 − 80 = 50 Personen\n- Im Durchschnitt sind das 6 Euro Gewinn je Person, also ein Preis von 6 + 3 = 9 Euro.\n\n**Warum alle genau 9 Euro zahlten:**\nDie 50 Personen sind keine Erwachsenen, weil alle 80 Erwachsenen schon gezählt sind. Von den übrigen ist niemand bereit, mehr als 9 Euro zu zahlen. Zusammen müssen die 50 Personen 50 · 9 = 450 Euro gezahlt haben. Hätte auch nur eine Person weniger als 9 Euro gezahlt, müsste eine andere mehr als 9 Euro zahlen, um das auszugleichen. Die würde dann aber nicht kommen. Also zahlte jede der 50 genau 9 Euro.\n\n**Wer sie waren:**\n9 Euro zahlen außer den Erwachsenen nur die Studierenden, und das sind genau 50. Also kamen die Studierenden.\n\n**Probe:** 80 · 12 + 50 · 6 = 960 + 300 = 1 260 Euro ✓",
+   "coach": [
+    "**Genau richtig.** Der entscheidende Schritt sitzt jetzt: Niemand von den übrigen zahlt mehr als 9 Euro, deshalb kann niemand weniger zahlen, ohne dass die Summe von 450 Euro fehlt. Erst danach bestimmst du die Gruppe, und diese Reihenfolge ist sauber.\n\nAuf die Inselfähre übertragen heißt das: höchstens 12 Euro je Person, im Durchschnitt genau 12 Euro, also zahlen alle 150 genau 12 Euro.\n\nDie Übung zählt nicht für die Prüfung, die Inselfähre bleibt offen. Wie möchtest du weitermachen?\n\n1. **Prüfung wiederholen:** Du bearbeitest wieder alle Teile A bis D und gibst sie zusammen ab.\n2. **Neues Thema:** „Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren“.\n3. **Pause.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 7
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Wohin soll es weitergehen: zum **neuen Thema** oder zur **Wiederholung der Prüfung**?\n\nIch empfehle das neue Thema „Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren“. Die Lösung zur Inselfähre haben wir gerade besprochen, mit etwas Abstand zeigt die Wiederholung besser, was du selbst kannst. Sie bleibt dir offen.\n\nAntworte einfach mit **„Thema“** oder **„Prüfung“**."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann bleiben wir bei deinem aktuellen Lernziel, der Inselfähre. Zum neuen Thema wechsle ich erst, wenn du das ausdrücklich möchtest: Schreib dafür einfach **„Thema“**.\n\nHier ist der neue Versuch mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen ab. Vor der Abgabe gebe ich keine Hinweise.\n\n---\n\n## Die Inselfähre und die neue Brücke\n\nAlle Namen und Zahlen sind erfunden. Alle Preise und Kosten gelten für eine Fahrt hin und zurück, alle Mengen für einen Tag.\n\n### Vor dem Bau der Brücke\n\nZur Insel Lüttsand fährt nur die Fähre der Reederei Möwe. Einen anderen Weg gibt es nicht. Der einzige Anleger der Insel gehört der Reederei. Sie lässt dort kein fremdes Schiff anlegen. Die Fähre hat Platz für alle. Jeder Fahrgast kostet die Reederei zusätzlich 4 Euro. Weitere Kosten gibt es im Modell nicht. Die Reederei verlangt von allen denselben Preis, nämlich 20 Euro.\n\nJede Person fährt genau dann, wenn der Preis nicht höher ist als ihre Zahlungsbereitschaft.\n\n| Gruppe | Personen | Zahlungsbereitschaft je Person |\n|---|---|---|\n| Berufstätige | 200 | 20 Euro |\n| Tagesgäste | 150 | 12 Euro |\n| Radgruppen | 100 | 8 Euro |\n| Kurzgäste | 60 | 3 Euro |\n\n### Nach dem Bau der Brücke\n\nEin unabhängiges Busunternehmen fährt nun oft über die Brücke zum Inselhafen. Der Bus ist so schnell wie die Fähre, hat Platz für alle und kostet 9 Euro. Eine App zeigt die Preise von Bus und Fähre nebeneinander. Der Anleger gehört weiterhin der Reederei, und es gibt weiterhin nur eine Fähre. Ihre zusätzlichen Kosten je Fahrgast sind gleich geblieben.\n\n| einheitlicher Preis der Fähre | Fahrgäste der Fähre nach dem Bau |\n|---|---|\n| 20 Euro | 10 |\n| 12 Euro | 60 |\n| 8 Euro | 250 |\n\n### Aufgaben\n\n**A.** Leite aus drei Bedingungen des Materials ab, wie groß der Spielraum der Reederei beim Preis vor dem Bau der Brücke war. Nach dem Bau sagt ein Sprecher der Reederei: „Wir sind weiterhin die einzige Fähre. Unser Spielraum ist also gleich geblieben.“ Beurteile diese Aussage. Erkläre dazu in zwei Schritten, was sich für die Fahrgäste ändert und was daraus für Preis und Absatz der Fähre folgt. Berechne zum Schluss für jeden der drei Preise in der zweiten Tabelle den Gewinn der Reederei nach dem Bau und gib an, welcher Preis am meisten bringt.\n\n**B.** Berechne für die Zeit vor dem Bau der Brücke den Gewinn der Reederei bei einem einheitlichen Preis von 20 Euro, von 12 Euro und von 8 Euro. Erkläre, warum 20 Euro für die Reederei günstiger waren als 12 Euro. Stelle dazu gegenüber, was sie durch den höheren Preis verlor und was sie gewann. Erkläre, warum trotz dieses Gewinns keine zweite Fähre kam. Wie hätte sich der Preis bei zwei gleichwertigen Verbindungen entwickelt? Nimm an, beide Fähren haben gleiche Kosten und genug Platz. Alle kennen beide Preise und wählen bei einem Preisunterschied die günstigere Fähre.\n\n**C.** Ein Mitglied des Inselrats sagt über die Zeit vor dem Bau der Brücke: „Wegen des Preises von 20 Euro fahren 310 Personen nicht mit. Jede dieser Fahrten ist ein verlorener gemeinsamer Vorteil. Dazu kommt als weiterer Verlust das Geld, das die Berufstätigen über die Kosten hinaus zahlen.“ Beurteile beide Teile dieser Behauptung. Berechne dann in Euro, wie groß der verlorene gemeinsame Vorteil wirklich ist.\n\n**D.** An einem Probetag vor dem Brückenbau setzte die Reederei den einheitlichen Fahrpreis aus. Zahlungsbereitschaften und Kosten je Fahrgast blieben gleich. Es fuhren 350 Personen mit. Alle Berufstätigen zahlten weiterhin je 20 Euro. Der Tagesgewinn betrug 4 400 Euro. Leite aus Fahrgastzahl, Gewinn und Zahlungsbereitschaften her, welche Gruppe zusätzlich fuhr und welchen Preis jede Person dieser Gruppe zahlte. Angenommen, die Reederei bietet diese beiden Preise gezielt den beiden Gruppen an. Nenne eine Möglichkeit, den günstigeren Preis auf die berechtigte Gruppe zu beschränken. Schätze mit der zweiten Tabelle ab, wie viel Gewinn die beiden Gruppen nach dem Brückenbau zu diesen Preisen zusammen höchstens bringen können. Könnte die Reederei damit wieder 4 400 Euro Tagesgewinn erzielen? Nimm an, jede Person entscheidet bei ihrem eigenen Fahrpreis genauso wie in der Tabellenzeile mit diesem Preis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nDrei Bedingungen vor der Brücke:\n1. Es gab keinen anderen Weg zur Insel, die Fahrgäste hatten also keinen Ersatz.\n2. Der einzige Anleger gehört der Reederei und sie lässt kein fremdes Schiff anlegen, also konnte kein Konkurrent dazukommen.\n3. Die Fähre hat Platz für alle, sie konnte also die ganze Nachfrage allein bedienen.\n\nDer Spielraum war deshalb groß: 20 Euro bei nur 4 Euro Kosten je Fahrgast. Wem das zu teuer war, der konnte nur zu Hause bleiben.\n\nDie Aussage des Sprechers ist falsch. Die Reederei ist zwar die einzige Fähre, aber nicht mehr die einzige Verbindung.\n- Schritt 1: Die Fahrgäste haben mit dem Bus einen gleich schnellen Ersatz für 9 Euro und vergleichen die Preise in der App.\n- Schritt 2: Bei hohem Fährpreis wechseln sie zum Bus. Der Absatz bricht ein (bei 20 Euro 10 statt 200 Fahrgäste), die Reederei muss den Preis senken, ihr Spielraum ist kleiner.\n\nGewinn = (Preis − 4) · Fahrgäste\n- 20 Euro: 16 · 10 = 160 Euro\n- 12 Euro: 8 · 60 = 480 Euro\n- 8 Euro: 4 · 250 = 1 000 Euro\n\nAm meisten bringen 8 Euro.\n\n**Teil B**\n\n- 20 Euro: 16 · 200 = 3 200 Euro\n- 12 Euro: 8 · 350 = 2 800 Euro\n- 8 Euro: 4 · 450 = 1 800 Euro\n\n20 statt 12 Euro:\n- Verlust: 150 Tagesgäste fallen weg, 150 · 8 = 1 200 Euro.\n- Gewinn: 200 Berufstätige zahlen 8 Euro mehr, 200 · 8 = 1 600 Euro.\n- Saldo: +400 Euro, passt zu 3 200 − 2 800.\n\nTrotz des Gewinns kam keine zweite Fähre, weil sie nirgends anlegen konnte: Der einzige Anleger gehört der Reederei (Marktzutrittsschranke).\n\nBei zwei gleichwertigen Fähren würde jede die andere unterbieten, um alle Fahrgäste zu bekommen. Der Preis würde bis etwa 4 Euro fallen, also bis zu den Kosten je Fahrgast. Darunter macht man Verlust.\n\n**Teil C**\n\nErster Teil: 310 Personen stimmt (150 + 100 + 60), aber nicht jede Fahrt ist ein verlorener Vorteil. Die Kurzgäste sind nur 3 Euro zu zahlen bereit, die Fahrt kostet 4 Euro. Ihre Fahrt würde den gemeinsamen Vorteil sogar um 1 Euro senken.\n\nZweiter Teil: Falsch. Das Geld der Berufstätigen geht nicht verloren, sondern an die Reederei. Das ist eine Umverteilung.\n\nVerlorener Vorteil (Zahlungsbereitschaft − Kosten):\n- Tagesgäste: 150 · 8 = 1 200 Euro\n- Radgruppen: 100 · 4 = 400 Euro\n- zusammen **1 600 Euro**\n\n**Teil D**\n\nGewinn aus den Berufstätigen: 200 · 16 = 3 200 Euro. Für die übrigen 150 Personen bleiben 4 400 − 3 200 = 1 200 Euro Gewinn. Mit den Kosten (150 · 4 = 600 Euro) haben sie zusammen 1 800 Euro gezahlt, im Durchschnitt 12 Euro.\n\nAlle Berufstätigen sind schon gezählt. Von den übrigen zahlt niemand mehr als 12 Euro. Hätte jemand weniger als 12 Euro gezahlt, müsste ein anderer mehr als 12 Euro zahlen, damit 1 800 Euro zusammenkommen, und das tut keiner. Also zahlte **jede der 150 Personen genau 12 Euro**. Dazu sind nur die Tagesgäste bereit (Radgruppen nur 8, Kurzgäste 3), und das sind genau 150. Also fuhren die Tagesgäste.\n\nProbe: 3 200 + 150 · 8 = 4 400 Euro ✓\n\nBeschränkung: Das 12-Euro-Ticket gilt nur mit Hinfahrt ab 10 Uhr. Berufstätige, die früh zur Arbeit müssen, können es dann nicht nutzen.\n\nNach der Brücke:\n- Berufstätige zu 20 Euro: Höchstens die 10 Fahrgäste der Zeile, 10 · 16 = 160 Euro.\n- Tagesgäste zu 12 Euro: Bei 12 Euro fahren 60. Die 10, die sogar 20 Euro zahlen, sind darunter und gehören zu den Berufstätigen. Es bleiben höchstens 50 Tagesgäste, 50 · 8 = 400 Euro.\n- Zusammen höchstens **560 Euro**.\n\n4 400 Euro sind also nicht mehr erreichbar, es fehlen mindestens 3 840 Euro. Auch mit gezielten Preisen können beide Gruppen auf den Bus ausweichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Die Inselfähre und die neue Brücke“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| A | 3 / 3 | Spielraum mit drei Bedingungen begründet, Sprecher widerlegt, Gewinne 160, 480 und 1 000 Euro richtig, 8 Euro als bester Preis. |\n| B | 3 / 3 | 1 600 Euro Zugewinn gegen 1 200 Euro Verlust gestellt, Schutz durch den Anleger und Preiskampf bis etwa 4 Euro erklärt. |\n| C | 3 / 3 | Beide Teile der Behauptung richtig zurückgewiesen, verlorener Vorteil 1 600 Euro. |\n| D | 3 / 3 | Die Lücke ist geschlossen: Du hast begründet, warum alle 150 genau 12 Euro zahlten. Obergrenze und Rabattbeschränkung stimmen. |\n\n**Zwei Hinweise zur Musterlösung:**\n- **A:** „Platz für alle“ erklärt eher, warum die Reederei alle bedienen konnte. Stärker als Argument ist, dass es nur einen Anbieter gab. Die Musterlösung nennt ihn, zusammen mit dem fehlenden Ausweichweg und dem gesperrten Anleger.\n- **D:** Die Musterlösung schätzt grob mit höchstens 640 Euro. Deine 560 Euro sind genauer, und beide schließen 4 400 Euro aus.\n\nAls nächstes Thema steht „Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren“ an. Passt es, dorthin weiterzugehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "expectedStateVersion": 84,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 14.3
+   }
+  }
+ ]
+}

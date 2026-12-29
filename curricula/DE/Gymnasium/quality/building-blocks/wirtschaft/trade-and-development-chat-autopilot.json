@@ -1,0 +1,1054 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7709c500-62cb-57b1-b425-365cbe09aa31",
+ "label": "trade-and-development",
+ "title": "Handel und Entwicklung",
+ "taskId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+ "contentSha256": "sha256:01694c1cb53f231c261a0c864114acf1af49c1a5a081f839a9155bbcc3470335",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 174,
+   "firstGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+   "chosenBy": "backend",
+   "startedInTurn": 173
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+     "completed": true,
+     "turn": 176,
+     "conversation": 35,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+     "completed": true,
+     "turn": 181,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+     "completed": true,
+     "turn": 186,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 177,
+   "conversation": 35,
+   "stoppedAtGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 178,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:353e723e36a9b46f626a5af1c3e870c48f47ea05db01fced91789a5476b64025",
+    "rubricRevision": "sha256:6aba8b10f36285a91481e0a328cd6ac4373dbc2fa4facf7cf624fad1830cecdb",
+    "fingerprint": "sha256:521785465ff06aa90d62da3204ffe2e263521fde7aa86348f3df22e7359d81dd",
+    "passedAt": "2026-12-28T23:04:42.371452Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 187,
+   "taskCoverage": 1,
+   "handedInTurn": 188,
+   "evaluatedInTurn": 188,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 188,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 188,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:353e723e36a9b46f626a5af1c3e870c48f47ea05db01fced91789a5476b64025",
+    "rubricRevision": "sha256:6aba8b10f36285a91481e0a328cd6ac4373dbc2fa4facf7cf624fad1830cecdb",
+    "fingerprint": "sha256:521785465ff06aa90d62da3204ffe2e263521fde7aa86348f3df22e7359d81dd",
+    "passedAt": "2026-12-28T23:04:42.371452Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f89b3cd8-e4a5-538c-832a-c38f4ab4089f",
+   "toTitle": "Folgen der Globalisierung für Arbeit, Verteilung und Steuern beurteilen",
+   "to": {
+    "block": "who-gains-and-who-loses-from-globalisation",
+    "unitId": "df1db0c7-c823-5eea-9a87-8fc9e7f55d20"
+   },
+   "turn": 188,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 173,
+   "goalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 176,
+   "goalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 181,
+   "goalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 186,
+   "goalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 188,
+   "goalId": "f89b3cd8-e4a5-538c-832a-c38f4ab4089f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:01:03.929Z",
+   "endedAt": "2026-12-28T23:01:51.194Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:01:51.926Z",
+   "endedAt": "2026-12-28T23:04:49.313Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac76810e-3f06-570a-b770-8b57acb55d1c": "Abhängigkeiten im Handel mit Entwicklungsländern erklären",
+  "4cccf0da-a0f4-593a-9bf3-4a68c790af40": "Wirkungen des Welthandels auf Entwicklungsländer beurteilen",
+  "04809186-3f65-579d-b300-af9ed3e100c1": "Entwicklungsstrategien bewerten",
+  "20edad85-13fa-59ac-8e27-74f75270bab4": "Ombara und das Kupfer: Welcher Weg führt weiter?",
+  "f89b3cd8-e4a5-538c-832a-c38f4ab4089f": "Folgen der Globalisierung für Arbeit, Verteilung und Steuern beurteilen",
+  "cc37b5f1-896b-5734-8e36-82d024665687": "Tamuro, Ferana und Nordal: drei Steckbriefe",
+  "4cd0c6d8-6485-51d0-883d-5d49ac46be70": "Emissionen im Welthandel einordnen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.7258,
+  "learnerUsd": 0.1951,
+  "totalUsd": 0.9209
+ },
+ "startedAt": "2026-12-28T23:01:03.929Z",
+ "finishedAt": "2026-12-28T23:04:49.313Z",
+ "transcript": [
+  {
+   "index": 173,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Armut in Tamuro**\n\nDurchschnittlicher Fehlbetrag der Armen = Armutslücke ÷ Armutsquote:\n- 2015: 10 % ÷ 40 % = **25 %** der Grenze (0,75 $ pro Tag)\n- 2025: 12 % ÷ 30 % = **40 %** der Grenze (1,20 $ pro Tag)\n\n**Einkommen:** Die Armutslücke summiert die Fehlbeträge aller Armen, verteilt auf die ganze Bevölkerung. Hätte niemand weniger Einkommen als 2015, könnte kein Fehlbetrag größer geworden sein, und die Lücke könnte nicht steigen. Also müssen mindestens einige Menschen Einkommen verloren haben. Gleichzeitig sind offenbar andere über die Grenze gestiegen, sonst wäre die Quote nicht gesunken.\n\n**Urteil:** Der Schluss der Regierung ist falsch. Die Quote zählt nur, wie viele unter der Grenze liegen, aber nicht, wie weit.\n\n**Trinkwasser:** Sauberes Wasser hängt nicht nur vom eigenen Einkommen ab, sondern auch von Leitungen und Brunnen. Wenn der Staat dort nicht gebaut hat, hilft es wenig, knapp über die Armutsgrenze zu kommen.\n\n**Vergleich mit Ferana:** Erstens ist die Grenze anders (2,50 statt 3 Dollar), mit der niedrigeren Grenze gelten weniger Menschen als arm. Zweitens wurden nur Städter befragt, und die Armut auf dem Land fehlt. (Außerdem ist es ein anderes Jahr, 2019.)\n\n**B. Ferana und Nordal**\n\n- HDI: Ferana 0,69, Nordal 0,93. Nordal steht bei der menschlichen Entwicklung deutlich höher. Der HDI zeigt aber nicht, wie ungleich Einkommen, Bildung und Gesundheit verteilt sind (auch nicht die Umwelt).\n- Gini: Ferana 0,34, Nordal 0,40. Die Einkommen sind in Ferana gleicher verteilt. Der Gini zeigt aber nicht, wie hoch die Einkommen sind.\n\n**Dafür:** Nordal hat einen hohen HDI, und das CO₂ je Einwohner sank von 10 auf 8 t, also um 20 %.\n\n**Dagegen:** Mit 8 t stößt Nordal je Einwohner immer noch das 3,2-Fache von Ferana (2,5 t) aus.\n\n**Gewichtung:** Das Gegenargument wiegt schwerer. Nachhaltig heißt, dass auch andere und spätere Generationen so leben könnten. Würde Ferana Nordals Niveau erreichen, würde sein Ausstoß stark steigen. Dass der Wert in Nordal sinkt, sagt noch nicht, dass er niedrig genug ist. Als Vorbild taugt Nordal also höchstens teilweise, etwa bei Bildung und Gesundheit.\n\n**Verlagerung:** Nordal schloss 2018 sein größtes Stahlwerk und kauft den Stahl seitdem in Ferana. CO₂ zählt dort, wo es entsteht. Der Ausstoß für diesen Stahl taucht also jetzt bei Ferana auf, obwohl Nordal ihn verbraucht. Dazu passt, dass Feranas Wert von 1,5 auf 2,5 t stieg. Bewiesen ist das Ausmaß damit nicht, weil beide Veränderungen auch andere Ursachen haben können.\n\n**C. Sektoren in Ferana**\n\n| | 2015 | 2025 |\n|---|---|---|\n| Landwirtschaft | 24 ÷ 60 = 0,40 | 18 ÷ 45 = 0,40 |\n| Dienstleistungen | 45 ÷ 30 = 1,50 | 54 ÷ 45 = 1,20 |\n\n**Ursache bei den Dienstleistungen:** 8 von 10 neuen Stellen entstanden im Straßenverkauf. Dort schafft eine Person wahrscheinlich wenig Wertschöpfung, und das zieht den Durchschnitt des Sektors nach unten.\n\n**Weg 1, Kakao im Land verarbeiten:** Bisher werden fast nur rohe Bohnen exportiert. Werden daraus Kakaobutter oder Schokolade, findet ein weiterer Verarbeitungsschritt in Ferana statt, und dessen Wertschöpfung bleibt im Land.\n\n**Weg 2, Felder bewässern:** Auf den meisten fehlt Bewässerung. Mit Wasser sind die Ernten höher und sicherer, vielleicht auch öfter im Jahr, also steigt die Wertschöpfung je Beschäftigtem.\nVoraussetzung: Es muss genug Wasser geben, und Bauern oder Staat müssen die Anlagen finanzieren können.\n\n**D. Die Entwicklungsbank**\n\n| | Tamuro | Ferana |\n|---|---|---|\n| Kapital je Erwerbsperson | 400 Mrd. ÷ 10 Mio. = 40.000 $ | 192 Mrd. ÷ 12 Mio. = 16.000 $ |\n| Rohstoffe je Einwohner | 120 Mrd. ÷ 20 Mio. = 6.000 $ | 12 Mrd. ÷ 24 Mio. = 500 $ |\n| Erwerbspersonen | 10 Mio. | 12 Mio. |\n| Schuljahre | 6 | 9 |\n| Gerichtsverfahren | 5 Jahre | 1 Jahr |\n| Bestechung verlangt | 45 % | 10 % |\n\nTamuro hat das 2,5-Fache an Kapital je Erwerbsperson und das 12-Fache an Rohstoffen je Einwohner. Ferana hat mehr Erwerbspersonen, besser ausgebildete Erwachsene und die deutlich bessere Regierungsführung.\n\n**Urteil:** Die Aussage der Bank ist falsch. Das gleiche Durchschnittseinkommen sagt nicht, womit es erwirtschaftet wird und unter welchen Bedingungen Betriebe arbeiten.\n\n**Entscheidung: in Ferana beginnen.** Dort hat eine Erwerbsperson nur 16.000 $ Kapital zur Verfügung. Eine zusätzliche Maschine bringt deshalb vermutlich mehr als dort, wo schon viel Kapital vorhanden ist.\n\n**Wirkung der Regierungsführung in zwei Schritten (am Beispiel Tamuro):**\n1. Verfahren dauern 5 Jahre und oft wird Bestechung verlangt. Ein Betrieb kann sich also nicht darauf verlassen, dass Lieferanten und Kunden Verträge einhalten, und hat schwer planbare Zusatzkosten.\n2. Dadurch fließt ein Teil des Kredits in Bestechung statt in Maschinen, oder die Maschinen stehen still, weil Lieferungen ausbleiben. Die Wertschöpfung steigt weniger, und der Kredit ist schwerer zurückzuzahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nDie Prüfung **„Tamuro, Ferana und Nordal: drei Steckbriefe“** ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Armut** | 3 / 3 | Du hast den mittleren Fehlbetrag richtig berechnet (25 % und 40 %) und sauber begründet, warum Einkommen gesunken sein müssen. Trinkwasser und Vergleichbarkeit sind treffend erklärt. |\n| **B. Vorbild Nordal** | 3 / 3 | HDI und Gini mit ihren Grenzen, Gründe dafür und dagegen mit klarer Gewichtung, Verlagerung richtig erklärt und vorsichtig eingeordnet. |\n| **C. Sektoren** | 3 / 3 | Alle Verhältnisse stimmen, die Ursache passt zum Material, beide Wachstumswege sind begründet und eine Voraussetzung ist genannt. |\n| **D. Entwicklungsbank** | 3 / 3 | Alle Werte stimmen, der Vergleich ist vollständig, die Wahl ist begründet und die Wirkung in zwei Schritten erklärt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Genau genommen folgt, dass mindestens eine Person Einkommen verloren hat und 2025 unter der Grenze liegt. Ob sie schon 2015 arm war, bleibt offen.\n- **B:** Auch das umgekehrte Urteil wäre möglich gewesen, wenn man den höheren HDI und den sinkenden Ausstoß stärker gewichtet.\n- **D:** Auch Tamuro ließe sich begründen, etwa mit Maschinen, um die Rohstoffe im Land zu verarbeiten.\n\nAls Nächstes käme **„Abhängigkeiten im Handel mit Entwicklungsländern erklären“**: Warum kann ein sinkender Kakaopreis eine geplante Schokoladenfabrik scheitern lassen? Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "expectedStateVersion": 64,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abhängigkeiten im Handel mit Entwicklungsländern erklären\n\nEnisa Duro will im Modellland Tamaro eine Schokoladenfabrik bauen. Der Kakao wächst direkt nebenan. Dann sinkt der Weltmarktpreis für Kakao, und ihr Plan scheitert.\n\nTamaros Handel in einem Jahr (Modelldaten in Millionen Dollar):\n\n| Exporte | Wert | Importe | Wert |\n|---|---|---|---|\n| Kakaobohnen | 700 | Maschinen | 300 |\n| Holz | 200 | Kraftstoff | 250 |\n| übrige Güter | 100 | Schokolade und andere Lebensmittel | 200 |\n| | | übrige Güter | 250 |\n\n**Was meinst du: Warum kann ein sinkender Kakaopreis den Bau einer Fabrik verhindern?** Schau dir dafür an, was Tamaro verkauft und was es im Ausland kaufen muss.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an diesem Beispiel. Und falls du hier schon etwas bearbeitet hast, sag mir kurz, was, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4cd0c6d8-6485-51d0-883d-5d49ac46be70"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Tamaro verdient sein Geld im Ausland vor allem mit Kakao (700 von 1000 Millionen Dollar, also 70 %). Sinkt der Preis, fehlen die Dollar, um die Maschinen und den Kraftstoff für die Fabrik zu importieren, und wahrscheinlich gibt dann auch kaum jemand Enisa einen Kredit.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Kakao bringt 70 % der Exporterlöse, deshalb reißt ein Preissturz eine große Lücke bei den Devisen.\n\nZwei Ergänzungen:\n- Maschinen und Kraftstoff braucht nicht nur Enisas Fabrik, sondern das ganze Land.\n- Dass weder Rücklagen noch ein Kredit die Lücke schließen, ist in diesem Modell eine Annahme. Unter ihr kürzt Tamaro zuerst die Maschinenkäufe. Die Fabrik entsteht nicht, das Land verkauft weiter rohe Bohnen und bleibt so abhängig.\n\nJetzt ein neuer Fall, den du selbst löst.\n\n### Baumwolle raus, Kleidung rein\n\nDas Modellland Vanira handelt in einem Jahr so mit dem Ausland (Modelldaten in Millionen Dollar):\n\n| Exporte | Wert | Importe | Wert |\n|---|---|---|---|\n| Rohbaumwolle | 480 | Stoffe und Kleidung | 180 |\n| Erdnüsse | 120 | Maschinen | 220 |\n| übrige Güter | 200 | Kraftstoff | 200 |\n| | | übrige Güter | 200 |\n\n80 % der Erlöse aus Rohbaumwolle kommen aus dem Land Tolan. Tolan kauft Baumwolle in 15 Ländern.\n\n**a)** Berechne, wie viel Prozent aller Exporterlöse aus Rohbaumwolle stammen und wie viel Prozent aus Rohbaumwolle für Tolan. Erkläre mit den Exporten und den Importen, wie die Abhängigkeit von der Baumwolle entsteht.\n\n**b)** Der Preis für Rohbaumwolle sinkt um 25 %. Mengen und alle anderen Preise bleiben gleich. Berechne die neuen Exporterlöse und die Terms of Trade, wenn beide Preisindizes vorher bei 100 standen. Deute das Ergebnis in einem Satz.\n\n**c)** Ein Minister sagt nach dem Preissturz: „Der Preis ist um ein Viertel gesunken. Also verkaufen wir ein Viertel mehr, dann ist alles ausgeglichen.“ Prüfe das zunächst beim neuen Preis. Erkläre dann, wie sich der Preis entwickeln kann, wenn alle Baumwollländer mehr anbieten und die Nachfrage unverändert bleibt.\n\n**d)** In einem anderen Jahr ist der Baumwollpreis unverändert. Trotzdem sinken die Erlöse aus Rohbaumwolle von 480 auf 288 Millionen Dollar. Alle Kunden außer Tolan kaufen so viel wie immer. Erschließe, wie sich Tolans Käufe verändert haben. Erkläre, unter welchen Bedingungen der Rückgang Vanira härter trifft als Tolan.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen. Für b) ein Tipp zum Begriff: Die Terms of Trade sind Exportpreisindex geteilt durch Importpreisindex, mal 100. Sie zeigen, wie viel Importware man sich für dieselbe Exportmenge leisten kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Exporte gesamt: 480 + 120 + 200 = 800 Mio.\nBaumwolle: 480 / 800 = **60 %**\nBaumwolle für Tolan: 0,8 · 480 = 384, und 384 / 800 = **48 %**\n\nVanira verdient seine Devisen vor allem mit einem Rohstoff, und fast die Hälfte aller Erlöse hängt an einem einzigen Kunden. Mit diesem Geld bezahlt es Maschinen, Kraftstoff und auch Stoffe und Kleidung (Importe zusammen 800). Die Baumwolle geht roh raus und die verarbeitete Ware wird teurer zurückgekauft. Ohne Maschinen kann Vanira schwer eine eigene Textilindustrie aufbauen.\n\n**b)** Baumwolle: 480 · 0,75 = 360. Erlöse neu: 360 + 120 + 200 = **680 Mio.** (15 % weniger).\nExportpreisindex, gewichtet mit den alten Anteilen: 0,6 · 75 + 0,4 · 100 = 85. Der Importpreisindex bleibt 100.\nTerms of Trade: 85 / 100 · 100 = **85**\nFür dieselbe Exportmenge bekommt Vanira also 15 % weniger Importgüter.\n\n**c)** Bei 25 % mehr Menge: 360 · 1,25 = 450 Mio., also fehlen noch 30 Mio. zu 480. Der Minister liegt falsch, weil die 25 % mehr auf den kleineren Preis wirken (0,75 · 1,25 = 0,9375). Nötig wäre ein Drittel mehr Menge (360 · 4/3 = 480).\nWenn alle Baumwollländer mehr anbieten und die Nachfrage gleich bleibt, sinkt der Preis weiter. Dann kann sogar trotz größerer Menge noch weniger Erlös herauskommen, vor allem wenn die Nachfrage kaum auf den Preis reagiert.\n\n**d)** Vorher: Tolan 384, andere Kunden 96. Nachher: 288 − 96 = 192 für Tolan. Tolan kauft also **die Hälfte weniger**, und weil der Preis gleich ist, ist das die halbe Menge. Probe: 192 + 96 = 288.\n\nVanira trifft das härter, wenn:\n- Tolan leicht auf die anderen 14 Länder ausweichen kann,\n- Vanira nicht schnell neue Käufer findet,\n- Vanira kaum andere Exporte, Rücklagen oder Kredit hat, um die 192 Mio. auszugleichen (24 % aller Exporterlöse).\n\nWäre Vaniras Baumwolle dagegen für Tolan schwer zu ersetzen, etwa wegen einer besonderen Qualität, dann wäre auch Tolan abhängig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.** ✅\n\n- **a)** 60 % und 48 % stimmen. Du hast die Abhängigkeit aus Exporten *und* Importen erklärt: Rohstoff raus, verarbeitete Ware rein, und ohne Maschinen kommt kaum eine eigene Industrie zustande.\n- **b)** 680 Mio. und Terms of Trade von 85 sind korrekt, auch die Gewichtung mit den alten Anteilen und die Deutung als Kaufkraft.\n- **c)** Sehr sauber: Die 25 % Mehrmenge wirken auf den kleineren Preis, nötig wäre ein Drittel mehr. Zum Weltmarktpreis noch die Begründung in einem Satz: Die zusätzliche Menge findet bei unveränderter Nachfrage nur zu einem niedrigeren Preis Käufer.\n- **d)** Tolan halbiert seine Käufe. Deine Bedingungen treffen den entscheidenden Punkt, nämlich wer leichter ausweichen kann.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Wirkungen des Welthandels auf Entwicklungsländer beurteilen“.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen zum Baumwollfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel zu den Abhängigkeiten im Handel ist gespeichert. Die Lernkarte und das nächste Thema können warten.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu, denn die aktuelle Lernsitzung gilt nur 24 Stunden. Bis bald und guten Rutsch! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie bitte in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4cd0c6d8-6485-51d0-883d-5d49ac46be70"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 66,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Alles klar, die Karten sind erledigt.\n\n**Dein aktives Lernziel: Wirkungen des Welthandels auf Entwicklungsländer beurteilen**\n\nNela Korin bekommt in einer neuen Näherei zum ersten Mal festen Lohn. Ihr Nachbar Ivo Santar hat seine Weberei geschlossen, weil importierter Stoff billiger ist. Beide leben im Modellland **Belora**, das sich vor zehn Jahren für den Welthandel geöffnet hat. Das ähnliche Land **Norea** tat das kaum. Preisanstiege sind in den Zahlen schon herausgerechnet.\n\n| | Belora vorher | Belora heute | Norea vorher | Norea heute |\n|---|---|---|---|---|\n| Exporte (Mio. Dollar) | 400 | 1.600 | 400 | 500 |\n| BIP je Einwohner (Dollar) | 1.000 | 1.300 | 1.000 | 1.100 |\n| BNE je Einwohner (Dollar) | 1.000 | 1.200 | 1.000 | 1.100 |\n| Einkommen je Einwohner im ärmsten Fünftel (Dollar) | 400 | 440 | 400 | 440 |\n| Arbeitsplätze in Exportbetrieben | 50.000 | 250.000 | 50.000 | 60.000 |\n| Arbeitsplätze in Webereien ohne Export | 120.000 | 40.000 | 120.000 | 110.000 |\n\n**Was meinst du auf den ersten Blick: Hat der Weltmarkt Belora genützt?** Nenne etwas, das dafür spricht, und etwas, das dagegen spricht, möglichst mit Zahlen aus der Tabelle. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4cd0c6d8-6485-51d0-883d-5d49ac46be70"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Teilweise ja: Die Exporte sind von 400 auf 1.600 Mio. Dollar gestiegen und das BIP je Einwohner von 1.000 auf 1.300 Dollar (in Norea nur auf 1.100). Dagegen spricht, dass in den Webereien 80.000 Arbeitsplätze weggefallen sind und das ärmste Fünftel mit 440 Dollar auch nicht besser dasteht als in Norea.",
+   "coach": [
+    "Das ist ein guter Start. Du hast beide Seiten mit Zahlen belegt und mit Norea verglichen. Besonders wichtig ist dein Punkt zum ärmsten Fünftel: Es hat zwar 40 Dollar gewonnen, aber genauso viel wie in Norea.\n\nDrei Dinge machen dein Urteil noch stärker:\n\n- **BNE statt nur BIP:** Das BIP misst, was *im Land* erwirtschaftet wird. Das BNE misst, was *den Inländern* als Einkommen zufließt. Belora kommt hier nur auf 1.200 statt 1.300 Dollar. Ein Teil fließt also netto ins Ausland ab, etwa als Gewinn an ausländische Eigentümer.\n- **Jobs saldieren:** Den 80.000 verlorenen Stellen stehen 200.000 neue in Exportbetrieben gegenüber, netto also 120.000 mehr.\n- **Risiko für die Zukunft:** In Belora kauft ein einziges Land 70 % der Kleidung. Fällt dieser Kunde aus, sind viele Stellen bedroht.\n\nJetzt bist du allein dran, mit einem neuen Fall.\n\n### Blumen für die Welt\n\nDas Modellland Sirana verkauft seit dem Jahr 1 Schnittblumen auf dem Weltmarkt. Ein ähnliches Vergleichsland tut das nicht. In den Modelldaten sind Preisanstiege herausgerechnet.\n\n| | Sirana Jahr 1 | Sirana Jahr 6 | Vergleichsland Jahr 1 | Vergleichsland Jahr 6 |\n|---|---|---|---|---|\n| Exporte (Mio. Dollar) | 300 | 900 | 300 | 330 |\n| BIP je Einwohner (Dollar) | 1.500 | 1.800 | 1.500 | 1.560 |\n| BNE je Einwohner (Dollar) | 1.500 | 1.680 | 1.500 | 1.560 |\n| Arbeitsplätze in Blumenbetrieben | 10.000 | 70.000 | 10.000 | 10.000 |\n| Arbeitsplätze auf Gemüsehöfen | 50.000 | 30.000 | 50.000 | 50.000 |\n\nEin einziges Land kauft 85 % der Blumen. Blumenbetriebe und Gemüsehöfe holen ihr Wasser aus demselben See. Sein Wasserspiegel sinkt.\n\n**a)** Berechne für beide Länder, wie sich das BNE je Einwohner verändert hat. Berechne für Sirana auch die Veränderung der Arbeitsplätze in beiden Bereichen zusammen. Erkläre, unter welcher Annahme der Einkommensvorsprung einen Hinweis auf die Wirkung des Blumenexports gibt.\n\n**b)** Eine Zeitung schreibt: „Jeder Mensch in Sirana verdient heute 300 Dollar mehr.“ Finde zwei Fehler in diesem Satz.\n\n**c)** Jetzt rückwärts: Im Jahr 7 steigt das BIP je Einwohner auf 1.850 Dollar. Das BNE je Einwohner sinkt auf 1.650 Dollar. Erschließe eine mögliche Ursache.\n\n**d)** Soll Sirana noch mehr Blumen exportieren? Wäge eine Chance und ein Risiko ab. Stütze beide auf die Angaben und sag, welches Kriterium für dich entscheidet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** BNE je Einwohner:\n- Sirana: 1.680 − 1.500 = +180 Dollar, also 180 / 1.500 = +12 %\n- Vergleichsland: 1.560 − 1.500 = +60 Dollar, also +4 %\n- Sirana hat damit einen Vorsprung von 120 Dollar.\n\nArbeitsplätze in Sirana zusammen: vorher 10.000 + 50.000 = 60.000, nachher 70.000 + 30.000 = 100.000, also **+40.000** (+60.000 bei Blumen, −20.000 bei Gemüse).\n\nDer Vorsprung ist nur dann ein Hinweis auf die Wirkung des Blumenexports, wenn sich Sirana ohne ihn genauso entwickelt hätte wie das Vergleichsland, sich die beiden also sonst nicht wesentlich unterschieden haben. Ein Beweis ist es trotzdem nicht.\n\n**b)**\n1. Die 300 Dollar sind der Zuwachs beim BIP (1.800 − 1.500). Für das Einkommen der Inländer zählt das BNE, und das stieg nur um 180 Dollar.\n2. „Jeder Mensch“ stimmt nicht, weil es ein Durchschnitt pro Kopf ist. Manche können viel mehr bekommen haben und andere weniger, z. B. Leute, die ihre Arbeit auf den Gemüsehöfen verloren haben.\n\n**c)** Das BIP steigt um 50 Dollar, das BNE sinkt um 30 Dollar. Der Abstand wächst also von 120 auf 200 Dollar. Es fließt netto mehr Einkommen ins Ausland. Eine mögliche Ursache: Ausländische Eigentümer der Blumenbetriebe machen mehr Gewinn und überweisen ihn in ihr Heimatland. Aus den Zahlen allein kann man aber nicht sicher sagen, dass es daran liegt.\n\n**d)**\n- Chance: Mehr Export kann mehr Einkommen und Jobs bringen. Bisher stieg das BNE um 12 % statt 4 %, und netto kamen 40.000 Stellen dazu.\n- Risiko: Der Seespiegel sinkt, und Blumen und Gemüse brauchen beide dieses Wasser. Außerdem kauft ein einziges Land 85 % der Blumen. Fällt es aus, sind viele der 70.000 Stellen bedroht.\n\nMein Kriterium ist, ob die Lebensgrundlage langfristig erhalten bleibt. Deshalb würde ich den Export **jetzt nicht weiter ausbauen**, solange der Wasserverbrauch nicht begrenzt ist. Wenn der See stabil bleibt (z. B. durch sparsamere Bewässerung) und es mehr Abnehmerländer gibt, wäre ein Ausbau für mich vertretbar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Aus meiner Sicht hast du das Lernziel „Wirkungen des Welthandels auf Entwicklungsländer beurteilen“ erreicht, und das ist jetzt gespeichert.**\n\n- **a)** Deine Rechnungen stimmen, und du hast die Annahme klar benannt: Ohne den Blumenexport hätte sich Sirana wie das Vergleichsland entwickelt.\n- **b)** Du hast beide Fehler getroffen: BIP statt BNE, und ein Durchschnitt gilt nicht für jeden Einzelnen.\n- **c)** Du hast den wachsenden Abstand (von 120 auf 200 Dollar) passend erklärt und richtig gesagt, dass die Zahlen die Ursache nicht beweisen.\n- **d)** Das war besonders stark: Du hast ein klares Kriterium genannt, danach entschieden und gesagt, unter welchen Bedingungen du anders urteilen würdest.\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig. Danach wäre „Entwicklungsstrategien bewerten“ das nächste Thema.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Blumen-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4cccf0da-a0f4-593a-9bf3-4a68c790af40",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie bitte in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 68,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt.\n\n**Dein aktives Lernziel: Entwicklungsstrategien bewerten**\n\nDie Regierung des Modelllands **Palun** hat jedes Jahr 500 Millionen Dollar zusätzlich. Vier Fachleute raten ihr zu vier verschiedenen Wegen aus der Armut:\n\n| Strategie | So soll sie wirken | Das braucht sie | Grenze |\n|---|---|---|---|\n| **Weltmarktöffnung** | Niedrigere Zölle können Maschinen verbilligen, ausländische Betriebe Wissen bringen, Exporte Arbeit und Devisen schaffen. | gute Transportwege, sicherer Strom, verlässliche Gerichte, gefragte Waren | Junge Betriebe können Kunden verlieren, neue Abhängigkeiten entstehen. |\n| **Abkopplung** | Hohe Zölle verteuern Importe. So können heimische Betriebe Kunden gewinnen und Zeit, besser zu werden. | großer Inlandsmarkt, Rohstoffe, Wissen | Waren können teuer bleiben, Zölle auf Maschinen belasten auch heimische Betriebe. |\n| **Polarisierungsstrategie** | Der Staat fördert wenige Wachstumszentren. Diese geben Zulieferern im Umland Aufträge, Menschen pendeln zur Arbeit dorthin. | Straßen und Zulieferer im Umland | Das Zentrum kann Fachkräfte abziehen, der Abstand wächst. |\n| **Grundbedürfnisstrategie** | Zuerst Wasser, Nahrung, Gesundheit und Grundschulen. Das lindert Armut direkt und macht Menschen leistungsfähiger. | dauerhaft Geld, verlässliche Verwaltung vor Ort | Schulbildung wirkt oft erst nach Jahren. |\n\n**Die Lage in Palun:**\n- Nur die Stadt Kesra hat einen Hafen und sicheren Strom. Die Gerichte arbeiten verlässlich.\n- 70 von 100 Menschen leben auf dem Land. Dort beenden nur 45 von 100 Kindern die Grundschule.\n- Im Land werden 30.000 Fahrräder im Jahr gekauft. Eine Fabrik lohnt sich erst ab 200.000 verkauften Fahrrädern pro Jahr.\n- Der volle Ausbau von Kesra kostet 400 Millionen Dollar im Jahr, die volle Grundversorgung auf dem Land ebenso viel.\n\n**Deine erste Einschätzung:** Welche Strategie passt für Palun eher *nicht*, und was würdest du stattdessen versuchen? Begründe kurz mit einer Angabe aus der Lage. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f89b3cd8-e4a5-538c-832a-c38f4ab4089f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Abkopplung passt für Palun eher nicht: Im Land werden nur 30.000 Fahrräder im Jahr gekauft, eine Fabrik lohnt sich aber erst ab 200.000, der Inlandsmarkt ist also viel zu klein. Ich würde eher zuerst auf die Grundbedürfnisstrategie auf dem Land setzen, weil dort nur 45 von 100 Kindern die Grundschule beenden und 70 von 100 Menschen dort leben.",
+   "coach": [
+    "Gut begründet. Du hast zuerst die **Bedingung** geprüft: Mit 30.000 statt 200.000 Fahrrädern trägt der Inlandsmarkt keine Fabrik. Auch dein Vorschlag stützt sich auf die Lage.\n\nZwei Dinge kannst du noch mitdenken:\n- **Bedingungen und Grenzen** gelten auch für den eigenen Favoriten. Die Grundversorgung braucht dauerhaft Geld (400 der 500 Millionen pro Jahr) und eine verlässliche Verwaltung vor Ort. Über die Verwaltung sagt das Profil nichts.\n- **Strategien lassen sich verbinden**, etwa Schulen und Brunnen auf dem Land mit Exportbetrieben in Kesra, wo es Hafen und Strom gibt. Dann reicht das Geld allerdings für keines von beiden in vollem Umfang.\n\nJetzt probierst du es selbst an einem neuen Land.\n\n### Großes Land ohne Hafen\n\nLänderprofil des Modelllands **Gorand** (Modelldaten):\n\n- Gorand hat 120 Millionen Einwohner und keinen Zugang zum Meer. Der Weg zum nächsten Hafen verteuert Exportwaren um 25 %.\n- Im Land werden 900.000 Waschmaschinen im Jahr gekauft, fast alle aus dem Ausland. Eine Fabrik lohnt sich ab 300.000 Stück im Jahr. Stahl und Fachkräfte gibt es im Land.\n- Im Süden leben 40 von 100 Einwohnern. Dort hat die Hälfte der Dörfer kein sauberes Wasser.\n\nVier Vorschläge liegen vor:\n\n- **Vorschlag 1:** Acht Jahre lang gelten hohe Zölle auf Waschmaschinen.\n- **Vorschlag 2:** Alle neuen Kraftwerke und Straßen kommen in zwei Städte.\n- **Vorschlag 3:** Im Süden entstehen Brunnen und Krankenstationen.\n- **Vorschlag 4:** Alle Zölle fallen weg, und ausländische Betriebe dürfen sich ansiedeln.\n\n**a)** Ordne jedem Vorschlag die Strategie zu, deren Ansatz er nutzt. Erkläre kurz, wie jeder Vorschlag wirken soll.\n\n**b)** Vergleiche Vorschlag 1 und Vorschlag 4. Prüfe für jeden mit einer Angabe aus dem Profil, ob eine wichtige Bedingung erfüllt ist. Nenne auch eine Grenze von Vorschlag 1.\n\n**c)** Jetzt rückwärts: Vor zehn Jahren steckte Gorand alles Geld in die Stadt Telm. Heute ist das Einkommen je Einwohner in Telm doppelt so hoch. Im Süden ist es gesunken, und viele Fachkräfte sind fortgezogen. Erschließe eine mögliche Ursache dafür, dass der Süden nicht mitgewachsen ist. Nenne eine Ergänzung, die dazu passt.\n\n**d)** Empfiehl Gorand eine Verbindung von zwei Strategien. Begründe sie mit zwei Angaben aus dem Profil. Nenne den stärksten Einwand und erkläre, warum du trotzdem dabei bleibst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- **Vorschlag 1: Abkopplung.** Hohe Zölle verteuern importierte Waschmaschinen. So können heimische Betriebe Kunden gewinnen und haben Zeit, besser zu werden. Es ist aber nur eine teilweise Abkopplung, weil es um eine Ware und eine begrenzte Zeit geht.\n- **Vorschlag 2: Polarisierungsstrategie.** Zwei Städte werden zu Wachstumszentren. Zulieferer und Pendler aus dem Umland sollen davon mitprofitieren.\n- **Vorschlag 3: Grundbedürfnisstrategie.** Sauberes Wasser und medizinische Versorgung lindern Armut direkt und machen die Menschen leistungsfähiger.\n- **Vorschlag 4: Weltmarktöffnung.** Maschinen werden billiger, ausländische Betriebe bringen Wissen, und Exporte sollen Arbeit und Devisen schaffen.\n\n**b) Vergleich 1 und 4**\n- **Vorschlag 1:** Die Bedingung \"großer Inlandsmarkt\" ist erfüllt. 900.000 verkaufte Maschinen sind das Dreifache der nötigen 300.000. Stahl und Fachkräfte sind auch da.\n- **Vorschlag 4:** Die Bedingung \"gute Transportwege\" ist nicht erfüllt. Ohne Zugang zum Meer werden Exportwaren um 25 % teurer und sind damit schwerer zu verkaufen.\n- **Grenze von Vorschlag 1:** Waschmaschinen werden für die Käufer teurer. Außerdem ist nicht sicher, dass die Betriebe nach acht Jahren ohne Zoll bestehen können.\n\n**c) Mögliche Ursache**\nDer Süden war vermutlich schlecht an Telm angebunden (keine Straßen, keine Zulieferer). Deshalb bekam er keine Aufträge, und pendeln konnte man auch nicht. Gleichzeitig hat Telm die Fachkräfte abgezogen, sodass im Süden das Einkommen gesunken ist. Sicher ist das aus den Angaben aber nicht.\n\nPassende Ergänzung: Straßen vom Süden nach Telm bauen und dort Zulieferbetriebe und Ausbildung fördern, damit Fachkräfte bleiben können.\n\n**d) Empfehlung: Vorschlag 1 und Vorschlag 3 verbinden**\n- Für die Zölle spricht, dass im Land 900.000 Maschinen gekauft werden und sich eine Fabrik schon ab 300.000 lohnt.\n- Für Brunnen und Krankenstationen spricht, dass im Süden 40 von 100 Einwohnern leben und die Hälfte der Dörfer kein sauberes Wasser hat.\n\n**Stärkster Einwand:** Die Zölle belasten die Käufer, auch im Süden, und die Betriebe könnten sich hinter dem Schutz ausruhen. Außerdem hilft die Fabrik dem Süden nicht automatisch.\n\nIch bleibe trotzdem dabei, weil der Zoll auf acht Jahre befristet ist und der Markt groß genug für mehrere Fabriken ist, die miteinander konkurrieren können. Dem Süden helfen die Brunnen direkt. Ich würde aber nach einigen Jahren prüfen, ob die Betriebe billiger und besser geworden sind. Offen bleibt, ob Geld und Verwaltung für beides reichen, dazu steht nichts im Profil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine starke Abgabe, diese Aufgabe hast du vollständig gelöst.\n\n- **a)** Alle vier Vorschläge sind richtig zugeordnet, jeweils mit Wirkungsweise. Gut ist dein Hinweis, dass Vorschlag 1 nur eine *teilweise* Abkopplung ist.\n- **b)** Du hast beide Bedingungen mit den passenden Zahlen geprüft: Der Markt reicht für eine Fabrik, die Transportwege sprechen gegen die Öffnung.\n- **c)** Deine Ursache und die Ergänzung passen zusammen, und du hast sie richtig als Vermutung gekennzeichnet.\n- **d)** Deine Empfehlung ist gut abgewogen: Befristung, Wettbewerb, spätere Prüfung und die offene Frage nach Geld und Verwaltung. Bedenke nur, dass mehrere Fabriken nur dann Platz haben, wenn die meisten Käufer auch wirklich heimische Maschinen kaufen.\n\nFür das ganze Lernziel fehlt mir nur noch ein kleiner Punkt: die **Grenzen** von zwei Strategien.\n\n**Zusatzfrage:** Angenommen, Gorand setzt Vorschlag 4 (Weltmarktöffnung) und Vorschlag 3 (Grundbedürfnisstrategie) um. Fünf Jahre später sind viele Menschen trotzdem unzufrieden. Nenne für **jede der beiden Strategien** eine Grenze, die das erklären könnte, und sag kurz, wen sie in Gorand treffen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Weltmarktöffnung (Vorschlag 4):** Eine Grenze ist, dass junge heimische Betriebe Kunden verlieren können, weil ohne Zölle billige Importe ins Land kommen. Das würde Menschen treffen, die in solchen Betrieben arbeiten oder sie gegründet haben. Sie könnten Aufträge und Arbeit verlieren. Außerdem können neue Abhängigkeiten entstehen, z. B. für Beschäftigte ausländischer Betriebe, falls diese wieder abziehen.\n\n**Grundbedürfnisstrategie (Vorschlag 3):** Eine Grenze ist, dass sie oft erst nach Jahren beim Einkommen wirkt. Brunnen und Krankenstationen verbessern das Leben zwar direkt, schaffen aber noch kaum neue Arbeitsplätze. Das trifft vor allem die Menschen im Süden: Sie sind vielleicht gesünder, haben nach fünf Jahren aber immer noch wenig Einkommen und kaum Jobs.",
+   "coach": [
+    "**Aus meiner Sicht hast du das Lernziel „Entwicklungsstrategien bewerten“ jetzt erreicht, und das ist gespeichert.**\n\nDu hast die vier Strategien nach Wirkungsweise, Bedingungen und Grenzen verglichen und eine begründete Verbindung empfohlen. In der Zusatzfrage hast du beide fehlenden Grenzen getroffen und gezeigt, wen sie treffen: die Beschäftigten junger Betriebe bei der Öffnung und den Süden, der bei der Grundversorgung lange auf Einkommen warten muss.\n\nAls Nächstes kommt eine **Prüfung**: „Ombara und das Kupfer: Welcher Weg führt weiter?“ mit maximal 12 Punkten. Du bearbeitest sie ohne Hilfe und gibst alles auf einmal ab.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04809186-3f65-579d-b300-af9ed3e100c1",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ombara und das Kupfer: Welcher Weg führt weiter?**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile ohne Hilfe und gib sie zusammen in einer Abgabe ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. In den Tabellen sind allgemeine Preisanstiege herausgerechnet.\n\nDas Modellland Ombara hat 10 Millionen Einwohner. Im Jahr 1 öffnete es sich für den Weltmarkt: Es senkte die Zölle und ließ ausländische Unternehmen Kupferminen bauen.\n\n**Tabelle 1: Außenhandel**\n\n| | Jahr 10 | Jahr 11 |\n|---|---|---|\n| Exporterlöse insgesamt in Millionen Dollar | 5.000 | 3.950 |\n| davon Rohkupfer in Millionen Dollar | 3.500 | 2.450 |\n| verkaufte Menge Rohkupfer in Tonnen | 500.000 | 500.000 |\n| Importe insgesamt in Millionen Dollar | 3.400 | 2.850 |\n| davon Maschinen in Millionen Dollar | 1.200 | 700 |\n| davon Kupferkabel in Millionen Dollar | 300 | 300 |\n\nIn beiden Jahren kommen 80 % der Erlöse aus Rohkupfer aus dem Land Westmark.\n\n**Tabelle 2: Entwicklung seit der Öffnung**\n\nDas Vergleichsland war Ombara im Jahr 1 sehr ähnlich. Es hat sich nicht geöffnet.\n\n| | Ombara Jahr 1 | Ombara Jahr 10 | Vergleichsland Jahr 1 | Vergleichsland Jahr 10 |\n|---|---|---|---|---|\n| Exporte in Millionen Dollar | 2.000 | 5.000 | 2.000 | 2.300 |\n| BIP je Einwohner in Dollar | 800 | 1.200 | 800 | 920 |\n| BNE je Einwohner in Dollar | 800 | 1.040 | 800 | 920 |\n| Arbeitsplätze in Kupferminen | 20.000 | 35.000 | 20.000 | 20.000 |\n| Arbeitsplätze in der übrigen Industrie | 90.000 | 70.000 | 90.000 | 88.000 |\n\n**Länderprofil im Jahr 11**\n\n- Nur die Hafenstadt Marel hat sicheren Strom.\n- Im Norden leben 60 von 100 Einwohnern. Dort beenden 40 von 100 Kindern die Grundschule, und die Hälfte der Dörfer hat kein sauberes Wasser. Die Verwaltung arbeitet dort verlässlich. Von Marel führt keine Straße in den Norden, die das ganze Jahr befahrbar ist.\n- In Ombara werden 1.500 Traktoren im Jahr gekauft. Ein Traktorenwerk lohnt sich ab 20.000 verkauften Traktoren pro Jahr.\n- Der Staat kann in den Jahren 12 bis 17 jedes Jahr 400 Millionen Dollar für eine neue Strategie ausgeben. Was in einem Jahr übrig bleibt, kann er nicht für später aufheben.\n\n**Drei Vorschläge**\n\n- **Vorschlag 1:** In Marel entstehen ein Industriegebiet, Kraftwerke und eine Technikerschule. Dort soll auch ein Kabelwerk arbeiten, das Rohkupfer aus Ombara verarbeitet. Seine Maschinen muss es im Ausland kaufen. Kosten: 300 Millionen Dollar im Jahr, drei Jahre hintereinander. Gibt der Staat weniger, entsteht das Kabelwerk nicht. Nach den drei Jahren braucht der Vorschlag kein Geld vom Staat mehr.\n- **Vorschlag 2:** Auf alle Industriewaren gelten hohe Zölle. Neue ausländische Betriebe sind verboten. Traktoren, Maschinen und Kabel soll Ombara für den eigenen Bedarf selbst bauen. Der Staat muss dafür nichts ausgeben.\n- **Vorschlag 3:** Im Norden entstehen Brunnen, Krankenstationen und Grundschulen. Für alle Dörfer kostet das 300 Millionen Dollar im Jahr. Mit 100 Millionen Dollar im Jahr erreicht man ein Drittel der Dörfer. Das Geld wird jedes Jahr gebraucht, damit alles in Betrieb bleibt.\n\n---\n\n### Aufgaben\n\n**A.** Berechne für das Jahr 10, wie viel Prozent aller Exporterlöse aus Rohkupfer stammen und wie viel Prozent aus Rohkupfer für Westmark. Erschließe dann aus Tabelle 1, warum Ombara im Jahr 11 mit Rohkupfer weniger einnahm als im Jahr 10, und belege das mit einer Rechnung. Erkläre in einer Wirkungskette mit mindestens drei Schritten, wie dieser Rückgang Ombara weiter an das Rohkupfer binden kann. Nutze dabei auch die Angaben zu den Importen.\n\n**B.** Ein Minister sagt: „Seit der Öffnung ist das BIP je Einwohner um 400 Dollar gestiegen. Um diesen Betrag geht es allen Menschen in Ombara besser, und das verdanken wir allein dem Weltmarkt.“ Zeige mit Tabelle 2 zwei Fehler in dieser Aussage. Berechne außerdem, wie sich die Zahl der Arbeitsplätze in Kupferminen und übriger Industrie zusammen vom Jahr 1 bis zum Jahr 10 in Ombara verändert hat. Urteile dann selbst, ob die Öffnung Ombara mehr genützt oder mehr geschadet hat. Wäge eine Chance und ein Risiko ab. Beziehe die Exportentwicklung, das BNE je Einwohner und die Beschäftigung in den beiden Branchen ein.\n\n**C.** Nimm an, dass das Kabelwerk in Marel gebaut wird, die Zölle aus Vorschlag 2 gelten und ausländische Anbieter ihre Preise ohne Zoll unverändert lassen. Erkläre, wie der Zoll auf fertige Kabel und wie der Zoll auf Maschinen auf das Kabelwerk wirkt. Vergleiche danach Vorschlag 1 und Vorschlag 3 aus Sicht des Nordens. Erkläre für jeden, auf welchem Weg er den Menschen dort helfen soll. Prüfe für jeden mit einer Angabe aus dem Länderprofil, ob eine Bedingung dafür erfüllt ist. Prüfe außerdem, ob die heimische Nachfrage das Traktorenwerk aus Vorschlag 2 tragen kann.\n\n**D.** Empfiehl der Regierung einen Plan für die Jahre 12 bis 17. Er kann aus einer Strategie bestehen oder mehrere verbinden, gleichzeitig oder nacheinander. Auch die bisherige Öffnung darf dazugehören. Halte das Jahresbudget und die Finanzierungsbedingungen der gewählten Vorschläge ein. Begründe deinen Plan mit zwei Gründen, die sich auf Angaben zu Ombara stützen. Nenne den stärksten Grund für einen anderen Weg und erkläre, warum deine Gründe schwerer wiegen. Gib für jedes Jahr die Mittel je Vorschlag an. Gleiche Jahre kannst du zusammenfassen. Nenne außerdem eine Grenze deines Plans."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abhängigkeit vom Rohkupfer**\n\n- Anteil Rohkupfer: 3.500 / 5.000 = **70 %**\n- Rohkupfer für Westmark: 0,8 · 3.500 = 2.800, und 2.800 / 5.000 = **56 %**\n\nUrsache für den Rückgang ist der **gefallene Preis**, denn die Menge blieb gleich:\n- Jahr 10: 3.500 Mio. / 500.000 t = 7.000 Dollar je Tonne\n- Jahr 11: 2.450 Mio. / 500.000 t = 4.900 Dollar je Tonne\n- Das sind −30 %. Probe: 500.000 · 2.100 = 1.050 Mio. = 3.500 − 2.450.\n\nDie übrigen Exporte blieben bei 1.500 Mio. Dollar.\n\nWirkungskette: Der Kupferpreis fällt → Ombara nimmt weniger Devisen ein (5.000 → 3.950) → es kann weniger importieren (3.400 → 2.850), vor allem weniger Maschinen (1.200 → 700, während die Kabelimporte bei 300 bleiben) → andere Branchen können sich kaum modernisieren oder neu aufbauen → es entstehen keine neuen Exportwaren → Ombara bleibt auf Rohkupfer angewiesen.\n\n**B. Aussage des Ministers**\n\n- **Fehler 1:** Die 400 Dollar sind der Zuwachs beim BIP. Das BNE, also das Einkommen der Inländer, stieg nur um 240 Dollar. Außerdem ist es ein Durchschnitt, nicht jedem geht es um diesen Betrag besser.\n- **Fehler 2:** „Allein dem Weltmarkt“ stimmt nicht. Auch das Vergleichsland ist ohne Öffnung um 120 Dollar gewachsen. Beim BNE beträgt der Vorsprung also nur 240 − 120 = 120 Dollar.\n\nArbeitsplätze in Ombara: Jahr 1: 20.000 + 90.000 = 110.000. Jahr 10: 35.000 + 70.000 = 105.000. Also **−5.000** (+15.000 in Minen, −20.000 in der übrigen Industrie). Im Vergleichsland sind es −2.000.\n\nUrteil: Für mich hat die Öffnung bisher **mehr genützt als geschadet**.\n- Chance: Die Exporte stiegen um 150 % (Vergleichsland 15 %) und das BNE je Einwohner um 30 % (Vergleichsland 15 %). Damit kann mehr in die Entwicklung investiert werden.\n- Risiko: Ombara hängt stark am Kupfer (70 % der Exporte), und in der übrigen Industrie gingen Stellen verloren.\n\nFür mich zählt vor allem das höhere Einkommen. Das Urteil ist aber wackelig, weil der Preissturz im Jahr 11 zeigt, wie schnell der Vorteil schrumpfen kann.\n\n**C. Zölle, Norden, Traktoren**\n\n- **Zoll auf fertige Kabel:** Importkabel werden teurer. Das Kabelwerk findet leichter Käufer im Inland oder kann höhere Preise verlangen. Die Kunden zahlen aber mehr.\n- **Zoll auf Maschinen:** Das Werk muss seine Maschinen im Ausland kaufen. Sie werden teurer, also steigen seine Kosten. Das schwächt den Vorteil aus dem Kabelzoll.\n\n**Vorschlag 1 für den Norden** (Polarisierung): Marel wird Wachstumszentrum. Der Norden soll über Zulieferaufträge und Pendeln profitieren. Die Bedingung einer Verbindung ist **nicht erfüllt**, weil keine ganzjährig befahrbare Straße dorthin führt.\n\n**Vorschlag 3 für den Norden** (Grundbedürfnisse): Wasser, Gesundheit und Schulen lindern die Armut direkt und machen die Menschen leistungsfähiger. Die Bedingung einer verlässlichen Verwaltung ist **erfüllt**. Die zweite Bedingung, dauerhaft Geld, muss der Plan sichern.\n\n**Traktorenwerk:** Die Nachfrage trägt es **nicht**. 1.500 sind nur 7,5 % der nötigen 20.000.\n\n**D. Mein Plan**\n\nVorschlag 1 und 3 verbinden, die Öffnung beibehalten und Vorschlag 2 nicht umsetzen.\n\n| Jahre | Vorschlag 1 | Vorschlag 3 | Vorschlag 2 | nicht genutzt |\n|---|---|---|---|---|\n| 12–14 | 300 Mio. je Jahr | 100 Mio. je Jahr (ein Drittel der Dörfer) | 0 | 0 |\n| 15–17 | 0 | 300 Mio. je Jahr (alle Dörfer) | 0 | 100 Mio. je Jahr |\n\nGründe:\n1. Ombara hängt am Rohkupfer (70 %, Preis −30 %). Ein Kabelwerk verarbeitet das Kupfer selbst weiter, und in Marel gibt es den nötigen sicheren Strom. Ohne Zölle bleiben auch die Maschinen dafür billiger.\n2. Im Norden leben 60 von 100 Einwohnern, die Hälfte der Dörfer hat kein sauberes Wasser, und nur 40 von 100 Kindern beenden die Grundschule. Die Verwaltung dort ist verlässlich.\n\n**Stärkster Grund für einen anderen Weg:** Man könnte sofort alle Dörfer versorgen (300 Mio.), weil die Not im Norden groß ist. So müssen zwei Drittel der Dörfer drei Jahre warten.\n\nMeine Gründe wiegen trotzdem schwerer: Dann blieben nur 100 Mio. übrig, und das Kabelwerk würde nie entstehen, weil Vorschlag 3 jedes Jahr Geld braucht. Vorschlag 1 kostet dagegen nur drei Jahre lang. Der Norden bekommt schon ab Jahr 12 etwas und ab Jahr 15 die volle Versorgung.\n\n**Grenze des Plans:** Der Norden bekommt ohne Straße kaum Jobs aus Marel. Außerdem hängt auch das Kabelwerk am Kupfer, muss ohne Zölle gegen Importe bestehen, und die 300 Mio. für den Norden müssen auch nach Jahr 17 weiter bezahlt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Aus meiner Sicht hast du das Lernziel „Ombara und das Kupfer: Welcher Weg führt weiter?“ erreicht, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 70 % und 56 % stimmen. Du hast den Preisfall von 7.000 auf 4.900 Dollar je Tonne berechnet und eine vollständige Wirkungskette mit den Importdaten gebildet. |\n| **B** | 3 / 3 | Beide Fehler des Ministers sind belegt, der Saldo von −5.000 Stellen stimmt, und dein Urteil wägt Chance und Risiko ab. |\n| **C** | 3 / 3 | Du hast die gegenläufige Wirkung der beiden Zölle erkannt, beide Vorschläge für den Norden an einer Bedingung geprüft und das Traktorenwerk richtig verworfen. |\n| **D** | 3 / 3 | Budget und Drei-Jahres-Bedingung sind eingehalten, mit zwei Gründen, Gegenargument, Abwägung und Grenzen. |\n\n**Feinschliff für das nächste Mal:**\n- **A:** Der gesunkene *Wert* der Maschinenimporte sagt noch nicht, dass weniger Maschinen kamen. Er passt nur zu deiner Kette.\n- **B:** Begründe genauer, *warum* das höhere Einkommen für dich schwerer wiegt als die verlorenen Industriestellen.\n\n**Zum Vergleich mit der Musterlösung:** Ihr Beispielplan für D verteilt das Geld genauso wie deiner. Ebenso gültig wäre, sechs Jahre lang je 300 Millionen in Vorschlag 3 zu stecken, wenn man sauberes Wasser für dringlicher hält. Dann müsste das Kabelwerk warten.\n\nAls Nächstes käme „Folgen der Globalisierung für Arbeit, Verteilung und Steuern beurteilen“. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20edad85-13fa-59ac-8e27-74f75270bab4",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f89b3cd8-e4a5-538c-832a-c38f4ab4089f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f89b3cd8-e4a5-538c-832a-c38f4ab4089f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 25
+   }
+  }
+ ]
+}

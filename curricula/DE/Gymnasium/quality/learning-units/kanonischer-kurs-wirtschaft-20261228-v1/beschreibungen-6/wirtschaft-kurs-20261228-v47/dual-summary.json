@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:6b0cab6449080c6818de9ee1aa99834489704660087e42641f36896a76a71866",
+  "reviewInputFingerprint": "sha256:e456fe7e1e79df9d9e0440150f8dc9c1536fc04178c5355e327f246f3f88726d",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "wirtschaft-kurs-20261228-v47-a",
+      "roundId": "wirtschaft-kurs-20261228-v47-first-pass-a",
+      "independenceGroupId": "wirtschaft-kurs-20261228-v47-independent-a",
+      "runIds": [
+        "wirtschaft-kurs-20261228-v47-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "wirtschaft-kurs-20261228-v47-b",
+      "roundId": "wirtschaft-kurs-20261228-v47-first-pass-b",
+      "independenceGroupId": "wirtschaft-kurs-20261228-v47-independent-b",
+      "runIds": [
+        "wirtschaft-kurs-20261228-v47-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "f7c051f4-ebb0-5d74-81b1-c1cdb562414f",
+      "firstRecordId": "wirtschaft-kurs-20261228-v47-first-pass-a.batch-001-codex-f7c051f4-ebb0-5d74-81b1-c1cdb562414f",
+      "secondRecordId": "wirtschaft-kurs-20261228-v47-first-pass-b.batch-001-codex-f7c051f4-ebb0-5d74-81b1-c1cdb562414f",
+      "firstRunId": "wirtschaft-kurs-20261228-v47-first-pass-a.batch-001-codex",
+      "secondRunId": "wirtschaft-kurs-20261228-v47-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

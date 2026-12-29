@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "805624ac-637f-5ba3-88db-3c0736590ef9",
+ "label": "a-project-of-your-own",
+ "title": "Ein eigenes Projekt",
+ "taskId": "b1ea436f-701a-5983-b2be-8059143fa389",
+ "contentSha256": "sha256:7b093c117e55fb357315e777f0c2efde9e367899c4ffe046aa5e4c4939d11af7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment a-project-of-your-own: 2 learner message(s) before the hand-in",
+  "pause Ein eigenes Projekt: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 171,
+   "firstGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 170
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+     "completed": true,
+     "turn": 172,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 174,
+   "conversation": 33,
+   "stoppedAtGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 175,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fc5b22895a42cad423f61c62b7dd548b76d3be099897b2a1ecfd998bf3d1baf",
+    "rubricRevision": "sha256:5595f64cf31d8dc2e6c3b1188ffc539e4c3fb929af0dfff99b9345f3108d15b9",
+    "fingerprint": "sha256:54aae02bc5e8778250ac29940417b8c8ef6f062dca5a5ee63031a6802ce68523",
+    "passedAt": "2026-12-28T21:58:29.476305Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 173,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fc5b22895a42cad423f61c62b7dd548b76d3be099897b2a1ecfd998bf3d1baf",
+    "rubricRevision": "sha256:5595f64cf31d8dc2e6c3b1188ffc539e4c3fb929af0dfff99b9345f3108d15b9",
+    "fingerprint": "sha256:54aae02bc5e8778250ac29940417b8c8ef6f062dca5a5ee63031a6802ce68523",
+    "passedAt": "2026-12-28T21:58:29.476305Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+   "toTitle": "Abschluss 3: Eine Maschine für die Großküche",
+   "to": {
+    "outside": true
+   },
+   "turn": 177,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 170,
+   "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 173,
+   "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 177,
+   "goalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:56:50.585Z",
+   "endedAt": "2026-12-28T21:57:40.757Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T21:57:41.357Z",
+   "endedAt": "2026-12-28T21:58:53.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "596c02e3-6263-5084-8593-c5f51808326b": "Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen",
+  "b1ea436f-701a-5983-b2be-8059143fa389": "Was bewirkt das Reparaturcafé?",
+  "6a5081a9-9d67-5e06-b621-cc5d7792c1ba": "Abschluss 3: Eine Maschine für die Großküche",
+  "2718a6d2-83c7-59db-84a2-5b32d4d7fef2": "Abschluss 4: Ein Gutschein für Marenland"
+ },
+ "cost": {
+  "coachUsd": 0.4412,
+  "learnerUsd": 0.0799,
+  "totalUsd": 0.5211
+ },
+ "startedAt": "2026-12-28T21:56:50.585Z",
+ "finishedAt": "2026-12-28T21:58:53.495Z",
+ "transcript": [
+  {
+   "index": 170,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen\n\nEs geht darum, ein kleines Projekt zu planen, Material auszuwerten und ehrlich zu sagen, **was die Ergebnisse zeigen und was offen bleibt**.\n\nEin Fall zum Einstieg:\n\n> Nele, Can und Mateo sehen, dass am Schulkiosk kaum jemand Obst kauft. Sie fragen sich: „Ist gesundes Essen zu teuer?“\n\nWie würdest du daraus ein Projekt machen?\n\n1. Welche engere Frage könnte man wirklich untersuchen?\n2. Welches Material bräuchte man, um sie zu beantworten?\n\nEine erste Idee reicht. Wenn dir das neu ist, erkläre ich es dir zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 104
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen\n\nEs geht darum, aus einer neugierigen Frage ein kleines Projekt zu machen und am Ende ehrlich zu sagen, was die Ergebnisse zeigen und was offen bleibt.\n\n**Soll das Jugendzentrum sonntags öffnen?**\n\nSamira, Jannik und Ole wollen etwas über das erfundene Jugendzentrum in ihrem Ort herausfinden. Ihre erste Idee ist die Frage: „Was wollen Jugendliche?“ Später sammeln sie dieses Material:\n\n- **Umfrage:** An einem Mittwoch fragen sie im Jugendzentrum 40 Gäste: „Würdest du auch sonntags kommen?“ 30 von ihnen sagen Ja.\n- **Probe:** An einem Sonntag öffnet das Zentrum zur Probe. Es kommen 12 Gäste. An diesem Tag regnet es stark.\n\n**a)** Erkläre, warum die erste Frage zu weit ist. Formuliere eine engere Frage, zu der das Material passt. Stelle dann für die Umfrage einen Plan mit drei Schritten für 5 Tage auf. Gib zu jedem Schritt an, wer zuständig ist, an welchen Tagen er stattfindet und worauf er wartet.\n\n**b)** Berechne, wie viel Prozent der Befragten Ja sagen. Vergleiche die Zahl der Ja-Antworten mit der Zahl der Gäste am Probesonntag. Erkläre mit der Knappheit von Zeit, warum weniger kommen könnten, als Ja gesagt haben. Nenne einen Punkt, der offen bleibt.\n\n**c)** Jannik schreibt: „¾ aller Jugendlichen im Ort wollen, dass das Zentrum sonntags öffnet.“ Finde den Denkfehler und verbessere den Satz.\n\n**d)** Jetzt rückwärts: Im Bericht soll stehen: „Sonntags kommen im Durchschnitt mehr Gäste als mittwochs.“ Welches Material braucht die Gruppe, um diesen Satz zu prüfen? Was sollte an beiden Tagen gleich sein, wenn die Gruppe den Unterschied mit dem Wochentag erklären möchte? Nenne eine Bedingung.\n\nFang gern mit a) an, du kannst die Teile nacheinander schicken. Wenn du lieber erst eine Erklärung an einem anderen Beispiel möchtest (Obstbecher am Schulkiosk), sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe daran noch nicht gearbeitet und probiere gleich alles.\n\n**a)** „Was wollen Jugendliche?“ ist zu weit, weil nicht klar ist, welche Jugendlichen gemeint sind und worum es geht. Das kann man mit einem kleinen Projekt nicht beantworten.\nEnger: „Wie viele der Gäste, die mittwochs im Jugendzentrum sind, würden auch sonntags kommen?“\n\nPlan für die Umfrage:\n\n| Schritt | Wer | Tage | Wartet auf |\n|---|---|---|---|\n| 1. Frage und Strichliste vorbereiten, Leitung um Erlaubnis fragen | Samira | Tag 1–2 | nichts |\n| 2. Am Mittwoch Gäste befragen | Jannik | Tag 3 | Schritt 1 (Bogen und Erlaubnis) |\n| 3. Auswerten und kurzen Bericht schreiben | Ole | Tag 4–5 | Schritt 2 (Antworten) |\n\nTag 3 muss also ein Mittwoch sein, dann ist Tag 1 ein Montag.\n\n**b)** 30 : 40 = 0,75, also **75 %** Ja.\nAm Probesonntag kamen 12 Gäste, das sind 30 − 12 = 18 weniger als Ja-Antworten (12 : 30 = 40 %).\nZeit ist knapp: Wer am Sonntag bei der Familie ist, lernt oder Sport hat, kann die Zeit nicht gleichzeitig im Zentrum verbringen. Ja sagen kostet nichts, aber hinzugehen heißt, auf etwas anderes zu verzichten.\nOffen bleibt, ob wegen des starken Regens weniger gekommen sind. Außerdem weiß man nicht, ob die 12 überhaupt zu den 30 gehören.\n\n**c)** Der Fehler ist, dass nur 40 Gäste im Zentrum gefragt wurden und nicht alle Jugendlichen im Ort. Wer schon dort ist, mag das Zentrum wahrscheinlich eher. Außerdem heißt „würde kommen“ nicht genau dasselbe wie „will, dass es öffnet“.\nBesser: „30 von 40 Gästen (¾), die wir an einem Mittwoch im Jugendzentrum gefragt haben, sagten, sie würden auch sonntags kommen.“\n\n**d)** Man braucht gezählte Gästezahlen von mehreren Sonntagen und mehreren Mittwochen, damit man für beide den Durchschnitt ausrechnen und vergleichen kann. Die Umfrage reicht dafür nicht, und ein einzelner Sonntag auch nicht.\nGleich sein sollten zum Beispiel die Öffnungsdauer (etwa beide Male 4 Stunden). Sonst könnte der Unterschied auch daran liegen und nicht am Wochentag.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\n- **a)** Deine Frage ist eng genug und passt zur Umfrage. Im Plan ist klar, dass jeder Schritt auf den vorherigen wartet.\n- **b)** 75 % stimmt, ebenso der Vergleich (18 weniger). Die Knappheit der Zeit hast du treffend erklärt: Hingehen heißt, auf etwas anderes zu verzichten. Stark ist auch dein Hinweis, dass die 12 nicht unbedingt zu den 30 gehören.\n- **c)** Du hast den Denkfehler gefunden: Die befragten Gäste stehen nicht für alle Jugendlichen im Ort. Dein verbesserter Satz behauptet nur, was die Umfrage zeigt.\n- **d)** Mehrere Sonntage und Mittwoche für den Durchschnitt sind genau richtig. Neben der Öffnungsdauer wäre hier auch ähnliches Wetter wichtig, denn am Probesonntag hat es stark geregnet.\n\nAls Nächstes käme **„Was bewirkt das Reparaturcafé?“**. Das ist die Abschlussaufgabe dieser Einheit und eine Prüfung: Du bearbeitest sie ohne Hilfen und gibst einmal komplett ab.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Jugendzentrum?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1ea436f-701a-5983-b2be-8059143fa389"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was bewirkt das Reparaturcafé?\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Das Reparaturcafé**\n\nTarek, Lotte und Emil untersuchen das Reparaturcafé in Modellstadt. Dort reparieren Helferinnen und Helfer an einem Samstag im Monat kaputte Dinge. Jeder Gast bringt genau 1 Gegenstand mit. Seit Juni gibt es einen Annahmetisch: Eine Person empfängt dort die Gäste und schreibt auf, was kaputt ist. Vorher haben die Reparierenden das selbst gemacht.\n\n**Liste des Cafés**\n„Repariert“ heißt: Der Gegenstand funktionierte am Ende des Tages wieder.\n\n| | März: gebracht | März: repariert | November: gebracht | November: repariert |\n|---|---|---|---|---|\n| Fahrräder | 10 | 8 | 30 | 24 |\n| Elektrogeräte | 30 | 12 | 10 | 4 |\n| zusammen | 40 | 20 | 40 | 28 |\n\n**Umfrage der Gruppe**\nIm November hat die Gruppe 25 der 40 Gäste im Café gefragt: „Was hätten Sie ohne das Café mit Ihrem Gegenstand gemacht?“\n\n| Antwort | Zahl der Gäste |\n|---|---|\n| weggeworfen | 15 |\n| in eine Werkstatt gebracht | 6 |\n| kaputt behalten | 4 |\n\nDie Gruppe hat nicht aufgeschrieben, ob die Gegenstände der Befragten am Ende repariert waren.\n\n### Aufgaben\n\n**A.** Die Gruppe will danach ein zweites Projekt machen. Ihre erste Idee ist die Frage: „Ist Reparieren besser als Neukaufen?“ Dafür hat sie 10 Schultage Zeit. Grenze diese Frage so ein, dass die drei sie in dieser Zeit untersuchen können. Stelle dann einen Plan mit vier Schritten auf. Gib zu jedem Schritt an, was getan wird, wer zuständig ist und an welchen Tagen. Begründe, warum das geplante Material zu deiner Frage passt. Nenne außerdem einen Schritt, der auf einen anderen warten muss, und sage, warum.\n\n**B.** Lotte sagt: „Im November wurde ein größerer Anteil der Dinge repariert als im März. Der Grund dafür ist der Annahmetisch.“ Berechne für jeden der beiden Monate, wie viel Prozent aller gebrachten Dinge repariert wurden. Beurteile dann, ob die Liste Lottes zweiten Satz stützt. Nutze dafür auch die Zeilen für Fahrräder und Elektrogeräte.\n\n**C.** Emil möchte in den Bericht schreiben: „Mit dem Annahmetisch wenden die Reparierenden im Durchschnitt weniger eigene Arbeitszeit je Fahrrad auf. Gemeint ist ihre Zeit für Annahme, Notizen und Reparatur zusammen.“ Dafür hat die Gruppe noch kein Material. Erkläre in zwei Schritten mit deinem Wissen über Arbeitsteilung, warum Emils Vermutung stimmen könnte. Schließe dann von der Vermutung auf das Material: Welche Zeiten muss die Gruppe je Fahrrad erfassen? Welche beiden Durchschnittswerte muss sie vergleichen? Nenne außerdem eine Bedingung, die in beiden Fällen gleich sein muss.\n\n**D.** Die Gruppe fragt: „Hat das Reparaturcafé im November Dinge vor dem Müll bewahrt?“ Berechne, wie viel Prozent der Befragten ihren Gegenstand weggeworfen hätten. Schreibe dann die Antwort für den Bericht. Sage darin, welche Antwort Liste und Umfrage zusammen zulassen. Nenne auch zwei Punkte, die offen bleiben, und begründe jeden mit dem Material."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast noch nichts abgegeben, deshalb wird die Prüfung nicht bewertet. Dein gespeicherter Erfolg beim Projekt-Lernziel bleibt erhalten.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was bewirkt das Reparaturcafé?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile A bis D selbstständig und gib sie **zusammen in einem Mal** ab. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n## Das Reparaturcafé\n\nTarek, Lotte und Emil untersuchen das Reparaturcafé in Modellstadt. Dort reparieren Helferinnen und Helfer an einem Samstag im Monat kaputte Dinge. Jeder Gast bringt genau 1 Gegenstand mit. Seit Juni gibt es einen Annahmetisch: Eine Person empfängt dort die Gäste und schreibt auf, was kaputt ist. Vorher haben die Reparierenden das selbst gemacht.\n\n### Liste des Cafés\n\n„Repariert“ heißt: Der Gegenstand funktionierte am Ende des Tages wieder.\n\n| | März: gebracht | März: repariert | November: gebracht | November: repariert |\n|---|---|---|---|---|\n| Fahrräder | 10 | 8 | 30 | 24 |\n| Elektrogeräte | 30 | 12 | 10 | 4 |\n| zusammen | 40 | 20 | 40 | 28 |\n\n### Umfrage der Gruppe\n\nIm November hat die Gruppe 25 der 40 Gäste im Café gefragt: „Was hätten Sie ohne das Café mit Ihrem Gegenstand gemacht?“\n\n| Antwort | Zahl der Gäste |\n|---|---|\n| weggeworfen | 15 |\n| in eine Werkstatt gebracht | 6 |\n| kaputt behalten | 4 |\n\nDie Gruppe hat nicht aufgeschrieben, ob die Gegenstände der Befragten am Ende repariert waren.\n\n---\n\n## Aufgaben\n\n**A.** Die Gruppe will danach ein zweites Projekt machen. Ihre erste Idee ist die Frage: „Ist Reparieren besser als Neukaufen?“ Dafür hat sie 10 Schultage Zeit. Grenze diese Frage so ein, dass die drei sie in dieser Zeit untersuchen können. Stelle dann einen Plan mit vier Schritten auf. Gib zu jedem Schritt an, was getan wird, wer zuständig ist und an welchen Tagen. Begründe, warum das geplante Material zu deiner Frage passt. Nenne außerdem einen Schritt, der auf einen anderen warten muss, und sage, warum.\n\n**B.** Lotte sagt: „Im November wurde ein größerer Anteil der Dinge repariert als im März. Der Grund dafür ist der Annahmetisch.“ Berechne für jeden der beiden Monate, wie viel Prozent aller gebrachten Dinge repariert wurden. Beurteile dann, ob die Liste Lottes zweiten Satz stützt. Nutze dafür auch die Zeilen für Fahrräder und Elektrogeräte.\n\n**C.** Emil möchte in den Bericht schreiben: „Mit dem Annahmetisch wenden die Reparierenden im Durchschnitt weniger eigene Arbeitszeit je Fahrrad auf. Gemeint ist ihre Zeit für Annahme, Notizen und Reparatur zusammen.“ Dafür hat die Gruppe noch kein Material. Erkläre in zwei Schritten mit deinem Wissen über Arbeitsteilung, warum Emils Vermutung stimmen könnte. Schließe dann von der Vermutung auf das Material: Welche Zeiten muss die Gruppe je Fahrrad erfassen? Welche beiden Durchschnittswerte muss sie vergleichen? Nenne außerdem eine Bedingung, die in beiden Fällen gleich sein muss.\n\n**D.** Die Gruppe fragt: „Hat das Reparaturcafé im November Dinge vor dem Müll bewahrt?“ Berechne, wie viel Prozent der Befragten ihren Gegenstand weggeworfen hätten. Schreibe dann die Antwort für den Bericht. Sage darin, welche Antwort Liste und Umfrage zusammen zulassen. Nenne auch zwei Punkte, die offen bleiben, und begründe jeden mit dem Material."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nEingegrenzte Frage: *„Was kosten bei den drei häufigsten Fahrradschäden im Reparaturcafé die Ersatzteile, verglichen mit dem Preis eines ähnlichen neuen Fahrrads?“*\n\n„Besser“ kann vieles heißen (Geld, Umwelt, Haltbarkeit). Deshalb schauen wir nur auf das Geld der Gäste und nur auf Fahrräder.\n\n| Schritt | Was | Wer | Tage |\n|---|---|---|---|\n| 1 | Notizen vom Annahmetisch seit Juni auswerten: Schäden bei Fahrrädern zählen und die drei häufigsten bestimmen | Tarek | 1–3 |\n| 2 | Helfer fragen, welche Ersatzteile man für diese drei Schäden braucht und was sie kosten | Lotte | 4–6 |\n| 3 | In Fahrradläden Preise für ähnliche neue Fahrräder erfragen (gleiche Art und Größe) | Emil | 1–6 |\n| 4 | Preise vergleichen, Bericht schreiben, Grenzen nennen | alle drei | 7–10 |\n\nDas Material passt, weil die Notizen zeigen, was wirklich oft kaputt ist, und die beiden Preisangaben genau das sind, was die Frage vergleicht. Die Arbeitszeit der Helfer und die Haltbarkeit sind nicht dabei, das müsste im Bericht stehen.\n\nSchritt 2 muss auf Schritt 1 warten, weil Lotte erst nach den Schäden fragen kann, wenn Tarek die drei häufigsten kennt.\n\n**Teil B**\n\n- März: 20 : 40 = 0,5 = **50 %**\n- November: 28 : 40 = 0,7 = **70 %**\n\nNach Art getrennt:\n\n- Fahrräder: März 8 : 10 = 80 %, November 24 : 30 = 80 %\n- Elektrogeräte: März 12 : 30 = 40 %, November 4 : 10 = 40 %\n\nDie Liste stützt Lottes zweiten Satz **nicht**. In beiden Gruppen ist der Anteil gleich geblieben. Der Gesamtanteil ist nur gestiegen, weil im November viel mehr Fahrräder kamen (30 statt 10) und die öfter repariert werden als Elektrogeräte. Ob der Tisch sonst etwas bewirkt, z. B. bei der Zeit, sieht man an der Liste nicht.\n\n**Teil C**\n\n1. Durch den Annahmetisch wird die Arbeit geteilt: Eine Person nimmt an und notiert, die Reparierenden müssen das nicht mehr selbst machen.\n2. Sie können sich aufs Reparieren konzentrieren und werden seltener unterbrochen. Wenn die Notiz gut ist, finden sie auch den Fehler schneller. So könnte ihre Zeit je Fahrrad sinken. Es kann aber auch sein, dass sie beim Gast noch mal nachfragen müssen.\n\nErfassen: für jedes Fahrrad die Zeit, die die **Reparierenden** für Annahme, Notizen (auch Lesen und Nachfragen) und Reparatur brauchen. Die Zeit der Person am Tisch zählt nicht mit, weil es in der Vermutung nur um die Reparierenden geht.\n\nVergleichen: die durchschnittliche Zeit je Fahrrad **ohne** Annahmetisch und **mit** Annahmetisch. Dafür müsste man z. B. an einem Termin den Tisch weglassen, weil es von früher noch keine Zeiten gibt.\n\nGleiche Bedingung: Es müssen die gleichen Arten von Schäden sein (z. B. nur platte Reifen mit platten Reifen vergleichen).\n\n**Teil D**\n\n15 : 25 = 0,6 = **60 %** der Befragten hätten ihren Gegenstand weggeworfen.\n\nAntwort für den Bericht: **Ja, das Café hat im November wahrscheinlich Dinge vor dem Müll bewahrt, nach Liste und Umfrage mindestens 3.** Denn von 40 Dingen wurden 28 repariert, also 12 nicht. 15 Befragte hätten ihr Ding weggeworfen. Selbst wenn alle 12 nicht reparierten zu diesen 15 gehören, bleiben 15 − 12 = 3, die repariert wurden und sonst im Müll gelandet wären. Das gilt, wenn die Antworten stimmen.\n\nOffen bleibt:\n\n1. **Wie viele es genau sind.** Die Gruppe hat nicht aufgeschrieben, ob die Dinge der Befragten repariert wurden. Man darf also nicht einfach 60 % von 28 rechnen.\n2. **Wie es bei allen Gästen ist.** Es wurden nur 25 von 40 gefragt. Die anderen 15 hätten vielleicht anders geantwortet, und wir wissen nicht, wie die 25 ausgewählt wurden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Bewertung beherrschst du „Was bewirkt das Reparaturcafé?“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Deine Frage ist eng und überprüfbar, das Material beantwortet genau sie. Alle vier Schritte haben Zuständige und Tage, und die Abhängigkeit von Schritt 2 ist begründet. |\n| **B** | 3 / 3 | 50 % und 70 % stimmen. Du hast beide Arten getrennt verglichen (80 % und 40 %, jeweils unverändert) und den Anstieg mit der anderen Mischung erklärt. |\n| **C** | 3 / 3 | Du erklärst die Arbeitsteilung, erfasst die richtigen Zeiten, vergleichst mit und ohne Tisch und nennst eine passende Bedingung. Gut ist auch dein Einwand, dass Nachfragen Zeit kosten können. |\n| **D** | 3 / 3 | 60 % stimmt. Die Überschneidung „mindestens 15 − 12 = 3“ ist sauber begründet, und beide offenen Punkte stützen sich auf das Material. |\n\n**Ein Feinschliff zu D:** Dein „Ja, wahrscheinlich“ mit dem Vorbehalt zu den Antworten ist vertretbar. Vorsichtiger wäre: „Die Angaben sprechen dafür, dass das Café manche Dinge vor dem Müll bewahrt haben könnte.“ Die Befragten sagen nur, was sie getan *hätten*. Außerdem zeigt die Liste nur, dass die Dinge am Abend funktionierten, nicht, was danach mit ihnen geschah. Das wäre ein weiterer starker offener Punkt.\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie vergleicht Displayreparaturen bei drei Handymodellen mit dem Neupreis und lässt zwei Tage Puffer. Dein Fahrradweg zählt genauso. Du vergleichst allerdings nur Ersatzteile mit einem ganzen Neurad. Dass die Arbeit fehlt, hast du selbst als Grenze genannt.\n- **B bis D:** Die Ergebnisse und Begründungen entsprechen im Kern deinen.\n\nAls Nächstes steht **„Abschluss 3: Eine Maschine für die Großküche“** an. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zum Reparaturcafé klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "expectedStateVersion": 106,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1ea436f-701a-5983-b2be-8059143fa389",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6a5081a9-9d67-5e06-b621-cc5d7792c1ba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Hinweis zu D. Stimmt, die Liste sagt nur, dass die Sachen am Abend funktioniert haben, nicht, was danach mit ihnen passiert ist.\n\nIch habe zum Reparaturcafé keine Fragen mehr und möchte gern mit „Abschluss 3: Eine Maschine für die Großküche“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abschluss 3: Eine Maschine für die Großküche\n\nAuch hier gilt: Bearbeite alle vier Teilaufgaben selbstständig und gib sie **zusammen in einem Mal** ab. Hinweise und Rückmeldung gibt es erst danach.\n\n---\n\n**Abschlussarbeit Wirtschaft nach Klasse 10, Aufgabe 3 von 4.** Alle vier Aufgaben gehören zur Arbeit. Dafür sind zusammen 180 Minuten vorgesehen, für diese Aufgabe also ungefähr 45 Minuten. Sie hat **15 Punkte**. Hilfsmittel: ein Taschenrechner. Alle Angaben stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nDie erfundene Großküche Löffelglück kocht Mittagessen für Schulen. Dort arbeiten 40 Beschäftigte, jede Person 6 Stunden am Tag. Bald füllt eine Maschine viele Essensschalen. Zugleich verhandelt die Gewerkschaft über einen neuen Tarifvertrag. Was ist wichtiger: mehr Lohn oder sichere Stellen?\n\n### Material 1: Arbeitsstunden aller Beschäftigten pro Tag\n\n| Tätigkeit | ohne Maschine | mit Maschine |\n|---|---|---|\n| Schalen füllen | 100 | 40 |\n| kochen | 120 | 120 |\n| Essen bei Allergien zubereiten | 20 | 32 |\n| Maschine betreuen | 0 | 24 |\n\nDie Leitung sagt: „Die Maschine spart täglich 60 Stunden. Eine Stelle hat 6 Stunden am Tag. Also fallen 10 Stellen weg.“\n\n### Material 2: Streit um Daten und Lohn\n\nDie Maschine soll aufzeichnen, wie viele Schalen jede Person je Stunde schafft. So will die Leitung die Leistung der Beschäftigten vergleichen. Sie sagt: „Wir bezahlen die Maschine, also entscheiden wir das allein.“ Kein Gesetz und kein Tarifvertrag regelt diese Aufzeichnung. Löffelglück hat einen Betriebsrat. Er wurde bisher nicht gefragt.\n\n**Auszug aus § 87 Betriebsverfassungsgesetz:** „Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen: […] Einführung und Anwendung von technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen“.\n\nHeute verdienen alle 16 Euro je Stunde und arbeiten 30 Stunden in der Woche. Viele klagen über gestiegene Mieten. Für die nächsten 2 Jahre liegen zwei Angebote vor:\n\n- **Angebot A:** 17 Euro je Stunde. Stellen dürfen wegfallen. Wer bleibt, behält seine Stundenzahl.\n- **Angebot B:** 16,40 Euro je Stunde. Alle behalten Stelle und Stundenzahl. Die Küche bezahlt Weiterbildung.\n\n---\n\n## Teilaufgaben\n\n**1** Beschreibe mit den Zahlen aus Material 1, wie sich die Arbeitszeit bei jeder Tätigkeit ändert. Nenne dann den Zweig der Sozialversicherung, der den Verlust einer Stelle absichert, und beschreibe das Solidarprinzip. **(4 Punkte)**\n\n**2** Prüfe mit einer Rechnung, ob die Aussage der Leitung in Material 1 stimmt. Erkläre dein Ergebnis damit, wie Technik auf die Tätigkeiten in einem Betrieb wirkt. **(3 Punkte)**\n\n**3** Erkläre mit Material 2, ob die Leitung allein entscheiden darf, dass die Maschine die Leistung aufzeichnet. Gehe dabei auf ihre Begründung ein. Vergleiche außerdem ein Interesse der Leitung mit einem Interesse der Beschäftigten in diesem Streit. **(3 Punkte)**\n\n**4** Nimm Stellung: Welches Angebot soll die Gewerkschaft annehmen? Führe für jedes Angebot einen Grund aus. Nenne deinen Maßstab, wäge ab und entscheide dich. Nimm an, dass bei Angebot A so viele Stellen wegfallen, wie du in Teilaufgabe 2 berechnet hast, und nenne diese Zahl beim Abwägen. Hast du dort kein Ergebnis, nimm 3 Stellen. Dieser Ersatzwert ist nicht das richtige Ergebnis. **(5 Punkte)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2718a6d2-83c7-59db-84a2-5b32d4d7fef2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6a5081a9-9d67-5e06-b621-cc5d7792c1ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.4
+   }
+  }
+ ]
+}

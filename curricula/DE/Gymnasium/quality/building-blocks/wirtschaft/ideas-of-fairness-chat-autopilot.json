@@ -1,0 +1,742 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "4ea0b7ac-ac50-5682-a124-f65763d2157e",
+ "label": "ideas-of-fairness",
+ "title": "Vorstellungen von Gerechtigkeit",
+ "taskId": "c688081a-c466-5b43-9d42-7da779796eda",
+ "contentSha256": "sha256:9dc4c859afc7d1abec6c64db8e5379e8c4efef1484ad677002d0dac70068fbb7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 160,
+   "firstGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+   "chosenBy": "backend",
+   "startedInTurn": 159
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+     "completed": true,
+     "turn": 162,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+     "completed": true,
+     "turn": 166,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 163,
+   "conversation": 29,
+   "stoppedAtGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 164,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c688081a-c466-5b43-9d42-7da779796eda",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:33d2e0213eb41342ac3447f3acbe3500ae757f280caefc357e938aeac7292b81",
+    "rubricRevision": "sha256:c4971edd2150e7b02d1b7c829498a428ea4992c135aba317c644ad4452e15070",
+    "fingerprint": "sha256:c0857796b58a9469ea5adfb9be955d9d03dc6670aa9cb4948d0e1b13c4c0bcd7",
+    "passedAt": "2026-12-28T22:34:30.270452Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 167,
+   "taskCoverage": 0.978,
+   "handedInTurn": 168,
+   "evaluatedInTurn": 168,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 168,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 168,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:33d2e0213eb41342ac3447f3acbe3500ae757f280caefc357e938aeac7292b81",
+    "rubricRevision": "sha256:c4971edd2150e7b02d1b7c829498a428ea4992c135aba317c644ad4452e15070",
+    "fingerprint": "sha256:c0857796b58a9469ea5adfb9be955d9d03dc6670aa9cb4948d0e1b13c4c0bcd7",
+    "passedAt": "2026-12-28T22:34:30.270452Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+   "toTitle": "Umlage und Kapitaldeckung vergleichen",
+   "to": {
+    "block": "pensions-and-health-insurance-under-pressure",
+    "unitId": "5963b1f9-38ab-5d04-be6d-4946c6660eb9"
+   },
+   "turn": 168,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 159,
+   "goalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 162,
+   "goalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 166,
+   "goalId": "c688081a-c466-5b43-9d42-7da779796eda",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:32:20.524Z",
+   "endedAt": "2026-12-28T22:33:00.267Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:33:00.869Z",
+   "endedAt": "2026-12-28T22:34:37.989Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "577f0e2d-643a-5a0c-833b-301622a6cb00": "Vorstellungen sozialer Gerechtigkeit anwenden",
+  "d17ff931-085d-56be-932d-3839b5b88ba8": "Effizienz und Gerechtigkeit in der Sozialpolitik abwägen",
+  "c688081a-c466-5b43-9d42-7da779796eda": "Kitaplätze und Pflege: Modellstadt muss entscheiden",
+  "c7341b02-3da3-50f8-a750-5d10ed7c9958": "Umlage und Kapitaldeckung vergleichen",
+  "a3d25c4f-76b8-53af-b09e-9977f25a088e": "Studienbeginn und Einkommen in Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.4663,
+  "learnerUsd": 0.1196,
+  "totalUsd": 0.5859
+ },
+ "startedAt": "2026-12-28T22:32:20.524Z",
+ "finishedAt": "2026-12-28T22:34:37.989Z",
+ "transcript": [
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Studienbeginn und Einkommen**\n\n- Eltern studiert: (240 + 40) : (300 + 100) = 280 : 400 = **70 %**\n- Eltern nicht studiert: (120 + 60) : (200 + 400) = 180 : 600 = **30 %**\n- Einkommen: 4 500 : 3 600 = 1,25, also **25 % mehr** mit Studium\n  (Probe: (400 · 4 600 + 100 · 4 100) : 500 = 4 500 und (100 · 4 000 + 400 · 3 500) : 500 = 3 600)\n\nBefunde:\n- Junge Menschen mit mindestens einem studierten Elternteil begannen häufiger ein Studium als die anderen (70 % gegenüber 30 %).\n- Die befragten 35-Jährigen mit Studium hatten im Durchschnitt ein um 25 % höheres Bruttoeinkommen als die mit Berufsausbildung.\n\nWie viel die beiden Herkunftsgruppen später verdienen, **lässt sich nicht angeben**. Material 2 befragt andere Menschen und enthält nichts über die Bildung der Eltern. Material 1 enthält nichts über das Einkommen. Man müsste annehmen, dass die Einkommen je Abschluss auch für jede Herkunftsgruppe gelten, und das ist nicht belegt. Außerdem ist ein Studienbeginn noch kein Abschluss.\n\n**B. Gute Noten**\n\n- Eltern studiert: 240 : 300 = **80 %**\n- Eltern nicht studiert: 120 : 200 = **60 %**\n- Abstand: 20 Prozentpunkte\n\nMögliche Ursachen:\n1. **Geld:** Eltern mit Studium haben eher ein höheres Einkommen → sie können Miete und Lebenshaltung eher mitbezahlen → das Kind hat weniger Sorge vor den Kosten und dem späten eigenen Verdienst → es beginnt eher ein Studium.\n2. **Wissen und Vorbild:** Die Eltern haben selbst studiert → sie kennen Studiengänge, Bewerbung und Finanzierung und halten ein Studium für normal → das Kind traut es sich eher zu und ist besser informiert → es beginnt eher ein Studium.\n\nHilfe beim Lernen, die zu besseren Noten führt, erklärt diesen Unterschied nicht, weil hier nur junge Menschen mit guten Noten verglichen werden und jede einzelne Note in beiden Gruppen gleich häufig vorkommt. Bei gleichen Noten kann der Abstand also nicht an besseren Noten liegen. Für den Unterschied über alle (70 % zu 30 %) kann die Lernhilfe aber eine Rolle spielen.\n\n**C. „Der ganze Abstand kommt vom Studium“**\n\n- Abstand insgesamt: 4 500 − 3 600 = 900 €\n- Bei guten Noten: 4 600 − 4 000 = 600 €\n- Bei anderen Noten: 4 100 − 3 500 = 600 €\n\nDie Behauptung ist **so nicht haltbar**. Bei gleichen Noten beträgt der Abstand nur 600 € statt 900 €. Die übrigen 300 € entstehen dadurch, dass die Gruppen verschieden zusammengesetzt sind: Mit Studium haben 400 von 500 gute Noten (80 %), mit Ausbildung nur 100 von 500 (20 %). Und gute Noten gehen in beiden Abschlussgruppen mit 500 € mehr Einkommen einher.\n\nAuch die 600 € sind **nicht sicher vom Studium verursacht**, weil sich die Menschen nicht zufällig für Studium oder Ausbildung entschieden haben. Ein weiteres Merkmal wäre die Ausdauer oder der Ehrgeiz: Wer ehrgeiziger ist, studiert vielleicht eher und setzt sich auch im Beruf eher für höher bezahlte Stellen ein, würde also eventuell auch ohne Studium mehr verdienen.\n\n**D. Startklar**\n\n- Erstes Jahr: 140 : 200 = 70 %, 200 : 800 = 25 %, Abstand **45 Prozentpunkte**\n- Zweites Jahr: 140 : 200 = 70 %, 120 : 200 = 60 %, Abstand **10 Prozentpunkte**\n\nIm ersten Jahr haben die Leute selbst entschieden, ob sie sich anmelden. Wer sich zur Studienberatung anmeldet, interessiert sich wahrscheinlich schon vorher mehr für ein Studium, hat vielleicht auch bessere Noten oder mehr Unterstützung. Die 45 Punkte enthalten deshalb vermutlich die Wirkung des Programms **und** diese Unterschiede. Dazu passt, dass im zweiten Jahr die Angemeldeten ohne Platz auch ohne Programm zu 60 % ein Studium begannen.\n\nDie **10 Prozentpunkte** schätzen die Wirkung besser. Beide Gruppen hatten sich angemeldet, und nur das Los entschied über die Teilnahme. Interesse, Noten und Unterstützung sollten sich deshalb im Schnitt gleich verteilen. Das gilt für die Angemeldeten, nicht unbedingt für alle, deren Eltern nicht studiert haben. Bei 200 Personen je Gruppe kann auch etwas Zufall im Ergebnis stecken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**Nach meiner Bewertung beherrschst du „Studienbeginn und Einkommen in Modellland“, und das ist gespeichert.**\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 70 %, 30 % und 25 % stimmen. Beide Befunde kommen ohne Ursachenbehauptung aus, und du begründest, warum sich kein Einkommen je Herkunftsgruppe angeben lässt. |\n| **B** | 3 / 3 | 80 % und 60 % stimmen. Geld und Wissen wirken auch bei gleichen Noten, beide Wege sind schrittweise erklärt. Du hast auch begründet, warum die Lernhilfe hier ausscheidet. |\n| **C** | 3 / 3 | Du vergleichst bei gleichen Noten (600 € statt 900 €), erklärst die Differenz mit der Notenverteilung und hältst auch die 600 € nicht für gesichert. Ehrgeiz ist ein passendes weiteres Merkmal. |\n| **D** | 3 / 3 | 45 und 10 Prozentpunkte stimmen. Du erklärst die Selbstauswahl im ersten Jahr und die Stärke des Losverfahrens und nennst auch die Grenzen des Ergebnisses. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Sie kommt im Kern zu denselben Ergebnissen.\n- Als weiteres Merkmal in C nennt sie den Ort des Aufwachsens: Wer in einer Großstadt lebt, erreicht eine Hochschule leichter und findet dort auch ohne Studium eher gut bezahlte Stellen. Dein Beispiel ist genauso gültig.\n- Die 300 € aus C kannst du auch direkt nachrechnen: Der Anteil mit guten Noten unterscheidet sich um 60 Prozentpunkte (80 % gegenüber 20 %), und gute Noten gehen mit 500 € mehr einher. 0,6 · 500 € = 300 €.\n\nAls nächstes Thema steht **„Vorstellungen sozialer Gerechtigkeit anwenden“** an. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "expectedStateVersion": 73,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Vorstellungen sozialer Gerechtigkeit anwenden**\n\nDie Frage dahinter: Warum können zwei Menschen dieselben Tatsachen kennen und trotzdem uneinig sein, was gerecht ist?\n\n**Ein Fall**\n\nMira, Jonas und Elif haben in den Ferien eine Fahrradwerkstatt betrieben. Es bleiben **1 200 € Gewinn**.\n\n| | Mira | Jonas | Elif |\n|---|---|---|---|\n| Arbeitsstunden | 60 | 40 | 20 |\n| Braucht dringend | nichts Besonderes | 300 € für eine Brille | 900 € für ein Hörgerät |\n| Reparaturkurs vorher | ja (gab es nur an ihrer Schule) | nein | nein |\n\nDer nächste Kurs steht allen offen, kostet aber 600 € pro Person. Jonas und Elif haben dafür kein eigenes Geld.\n\n**Vier Maßstäbe**\n- **Leistungsgerechtigkeit:** Wer mehr beiträgt, bekommt mehr.\n- **Bedarfsgerechtigkeit:** Wem etwas Wichtiges fehlt, der bekommt mehr.\n- **Gleichheitsgerechtigkeit:** Alle zählen gleich viel und bekommen gleich viel.\n- **Chancengerechtigkeit:** Alle sollen unter fairen Bedingungen starten. Danach dürfen die Ergebnisse verschieden sein.\n\n**Dein erster Versuch:** Wie würdest du die 1 200 € nach **Leistung** und wie nach **Bedarf** aufteilen? Und woran liegt es, dass dabei Verschiedenes herauskommt?\n\nEin grober Gedanke reicht. Wenn dir die Begriffe neu sind, sag einfach „Erklär mal“, dann rechne ich dir ein Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7341b02-3da3-50f8-a750-5d10ed7c9958"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach **Leistung** würde ich nach Arbeitsstunden teilen. Zusammen sind es 120 Stunden, also 10 € pro Stunde:\nMira 600 €, Jonas 400 €, Elif 200 € (zusammen 1 200 €, passt).\n\nNach **Bedarf** bekäme Elif 900 € für das Hörgerät und Jonas 300 € für die Brille. Mira bekäme 0 €, weil damit schon alles aufgebraucht ist (900 + 300 = 1 200).\n\nEs kommt Verschiedenes heraus, weil beide Maßstäbe auf etwas anderes schauen: Leistung darauf, was jemand beigetragen hat, Bedarf darauf, was jemandem fehlt. Die Tatsachen sind dieselben, man ist sich nur uneinig, welche davon zählen sollen. Allerdings finde ich es schon hart, dass Mira trotz der meisten Arbeit leer ausgeht.",
+   "coach": [
+    "Das stimmt alles: Beide Aufteilungen sind richtig gerechnet, und du hast den Kern erfasst. Die Maßstäbe schauen auf verschiedene Merkmale, und welches zählen soll, ist eine Wertfrage, die sich nicht ausrechnen lässt.\n\nDein Unbehagen wegen Mira ist berechtigt. Reine Bedarfsgerechtigkeit berücksichtigt ihre Arbeit gar nicht. Genau aus der Sicht eines anderen Maßstabs wirkt das Ergebnis deshalb hart. In der Praxis werden die Maßstäbe oft gemischt, aber wie stark jeder zählt, bleibt umstritten.\n\nJetzt kommen Gleichheit und Chancen dazu, an einem neuen Fall.\n\n**Wer bekommt die freie Wohnung?**\n\nEine Wohnungsgenossenschaft vermietet Wohnungen an ihre Mitglieder. Ihr gehören mehrere Häuser. Eine Wohnung ist frei. Drei Mitglieder bewerben sich:\n\n- **Nadja** hat 200 Stunden an den Häusern mitgearbeitet. Ihre jetzige Wohnung ist trocken und groß genug.\n- **Paul** hat 40 Stunden mitgearbeitet. Er wohnt mit zwei Kindern in einem Zimmer mit Schimmel.\n- **Samira** hat noch nicht mitgearbeitet. Sie hat eine Ausbildungsstelle in der Stadt. Ohne Wohnung am Ort kann sie die Stelle nicht antreten, weil der Weg zu weit ist.\n\n**a)** Wer bekommt die Wohnung nach Leistung, wer nach Bedarf und wer nach Chancen? Nenne jeweils die Angabe, die entscheidet. Beschreibe dann, wie man nach dem Grundsatz der Gleichheit vorgehen könnte.\n\n**b)** Der Vorstand gibt Samira den Vorrang. Ein Mitglied widerspricht: „Dann hat Nadjas Einsatz gar nicht gezählt.“ Auf welchen Grundsatz stützt sich der Widerspruch? Welche Angabe im Fall müsste anders sein, damit auch dieser Grundsatz für Samira spricht?\n\n**c)** Künftig soll gelten: „Bewerben kann sich nur, wer montags um 10 Uhr persönlich ins Büro kommt.“ Der Vorstand sagt: „Die Regel ist für alle gleich, also benachteiligt sie niemanden.“ Finde den Denkfehler und schlage eine bessere Regel vor."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Leistung:** Nadja, weil sie mit 200 Stunden am meisten mitgearbeitet hat (Paul 40, Samira 0).\n- **Bedarf:** Paul, weil er mit zwei Kindern in einem Zimmer mit Schimmel wohnt. Das ist eng und ungesund.\n- **Chancen:** Samira, weil sie ohne Wohnung am Ort ihre Ausbildung nicht antreten kann. Die Wohnung entscheidet also darüber, welche Möglichkeiten sie später hat.\n- **Gleichheit:** Alle drei zählen gleich viel. Eine Wohnung kann man nicht durch drei teilen, also könnte man losen. Dann hat jede Person die gleiche Chance von 1/3.\n\n**b)** Der Widerspruch stützt sich auf die **Leistungsgerechtigkeit**: Wer mehr beigetragen hat, soll mehr bekommen.\nDamit auch Leistung für Samira spricht, müsste sie am meisten mitgearbeitet haben, also mehr als Nadjas 200 Stunden, zum Beispiel 250. Nur „auch ein bisschen mitgearbeitet“ würde nicht reichen.\n\n**c)** Der Denkfehler: Gleich für alle heißt nicht, dass alle die Regel gleich gut erfüllen können. Wer montags um 10 Uhr arbeitet, in der Ausbildung ist, Kinder betreuen muss oder weit weg wohnt (wie Samira), kann schlechter oder gar nicht kommen. Die Regel benachteiligt also manche, obwohl sie für alle gleich formuliert ist.\nBesser wäre: Man kann sich innerhalb von zwei Wochen persönlich, per Post oder per E-Mail bewerben, und alle Wege zählen gleich.",
+   "coach": [
+    "**Alles richtig.** Meiner Einschätzung nach beherrschst du das Lernziel **„Vorstellungen sozialer Gerechtigkeit anwenden“**, und das ist jetzt gespeichert.\n\n- **a)** Du hast jedem Grundsatz die passende Angabe zugeordnet. Das Losen ist eine gute Lösung für ein Gut, das man nicht teilen kann.\n- **b)** Du hast die Leistungsgerechtigkeit erkannt und die entscheidende Bedingung genannt: Samira müsste *mehr* als Nadja mitgearbeitet haben, bloßes Mitarbeiten reicht nicht.\n- **c)** Du hast gleichen Wortlaut und gleiche Wirkung sauber unterschieden. Dein Vorschlag mit mehreren Bewerbungswegen und einer Frist von zwei Wochen beseitigt genau diese Hürde.\n\nAls Nächstes käme **„Effizienz und Gerechtigkeit in der Sozialpolitik abwägen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Gerechtigkeit bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zur sozialen Gerechtigkeit ist gespeichert.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Effizienz und Gerechtigkeit in der Sozialpolitik abwägen**\n\nEs geht darum, ob eine sozialpolitische Regel gleichzeitig gerecht *und* wirtschaftlich sinnvoll sein kann, oder ob das eine auf Kosten des anderen geht.\n\n**Ein Fall aus dem Modellland:** Tarek arbeitet Teilzeit in einer Bäckerei und bekommt 300 € Mietzuschuss im Monat. Er könnte 16 Stunden mehr arbeiten und damit 200 € mehr verdienen. Für jeden zusätzlich verdienten Euro sinkt sein Zuschuss aber um 80 Cent.\n\n**Deine erste Einschätzung:** Was bleibt Tarek von den 200 € übrig, und was spricht trotz der Folgen für seinen Arbeitsanreiz **für** eine solche Kürzung?\n\nEine grobe Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7341b02-3da3-50f8-a750-5d10ed7c9958"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von den 200 € bleiben Tarek nur 40 €, weil 80 % vom Zuschuss abgezogen werden (200 € · 0,8 = 160 €, also 200 € − 160 € = 40 €). Dafür spricht, dass der Zuschuss so gezielt bei denen ankommt, die ihn am meisten brauchen, und der Staat weniger Geld ausgibt, das sonst über Steuern finanziert werden müsste.",
+   "coach": [
+    "**Richtig gerechnet und gut begründet.** Du nennst den Bedarf (gezielte Hilfe) und die Kosten für die Steuerzahler.\n\nDie Kehrseite: Tarek bekommt für 16 zusätzliche Stunden nur 40 €, also 2,50 € je Stunde. Das schwächt seinen Anreiz, mehr zu arbeiten. Lehnt er die Stunden ab, spart der Staat auch nichts. Hier können sich Gerechtigkeit und Effizienz also im Weg stehen.\n\nJetzt ein neuer Fall, den du selbstständig löst.\n\n### Lohnt sich die Reha, und ist sie gerecht?\n\nEine Rehabilitation, kurz Reha, ist ein Training mit Behandlung. Sie hilft Menschen nach einem Unfall zurück in Alltag und Beruf. Im Modellland bezahlt der Staat eine Reha für 100 Menschen. Sie kostet 6.000 € je Person. Mit Reha arbeiten danach 70 von ihnen wieder, ohne Reha wären es 30. Wer wieder arbeitet, stellt im Jahr Güter und Dienstleistungen für 20.000 € her.\n\n**a)** Berechne die Kosten der Reha und die zusätzliche Produktion im ersten Jahr. Deute das Ergebnis, indem du sagst, welcher weitere Einsatz für ein Urteil über die Effizienz zählt.\n\n**b)** Eine Zeitung im Modellland schreibt, die Reha bringe im ersten Jahr 1.400.000 € zusätzliche Produktion. Finde heraus, wie die Zeitung gerechnet hat, und erkläre den Denkfehler.\n\n**c)** Wer nach der Reha nicht voll arbeiten kann, bekommt eine Hilfe von 900 € im Monat. Verdient jemand 500 € dazu, sinkt die Hilfe um 500 €. Erkläre in einer Wirkungskette, wie diese Regel die Produktion beeinflusst. Nenne eine Änderung, die den Zielkonflikt mildert, und ihren Nachteil.\n\n**d)** Jemand schlägt vor: „Die Reha sollen nur Menschen unter 50 Jahren bekommen, weil sie noch länger arbeiten.“ Nenne einen Grund aus der Effizienz und einen Grund aus einem Gerechtigkeitsgrundsatz. Wäge beide ab und entscheide."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kosten und zusätzliche Produktion**\n- Kosten: 100 · 6.000 € = 600.000 €\n- Zusätzlich arbeiten wegen der Reha: 70 − 30 = 40 Personen\n- Zusätzliche Produktion: 40 · 20.000 € = 800.000 € im ersten Jahr\n\nDie zusätzliche Produktion liegt 200.000 € über den Reha-Kosten. Das allein reicht aber nicht für ein Urteil über die Effizienz, weil die 40 Personen dafür auch ihre Arbeitszeit einsetzen müssen, die sie sonst anders nutzen könnten. Außerdem braucht man für die Produktion wahrscheinlich Material und Maschinen. Das müsste man mitzählen.\n\n**b) Die Zeitung**\nSie hat 70 · 20.000 € = 1.400.000 € gerechnet. Der Fehler ist, dass 30 Personen auch ohne Reha gearbeitet hätten. Ihre 600.000 € Produktion darf man der Reha nicht zurechnen: 1.400.000 € − 600.000 € = 800.000 €.\n\n**c) Wirkungskette**\nJeder dazuverdiente Euro kürzt die Hilfe um einen Euro → bis 900 € Zuverdienst hat man nicht mehr Geld als vorher → kaum Anreiz zu arbeiten → weniger Arbeitsstunden → weniger Produktion.\n\nÄnderung: Die Hilfe sinkt nur um 50 Cent je verdientem Euro. Bei 500 € Verdienst bleiben dann 650 € Hilfe, zusammen 1.150 € statt 900 €. Nachteil: Das kostet den Staat mehr, und die Hilfe läuft erst bei 1.800 € Verdienst aus, also bekommen auch Leute etwas, die weniger bedürftig sind.\n\n**d) Altersgrenze**\n- Effizienz: Jüngere arbeiten im Schnitt noch mehr Jahre, also bringen die 6.000 € über die Zeit mehr Produktion.\n- Gerechtigkeit (Bedarfsgerechtigkeit): Wer nach einem Unfall Hilfe braucht, braucht sie unabhängig vom Alter. Auch für den Alltag ist die Reha wichtig, nicht nur für den Beruf.\n\nIch bin gegen die feste Grenze. Eine 52-jährige Person kann noch ungefähr 15 Jahre arbeiten, da kann sich die Reha trotzdem lohnen. Wenn die Plätze knapp sind, sollte man eher nach Bedarf und Erfolgsaussicht im Einzelfall entscheiden. Das kostet allerdings mehr Prüfaufwand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark: Das Lernziel „Effizienz und Gerechtigkeit in der Sozialpolitik abwägen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Richtig. Du rechnest nur die 40 zusätzlich Arbeitenden an und siehst, dass Arbeitszeit, Material und Maschinen als weiterer Einsatz zählen. Die 200.000 € Differenz sind deshalb noch kein Nettogewinn.\n- **b)** Den Fehler hast du genau getroffen: Was auch ohne Reha passiert wäre, ist keine Wirkung der Reha.\n- **c)** Die Wirkungskette stimmt, und deine Zahlen zur 50-Cent-Regel auch. Du nennst zudem den Preis dafür: höhere Ausgaben und Hilfe auch für weniger Bedürftige.\n- **d)** Du stellst Effizienz und Bedarf klar gegenüber und begründest deine Entscheidung. Noch schärfer wäre ein ausdrücklicher Satz, *warum* der Bedarf für dich schwerer wiegt, etwa weil der Nutzen für den Alltag in der reinen Produktionsrechnung gar nicht vorkommt.\n\nAls Nächstes steht die Prüfungsaufgabe **„Kitaplätze und Pflege: Modellstadt muss entscheiden“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d17ff931-085d-56be-932d-3839b5b88ba8",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c688081a-c466-5b43-9d42-7da779796eda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c688081a-c466-5b43-9d42-7da779796eda",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kitaplätze und Pflege: Modellstadt muss entscheiden**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile A bis D zusammen **einmal** ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Kitaplätze\n\nIn Modellstadt fehlen Kitaplätze. Bisher zählte nur das Datum der Anmeldung: Wer früher angemeldet war, kam zuerst dran. Eltern können ein Kind ab der Geburt anmelden, aber nur, wenn die Familie in Modellstadt wohnt. Im letzten Jahr ging es um Kinder, die alle etwa zwei Jahre alt waren.\n\n| Gruppe | Anmeldungen | erhaltene Plätze |\n|---|---|---|\n| Familie wohnte schon bei der Geburt in Modellstadt | 80 | 56 |\n| Familie ist erst im letzten Jahr zugezogen | 40 | 4 |\n\nNun plant der Stadtrat ein Punktesystem. Wer mehr Punkte hat, bekommt den Platz.\n\n- **Regel Arbeit:** 1 Punkt je 10 Stunden Lohnarbeit der Eltern pro Woche, als Anerkennung für ihren Beitrag zur Wirtschaft\n- **Regel Betreuung:** 4 Punkte, wenn zurzeit niemand das Kind betreuen kann\n- **Regel Sprache:** 3 Punkte, wenn das Kind Sprachförderung braucht, damit es später in der Schule mithalten kann\n- **Regel Los:** Bei gleicher Punktzahl entscheidet das Los.\n\nUm den letzten Platz bewerben sich zwei Familien. Bei **Familie Arndt** arbeiten beide Eltern je 40 Stunden pro Woche. Die Großeltern betreuen das Kind zuverlässig. Es braucht keine Sprachförderung. **Frau Berg** erzieht ihr Kind allein und arbeitet 20 Stunden pro Woche. Die Tagesmutter ist weggezogen, und einen Ersatz gibt es nicht. Das Kind braucht Sprachförderung.\n\n### Material: Pflege\n\nModellstadt will 100 Menschen helfen, die zu Hause Angehörige pflegen. Wer von ihnen gegen Lohn arbeitet, stellt im Monat Güter und Dienstleistungen für 2.000 € her. Zwei Varianten stehen zur Wahl.\n\n- **Variante Zuschuss:** Wer keinen Lohn hat, bekommt 600 € im Monat. Für jeden Euro Lohn sinkt der Zuschuss um 90 Cent, bis nichts mehr übrig ist.\n- **Variante Tagespflege:** Die Stadt bezahlt Plätze in einem Haus, das die Angehörigen tagsüber versorgt. Der Lohn der Pflegenden spielt dabei keine Rolle. 70 Pflegende können das nutzen. Die übrigen 30 bekommen nichts, weil ihre Angehörigen für den Weg dorthin zu krank sind. In der Variante Zuschuss würden 20 von diesen 30 den vollen Betrag bekommen, weil sie keinen Lohn haben.\n\n| | ohne Hilfe | Zuschuss | Tagespflege |\n|---|---|---|---|\n| Pflegende, die gegen Lohn arbeiten | 50 | 40 | 70 |\n| Kosten der Stadt im Monat | 0 € | 36.000 € | 42.000 € |\n\n### Aufgaben\n\n**A.** Ordne jeder der vier Regeln des Punktesystems den passenden Gerechtigkeitsgrundsatz zu und nenne das Merkmal, auf das er schaut. Berechne, wie viele Punkte die Regel Betreuung geben müsste, damit beide Familien bei sonst gleichen Regeln gleich viele Punkte hätten. Wähle dann zwei Grundsätze, die für diese beiden Familien zu verschiedenen Urteilen führen, und erkläre, warum das so ist.\n\n**B.** Ein Ratsmitglied verteidigt die bisherige Vergabe nach dem Datum der Anmeldung: „Die Regel ist für alle gleich. Also benachteiligt sie niemanden.“ Berechne für beide Gruppen, wie viel Prozent der angemeldeten Kinder einen Platz bekamen. Erkläre in zwei Schritten, wie die Regel zu diesem Unterschied beiträgt. Beurteile danach die Behauptung.\n\n**C.** Berechne für beide Varianten, wie sich der Wert der monatlichen Produktion aus der Lohnarbeit der Pflegenden gegenüber dem Zustand ohne Hilfe ändert. Erkläre für jede Variante, wie ihre Gestaltung die beobachtete Veränderung erklären kann.\n\n**D.** Ein Ratsmitglied sagt: „Wir müssen nur die Produktion vergleichen. Die Variante mit der höheren Produktion ist dann auch die gerechtere.“ Prüfe diesen Schluss. Vergleiche mit dem Material den zusätzlichen Ertrag der Tagespflege gegenüber dem Zuschuss mit dem nötigen Einsatz. Erkläre, ob die Mehrausgaben der Stadt den ganzen zusätzlichen Einsatz erfassen. Beurteile die Verteilung der Hilfe nach einem benannten Gerechtigkeitsgrundsatz. Erkläre, ob beide Überlegungen dieselbe Variante stützen, einander entgegenstehen oder eine Frage offenlassen. Begründe deine Entscheidung für eine Variante und nenne einen Einwand dagegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c688081a-c466-5b43-9d42-7da779796eda",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Punktesystem**\n\n| Regel | Grundsatz | Merkmal |\n|---|---|---|\n| Arbeit | Leistungsgerechtigkeit | Stunden Lohnarbeit der Eltern |\n| Betreuung | Bedarfsgerechtigkeit | fehlende Betreuung |\n| Sprache | Chancengerechtigkeit | Förderbedarf, um in der Schule mithalten zu können |\n| Los | Gleichbehandlung | keines, bei Punktgleichstand haben alle die gleiche Chance |\n\n- Arndt: 80 Stunden, also 8 Punkte\n- Berg: 2 (Arbeit) + 4 (Betreuung) + 3 (Sprache) = 9 Punkte\n- Gleichstand: 2 + x + 3 = 8, also **x = 3 Punkte** für Betreuung. Dann würde das Los entscheiden.\n\nNach der Leistungsgerechtigkeit bekommt Familie Arndt den Platz, weil beide Eltern zusammen viermal so viele Stunden arbeiten wie Frau Berg. Nach der Bedarfsgerechtigkeit bekommt ihn Frau Berg, weil sie keine Betreuung hat, während bei Arndts die Großeltern aufpassen. Die Urteile sind verschieden, weil die Grundsätze auf verschiedene Merkmale schauen.\n\n**B. Datum der Anmeldung**\n\n- Schon bei der Geburt da: 56 / 80 = **70 %**\n- Zugezogen: 4 / 40 = **10 %**\n\n1. Zugezogene können ihr Kind erst anmelden, wenn sie in Modellstadt wohnen. Ansässige können das schon ab der Geburt.\n2. Weil die Kinder etwa gleich alt sind und das frühere Datum gewinnt, stehen die Zugezogenen weiter hinten und bekommen viel seltener einen Platz.\n\nDie Behauptung stimmt so nicht. Die Regel gilt zwar formal für alle gleich, aber nicht alle haben die gleiche Möglichkeit, sie zu erfüllen. Sie benachteiligt also die Zugezogenen, auch wenn das vielleicht nicht beabsichtigt ist.\n\n**C. Produktion im Monat**\n\n- Ohne Hilfe: 50 · 2.000 € = 100.000 €\n- Zuschuss: 40 · 2.000 € = 80.000 €, also **20.000 € weniger**\n- Tagespflege: 70 · 2.000 € = 140.000 €, also **40.000 € mehr**\n\nZuschuss: Ohne Lohn bekommt man 600 €, mit 2.000 € Lohn nichts mehr. Arbeiten bringt dann nur noch 1.400 € mehr statt 2.000 €. Bei kleinen Jobs bis etwa 667 € bleiben von jedem Euro sogar nur 10 Cent zusätzlich. Deshalb können einige mit der Arbeit aufhören.\n\nTagespflege: Die Angehörigen sind tagsüber versorgt, also haben die Pflegenden Zeit für Lohnarbeit. Der Lohn kürzt nichts, der Anreiz zu arbeiten bleibt voll erhalten.\n\n**D. Prüfung des Schlusses**\n\nDer Schluss ist falsch. Die Produktion sagt, wie viel hergestellt wird, aber nicht, wer die Hilfe bekommt.\n\n*Ertrag und Einsatz:* Die Tagespflege bringt gegenüber dem Zuschuss 140.000 € − 80.000 € = 60.000 € mehr Produktion. Die Stadt gibt nur 42.000 € − 36.000 € = 6.000 € mehr aus. Das ist aber nicht der ganze zusätzliche Einsatz:\n- 30 Personen mehr arbeiten und setzen dafür ihre Zeit ein.\n- Die Tagespflege braucht Personal und Räume. Der Zuschuss ist dagegen vor allem eine Umverteilung von Geld und verbraucht selbst kaum Arbeit oder Material (außer Verwaltung). Der zusätzliche Einsatz dafür kann also viel größer als 6.000 € sein.\n- Für die Mehrproduktion braucht man auch Material und Maschinen.\n\nDie 60.000 € sind deshalb kein reiner Gewinn.\n\n*Verteilung nach Bedarfsgerechtigkeit:* Bei der Tagespflege gehen die 30 mit den kränksten Angehörigen leer aus, obwohl sie wahrscheinlich die Hilfe am nötigsten haben. 20 von ihnen haben keinen Lohn und würden beim Zuschuss 600 € bekommen. Nach dem Bedarf spricht das für den Zuschuss.\n\n*Zusammen:* Die beiden Überlegungen stehen sich entgegen: Die Produktion spricht für die Tagespflege, der Bedarf der 30 für den Zuschuss. Offen bleibt, ob die Tagespflege nach Abzug des ganzen Einsatzes wirklich effizienter ist.\n\n*Entscheidung:* Ich wähle die **Tagespflege**. Sie entlastet 70 Pflegende direkt, hält sie im Beruf und bringt deutlich mehr Produktion bei nur 6.000 € höheren Ausgaben der Stadt. \n\n*Einwand:* Gerade die 30 schwersten Fälle bekommen gar nichts. Wer den Bedarf am höchsten gewichtet, müsste den Zuschuss wählen. Man könnte den 30 zusätzlich eine eigene Hilfe geben, das würde aber mehr kosten und wäre keine der beiden Varianten mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Du hast die Prüfung bestanden.** Damit ist „Kitaplätze und Pflege“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Grundsätze | 3/3 | Alle vier Zuordnungen mit Merkmal stimmen, ebenso der Gleichstand bei 3 Punkten. Du erklärst klar, warum Leistung und Bedarf verschieden urteilen. |\n| **B** Anmeldedatum | 3/3 | 70 % und 10 % stimmen. Du trennst sauber zwischen formal gleicher Regel und ungleicher Möglichkeit, sie zu erfüllen. |\n| **C** Produktion | 3/3 | −20.000 € und +40.000 € stimmen, und beide Wirkungen sind über Anreiz bzw. gewonnene Zeit erklärt. |\n| **D** Urteil | 3/3 | Du prüfst den Schluss, vergleichst Ertrag und Einsatz, wendest die Bedarfsgerechtigkeit an und nennst Entscheidung und Einwand. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- **C:** Die 2.000 € sind der Wert der hergestellten Güter, nicht unbedingt der Lohn. Deine Rechnung „1.400 € mehr“ gilt nur, wenn man beides gleichsetzt.\n- **D:** Dein Argument „nur 6.000 € höhere Ausgaben“ trägt wenig, weil du selbst gezeigt hast, dass das nicht der ganze Einsatz ist. Stärker wäre ein Satz, warum die Beschäftigungschancen der 70 für dich schwerer wiegen als der Bedarf der 30. Die Chancengerechtigkeit passt dafür gut.\n\n**Zur Musterlösung:** Sie kommt in A bis C zu denselben Ergebnissen. In B ergänzt sie, dass die genauen Anteile nicht allein aus der Regel folgen, weil die einzelnen Anmeldedaten unbekannt sind. In D wählt ihr Beispielurteil den Zuschuss, weil der Bedarf der sonst Unversorgten schwerer wiegt. Sie lässt aber ausdrücklich auch die Tagespflege gelten. Außerdem weist sie darauf hin, dass bei der Tagespflege ein Teil der Pflegezeit zu Hause wegfällt, was man beim zusätzlichen Einsatz mitbedenken muss.\n\nAls Nächstes käme **„Umlage und Kapitaldeckung vergleichen“**, also die Frage, woher das Geld für die Renten kommt und wer zahlt, wenn es nicht reicht. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "expectedStateVersion": 76,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 21
+   }
+  }
+ ]
+}

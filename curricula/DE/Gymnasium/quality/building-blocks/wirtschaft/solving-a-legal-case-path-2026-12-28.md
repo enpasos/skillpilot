@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:f47f5ba6c07660e4d780cbbd60ce25524bdd0df916888ef57e387d62b52cbf69
+Closing task: Cow, dog and sheep: who pays for the damage? (817fe55e-f26a-52a6-a0cd-6f31798230ed)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.3 Astra (gpt-6.3-astra) read the complete former edition sha256:9e0b55dc2d6672352466d3ceba686f961b1fd03092a3d19a573eaae2ccb68cc6, Claude Opus 5.6 (claude-opus-5-6) the corrections made after it and the complete present edition.
+Corrections: After the first reading the scoring text of A was reworded in both languages. The English version now reads 'and either ... or ...', which settles the first reader's remark that unavoidable damage could be read as sufficient without the commercial purpose, and it names the domestic animal as a condition. The German version now states rule and exception in full sentences with 'und entweder ... oder'. I compared both versions with the wording of section 833 BGB, the model solution of A and the cores of C and D: the grouping is the same everywhere, and no new error, contradiction or gap arises. Points, pass mark and all numbers are unchanged.
+Path:
+- Eine Rechtsnorm auf einen Fall anwenden: The lesson builds on the statutory checks of the three prior goals and teaches conditions, legal consequence, 'and' and 'or', the exception as a second step and the matching of facts to conditions; the example is correct with $0.05\cdot200=10$ euros and loss of the reward after $3$ weeks of groundless delay, and the exercise is correct with $6\geq4$ weeks, $70/2=35$ euros for Helin and the missing $4$ weeks in Tom's case.
+Closing task:
+- A: Uses the separation of conditions and consequence and the analysis of 'and' and 'or' from the lesson and exercise a), where an 'or' already sits inside an 'and' (illness or house move). New is the original wording of an unfamiliar statute with an 'either ... or' inside the exception, and the naming of who compensates whom.
+- B: Uses the comparison of each condition with a fact and the order basic rule, then exception. New is the check of two alternatives that both fail, with the chain as the fact for the second one, and the separation of the storm damage from the damage caused by the cow.
+- C: Uses the criticism of a conclusion drawn from only one condition of an exception, as in exercise c). New is the assessment of two separate reasons, one of which rests on a true statement about care that still does not carry the result.
+- D: Uses the reverse inference and the invented fact from exercise d). New is that the basic rule is met and the decision therefore points to the exception, with two possible findings left open instead of one missing condition.
+Must fix: none.

@@ -112,12 +112,15 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
   return materials.some(material => isUnitMaterialSource(material, section))
 }
 
-/** As in TaskUnitPlacement.java: Q4 explicitly revisits earlier work in the national course of every subject. */
+/** As in TaskUnitPlacement.java: in the national course of every subject the final paper after grade 10 and Q4 revisit earlier work. */
 function scheduledReview(viewId: string | undefined, chain: readonly string[]): boolean {
-  const subject = ['math', 'physics', 'chemistry', 'biology'].find(name => chain[1] === `${name}-q4`)
-  if (!viewId || !subject || ![`${subject}-q4-review`, `${subject}-abitur`].includes(chain[0])) return false
+  const [group, term] = chain
+  const subject = ['math', 'physics', 'chemistry', 'biology', 'economics'].find(name => term === `${name}-q4` || term === `${name}-j10`)
+  if (!viewId || !subject) return false
+  const finalPaper = term === `${subject}-j10`
+  if (!(finalPaper ? [`${subject}-j10-paper`] : [`${subject}-q4-review`, `${subject}-abitur`]).includes(group)) return false
   const profiles = viewId.startsWith('merged:') ? viewId.slice(7).split('+') : [viewId]
-  const national = new RegExp(`^de-de-gym-(?:sekii-)?${subject}-(?:gk|lk)$`)
+  const national = new RegExp(`^(?:de-de-gym-(?:sekii-)?${subject}-(?:gk|lk)${finalPaper ? `|de-de-gym-seki-${subject}` : ''})$`)
   return profiles.every(profile => national.test(profile))
 }
 

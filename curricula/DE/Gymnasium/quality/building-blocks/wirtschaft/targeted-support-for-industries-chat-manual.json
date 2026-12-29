@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6e08549a-6e40-55c1-90be-cc7036160dcc",
+ "label": "targeted-support-for-industries",
+ "title": "Branchen gezielt fördern",
+ "taskId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+ "contentSha256": "sha256:64982e77f7fff1db010377f6604078f6fe54bede1acae32629610a6b905f1686",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 73,
+   "firstGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 72
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+     "completed": true,
+     "turn": 78,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 13,
+   "stoppedAtGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0a1e136fdb140e1148d4430f565b6b45496114f43c4545acb5ffd9149a526e78",
+    "rubricRevision": "sha256:83934a080a2fb970c527cbf60ba9a3523d0d7c786cf0f8877cbd1cbffb5f300c",
+    "fingerprint": "sha256:d99e683383325f18ca94c2923968a32d5d637f149c53ca3375195ce7b64a4058",
+    "passedAt": "2026-12-28T22:14:43.893459Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 1,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0a1e136fdb140e1148d4430f565b6b45496114f43c4545acb5ffd9149a526e78",
+    "rubricRevision": "sha256:83934a080a2fb970c527cbf60ba9a3523d0d7c786cf0f8877cbd1cbffb5f300c",
+    "fingerprint": "sha256:d99e683383325f18ca94c2923968a32d5d637f149c53ca3375195ce7b64a4058",
+    "passedAt": "2026-12-28T22:14:43.893459Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+   "toTitle": "Wachstums- und Beschäftigungswirkungen mit Modellen erklären",
+   "to": {
+    "block": "demand-side-or-supply-side-policy",
+    "unitId": "665df8f8-e59b-59f9-b159-00a9d1af40e1"
+   },
+   "turn": 82,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 72,
+   "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:12:38.048Z",
+   "endedAt": "2026-12-28T22:13:02.503Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:13:03.060Z",
+   "endedAt": "2026-12-28T22:14:59.239Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0b7eb01-1755-54ae-947d-c6ba21209d3a": "Gezielte Branchenförderung beurteilen",
+  "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164": "Batteriewerk oder Forschung: Modellland hat Geld für einen Plan",
+  "764e9eca-3392-5eb1-8df6-603356a47fd9": "Wachstums- und Beschäftigungswirkungen mit Modellen erklären",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8": "Die Inflationsrate mit dem Verbraucherpreisindex bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.5253,
+  "learnerUsd": 0.0966,
+  "totalUsd": 0.6219
+ },
+ "startedAt": "2026-12-28T22:12:38.048Z",
+ "finishedAt": "2026-12-28T22:14:59.239Z",
+ "transcript": [
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gezielte Branchenförderung beurteilen\n\nBisher ging es um Angebotspolitik, etwa um Maßnahmen, die für alle Betriebe gelten. Jetzt ist die Frage: **Wann soll der Staat nur einer bestimmten Branche helfen?**\n\n> Modellland kauft fast alle Wirkstoffe für Antibiotika in einem einzigen anderen Land. Fällt die Lieferung aus, fehlen Medikamente. Die Regierung kann einmal **60 Millionen Euro** ausgeben. Zwei Pläne liegen vor (alle Zahlen erfunden):\n>\n> - **Gezielt:** Der Wirkstoffhersteller Morva bekommt 60 Millionen Euro für ein Werk, das 200 Millionen Euro kostet. Morva sagt, ohne Hilfe entstehe es nicht.\n> - **Für alle:** Jeder Betrieb bekommt 10 % des Preises neuer Maschinen erstattet.\n\n**Welchen Plan würdest du spontan wählen, und was spricht gegen ihn?** Denk dabei ans Ziel, an die Kosten und an den Wettbewerb.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, gehe ich den Fall mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Gezielte Branchenförderung beurteilen**\n\nEs geht um die Frage, wann der Staat einer einzelnen Branche helfen sollte und wann besser allen Unternehmen. Dazu ein Fall mit erfundenen Zahlen:\n\nModellland kauft fast alle Wirkstoffe für Antibiotika in einem einzigen anderen Land. Fällt die Lieferung aus, fehlen Medikamente. Die Regierung kann einmal **60 Millionen Euro** ausgeben:\n\n- **Plan „Gezielt“:** Der Wirkstoffhersteller Morva bekommt die 60 Millionen für ein Werk, das 200 Millionen kostet. Morva sagt, ohne Hilfe werde es nicht gebaut.\n- **Plan „Für alle“:** Jeder Betrieb bekommt 10 % des Preises neuer Maschinen erstattet. Ohnehin würden Maschinen für 500 Millionen gekauft, mit dem Zuschuss kommen Käufe für 100 Millionen hinzu.\n\n**Was wäre dein erster Gedanke:** Welchen Plan würdest du wählen? Nenne einen Grund dafür und ein Risiko, das du dabei siehst.\n\nDu musst noch nicht rechnen, und eine Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir den Fall zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher „Gezielt“ nehmen, weil das Geld genau beim Problem ankommt und wir bei Antibiotika dann weniger von dem einen Land abhängig wären. Das Risiko sehe ich darin, dass Morva das Werk vielleicht auch ohne die 60 Millionen gebaut hätte und das Geld dann nur mitnimmt.",
+   "coach": [
+    "Beides trifft den Kern: Du nennst das **Ziel** (weniger Abhängigkeit) und das Risiko, das **Mitnahmeeffekt** heißt. Drei Dinge fehlen noch für ein Urteil.\n\n**1. Warum löst der Markt das nicht selbst?**\nEin Krankenhaus, das bei einem teureren zweiten Lieferanten kauft, kann im Notfall auch Patienten anderer Kliniken versorgen, bekommt dafür im Modell aber nichts. Deshalb kann sich Vorsorge für alle zusammen lohnen und für den Einzelnen trotzdem nicht. Das ist ein Grund für staatliche Hilfe.\n\n**2. Was kostet die Wirkung?**\nVerglichen wird immer mit dem Zustand ohne Hilfe.\n- *Gezielt:* 60 Mio. Zuschuss für 200 Mio. zusätzliche Investition sind 0,30 € je zusätzlichem Euro, **falls** Morvas Aussage stimmt.\n- *Für alle:* 60 Mio. für 100 Mio. zusätzliche Investition sind 0,60 € je Euro. 50 Mio. fließen in Käufe, die es ohnehin gegeben hätte. Ob dabei Wirkstoffe entstehen, ist offen.\n\n**3. Passt es zum Wettbewerb?**\nMorva kann mit dem Zuschuss billiger anbieten und so einen vielleicht besseren Konkurrenten verdrängen. Gezielte Hilfe braucht deshalb einen stärkeren Grund. Eine offene Ausschreibung, ein festes Ende der Hilfe und Verluste, die der Betrieb selbst trägt, begrenzen das Problem.\n\n**Jetzt du, an einem neuen Fall**\n\nModellland möchte, dass Betriebe im ganzen Land mehr Jugendliche ausbilden. In beiden Plänen zahlt der Staat einmalig einen Zuschuss für jeden Ausbildungsplatz, der in diesem Jahr neu besetzt wird, auch für Plätze, die es ohne Hilfe gegeben hätte. Alle Zahlen sind erfunden.\n\n| | Plan Werften | Plan für alle |\n|---|---|---|\n| Wer bekommt Geld? | nur Betriebe, die Schiffe bauen | jeder Betrieb |\n| Zuschuss je Platz | 8 000 € | 2 000 € |\n| neu besetzte Plätze ohne Hilfe | 400 in Werften | 10 000 im ganzen Land |\n| neu besetzte Plätze mit Hilfe | 500 in Werften | 12 000 im ganzen Land |\n\na) Berechne für beide Pläne die gesamten Kosten, die Zahl der zusätzlichen Plätze und die Kosten je zusätzlichem Platz. Zähle bei Plan Werften nur die Plätze in den Werften.\n\nb) Neben einer Werft liegt ein Metallbaubetrieb. Er sucht dieselben Jugendlichen. Erkläre in zwei Schritten, wie Plan Werften auf ihn wirken kann. Vergleiche mit dem Plan für alle.\n\nc) Eine Abgeordnete sagt: „Plan Werften kostet viel weniger Geld. Also ist er die sparsamere Förderung.“ Finde den Denkfehler.\n\nd) Ein Beirat lehnt Plan Werften ordnungspolitisch ab (er sieht ihn also nicht als vereinbar mit freiem Wettbewerb und Haftung). Nenne zwei Angaben über die Werften oder den Plan, die ihn umstimmen könnten, und begründe sie. Entscheide dann selbst, ob der Staat unter diesen Bedingungen gezielt helfen soll. Nenne einen Grund dafür, einen dagegen und sag, welcher schwerer wiegt.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gezielte Branchenförderung beurteilen\n\nDie Frage dahinter: **Soll der Staat einer bestimmten Branche helfen, oder lieber allen Unternehmen gleich?**\n\nEin Beispiel mit erfundenen Zahlen: Modellland bezieht fast alle Wirkstoffe für Antibiotika aus einem einzigen Land. Die Regierung hat einmalig 60 Millionen Euro und zwei Pläne:\n\n- **Gezielt:** Der Hersteller Morva bekommt die 60 Millionen für ein Werk, das 200 Millionen kostet. Laut Morva würde es ohne diese Hilfe nicht gebaut.\n- **Für alle:** Jeder Betrieb bekommt 10 % des Preises neuer Maschinen erstattet. Maschinen für 500 Millionen würden ohnehin gekauft, durch den Zuschuss kommen Käufe für 100 Millionen dazu.\n\nFalls du an diesem Ziel schon gearbeitet hast: Frühere Gespräche sehe ich hier nicht. **Was hast du dazu schon gelöst?**\n\nFalls du neu einsteigst, sag mir deine erste Idee: Welchen Plan würdest du wählen, und was müsstest du dafür noch wissen? Raten ist erlaubt. Ich kann dir den Vergleich auch zuerst erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde erstmal den gezielten Plan für Morva nehmen, weil er direkt die Abhängigkeit bei den Antibiotika angeht, während der Zuschuss für alle viel Geld für Maschinen ausgibt, die sowieso gekauft würden. Dafür müsste ich aber wissen, ob das Werk wirklich nur mit der Hilfe gebaut wird und ob es die Versorgung tatsächlich sicherer macht.",
+   "coach": [
+    "Guter Ansatz: Du gehst vom **Ziel** aus und erkennst, dass beim Plan für alle viel Geld in Käufe fließt, die es ohnehin gäbe. Das heißt **Mitnahmeeffekt**. Auch deine zwei offenen Fragen sind die richtigen.\n\nFür ein vollständiges Urteil fehlen noch drei Dinge:\n\n- **Kosten je Wirkung:** Für alle zahlt der Staat 60 / 100 = 0,60 € je zusätzlichem Euro Investition. Gezielt sind es 60 / 200 = 0,30 €, aber nur, wenn Morvas Aussage stimmt. Hätte Morva ohnehin gebaut, wäre der ganze Zuschuss mitgenommen.\n- **Wettbewerb:** Mit dem Zuschuss kann Morva billiger verkaufen. Ein Konkurrent ohne Hilfe kann deshalb verlieren, selbst wenn er das bessere Verfahren hat.\n- **Ordnungspolitik:** Passt der Eingriff zu freiem Wettbewerb und Haftung (wer den Gewinn bekommt, trägt auch den Verlust)? Gezielte Hilfe braucht einen stärkeren Grund als eine Regel für alle: Der Markt verfehlt ein wichtiges Ziel, eine Maßnahme für alle reicht nicht, und der Wettbewerb bleibt offen, etwa durch eine Ausschreibung und befristete Hilfe.\n\nProbier das jetzt selbst an einem neuen Fall.\n\n### Ausbildungsplätze: Hilfe für Werften oder für alle?\n\nModellland möchte, dass Betriebe im ganzen Land mehr Jugendliche ausbilden. Zwei Pläne liegen vor. In beiden zahlt der Staat einmalig einen Zuschuss für jeden Ausbildungsplatz, der in diesem Jahr neu besetzt wird. Er zahlt auch für Plätze, die es ohne Hilfe gegeben hätte. Alle Zahlen sind erfunden.\n\n| | Plan Werften | Plan für alle |\n|---|---|---|\n| Wer bekommt Geld? | nur Betriebe, die Schiffe bauen | jeder Betrieb |\n| Zuschuss je Platz | 8 000 Euro | 2 000 Euro |\n| neu besetzte Plätze ohne Hilfe | 400 in Werften | 10 000 im ganzen Land |\n| neu besetzte Plätze mit Hilfe | 500 in Werften | 12 000 im ganzen Land |\n\n**a)** Berechne für beide Pläne die gesamten Kosten, die Zahl der zusätzlichen Plätze und die Kosten je zusätzlichem Platz. Zähle bei Plan Werften nur die Plätze in den Werften.\n\n**b)** Neben einer Werft liegt ein Metallbaubetrieb. Er sucht dieselben Jugendlichen. Erkläre in zwei Schritten, wie Plan Werften auf ihn wirken kann. Vergleiche mit dem Plan für alle.\n\n**c)** Eine Abgeordnete sagt: „Plan Werften kostet viel weniger Geld. Also ist er die sparsamere Förderung.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Beirat lehnt Plan Werften ordnungspolitisch ab. Nenne zwei Angaben über die Werften oder den Plan, die ihn umstimmen könnten, und begründe sie. Entscheide dann selbst, ob der Staat unter diesen Bedingungen gezielt helfen soll. Nenne einen Grund dafür, einen dagegen und sag, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kosten je zusätzlichem Platz**\n\n| | Plan Werften | Plan für alle |\n|---|---|---|\n| Gesamtkosten | 500 · 8 000 = 4 000 000 € | 12 000 · 2 000 = 24 000 000 € |\n| zusätzliche Plätze | 500 − 400 = 100 | 12 000 − 10 000 = 2 000 |\n| Kosten je zusätzlichem Platz | 4 000 000 / 100 = 40 000 € | 24 000 000 / 2 000 = 12 000 € |\n\nProbe: 100 · 40 000 = 4 Mio. und 2 000 · 12 000 = 24 Mio., passt.\n\n**b) Wirkung auf den Metallbaubetrieb**\n\n1. Die Werft bekommt 8 000 € je Platz und kann deshalb mehr Plätze anbieten oder mit besseren Bedingungen werben, z. B. mit höherer Vergütung.\n2. Dadurch gehen mehr Jugendliche zur Werft und der Metallbauer findet schwerer Azubis. Dann wären manche der 100 Plätze gar nicht wirklich zusätzlich, sondern nur verschoben.\n\nBeim Plan für alle bekommen beide gleich viel (2 000 €), also hat die Werft keinen einseitigen Vorteil. Um die Jugendlichen konkurrieren sie aber trotzdem.\n\n**c) Denkfehler**\n\nDie Abgeordnete schaut nur auf die Gesamtkosten und nicht darauf, was man dafür bekommt. Plan Werften ist zwar 20 Mio. € billiger, bringt aber auch nur 100 statt 2 000 zusätzliche Plätze. Je zusätzlichem Platz ist er mehr als dreimal so teuer. Sparsam wäre er nur, wenn er dasselbe Ziel günstiger erreicht.\n\n**d) Was den Beirat umstimmen könnte**\n\n- **Angabe 1:** Den Werften fehlen Fachkräfte für etwas Wichtiges, z. B. für die Wartung von Schiffen für den Küstenschutz, und der Zuschuss für alle erhöht die Plätze in den Werften kaum, etwa weil die Ausbildung dort viel teurer ist. Dann verfehlt der Markt ein wichtiges Ziel und eine allgemeine Regel reicht nicht.\n- **Angabe 2:** Die Hilfe ist befristet, z. B. auf ein Jahr, und wird überprüft. Dann wird sie nicht zur Dauersubvention und der Wettbewerb wird nur begrenzt verzerrt.\n\n**Mein Urteil:** Unter diesen Bedingungen würde ich gezielt helfen.\n- Dafür: Das wichtige Ziel wird mit dem Plan für alle nicht erreicht.\n- Dagegen: Es ist teuer (40 000 € je zusätzlichem Platz) und Betriebe wie der Metallbauer werden benachteiligt.\n\nDas Dafür wiegt für mich schwerer, weil die niedrigeren Kosten beim Plan für alle nichts nützen, wenn die Plätze nicht dort entstehen, wo sie dringend gebraucht werden. Wäre der Fachkräftemangel bei den Werften nicht wichtiger als anderswo, würde ich den Plan für alle nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Gezielte Branchenförderung beurteilen“ ist damit aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **a)** Alle Werte stimmen.\n- **b)** Die Wirkungskette ist schlüssig. Dein Hinweis, dass Plätze nur verschoben sein könnten, ist besonders gut, weil Plan Werften dann weniger bringt, als die Rechnung zeigt.\n- **c)** Richtig: Entscheidend sind die Kosten im Verhältnis zur Wirkung, nicht die Gesamtsumme.\n- **d)** Du begründest beide Bedingungen, wägst ab und sagst, wann du anders entscheiden würdest.\n\n**Eine Ergänzung zu d):** Die Befristung begrenzt die Verzerrung nur zeitlich. Den Nachteil für den Metallbauer während der Laufzeit hebt sie nicht auf.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach wäre als Nächstes die Prüfungsaufgabe „Batteriewerk oder Forschung: Modellland hat Geld für einen Plan“ dran.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist gestartet. Bearbeite sie in der Kartenansicht: erst selbst antworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit der Prüfungsaufgabe „Batteriewerk oder Forschung“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Batteriewerk oder Forschung: Modellland hat Geld für einen Plan\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Die Lage.** Modellland braucht immer mehr Stromspeicher. Fast alle Batterien dafür kommen aus einem einzigen anderen Land. Dort kaufen die Stromversorger am billigsten ein. Bleiben Lieferungen aus, kann der Strom knapp werden. Ein Stromversorger verliert dann Einnahmen. Den größeren Schaden haben Betriebe, die ohne Strom nicht arbeiten können. Diesen Schaden muss der Stromversorger nicht ersetzen. Außerdem forschen die Betriebe in Modellland wenig. Neue Verfahren werden von Konkurrenten oft schon nach kurzer Zeit nachgebaut. Die Regierung hat Geld für einen von zwei Plänen.\n\n- **Plan Werk:** Der Betrieb Brams bekommt einmalig 120 Millionen Euro Zuschuss für ein Batteriewerk in Modellland. Mit dem Zuschuss investiert Brams dort insgesamt 400 Millionen Euro. Der Zuschuss ist darin enthalten. Andere Betriebe konnten sich nicht um das Geld bewerben. Macht das Werk später Verlust, will die Regierung weiteres Geld geben.\n- **Plan Forschung:** Ein Jahr lang bekommt jeder Betrieb aus jeder Branche eine Steuergutschrift. Sie beträgt 20 % seiner Ausgaben für Forschung. Die Gutschrift senkt die Steuer höchstens bis auf null. Einen verbleibenden Betrag zahlt der Staat aus. Ohne Gutschrift geben alle Betriebe zusammen in diesem Jahr 450 Millionen Euro für Forschung aus, mit Gutschrift 600 Millionen Euro.\n\n**Angaben zum Plan Werk**\n\n- Brams erklärt: „Ohne Zuschuss investieren wir in Modellland keinen Euro.“\n- Ein Gutachten widerspricht. Danach zahlt der Staat bei diesem Plan 0,80 Euro für jeden zusätzlichen Euro, den Brams in Modellland investiert. Zusätzlich ist nur, was Brams dort ohne Zuschuss nicht investieren würde. Spätere Hilfen sind nicht mitgerechnet.\n- Der Betrieb Ohmke entwickelt in Modellland Stromspeicher aus Salz. Sie halten vermutlich länger als Batterien. Ohmke sucht Geldgeber für eine eigene Fabrik und braucht dieselben Fachkräfte wie Brams.\n\n### Aufgaben\n\n**A.** Nenne das Ziel jedes Plans. Ein Stromversorger könnte einen Teil der Batterien teurer in einem zweiten Land kaufen. Erkläre anhand der erwarteten Schäden beim Versorger und bei anderen Betrieben, wann sich das für das Land lohnt, obwohl der Versorger es ablehnt. Warum könnte er anders entscheiden, wenn er einen Teil der Schäden anderer Betriebe ersetzen müsste? Erkläre für ein zusätzliches Forschungsprojekt entsprechend, wann es sich nur für das Land insgesamt lohnt. Beziehe das Nachbauen ein. Gib außerdem an, warum Plan Forschung das Ziel von Plan Werk nicht sicher erreicht.\n\n**B.** Berechne, wie viel die Gutschrift den Staat insgesamt und je zusätzlichem Euro Forschung kostet. Erschließe dann aus dem Ergebnis des Gutachtens, wie viel Brams ohne Zuschuss in Modellland investieren würde. Vergleiche danach beide Pläne auf der Grundlage des Gutachtens: Wie viel kosten sie den Staat zunächst, und welche Ausgaben kommen jeweils hinzu? Gib außerdem einen Grund an, warum die Regierung sich nicht einfach auf die Aussage von Brams verlassen sollte.\n\n**C.** Eine Sprecherin von Brams sagt: „Durch den Zuschuss kommt ein neuer Anbieter dazu, und Speicher werden billiger. Also stärkt Plan Werk den Wettbewerb und schadet keinem Betrieb.“ Beurteile diese Behauptung. Erkläre dazu in zwei Schritten, wie der Zuschuss die Aussichten von Ohmke verändern kann. Vergleiche das mit der Wirkung von Plan Forschung auf den Wettbewerb. Gib außerdem an, was an der Behauptung stimmen kann und warum das Material es nicht sicher belegt.\n\n**D.** Entscheide, welchen der beiden Pläne die Regierung wählen soll, und beurteile dabei ordnungspolitisch. Stelle einen Grund für Plan Werk und einen Grund für Plan Forschung einander gegenüber. Mindestens einer der Gründe muss den freien Wettbewerb oder die Haftung betreffen. Stütze beide Gründe auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Änderung an Plan Werk, die einen ordnungspolitischen Einwand gegen ihn schwächt, und sag, warum sie das tut."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ziele und Schäden**\n\n- **Plan Werk:** die Abhängigkeit von dem einen Land verringern und die Stromversorgung sicherer machen.\n- **Plan Forschung:** dafür sorgen, dass die Betriebe mehr forschen.\n\n**Zweites Lieferland:** Der Versorger vergleicht die Mehrkosten nur mit dem Schaden, den er selbst dadurch voraussichtlich vermeidet. Für das Land lohnt sich der teurere Einkauf, obwohl der Versorger ihn ablehnt, wenn gilt:\n\nvermiedener erwarteter Schaden beim Versorger < Mehrkosten < vermiedener erwarteter Schaden beim Versorger und bei den anderen Betrieben\n\nMüsste er einen Teil der fremden Schäden ersetzen, wäre sein eigenes Risiko größer. Liegt es dann über den Mehrkosten, kauft er im zweiten Land.\n\n**Forschung:** Ein Betrieb forscht nur, wenn sein eigener erwarteter Ertrag die Kosten deckt. Weil Konkurrenten schnell nachbauen, bekommt er nur einen Teil des Nutzens. Ein Projekt lohnt sich nur für das Land insgesamt, wenn die Kosten über dem eigenen Ertrag liegen, aber unter dem eigenen Ertrag plus dem Nutzen für Nachbauer und Kunden.\n\n**Warum Plan Forschung das Ziel von Plan Werk nicht sicher erreicht:** Geforscht werden kann in jeder Branche, nicht nur zu Speichern. Außerdem entsteht durch Forschung noch keine Fabrik, und ob und wann sie Erfolg hat, ist unsicher.\n\n**B. Rechnung**\n\n- Forschung insgesamt: 0,2 · 600 Mio. = **120 Mio. €**\n- Zusätzliche Forschung: 600 − 450 = 150 Mio. €\n- Je zusätzlichem Euro: 120 / 150 = **0,80 €**\n- Brams, zusätzliche Investition: 120 / 0,80 = 150 Mio. €\n- Ohne Zuschuss: 400 − 150 = **250 Mio. €**\n- Probe: 120 / (400 − 250) = 0,80, passt.\n\n**Vergleich:** Beide Pläne kosten den Staat zunächst 120 Mio. €, lösen laut Gutachten 150 Mio. € zusätzliche Ausgaben aus (Investition bzw. Forschung) und kosten 0,80 € je zusätzlichem Euro. Bei Plan Werk kann für den Staat später noch Geld für Verluste dazukommen, die Höhe ist offen. Plan Forschung ist auf ein Jahr begrenzt und enthält keine solche Zusage.\n\n**Aussage von Brams:** Brams hat ein eigenes Interesse, den Zuschuss zu bekommen, und der Staat kann die Behauptung schwer prüfen. Laut Gutachten würden 250 Mio. € auch ohne Hilfe investiert.\n\n**C. Behauptung der Sprecherin**\n\nDass es keinem Betrieb schadet, stimmt so nicht:\n\n1. Brams bekommt als einziger 120 Mio. € und kann dadurch billiger anbieten und Fachkräfte besser bezahlen.\n2. Ohmke findet dann schwerer Geldgeber und Personal. Die vermutlich haltbarere Salztechnik kommt vielleicht nicht auf den Markt.\n\nPlan Forschung gilt für alle Betriebe mit demselben Satz, auch für Ohmke. Er bevorzugt also keinen Anbieter vorab. Wer mehr forscht, bekommt aber auch mehr, und eine Fabrik finanziert Ohmke damit noch nicht.\n\nStimmen kann, dass mit Brams ein neuer Anbieter dazukommt und das größere Angebot die Preise senkt. Sicher ist das nicht: Das Material sagt nichts über Brams' Produktionskosten, Mengen oder die künftigen Preise. Wenn Ohmke verdrängt wird, gibt es am Ende auch nicht mehr Wettbewerb.\n\n**D. Entscheidung**\n\nIch wähle **Plan Forschung**.\n\n- **Für Plan Werk:** Fast alle Batterien kommen aus einem Land, und den größeren Schaden eines Ausfalls tragen Betriebe, die der Versorger nicht entschädigen muss. Ein Werk im Inland setzt direkt dort an.\n- **Für Plan Forschung:** Er lässt den Wettbewerb offen. Bei Plan Werk gibt es dagegen keine Ausschreibung, und bei Verlusten will der Staat nachzahlen. Gewinne bleiben dann bei Brams, Verluste trägt zum Teil der Staat. Das widerspricht der Haftung.\n\nDer zweite Grund wiegt für mich schwerer. Die Versorgungssicherheit ist wichtig, aber Plan Werk legt den Staat auf einen Anbieter und eine Technik fest, mit offenen Folgekosten, obwohl es vielleicht eine bessere gibt. Ein Nachteil bleibt: Die Abhängigkeit löst Plan Forschung nicht sicher, dafür bräuchte man eventuell zusätzlich etwas wie ein zweites Lieferland.\n\n**Änderung an Plan Werk:** Die 120 Mio. € werden ausgeschrieben, sodass sich auch Ohmke und andere bewerben können. Dann wird Brams nicht einfach bevorzugt, und das Angebot, das die Versorgung am besten zum kleinsten Zuschuss sichert, kann gewinnen. Das schwächt den Wettbewerbseinwand. Die Haftungsfrage wäre erst gelöst, wenn man auch die Zusage für Verluste streicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (ab 10). Die Aufgabe ist damit aus meiner Sicht gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ziele und Anreize | 3 / 3 | Deine Ungleichung zum zweiten Lieferland trifft den Kern. Entschädigung, Nachbauen und die Grenze von Plan Forschung sind richtig erklärt. |\n| **B** Kosten | 3 / 3 | 120 Mio. €, 0,80 € und 250 Mio. € stimmen. Du begründest auch, warum man Brams' Aussage prüfen muss. |\n| **C** Wettbewerb | 3 / 3 | Die Wirkungskette zu Ohmke ist schlüssig, und du trennst sauber zwischen „kann stimmen“ und „ist belegt“. |\n| **D** Urteil | 3 / 3 | Du wägst klar ab, nutzt Wettbewerb und Haftung und sagst offen, welcher Nachteil bleibt. |\n\n**Zwei Hinweise ohne Punktabzug:**\n- **B:** Die 150 Mio. € zusätzliche Forschung stammen aus den Angaben zu Plan Forschung, nicht aus dem Gutachten. Das Gutachten betrifft nur Plan Werk.\n- **C:** Ein starkes Argument hättest du noch nutzen können: Laut Gutachten investiert Brams auch ohne Zuschuss 250 Mio. €. Vielleicht käme der neue Anbieter also auch ohne die Hilfe.\n\n**Zur Musterlösung:** Sie argumentiert ähnlich wie du. In D lässt sie ausdrücklich auch Plan Werk gelten, weil nur er direkt auf Batterien aus dem eigenen Land zielt. Entscheidend ist die begründete Abwägung, nicht welchen Plan man wählt.\n\nAls Nächstes wird „Wachstums- und Beschäftigungswirkungen mit Modellen erklären“ vorgeschlagen. **Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+      "expectedStateVersion": 50,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b64bd0aa-6a7f-52c4-a0ea-fc8fe842d164",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 21
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wachstums- und Beschäftigungswirkungen mit Modellen erklären\n\nDie Frage dahinter: **Eine Regierung verspricht mit einer Maßnahme „Wachstum und Arbeitsplätze“. Wie genau soll das funktionieren?**\n\nEin Beispiel: Ein Modellland steckt im Abschwung. Baufirmen haben kaum Aufträge, viele Bauleute suchen Arbeit. Der Staat lässt für 6 Milliarden Euro alte Brücken erneuern.\n\nZwei Modelle schauen darauf verschieden:\n\n- **Nachfragemodell:** Haben die Betriebe genug Aufträge?\n- **Angebotsmodell:** Was können die Betriebe auf Dauer herstellen?\n\n**Was ist deine erste Idee: Wie führt der Brückenauftrag Schritt für Schritt zu mehr Arbeitsplätzen? Und könnten die neuen Brücken auch nach den Bauarbeiten noch etwas bewirken?**\n\nDen Multiplikator kennst du schon, du kannst ihn hier gern nutzen. Ich kann dir den Weg auch erst erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

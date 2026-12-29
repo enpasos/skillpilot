@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "74c615c8-c5ef-54b4-af97-be77397bb789",
+ "label": "changing-patterns-of-work",
+ "title": "Wie sich Arbeit verschiebt",
+ "taskId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+ "contentSha256": "sha256:a2386107d9c1ff622a55a1ace170204d0c7dfe3d49a40c359f05b7327cfcdfc2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 159,
+   "firstGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 158
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+     "completed": true,
+     "turn": 164,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 161,
+   "conversation": 29,
+   "stoppedAtGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 162,
+   "newLearningSession": true,
+   "resumedAtGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:052f807606c9607dd0a707a559b7383d22f0a5b04393f3cdf8bb4ae9a403cbf3",
+    "rubricRevision": "sha256:2df97cbf05eee2285e647b4423af0ef8909a6e5d601e15967804bfba75e92e3e",
+    "fingerprint": "sha256:ec43b0c06f19bd038c01c8aec732c56cbc78bcc24bea20ec772ea4305ab3d3dc",
+    "passedAt": "2026-12-28T22:34:43.293904Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 166,
+   "taskCoverage": 1,
+   "handedInTurn": 167,
+   "evaluatedInTurn": 167,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 167,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 167,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:052f807606c9607dd0a707a559b7383d22f0a5b04393f3cdf8bb4ae9a403cbf3",
+    "rubricRevision": "sha256:2df97cbf05eee2285e647b4423af0ef8909a6e5d601e15967804bfba75e92e3e",
+    "fingerprint": "sha256:ec43b0c06f19bd038c01c8aec732c56cbc78bcc24bea20ec772ea4305ab3d3dc",
+    "passedAt": "2026-12-28T22:34:43.293904Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "toTitle": "Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden",
+   "to": {
+    "block": "understanding-unemployment",
+    "unitId": "3179d3e5-43bf-50cd-9178-42426e301662"
+   },
+   "turn": 168,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 158,
+   "goalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 166,
+   "goalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 168,
+   "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:32:50.347Z",
+   "endedAt": "2026-12-28T22:33:13.075Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:33:13.717Z",
+   "endedAt": "2026-12-28T22:34:59.940Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "643cb9b3-5b7c-59f6-8383-1af413426c88": "Veränderungen auf dem Arbeitsmarkt beschreiben",
+  "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123": "Fabrik, Pflegedienst und die Zahlen eines Modelllands",
+  "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32": "Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden",
+  "94264f00-d0b2-564c-8338-747228390c20": "Lohnforderung und Angebot in einer Tarifverhandlung beurteilen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.483,
+  "learnerUsd": 0.0861,
+  "totalUsd": 0.5691
+ },
+ "startedAt": "2026-12-28T22:32:50.347Z",
+ "finishedAt": "2026-12-28T22:34:59.940Z",
+ "transcript": [
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen auf dem Arbeitsmarkt beschreiben\n\n**Beispiel:** Selma bearbeitet bei der erfundenen Versicherung Talblick Schadensmeldungen. Früher tippte sie jede Meldung ab, heute liest ein Programm sie ein. Verschwindet ihr Beruf?\n\n| Stunden für 100 Meldungen | früher | heute |\n|---|---|---|\n| Daten erfassen | 20 | 2 |\n| beraten, schwierige Fälle klären | 20 | 23 |\n| **zusammen** | **40** | **25** |\n\n- **Tätigkeit ist nicht Beruf:** Das Programm übernimmt vor allem Routine. Der Anteil von Beratung und schwierigen Fällen steigt von 50 % auf 92 %. Selmas Beruf bleibt, verlangt aber anderes Können.\n- **Personalbedarf:** Entscheidend sind die Stunden je Fall *und* die Menge der Fälle. Bei 160 statt 100 Meldungen wären wieder 40 Stunden nötig.\n- **Sektoren:** Die Statistik ordnet Stellen nach dem Betrieb ein, nicht nach der Tätigkeit. So kann Arbeit von der Industrie zu den Dienstleistungen wandern. In Deutschland stieg deren Anteil von 72,6 % (2005) auf 75,9 % (2025), also um 3,3 Prozentpunkte.\n- **Beschäftigungsformen:** Auch Teilzeit und Befristung können sich verschieben. Der Anteil der Befristeten sank von 8,6 % auf 6,5 %, wobei die Zahlen wegen geänderter Erfassung nur eingeschränkt vergleichbar sind.\n\n**Vorsicht:** Solche Daten zeigen, *was* sich verschiebt, aber noch nicht, *warum*. Neben der Digitalisierung wirkt zum Beispiel auch die Alterung.\n\n**Deine erste Idee:** In einem Land steigt die Teilzeitquote insgesamt, obwohl sie in jedem einzelnen Sektor gleich bleibt. Wie kann das sein?\n\nDu kannst auch nachfragen oder direkt einen Übungsfall mit Zahlen verlangen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen auf dem Arbeitsmarkt beschreiben\n\nEs geht darum, aus Daten abzulesen, wie sich Arbeit zwischen Sektoren und Beschäftigungsformen verschiebt, und zu erklären, was die Digitalisierung damit zu tun haben kann.\n\n**Ein Beispiel zum Einstieg:** Selma bearbeitet bei der erfundenen Versicherung Talblick Schadensmeldungen. Früher tippte sie jede Meldung ab, heute liest ein Programm sie ein.\n\nSo viele Arbeitsstunden braucht Talblick für 100 Meldungen (Modelldaten):\n\n| Tätigkeit | früher | heute |\n|---|---|---|\n| Daten erfassen | 20 | 2 |\n| beraten, schwierige Fälle klären | 20 | 23 |\n| **zusammen** | **40** | **25** |\n\n**Was meinst du: Verschwindet Selmas Beruf?** Begründe mit den Zahlen, was sich an ihrer Arbeit ändert und was das für den Personalbedarf von Talblick bedeuten könnte.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, der Beruf verschwindet nicht ganz, aber er verändert sich. Das Erfassen sinkt von 20 auf 2 Stunden, das Beraten steigt von 20 auf 23 Stunden, sodass Talblick für 100 Meldungen nur noch 25 statt 40 Stunden braucht (minus 15 Stunden, also 37,5 % weniger) und bei gleich vielen Meldungen wohl weniger Personal nötig ist, außer die Zahl der Meldungen wächst stark (dafür müsste sie um 60 % steigen, denn 40 : 25 = 1,6).",
+   "coach": [
+    "**Das stimmt, und du hast es sauber begründet.** Die 37,5 % weniger Zeit und die nötigen 60 % mehr Meldungen sind richtig berechnet. Beides gilt, solange die Stunden je Meldung so bleiben wie heute.\n\nEine Ergänzung: Auch das Gewicht der Tätigkeiten verschiebt sich. Beraten und Klären machten früher 50 % von Selmas Arbeitszeit bei diesen Meldungen aus, heute 92 %. Der Beruf bleibt, verlangt aber anderes Können.\n\nJetzt geht es vom einzelnen Betrieb zur ganzen Wirtschaft.\n\n**Mehr Teilzeit im Hafental**\n\nDas Hafental ist eine erfundene Modellregion. Landwirtschaft gibt es dort nicht.\n\n| Beschäftigte | 2010 | 2025 |\n|---|---|---|\n| Industrie | 40 000 | 30 000 |\n| davon in Teilzeit | 4 000 | 3 000 |\n| Dienstleistungen | 60 000 | 90 000 |\n| davon in Teilzeit | 24 000 | 36 000 |\n\n**a)** Berechne für beide Jahre den Anteil der Dienstleistungen und die Teilzeitquote der ganzen Region. Gib beide Veränderungen in Prozentpunkten an.\n\n**b)** Berechne die Teilzeitquote auch in jedem Sektor für beide Jahre. Erkläre, warum die Quote der ganzen Region trotzdem steigt.\n\n**c)** In einer Fabrik macht jede Person dieselbe Arbeit wie im Vorjahr. Trotzdem zählt die Statistik 50 Beschäftigte weniger in der Industrie und 50 mehr in den Dienstleistungen. Erschließe, was geschehen sein kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen auf dem Arbeitsmarkt beschreiben\n\nSelma bearbeitet bei der erfundenen Versicherung Talblick Schadensmeldungen. Früher tippte sie jede Meldung ab, heute liest ein Programm sie ein. **Verschwindet damit Selmas Beruf?**\n\nSo viele Arbeitsstunden braucht Talblick für 100 Meldungen (Modelldaten):\n\n| Tätigkeit | früher | heute |\n|---|---|---|\n| Daten erfassen | 20 | 2 |\n| beraten, schwierige Fälle klären | 20 | 23 |\n| **zusammen** | **40** | **25** |\n\nWas meinst du: Was ändert sich an Selmas Arbeit, und braucht Talblick jetzt weniger Personal? Eine erste Vermutung mit kurzer Begründung aus den Zahlen reicht.\n\nWenn dir das Thema noch neu ist, sag es einfach, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Selmas Beruf verschwindet nicht, er verschiebt sich. Das Abtippen fällt fast weg (20 auf 2 Stunden), Beraten und schwierige Fälle werden etwas mehr (20 auf 23 Stunden).\n\nFür 100 Meldungen braucht Talblick statt 40 nur noch 25 Stunden, also 15 Stunden oder 15/40 = 37,5 % weniger. Weniger Personal braucht die Firma aber nur, wenn die Zahl der Meldungen gleich bleibt. Kämen z. B. 160 Meldungen, wären es 1,6 · 25 = 40 Stunden, also genauso viel Arbeit wie früher.",
+   "coach": [
+    "Das stimmt, und deine Rechnung passt. Besonders wichtig ist deine Einschränkung: Weniger Stunden je Meldung heißt nur bei gleicher Menge auch weniger Arbeitsbedarf. Die Verschiebung im Beruf sieht man auch an den Anteilen: Beraten und Klären machten früher 50 % der Zeit aus, heute 92 % (23 von 25 Stunden).\n\nJetzt geht der Blick von einem Beruf auf eine ganze Region. Das Hafental ist erfunden, Landwirtschaft gibt es dort nicht.\n\n| Beschäftigte | 2010 | 2025 |\n|---|---|---|\n| Industrie | 40 000 | 30 000 |\n| davon in Teilzeit | 4 000 | 3 000 |\n| Dienstleistungen | 60 000 | 90 000 |\n| davon in Teilzeit | 24 000 | 36 000 |\n\n**a)** Beschreibe mit Zahlen, wie sich die Beschäftigung zwischen den Sektoren und zwischen Teilzeit und Vollzeit verschoben hat. Nutze Anteile für die ganze Region und gib die Veränderungen in Prozentpunkten an.\n\n**b)** Berechne die Teilzeitquote auch für jeden Sektor einzeln. Erkläre, was dir im Vergleich zur ganzen Region auffällt und wie es dazu kommt.\n\n**c)** Die Industriebetriebe im Hafental haben in diesen Jahren stark digitalisiert. Erkläre, wie das zu einer Verschiebung zwischen den Sektoren beitragen *kann*. Geh dabei von den Tätigkeiten aus. Kannst du aus der Tabelle auch schließen, dass die Digitalisierung die Ursache war?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Insgesamt gab es 2010 100 000 Beschäftigte (40 000 + 60 000) und 2025 120 000 (30 000 + 90 000).\n\n| Anteil an allen | 2010 | 2025 | Veränderung |\n|---|---|---|---|\n| Industrie | 40 % | 25 % | −15 Prozentpunkte |\n| Dienstleistungen | 60 % | 75 % | +15 Prozentpunkte |\n| Teilzeit | 28 000 / 100 000 = 28 % | 39 000 / 120 000 = 32,5 % | +4,5 Prozentpunkte |\n| Vollzeit | 72 % | 67,5 % | −4,5 Prozentpunkte |\n\nDie Beschäftigung hat sich also zu den Dienstleistungen verschoben und anteilig zur Teilzeit. Die Vollzeit ist trotzdem absolut gewachsen, von 72 000 auf 81 000.\n\n**b)** Teilzeitquote je Sektor:\n- Industrie: 4 000 / 40 000 = 10 %, später 3 000 / 30 000 = 10 %\n- Dienstleistungen: 24 000 / 60 000 = 40 %, später 36 000 / 90 000 = 40 %\n\nIn keinem Sektor hat sich die Quote geändert, in der ganzen Region steigt sie aber. Das liegt daran, dass der Dienstleistungssektor mit der hohen Quote jetzt mehr Gewicht hat.\nProbe: 0,25 · 10 % + 0,75 · 40 % = 32,5 %, das passt.\n\n**c)** Durch die Digitalisierung können in der Industrie Routinetätigkeiten wegfallen, z. B. Daten erfassen oder Maschinen überwachen. Wenn die Betriebe dann nicht entsprechend mehr verkaufen, brauchen sie weniger Personal. Gleichzeitig können neue Aufgaben wie IT-Betreuung, Beratung oder Wartung entstehen. Werden die von eigenen Dienstleistungsfirmen erledigt, zählen sie zu den Dienstleistungen.\n\nDass die Digitalisierung die Ursache *war*, kann ich aus der Tabelle aber nicht schließen. Sie zeigt nur Beschäftigtenzahlen zu zwei Zeitpunkten, nichts über Tätigkeiten oder Produktion. Es könnte auch an Verlagerungen ins Ausland, an gesunkener Nachfrage nach den Industriegütern oder an mehr Nachfrage nach Pflege und anderen Diensten liegen. Dafür bräuchte man z. B. Daten zur Industrieproduktion und zu den Tätigkeiten, am besten auch den Vergleich mit Betrieben, die weniger digitalisiert haben.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Veränderungen auf dem Arbeitsmarkt beschreiben“ ist damit aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **a)** Du hast die Verschiebung zu Dienstleistungen und Teilzeit sauber belegt. Gut war auch der Hinweis, dass die Vollzeit absolut trotzdem wächst: Ein sinkender Anteil heißt nicht automatisch weniger Stellen.\n- **b)** Die Quoten in beiden Sektoren bleiben gleich, die Gesamtquote steigt allein durch das größere Gewicht der Dienstleistungen. Deine Probe zeigt das genau.\n- **c)** Du hast den Weg von den Tätigkeiten über den Personalbedarf zur Zählung nach Betrieben erklärt und klar getrennt, was *beitragen kann* und was die Tabelle belegt. Auch deine alternativen Ursachen sind plausibel.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Fabrik, Pflegedienst und die Zahlen eines Modelllands“**.\n\nWollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist in der Kartenansicht bereit: **1 Karte** ist heute fällig. Decke sie dort auf und bewerte selbst, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib hier wieder „weiter“. Dann geht es zur Prüfungsaufgabe „Fabrik, Pflegedienst und die Zahlen eines Modelllands“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 92,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fabrik, Pflegedienst und die Zahlen eines Modelllands\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bewertet und besprochen wird erst danach.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Beschäftigung im Modellland\n\nDie Landwirtschaft ist sehr klein und fehlt deshalb in der Tabelle. Alle Zahlen sind Beschäftigte in Tausend. Die Zählweise blieb immer gleich. Wer in Teilzeit arbeitet, kann auch befristet beschäftigt sein.\n\n| Beschäftigte in Tausend | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Industrie | 500 | 450 | 400 |\n| davon in Teilzeit | 100 | 70 | 40 |\n| Dienstleistungen | 500 | 650 | 800 |\n| davon in Teilzeit | 200 | 260 | 320 |\n| beide Sektoren zusammen | 1 000 | 1 100 | 1 200 |\n| davon befristet | 80 | 110 | 90 |\n\n### Material: Zwei Betriebe im Modellland\n\nEine Fabrik verpackt ihre Ware heute mit Automaten. Früher füllten und beschrifteten vor allem Teilzeitkräfte in kurzen Schichten die Pakete. Die Programme der Automaten wartet eine Softwarefirma. Sie hat dafür Personal eingestellt.\n\nEin Pflegedienst besucht Menschen zu Hause. Nach jedem Besuch müssen dieselben Angaben in feste Formulare. Heute füllt ein Programm die meisten Felder aus. Auf der Warteliste des Pflegedienstes standen viele Menschen.\n\n| | früher | heute |\n|---|---|---|\n| **Fabrik:** Pakete füllen und beschriften, Stunden je 1 000 Pakete | 16 | 2 |\n| **Fabrik:** Störungen finden und beheben, Stunden je 1 000 Pakete | 4 | 6 |\n| **Fabrik:** Pakete pro Woche | 50 000 | 50 000 |\n| **Pflegedienst:** Formulare ausfüllen, Stunden je 100 Besuche | 30 | 10 |\n| **Pflegedienst:** pflegen und Gespräche führen, Stunden je 100 Besuche | 50 | 50 |\n| **Pflegedienst:** Besuche pro Woche | 500 | 800 |\n\n### Aufgaben\n\n**A.** Berechne für 2005, 2015 und 2025 den Anteil der Dienstleistungen und den Anteil der Befristeten an allen Beschäftigten beider Sektoren. Beschreibe, wie sich die beiden Anteile entwickeln. Gib für beide die Veränderung von 2005 bis 2025 in Prozentpunkten an. Vergleiche dann 2005 und 2025: Entwickeln sich Anteil und Zahl der Befristeten in dieselbe Richtung? Erkläre anhand der Veränderung der Gesamtzahl der Beschäftigten, wie beide Entwicklungen zusammenpassen.\n\n**B.** Jemand sagt: „Die Teilzeitquote beider Sektoren zusammen beträgt 2005 und 2025 jeweils 30 %. Bei der Teilzeit hat sich also nichts verändert.“ Prüfe diese Behauptung. Berechne dazu die Teilzeitquote in jedem Sektor für 2005 und 2025. Erkläre, wie die gemeinsame Quote trotzdem gleich bleiben kann. Gib außerdem an, um wie viele Menschen sich die Zahl der Teilzeitbeschäftigten in beiden Sektoren zusammen von 2005 bis 2025 geändert hat.\n\n**C.** Berechne für die Fabrik und den Pflegedienst, wie viele Arbeitsstunden pro Woche früher nötig waren und heute nötig sind. Berücksichtige alle genannten Tätigkeiten. Erkläre für beide Betriebe, welche Tätigkeit die Technik zum großen Teil übernimmt und warum gerade diese. Erkläre dann, warum sich der Bedarf an Arbeitszeit in den beiden Betrieben verschieden entwickelt.\n\n**D.** Von 2005 bis 2025 sank im Modellland die Zahl der Teilzeitbeschäftigten in der Industrie. Die Zahl der Beschäftigten in den Dienstleistungen stieg. Schließe von der Wirkung auf eine mögliche Ursache: Erkläre für jede der beiden Veränderungen in einer Wirkungskette, wie die Digitalisierung dazu beigetragen haben kann. Stütze jede Kette auf eine passende Angabe aus dem Material. Eine Zeitung schreibt: „Die Tabelle beweist, dass die Digitalisierung diese Veränderungen verursacht hat.“ Beurteile diesen Satz mit einer Begründung. Nenne außerdem eine andere mögliche Ursache dafür, dass die Dienstleistungen wachsen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteile Dienstleistungen und Befristete**\n\n| | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Dienstleistungen | 500/1 000 = 50 % | 650/1 100 ≈ 59,1 % | 800/1 200 ≈ 66,7 % |\n| Befristete | 80/1 000 = 8 % | 110/1 100 = 10 % | 90/1 200 = 7,5 % |\n\n- Der Dienstleistungsanteil steigt durchgehend, von 2005 bis 2025 um rund 16,7 Prozentpunkte.\n- Der Befristetenanteil steigt erst und sinkt dann, von 2005 bis 2025 um 0,5 Prozentpunkte.\n- Anteil und Zahl entwickeln sich nicht in dieselbe Richtung: Die Zahl der Befristeten steigt von 80 000 auf 90 000 (+12,5 %), der Anteil sinkt. Das passt zusammen, weil die Gesamtzahl der Beschäftigten stärker wächst, nämlich von 1 000 000 auf 1 200 000 (+20 %).\n\n**B. Teilzeit**\n\n| Teilzeitquote | 2005 | 2025 |\n|---|---|---|\n| Industrie | 100/500 = 20 % | 40/400 = 10 % |\n| Dienstleistungen | 200/500 = 40 % | 320/800 = 40 % |\n| zusammen | 300/1 000 = 30 % | 360/1 200 = 30 % |\n\nDie Behauptung stimmt so nicht. Nur die gemeinsame Quote ist gleich. In der Industrie hat sie sich halbiert. Gleichzeitig haben die Dienstleistungen mit ihrer hohen Quote mehr Gewicht bekommen (von 1/2 auf 2/3). Beide Effekte heben sich genau auf.\n\nProbe: 2005: 1/2 · 20 % + 1/2 · 40 % = 30 %; 2025: 1/3 · 10 % + 2/3 · 40 % = 30 %.\n\nDie Zahl der Teilzeitbeschäftigten stieg von 300 000 auf 360 000, also um 60 000 Menschen (Industrie −60 000, Dienstleistungen +120 000).\n\n**C. Arbeitsstunden pro Woche**\n\n| | früher | heute |\n|---|---|---|\n| Fabrik (50 mal 1 000 Pakete) | (16 + 4) · 50 = 1 000 h | (2 + 6) · 50 = 400 h |\n| Pflegedienst (5 bzw. 8 mal 100 Besuche) | (30 + 50) · 5 = 400 h | (10 + 50) · 8 = 480 h |\n\n- **Fabrik:** Die Technik übernimmt vor allem das Füllen und Beschriften (16 auf 2 h). Das sind immer gleiche Handgriffe nach festen Regeln. Störungen zu finden ist dagegen von Fall zu Fall verschieden.\n- **Pflegedienst:** Die Technik übernimmt vor allem das Ausfüllen der Formulare (30 auf 10 h), weil es immer dieselben Angaben in festen Feldern sind. Pflege und Gespräche brauchen einen Menschen vor Ort und Eingehen auf die Person.\n- **Unterschied:** Die Fabrik verpackt gleich viel wie früher, also sinkt der Bedarf um 600 h (−60 %). Beim Pflegedienst sinkt der Aufwand je 100 Besuche zwar von 80 auf 60 h, aber die Besuche steigen um 60 % (die Warteliste zeigt die Nachfrage). Deshalb steigt der Bedarf um 80 h (+20 %). Bei 500 Besuchen wären es nur 300 h gewesen.\n\n**D. Wirkungsketten**\n\n1. **Weniger Teilzeit in der Industrie:** Automaten übernehmen das Füllen und Beschriften → dafür werden viel weniger Stunden gebraucht (16 auf 2 h je 1 000 Pakete) → diese Arbeit machten vor allem Teilzeitkräfte in kurzen Schichten → ihre Stellen fallen weg → die Teilzeitbeschäftigung in der Industrie sinkt.\n2. **Mehr Beschäftigte in den Dienstleistungen:** Die Automaten brauchen Programme → eine Softwarefirma wartet sie → sie stellt dafür Personal ein → diese Stellen zählen zu den Dienstleistungen → die Beschäftigung dort steigt.\n\n**Zum Zeitungssatz:** Er ist nicht haltbar. Die Tabelle zeigt nur, wie viele Menschen zu drei Zeitpunkten wo gearbeitet haben, aber nicht warum. Die beiden Betriebe zeigen, wie es passieren *kann*, sind aber nur Einzelbeispiele und stehen nicht für das ganze Modellland. Die Teilzeit in der Industrie könnte z. B. auch wegen geänderter Arbeitszeitmodelle oder verlagerter Produktion gesunken sein.\n\n**Andere Ursache für wachsende Dienstleistungen:** Die Bevölkerung wird älter, dadurch wird mehr Pflege und medizinische Versorgung nachgefragt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Fabrik, Pflegedienst und die Zahlen eines Modelllands“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Anteile | 3/3 | Alle Anteile und Veränderungen stimmen. Du erklärst, warum es mehr Befristete gibt (+12,5 %), obwohl ihr Anteil sinkt: Die Gesamtzahl wächst stärker (+20 %). |\n| **B** Teilzeit | 3/3 | Du widerlegst die Behauptung mit den Sektorquoten, zeigst die zwei gegenläufigen Effekte und nennst die 60 000 zusätzlichen Teilzeitbeschäftigten. |\n| **C** Betriebe | 3/3 | Die Wochenstunden stimmen (1 000 → 400 und 400 → 480). Du begründest den Unterschied richtig mit Zeit je Einheit *und* Menge. |\n| **D** Ursachen | 3/3 | Beide Wirkungsketten sind aus dem Material belegt, der Zeitungssatz ist begründet zurückgewiesen, und eine andere Ursache ist genannt. |\n\n**Ein Feinschliff zu D, ohne Punktabzug:** In der ersten Kette schreibst du „ihre Stellen fallen weg“. Vorsichtiger wäre „können wegfallen“, denn die Beschäftigten könnten auch andere Aufgaben übernehmen. Die Musterlösung formuliert deshalb mit Bedingung: *Wenn* die Fabrik mit weniger Schichten auskommt, können Teilzeitstellen wegfallen.\n\nFür das Wachstum der Dienstleistungen nennt die Musterlösung auch eine Kette über den Pflegedienst: Die gesparte Zeit ermöglicht mehr Besuche, und dafür werden womöglich weitere Kräfte eingestellt. Deine Kette über die Softwarefirma ist genauso gültig.\n\nAls Nächstes käme **„Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "704eb30f-41b5-5a94-9aa7-b8f6fc7ef123",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden\n\nIn der erfundenen Modellregion Auental sind **900 Menschen arbeitslos**, und gleichzeitig sind **600 Stellen frei**:\n\n| Berufsgruppe | Arbeitslose | offene Stellen |\n|---|---|---|\n| Druck | 300 | 50 |\n| Pflege | 100 | 350 |\n| Handel | 500 | 200 |\n| zusammen | 900 | 600 |\n\nDazu drei Beobachtungen:\n\n- **Olga** ist Druckerin. Weil immer mehr Menschen online lesen, hat ihre Druckerei für immer geschlossen. Für die freien Stellen fehlt ihr die Ausbildung.\n- **Emre** ist gelernter Pfleger und gerade erst hergezogen. Er vergleicht Stellen und bewirbt sich.\n- **Im Handel** läuft es schlecht: Auental steckt im Abschwung, und viele Haushalte schieben Käufe auf.\n\n**Warum werden die 600 Stellen nicht einfach besetzt?** Was meinst du: Woran liegt es bei Olga, bei Emre und im Handel jeweils, dass Menschen arbeitslos sind? Eine erste Vermutung in eigenen Worten genügt, auch ohne Fachbegriffe.\n\nWenn dir die Formen der Arbeitslosigkeit noch neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

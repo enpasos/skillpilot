@@ -1,0 +1,1641 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf",
+ "label": "asking-economic-questions",
+ "title": "Ökonomisch fragen",
+ "taskId": "d7817585-80cd-5d49-8453-7797065156ac",
+ "contentSha256": "sha256:ce2a76356ab84491ca7aa3b790323de31e3653a756fffa28081b7abd651e0b96",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e670b6cdca8e1ed5268902858a9f1fc0f8ff96b31cd4bdcc78648f9cff49fcff"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  },
+  {
+   "fromConversation": 15,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:cd8d9eb23c8283ca32d3bb45a981cc86fa20ef4f68b7ac9cf85ad6fae295e5bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:208f8dab92fce5831d8288b942381edb96d593fc5e86f1dd3eed3f9fe87bb900"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-971a7907",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "asking-economic-questions",
+   "what-works-against-unemployment",
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "spreading-investment-risk",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-971a7907/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:9bb71429751c243179d0c1c9e0c0e879fd8f06ffd50660ae311797e0ba4a17ce",
+   "sha256": "sha256:d4c2ba8f53259fb6114a80d4d571a8c3eaf5b8c904753695d369ea6bda81c90d",
+   "bytes": 461543,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 60,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+     "completed": true,
+     "turn": 8,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+     "completed": true,
+     "turn": 18,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 11,
+   "conversation": 1,
+   "stoppedAtGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 12,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d7817585-80cd-5d49-8453-7797065156ac",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4abef1faab3c520043908f395117e09c6b1e45b7ea18912779eb17b81ec3f235",
+    "rubricRevision": "sha256:67b031e3608042e5348d35c514abdcaf897266bd27c012ece9deb95ffff514b5",
+    "fingerprint": "sha256:89ca4f4bea19f6b641c2caf1356f6d3a0bc1e1d645b635f8d97d57baebc5379c",
+    "passedAt": "2026-12-29T00:58:18.858923Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4abef1faab3c520043908f395117e09c6b1e45b7ea18912779eb17b81ec3f235",
+    "rubricRevision": "sha256:67b031e3608042e5348d35c514abdcaf897266bd27c012ece9deb95ffff514b5",
+    "fingerprint": "sha256:89ca4f4bea19f6b641c2caf1356f6d3a0bc1e1d645b635f8d97d57baebc5379c",
+    "passedAt": "2026-12-29T00:58:18.858923Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "toTitle": "Eine wirtschaftliche Untersuchungsfrage präzisieren",
+   "to": {
+    "block": "investigating-your-own-question",
+    "unitId": "85ce2360-058e-5711-8b6c-a8798626936f"
+   },
+   "turn": 21,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:53:34.486Z",
+   "endedAt": "2026-12-29T00:55:54.814Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T00:55:55.634Z",
+   "endedAt": "2026-12-29T00:58:36.871Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72f45efc-459e-5407-b946-1bb1968135d2": "Fragestellungen von VWL und BWL unterscheiden",
+  "eee603d5-61d0-58e2-8f74-16de1e311630": "Mikroökonomische und makroökonomische Fragen unterscheiden",
+  "a6a8bf1a-a131-5f17-9113-02a1321899e4": "Volkswirtschaftliche Fragestellungen fachlich einordnen",
+  "f478f85e-87b1-505e-979a-8de1b3141019": "Wirtschaftswissenschaft und Beiträge anderer Fächer erklären",
+  "d7817585-80cd-5d49-8453-7797065156ac": "Leere Läden in der Innenstadt",
+  "d76af11e-7fb3-5e81-a622-9f3642efedaf": "Eine wirtschaftliche Untersuchungsfrage präzisieren",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "1d50c57f-14f2-50f3-8fe7-d102ffcb1099": "Lernkarten - Grundbegriffe des Wirtschaftens",
+  "8dcc6254-214c-5d3c-9d74-821b3e8091bd": "Lernkarten - Blickwinkel und Modelle der Wirtschaft",
+  "f5d76508-c5bb-5782-8b39-2ba21d7fe539": "Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären"
+ },
+ "cost": {
+  "coachUsd": 1.5003,
+  "learnerUsd": 0.1554,
+  "totalUsd": 1.6557
+ },
+ "startedAt": "2026-12-29T00:53:34.486Z",
+ "finishedAt": "2026-12-29T00:58:36.871Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein Lernziel geladen und stelle dir jetzt den Einstieg vor.\n\n**Dein aktives Lernziel: Fragestellungen von VWL und BWL unterscheiden**\n\nIn dieser Einheit sind **6 Lernkarten fällig**. Du kannst zuerst die Karten üben oder direkt mit dem Thema anfangen.\n\n**Zum Einstieg:** Ein erfundener Lieferdienst, Kistenweise, steht jeden Morgen auf der Ringstraße im Stau. Dazu kann man zwei Fragen stellen:\n\n1. Lohnt sich für Kistenweise ein Umweg, der Zeit spart, aber mehr Kraftstoff kostet?\n2. Wie würde sich der Verkehr verteilen, wenn die Ringstraße eine Gebühr kostete?\n\nWelche Frage gehört deiner Meinung nach zur **BWL** (Betriebswirtschaftslehre), welche zur **VWL** (Volkswirtschaftslehre), und woran machst du das fest?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Für die Karten schreib einfach „Karten“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72f45efc-459e-5407-b946-1bb1968135d2"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Frage 1 gehört zur BWL, weil es um die Entscheidung eines einzelnen Unternehmens geht, ob sich für Kistenweise die gesparte Zeit gegenüber den höheren Kraftstoffkosten lohnt. Frage 2 gehört zur VWL, weil sie den Verkehr insgesamt betrachtet, also wie viele Menschen und Firmen auf eine Gebühr reagieren.",
+   "coach": [
+    "Ja, beide Zuordnungen stimmen. Bei Frage 1 nennst du, was untersucht wird: eine Entscheidung des Unternehmens, bei der es Zeitersparnis gegen Kraftstoffkosten abwägt. Bei Frage 2 ebenso: wie Menschen und Firmen auf eine Gebühr reagieren und was daraus für den Verkehr insgesamt folgt.\n\nJetzt ein neuer Fall, den du selbst durchdenkst:\n\n**a)** Ordne diese zwei Fragen der BWL oder der VWL zu und begründe jeweils kurz:\n\n- Eine Kette mit 400 Fitnessstudios fragt: „Sollen wir unseren Monatsbeitrag erhöhen?“\n- Eine Forscherin fragt: „Wie ändert ein einzelner Haushalt seine Ausgaben für Sport, wenn Studiobeiträge teurer werden?“\n\n**b)** Der Mindestlohn steigt. Formuliere dazu selbst eine Frage, die zur BWL gehört, und eine, die zur VWL gehört. Erkläre auch, was jedes der beiden Fächer dabei untersucht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Fitnesskette („Beitrag erhöhen?“): BWL.** Ein bestimmtes Unternehmen will eine Entscheidung für sich treffen. Es muss abwägen, ob die höheren Einnahmen pro Mitglied mehr bringen, als durch Kündigungen verloren geht.\n- **Forscherin (Haushalt und Sportausgaben): VWL.** Erst war ich unsicher, weil es nur um *einen* Haushalt geht. Sie will aber nicht einer bestimmten Familie bei ihrer Entscheidung helfen, sondern verstehen, wie Haushalte allgemein auf Preise reagieren. Das gehört zur VWL, genauer zur Mikroökonomie. Die Größe der untersuchten Einheit allein entscheidet also nicht.\n\n**b)**\n- **BWL-Frage:** „Soll eine Bäckerei nach der Erhöhung des Mindestlohns ihre Preise anheben, die Öffnungszeiten kürzen oder eine Maschine anschaffen?“ Die BWL untersucht hier, wie ein einzelner Betrieb mit den höheren Lohnkosten umgehen kann, damit er weiter Gewinn macht.\n- **VWL-Frage:** „Wie wirkt sich ein höherer Mindestlohn auf die Beschäftigung und das Preisniveau in Deutschland aus?“ Die VWL untersucht hier, wie viele Unternehmen, Beschäftigte und Haushalte zusammen reagieren und was das für die gesamte Wirtschaft oder einen Markt bedeutet.",
+   "coach": [
+    "Alles richtig. Das Lernziel **„Fragestellungen von VWL und BWL unterscheiden“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Fitnesskette und Haushalt:** Du hast beide richtig zugeordnet. Stark ist vor allem, dass du deine Unsicherheit selbst aufgelöst hast: Nicht die Größe entscheidet, sondern was die Frage untersuchen will.\n- **Mindestlohn:** Du hast zum selben Thema eine passende Frage für jedes Fach formuliert und erklärt, was jedes daran untersucht.\n\nIn dieser Einheit sind jetzt **7 Lernkarten fällig**. Ich schlage vor, sie zuerst zu üben. Danach käme **„Mikroökonomische und makroökonomische Fragen unterscheiden“**, was gut an deinen Hinweis zur Mikroökonomie anschließt.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zu BWL und VWL?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, zunächst mit einem Stapel von **3 fälligen Karten** (von insgesamt 7 in der Einheit). Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach **„weiter“**, dann machen wir mit dem nächsten Schritt weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid, und wir gehen gleich zu **Mikro- und Makroökonomie**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die ersten Karten sind durch. Ich habe den nächsten Stapel gestartet: Er hat nur **1 Karte**. Insgesamt sind in der Einheit noch 4 Karten fällig.\n\nSchreib danach wieder **„weiter“**. Wenn du die übrigen Karten lieber überspringen willst, schreib **„Thema“**, dann gehen wir direkt zu **Mikro- und Makroökonomie**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt kommt der letzte Stapel mit **3 Karten**. Wenn du ihn durch hast, schreib **„weiter“**, dann steigen wir in **Mikro- und Makroökonomie** ein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1d50c57f-14f2-50f3-8fe7-d102ffcb1099",
+      "practiceScopeId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Mikroökonomische und makroökonomische Fragen unterscheiden**\n\nDie **Mikroökonomie** untersucht einzelne Akteure (etwa einen Haushalt oder ein Unternehmen) oder einzelne Märkte. Die **Makroökonomie** betrachtet die Wirtschaft als Ganzes, etwa die gesamte Produktion oder Beschäftigung eines Landes.\n\nSpannend wird es, wenn man von einer Ebene auf die andere schließt. Ein erfundenes Beispiel: Deniz verdient 2.000 Euro im Monat und gibt bisher alles aus. Ab jetzt legt er jeden Monat 200 Euro zurück. Nach einem Jahr hat er 2.400 Euro gespart.\n\n1. Ist die Frage „Wie viel kann Deniz in einem Jahr sparen?“ mikro- oder makroökonomisch? Und die Frage „Was passiert mit der Produktion im Land, wenn alle Haushalte so sparen?“ Begründe beides kurz.\n2. Darf man folgern: „Bei Deniz klappt der Plan, also klappt er auch, wenn alle gleichzeitig so sparen“? Was vermutest du, und warum?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6a8bf1a-a131-5f17-9113-02a1321899e4"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Deniz:** „Wie viel kann Deniz in einem Jahr sparen?“ ist mikroökonomisch, weil es nur um einen einzelnen Haushalt geht (200 € · 12 = 2.400 €). Die Frage nach der Produktion, wenn alle Haushalte so sparen, ist makroökonomisch, weil sie die Wirtschaft des ganzen Landes betrifft.\n\n2. **Schluss auf alle:** Ich vermute, das darf man nicht einfach folgern. Wenn alle weniger ausgeben, verkaufen die Unternehmen weniger, produzieren vielleicht weniger und kürzen Löhne oder Stellen. Dann sinken Einkommen, auch das von Deniz, und am Ende kann vielleicht gar nicht jeder so viel sparen wie geplant.",
+   "coach": [
+    "Sehr gut, beides stimmt. Deine Kette zeigt auch den Kern: Die Ausgaben der einen sind die Einnahmen der anderen. Was für Deniz allein gilt, hängt davon ab, dass sein Einkommen gleich bleibt, und genau das ist nicht mehr sicher, wenn alle sparen.\n\nZwei Dinge möchte ich noch von dir sehen:\n\n**a)** „Wie ändert sich der Preis für Brot in ganz Deutschland, wenn Mehl teurer wird?“ Millionen Menschen kaufen Brot. Ist das eine mikro- oder eine makroökonomische Frage? Begründe.\n\n**b)** Jetzt in die andere Richtung: Eine Zeitung meldet: „Das gesamte Einkommen im Land ist um 2 % gestiegen. Also verdient auch Deniz jetzt mehr.“ Was hältst du von diesem Schluss? Begründe, und nenne eine Angabe, die man bräuchte, um etwas über Deniz sagen zu können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Brotfrage ist **mikroökonomisch**. Sie untersucht einen einzelnen Markt, nämlich den für Brot: wie sich dort der Preis ändert, wenn ein Kostenfaktor (Mehl) teurer wird. Dass Millionen Menschen Brot kaufen und es um ganz Deutschland geht, macht die Frage noch nicht makroökonomisch. Dafür müsste es um die Wirtschaft als Ganzes gehen, zum Beispiel um das allgemeine Preisniveau oder die Inflation.\n\n**b)** Der Schluss ist **nicht zulässig**. Die 2 % gelten für die Summe aller Einkommen und sagen nicht, wie sich der Zuwachs verteilt. Einige können deutlich mehr verdienen, während Deniz gleich viel oder sogar weniger bekommt.\n\nKurzes Rechenbeispiel mit zwei Personen: vorher 2.000 € + 3.000 € = 5.000 €, nachher 1.900 € + 3.200 € = 5.100 €. Das Gesamteinkommen ist um 2 % gestiegen (100 / 5.000), die erste Person hat aber 5 % weniger.\n\nUm etwas über Deniz zu sagen, bräuchte man **sein eigenes Einkommen vorher und nachher**. Wenn man außerdem wissen will, ob er sich wirklich mehr leisten kann, müsste man auch wissen, wie stark die Preise gestiegen sind.",
+   "coach": [
+    "Das ist sicher verstanden. Das Lernziel **„Mikroökonomische und makroökonomische Fragen unterscheiden“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Ebene bestimmen:** Beim Brot hast du richtig erkannt, dass viele Käufer und „ganz Deutschland“ aus einem einzelnen Markt noch keine Makrofrage machen.\n- **Vom Einzelnen aufs Ganze:** Du hast mit einer Wirkungskette erklärt, warum das Sparen aller anders wirken kann als das Sparen von Deniz.\n- **Vom Ganzen auf den Einzelnen:** Dein Zahlenbeispiel zeigt sauber, dass die Summe um 2 % steigen und eine Person trotzdem 5 % verlieren kann. Auch der Hinweis auf die Preise ist gut.\n\nJetzt ist **1 Lernkarte** in dieser Einheit fällig. Ich schlage vor, sie kurz zu üben und dann mit **„Volkswirtschaftliche Fragestellungen fachlich einordnen“** weiterzumachen.\n\nPasst das so, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eee603d5-61d0-58e2-8f74-16de1e311630",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a6a8bf1a-a131-5f17-9113-02a1321899e4"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die **1 fällige Karte** ist gestartet. Beantworte und bewerte sie in der Kartenansicht und schreib danach **„weiter“**. Dann geht es mit **„Volkswirtschaftliche Fragestellungen fachlich einordnen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "8dcc6254-214c-5d3c-9d74-821b3e8091bd",
+      "practiceScopeId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Volkswirtschaftliche Fragestellungen fachlich einordnen**\n\nGesamtwirtschaftliche Fragen lassen sich Themenbereichen der VWL zuordnen:\n\n| Themenbereich | Was wird erklärt? |\n|---|---|\n| **Preisniveau** | wie teuer ein typischer Warenkorb insgesamt ist |\n| **Konjunktur** | das kurzfristige Auf und Ab der gesamten Produktion |\n| **Wachstum** | wie viel ein Land langfristig mehr herstellen kann |\n| **Beschäftigung** | wie viele Menschen bezahlte Arbeit haben |\n| **Außenwirtschaft** | der Handel mit anderen Ländern |\n| **Verteilung** | wie sich Einkommen und Lasten auf Gruppen verteilen |\n| **Staatsfinanzen** | Einnahmen und Ausgaben des Staates |\n\nDer Trick: Entscheidend ist nicht das auffälligste Stichwort, sondern **was erklärt werden soll**. Fragt jemand: „Trifft teures Öl arme Haushalte stärker?“, dann ist der Ölpreis nur die Ursache. Untersucht wird die **Verteilung** der Last.\n\n**Jetzt du:** Ein erfundenes Modellland erhöht die Mehrwertsteuer. Ordne jede Frage einem Bereich zu und begründe kurz, welche Größe worauf wirkt:\n\n1. Wie viel nimmt der Staat dadurch zusätzlich ein?\n2. Belastet die teurere Mehrwertsteuer Haushalte mit niedrigem Einkommen stärker?\n3. Stellen die Unternehmen in den nächsten Monaten insgesamt weniger her, weil weniger gekauft wird?\n4. Wie stark verteuert sich dadurch der gesamte Warenkorb?\n5. Kaufen die Menschen weniger Waren aus anderen Ländern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6a8bf1a-a131-5f17-9113-02a1321899e4"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f478f85e-87b1-505e-979a-8de1b3141019"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\nHeute gespeichert sind **„Fragestellungen von VWL und BWL unterscheiden“** und **„Mikroökonomische und makroökonomische Fragen unterscheiden“**. Das begonnene Ziel **„Volkswirtschaftliche Fragestellungen fachlich einordnen“** ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volkswirtschaftliche Fragestellungen fachlich einordnen\n\nEs geht darum, bei einer Frage zur Gesamtwirtschaft zu erkennen, **was eigentlich erklärt werden soll**, und danach den Themenbereich zu wählen.\n\n| Themenbereich | Was wird erklärt? |\n|---|---|\n| Preisniveau | wie teuer ein typischer Warenkorb insgesamt ist |\n| Konjunktur | das kurzfristige Auf und Ab der gesamten Produktion |\n| Beschäftigung | wie viele Menschen bezahlte Arbeit haben |\n| Außenwirtschaft | Importe und Exporte, also der Handel mit anderen Ländern |\n| Verteilung | wie sich Einkommen und Lasten auf Gruppen verteilen |\n| Staatsfinanzen | Einnahmen und Ausgaben des Staates |\n\n**Beispiel:** Modellland kauft sein Öl im Ausland, und es wird viel teurer. Jemand fragt: „Trifft das Haushalte mit wenig Einkommen stärker?“\n\nDas Wort „teuer“ lockt zum Preisniveau. Untersucht wird aber, wie unterschiedlich die Last auf die Haushalte fällt, also gehört die Frage zur **Verteilung**. Der höhere Ölpreis ist nur die Ursache.\n\n**Deine erste Idee:** Wohin gehört die folgende Frage, und was wird darin untersucht?\n\n> „Verliert der Staat Steuereinnahmen, weil die Betriebe wegen des teuren Öls weniger verdienen?“\n\nWenn du erst noch etwas erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f478f85e-87b1-505e-979a-8de1b3141019"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Frage gehört zu den **Staatsfinanzen**. Untersucht wird, ob der Staat weniger Geld einnimmt. Das teure Öl und die geringeren Gewinne der Betriebe sind nur die Ursache bzw. der Weg dorthin.",
+   "coach": [
+    "Richtig, und gut begründet: Du hast die **untersuchte Größe** (die Steuereinnahmen des Staates) sauber von der Ursache und dem Weg dorthin getrennt.\n\nJetzt ein neuer Fall, in dem du das selbst durchgehend anwendest.\n\n**Neue Software in Modellland**\n\nIn Modellland führen sehr viele Unternehmen eine neue Software ein. Sie erledigt Büroarbeit, die bisher Menschen gemacht haben. Forschende stellen vier Fragen:\n\n1. Wie viele bezahlte Arbeitsplätze gibt es im Land nach der Umstellung?\n2. Steigen hohe Löhne durch die Software schneller als niedrige?\n3. Verkauft Modellland mehr Waren an andere Länder, weil es billiger herstellen kann?\n4. Nimmt der Staat weniger Lohnsteuer ein, wenn weniger Löhne gezahlt werden?\n\nZur Auswahl stehen: Preisniveau, Konjunktur, Beschäftigung, Außenwirtschaft, Verteilung, Staatsfinanzen.\n\n**a)** Ordne jede Frage einem Themenbereich zu. Nenne jeweils die Größe, die erklärt werden soll.\n\n**b)** Mila sagt: „In Frage 3 steht *billiger*. Also gehört sie zum Preisniveau.“ Erkläre ihren Denkfehler mit der untersuchten Beziehung.\n\n**c)** Eine weitere Frage lautet: „Viele Beschäftigte fürchten um ihre Arbeit und kaufen weniger. Stellen die Unternehmen im Land deshalb in den nächsten Monaten insgesamt weniger her?“ Entscheide, ob sie zur Beschäftigung oder zur Konjunktur gehört, und begründe.\n\n**d)** Jetzt rückwärts: Formuliere zur neuen Software eine Frage, die zum Bereich Preisniveau gehört. Zeig, welche Größe auf welche wirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n\n1. **Beschäftigung.** Erklärt werden soll die Zahl der bezahlten Arbeitsplätze nach der Umstellung.\n2. **Verteilung.** Erklärt werden soll, wie sich hohe Löhne im Vergleich zu niedrigen entwickeln, also der Abstand zwischen den Lohngruppen.\n3. **Außenwirtschaft.** Erklärt werden soll, wie viele Waren Modellland an andere Länder verkauft, also die Exporte.\n4. **Staatsfinanzen.** Erklärt werden soll, wie viel Lohnsteuer der Staat einnimmt.\n\n**b) Milas Denkfehler**\n\nMila geht nur nach dem Signalwort „billiger“. Die Beziehung in Frage 3 ist: Software → niedrigere Herstellungskosten → **Exporte**. Das „billiger“ ist nur der Zwischenschritt. Untersucht werden die Exporte, nicht das Preisniveau, also wie teuer der ganze Warenkorb in Modellland ist. Außerdem heißt billiger herstellen noch nicht, dass die Unternehmen auch ihre Preise senken.\n\n**c) Konjunktur**\n\nUntersucht wird, ob die Unternehmen in den nächsten Monaten insgesamt weniger herstellen, also die kurzfristige Entwicklung der gesamten Produktion. Die Angst um die Arbeit und das geringere Kaufen sind die Ursache: Angst → weniger Konsum → Produktion. Zur Beschäftigung würde die Frage gehören, wenn gefragt wäre, wie viele Menschen dann noch Arbeit haben.\n\n**d) Frage zum Preisniveau**\n\n„Wird der typische Warenkorb in Modellland insgesamt billiger, weil viele Unternehmen mit der neuen Software günstiger arbeiten?“\n\nBeziehung: neue Software → niedrigere Kosten der Unternehmen → (falls sie das weitergeben) **Preisniveau**. Die untersuchte Größe ist das Preisniveau, also nicht nur der Preis einer einzelnen Ware.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Besonders gut ist, dass du Ursache, Zwischenschritt und untersuchte Größe trennst. Stark ist auch dein Zusatz, dass billiger herzustellen noch keine niedrigeren Preise bedeutet.\n\nZwei Fälle fehlen noch, dann ist das Bild vollständig. Du bist dabei nicht an die sechs Bereiche der Liste gebunden.\n\n**Neuer Fall:** In Modellland führen die Flüsse monatelang Niedrigwasser, und Frachtschiffe können kaum noch fahren.\n\n**A)** „Stellen die Betriebe deshalb in den nächsten Monaten insgesamt weniger her, und trifft das Beschäftigte mit niedrigen Löhnen härter als solche mit hohen?“\n\n**B)** „Wie viel mehr kann Modellland in zwanzig Jahren herstellen, wenn es jetzt neue Schienenwege baut?“\n\nOrdne beide Fragen ein und begründe kurz mit dem, was jeweils untersucht wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Diese Frage gehört zu zwei Bereichen**, weil sie zwei Dinge untersucht:\n\n- **Konjunktur:** „Stellen die Betriebe in den nächsten Monaten insgesamt weniger her?“ Erklärt werden soll die kurzfristige Entwicklung der gesamten Produktion.\n- **Verteilung:** „Trifft das Beschäftigte mit niedrigen Löhnen härter?“ Erklärt werden soll, wie sich die Last auf die Lohngruppen verteilt.\n\nDas Niedrigwasser ist nur die Ursache. Die Beziehung ist: Niedrigwasser → weniger Transport → weniger Produktion → ungleiche Folgen für die Lohngruppen.\n\n**B) Wirtschaftswachstum** (steht nicht in der Liste)\n\nUntersucht wird, wie viel Modellland in zwanzig Jahren herstellen *kann*, also die langfristige Entwicklung der Produktionsmöglichkeiten. Die neuen Schienenwege sind die Ursache. Zur Konjunktur passt das nicht, weil es dort um das kurzfristige Auf und Ab geht und nicht darum, wie viel das Land auf lange Sicht leisten kann. Zu den Staatsfinanzen würde die Frage nur gehören, wenn nach den Kosten der Schienen für den Staat gefragt wäre.",
+   "coach": [
+    "Alles richtig. In A hast du die zwei untersuchten Dinge sauber getrennt. In B hast du Wachstum von Konjunktur unterschieden und auch erklärt, wann die Frage zu den Staatsfinanzen gehören würde.\n\n**Damit ist „Volkswirtschaftliche Fragestellungen fachlich einordnen“ aus meiner Sicht beherrscht und gespeichert.** ✅\n\nAls Nächstes bietet sich **„Wirtschaftswissenschaft und Beiträge anderer Fächer erklären“** an. Darin vergleichst du an einer konkreten Frage, was die Wirtschaftswissenschaft und was ein anderes Fach daran untersucht.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6a8bf1a-a131-5f17-9113-02a1321899e4",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f478f85e-87b1-505e-979a-8de1b3141019"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftswissenschaft und Beiträge anderer Fächer erklären\n\nDie Idee dahinter: Verschiedene Fächer können **dieselbe Frage** untersuchen und jeweils einen anderen Teil davon beantworten.\n\n**Beispiel:** Auf der Ringstraße ist jeden Morgen Stau. Wie wird die Straße frei? (Die Zahlen sind erfunden.)\n\n- **Verkehrsforschung:** Wann ist die Straße überlastet? Sie misst, dass 1.800 Autos pro Stunde ohne Stau durchkommen, aber 2.000 fahren wollen. Also sind 200 zu viel.\n- **Wirtschaftswissenschaft:** Wie gehen Menschen mit dem knappen Platz um? In einem Versuch kostet die Fahrt 2 Euro, und 300 Autos fahren zu einer anderen Zeit oder gar nicht.\n- **Zusammen:** 2.000 − 300 = 1.700 Autos. Im Modell (anfangs freie Straße, gleichmäßige Ankunft) reicht die Gebühr also.\n\nDie Wirtschaftswissenschaft ist eine **Sozialwissenschaft**, weil sie untersucht, wie Menschen handeln, hier beim Entscheiden über knappe Güter. Kein Fach ersetzt dabei das andere.\n\nAußerdem gibt es drei Arten von Aussagen:\n- **beschreibend:** was ist\n- **erklärend:** warum es so ist\n- **wertend:** was sein soll\n\nFür eine Wertung reichen Daten allein nicht, dafür braucht man auch einen Maßstab wie Gerechtigkeit.\n\n**Deine erste Idee:** An einer Schule landet viel Mittagessen im Müll. Was könnte die Wirtschaftswissenschaft daran untersuchen, und was ein anderes Fach deiner Wahl? Wie würden sich die beiden Antworten ergänzen?\n\nWenn du vorher noch etwas erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Frage ist, warum so viel Mittagessen im Müll landet und wie man das ändern könnte.\n\n- **Wirtschaftswissenschaft:** Sie untersucht, wie sich Schüler und Kantine beim Umgang mit dem Essen entscheiden, zum Beispiel ob weniger weggeworfen wird, wenn man die Portionsgröße wählen kann und die kleine Portion weniger kostet.\n- **Ernährungswissenschaft:** Sie untersucht, welche Portionen und Zutaten Kinder in welchem Alter brauchen, damit sie satt und gesund versorgt sind.\n\nDie beiden ergänzen sich, weil die kleine Portion zwar Müll sparen kann, aber trotzdem genug Nährstoffe liefern muss. Ob man Essensreste mit einer Gebühr „bestrafen“ *soll*, wäre eine wertende Frage, für die man zusätzlich einen Maßstab wie Fairness braucht.",
+   "coach": [
+    "Das ist ein starker Einstieg. Du hast beide Fächer an derselben Frage unterschieden, gezeigt, wo sie sich ergänzen (weniger Müll, aber genug Nährstoffe), und die wertende Frage davon abgetrennt.\n\nEin Punkt zur Schärfung: Dass weniger weggeworfen wird, ist bisher eine **Vermutung**, die man erst prüfen müsste. Jetzt kannst du mit Zahlen arbeiten.\n\n**Das Gemüsegericht in der Kantine**\n\nIn einer erfundenen Kantine essen jeden Tag 100 Gäste. Nur wenige wählen das Gemüsegericht. Die Kantine fragt: Warum ist das so, und wie lässt es sich ändern? In einem Modellversuch ändert sie nur den Preis und den Platz des Gerichts. Die Gäste, das übrige Angebot und alles andere bleiben gleich.\n\n| Woche | Preis des Gemüsegerichts | Platz an der Theke | Gäste, die es am Tag wählen |\n|---|---|---|---|\n| 1 | 5 Euro | hinten | 20 |\n| 2 | 4 Euro | hinten | 30 |\n| 3 | 5 Euro | ganz vorn | 35 |\n| 4 | 4 Euro | ganz vorn | 45 |\n\n**a)** Vergleiche: Was kann die Wirtschaftswissenschaft an der Frage der Kantine untersuchen, und was die Psychologie? Nenne für jede Frage zwei Wochen, die du vergleichen würdest.\n\n**b)** Erkläre mit den Zahlen, wie sich beide Fächer bei der Antwort ergänzen. Sag, was dein Wochenvergleich über die Wirkung des Platzes zeigt und was über die Aufmerksamkeit der Gäste offenbleibt.\n\n**c)** Jemand sagt: „Der Platz an der Theke wirkt stärker als der Preis. Also hat die Psychologie recht, und die Wirtschaftswissenschaft ist überflüssig.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein drittes Fach findet heraus: „Viele Abteilungen essen gemeinsam. Neue Kollegen bestellen meist das, was in ihrer Gruppe üblich ist.“ Erschließe, welches Fach das war und welche Frage es gestellt hat.\n\n**e)** Zum Schluss:\n- Warum ist die Wirtschaftswissenschaft eine Sozialwissenschaft?\n- Formuliere zum Versuch je eine beschreibende, eine erklärende und eine wertende Aussage."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich der Fächer**\n\n- **Wirtschaftswissenschaft:** Wie entscheiden die Gäste, wenn sich der Preis ändert, sie also mehr oder weniger von ihrem knappen Geld hergeben müssen? Ich vergleiche Woche 1 und 2 (beide hinten, nur der Preis ist anders).\n- **Psychologie:** Wie beeinflussen Wahrnehmung und Aufmerksamkeit die Wahl? Ich vergleiche Woche 1 und 3 (beide 5 Euro, nur der Platz ist anders).\n\n**b) Ergänzung mit Zahlen**\n\n- Preis von 5 auf 4 Euro: hinten 30 − 20 = +10, vorn 45 − 35 = +10\n- Platz von hinten nach vorn: bei 5 Euro 35 − 20 = +15, bei 4 Euro 45 − 30 = +15\n- Beides zusammen: 45 − 20 = +25 = 10 + 15\n\nBeides bringt also mehr Gäste zum Gemüsegericht. Weil im Modell alles andere gleich bleibt, zeigt der Vergleich, dass der Platz die Wahl verändert. Offen bleibt, *warum*: Ob die Gäste das Gericht vorn wirklich eher bemerken, wurde nicht gemessen. Es könnte auch sein, dass sie einfach das nehmen, was sie zuerst erreichen. Das könnte die Psychologie prüfen, zum Beispiel durch Beobachten, wohin die Gäste schauen, oder durch Nachfragen.\n\n**c) Denkfehler**\n\nDass ein Einfluss stärker ist, macht den anderen nicht unwichtig: Der Preis bringt trotzdem 10 Gäste mehr. Außerdem gilt \"Platz stärker als Preis\" nur für diese Änderungen. Bei 2 Euro Preisnachlass könnte es anders aussehen, das wurde nicht getestet. Und die Wirtschaftswissenschaft kann auch die Wirkung des Platzes mit untersuchen, weil es um Entscheidungen geht.\n\n**d) Drittes Fach**\n\nIch würde sagen **Soziologie**. Die Frage war etwa: \"Wie beeinflussen Gruppen und ihre Gewohnheiten, welches Essen jemand wählt?\"\n\n**e) Zum Schluss**\n\n- Die Wirtschaftswissenschaft ist eine Sozialwissenschaft, weil sie untersucht, wie Menschen handeln und entscheiden, vor allem beim Umgang mit knappen Gütern, und wie sie dabei aufeinander wirken.\n- **Beschreibend:** In Woche 1 wählen 20 von 100 Gästen das Gemüsegericht.\n- **Erklärend:** In Woche 3 wählen es mehr Gäste als in Woche 1, weil es ganz vorn steht.\n- **Wertend:** Die Kantine sollte das Gemüsegericht nach vorn stellen, weil gesundes Essen gefördert werden soll. Der Maßstab ist hier Gesundheit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles trägt, und zwei Punkte sind besonders gut:\n\n- Du trennst, **was** die Zahlen zeigen (der Platz verändert die Wahl), von dem, was offenbleibt (**warum** er das tut).\n- Du bemerkst, dass „Platz wirkt stärker als Preis“ nur für die getesteten Änderungen gilt.\n\n**„Wirtschaftswissenschaft und Beiträge anderer Fächer erklären“ ist aus meiner Sicht damit beherrscht und gespeichert.** ✅\n\nAls Nächstes ist die Prüfungsaufgabe **„Leere Läden in der Innenstadt“** an der Reihe, der Abschluss dieser Einheit. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f478f85e-87b1-505e-979a-8de1b3141019",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d7817585-80cd-5d49-8453-7797065156ac"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leere Läden in der Innenstadt\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib **einmal vollständig** ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\nIn Modellstadt stehen 20 % der Läden in der Innenstadt leer. Auch in anderen Städten von Modellland schließen Geschäfte.\n\n**Material: Fragen aus einer Versammlung**\n- Frage 1: Lohnt es sich für die Buchhandlung Seitenweise, in einen kleineren Laden umzuziehen?\n- Frage 2: Wie wirkt die Höhe der Mieten darauf, wie viele Läden in der Innenstadt gesucht und angeboten werden?\n- Frage 3: Sinkt die gesamte Produktion von Modellland, weil alle Haushalte zusammen weniger ausgeben?\n- Frage 4: Wie verändert der Onlinehandel die Zahl der bezahlten Arbeitsplätze in ganz Modellland?\n\n**Material: Weniger Besucher am Samstag**\nAm Samstag kommen 25 % weniger Besucher in die Innenstädte von Modellland als vor 3 Jahren. Das merkt auch eine Warenhauskette mit 90 Filialen.\n\n**Material: Längere Öffnungszeiten**\nAls einziges Geschäft in Modellstadt öffnet der Schuhladen Sohle nun abends 2 Stunden länger. Sein Umsatz steigt von 40.000 auf 46.000 Euro im Monat, also um 15 %. Eine Befragung zeigt: Von den zusätzlichen 6.000 Euro hätten die Kunden sonst 5.400 Euro in anderen Läden in Modellland ausgegeben und 600 Euro gespart.\n\n**Material: Zwei Befunde aus der Forschung**\n- Befund 1: Wo Läden schließen, fallen Arbeitsplätze weg. Das trifft vor allem Haushalte mit niedrigen Einkommen. Ihr Einkommen sinkt prozentual stärker als das gesamte Einkommen des Landes. Deshalb sinkt ihr Anteil am Gesamteinkommen.\n- Befund 2: Bei Onlinehändlern in anderen Ländern ist vieles billiger. Haushalte geben deshalb mehr für Waren aus dem Ausland aus. Der Wert der Importe von Modellland steigt dadurch um 400 Millionen Euro im Jahr.\n\n**Material: Versuch mit Mieten**\nFür 10 leer stehende Läden bot Modellstadt neuen Mietern 1 Jahr lang einen Zuschuss von 50 % der Miete an. Für 8 Läden fanden sich schnell Mieter. Am Ende des Jahres hatten 5 dieser 8 Geschäfte wieder geschlossen, weil zu wenige Besucher kamen. In Gesprächen sagten viele Einwohner: „Früher traf man sich in der Innenstadt. Heute trifft sich meine Gruppe woanders.“\n\n---\n\n### Aufgaben\n\n**A.** Ordne jede der vier Fragen aus der Versammlung der Betriebswirtschaftslehre oder der Volkswirtschaftslehre zu. Entwickle dann aus dem Material zum Samstag zwei eigene Fragen: eine Frage der Betriebswirtschaftslehre und eine Frage der Volkswirtschaftslehre. Erkläre bei beiden, was das Fach hier untersucht und warum die Frage deshalb zu ihm gehört.\n\n**B.** Ein Händler sagt: „Der Monatsumsatz des Schuhladens ist um 15 % gestiegen. Wenn alle Läden in Modellland 2 Stunden länger öffnen, geben die Haushalte im ganzen Land auch 15 % mehr aus.“ Gib an, auf welcher Ebene die Beobachtung liegt und auf welcher Ebene der Schluss. Beurteile den Schluss und begründe dein Urteil mit der Befragung. Nenne außerdem aus der Liste der Versammlung eine mikroökonomische und eine makroökonomische Frage der Volkswirtschaftslehre.\n\n**C.** Schließe von der Antwort auf die Frage: Jeder der beiden Befunde beschreibt eine Kette von Wirkungen. Formuliere zu jedem Befund eine gesamtwirtschaftliche Frage nach der Größe, die sich am Ende der Kette verändert. Ordne beide Befunde je einem dieser Themenbereiche zu: Preisniveau, Konjunktur, Beschäftigung, Außenwirtschaft, Verteilung, Staatsfinanzen. Begründe jede Zuordnung damit, welche Größe auf welche wirkt.\n\n**D.** Die Stadt fragt: Wie bleiben die Läden dauerhaft vermietet? Ein Ratsmitglied sagt: „Der Versuch mit den Mieten ist eine Sache der Wirtschaftswissenschaft. Andere Fächer brauchen wir für die Antwort nicht.“ Beurteile diese Aussage. Vergleiche dazu, was die Wirtschaftswissenschaft und was eine andere Wissenschaft deiner Wahl an der Frage der Stadt untersucht. Erkläre mit einer Angabe aus dem Versuch, wie sich beide ergänzen. Gib außerdem in einem Satz an, warum die Wirtschaftswissenschaft eine Sozialwissenschaft ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7817585-80cd-5d49-8453-7797065156ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7817585-80cd-5d49-8453-7797065156ac",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung der vier Fragen**\n\n- **Frage 1: Betriebswirtschaftslehre.** Es geht um die Entscheidung eines einzelnen Betriebs, der Buchhandlung.\n- **Frage 2: Volkswirtschaftslehre.** Es geht um Angebot und Nachfrage auf dem Markt für Läden, nicht um einen bestimmten Betrieb.\n- **Frage 3: Volkswirtschaftslehre.** Es geht um die gesamte Produktion von Modellland.\n- **Frage 4: Volkswirtschaftslehre.** Es geht um die Arbeitsplätze im ganzen Land.\n\n**Eigene Fragen zum Samstag**\n\n- **BWL:** „Sollte die Warenhauskette wegen der geringeren Besucherzahl samstags in ihren 90 Filialen weniger Personal einplanen?“ Untersucht wird, wie sich diese Entscheidung auf Kosten, Umsatz und Gewinn des Unternehmens auswirkt. Auch mit 90 Filialen bleibt es *ein* Betrieb.\n- **VWL:** „Wie verändert der Besucherrückgang am Samstag die Zahl der Beschäftigten im Einzelhandel in ganz Modellland?“ Untersucht wird die Wirkung auf die Arbeitsplätze über alle Unternehmen hinweg, nicht der Erfolg eines einzelnen.\n\n**B. Der Schluss des Händlers**\n\nDie **Beobachtung** liegt auf der Ebene eines einzelnen Betriebs (Mikroebene), der **Schluss** auf der Ebene der Gesamtwirtschaft (Makroebene).\n\nDer Schluss ist **nicht haltbar**. Von den zusätzlichen 6.000 Euro wären 5.400 Euro (90 %) sonst in anderen Läden in Modellland ausgegeben worden. Sie sind also nur verlagert. Nur 600 Euro (10 %) wären sonst gespart worden und sind zusätzliche Ausgaben. Gemessen an den alten 40.000 Euro sind das 1,5 % und nicht 15 %.\n\nSohle hatte außerdem als einziges Geschäft länger offen. Wenn alle länger öffnen, kann nicht jeder den anderen Kunden wegnehmen. Was für einen gilt, gilt nicht automatisch für alle zusammen. Auch die 1,5 % darf man nicht einfach auf das Land übertragen, weil nur ein Schuhladen untersucht wurde.\n\n- **Mikroökonomische VWL-Frage:** Frage 2 (Mieten, Angebot und Nachfrage nach Läden)\n- **Makroökonomische VWL-Frage:** Frage 3 (gesamte Produktion)\n\n**C. Von den Befunden zur Frage**\n\n**Befund 1:** „Wie verändern die Ladenschließungen den Anteil der Haushalte mit niedrigen Einkommen am Gesamteinkommen?“\nThemenbereich **Verteilung**: Ladenschließungen → Arbeitsplätze fallen weg → Einkommen dieser Haushalte sinkt stärker als das Gesamteinkommen → ihr Anteil sinkt. Die Arbeitsplätze sind hier nur ein Zwischenschritt, deshalb nicht Beschäftigung.\n\n**Befund 2:** „Wie verändert der Onlinehandel den Wert der Importe von Modellland?“\nThemenbereich **Außenwirtschaft**: billigere Angebote ausländischer Onlinehändler → mehr Ausgaben für ausländische Waren → Importe steigen um 400 Millionen Euro im Jahr. „Billiger“ ist nur die Ursache, das Preisniveau wird nicht untersucht.\n\n**D. Die Aussage des Ratsmitglieds**\n\nDie Aussage ist **falsch**. Der Versuch ist zwar auch eine Sache der Wirtschaftswissenschaft, aber sie beantwortet nur einen Teil der Frage.\n\n- **Wirtschaftswissenschaft:** Wie entscheiden Mieter und Geschäfte bei Kosten und Einnahmen? Zum Beispiel: Mieten mehr Geschäfte, wenn die Miete halb so teuer ist, und reichen die Einnahmen, um zu bleiben?\n- **Soziologie:** Wie haben sich die Treffpunkte und Gewohnheiten von Gruppen verändert, und welche Rolle spielt die Innenstadt noch für sie?\n\n**Ergänzung:** Für 8 von 10 Läden fanden sich schnell Mieter, aber 5 dieser 8 schlossen wegen zu weniger Besucher wieder. Nach einem Jahr waren also nur 3 der 10 Läden noch vermietet. Der Zuschuss hat beim Einzug offenbar geholfen, die dauerhafte Vermietung aber nicht gesichert. Die Soziologie kann untersuchen, warum die Leute nicht mehr in die Innenstadt kommen und was sie wieder zum Treffpunkt machen könnte. Die Aussage „Meine Gruppe trifft sich woanders“ ist dafür ein Hinweis, aber noch kein Beweis, dass dies der Grund für die fehlenden Besucher ist. Auch ohne Vergleichsläden ohne Zuschuss ist nicht sicher, wie viel der Zuschuss bewirkt hat.\n\nDie Wirtschaftswissenschaft ist eine **Sozialwissenschaft**, weil sie untersucht, wie Menschen in einer Gesellschaft handeln, entscheiden und zusammenwirken, besonders beim Umgang mit knappen Mitteln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** 🎉 Die Prüfung „Leere Läden in der Innenstadt“ ist aus meiner Sicht beherrscht und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Fragen richtig zugeordnet. Deine BWL-Frage dient der Entscheidung eines Betriebs, deine VWL-Frage untersucht die Beschäftigung im ganzen Einzelhandel. |\n| **B** | 3 / 3 | Beide Ebenen richtig benannt und den Schluss mit der Umsatzverlagerung widerlegt. Die beiden Beispielfragen passen. |\n| **C** | 3 / 3 | Verteilung und Außenwirtschaft richtig begründet, die naheliegenden Fehlgriffe (Beschäftigung, Preisniveau) ausgeschlossen. Beide Fragesätze zielen auf das Ende der Kette. |\n| **D** | 3 / 3 | Klares Urteil, beide Fächer verglichen, mit Zahlen aus dem Versuch ergänzt und die Sozialwissenschaft begründet. |\n\n**Besonders stark:**\n- In A hast du gesehen, dass auch 90 Filialen *ein* Betrieb sind. Die Größe entscheidet also nicht über das Fach.\n- In D hast du erkannt, dass die Gespräche nur ein Hinweis sind und ohne Vergleichsläden offenbleibt, was der Zuschuss bewirkt hat. Das geht über die Musterlösung hinaus.\n\n**Eine Feinheit ohne Punktabzug:** „Nur 3 der 10 Läden noch vermietet“ lässt sich aus dem Material nicht sicher ableiten. Es sagt nur, dass sich für 8 Läden *schnell* Mieter fanden. Was mit den anderen 2 geschah, bleibt offen. Sicher ist: Von den 8 schnell vermieteten hielten 3 nicht wieder geschlossene Geschäfte durch.\n\n**Zum Vergleich mit der Musterlösung:** Ihre Beispielfragen zu A sind andere (Parken für Kunden bezahlen; Reaktion der Haushalte auf billigere Busfahrten). Deine sind genauso gültig.\n\nAls Nächstes steht **„Eine wirtschaftliche Untersuchungsfrage präzisieren“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 16.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir mit „Eine wirtschaftliche Untersuchungsfrage präzisieren“ loslegen: In dieser Einheit sind **7 Lernkarten fällig**.\n\nMöchtest du **zuerst die Lernkarten** machen oder **direkt mit dem neuen Thema** anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  }
+ ]
+}

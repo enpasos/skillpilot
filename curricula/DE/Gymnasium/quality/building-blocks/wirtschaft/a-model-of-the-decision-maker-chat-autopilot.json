@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5f90448c-658e-51ae-be83-7d946f59cf15",
+ "label": "a-model-of-the-decision-maker",
+ "title": "Der Mensch als Modell",
+ "taskId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+ "contentSha256": "sha256:d92490b8cbb2522272e620bcdc29c69f3e8e56066ad7c0a81cb741136d016ab0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+     "completed": true,
+     "turn": 22,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 3,
+   "stoppedAtGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa6dde9a5b426540b3ce4846df73fec54e468149696835a13fa8eca2dbcc250a",
+    "rubricRevision": "sha256:3b448bb5f35d5df08f7681ad35bc7d7f7b4073b24421a3e4ec16370382d3fe69",
+    "fingerprint": "sha256:1f931f8cea4f78ba142d5a782cfd632895bd7008b695eca502d82efe52dbcaf8",
+    "passedAt": "2026-12-28T21:41:21.546870Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa6dde9a5b426540b3ce4846df73fec54e468149696835a13fa8eca2dbcc250a",
+    "rubricRevision": "sha256:3b448bb5f35d5df08f7681ad35bc7d7f7b4073b24421a3e4ec16370382d3fe69",
+    "fingerprint": "sha256:1f931f8cea4f78ba142d5a782cfd632895bd7008b695eca502d82efe52dbcaf8",
+    "passedAt": "2026-12-28T21:41:21.546870Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "toTitle": "Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen",
+   "to": {
+    "block": "weighing-up-costs-and-benefits",
+    "unitId": "8adff728-6d10-5951-a4ff-5352a6c058c5"
+   },
+   "turn": 32,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 14
+  },
+  {
+   "turn": 32,
+   "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:38:13.432Z",
+   "endedAt": "2026-12-28T21:38:53.729Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:38:54.367Z",
+   "endedAt": "2026-12-28T21:41:28.364Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb": "Eigene wirtschaftliche Modellannahmen begründen",
+  "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644": "Kaufentscheidungen aus Bedürfnis, Budget und Information erklären",
+  "59452136-e16f-50b8-817a-aef2a21768e5": "Entscheidungen mit dem Homo oeconomicus erklären",
+  "7ca4acbe-6121-5fc2-b10a-bd0913c31466": "Drei Handytarife und ihre Kunden",
+  "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc": "Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen",
+  "d7817585-80cd-5d49-8453-7797065156ac": "Leere Läden in der Innenstadt",
+  "8dcc6254-214c-5d3c-9d74-821b3e8091bd": "Lernkarten - Blickwinkel und Modelle der Wirtschaft"
+ },
+ "cost": {
+  "coachUsd": 0.7046,
+  "learnerUsd": 0.1435,
+  "totalUsd": 0.8481
+ },
+ "startedAt": "2026-12-28T21:38:13.432Z",
+ "finishedAt": "2026-12-28T21:41:28.364Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. BWL oder VWL**\n\n- Frage 1: **BWL**, weil es um die Entscheidung eines einzelnen Betriebs geht (Seitenweise).\n- Frage 2: **VWL**, weil es um den Markt für Läden geht, also um alle, die mieten und vermieten.\n- Frage 3: **VWL**, weil es um die gesamte Produktion des Landes geht.\n- Frage 4: **VWL**, weil es um die Arbeitsplätze in ganz Modellland geht.\n\nEigene Fragen zum Samstag:\n- **BWL:** „Sollte die Warenhauskette Filialen samstags mit weniger Personal besetzen, damit sie trotz weniger Besuchern Gewinn macht?“ Untersucht wird, wie ein einzelnes Unternehmen Kosten und Einnahmen plant. Deshalb ist es BWL, auch wenn die Kette mit 90 Filialen groß ist.\n- **VWL:** „Wie wirkt der Rückgang der Samstagsbesucher auf die Zahl der Beschäftigten im Einzelhandel von Modellland?“ Untersucht wird eine Größe für das ganze Land und nicht für eine Firma.\n\n**B. Der Schuhladen**\n\nDie **Beobachtung** liegt auf der Ebene eines einzelnen Betriebs (mikro). Der **Schluss** liegt auf der Ebene der ganzen Volkswirtschaft (makro).\n\nDer Schluss ist **falsch**. Von den 6 000 Euro zusätzlich wären 5 400 Euro sonst in anderen Läden ausgegeben worden: 5 400 : 6 000 = 90 %. Das Geld wurde also nur verschoben. Neu ausgegeben sind nur 600 Euro, die sonst gespart worden wären: 600 : 40 000 = **1,5 %** des bisherigen Umsatzes, nicht 15 %.\n\nWenn alle Läden länger öffnen, kann nicht jeder den anderen Kunden wegnehmen. Was für einen Laden gilt, gilt nicht automatisch für alle zusammen. Die 1,5 % darf man auch nicht einfach auf das Land übertragen, weil nur ein Schuhladen befragt wurde. Ob die Haushalte dann insgesamt mehr ausgeben, bleibt offen.\n\n- Mikroökonomische VWL-Frage: **Frage 2**\n- Makroökonomische VWL-Frage: **Frage 3**\n\n**C. Die Befunde**\n\n**Befund 1:** „Wie verändern die Ladenschließungen den Anteil der Haushalte mit niedrigen Einkommen am Gesamteinkommen?“\nBereich: **Verteilung**. Kette: Schließungen → Arbeitsplätze fallen weg → Einkommen dieser Haushalte sinkt stärker als das gesamte Einkommen → ihr Anteil sinkt. Die Arbeitsplätze sind hier nur ein Zwischenschritt. Am Ende steht, wie sich das Einkommen auf Gruppen verteilt.\n\n**Befund 2:** „Wie wirken die günstigeren Onlineangebote aus dem Ausland auf den Wert der Importe von Modellland?“\nBereich: **Außenwirtschaft**. Kette: billiger bei ausländischen Händlern → Haushalte geben mehr für Auslandswaren aus → Importe steigen um 400 Millionen Euro im Jahr. Es geht nicht um das Preisniveau, weil „billiger“ nur die Ursache ist.\n\n**D. Die Aussage des Ratsmitglieds**\n\nIch halte die Aussage für **falsch**.\n\n- Die **Wirtschaftswissenschaft** untersucht, wie Mieter und Vermieter auf Kosten und Einnahmen reagieren: Wie wirkt die Miethöhe darauf, ob jemand einen Laden mietet und ob er ihn halten kann?\n- Die **Soziologie** untersucht, wo und warum sich Gruppen treffen, und wie sich diese Gewohnheiten verändert haben.\n\n**Ergänzung:** Mit dem Zuschuss von 50 % fanden sich für 8 von 10 Läden schnell Mieter. Das spricht dafür, dass die Miete beim Einziehen eine Rolle spielt. Aber 5 von diesen 8 hatten nach einem Jahr wieder geschlossen, also blieben nur 3 von 10 Läden vermietet. Als Grund werden zu wenige Besucher genannt. Die Soziologie kann untersuchen, warum die Leute wegbleiben. Die Aussagen „Heute trifft sich meine Gruppe woanders“ sind dafür ein Hinweis, aber noch kein Beweis. Für „dauerhaft vermietet“ braucht man also beides.\n\nEinschränkung: Es gab keine Vergleichsläden ohne Zuschuss. Man weiß daher nicht sicher, wie viele auch ohne ihn vermietet worden wären.\n\nDie Wirtschaftswissenschaft ist eine Sozialwissenschaft, weil sie untersucht, wie Menschen handeln und aufeinander reagieren, wenn etwas knapp ist, zum Beispiel Geld oder Kundschaft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nAus meiner Sicht hast du diese Prüfung gemeistert, und **das Ergebnis ist gespeichert**.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Fragen richtig zugeordnet. Deine eigenen Fragen trennen die Fächer danach, **was untersucht wird**, nicht nach der Größe des Unternehmens. |\n| **B** | 3 / 3 | Ebenen richtig benannt und den Schluss mit der **Verschiebung des Umsatzes** widerlegt. Beide Beispielfragen passen. |\n| **C** | 3 / 3 | Verteilung und Außenwirtschaft richtig begründet, jeweils mit einer Frage nach der Größe am Ende der Kette. |\n| **D** | 3 / 3 | Klares Urteil, zwei Fächer verglichen, mit Zahlen aus dem Versuch verbunden und die Sozialwissenschaft begründet. |\n\n**Besonders stark:** Du hast mehrfach gesagt, was die Daten **nicht** zeigen: dass ein einzelner Schuhladen nicht für das ganze Land spricht und dass beim Mietversuch Vergleichsläden ohne Zuschuss fehlen.\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert im Kern wie du. In D erklärt sie zusätzlich ausdrücklich, *warum* wenige Besucher zur Schließung führen: Der Umsatz reicht dann nicht für die Kosten. Du hast das nur angedeutet („ob er ihn halten kann“). Als ausgesprochener Zwischenschritt macht es eine solche Begründung noch runder, Punkte kostet es dich nicht.\n\nAls Nächstes kommt „Eigene wirtschaftliche Modellannahmen begründen“. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7817585-80cd-5d49-8453-7797065156ac",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigene wirtschaftliche Modellannahmen begründen\n\n**Worum es geht:** Oft fehlt dir eine Information, um eine wirtschaftliche Frage zu beantworten. Dann setzt du etwas voraus. Das ist eine **Modellannahme**.\n\n**Beispiel:** Samira fragt, ob ihre 200 Mehrwegbecher bei 80 Kaffees am Tag reichen. Sie weiß nicht, wann jeder Gast seinen Becher zurückbringt. Also nimmt sie an: „Jeder Becher ist nach zwei Tagen sauber zurück.“ Dann sind höchstens 2 · 80 = 160 Becher unterwegs, und die 200 reichen.\n\nEine gute Annahme erfüllt drei Dinge:\n- **Sie vereinfacht:** Viele verschiedene Rückgabezeiten werden zu einer einzigen.\n- **Sie nimmt die Antwort nicht vorweg:** „Die Becher reichen“ wäre keine brauchbare Annahme.\n- **Sie lässt sich am Fall prüfen:** Passt sie ungefähr zu den Angaben, und würde eine Abweichung die Antwort ändern?\n\n**Jetzt du: Reicht die Zeit im Reparaturtreff?**\n\nJuna plant einen Nachmittag, an dem Fahrräder repariert werden. Angemeldet sind 22 Räder. Drei Personen helfen. Jede arbeitet 240 Minuten und repariert ein Rad nach dem anderen. Jedes Rad wird von derselben Person angefangen und fertig repariert. Juna fragt sich: Reicht die Arbeitszeit für alle Räder?\n\nVom letzten Treffen mit 20 Rädern weiß sie:\n\n| Dauer der Reparatur | Zahl der Räder |\n|---|---|\n| 20 Minuten | 12 |\n| 40 Minuten | 6 |\n| 60 Minuten | 2 |\n\nAußerdem weiß sie: 15 der 20 Gäste kamen gleich in der ersten Stunde. Alle Zahlen sind erfunden.\n\nFür a) bis c) nimm an, dass alle Räder zu Beginn bereitstehen.\n\n**a)** Nimm für alle Reparaturen dieselbe Dauer an und wähle sie selbst. Berechne zuerst, wie viele ganze Räder eine Person schafft. Beantworte damit Junas Frage.\n\n**b)** Erkläre, was deine Annahme vereinfacht. Prüfe dann mit der Tabelle, ob sie hilft, Junas Frage zu beantworten.\n\n**c)** Eine Helferin sagt: „Ich nehme an, dass wir alle Räder schaffen. Damit ist die Frage beantwortet.“ Erkläre ihren Denkfehler.\n\n**d)** Jetzt geht es wieder darum, wann die Gäste tatsächlich kommen. Juna fragt: Wie viele Stühle brauchen wir für wartende Gäste? Malte nimmt an: „Die Gäste kommen gleichmäßig über den Nachmittag verteilt.“ Prüfe, ob seine Annahme bei dieser Frage hilft.\n\nDu kannst mit a) anfangen oder alles auf einmal lösen. Wenn dir etwas unklar ist, frag einfach. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich nehme an, dass jede Reparatur 30 Minuten dauert. Das ist der Durchschnitt vom letzten Mal: (12 · 20 + 6 · 40 + 2 · 60) : 20 = 600 : 20 = 30.\n\n- Eine Person schafft 240 : 30 = 8 Räder.\n- Drei Personen schaffen 3 · 8 = 24 Räder.\n- 24 ≥ 22, also reicht die Arbeitszeit, und es ist noch Platz für 2 Räder.\n\n**b)** Die Annahme macht aus drei verschiedenen Dauern (20, 40 und 60 Minuten) eine einzige. Man muss also nicht wissen, welches Rad wie lange braucht.\n\nZur Prüfung: Wenn sich die 22 Räder ähnlich verteilen wie letztes Mal, braucht man ungefähr 22 · 30 = 660 Minuten. Vorhanden sind 3 · 240 = 720 Minuten, es bleiben also 60 Minuten Puffer. Die Annahme hilft deshalb. Sie ist aber nicht sicher: Bei 40 Minuten pro Rad würde jede Person nur 6 schaffen, zusammen 18, und dann würde es nicht reichen. Wenn diesmal viel mehr schwierige Räder kommen, kann sich die Antwort also ändern.\n\n**c)** Sie setzt das, was sie herausfinden will, einfach als Annahme voraus. Damit ist nichts begründet, weil weder die Dauer noch die Arbeitszeit vorkommt. Eine brauchbare Annahme betrifft etwas, aus dem man die Antwort erst berechnen muss, zum Beispiel die Dauer pro Rad.\n\n**d)** Die Annahme hilft hier nicht. Gleichmäßig auf 4 Stunden verteilt käme pro Stunde nur ein Viertel der Gäste. Letztes Mal waren es in der ersten Stunde aber 15 von 20, also 75 %. Gerade bei den Stühlen kommt es auf diesen Andrang am Anfang an. Mit Maltes Annahme würde man wahrscheinlich zu wenige Stühle planen. Besser wäre: „Etwa drei Viertel der Gäste kommen in der ersten Stunde.“ Bei 22 Gästen wären das ungefähr 16 oder 17. Nicht alle davon brauchen einen Stuhl, weil drei gleich drankommen und manche vielleicht nicht vor Ort warten.",
+   "coach": [
+    "**Alles richtig, und zwar selbstständig. Das Lernziel „Eigene wirtschaftliche Modellannahmen begründen“ ist gemeistert und gespeichert.**\n\n- **a)** Deine Annahme ist aus den Daten begründet, und die Rechnung stimmt: 8 Räder pro Person, also 24 bei 22 angemeldeten.\n- **b)** Du hast gezeigt, was wegfällt, und die Annahme an der Tabelle geprüft. Stark ist, dass du auch sagst, wann die Antwort kippt, etwa bei 40 Minuten pro Rad.\n- **c)** Genau: Die Helferin setzt voraus, was erst zu zeigen wäre.\n- **d)** Du hast erkannt, dass bei den Stühlen der Andrang am Anfang zählt, und gleich eine bessere Annahme vorgeschlagen.\n\n**Eine Feinheit zu b):** 660 benötigte gegen 720 vorhandene Minuten reicht als Nachweis noch nicht ganz, weil ein Rad nicht auf zwei Personen aufgeteilt wird. Deine Rechnung mit ganzen Rädern aus a) ist deshalb die sicherere.\n\nAls Nächstes käme **„Kaufentscheidungen aus Bedürfnis, Budget und Information erklären“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Modellannahmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Dein Lernziel zu den Modellannahmen ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kaufentscheidungen aus Bedürfnis, Budget und Information erklären**\n\nEs geht darum, wie Menschen entscheiden: Warum kauft jemand genau dieses Produkt, und was verrät der Kauf über die Person (und was nicht)?\n\n**Ein Fall zum Einstieg** (alle Angaben erfunden):\n\nLeyla (17) braucht einen neuen Rucksack für die Schule und will höchstens 80 Euro ausgeben. Sie braucht ein eigenes Fach für ihren Laptop, und der Rucksack soll zu ihrer Gruppe passen.\n\n| Rucksack | Preis | Laptopfach | Löhne in der Fabrik |\n|---|---|---|---|\n| Mini | 30 Euro | nein | keine Angabe |\n| Stadt | 50 Euro | ja | keine Angabe |\n| Fair | 75 Euro | ja | geprüft, reichen zum Leben |\n| Tour | 95 Euro | ja | keine Angabe |\n\nStadt und Fair sind gleich groß, gleich haltbar und gefallen Leyla gleich gut. Im Laden sieht sie Preis und Ausstattung. Die Angabe zu den Löhnen steht nur auf der Internetseite des Herstellers, und dort hat Leyla nicht nachgesehen. Sie kauft **Stadt**.\n\n**Deine erste Idee:** Warum wohl gerade Stadt? Schau darauf, was sie **braucht**, was sie **bezahlen kann** und was sie **weiß**.\n\nEin paar Stichworte reichen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59452136-e16f-50b8-817a-aef2a21768e5"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Stadt ist der günstigste Rucksack, der das Laptopfach hat (also ihr Bedürfnis erfüllt) und unter 80 Euro liegt. Von den geprüften Löhnen bei Fair wusste sie nichts, deshalb heißt der Kauf nicht unbedingt, dass ihr faire Löhne egal sind.",
+   "coach": [
+    "**Das stimmt.** Du hast alle drei Fragen genutzt: Mini erfüllt ihr Bedürfnis nicht, Stadt passt ins Budget, und von den Löhnen wusste sie nichts. Richtig ist auch, dass der Kauf nicht zeigt, dass ihr faire Löhne egal sind.\n\nEine Ergänzung: Fair hätte sie auch bezahlen können. Das Budget allein erklärt die Wahl also nicht. Entscheidend ist, dass beide für sie gleich gut wirkten und Stadt 25 Euro günstiger ist.\n\nJetzt ein neuer Fall. Darin geht es auch darum, wo **eigener Nutzen** (Vorteil für einen selbst) und **Verantwortung für andere** (Folgen für Menschen und Umwelt) auseinandergehen.\n\n### Flug, Zug oder Nachtbus?\n\nMattis (20) will am Freitag eine Freundin in einer anderen Stadt besuchen. Er kann frühestens um 14:00 Uhr losfahren und will spätestens um 22:00 Uhr dort sein. Für die Reise hat er höchstens 100 Euro. Die Klimawirkung je Reise ist in Kilogramm CO₂-Äquivalenten angegeben. Die Zahl sagt, wie viele Kilogramm CO₂ das Klima ebenso stark erwärmen würden wie die ausgestoßenen Gase. Alle Zahlen sind erfunden.\n\n| Angebot | Preis | Dauer | Klimawirkung je Reise (kg CO₂-Äquivalente) |\n|---|---|---|---|\n| Nachtbus | 40 Euro | 12 Stunden | 25 |\n| Flug | 70 Euro | 4 Stunden | 150 |\n| Zug | 90 Euro | 6 Stunden | 20 |\n| Zug erste Klasse | 130 Euro | 6 Stunden | 30 |\n\nDie Buchungsseite zeigt zuerst nur Preis und Dauer. Die Angaben zur Klimawirkung stehen unter „Mehr Angaben“. Mattis klickt nicht darauf. Er bucht den Flug.\n\n**a)** Erkläre die Wahl von Mattis aus Bedürfnis, Budget und verfügbarer Information. Gib an, welche Angebote ausscheiden und warum.\n\n**b)** Vergleiche Flug und Zug. Zeig, wo eigener Nutzen und Verantwortung für andere auseinandergehen. Nenne dann ein Angebot, das im Vergleich zum Flug Geld spart und zugleich das Klima schont. Erkläre, warum Mattis es nicht gewählt hat.\n\n**c)** Jana sagt: „Mattis fliegt. Also ist ihm das Klima egal.“ Erkläre ihren Denkfehler.\n\n**d)** Jetzt rückwärts: Einen Monat später gibt es dieselben Angebote. Diesmal bucht Mattis den Zug für 90 Euro. Erkläre, warum ein kleineres Budget das nicht erklären kann. Nenne dann eine mögliche Erklärung aus der Information und eine aus den Bedürfnissen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mattis will die Freundin besuchen, muss frühestens ab 14 Uhr losfahren und spätestens um 22 Uhr da sein. Er hat also höchstens 8 Stunden und 100 Euro.\n- Der Nachtbus scheidet aus: 14 Uhr + 12 h = 2 Uhr nachts, also zu spät.\n- Die erste Klasse scheidet aus: 130 Euro sind mehr als 100 Euro.\n- Es bleiben Flug (70 Euro, Ankunft frühestens 18 Uhr) und Zug (90 Euro, Ankunft frühestens 20 Uhr).\n\nAuf der Seite sieht er nur Preis und Dauer. Danach ist der Flug 20 Euro billiger und 2 Stunden schneller, also wählt er ihn.\n\n**b)** Für Mattis selbst ist der Flug besser: Er spart 90 − 70 = 20 Euro und 6 − 4 = 2 Stunden. Für andere und die Umwelt ist der Zug besser: Er verursacht 150 − 20 = 130 kg CO₂-Äquivalente weniger.\n\nGeld sparen und das Klima schonen würde der Nachtbus: 70 − 40 = 30 Euro billiger und 150 − 25 = 125 kg weniger. Mattis hat ihn nicht gewählt, weil er erst um 2 Uhr ankäme und damit sein Bedürfnis, bis 22 Uhr da zu sein, nicht erfüllt.\n\n**c)** Jana schließt aus der Handlung direkt auf seine Einstellung. Mattis hat „Mehr Angaben“ aber nicht angeklickt und kannte die Zahlen zur Klimawirkung deshalb nicht. Vielleicht ist ihm das Klima wichtig und er wusste nur nicht, wie groß der Unterschied ist, oder Zeit und Geld waren ihm diesmal wichtiger. Aus dem Kauf allein kann man das nicht erkennen. Man kann aber auch nicht sagen, dass ihm das Klima sicher wichtig ist.\n\n**d)** Der Zug kostet 90 Euro, der Flug 70 Euro. Mit einem kleineren Budget würde eher der teurere Zug wegfallen. Wenn er den Zug bucht, muss er mindestens 90 Euro zur Verfügung haben, und dann hätte er auch den Flug bezahlen können.\n- Information: Diesmal hat er auf „Mehr Angaben“ geklickt (oder davon gehört) und gesehen, dass der Flug 150 kg statt 20 kg verursacht.\n- Bedürfnis: Ihm ist Klimaschutz wichtiger geworden, oder er möchte im Zug in Ruhe lernen bzw. hat Flugangst, sodass ihm das die 20 Euro und 2 Stunden mehr wert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gute Lösung.** Aus meiner Sicht hast du dieses Lernziel gemeistert, und das ist gespeichert.\n\n- **a)** Du hast zuerst mit Zeit und Budget aussortiert und dann die Wahl aus den Angaben erklärt, die Mattis sieht: Preis und Dauer.\n- **b)** Du hast klar getrennt, wer den Vorteil hat (Mattis) und was andere und die Umwelt trifft. Auch beim Nachtbus stimmt deine Begründung.\n- **c)** Besonders stark: Der Kauf beweist weder, dass ihm das Klima egal ist, noch, dass es ihm wichtig ist.\n- **d)** Du hast richtig erkannt, dass ein kleineres Budget eher den teureren Zug ausschließen würde. Deine Erklärungen aus Information und Bedürfnissen passen beide.\n\nAls Nächstes käme **„Entscheidungen mit dem Homo oeconomicus erklären“**. Dabei geht es um ein Modell, mit dem Ökonomen Entscheidungen erklären und vorhersagen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Entscheidungen mit dem Homo oeconomicus erklären**\n\nEben hast du erklärt, warum jemand etwas schon gekauft oder gebucht hat. Jetzt geht es auch darum, mit einem Modell **vorherzusagen**, was jemand tun wird. Der „Homo oeconomicus“ („wirtschaftlicher Mensch“) ist eine vereinfachte Modellfigur, keine Beschreibung echter Menschen.\n\n**Zum Einstieg:** Ben (18) hat am Samstag 20 Euro und nur für eine Sache Zeit. Er kennt vier Möglichkeiten und hat sie nach seinen Vorlieben geordnet (Preise erfunden):\n\n| Bens Rang | Möglichkeit | Preis |\n|---|---|---|\n| 1 | Escape-Room | 26 Euro |\n| 2 | Konzert | 18 Euro |\n| 3 | Klettern | 14 Euro |\n| 4 | Abend zu Hause | 0 Euro |\n\n**Was meinst du:**\n1. Was wird Ben tun, und warum?\n2. Was muss man dabei über Ben **annehmen**, damit die Vorhersage klappt?\n\nProbier es einfach, auch wenn du noch unsicher bist. Wenn du das Modell lieber erst erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ben geht ins **Konzert**. Der Escape-Room ist zwar sein Favorit, kostet aber 26 Euro, und er hat nur 20 (26 − 20 = 6 Euro fehlen). Unter dem, was er bezahlen kann, steht das Konzert mit 18 Euro am höchsten in seiner Rangfolge. Klettern wäre zwar 4 Euro billiger, gefällt ihm aber weniger.\n\n2. Annehmen muss man, dass\n- er alle Möglichkeiten und Preise kennt,\n- seine Rangfolge feststeht und sich bis Samstag nicht ändert,\n- er immer das wählt, was für ihn den größten Nutzen hat und noch ins Budget passt, also nicht spontan oder aus Gewohnheit etwas anderes macht,\n- ihn nichts anderes beeinflusst, was nicht schon in der Rangfolge steckt, z. B. Freunde, die ihn zum Klettern überreden.",
+   "coach": [
+    "**Richtig vorhergesagt und begründet.** Du hast erst geprüft, was er bezahlen kann, und dann nach seinem Rang gewählt. Auch deine Annahmen passen.\n\nEine Feinheit: In der Grundform muss Ben nicht *alle* Möglichkeiten kennen. Er wählt das Beste unter dem, was er **kennt** und sich leisten kann. Nur strengere Fassungen nehmen an, dass er alles kennt.\n\nJetzt wendest du das Modell selbst auf einen neuen Fall an.\n\n### Philines freier Sonntag\n\nPhiline hat am Sonntag 5 Stunden frei. Sie schafft nur eine Sache. Sie kennt drei Möglichkeiten und hat sie nach ihren Vorlieben geordnet. Alle Angaben sind erfunden.\n\n| Philines Rang | Möglichkeit | Dauer |\n|---|---|---|\n| 1 | Wanderung am See | 7 Stunden |\n| 2 | ohne Bezahlung im Nachbarschaftsgarten helfen | 3 Stunden |\n| 3 | Serie schauen | 2 Stunden |\n\n**a)** Sag mit dem Homo oeconomicus vorher, was Philine tut. Nenne dabei die Annahmen des Modells und zeig, wo du sie benutzt.\n\n**b)** Ein neuer Bus fährt zum See. Die Wanderung dauert mit der Fahrt nur noch 4 Stunden. Sag die neue Wahl vorher. Erkläre, was sich geändert hat und was gleich geblieben ist.\n\n**c)** Oskar sagt zu Aufgabe a): „Der Homo oeconomicus denkt nur an sich. Also muss das Modell die Serie vorhersagen und nicht die Hilfe im Garten.“ Erkläre seinen Denkfehler.\n\n**d)** Jetzt rückwärts: An einem späteren Sonntag schaut Philine die Serie. Ihre Vorlieben sind gleich geblieben. Nenne eine Erklärung, die zum Modell passt, und eine Erklärung, die das Modell weglässt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Annahmen: Philines Rangfolge steht fest, sie kennt die drei Möglichkeiten und ihre Dauer, und sie wählt die am höchsten eingestufte, die in ihre Beschränkung passt (hier Zeit statt Geld: 5 Stunden).\n- Wanderung: 7 > 5 Stunden, passt nicht.\n- Garten: 3 ≤ 5 Stunden, passt, Rang 2.\n- Serie: 2 ≤ 5 Stunden, passt, aber nur Rang 3.\n\nVorhersage: Sie **hilft im Garten**. Die übrigen 2 Stunden reichen zwar für die Serie, aber sie schafft ja nur eine Sache.\n\n**b)** Die Wanderung dauert jetzt 4 ≤ 5 Stunden und hat Rang 1, also **wandert sie am See**. Geändert hat sich nur die Beschränkung, genauer die Dauer der Wanderung: Sie ist jetzt möglich. Gleich geblieben sind ihre Rangfolge, ihre 5 Stunden und die Regel, das Beste vom Möglichen zu wählen.\n\n**c)** Oskar verwechselt \"das für sich Beste wählen\" mit \"nur an sich denken\". Das Modell sagt nur, dass Philine nach ihrer eigenen Rangfolge wählt, aber nicht, was darin oben stehen muss. Helfen kann ihr wichtig sein, und bei ihr steht der Garten über der Serie. Also sagt das Modell in a) den Garten voraus.\n\n**d)**\n- Passt zum Modell: An dem Sonntag hat sie nur 2 Stunden frei. Dann passen die Wanderung (7 bzw. mit Bus 4 Stunden) und der Garten (3 Stunden) nicht, und nur die Serie bleibt.\n- Lässt das Modell weg: Sie macht aus Gewohnheit oder Bequemlichkeit den Fernseher an und bleibt hängen, obwohl sie eigentlich lieber in den Garten würde und auch Zeit dafür hätte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Aus meiner Sicht hast du auch dieses Lernziel gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast die Annahmen genannt und angewendet: erst prüfen, was in 5 Stunden passt, dann nach Rang wählen. Die Zeit hast du richtig als Beschränkung erkannt.\n- **b)** Die neue Wahl erklärst du mit der kürzeren Dauer, nicht mit neuen Vorlieben. Genau darauf kommt es an.\n- **c)** Treffend: Das Modell sagt, dass jemand nach der eigenen Rangfolge wählt, aber nicht, was oben stehen muss.\n- **d)** Du hast eine Erklärung innerhalb des Modells (weniger Zeit) von Gewohnheit und Bequemlichkeit getrennt, die es weglässt.\n\nIn dieser Einheit ist gerade **1 Lernkarte** fällig. Danach suchen wir das nächste Ziel aus. Zur Wahl steht dann unter anderem die Prüfung „Drei Handytarife und ihre Kunden“, in der auch der Homo oeconomicus vorkommt.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum Modell?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59452136-e16f-50b8-817a-aef2a21768e5",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7ca4acbe-6121-5fc2-b10a-bd0913c31466"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Kartenfenster, dort deckst du sie auf und bewertest dich selbst.\n\nWenn du fertig bist, sag „weiter“, dann suchen wir das nächste Ziel aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "8dcc6254-214c-5d3c-9d74-821b3e8091bd",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist jetzt gestartet, hier ist die vollständige Aufgabe.\n\n**Dein aktives Lernziel: Drei Handytarife und ihre Kunden**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib alles **zusammen in einer Abgabe** ab. Vorher gibt es keine Hinweise und keine Rückmeldung.\n\nAlle Personen, Tarife und Zahlen sind erfundene Modelldaten.\n\n### Material: Riekes Wahl\n\nRieke (19) sucht einen Handytarif. Sie will höchstens 20 Euro im Monat ausgeben. Unterwegs braucht sie in jedem Monat mehr als 5 GB Daten. GB steht für Gigabyte und misst die Datenmenge. Außerdem fotografiert sie gern mit dem Handy.\n\n| Tarif | Preis im Monat | Daten im Monat | Handy im Tarif |\n|---|---|---|---|\n| Spar | 8 Euro | 3 GB | gebraucht, einfache Kamera |\n| Kreis | 16 Euro | 12 GB | gebraucht, einfache Kamera |\n| Neu | 19 Euro | 12 GB | jedes Jahr ein neues, sehr gute Kamera |\n\nRieke vergleicht die Tarife auf einer Internetseite. In der Übersicht steht genau das, was die Tabelle zeigt. Sie wählt Neu. Das Kleingedruckte liest sie nicht. Dort steht: Bei Neu wird jedes Handy nach einem Jahr verschrottet, auch wenn es noch funktioniert. Bei Spar und Kreis werden die Handys repariert und mehrere Jahre lang genutzt.\n\n### Material: Riekes Datenverbrauch\n\n| Monat | Januar | Februar | März | April | Mai | Juni |\n|---|---|---|---|---|---|---|\n| Verbrauch in GB | 7 | 6 | 8 | 7 | 8 | 18 |\n\nIm Juni war Rieke zwei Wochen im Urlaub und hat viele Videos verschickt. Im Oktober fährt sie wieder zwei Wochen in den Urlaub. Sonst plant sie bis Ende Dezember nichts Besonderes.\n\n### Material: Adems Entscheidungen\n\nAdem wählt jedes Jahr genau einen der angebotenen Tarife. Er kennt alle Angebote. Keine zwei Tarife findet er gleich gut. An den Tarifen ändern sich nur die Preise. Im Jahr 3 gibt es Spar nicht mehr.\n\n| Jahr | Adems Budget im Monat | Preis Spar | Preis Kreis | Preis Neu | Adems Wahl |\n|---|---|---|---|---|---|\n| 1 | 20 Euro | 8 Euro | 16 Euro | 19 Euro | Kreis |\n| 2 | 20 Euro | 8 Euro | 22 Euro | 19 Euro | Spar |\n| 3 | 24 Euro | kein Angebot | 22 Euro | 19 Euro | noch offen |\n\n### Material: Test einer Preiserhöhung\n\nDer Anbieter von Neu erhöhte den Preis in einem Test von 19 auf 23 Euro. Vorher hatte er 100 Personen mit diesem Tarif nach ihren Vorlieben und ihrer selbst gesetzten Ausgabengrenze gefragt. Für 40 lag der neue Preis über dieser Grenze. Das Modell behandelte die genannten Grenzen als fest und sagte für diese 40 einen Tarifwechsel voraus. Die übrigen 60 sollten bleiben. Von den 40 wechselten tatsächlich 28. Die anderen 12 konnten den höheren Preis trotzdem zahlen und blieben. Sie sagten: „Wechseln wäre besser für mich. Ich habe mich nur nie darum gekümmert.“ Von den 60 wechselte niemand.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre aus Bedürfnissen, Budget und verfügbarer Information, warum Rieke den Tarif Neu gewählt hat. Zeig dann, wo bei der Wahl zwischen Neu und Kreis ihr eigener Nutzen und die Verantwortung für andere auseinandergehen. Nenne außerdem die Angabe aus der Tabelle, wegen der Spar für Rieke ausscheidet.\n\n**B.** Nimm an, dass Adem wie ein Homo oeconomicus entscheidet. Erschließe aus den Jahren 1 und 2, in welcher Reihenfolge er die drei Tarife bewertet. Begründe jeden Schritt und nenne zwei Annahmen des Modells, die du dafür brauchst. Sag dann vorher, welchen Tarif er im Jahr 3 wählt.\n\n**C.** Rieke fragt sich: Reichen die 12 GB des Tarifs Neu in jedem Monat von Juli bis Dezember? Formuliere dazu eine eigene Annahme über ihren Datenverbrauch. Erkläre, was deine Annahme am Fall vereinfacht. Prüfe mit den Angaben zu Verbrauch und Urlaub, ob sie bei Riekes Frage hilft. Was kannst du damit über Oktober sagen, und wie sicher ist das? Berechne außerdem den durchschnittlichen Verbrauch je Monat von Januar bis Juni.\n\n**D.** Riekes Kollegin Hanna sagt: „Der Homo oeconomicus nimmt immer das Billigste. Rieke hat aber den teuersten Tarif gewählt, und im Test sind 12 Personen einfach geblieben. Das Modell ist also falsch, und der Anbieter soll nie damit rechnen.“ Erkläre, was Hanna am Modell falsch versteht. Entscheide dann selbst, ob der Anbieter das Modell vor der nächsten Preiserhöhung nutzen soll. Stelle dazu einen Grund dafür und einen Grund dagegen einander gegenüber, beide mit einer Angabe aus dem Test. Sag beim Grund dagegen, welche Annahme zu streng war oder welches Verhalten das Modell weglässt. Begründe, welcher Grund schwerer wiegt. Gib außerdem an, für wie viele der 100 Personen die Vorhersage zum Wechseln oder Bleiben stimmte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ca4acbe-6121-5fc2-b10a-bd0913c31466"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ca4acbe-6121-5fc2-b10a-bd0913c31466"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Bedürfnis:** Rieke braucht unterwegs mehr als 5 GB und fotografiert gern.\n- **Budget:** höchstens 20 Euro im Monat.\n- **Information:** Sie sieht nur die Übersicht, also Preis, Daten und Handy.\n\nSpar scheidet wegen der Daten aus: 3 GB sind nicht mehr als 5 GB. Kreis (16 Euro) und Neu (19 Euro) passen beide ins Budget und haben 12 GB. Neu kostet 19 − 16 = 3 Euro mehr, hat aber die sehr gute Kamera. Deshalb wählt sie Neu.\n\n**Eigener Nutzen und Verantwortung:** Für Rieke selbst ist Neu besser (sehr gute Kamera, jedes Jahr ein neues Handy). Für andere und die Umwelt ist Kreis besser, weil die Handys repariert und jahrelang genutzt werden. Bei Neu werden auch funktionierende Handys verschrottet, das verbraucht Rohstoffe und macht Müll. Weil Rieke das Kleingedruckte nicht gelesen hat, kann man daraus nicht schließen, dass ihr das egal ist.\n\n**B.**\n- **Jahr 1:** Alle drei Tarife sind bezahlbar (8, 16, 19 ≤ 20). Adem wählt Kreis, also steht Kreis über Spar und über Neu.\n- **Jahr 2:** Kreis kostet 22 > 20 Euro und fällt weg. Von Spar und Neu wählt er Spar, also steht Spar über Neu.\n- **Rangfolge:** Kreis > Spar > Neu.\n\n**Annahmen:** Seine Rangfolge bleibt über die Jahre gleich (auch wenn sich Preise ändern), und er wählt immer den am höchsten eingestuften Tarif, den er bezahlen kann. Dass er alle Angebote kennt, steht schon im Material.\n\n**Jahr 3:** Spar gibt es nicht. Kreis (22) und Neu (19) passen in 24 Euro. Kreis steht höher, also **wählt er Kreis**.\n\n**C.**\n**Meine Annahme:** In einem Monat ohne Urlaub verbraucht Rieke höchstens 8 GB, in einem Monat mit zwei Wochen Urlaub ungefähr so viel wie im Juni, also etwa 18 GB.\n\n**Vereinfachung:** Ich tue so, als gäbe es nur zwei Arten von Monaten. Andere Einflüsse lasse ich weg, z. B. neue Apps, WLAN im Urlaub oder wie viele Videos sie wirklich verschickt.\n\n**Prüfung:** Von Januar bis Mai lag der Verbrauch bei 6 bis 8 GB, das passt. Für den Urlaub habe ich nur einen einzigen Monat, den Juni mit 18 GB. Die Annahme hilft, weil sie die Urlaubsmonate von den anderen trennt.\n- Juli bis September, November und Dezember: 12 GB reichen wahrscheinlich.\n- Oktober: 18 > 12, es könnten etwa 6 GB fehlen. Das ist aber **unsicher**, weil es nur auf einem Urlaub beruht. Wenn sie weniger Videos verschickt oder WLAN hat, reichen die 12 GB vielleicht.\n\n**Durchschnitt:** (7 + 6 + 8 + 7 + 8 + 18) / 6 = 54 / 6 = **9 GB**. Der Durchschnitt liegt unter 12, obwohl der Juni darüber lag. Er allein reicht also nicht für die Antwort.\n\n**D.**\n**Hannas Fehler:** Der Homo oeconomicus nimmt nicht das Billigste, sondern das, was in seiner eigenen Rangfolge am höchsten steht und bezahlbar ist. Wenn Rieke Neu wegen der Kamera am besten findet und 19 ≤ 20 Euro sind, passt die Wahl zum Modell. Dass 12 Personen anders handelten, heißt auch nicht, dass das Modell ganz unbrauchbar ist, denn es ist nur eine Vereinfachung.\n\n**Treffer:** 28 richtig vorhergesagte Wechsler + 60 richtig vorhergesagte Bleibende = **88 von 100**.\n\n**Dafür:** Die Vorhersage stimmte bei 88 von 100 Personen, und von den 60 wechselte wie erwartet niemand.\n\n**Dagegen:** Von den 40 vorhergesagten Wechslern blieben 12, also 30 %. Die genannten Grenzen als fest zu behandeln war zu streng, denn die 12 konnten trotzdem zahlen. Außerdem lässt das Modell Trägheit weg: Sie fanden Wechseln besser, haben sich aber nie darum gekümmert.\n\n**Entscheidung:** Der Anbieter **soll das Modell nutzen**, aber vorsichtig. Der Grund dafür wiegt schwerer, weil die große Mehrheit richtig vorhergesagt wurde und der Fehler nur in eine Richtung ging: Es wechselten weniger als erwartet, nicht mehr. Die 40 kann man also eher als Obergrenze sehen. Sicher ist das nicht, denn es war nur ein Test mit 100 Personen und einer bestimmten Erhöhung von 19 auf 23 Euro.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Aus meiner Sicht hast du „Drei Handytarife und ihre Kunden“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A** | 3/3 | Die Wahl ist aus Bedürfnis, Budget und Information erklärt, der Gegensatz zwischen Kamera und Verschrotten ist klar, und Spar scheidet wegen der 3 GB aus. |\n| **B** | 3/3 | Die Reihenfolge Kreis, Spar, Neu ist Schritt für Schritt erschlossen, mit zwei passenden Annahmen. Die Vorhersage Kreis stimmt. |\n| **C** | 3/3 | Du hast eine eigene Annahme formuliert, die Vereinfachung benannt, sie geprüft und gesagt, wie unsicher die Aussage zum Oktober ist. Der Durchschnitt von 9 GB stimmt. |\n| **D** | 3/3 | Hannas Fehler ist richtiggestellt, die Gründe sind gegeneinander abgewogen, und die 88 von 100 stimmen. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Auch „jeden Monat 9 GB“ wäre als Annahme möglich gewesen. Die Prüfung hätte dann zeigen müssen, dass sie nicht hilft, weil der Durchschnitt den hohen Verbrauch im Urlaub verdeckt.\n- **D:** Als Grund dafür nennt sie, dass alle 28 tatsächlichen Wechsler aus der Gruppe der 40 kamen. Das kannst du aus deinen Zahlen ebenfalls ablesen. Es ist aussagekräftiger als die 88 Treffer allein, weil es zeigt, dass das Modell keinen Wechsel übersehen hat.\n- Deine Deutung der 40 als „Obergrenze“ ist für diesen Test richtig. Ob das bei einer anderen Preiserhöhung wieder so ist, bleibt offen, wie du selbst angedeutet hast.\n\nAls Nächstes käme **„Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ca4acbe-6121-5fc2-b10a-bd0913c31466",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 20.6
+   }
+  }
+ ]
+}

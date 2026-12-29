@@ -1,0 +1,1012 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "c373fa87-9424-528e-a4c4-483cb70e2b0a",
+ "label": "protecting-competition",
+ "title": "Wettbewerb schützen",
+ "taskId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+ "contentSha256": "sha256:58714099e341c76b18077b34c8a3763b54757e7c479319b80c810f716327c072",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+     "completed": true,
+     "turn": 32,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+     "completed": true,
+     "turn": 37,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 5,
+   "stoppedAtGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9340772a512128ce1db4800aca7cc79240951e97bf8c089c8b45acadcc2ec9ad",
+    "rubricRevision": "sha256:02012156e2054d50f98cfcab895c9550b0b569df4d040de8aa95345fd006c4fd",
+    "fingerprint": "sha256:d5252c5a189dcd0ae357f8f2949e120eea2a39355ac64c32395717491d9deba6",
+    "passedAt": "2026-12-28T22:03:40.295635Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9340772a512128ce1db4800aca7cc79240951e97bf8c089c8b45acadcc2ec9ad",
+    "rubricRevision": "sha256:02012156e2054d50f98cfcab895c9550b0b569df4d040de8aa95345fd006c4fd",
+    "fingerprint": "sha256:d5252c5a189dcd0ae357f8f2949e120eea2a39355ac64c32395717491d9deba6",
+    "passedAt": "2026-12-28T22:03:40.295635Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "toTitle": "Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen",
+   "to": {
+    "block": "digital-markets",
+    "unitId": "180bbcd7-66ba-5e65-95ca-417e21a76e88"
+   },
+   "turn": 40,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 34,
+   "goalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:00:51.694Z",
+   "endedAt": "2026-12-28T22:02:05.593Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:02:06.227Z",
+   "endedAt": "2026-12-28T22:04:01.268Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "98136a27-120d-5278-b9b9-d833c0ea5fc0": "Instrumente des Wettbewerbsschutzes begründen",
+  "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8": "Wettbewerbspolitische Maßnahmen beurteilen",
+  "6fcaf233-acd3-507f-8167-f39733bb50f6": "Zwei Fernbusse, ein Unternehmen?",
+  "4c185dbe-5c0b-510e-ba67-58c371b6faa6": "Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen",
+  "72484041-560f-5ff2-a565-f2edf7464fec": "Ordnungs- und Prozesspolitik zuordnen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6485,
+  "learnerUsd": 0.1264,
+  "totalUsd": 0.7749
+ },
+ "startedAt": "2026-12-28T22:00:51.694Z",
+ "finishedAt": "2026-12-28T22:04:01.268Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Instrumente des Wettbewerbsschutzes begründen\n\n**Der Fall:** In Modellstadt gibt es drei Kinos. Komet hat 3 000 Gäste pro Woche, Lumen und Mondlicht haben je 1 000. Im Stadtrat heißt es: „Drei Kinos reichen. Der Wettbewerb läuft von allein.“\n\nWettbewerb kann aber auch von den Unternehmen selbst ausgehebelt werden. Das Gesetz gegen Wettbewerbsbeschränkungen (GWB) hat dagegen drei Instrumente:\n\n- **Kartellverbot (§ 1):** verbietet Vereinbarungen, die den Wettbewerb einschränken sollen oder tatsächlich einschränken.\n- **Missbrauchsaufsicht (§ 19):** verbietet den Missbrauch einer marktbeherrschenden Stellung. Marktbeherrschend ist vereinfacht, wer auf Konkurrenten kaum Rücksicht nehmen muss.\n- **Fusionskontrolle (§ 36):** Ein Zusammenschluss, der wirksamen Wettbewerb erheblich behindern würde, wird grundsätzlich untersagt.\n\n**Deine erste Idee:** Welches Instrument greift jeweils, welche Gefahr steckt dahinter, und warum braucht man es?\n\n1. Die drei Kinos vereinbaren, ab sofort 12 statt 10 Euro pro Karte zu verlangen.\n2. Komet sagt den Filmverleihern: „Wer Mondlicht beliefert, dessen Filme zeigen wir nicht mehr.“\n3. Komet will Lumen kaufen. (Nimm an, dass dieser Kauf geprüft werden muss.)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Instrumente des Wettbewerbsschutzes begründen\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig.\n2. **Direkt zum Lernziel:** Wir klären, warum sich Wettbewerb nicht von selbst schützt, am Beispiel von drei Kinos in einer Stadt. Falls du daran schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, dann steigen wir direkt ins Lernziel ein.\n\nIn Modellstadt gibt es drei Kinos. **Komet** hat 3 000 Gäste pro Woche, **Lumen** und **Mondlicht** haben je 1 000. Eine Karte kostet überall 10 €, und jeder Gast verursacht 4 € zusätzliche Kosten. Feste Kosten lassen wir weg.\n\nIm Stadtrat heißt es: *„Drei Kinos reichen. Der Wettbewerb läuft von allein.“*\n\nLumen rechnet nach:\n\n| Lumen | Gäste | Gewinn pro Woche |\n|---|---|---|\n| Alle verlangen 10 € | 1 000 | 1 000 · 6 € = 6 000 € |\n| Nur Lumen verlangt 12 € | 600 | 600 · 8 € = 4 800 € |\n| Alle drei verlangen 12 € | 900 | 900 · 8 € = 7 200 € |\n\nAllein lohnt sich die Preiserhöhung für Lumen also nicht, gemeinsam schon.\n\n**Was meinst du:** Auf welche Ideen könnten die Kinos kommen, um dem Wettbewerb zu entgehen? Denk auch daran, dass Komet viel größer ist als die anderen beiden. Nenne, was dir einfällt, und sag, wem es jeweils schadet. Eine erste Vermutung reicht, und wenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die drei Kinos sprechen heimlich ab, alle 12 € zu verlangen (dann verdient Lumen 7 200 € statt 6 000 €), das schadet den Gästen, weil sie mehr zahlen oder ganz wegbleiben. Außerdem könnte Komet die beiden Kleinen aufkaufen oder sie mit Kampfpreisen bzw. exklusiven Verträgen mit Filmverleihern verdrängen, was Lumen, Mondlicht und später auch den Gästen schadet, weil es dann weniger Auswahl gibt.",
+   "coach": [
+    "Das passt sehr gut. Du hast alle drei Gefahren selbst gefunden und jeweils gesagt, wem sie schaden.\n\nDas Gesetz gegen Wettbewerbsbeschränkungen (GWB) hat dafür drei Werkzeuge:\n\n- **Kartellverbot (§ 1):** verbietet Vereinbarungen, die den Wettbewerb beschränken sollen oder das bewirken.\n- **Missbrauchsaufsicht (§ 19):** verbietet, eine marktbeherrschende Stellung zu missbrauchen. Marktbeherrschend heißt, dass ein Unternehmen auf Konkurrenten kaum Rücksicht nehmen muss.\n- **Fusionskontrolle (§ 36):** prüft Zusammenschlüsse vorab und kann sie untersagen, wenn sie wirksamen Wettbewerb erheblich behindern würden.\n\nJetzt bist du mit einem neuen Fall dran.\n\n### Sand für die Baustellen\n\nIn einer Modellregion verkaufen drei selbstständige Betriebe Bausand. Grubo hat einen Marktanteil von 65 %, Sandria von 20 % und Kiesel von 15 %. Alle Angaben sind erfunden. Nimm an, dass die Umsätze für die Fusionskontrolle hoch genug sind.\n\n- **Fall 1:** Die Stadt braucht Sand für eine neue Schule und bittet um Angebote. Sandria schreibt an Kiesel: „Ich biete absichtlich teuer an, dann bekommst du den Auftrag. Beim nächsten Mal machen wir es umgekehrt.“ Kiesel ist einverstanden.\n- **Fall 2:** Ins Tal kann nur Grubo liefern. Dort verlangt Grubo 24 € je Tonne. In der Nachbarregion werben vier Betriebe um die Kunden. Dort verlangt Grubo 14 € je Tonne. Die Kosten je Tonne sind gleich.\n- **Fall 3:** Grubo will Kiesel kaufen.\n\n**a)** Ordne jedem Fall ein Instrument des Wettbewerbsschutzes zu. Nenne jeweils die Gefahr.\n\n**b)** Ein Bauunternehmer sagt: „Grubo hat 65 % Marktanteil. Das allein ist schon verboten.“ Finde den Denkfehler. Nenne dann die Angabe, die wirklich einen Verdacht begründet.\n\n**c)** Jetzt rückwärts: In einer anderen Region untersagt die Behörde ein Vorhaben. Würde es umgesetzt, fiele voraussichtlich ein unabhängiger Anbieter weg. Das würde den Wettbewerb erheblich schwächen. Erschließe, welches Instrument die Behörde benutzt. Erkläre, warum es so früh eingreift.\n\n**d)** Jemand schlägt vor: „Wir schaffen das Kartellverbot ab. Missbrauchsaufsicht und Fusionskontrolle genügen.“ Erkläre an Fall 1, welche Lücke dann entsteht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Fall 1: Kartellverbot (§ 1).** Sandria und Kiesel sprechen ab, wer den Auftrag bekommt. Die Gefahr ist, dass der Wettbewerb nur vorgetäuscht ist und die Stadt, also am Ende die Steuerzahler, zu viel für den Sand bezahlt.\n- **Fall 2: Missbrauchsaufsicht (§ 19).** Grubo hat im Tal keine Konkurrenz und kann dort einen überhöhten Preis durchsetzen. Die Gefahr ist, dass die Kunden im Tal ausgenutzt werden, weil sie nicht ausweichen können.\n- **Fall 3: Fusionskontrolle (§ 36).** Die Gefahr ist, dass Grubo dann 65 % + 15 % = 80 % hat, nur noch Sandria mit 20 % übrig ist und die Kunden weniger Auswahl haben.\n\n**b)** Der Denkfehler ist, dass groß oder marktbeherrschend zu sein nicht verboten ist. Verboten ist erst, diese Stellung zu missbrauchen. 65 % sprechen zwar dafür, dass Grubo marktbeherrschend sein könnte, mehr aber nicht.\nDen Verdacht begründet der Preisunterschied: 24 € im Tal gegen 14 € in der Nachbarregion, also 10 € mehr je Tonne (rund 71 % mehr) bei gleichen Kosten. Das lässt sich nicht mit den Kosten erklären, sondern vermutlich damit, dass im Tal die Konkurrenz fehlt.\n\n**c)** Die Behörde benutzt die **Fusionskontrolle**, weil ein Vorhaben *vorab* untersagt wird, durch das ein unabhängiger Anbieter wegfallen würde. Sie greift so früh, weil sie verhindern soll, dass die Marktmacht überhaupt erst entsteht. Sind zwei Firmen einmal zusammengelegt, kann man das nur schwer rückgängig machen. Die Missbrauchsaufsicht könnte danach nur gegen einzelne Missbräuche vorgehen, der dritte Anbieter wäre trotzdem weg.\n\n**d)** In Fall 1 hätte dann keines der beiden anderen Instrumente eine Handhabe:\n- Die Missbrauchsaufsicht greift nicht, weil Sandria (20 %) und Kiesel (15 %) zusammen nur 35 % haben und neben Grubo wohl nicht marktbeherrschend sind.\n- Die Fusionskontrolle greift nicht, weil sich nichts zusammenschließt. Beide bleiben selbstständige Betriebe und sprechen sich nur ab.\n\nDie beiden könnten also straflos Aufträge untereinander aufteilen. Nach außen sähe es nach Wettbewerb aus, und die Stadt würde trotzdem zu viel zahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Arbeit, alle vier Teile stimmen. **„Instrumente des Wettbewerbsschutzes begründen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle drei Fälle sind richtig zugeordnet, jeweils mit der passenden Gefahr.\n- **b)** Du trennst sauber zwischen Stellung und Missbrauch. Der Preisunterschied bei gleichen Kosten ist die entscheidende Angabe. Er begründet einen Verdacht, beweist aber noch keinen Missbrauch.\n- **c)** Dein Argument ist genau richtig: Eine Fusion lässt sich später nur schwer rückgängig machen.\n- **d)** Du zeigst die Lücke klar: In Fall 1 schließt sich nichts zusammen, und eine marktbeherrschende Stellung der beiden Kleinen ist nicht erkennbar.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach geht es mit „Wettbewerbspolitische Maßnahmen beurteilen“ weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 Lernkarten** sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann machen wir mit „Wettbewerbspolitische Maßnahmen beurteilen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wettbewerbspolitische Maßnahmen beurteilen\n\nBisher ging es darum, welches Instrument greift. Jetzt fragst du, ob eine Maßnahme tatsächlich etwas bringt. Dafür helfen vier Prüffragen:\n\n1. **Wechsel:** Können die Kunden auf einen guten Ersatz ausweichen?\n2. **Markteintritt:** Können neue Anbieter dazukommen?\n3. **Effizienz:** Wird dieselbe Leistung mit weniger Kosten möglich?\n4. **Umsetzung:** Was kann schiefgehen, und wer muss das überwachen?\n\n**Der Fall:** Die Baumarktketten Hobel und Zange wollen fusionieren. In Taldorf hat Hobel 5 000 Kunden im Monat, Zange 3 000 und der kleine Anbieter Dübel 2 000. In allen anderen Orten gibt es starke Konkurrenz.\n\n- 70 % der Zange-Kunden würden sonst zu Hobel gehen.\n- Für einen neuen Baumarkt ist in Taldorf kein Grundstück frei.\n- Durch gemeinsame Lieferfahrten sinken die Kosten je Einkauf von 80 € auf 74 €.\n\nDie Behörde kann mehr als nur erlauben oder verbieten. Sie kann die Fusion auch **mit einer Auflage** erlauben, also mit einer Pflicht. Hier hieße sie: Zanges Markt in Taldorf muss an einen unabhängigen Anbieter verkauft werden. Dann lägen die Kosten je Einkauf bei 75 €.\n\n**Was meinst du:** Freigeben, verbieten oder mit Auflage erlauben? Begründe deine Wahl kurz mit den Prüffragen und sag auch, was dabei schiefgehen könnte. Eine erste Einschätzung reicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c185dbe-5c0b-510e-ba67-58c371b6faa6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Wenn du weitermachen möchtest, starte am besten über **„Lernen starten“** auf skillpilot.com.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Wettbewerbspolitische Maßnahmen beurteilen**\n\nDu bist in Q1 bei „Wettbewerb schützen“. Die Kernfrage: Hilft ein Eingriff den Kunden wirklich? Dafür prüfst du, ob sie wechseln können, ob neue Anbieter hineinkommen, was mit der Effizienz passiert und was bei der Umsetzung schiefgehen kann.\n\n**Hast du zu diesem Ziel schon etwas gelöst, und wenn ja, was?** Frühere Gespräche sehe ich nicht. Hier ist eine Aufgabe, die alles verbindet:\n\n### Der geheime Code im Aufzug\n\nDie Firma Liftano hat in Modellstadt mehrere Konkurrenten aufgekauft. Heute stammen 70 % aller Aufzüge von ihr. Wer einen Aufzug von Liftano warten will, braucht einen Code. Wartung heißt: Der Aufzug wird regelmäßig geprüft und gepflegt. Liftano gibt den Code nur den eigenen Leuten. Deshalb kann keine freie Werkstatt diese Aufzüge warten. Alle Angaben sind Modelldaten.\n\n| | Betrag je Wartung |\n|---|---|\n| Preis, den Liftano verlangt | 300 Euro |\n| Kosten von Liftano | 180 Euro |\n| Kosten einer freien Werkstatt ohne Gebühr für den Code | 200 Euro |\n\nDie Wettbewerbsbehörde plant eine Maßnahme: Liftano muss den Code an jede geprüfte Werkstatt weitergeben. Die Werkstatt zahlt dafür 30 Euro Gebühr je Wartung an Liftano. Die Wartungsleistung ist bei beiden Anbietern gleich.\n\n**a)** Berechne die Kosten einer freien Werkstatt mit der Gebühr. Erkläre, wie die Maßnahme den Markteintritt und die Wechselmöglichkeiten der Hausbesitzer verändert.\n\n**b)** Liftano sagt: „Unsere Kosten je Wartung liegen bei 180 Euro. Eine freie Werkstatt braucht dafür 200 Euro. Wir sind effizienter. Also schadet der Eingriff den Kunden.“ Nenne, was daran richtig ist, und finde den Denkfehler.\n\n**c)** Jetzt rückwärts: Stell dir vor, die Behörde schreibt keine Höhe der Gebühr vor. Liftano gibt den Code heraus und legt die Gebühr selbst fest. Liftano verlangt weiter 300 Euro je Wartung. Nimm an, dass Kunden nur zu einem niedrigeren Preis wechseln. Nach einem Jahr bietet trotzdem keine freie Werkstatt die Wartung an. Erschließe aus den Zahlen eine mögliche Ursache. Gib an, ab welcher Gebühr eine Werkstatt Liftano nur noch mit Verlust unterbieten kann.\n\n**d)** Beurteile die geplante Maßnahme mit der Gebühr von 30 Euro. Nenne einen Grund dafür, einen Grund dagegen und eine mögliche Folge bei der Umsetzung. Begründe, welcher Grund schwerer wiegt.\n\nDu kannst Schritt für Schritt antworten und bei a) anfangen. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c185dbe-5c0b-510e-ba67-58c371b6faa6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gelöst hatte ich dazu noch nichts, ich probiere direkt alle Teile.\n\n**a)** Kosten der freien Werkstatt: 200 € + 30 € = **230 €**.\nDas liegt unter Liftanos Preis von 300 €. Eine Werkstatt kann also z. B. 260 € verlangen und macht noch 30 € Gewinn je Wartung. Damit lohnt sich der Markteintritt, der vorher ohne Code gar nicht möglich war. Die Hausbesitzer können jetzt wechseln und sparen in dem Beispiel 40 €. Liftano gerät dadurch unter Druck, den Preis zu senken.\n\n**b)** Richtig ist: Liftano hat niedrigere Kosten (180 € statt 200 €). Wenn eine freie Werkstatt die Wartung übernimmt, werden je Wartung 20 € mehr an Ressourcen verbraucht. Die Gebühr zähle ich dabei nicht mit, weil das Geld nur von der Werkstatt an Liftano wandert.\nDer Denkfehler: Die Kunden zahlen nicht Liftanos Kosten, sondern den Preis, und der ist 300 €. Ohne Konkurrenz kommt der Kostenvorteil nicht bei ihnen an (Liftano behält 120 €). Mit Konkurrenz könnte Liftano auf unter 230 € gehen, z. B. 225 €, und hätte immer noch 45 € Gewinn. Dann bliebe sogar der effizientere Anbieter im Geschäft und die Kunden zahlen weniger.\n\n**c)** Verlust beim Unterbieten heißt: Die Kosten der Werkstatt sind mindestens so hoch wie 300 €.\n200 € + Gebühr = 300 €, also Gebühr = **100 €**.\nAb 100 € müsste die Werkstatt bei einem Preis unter 300 € draufzahlen (bei 299 € z. B. 1 € Verlust). Eine mögliche Ursache ist also, dass Liftano die Gebühr auf 100 € oder mehr gesetzt hat. Dann gibt es den Code zwar auf dem Papier, aber er nützt niemandem. Sicher ist das aus den Zahlen aber nicht. Es könnte auch sein, dass sich bei einer Gebühr knapp unter 100 € der Einstieg wegen Schulung oder Werkzeug nicht lohnt.\n\n**d)** Dafür: Die Kunden bekommen eine Wahl, und mit 230 € Kosten bleibt genug Abstand zu 300 €, damit Werkstätten wirklich einsteigen und der Preis sinken kann.\nDagegen: Liftano muss etwas Eigenes weitergeben und verdient weniger. Vielleicht lohnt es sich dann weniger, in bessere Aufzüge oder Steuerungen zu investieren.\nMögliche Folge bei der Umsetzung: Liftano gibt den Code verspätet oder unvollständig heraus oder ändert ihn nach Updates. Die Behörde muss das dann ständig kontrollieren.\n\nIch finde, der Grund dafür wiegt schwerer. Ohne Code gibt es bei diesen Aufzügen gar keinen Wettbewerb, und Liftano bekommt ja 30 € je Wartung als Ausgleich. Das gilt aber nur, wenn die Behörde die Umsetzung kontrolliert. Ob die 30 € die Entwicklung des Codes wirklich decken, kann ich aus den Angaben nicht sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Wettbewerbspolitische Maßnahmen beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Die 230 € stimmen, und du zeigst richtig, warum erst der Code den Eintritt und damit das Wechseln möglich macht.\n- **b)** Du trennst sauber zwischen Kosten und Preis. Gut ist auch, dass du die Gebühr beim Ressourcenverbrauch nicht mitzählst, weil sie nur den Besitzer wechselt.\n- **c)** Die Grenze von 100 € ist richtig. Du behandelst die Gebühr auch zu Recht nur als *mögliche* Ursache.\n- **d)** Du wägst klar ab und nennst die Bedingung, unter der dein Urteil gilt.\n\n**Ein Tipp zu d):** „Liftano verdient weniger“ ist allein noch kein starkes Gegenargument, denn das kann gerade Zweck des Eingriffs sein. Überzeugend wird es erst durch deinen zweiten Gedanken, dass dadurch Anreize für Investitionen sinken könnten.\n\nAls Nächstes ist die Prüfungsaufgabe **„Zwei Fernbusse, ein Unternehmen?“** vorgeschlagen. Du bearbeitest sie ohne Hilfen, und die Rückmeldung kommt nach deiner vollständigen Abgabe.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du erst noch Fragen zum Aufzug-Fall klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af709beb-2a7e-5df0-bc91-f8f0e0cb99f8",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6fcaf233-acd3-507f-8167-f39733bb50f6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Fernbusse, ein Unternehmen?**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Unternehmen und Zahlen sind erfundene Modelldaten.\n\nIn Modellland fahren drei selbstständige Fernbusanbieter: Linea, Tramo und Pendo. Linea und Tramo wollen fusionieren. Ihre Umsätze sind so hoch, dass die Behörde das Vorhaben prüfen muss.\n\n### Zwei Vorfälle aus dem letzten Jahr\n\n- **Vorfall 1:** Auf den Strecken West und Ost fuhren bisher nur Linea und Pendo, und zwar beide auf beiden Strecken. Dann schrieb Linea an Pendo: „Wir überlassen euch West, ihr überlasst uns Ost. So nehmen wir uns keine Fahrgäste mehr weg.“ Pendo sagte zu.\n- **Vorfall 2:** Linea gehört das Internetportal, über das 80 % aller Bustickets verkauft werden. Pendo senkte seine Preise. Seitdem zeigt das Portal die Fahrten von Pendo nicht mehr an. Einen technischen Grund gibt es nicht.\n\n### Zwei Strecken, auf denen alle drei fahren\n\nEine Haltebucht ist ein Platz am Busbahnhof, an dem Fahrgäste ein- und aussteigen. Ohne Haltebucht darf kein Bus halten. Die Busse von Pendo sind auf beiden Strecken voll.\n\n| | Strecke Nord | Strecke Süd |\n|---|---|---|\n| Buspreis heute | 20 Euro | 20 Euro |\n| Anteil an den Busfahrgästen: Linea | 50 % | 50 % |\n| Anteil an den Busfahrgästen: Tramo | 40 % | 40 % |\n| Anteil an den Busfahrgästen: Pendo | 10 % | 10 % |\n| Bahn: Preis | 22 Euro | 46 Euro |\n| Bahn: Fahrzeit | wie der Bus | doppelt so lang wie der Bus |\n| Haltebuchten | viele frei | alle für fünf Jahre vergeben |\n| Buspreis nach einer Fusion ohne Auflage (Modellrechnung) | 21 Euro | 29 Euro |\n\n### Zwei Entscheidungen, die die Behörde erwägt\n\n- **Untersagung:** Linea und Tramo bleiben getrennt.\n- **Freigabe mit Auflage:** Linea und Tramo dürfen fusionieren. Das gemeinsame Unternehmen ist dann verpflichtet, alle Haltebuchten von Tramo an der Strecke Süd sofort an einen unabhängigen Anbieter abzugeben. Tramo bietet dort heute 10 Fahrten am Tag an. Nur ein Unternehmen hat Interesse: Veyo. Es fährt bisher nur Reisegruppen. Veyo könnte frühestens in einem Jahr beginnen und würde 6 Fahrten am Tag anbieten.\n\n| | heute und bei Untersagung | Fusion ohne Auflage | Fusion mit Auflage |\n|---|---|---|---|\n| Kosten je Fahrgast bei Linea und Tramo | 14 Euro | 11 Euro | 12 Euro |\n\n### Gesetzesauszug (GWB)\n\n- **§ 1:** „Vereinbarungen zwischen Unternehmen […] und aufeinander abgestimmte Verhaltensweisen, die eine Verhinderung, Einschränkung oder Verfälschung des Wettbewerbs bezwecken oder bewirken, sind verboten.“\n- **§ 19 Absatz 1:** „Der Missbrauch einer marktbeherrschenden Stellung durch ein oder mehrere Unternehmen ist verboten.“\n- **§ 36 Absatz 1:** „Ein Zusammenschluss, durch den wirksamer Wettbewerb erheblich behindert würde, […] ist vom Bundeskartellamt zu untersagen.“\n\n### Aufgaben\n\n**A.** Ordne Vorfall 1, Vorfall 2 und dem Fusionsplan je ein Instrument des Wettbewerbsschutzes zu. Erkläre jeweils mit einer Angabe aus dem Material, wodurch der Wettbewerb um die Fahrgäste in Gefahr gerät. Verändere außerdem Vorfall 1 so, dass Linea und Pendo zusammenarbeiten und auf beiden Strecken trotzdem weiter um Fahrgäste konkurrieren.\n\n**B.** Eine Sprecherin von Linea sagt: „Fusionskontrolle ist überflüssig. Kartelle und Missbrauch sind ohnehin verboten. Wenn später etwas schiefläuft, kann die Behörde immer noch eingreifen.“ Beurteile diese Aussage in zwei Schritten. Zeige zuerst, auf welchem anderen Weg Linea und Pendo ihr Ziel aus Vorfall 1 erreichen könnten, wenn es keine Fusionskontrolle gäbe. Erkläre dann, warum ein späteres Eingreifen gegen Missbrauch den Verlust an Wettbewerb nicht vollständig ausgleicht. Gib außerdem an, was an der Aussage richtig ist.\n\n**C.** Berechne für beide Strecken den prozentualen Anstieg gegenüber dem heutigen Buspreis, wenn die Fusion im Modell ohne Auflage freigegeben wird. Schließe dann von der Wirkung auf die Ursache: Warum steigt der Preis auf der einen Strecke viel stärker als auf der anderen? Erschließe aus dem Material eine Ursache aus Sicht der Fahrgäste und eine aus Sicht eines möglichen neuen Busanbieters. Erkläre bei jeder Ursache, warum sie dem fusionierten Unternehmen mehr oder weniger Spielraum beim Preis gibt. Gib außerdem an, warum die Anteile an den Busfahrgästen den Unterschied nicht erklären.\n\n**D.** Vergleiche die Fusion mit und ohne Auflage auf der Strecke Süd. Was ändert die Auflage für den Markteintritt und für die Wechselmöglichkeiten der Fahrgäste bis zu Veyos möglichem Start und danach? Entscheide danach selbst: Soll die Behörde den Zusammenschluss untersagen oder mit der Auflage freigeben? Es geht um dein wirtschaftliches Urteil und nicht um ein Rechtsgutachten. Stelle einen Grund des Wettbewerbs und einen Grund der Effizienz gegenüber, die für verschiedene Entscheidungen sprechen. Stütze beide auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss ein Risiko bei der Umsetzung der Auflage und stütze es auf eine Angabe zu Veyo."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c185dbe-5c0b-510e-ba67-58c371b6faa6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Instrumente**\n\n- **Vorfall 1: Kartellverbot (§ 1 GWB).** Linea und Pendo teilen die Strecken West und Ost unter sich auf. Bisher fuhren beide auf beiden Strecken. Danach gibt es je Strecke nur noch einen Busanbieter, und die Fahrgäste können nicht mehr zum anderen wechseln.\n- **Vorfall 2: Missbrauchsaufsicht (§ 19 GWB).** Lineas Portal verkauft 80 % aller Bustickets und ist damit wohl marktbeherrschend. Es zeigt Pendo ohne technischen Grund nicht mehr an, nachdem Pendo die Preise gesenkt hat. Viele Fahrgäste finden das günstigere Angebot dann gar nicht.\n- **Fusionsplan: Fusionskontrolle (§ 36 GWB).** Auf Nord und Süd hätten Linea und Tramo zusammen 50 % + 40 % = 90 % der Busfahrgäste. Als Konkurrent bliebe nur Pendo mit 10 %, und dessen Busse sind voll.\n\nVeränderter Vorfall 1: Linea und Pendo kaufen nur gemeinsam Treibstoff ein, um Kosten zu sparen. Jeder legt Preise, Fahrpläne und Strecken weiter selbst fest und fährt weiter auf West und Ost.\n\n**B. Aussage der Sprecherin**\n\n1. Ohne Fusionskontrolle könnte Linea mit Pendo fusionieren oder Pendo kaufen. Dann entscheidet *ein* Unternehmen, wer wo fährt, und kann West und Ost genauso aufteilen. Eine Absprache zwischen zwei Unternehmen braucht es nicht mehr, also greift das Kartellverbot nicht.\n2. Die Missbrauchsaufsicht verbietet nur den Missbrauch, nicht die starke Stellung selbst. Etwas höhere Preise, weniger Fahrten oder schlechterer Service sind schwer als Missbrauch nachzuweisen. Außerdem dauert das Verfahren, und der unabhängige Konkurrent kommt dadurch nicht zurück. Eine Fusion später wieder zu trennen, ist schwierig.\n\nRichtig ist: Kartelle und Missbrauch sind verboten, und die Behörde kann dagegen auch später vorgehen. Auch ist nicht jede Fusion schädlich.\n\n**C. Preisanstieg**\n\n- Nord: (21 − 20) / 20 = **5 %**\n- Süd: (29 − 20) / 20 = **45 %**\n\nUrsache aus Sicht der Fahrgäste: Auf Nord kostet die Bahn 22 € und ist gleich schnell, sie ist also ein guter Ersatz. Würde der Bus viel teurer, stiegen viele um, deshalb ist wenig Spielraum da. Auf Süd kostet sie 46 € und braucht doppelt so lang. Selbst bei 29 € Buspreis bleiben die meisten beim Bus, der Spielraum ist groß.\n\nUrsache aus Sicht eines neuen Anbieters: Auf Nord sind viele Haltebuchten frei. Bei hohen Preisen könnte jemand einsteigen, das bremst den Preis. Auf Süd sind alle für fünf Jahre vergeben, niemand kann neu halten. Das fusionierte Unternehmen muss also keinen Einstieg fürchten.\n\nDie Anteile erklären den Unterschied nicht, weil sie auf beiden Strecken gleich sind (50/40/10).\n\n**D. Strecke Süd**\n\n*Ohne Auflage:* Kein Markteintritt möglich. Die Fahrgäste haben außer dem fusionierten Unternehmen nur die vollen Busse von Pendo und die teure, langsame Bahn. Preis laut Modell 29 €.\n\n*Mit Auflage, bis zum Start von Veyo (mindestens ein Jahr):* Die Buchten sind zwar abgegeben, aber es fährt noch niemand Neues. Wechseln kann man praktisch nicht. Vielleicht fallen sogar Tramos 10 Fahrten weg, falls das fusionierte Unternehmen sie nicht über Lineas Buchten fahren kann. Das steht nicht im Material.\n\n*Danach:* Veyo ist neu im Markt und man kann wechseln, aber nur bei 6 statt 10 Fahrten. Der Wettbewerb ist also schwächer als heute. Einen Modellpreis für diesen Fall gibt es nicht.\n\n**Mein Urteil: untersagen.**\n\n- Grund der Effizienz (für die Freigabe mit Auflage): Die Kosten je Fahrgast sinken von 14 € auf 12 €, also um 2 € oder rund 14 %. Es werden weniger Ressourcen verbraucht.\n- Grund des Wettbewerbs (für die Untersagung): Auf Süd fällt mit Tramo ein großer Konkurrent weg. Mindestens ein Jahr gibt es keinen Ersatz und danach nur einen kleineren.\n\nDer Wettbewerb wiegt für mich schwerer. Die 2 € Ersparnis kommen nur bei den Fahrgästen an, wenn Konkurrenz das Unternehmen dazu zwingt. Ohne Auflage zeigt das Modell das deutlich: Die Kosten sinken um 3 €, der Preis auf Süd steigt trotzdem um 9 €. Anders würde ich urteilen, wenn ein erfahrener Anbieter sofort mit 10 Fahrten starten könnte.\n\nRisiko bei der Umsetzung: Veyo hat bisher nur Reisegruppen gefahren und keine Erfahrung im Linienverkehr. Der Start könnte sich verzögern oder scheitern. Weil es keinen anderen Interessenten gibt, würde dann niemand Tramo ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Zwei Fernbusse, ein Unternehmen?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Instrumente | 3 / 3 | Alle drei Vorgänge sind richtig zugeordnet und am Material erklärt. Beim Portal begründest du den Missbrauch mit der Behinderung von Pendo, nicht nur mit der Größe. Beim gemeinsamen Treibstoffeinkauf bleibt der Wettbewerb um Fahrgäste bestehen. |\n| **B** Aussage der Sprecherin | 3 / 3 | Du findest die Lücke: Nach einer Fusion braucht es keine Absprache mehr. Ein späterer Eingriff bringt keinen unabhängigen Konkurrenten zurück. Du sagst auch, was an der Aussage stimmt. |\n| **C** Preisanstieg | 3 / 3 | 5 % und 45 % sind richtig. Du erklärst den Unterschied mit Bahn und Haltebuchten und schließt die Marktanteile begründet aus. |\n| **D** Urteil Süd | 3 / 3 | Du trennst die Zeit vor und nach Veyos Start, stellst Effizienz und Wettbewerb gegenüber und stützt das Risiko auf Veyos fehlende Linienerfahrung. |\n\n**Zum Vergleich mit der Musterlösung**\n- Sie kommt in D ebenfalls auf die Untersagung, hält aber auch die Freigabe mit Auflage für vertretbar, wenn man die dauerhafte Ersparnis höher gewichtet.\n- Sie weist zusätzlich darauf hin, dass im Norden auch Pendo mehr Busse einsetzen könnte, weil dort Haltebuchten frei sind. Das ergänzt dein Argument mit dem neuen Anbieter.\n\nAls Nächstes ist **„Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen“** vorgeschlagen.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6fcaf233-acd3-507f-8167-f39733bb50f6",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c185dbe-5c0b-510e-ba67-58c371b6faa6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen**\n\nNach den Fernbussen geht es jetzt um digitale Märkte. Die Leitfrage lautet: Warum bleiben fast alle bei einem Anbieter, obwohl der andere nur einen Klick entfernt ist?\n\n**Die Idee an einem erfundenen Beispiel:** Die Suchmaschine Suchstern hat viel mehr Nutzer als die Konkurrentin Fundort.\n\n- **Netzwerkeffekt:** Ein Dienst wird wertvoller, weil mehr Menschen ihn nutzen. *Direkt* ist der Effekt, wenn die eigene Gruppe profitiert, etwa Mitspieler in einem Onlinespiel. *Indirekt* ist er, wenn eine andere Gruppe profitiert, etwa Werbekunden von vielen Suchenden.\n- **Daten:** Mehr Klicks zeigen besser, welche Treffer passen.\n- **Geld:** Werbeerlöse finanzieren bessere Technik und die Voreinstellung auf Handys.\n\nSo kann sich ein Kreislauf bilden, der den Großen stärkt. Eine Regel dagegen prüfst du mit vier Fragen: Trifft sie eine Ursache oder nur eine Folge? Was ändert sich für die Konkurrenz? Was bleibt? Welche Nebenfolgen drohen?\n\n### Zwei Messenger und eine neue Regel\n\nIn Modellland gibt es zwei Messenger, also Apps zum Schreiben von Nachrichten. Beide sind für die Nutzer kostenlos und können gleich viel. Nachrichten von einer App zur anderen sind nicht möglich. Alle Zahlen sind erfunden.\n\n| | Plausch | Brise |\n|---|---|---|\n| Nutzer | 80 000 | 5 000 |\n| Werbenachrichten je Nutzer im Monat | 10 | 10 |\n| Erlös je Werbenachricht | 0,05 Euro | 0,02 Euro |\n\nFirmen zahlen für die Werbenachrichten. Bei Plausch zahlen sie mehr, weil Plausch aus vielen Reaktionen gelernt hat, wer sich wofür interessiert. Emil hat 40 Kontakte. Davon nutzen 38 Plausch und 5 Brise, einige nutzen beide.\n\n**a)** Erkläre an Emil, warum Plausch für ihn wertvoller ist als Brise. Ist dieser Netzwerkeffekt direkt oder indirekt?\n\n**b)** Berechne den Werbeerlös beider Messenger im Monat. Berechne auch, was Plausch bei nur 0,02 Euro je Werbenachricht einnehmen würde. Erkläre damit, was die Daten zum Vorsprung beitragen.\n\n**c)** Jemand sagt: „Beide Apps kosten nichts. Also kann Emil jederzeit wechseln, und Plausch hat keine Marktmacht.“ Finde den Denkfehler.\n\n**d)** Zwei Regeln wurden vorgeschlagen, eine wurde eingeführt.\n\n- **Regel Austausch:** Plausch muss Nachrichten von und zu anderen Messengern möglich machen.\n- **Regel Werbung:** Plausch darf jedem Nutzer höchstens 5 Werbenachrichten im Monat schicken.\n\nNach einem Jahr nutzen viele nur noch Brise. Eine von ihnen sagt: „Ich kann sogar meiner Freundin schreiben, die nur Plausch nutzt.“ Erschließe, welche Regel eingeführt wurde. Beurteile dann, ob sie den Wettbewerb stärkt. Nenne einen Grund dafür und einen Grund dagegen und wäge ab.\n\nVersuch es gern direkt, oder frag nach, wenn an der Idee etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

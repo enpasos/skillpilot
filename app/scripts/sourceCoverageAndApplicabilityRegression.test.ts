@@ -222,6 +222,35 @@ const bindBasis = (goal: LearningGoal, refs: string[]) => {
     assessmentApplicabilityBasis: { kind: 'allOfGoalApplicability', goalRefs: refs } }
 }
 
+test('a Land takes whole building blocks where the course says so, without any new official evidence', () => {
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+  const read = <T>(path: string) => JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8')) as T
+  const course = read<{ landsTakeWholeBlocks?: boolean; blocks: Array<{ id: string; goalIds: string[] }> }>(
+    'scripts/config/canonical-course-wirtschaft.json')
+  assert.equal(course.landsTakeWholeBlocks, true)
+  const file = resolve(repoRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json')
+  const { landscapeId, goals } = buildApplicabilityCompilation([{ file, landscape: read<SkillLandscape>(file) }]).reports[0]
+  const goalById = new Map(goals.map(goal => [goal.goalId, goal]))
+  let prepared = 0
+  for (const block of course.blocks) {
+    const rows = block.goalIds.map(id => goalById.get(id)!)
+    for (const goal of rows) for (const evidence of goal.evidence.filter(entry => entry.kind === 'course-block')) {
+      const named = rows.find(row => evidence.source === `block ${block.id} with ${row.goalId}`)
+      assert(named?.evidence.some(entry => entry.kind === 'mapping' && entry.value === evidence.value),
+        `${goal.goalId} is prepared in ${evidence.value} without a goal of its block that the curriculum names`)
+      for (const row of rows) assert(row.compiledApplicability.jurisdiction?.includes(evidence.value),
+        `${evidence.value} does not get ${row.goalId} of block ${block.id}`)
+      if (goal.evidence.some(entry => entry.value === evidence.value && entry.kind !== 'course-block')) continue
+      prepared += 1
+      assert.equal(createReviewedRequiresClosureCoverageChecker({
+        landscapeId, jurisdiction: evidence.value, goals, canonicalGoalById: new Map(), surrogateEntriesByKey: new Map(),
+        isEligibleCanonicalGoal: () => true,
+      }).hasCoverageBackedJurisdictionEvidence(goal), false, 'A prepared goal must not count as demanded by the curriculum')
+    }
+  }
+  assert(prepared > 0, 'The course must exercise goals that a Land only prepares')
+})
+
 test('live assessment basis preserves the literal cluster predicate while learning demand is normalized', () => {
   const original = basisFixture(), normalized = structuredClone(original)
   const exam = normalized.goals.find(goal => goal.id === 'exam')!

@@ -1,0 +1,1018 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "3b43c556-b62c-53fa-a090-59feafa3afdf",
+ "label": "when-everyone-spends-less",
+ "title": "Wenn alle weniger ausgeben",
+ "taskId": "a75082da-2718-5669-b712-02f2155431df",
+ "contentSha256": "sha256:79f799368dbd4c909ed8ab95cf914113e7b0c23d97dc9196fc81359e0f4d2cbc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a75082da-2718-5669-b712-02f2155431df",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4707324c3fb7b8cbbe4e051d9482563afe734860400e31c1c6f4a4c199454c52",
+    "rubricRevision": "sha256:08c847def8a1c50da2312754194fb20634b8680db66861fea92d212580510a5f",
+    "fingerprint": "sha256:657a155715f804ad81fed3573bddb76628a15519716845736fe33465de96c8ae",
+    "passedAt": "2026-12-28T21:36:27.413120Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4707324c3fb7b8cbbe4e051d9482563afe734860400e31c1c6f4a4c199454c52",
+    "rubricRevision": "sha256:08c847def8a1c50da2312754194fb20634b8680db66861fea92d212580510a5f",
+    "fingerprint": "sha256:657a155715f804ad81fed3573bddb76628a15519716845736fe33465de96c8ae",
+    "passedAt": "2026-12-28T21:36:27.413120Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+   "toTitle": "Das Bruttoinlandsprodukt bestimmen und deuten",
+   "to": {
+    "block": "gross-domestic-product",
+    "unitId": "83298786-7580-5f7a-a2d1-da7cadc53427"
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 11,
+   "goalId": "a75082da-2718-5669-b712-02f2155431df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 14,
+   "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:33:43.329Z",
+   "endedAt": "2026-12-28T21:34:18.537Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:34:19.193Z",
+   "endedAt": "2026-12-28T21:36:52.757Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2fc060cb-6a40-5f27-bba1-7d283ef3ec50": "Sparen und Investieren im erweiterten Kreislauf verbinden",
+  "a75082da-2718-5669-b712-02f2155431df": "Birkenland will mehr sparen",
+  "b80ac264-d97a-57c2-833f-120fac428096": "Das Bruttoinlandsprodukt bestimmen und deuten",
+  "26ebbe6e-6512-520d-80a4-2e7e80f29f72": "Wirtschafts-, Sozial- und Umweltstatistiken auswerten",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "c6f05990-4c2d-56ce-9412-3a4a4bcfc488": "Nationaleinkommen aus Kreislaufdaten berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.5988,
+  "learnerUsd": 0.1098,
+  "totalUsd": 0.7086
+ },
+ "startedAt": "2026-12-28T21:33:43.329Z",
+ "finishedAt": "2026-12-28T21:36:52.757Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **3 Karteikarten fällig**. Möchtest du damit anfangen?\n\nOder du machst direkt mit dem nächsten Lernziel weiter: **„Sparen und Investieren im erweiterten Kreislauf verbinden“**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2fc060cb-6a40-5f27-bba1-7d283ef3ec50"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sparen und Investieren im erweiterten Kreislauf verbinden\n\nIn einem Modellland wollen plötzlich alle Haushalte mehr sparen. Sie bringen das Geld zur Bank. Emil sagt: **„Dort wird es ja investiert.“** Stimmt das immer?\n\nDafür brauchst du den erweiterten Wirtschaftskreislauf mit Haushalten, Unternehmen, **Banken**, Staat und **Ausland**. Im Kreislauf zwischen Haushalten und Unternehmen gibt es:\n\n- **Abflüsse:** Sparen, Steuern und Importe ziehen Geld heraus.\n- **Zuflüsse:** Investitionen, Staatskäufe und Exporte bringen Geld hinein.\n\n„Investieren“ heißt hier, dass Unternehmen zum Beispiel Maschinen oder Gebäude kaufen.\n\n**Deine erste Vermutung:** Die Haushalte geben 5 Milliarden Euro weniger für Konsum aus und sparen sie. Was könnte mit den Verkäufen der Unternehmen und dem Einkommen der Haushalte passieren? Und wovon hängt das ab?\n\nDu darfst einfach raten. Wenn du lieber erst ein Beispiel mit Zahlen sehen möchtest, sag „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Unternehmen verkaufen erst mal weniger, und dadurch könnte auch das Einkommen der Haushalte sinken. Das hängt wohl davon ab, ob die Banken die 5 Milliarden an Unternehmen verleihen, die damit auch wirklich investieren, oder ob das Geld einfach liegen bleibt.",
+   "coach": [
+    "**Deine Vermutung passt.** Du hast die entscheidende Bedingung genannt: Mehr Sparen wird nicht von selbst zu mehr Investitionen. Dafür muss ein Unternehmen auch investieren *wollen*. Ein Kredit, den die Bank anbieten könnte, reicht allein nicht. Fragt das Unternehmen wegen der Mehrinvestition 5 Milliarden Euro mehr nach, gleicht das den fehlenden Konsum aus. Sonst sinkt der Absatz.\n\nProbier das jetzt selbst an einem neuen Fall aus:\n\n**Weniger Gäste in Inselland**\n\nInselland ist ein erfundenes Modellland. Alle Beträge sind Milliarden Euro im Jahr. Im Modell kaufen nur Unternehmen im Ausland ein, und nur Haushalte zahlen Steuern. Wer Geld übrig hat, legt es bei den Banken an. Wem Geld fehlt, der nimmt dort Kredit auf.\n\n| Geldstrom | Betrag |\n|---|---|\n| Einkommen der Haushalte | 60 |\n| Konsum | 40 |\n| Steuern | 12 |\n| Staatskäufe | 14 |\n| Exporte | 9 |\n| Importe | 10 |\n\n**b)** Berechne das Sparen der Haushalte, den Kredit an den Staat und die Investitionen. Prüfe dein Ergebnis mit allen Abflüssen und Zuflüssen.\n\n**c)** Übernachtungen und Essen, die Gäste aus dem Ausland in Inselland bezahlen, zählen zu den Exporten. Nun kommen weniger Gäste, und die Exporte sinken um 3. Niemand gleicht das aus. Wenn das Einkommen der Haushalte sinkt, bleibt ihnen auch nach Steuern weniger. Ihren Konsum kürzen sie nur um einen Teil dieses Verlusts nach Steuern. Erkläre in einer Wirkungskette, wie sich der Rückgang der Exporte auf das Einkommen und das Sparen der Haushalte auswirkt. Begründe auch, warum manche Unternehmen danach weniger investieren könnten.\n\nSchreib deine Rechnung und deine Begründung so auf, wie du denkst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hattest schon den wichtigen Punkt erkannt: Gespartes Geld wird nicht automatisch investiert.\n\nWenn du weitermachst, ist **„Weniger Gäste in Inselland“** (Teil b und c) der nächste Schritt. Starte dafür auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Wenn du in einem neuen Chat bist, schick dort am besten auch deine bisherigen Ideen oder Rechnungen mit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sparen und Investieren im erweiterten Kreislauf verbinden\n\n**Vorab:** In dieser Einheit sind 3 Lernkarten fällig. Wenn du damit beginnen möchtest, sag „Karten“.\n\n**Oder wir steigen direkt ins Thema ein:**\n\nIn einem Modellland wollen alle Haushalte auf einmal mehr sparen. Sie bringen das Geld zur Bank. Emil sagt: „Dort wird es ja investiert.“\n\nSparen heißt hier, dass Haushalte einen Teil ihres Einkommens nach Steuern nicht ausgeben. Investieren heißt, dass Unternehmen zum Beispiel Maschinen oder Gebäude kaufen.\n\n**Was meinst du: Hat Emil immer recht?** Überlege dabei, was mit den Unternehmen passiert, wenn die Haushalte weniger einkaufen.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Emil hat nicht immer recht: Wenn alle weniger einkaufen, verkaufen die Unternehmen weniger und kaufen dann vielleicht eher keine neuen Maschinen, auch wenn bei der Bank mehr Geld liegt.",
+   "coach": [
+    "**Ja, deine Vermutung stimmt.** Du hast den entscheidenden Punkt erkannt: Dass Geld bei der Bank liegt, heißt noch nicht, dass ein Unternehmen es leiht und investiert. Wer weniger verkauft, hat oft wenig Grund für eine neue Maschine.\n\nDenk die Geschichte jetzt weiter. Die Haushalte geben **5 Milliarden Euro** weniger für Konsum aus, und kein anderer kauft dafür mehr.\n\n1. **Wie geht die Kette weiter?** Was passiert nach dem sinkenden Verkauf mit der Produktion, dem Einkommen der Haushalte und schließlich mit ihrem Sparen? Begründe die Schritte kurz.\n2. **Wann hätte Emil recht?** Was müsste passieren, damit das Einkommen trotz des höheren Sparens gleich bleibt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Die Kette:** Die Haushalte kaufen für 5 Mrd. € weniger, also verkaufen die Unternehmen für 5 Mrd. € weniger. Dann produzieren sie weniger, brauchen weniger Arbeit (Kurzarbeit oder Entlassungen) und machen weniger Gewinn. Dadurch sinkt das Einkommen der Haushalte. Wer weniger verdient, gibt wieder weniger aus, also geht die Kette noch eine Runde weiter. Sparen können die Leute dann auch weniger, weil vom kleineren Einkommen weniger übrig bleibt. Am Ende wird insgesamt vielleicht gar nicht mehr gespart als vorher, obwohl alle mehr sparen wollten. Wenn die Investitionen gleich bleiben, müsste das Gesparte ja auch gleich bleiben, glaube ich.\n\n2. **Wann Emil recht hätte:** Die Unternehmen müssten genau 5 Mrd. € zusätzlich investieren, zum Beispiel weil die Banken mit dem vielen Geld die Zinsen senken und sich Kredite dann mehr lohnen. Dann wird statt Konsumgütern für 5 Mrd. € mehr an Maschinen oder Gebäuden gekauft. Die gesamte Nachfrage und das Einkommen bleiben gleich (−5 + 5 = 0). Sicher ist das aber nicht, weil Unternehmen bei schlechtem Verkauf auch trotz niedriger Zinsen nicht unbedingt investieren.",
+   "coach": [
+    "**Sehr gut, beide Teile sind schlüssig.** Du hast die Kette bis in die zweite Runde verfolgt. Auch deine Bedingung für Emil passt: Die zusätzlichen Investitionen müssen den fehlenden Konsum ausgleichen, und niedrigere Zinsen garantieren das nicht. In unserem Grundmodell bleiben die Zinsen allerdings fest. Dein Zinsargument geht also schon darüber hinaus.\n\nNur bei deinem letzten Schluss zum Sparen lohnt sich ein genauerer Blick, sobald **Staat und Ausland** dabei sind. Das kannst du an einem neuen Land selbst prüfen.\n\n**Inselland** (Milliarden Euro im Jahr):\n\n| Geldstrom | Betrag |\n|---|---|\n| Einkommen der Haushalte | 60 |\n| Konsum | 40 |\n| Steuern | 12 |\n| Staatskäufe | 14 |\n| Exporte | 9 |\n| Importe | 10 |\n\nNur Haushalte zahlen Steuern, und nur Unternehmen kaufen im Ausland ein. Wer Geld übrig hat, legt es bei den Banken an. Wem Geld fehlt, der leiht es sich dort.\n\n1. **Bilanz:** Wie viel sparen die Haushalte, wie viel Kredit braucht der Staat, was geschieht zwischen Ausland und Banken, und wie viel können die Unternehmen investieren? Mach am Ende eine Probe mit allen Zuflüssen in den Kreislauf und allen Abflüssen daraus.\n2. **Weiterdenken:** Nun wollen die Haushalte 5 Milliarden mehr sparen. Investitionen, Staatskäufe und Exporte bleiben gleich, Steuern und Importe hängen vom Einkommen ab. Sparen die Haushalte am Ende mehr, gleich viel oder weniger als vorher? Begründe das mit deiner Bilanz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bilanz (in Mrd. €)**\n\n- **Haushalte sparen:** 60 − 40 − 12 = **8**\n- **Staat:** 14 − 12 = 2, er braucht also **2 Kredit**.\n- **Ausland:** Es bekommt 10 für unsere Importe und gibt nur 9 für unsere Exporte aus. **1** bleibt übrig, die legt es bei den Banken an.\n- **Unternehmen können investieren:** 8 − 2 + 1 = **7**\n\n**Probe:**\n- Zuflüsse: Investitionen 7 + Staatskäufe 14 + Exporte 9 = 30\n- Abflüsse: Sparen 8 + Steuern 12 + Importe 10 = 30 ✓\n\n**2. Die Haushalte wollen 5 mehr sparen**\n\nAm Ende sparen sie **mehr als vorher**, aber wahrscheinlich weniger als 5 mehr.\n\nDie Zuflüsse bleiben gleich (7 + 14 + 9 = 30), also müssen am Ende auch die Abflüsse wieder 30 sein. Weil weniger konsumiert wird, sinkt das Einkommen. Dadurch sinken die Steuern und die Importe. Damit zusammen trotzdem 30 herauskommen, muss das Sparen über 8 liegen.\n\nMit der Bilanz: Der Staat nimmt weniger Steuern ein und braucht mehr als 2 Kredit. Das Ausland bekommt weniger für Importe und legt weniger als 1 an (oder leiht sich sogar etwas). Die Unternehmen investieren weiter 7. Die Haushalte müssen also mehr sparen, um das höhere Staatsdefizit und das fehlende Geld aus dem Ausland auszugleichen.\n\nDann war mein Satz von vorhin, dass insgesamt nicht mehr gespart wird, zu allgemein. Er passt nur ohne Staat und Ausland, wenn die Investitionen gleich bleiben.",
+   "coach": [
+    "**Alles richtig, auch die Probe.** Du hast selbstständig gezeigt, warum die Haushalte am Ende mehr sparen als vorher: Das Staatsdefizit wächst, das Ausland legt weniger an, und die Investitionen bleiben gleich. Deine Korrektur trifft es genau. Ohne Staat und Ausland bliebe das Sparen gleich, mit beiden nicht unbedingt.\n\nEin letzter Schritt fehlt noch: einen Rat **beurteilen**.\n\nIn Inselland verkaufen die Unternehmen gerade schlecht und planen keine zusätzlichen Investitionen. Eine Politikerin fordert: **„Spart alle mehr, das tut dem ganzen Land gut!“**\n\nWas hältst du davon? Prüfe zuerst, ob die behauptete Wirkung zu dieser Lage passt. Sag dann, welches Ziel dir bei deinem Urteil wichtiger ist und warum. Zwei bis vier Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich halte den Rat in dieser Lage für falsch: Wenn alle mehr sparen und die Unternehmen nicht mehr investieren, wird weniger gekauft, also sinken Produktion und Einkommen, und das tut nicht dem ganzen Land gut. In Inselland würden die Haushalte zwar am Ende etwas mehr sparen, aber vor allem, weil der Staat mehr Schulden macht und weniger importiert wird, nicht weil mehr investiert wird. Mir sind gerade sichere Arbeitsplätze und Einkommen wichtiger als mehr Erspartes, weil Leute, die ihre Arbeit verlieren, auch nicht mehr gut vorsorgen können. Für einzelne Haushalte kann Sparen trotzdem sinnvoll sein, und wenn die Unternehmen gut ausgelastet wären und mehr investieren wollten, würde ich anders urteilen.",
+   "coach": [
+    "**Das ist ein gut begründetes Urteil.** Du hast die behauptete Wirkung an der Lage geprüft und offengelegt, welches Ziel dir wichtiger ist. Außerdem hast du gesagt, wann du anders urteilen würdest. Auch dein Punkt, dass das höhere Sparen nicht aus mehr Investitionen kommt, stimmt.\n\n**„Sparen und Investieren im erweiterten Kreislauf verbinden“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes sind 3 Lernkarten dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Birkenland will mehr sparen“**. Das ist eine Prüfung, die du allein und ohne Hilfen bearbeitest.\n\n**Möchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a75082da-2718-5669-b712-02f2155431df"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet. Beantworte und bewerte die Karten direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch **2 Lernkarten** fällig. Möchtest du die zuerst machen? Dann sag „Karten“.\n\nSonst geht es mit der Abschlussaufgabe **„Birkenland will mehr sparen“** weiter. Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal vollständig ab. Rückmeldung gibt es danach. Mit einem weiteren „weiter“ starte ich sie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a75082da-2718-5669-b712-02f2155431df"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Birkenland will mehr sparen\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Rückmeldung bekommst du erst danach.\n\n---\n\nBirkenland ist ein erfundenes Modellland. Alle Beträge sind Milliarden Euro im Jahr.\n\n**Regeln des Modells**\n- Nur Haushalte zahlen Steuern. Nur Unternehmen kaufen im Ausland ein.\n- Unternehmen bezahlen ihre Investitionskäufe mit Bankkrediten. Aus ihren Verkaufserlösen bezahlen sie die Importe. Den Rest zahlen sie als Löhne und Gewinne an die Haushalte.\n- Wer Geld übrig hat, legt es bei den Banken an. Wem Geld fehlt, der nimmt dort Kredit auf. Die Banken geben alles weiter, was bei ihnen angelegt wird.\n- Preise und Zinsen bleiben gleich.\n\n**Zwei Fälle**\n\nNach dem Ausgangsjahr wollen die Haushalte $12$ mehr sparen als bisher. Dafür kürzen sie zunächst den Konsum um $12$.\n\n**Fall 1:** Der Konsum beträgt nun $126$. Die Staatskäufe steigen um $3$. Die Exporte sinken um $5$. Steuern und Importe bleiben wie im Ausgangsjahr. Auch das Einkommen bleibt bei $200$. Die Unternehmen verkaufen alles, was sie herstellen.\n\n**Fall 2:** Staatskäufe, Exporte und Investitionen bleiben wie im Ausgangsjahr. Nach einiger Zeit ändert sich nichts mehr. Diesen Zustand zeigt die letzte Spalte.\n\n| Geldstrom | Ausgangsjahr | Fall 2 am Ende |\n|---|---|---|\n| Einkommen der Haushalte | $200$ | $180$ |\n| Konsum | $138$ | $115$ |\n| Steuern | $40$ | $36$ |\n| Staatskäufe | $36$ | $36$ |\n| Exporte | $30$ | $30$ |\n| Importe | $34$ | $31$ |\n| Sparen der Haushalte | gesucht | gesucht |\n| Investitionen | gesucht | wie im Ausgangsjahr |\n\n**Umfrage in Fall 2**\n\n$100$ Unternehmen nennen den wichtigsten Grund, warum sie nicht mehr investieren als bisher.\n\n| Grund | Unternehmen |\n|---|---|\n| „Unsere Maschinen könnten schon jetzt mehr herstellen. Wir erwarten wenig Absatz.“ | $74$ |\n| „Wir bekommen keinen Kredit.“ | $9$ |\n| andere Gründe | $17$ |\n\n**Vorschlag einer Beraterin zu Fall 2**\n\n„Die Unternehmen investieren nicht mehr als bisher, weil den Banken Erspartes fehlt. Die Regierung soll die Haushalte deshalb aufrufen, noch mehr zu sparen. Dann steigen die Investitionen von selbst, und das Einkommen erholt sich.“\n\n---\n\n**Aufgaben**\n\n**A.** Berechne für das Ausgangsjahr das Sparen der Haushalte und die Investitionen. Im Entwurf eines Berichts steht über dieses Jahr: „Der Staat legt bei den Banken Geld an. Das Ausland braucht dort genauso viel Kredit. Beides hebt sich auf. Also sind die Investitionen so hoch wie das Sparen der Haushalte.“ Finde den Fehler im Entwurf. Erkläre mit den Bilanzen von Staat und Ausland, wie sich die Investitionen wirklich zum Sparen der Haushalte verhalten.\n\n**B.** Schließe in Fall 1 vom Ergebnis auf die Ursache: Bestimme, um wie viel sich die Investitionen gegenüber dem Ausgangsjahr geändert haben müssen. Erkläre, warum das Einkommen nur bei dieser Änderung gleich bleibt. Gib außerdem an, wie hoch die Investitionen in Fall 1 sind.\n\n**C.** Berechne, um wie viel das Sparen der Haushalte in Fall 2 am Ende höher ist als im Ausgangsjahr. Vergleiche das mit ihrem Plan. Erkläre dann in einer Wirkungskette, warum Ergebnis und Plan voneinander abweichen. Beginne beim gekürzten Konsum, ende beim Sparen und gib zu jedem Schritt den Grund an. Belege den letzten Schritt mit zwei Zahlen: Um wie viel ist das Einkommen nach Steuern gegenüber dem Ausgangsjahr gesunken? Um wie viel haben die Haushalte den Konsum nach der ersten Kürzung um $12$ noch weiter gekürzt?\n\n**D.** Beurteile den Vorschlag der Beraterin. Prüfe zuerst, ob die Umfrage die Ursache stützt, die die Beraterin nennt. Erkläre, wie eine weitere Konsumkürzung ohne Ausgleich in Fall 2 auf den Absatz und die Investitionsbereitschaft wirkt. Entscheide und begründe, ob die Regierung dem Vorschlag folgen soll. Beschreibe zum Schluss eine andere Lage der Unternehmen und ihrer Banken, in der zusätzliche Einlagen den Unternehmen helfen könnten, mehr zu investieren."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a75082da-2718-5669-b712-02f2155431df",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a75082da-2718-5669-b712-02f2155431df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b80ac264-d97a-57c2-833f-120fac428096"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a75082da-2718-5669-b712-02f2155431df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ausgangsjahr (in Mrd. €)**\n\n- Sparen der Haushalte: 200 − 138 − 40 = **22**\n- **Fehler im Entwurf:** Das Ausland braucht keinen Kredit, sondern legt auch Geld an.\n  - Staat: 40 − 36 = 4 übrig, er legt 4 an.\n  - Ausland: Es bekommt 34 für die Importe von Birkenland und gibt nur 30 für die Exporte aus. 4 bleiben übrig, die legt es an.\n- Beides hebt sich also nicht auf, sondern addiert sich. Die Banken geben alles an die Unternehmen weiter.\n- Investitionen: 22 + 4 + 4 = **30**, also 8 mehr als das Sparen der Haushalte.\n- Probe: 30 + 36 + 30 = 96 (Zuflüsse) und 22 + 40 + 34 = 96 (Abflüsse) ✓\n\n**B. Fall 1**\n\n- Konsum: von 138 auf 126, also −12\n- Staatskäufe: +3\n- Exporte: −5\n- Zusammen: −12 + 3 − 5 = −14\n\nDas Einkommen entsteht aus den Verkäufen der Unternehmen abzüglich der Importe. Die Importe bleiben gleich. Damit das Einkommen bei 200 bleibt, muss die fehlende Nachfrage von 14 genau ersetzt werden, und dafür bleiben nur die Investitionen: Sie müssen um **14 gestiegen** sein. Bei weniger würden die Unternehmen weniger verkaufen und das Einkommen würde sinken, bei mehr würde es steigen (da Preise gleich bleiben, über die Menge).\n\n- Investitionen: 30 + 14 = **44**\n- Probe: 126 + 44 + 39 + 25 − 34 = 200 ✓\n- Gegenprobe: Sparen 200 − 126 − 40 = 34. Abflüsse 34 + 40 + 34 = 108, Zuflüsse 44 + 39 + 25 = 108 ✓\n\n**C. Fall 2**\n\n- Sparen am Ende: 180 − 115 − 36 = **29**\n- Gegenüber 22 sind das **7 mehr**. Geplant waren 12, es fehlen also 5.\n\nWirkungskette:\n1. Die Haushalte kürzen den Konsum um 12, weil sie mehr sparen wollen.\n2. Die Unternehmen verkaufen weniger, weil niemand sonst dafür mehr kauft (Staat, Exporte und Investitionen bleiben gleich).\n3. Sie produzieren weniger, weil sie die Waren nicht loswerden.\n4. Löhne und Gewinne sinken, also das Einkommen der Haushalte.\n5. Die Haushalte kürzen den Konsum weiter, weil sie weniger Einkommen haben. Dadurch wiederholen sich die Schritte 2 bis 4, die Runden werden kleiner. Steuern und Importe sinken dabei auch, was die Kette bremst.\n6. Das Sparen steigt nur um 7 statt um 12, weil vom kleineren Einkommen weniger übrig bleibt.\n\nBelege:\n- Einkommen nach Steuern: vorher 200 − 40 = 160, am Ende 180 − 36 = 144. Es ist um **16** gesunken.\n- Konsum: nach der ersten Kürzung 126, am Ende 115. Er wurde also um **11** weiter gekürzt.\n- Probe: −16 (Einkommen nach Steuern) = −23 (Konsum) + 7 (Sparen) ✓\n\n**D. Vorschlag der Beraterin**\n\n**Umfrage:** Sie stützt die genannte Ursache nicht. 74 von 100 Unternehmen nennen freie Maschinen und wenig erwarteten Absatz, nur 9 bekommen keinen Kredit. Selbst bei diesen 9 ist nicht gesagt, dass es an fehlendem Erspartem der Banken liegt. Es kann auch daran liegen, dass die Bank ihnen die Rückzahlung nicht zutraut.\n\n**Weitere Konsumkürzung:** Ohne Ausgleich sinkt der Absatz noch mehr. Dann stehen noch mehr Maschinen still und die Unternehmen erwarten noch weniger Verkäufe. Sie haben also noch weniger Grund zu investieren, vielleicht investieren sie sogar weniger als bisher. Einkommen und Produktion sinken weiter.\n\n**Entscheidung:** Die Regierung soll dem Vorschlag **nicht** folgen. Das Problem ist hier vor allem die fehlende Nachfrage, und mehr Sparen verschärft es. Mir ist dabei wichtig, dass Einkommen und Arbeitsplätze nicht noch weiter sinken. Ein Aufruf zum Sparen führt nicht von selbst zu mehr Investitionen.\n\n**Andere Lage:** Die Unternehmen sind voll ausgelastet, haben viele Aufträge und wollen neue Maschinen kaufen, die sich lohnen. Die Banken würden ihnen das zutrauen, können aber keinen Kredit geben, weil ihnen Einlagen fehlen. Dann könnten zusätzliche Einlagen helfen, mehr zu investieren. Damit das Einkommen nicht sinkt, müssten die zusätzlichen Investitionen den wegfallenden Konsum auch ausgleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Birkenland will mehr sparen“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Sparen 22 und Investitionen 30 stimmen. Du hast den Fehler genau benannt: Auch das Ausland legt Geld an, deshalb addieren sich beide Überschüsse. |\n| **B** | 3 / 3 | +14 sauber aus der fehlenden Nachfrage erschlossen, Investitionen 44. Die Begründung über die unveränderten Importe sitzt. |\n| **C** | 3 / 3 | 7 statt 12, eine vollständige Wirkungskette und beide Belegzahlen (16 und 11). |\n| **D** | 3 / 3 | Umfrage geprüft, Wirkung auf Absatz und Investitionen erklärt, klar entschieden und eine passende Gegenlage beschrieben. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C, Schritt 6:** Noch schärfer wäre der Grund so: Die Haushalte kürzen den Konsum weiter nur um 11, obwohl ihr Einkommen nach Steuern um 16 sinkt. Die Differenz von 5 ist genau das, was zum Sparplan fehlt. Deine Zahlen zeigen das bereits.\n- **C, zweiter Weg:** Den Einkommensrückgang kannst du auch über die Verkaufserlöse prüfen. Sie sinken um 23, die Importe um 3, also bleiben 20 weniger für Löhne und Gewinne.\n- **D:** Auch ein Ja zum Aufruf wäre mit guter Abwägung möglich, etwa weil Rücklagen für Notfälle wichtiger sind. Eine Erholung „von selbst“ ließe sich damit aber nicht begründen.\n\nAls Nächstes sind **2 Lernkarten** fällig. Danach geht es mit **„Das Bruttoinlandsprodukt bestimmen und deuten“** weiter.\n\n**Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a75082da-2718-5669-b712-02f2155431df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a75082da-2718-5669-b712-02f2155431df",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a75082da-2718-5669-b712-02f2155431df",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b80ac264-d97a-57c2-833f-120fac428096"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit den **2 Karten** ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit dem Bruttoinlandsprodukt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Bruttoinlandsprodukt bestimmen und deuten\n\nIn Birkenland ging es um Einkommen und Ausgaben. Jetzt schauen wir, wie man misst, **wie viel ein Land in einem Jahr neu herstellt**.\n\nIn einem Modellland gibt es drei Betriebe, die alle nur inländisches Material verwenden:\n\n- Ein **Forstbetrieb** verkauft Holz für 20 Millionen Euro an ein Sägewerk. Er kauft selbst kein Material ein.\n- Das **Sägewerk** verkauft Bretter für 50 Millionen Euro an ein Möbelwerk.\n- Das **Möbelwerk** verkauft Tische für 90 Millionen Euro.\n\nLina rechnet: „20 + 50 + 90 = 160. Das Land hat also Waren im Wert von 160 Millionen Euro hergestellt.“\n\n**Was meinst du: Stimmt das?** Wenn nicht, welchen Wert würdest du nehmen, und warum?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b80ac264-d97a-57c2-833f-120fac428096"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c6f05990-4c2d-56ce-9412-3a4a4bcfc488"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.5
+   }
+  }
+ ]
+}

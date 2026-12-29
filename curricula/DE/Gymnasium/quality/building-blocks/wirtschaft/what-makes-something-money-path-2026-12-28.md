@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:f54f0ce40f4a8ce015ba4e5591013388c77884548e25897286993cc1222cd5cb
+Closing task: Copper plates in Sweden, talers in Modelland (5797927f-77d1-51e2-9c71-ccf46dec6b97)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.3 Astra (gpt-6.3-astra) read the complete former edition sha256:ad05f0968694a8bf07108272905ed4e127ff9f31df92aade9dd36db75878b11e, Claude Opus 5.6 (claude-opus-5-6) the corrections made after it and the complete present edition.
+Corrections: In exercise b of goal 1 the model solution now says in both languages that Aylin's list may be out of date and that only current prices show which supplier is cheaper. This settles the first reader's remark, because the exercise gives no flour prices and only states that prices do not all rise on the same day. The new wording fits the question, the lesson's example of Mr Novak's list and the coach's criterion, and German and English say the same. In the English solution to d, "his money box" replaces "the money box", which matches the German meaning and the wording of the exercise. No number changed, and I found no new error or contradiction.
+Path:
+- Die Bedeutung stabiler Kaufkraft erklären: Building on goods and scarce means, the lesson teaches acceptance through trust, purchasing power and the three uses of money with correct examples ($300/50=6$ and $300/60=5$ helmets, a shortfall of $12\,000$ euros), and the exercise is correct with $10$ and $8$ tickets, a possibly outdated price list, a shortfall of $10\,000$ euros and pocket money of at least $20$ euros.
+- Den Wandel von Geldformen erklären: Building on acceptance and purchasing power, the lesson compares cowries and large silver coins by four properties, explains change through falling value ($400/100=4$) and political power and rejects inevitable progress, and the exercise correctly transfers this to cocoa beans and silver coins, including their coexistence and two possible causes of change.
+Closing task:
+- A: uses the comparison of durability, portability and divisibility from goal 2; new is applying it to copper plates, paper notes and lower-value coins within one monetary system, with evidence taken from a new text.
+- B: uses acceptance through trust from goal 1 and the rejection of inevitable progress from goal 2; new is reconstructing how a broken exchange promise destroys acceptance and why a form of money with its own material value stayed in use.
+- C: uses the three uses of money, the outdated price list and the reasoning about saved money from goal 1; new is diagnosing the uses from observed behaviour, finding a price with $60<p<66$ and reversing the town's decision for stable conditions.
+- D: uses the quantity of goods an amount buys and the distinction between amount and purchasing power from goal 1; new is a payment fixed in advance and made later, where the agreement is kept but the expected purchasing power is not.
+Must fix: none.

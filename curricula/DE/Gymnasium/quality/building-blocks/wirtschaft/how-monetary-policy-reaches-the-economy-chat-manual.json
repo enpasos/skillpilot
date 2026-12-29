@@ -1,0 +1,1219 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "84bc5929-4ac9-5e23-9545-a781d99f8d45",
+ "label": "how-monetary-policy-reaches-the-economy",
+ "title": "Wie Geldpolitik ankommt",
+ "taskId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+ "contentSha256": "sha256:8e6dbd0cb66428387d21f14851352f7e831a819d31c956b84c92ae96bb8e61bd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:fc48d96ed869052608dea745b168a25d23ca18f08eaccbe6fd2748e5a98208de",
+   "sha256": "sha256:28c45e62e7394514b139950c6d5debb2eb0546b043b2a839e6a1075cb1017949",
+   "bytes": 419414,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 50,
+   "firstGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 49
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+     "completed": true,
+     "turn": 52,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+     "completed": true,
+     "turn": 57,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+     "completed": true,
+     "turn": 61,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 11,
+   "stoppedAtGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4b8fd4d8eeb0fb53b9d07b60069e7c6e49866b7c8764d5a6c709e1ae8e652c18",
+    "rubricRevision": "sha256:2364aac30692c91cff37e400a8fb9dbc9280d7cac0b2e65877d1af7cffd1979d",
+    "fingerprint": "sha256:d3286623da7d5f438a4ff5c5849c3f9f877e7e5e627e7a54dc2249e160c6cc69",
+    "passedAt": "2026-12-28T22:33:39.413220Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4b8fd4d8eeb0fb53b9d07b60069e7c6e49866b7c8764d5a6c709e1ae8e652c18",
+    "rubricRevision": "sha256:2364aac30692c91cff37e400a8fb9dbc9280d7cac0b2e65877d1af7cffd1979d",
+    "fingerprint": "sha256:d3286623da7d5f438a4ff5c5849c3f9f877e7e5e627e7a54dc2249e160c6cc69",
+    "passedAt": "2026-12-28T22:33:39.413220Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "13d8e5a2-47fb-50c1-95f2-090a57953b9e",
+   "toTitle": "Geldpolitik je nach Konjunkturlage beurteilen",
+   "to": {
+    "block": "monetary-policy-in-booms-and-slumps",
+    "unitId": "2c42c6e6-c7b4-5800-8497-032dd95fe3ee"
+   },
+   "turn": 64,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 49,
+   "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "13d8e5a2-47fb-50c1-95f2-090a57953b9e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:29:54.802Z",
+   "endedAt": "2026-12-28T22:31:01.136Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:31:01.917Z",
+   "endedAt": "2026-12-28T22:33:55.747Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "676684da-5ba2-5c2a-ba7e-a8413915c29c": "Zinssteuerung und Inflationsziel erklären",
+  "a72ddc94-6b38-5c14-8d8b-661472e4dfba": "Übertragungswege der Geldpolitik vergleichen",
+  "29076abc-83ab-5e01-af81-18b7b3f7cf5a": "Inflationserwartungen steuern",
+  "c1a57451-c226-5f7a-8745-f48c45996d52": "Ein Beschluss, zwei Länder: Mervia und Tolania",
+  "13d8e5a2-47fb-50c1-95f2-090a57953b9e": "Geldpolitik je nach Konjunkturlage beurteilen",
+  "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c": "Anleihekäufe und Bilanzabbau vergleichen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.8953,
+  "learnerUsd": 0.1725,
+  "totalUsd": 1.0678
+ },
+ "startedAt": "2026-12-28T22:29:54.802Z",
+ "finishedAt": "2026-12-28T22:33:55.747Z",
+ "transcript": [
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zinssteuerung und Inflationsziel erklären\n\nDu weißt schon, was der Leitzins ist und wie Banken Geld schöpfen. Jetzt verbinden wir beides: Wie kommt eine Zinsentscheidung bei Krediten und Preisen an, und woran richtet die Zentralbank sie aus?\n\n**Der Fall:** Vier Betriebe überlegen, ob sie dieses Jahr bei der erfundenen Lindenbank einen Kredit beantragen.\n\n| Vorhaben | Kredit in Millionen Euro | Ertrag im Jahr, gemessen am Kredit |\n|---|---|---|\n| Wohnhaus | 30 | 4,5 % |\n| Lagerhalle | 20 | 5,5 % |\n| Maschinen | 40 | 7 % |\n| Solardach | 10 | 9 % |\n\nIm Modell gilt:\n- Vom Ertrag gehen nur die Zinsen ab. Ein Betrieb beantragt den Kredit, wenn der Ertrag höher ist als der Kreditzins.\n- Die Bank bewilligt jeden dieser Kredite und schreibt ihn auf dem Konto gut.\n- Im selben Jahr tilgen Kunden alte Kredite über 30 Millionen Euro.\n- Die Zentralbank erhöht den Leitzins, hier den Zins auf die Guthaben der Banken bei ihr, von **2 % auf 4 %**.\n- Die Lindenbank schlägt vorher wie nachher 2 Prozentpunkte auf den Leitzins auf.\n\n**Deine erste Idee:** Was passiert mit den Vorhaben und mit dem Buchgeld? Und warum könnte die Zentralbank den Zins erhöht haben, wenn sie mittelfristig 2 % Inflation anstrebt?\n\nSchreib die Kette so auf, wie du sie dir vorstellst. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zinssteuerung und Inflationsziel erklären\n\nDie Leitfrage dazu: **Wie kommt es von einem Zinsbeschluss der Zentralbank dazu, dass die Preise langsamer steigen?**\n\n**Ein Modellfall**\n\nVier Betriebe überlegen, ob sie bei der (erfundenen) Lindenbank einen Kredit beantragen. Vom Ertrag jedes Vorhabens gehen nur noch die Zinsen ab.\n\n| Vorhaben | Kredit in Mio. € | Ertrag pro Jahr, gemessen am Kredit |\n|---|---|---|\n| Wohnhaus | 30 | 4,5 % |\n| Lagerhalle | 20 | 5,5 % |\n| Maschinen | 40 | 7 % |\n| Solardach | 10 | 9 % |\n\n- Die Zentralbank verzinst die Guthaben der Banken bei ihr zum Leitzins. Sie erhöht diesen von **2 % auf 4 %**.\n- Die Bank schlägt für Kredite immer **2 Prozentpunkte** auf den Leitzins auf und gibt die Erhöhung ganz weiter.\n- Ein Betrieb beantragt den Kredit, wenn der Ertrag höher ist als der Kreditzins. Die Bank bewilligt ihn und schreibt ihn auf dem Konto gut.\n- Im selben Jahr werden alte Kredite über **30 Mio. €** getilgt.\n\n**Dein erster Versuch**\n\n1. Welche Vorhaben lohnen sich vor und nach der Erhöhung?\n2. Wie verändert sich dadurch das Buchgeld, jeweils ohne und mit Erhöhung?\n3. Was vermutest du: Warum könnte die Zentralbank erhöht haben, und was hat das mit den Preisen zu tun?\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich dir den Weg zuerst. Falls du schon an diesem Ziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Vorhaben lohnen sich?**\nKreditzins = Leitzins + 2 Punkte, also vorher 4 % und nachher 6 %.\n\n- **Vorher (4 %):** Alle vier lohnen sich, weil 4,5 %, 5,5 %, 7 % und 9 % über 4 % liegen. Kredite: 30 + 20 + 40 + 10 = **100 Mio. €**\n- **Nachher (6 %):** Nur noch Maschinen (7 %) und Solardach (9 %). Kredite: 40 + 10 = **50 Mio. €**\n\n**2. Buchgeld**\nNeue Kredite schaffen Buchgeld, Tilgungen vernichten es.\n\n- **Ohne Erhöhung:** 100 − 30 = **+70 Mio. €**\n- **Mit Erhöhung:** 50 − 30 = **+20 Mio. €**\n\nDie Geldmenge wächst also immer noch, aber um 50 Mio. € weniger.\n\n**3. Vermutung**\nDie Zentralbank hat wahrscheinlich erhöht, weil die Inflation über ihrem Ziel lag (bei der EZB sind das 2 %). Wenn weniger Kredite aufgenommen werden, wird weniger investiert und gebaut. Dann sinkt die Nachfrage, und die Unternehmen können ihre Preise nicht mehr so leicht erhöhen.",
+   "coach": [
+    "**Alles richtig gerechnet.** Du hast jeden Ertrag mit dem Kreditzins verglichen, nicht mit dem Leitzins. Und du hast erkannt, dass das Buchgeld weiter wächst, nur langsamer. Auch die Kette von weniger Krediten über weniger Nachfrage zu schwächerem Preisanstieg stimmt.\n\n**Eine Verfeinerung zu 3:** Entscheidend ist weniger die heutige Inflationsrate als die **Prognose**. Eine Zinsänderung wirkt oft erst nach einem Jahr oder später. Die EZB strebt die 2 % deshalb *mittelfristig* an. Das Ziel ist außerdem symmetrisch: Zu niedrige Inflation ist ebenso unerwünscht wie zu hohe.\n\n**Jetzt du in einem neuen Fall**\n\nIn einem Modellland strebt die Zentralbank mittelfristig 2 % Inflation an. Sie **senkt** den Leitzins, also den Zins auf die Guthaben der Banken bei ihr, von 3 % auf 1,5 %. Die Weidenbank schlägt immer 2 Prozentpunkte auf. Die übrigen Regeln gelten wie vorhin. Alte Kredite über 20 Mio. € werden im selben Jahr getilgt.\n\n| Vorhaben | Kredit in Mio. € | Ertrag pro Jahr |\n|---|---|---|\n| Radwerkstatt | 5 | 6 % |\n| Gewächshaus | 15 | 4,5 % |\n| Kino | 10 | 4 % |\n| Hafenkran | 25 | 3 % |\n\n**a)** Berechne den Kreditzins vor und nach der Senkung. Welche Vorhaben lohnen sich jeweils?\n\n**b)** Wie verändert sich das Buchgeld ohne und mit Senkung? Erkläre den Weg vom Leitzins bis zu diesem Unterschied in drei Schritten. Begründe dabei auch, **warum** eine Bank ihren Kreditzins ändert, wenn sich der Leitzins ändert.\n\n**c)** Jemand sagt: „Die Zentralbank hat den Kunden 25 Millionen Euro zusätzlich gegeben.“ Wo liegt der Denkfehler?\n\n**d)** Einige Jahre später liegt die Inflationsrate bei 3 %. Die Zentralbank lässt den Leitzins trotzdem unverändert. Welche Prognose hat sie vermutlich? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kreditzins und Vorhaben**\nKreditzins = Leitzins + 2 Punkte.\n\n- **Vorher:** 3 % + 2 = **5 %**. Nur die Radwerkstatt (6 %) lohnt sich, also 5 Mio. € Kredit.\n- **Nachher:** 1,5 % + 2 = **3,5 %**. Radwerkstatt (6 %), Gewächshaus (4,5 %) und Kino (4 %) lohnen sich, also 5 + 15 + 10 = 30 Mio. €. Der Hafenkran (3 %) lohnt sich weiterhin nicht.\n\n**b) Buchgeld**\n- Ohne Senkung: 5 − 20 = **−15 Mio. €** (das Buchgeld schrumpft)\n- Mit Senkung: 30 − 20 = **+10 Mio. €** (es wächst)\n- Unterschied: **25 Mio. €**\n\nDer Weg in drei Schritten:\n1. **Leitzins → Kreditzins:** Die Bank bekommt für Guthaben bei der Zentralbank nur noch 1,5 % statt 3 %. Geld dort liegen zu lassen bringt also weniger, und ein Kredit lohnt sich für sie auch schon bei einem niedrigeren Zins. Auch wenn sie sich Zentralbankgeld beschaffen muss, wird das billiger. Durch die Konkurrenz mit anderen Banken gibt sie das an die Kunden weiter.\n2. **Kreditzins → Kreditnachfrage:** Bei 3,5 % statt 5 % lohnen sich mehr Vorhaben, es werden 30 statt 5 Mio. € beantragt.\n3. **Kredite → Buchgeld:** Die Bank schreibt die Kredite gut und schafft so Buchgeld. Nach Abzug der Tilgung sind das +10 statt −15 Mio. €.\n\n**c) Denkfehler**\nDie Zentralbank hat niemandem Geld gegeben, sie hat nur den Zins geändert. Die 25 Mio. € sind zusätzliche **Kredite der Weidenbank**, die die Kunden mit Zinsen zurückzahlen müssen. Sie entstehen auch nur, weil Betriebe sie beantragen und die Bank sie bewilligt. Außerdem wächst das Buchgeld insgesamt nur um 10 Mio. €. Die 25 Mio. € sind der Vergleich mit dem Fall ohne Senkung.\n\n**d) Prognose bei 3 % Inflation**\nSie erwartet vermutlich, dass die Inflation auch ohne Eingriff mittelfristig wieder auf etwa 2 % sinkt. Gründe könnten sein, dass die 3 % von einer vorübergehenden Ursache kommen (z. B. einem kurzen Anstieg der Energiepreise) oder dass frühere Zinsschritte noch nicht voll gewirkt haben. Würde sie jetzt erhöhen, käme die Wirkung erst verzögert. Die Inflation könnte dann unter 2 % fallen, und das will sie wegen des symmetrischen Ziels auch nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **a) und b):** Alle Werte stimmen. Deine Kette vom Leitzins über den Kreditzins und die Kreditnachfrage zum Buchgeld ist vollständig begründet, auch der Grund, warum die Bank die Senkung weitergibt.\n- **c):** Du hast Kredit und geschenktes Geld sauber getrennt. Gut ist auch dein Hinweis, dass die 25 Mio. € nur der Unterschied zum Fall ohne Senkung sind.\n- **d):** Du hast aus dem Beschluss auf die Prognose von etwa 2 % geschlossen und mit der verzögerten Wirkung und dem symmetrischen Ziel begründet.\n\nAls nächstes Thema passt **„Übertragungswege der Geldpolitik vergleichen“**. Dort geht es darum, auf welchen Wegen ein Zinsbeschluss wirkt und wo diese Übertragung schwächer werden oder ausbleiben kann.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a72ddc94-6b38-5c14-8d8b-661472e4dfba"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Übertragungswege der Geldpolitik vergleichen\n\nDie Frage dazu: **Wie kommt ein Zinsbeschluss zum Beispiel bei einer Bäckerei an?** Diesen Weg bis zu den Preisen nennt man *Übertragung*. Steigt der Leitzins, kann er auf vier Wegen (Kanälen) wirken:\n\n| Kanal | Was passiert bei einer Zinserhöhung? | Schwächer, wenn zum Beispiel … |\n|---|---|---|\n| **Zins** | Kredite kosten mehr, Sparen bringt mehr. Die Bäckerei verschiebt den Kauf einer neuen Theke, ihre Kunden geben weniger aus. | alte Kredite einen festen Zins haben |\n| **Kredit** | Die Bank rechnet mit mehr Ausfällen und prüft strenger. Mancher bekommt keinen Kredit, obwohl er den Zins zahlen würde. | Nach einer *Senkung*: Die Bank hat zu wenig Eigenkapital für neue Kredite. |\n| **Wechselkurs** | Anleger aus dem Ausland wollen Euro, der Euro wertet auf. Eingeführte Nüsse werden billiger, Exporte für das Ausland teurer. | andere Zentralbanken ihre Zinsen genauso ändern |\n| **Erwartung** | Wer weniger Inflation erwartet, erhöht Preise und Löhne vorsichtiger. | niemand der Zentralbank glaubt |\n\nBei einer Senkung können die Kanäle in die Gegenrichtung wirken. Sie laufen **nebeneinander**: Klemmt einer, können die anderen trotzdem wirken. Um die schwache Stelle zu finden, gehst du eine Kette Schritt für Schritt durch und suchst, wo sich zuerst kaum noch etwas bewegt. Das Ganze gilt unter sonst gleichen Bedingungen.\n\n**Jetzt du: Billige Kredite, die keiner will**\n\nIn einem Modellland mit der Währung Krone senkt die Zentralbank den Leitzins von 4 % auf 2 %. Die Auslastung sagt, welcher Teil der Maschinen gebraucht wird.\n\n| Angabe | Jahr vor der Senkung | Jahr nach der Senkung |\n|---|---|---|\n| Zins für neue Kredite an Betriebe | 6,0 % | 4,2 % |\n| beantragte Kredite (Mrd. Kronen) | 80 | 81 |\n| bewilligte Kredite (Mrd. Kronen) | 72 | 73 |\n| Auslastung der Betriebe | 64 % | 65 % |\n| Preis einer Krone in Dollar | 0,50 | 0,50 |\n\n**a)** Vier Betriebe erzählen, was sie nach *früheren* Zinssenkungen erlebt haben. Ordne jedem Satz einen Kanal zu und begründe kurz.\n- W: „Unsere Bank rechnete mit weniger Ausfällen und lehnte uns nicht mehr ab.“\n- X: „Reifen aus dem Ausland wurden teurer, weil die Krone weniger wert war.“\n- Y: „Der Bus lohnte sich plötzlich, weil die Zinsen niedriger waren.“\n- Z: „Wir rechneten mit etwas mehr Inflation und planten höhere Preise ein.“\n\n**b)** Finde mit der Tabelle die erste Stelle, an der die Übertragung über Zinsen und Kredite in diesem Jahr stockt. Nenne eine Ursache, die zu den Daten passt, und erkläre sie.\n\n**c)** Ein Berater sagt: „Die Banken sind schuld. Sie bewilligen nach der Senkung einen kleineren Teil der beantragten Summe.“ Prüfe das mit einer Rechnung.\n\n**d)** Der Preis der Krone hat sich nicht verändert. Was könnte die Zentralbank des Dollarlands getan haben? Welche Wirkung fehlt dem Modellland dadurch?\n\nWenn dir zu den Kanälen noch etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel **„Zinssteuerung und Inflationsziel erklären“** hast du heute abgeschlossen, und es ist gespeichert. Gut gemacht!\n\nBeim nächsten Mal geht es mit den **Übertragungswegen der Geldpolitik** weiter. Starte dafür auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, da eine Lernsitzung nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Übertragungswege der Geldpolitik vergleichen\n\nEs geht darum, wie ein Zinsbeschluss der Zentralbank tatsächlich bei Betrieben und Haushalten ankommt, und wo er unterwegs hängen bleiben kann.\n\n**Unser Fall:** Die erfundene Bäckerei Kornblume hatte noch nie direkt mit einer Zentralbank zu tun. Nun hebt die Europäische Zentralbank den Leitzins von 2 % auf 3 %. Die Bäckerei\n\n- will eine neue Theke auf Kredit kaufen,\n- kauft Nüsse im Ausland ein und bezahlt sie in Dollar,\n- legt ihre Preise für das nächste Jahr fest.\n\n**Dein erster Versuch:** Auf welchen Wegen könnte der Beschluss bei der Bäckerei ankommen? Beschreibe jeden Weg, der dir einfällt, als kurze Kette: *Leitzins steigt → … → das merkt die Bäckerei.* Fachbegriffe sind noch nicht nötig, und Vermutungen sind willkommen.\n\nWenn dir das Thema neu ist, sag es, dann erkläre ich dir zuerst die Wege am Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Leitzins steigt → Kredite werden teurer → die Theke kostet die Bäckerei mehr oder wird verschoben; und Leitzins steigt → der Euro wird gegenüber dem Dollar stärker, weil Anleger mehr Geld im Euroraum anlegen → die Nüsse werden in Euro billiger. Bei den Preisen vermute ich: Leitzins steigt → alle rechnen mit weniger Inflation → die Bäckerei erhöht ihre Preise vorsichtiger, da bin ich mir aber am wenigsten sicher.",
+   "coach": [
+    "**Das passt, alle drei Ketten stimmen**, auch die, bei der du unsicher warst.\n\n- **Zinskanal:** Die Theke wird teurer finanziert und deshalb vielleicht verschoben. Dazu kommt: Auch die Kunden sparen eher und kaufen weniger.\n- **Wechselkurskanal:** Der Euro wird aufgewertet, die Nüsse werden billiger. Die Kehrseite: Unsere Waren werden für Kunden mit Dollar teurer.\n- **Erwartungskanal:** Wer mit weniger Inflation rechnet, erhöht Preise und Löhne vorsichtiger. Das klappt aber nur, wenn die Leute der Zentralbank glauben. Es kann schon wirken, bevor ein Kredit teurer ist.\n\n**Ein vierter Weg fehlt noch, der Kreditkanal:** Hier entscheidet die Bank. Bei höheren Zinsen rechnet sie mit mehr Ausfällen und prüft strenger. Dann bekommt die Bäckerei vielleicht keinen Kredit, obwohl sie den höheren Zins zahlen würde.\n\nJetzt prüfst du, wo die Übertragung stockt, diesmal bei einer **Zinssenkung**.\n\n### Billige Kredite, die keiner will\n\nIn einem Modellland mit der Währung Krone senkt die Zentralbank den Leitzins von 4 % auf 2 %. Die Tabelle zeigt Modelldaten. Die Auslastung sagt, welcher Teil der Maschinen gebraucht wird.\n\n| Angabe | im Jahr vor der Senkung | im Jahr nach der Senkung |\n|---|---|---|\n| Zins für neue Kredite an Betriebe | 6,0 % | 4,2 % |\n| beantragte Kredite in Milliarden Kronen | 80 | 81 |\n| bewilligte Kredite in Milliarden Kronen | 72 | 73 |\n| Auslastung der Betriebe | 64 % | 65 % |\n| Preis einer Krone in Dollar | 0,50 | 0,50 |\n\n**a)** Vier Betriebe erzählen, was sie nach früheren Zinssenkungen erlebt haben. Ordne jedem Satz einen Kanal zu und begründe kurz.\n- Satz W: „Unsere Bank rechnete mit weniger Ausfällen und lehnte uns nicht mehr ab.“\n- Satz X: „Reifen aus dem Ausland wurden teurer, weil die Krone weniger wert war.“\n- Satz Y: „Der Bus lohnte sich plötzlich, weil die Zinsen niedriger waren.“\n- Satz Z: „Wir rechneten mit etwas mehr Inflation und planten höhere Preise ein.“\n\n**b)** Finde mit der Tabelle die erste Stelle, an der die Übertragung über Zinsen und Kredite in diesem Jahr stockt. Nenne eine Ursache, die zu den Daten passt, und erkläre sie.\n\n**c)** Ein Berater sagt: „Die Banken sind schuld. Sie bewilligen nach der Senkung einen kleineren Teil der beantragten Summe.“ Prüfe das mit einer Rechnung.\n\n**d)** Jetzt rückwärts: Der Preis der Krone hat sich nicht verändert. Erschließe, was die Zentralbank des Dollarlands getan haben könnte. Erkläre, welche Wirkung dem Modellland dadurch fehlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- **W: Kreditkanal.** Die Bank schätzt das Ausfallrisiko niedriger ein und gibt deshalb eher Kredit.\n- **X: Wechselkurskanal.** Die Krone ist weniger wert, also kosten Reifen aus dem Ausland mehr Kronen.\n- **Y: Zinskanal.** Der Kredit für den Bus ist billiger, dadurch rechnet sich die Investition.\n- **Z: Erwartungskanal.** Der Betrieb rechnet mit mehr Inflation und passt seine Preise schon vorher an.\n\n**b) Wo es stockt**\n- Vom Leitzins zum Kreditzins klappt es noch: Der Leitzins sinkt um 2 Punkte, der Kreditzins um 1,8 Punkte (6,0 % → 4,2 %).\n- Danach stockt es bei der Kreditnachfrage: Die beantragten Kredite steigen nur von 80 auf 81 Milliarden, also um 1/80 = 1,25 %.\n- Mögliche Ursache: Die Auslastung liegt nur bei 64 %. Etwa ein Drittel der Maschinen steht still, deshalb braucht kaum ein Betrieb neue, auch wenn der Kredit billig ist.\n\n**c) Sind die Banken schuld?**\n- vorher: 72 / 80 = 90,0 %\n- nachher: 73 / 81 ≈ 90,1 %\n\nDer Berater hat nicht recht. Die Banken bewilligen anteilig etwa gleich viel, sogar minimal mehr. Es wird einfach kaum mehr beantragt.\n\n**d) Rückwärts**\nNormalerweise müsste die Krone nach der Zinssenkung abwerten, weil Geldanlagen dort weniger bringen. Bleibt der Kurs bei 0,50 Dollar, hat die Zentralbank des Dollarlands vermutlich auch ihren Leitzins gesenkt, ungefähr gleich stark. Dann bleibt der Zinsabstand gleich und es lohnt sich nicht, Geld umzuschichten.\n\nDem Modellland fehlt dadurch der Schub über den Wechselkurs: Seine Waren werden für Dollar-Kunden nicht billiger, also steigen die Exporte deswegen nicht. Importe werden auch nicht teurer, sodass die Nachfrage nicht zu heimischen Anbietern wandert.\n\nSicher ist das aber nicht, der Kurs könnte auch aus anderen Gründen stabil geblieben sein, z. B. wenn die Senkung schon vorher erwartet wurde.",
+   "coach": [
+    "**Sehr gut gelöst. „Übertragungswege der Geldpolitik vergleichen“ ist damit geschafft und gespeichert.**\n\n- **a)** Alle vier Kanäle sind richtig zugeordnet und begründet.\n- **b)** Du hast die Stelle sauber gefunden: Der Kreditzins sinkt fast mit, die Kreditnachfrage bewegt sich kaum. Die niedrige Auslastung ist eine passende Ursache.\n- **c)** Die Bewilligungsquote bleibt bei rund 90 %. Damit ist klar, dass hier die Kunden nicht wollen und nicht die Banken blockieren.\n- **d)** Der Schluss auf eine ähnlich starke Zinssenkung im Dollarland passt, ebenso die fehlende Wirkung auf Exporte und Importe. Stark ist auch dein Vorbehalt, dass der Kurs aus anderen Gründen stabil geblieben sein kann.\n\nIn dieser Einheit ist gerade **1 Karteikarte fällig**. Die würde ich dir zuerst anbieten, danach geht es mit „Inflationserwartungen steuern“ weiter. Das knüpft direkt an den Kanal an, bei dem du am unsichersten warst.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zum gerade Gelösten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a72ddc94-6b38-5c14-8d8b-661472e4dfba",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "29076abc-83ab-5e01-af81-18b7b3f7cf5a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist in der Kartenansicht geöffnet. Dreh sie dort um und bewerte selbst, wie gut du die Antwort wusstest.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit **„Inflationserwartungen steuern“** los. Falls bei dir keine Karte zu sehen ist, sag Bescheid, dann machen wir direkt mit dem neuen Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "84bc5929-4ac9-5e23-9545-a781d99f8d45",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Inflationserwartungen steuern\n\nDu hast den Erwartungskanal schon beschrieben. Jetzt geht es darum, wie eine Zentralbank ihn mit Worten nutzen kann und wann man ihr glaubt.\n\n**Unser Fall:** In einem Modellland steigen die Preise um 6 % im Jahr. Der Malerbetrieb Kolb plant gerade Preise und Löhne für das nächste Jahr. Da sagt die Zentralbank: *„Wir erhöhen den Leitzins so lange, bis unsere Prognose wieder bei 2 % liegt.“*\n\n**Dein erster Versuch:**\n1. Kann dieser Satz wirken, *bevor* der Zins weiter steigt? Beschreibe die Kette von der Ankündigung bis zu Kolbs Preisen.\n2. Woran würdest du prüfen, ob man der Zentralbank glauben kann? Welche Daten würdest du dir ansehen?\n\nEine Vermutung genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "29076abc-83ab-5e01-af81-18b7b3f7cf5a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13d8e5a2-47fb-50c1-95f2-090a57953b9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kann der Satz schon vorher wirken?** Ich denke ja, wenn man der Zentralbank glaubt:\nAnkündigung → Kolb rechnet damit, dass die Inflation in Richtung 2 % sinkt, und dass Kredite bis dahin teuer bleiben oder noch teurer werden → er erwartet weniger Kostenanstieg und vorsichtigere Kunden → bei den Löhnen vereinbart er einen kleineren Zuschlag als 6 % → er erhöht seine Preise weniger stark.\nWenn viele Betriebe und Beschäftigte so handeln, sinkt die Inflation auch dadurch, ohne dass der Zins schon höher ist.\n\n**2. Woran ich die Glaubwürdigkeit prüfen würde:**\n- **Frühere Bilanz:** Hat die Zentralbank ihr 2-%-Ziel in den letzten Jahren meistens erreicht, und hat sie nach Ankündigungen auch wirklich gehandelt?\n- **Erwartungen:** Umfragen bei Haushalten und Betrieben oder Prognosen von Fachleuten, welche Inflation sie in ein paar Jahren erwarten. Bleibt der Wert nahe 2 %, glaubt man ihr; steigt er Richtung 6 %, eher nicht.\n- **Lohnabschlüsse:** Liegen neue Verträge deutlich über dem, was zu 2 % passen würde?\n- **Unabhängigkeit:** Kann die Regierung sie zu niedrigen Zinsen drängen? Dann wäre der Satz weniger wert.\n\nUnsicher bin ich, ob Kolb so eine Ankündigung überhaupt mitbekommt. Vielleicht schaut er eher darauf, was er gerade für Farbe bezahlt.",
+   "coach": [
+    "**Die Kette sitzt.** Du hast auch die Bedingung genannt („wenn man der Zentralbank glaubt“) und gezeigt, wie sich die Erwartung zum Teil selbst erfüllt. Deine Prüfpunkte sind sinnvoll gewählt.\n\n**Zu deinem Zweifel:** Der ist berechtigt. Wer die Ankündigung nicht kennt, ändert deswegen nichts. Sie kann ihn aber indirekt erreichen, etwa über Banken, die lange Kredite schon heute teurer machen, oder über Lieferanten und Lohnrunden.\n\nJetzt wendest du deine Prüfpunkte auf Daten an. Achte dabei genau darauf, was eine Zentralbank eigentlich zusagt.\n\n### Was kostet das Mittagessen im nächsten Jahr?\n\nDer erfundene Kantinenbetrieb Perlhuhn legt einmal im Jahr seine Preise fest. In seinem Modellland strebt die Zentralbank 2 % Inflation an. Vor zwei Jahren sagte sie: *„Wir erhöhen den Leitzins, solange unsere Prognose über 2 % liegt. Wir rechnen damit, dass die Inflationsrate dann in zwei Jahren bei 2 % liegt.“*\n\n| Zeit nach der Ankündigung | Prognose der Zentralbank | Leitzins |\n|---|---|---|\n| sofort | 4,0 % | 2,0 % |\n| nach einem halben Jahr | 3,5 % | 3,5 % |\n| nach einem Jahr | 2,5 % | 4,5 % |\n| nach anderthalb Jahren | 2,0 % | 4,5 % |\n\nKurz danach zerstörte ein Sturm den wichtigsten Hafen, und viele Waren wurden plötzlich teurer. Heute liegt die Inflationsrate bei 3,1 %.\n\nBetriebe wurden gefragt, welche Inflationsrate sie für in zwei Jahren erwarten. Vor der Ankündigung waren es 4,5 %, einen Monat danach 3,4 % und heute 2,3 %.\n\n**a)** Ein Essen kostete vor der Ankündigung 8 Euro. Berechne den neuen Preis einmal für 4,5 % und einmal für 3,4 %, wenn Perlhuhn die jeweilige Umfragerate als Schätzung für das kommende Jahr nutzt und ganz aufschlägt. Erkläre in zwei Schritten, wie die Ankündigung diesen Unterschied bewirken kann.\n\n**b)** Jemand sagt: „Es sind 3,1 % statt 2 % geworden. Also hat die Zentralbank ihr Wort gebrochen.“ Finde den Denkfehler.\n\n**c)** Heute wiederholt die Zentralbank ihre Ankündigung. Beurteile ihre Glaubwürdigkeit. Welche Daten stützen das Vertrauen in ihr angekündigtes Handeln? Was bleibt auch nach der Umfrage offen?\n\n**d)** Jetzt rückwärts: In einem anderen Modellland mit demselben Ziel steigt die erwartete Inflationsrate gleich nach einer Ankündigung von 3 % auf 4 %. Erfinde eine Ankündigung, die das bewirken könnte, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Preise**\n- Mit 4,5 %: 8 € · 1,045 = **8,36 €**\n- Mit 3,4 %: 8 € · 1,034 = 8,272 € ≈ **8,27 €**\n- Unterschied: rund 9 Cent pro Essen.\n\nSo kann die Ankündigung das bewirken:\n1. Die Betriebe glauben, dass die Zentralbank den Zins notfalls so weit erhöht, bis die Nachfrage gebremst wird, und erwarten deshalb weniger Inflation (3,4 % statt 4,5 %).\n2. Perlhuhn rechnet dadurch mit geringeren Kostensteigerungen und schlägt weniger auf den Preis auf.\n\n**b) Denkfehler**\nDie Zentralbank hat nicht versprochen, dass die Inflation auf jeden Fall 2 % beträgt. Ihr Wort war: Zins erhöhen, solange die Prognose über 2 % liegt. Die 2 % in zwei Jahren waren nur eine Erwartung. Gehandelt hat sie wie angekündigt: Der Leitzins stieg von 2,0 auf 4,5 %, und als die Prognose bei 2,0 % war, hat sie nicht weiter erhöht. Dass es jetzt 3,1 % sind, passt zum Sturm, den sie nicht vorhersehen konnte. Eine verfehlte Prognose ist also noch kein Wortbruch.\n\n**c) Glaubwürdigkeit**\nIch halte sie für eher glaubwürdig.\n- **Dafür spricht ihr Handeln:** Die Prognose lag über 2 %, und sie hat den Zins schrittweise erhöht (2,0 → 3,5 → 4,5 %). Die Prognose sank dabei von 4,0 auf 2,0 %.\n- **Dafür spricht auch das Vertrauen der Betriebe:** Die erwartete Inflation sank von 4,5 über 3,4 auf heute 2,3 %, obwohl die aktuelle Rate 3,1 % ist. Die Betriebe halten den Sturmeffekt anscheinend für vorübergehend.\n\nOffen bleibt:\n- Ob sie auch nach dem Sturm wieder erhöht, falls die Prognose über 2 % steigt, obwohl das die Wirtschaft zusätzlich belasten könnte. Die neue Prognose kenne ich nicht.\n- 2,3 % liegt noch etwas über dem Ziel.\n- Die Umfrage zeigt nur, was Betriebe erwarten, nicht was passieren wird. Über Haushalte und Lohnabschlüsse weiß ich nichts.\n- Dass die Erwartungen nur wegen der Zentralbank gesunken sind, ist auch nicht bewiesen.\n\n**d) Erfundene Ankündigung**\n„Die Wirtschaft schwächelt. Wir lassen den Leitzins die nächsten zwei Jahre sehr niedrig, auch wenn die Inflation über 2 % steigt.“\n\nBegründung: Die Betriebe müssen dann nicht damit rechnen, dass die Zentralbank gegen steigende Preise vorgeht. Sie erwarten billige Kredite und mehr Nachfrage, also auch höhere Preise und Löhne. Deshalb steigt die erwartete Rate von 3 auf 4 %. Möglich wäre auch, dass eine Ankündigung die Leute erschreckt, weil die Zentralbank damit verrät, dass sie selbst viel mehr Inflation befürchtet als bisher gedacht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das war stark. „Inflationserwartungen steuern“ ist damit geschafft und gespeichert.**\n\n- **a)** 8,36 € und 8,27 € stimmen, und die Wirkungskette ist klar.\n- **b)** Du trennst sauber zwischen dem zugesagten Handeln (Zins erhöhen) und dem erwarteten Ergebnis (2 %).\n- **c)** Dein Urteil stützt sich auf Zinsentscheidungen und Umfrage, und du benennst die Grenzen.\n- **d)** Deine Ankündigung passt: Wer höhere Inflation duldet, hebt damit die Erwartungen.\n\n**Eine Ergänzung zu c):** Die Umfrage fragt nach der erwarteten *Inflation*, nicht danach, ob die Betriebe mit der angekündigten *Zinserhöhung* rechnen. Ob sie der Zusage selbst glauben, müsste man eigens fragen.\n\nAls Nächstes käme die **Prüfung „Ein Beschluss, zwei Länder: Mervia und Tolania“**, die diese Einheit abschließt. Sie läuft wie eine Klausur: Du bearbeitest alle Teile ohne Hilfen und gibst einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "29076abc-83ab-5e01-af81-18b7b3f7cf5a",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c1a57451-c226-5f7a-8745-f48c45996d52"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Beschluss, zwei Länder: Mervia und Tolania\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nMervia und Tolania haben eine gemeinsame Währung, den Taler, und eine gemeinsame Zentralbank. Sie strebt für beide Länder zusammen mittelfristig eine Inflationsrate von 2 % an.\n\n### Der Beschluss\nVor einem Jahr senkte die Zentralbank den Leitzins von 3 % auf 2 %. Im Modell ist das der Zins, den sie den Banken auf ihre Guthaben zahlt. Damals lag die Inflationsrate bei 2,6 %, weil eine Missernte Lebensmittel einmalig verteuert hatte. Ohne Zinssenkung sagte die Prognose für zwei Jahre später 1,2 % voraus.\n\n### Die Banken\n„Vorher“ ist das Jahr vor der Senkung, „nachher“ das Jahr danach. Alle Beträge stehen in Milliarden Taler. Zum Kreditbestand zählen die Kredite, die noch in der Bilanz der Banken stehen.\n\n| Angabe | Mervia vorher | Mervia nachher | Tolania vorher | Tolania nachher |\n|---|---|---|---|---|\n| Zins für neue Kredite | 5,0 % | 4,2 % | 5,2 % | 4,4 % |\n| beantragte Kredite im Jahr | 50 | 64 | 50 | 60 |\n| neu vergebene Kredite im Jahr | 42 | 55 | 42 | 30 |\n| Tilgungen im Jahr | 40 | 40 | 40 | 40 |\n| Kreditbestand am Jahresende | 500 | 515 | 500 | 480 |\n| Eigenkapital der Banken am Jahresende | 60 | 62 | 45 | 38,4 |\n\n- Modellregel: Am Jahresende muss das Eigenkapital der Banken mindestens 8 % des Kreditbestands betragen. Die Banken planen ihre neuen Kredite das ganze Jahr so, dass sie diese Regel einhalten.\n- Tolanias Banken planten von Anfang an mit den angegebenen Tilgungen. Außerdem mussten sie uneinbringliche Kredite über 10 Milliarden Taler aus der Bilanz streichen. Nach Verlusten und Gewinnen rechneten sie zum Jahresende mit 38,4 Milliarden Taler Eigenkapital. Weitere Antragsteller waren kreditwürdig und hätten zu den angebotenen Zinsen einen Kredit aufgenommen.\n- In beiden Ländern haben die Banken viel mehr Zentralbankguthaben, als sie brauchen.\n\n### Der Außenhandel\nVor der Senkung kostete ein Taler 1,25 Dollar, heute kostet er 1,10 Dollar. Der Leitzins im Dollarland blieb gleich. Ein Möbelwerk in Tolania verkauft einen Tisch für 400 Taler auch ins Dollarland. Von dort kauft es einen Motor für 550 Dollar. Diese beiden Preise haben sich nicht geändert. Die Aufträge aus dem Dollarland an Betriebe in Tolania stiegen von 20 auf 24 Milliarden Taler im Jahr.\n\n### Die Ankündigung\nVor einem Monat sagte die Zentralbank: „Unsere Prognose für die Inflationsrate in zwei Jahren liegt noch bei 1,5 %. Wir lassen den Leitzins so lange bei 2 %, bis unsere Prognose 2 % erreicht.“ In den Jahren davor hatte sie dreimal Ähnliches angekündigt, immer bei einer zu niedrigen Prognose.\n\n| Frühere Ankündigung | Was die Zentralbank danach tat | Inflationsrate zwei Jahre später |\n|---|---|---|\n| erste | Sie ließ den Leitzins niedrig, bis die Prognose 2 % erreichte. | 1,9 % |\n| zweite | Sie ließ den Leitzins niedrig, bis die Prognose 2 % erreichte. | 2,1 % |\n| dritte | Sie erhöhte den Leitzins nach vier Monaten, obwohl die Prognose erst bei 1,6 % lag. | 1,4 % |\n\nEine Umfrage fragte nach der Inflationsrate, die für in zwei Jahren erwartet wird.\n\n| Befragte | kurz vor der neuen Ankündigung | heute |\n|---|---|---|\n| Fachleute | 1,3 % | 1,8 % |\n| Betriebe | 1,2 % | 1,3 % |\n\n---\n\n## Aufgaben\n\n**A.** Erkläre, warum die Zentralbank den Leitzins senkte, obwohl die Inflationsrate damals über 2 % lag. Erkläre dann für Mervia Schritt für Schritt, wie die Senkung über Kreditzins und Kreditnachfrage auf die Geldschöpfung und schließlich auf die Inflationsrate wirken soll. Begründe jeden Schritt. Berechne außerdem, um wie viel die neuen Kredite und Tilgungen in Mervia das Buchgeld im Bankensystem im Jahr vorher und im Jahr nachher veränderten.\n\n**B.** An welcher Stelle wird die Übertragung in Tolania schwach? Erschließe aus der Modellregel und der Planung der Banken, wie viel sie höchstens neu verleihen konnten. Zeige den Rechenweg. Schließe eine andere mögliche Ursache mit einer Angabe aus dem Material aus. Zwei Vorschläge liegen auf dem Tisch: Vorschlag 1 senkt den Leitzins noch einmal. Bei Vorschlag 2 geben die Banken in Tolania neue Aktien aus. Gib an, welcher Vorschlag direkt an der Ursache ansetzt.\n\n**C.** Ein Wirtschaftsblog behauptet: „Die Summe der neuen Kredite ist in Tolania nach der Senkung gesunken. Also ist die Zinssenkung dort wirkungslos.“ Berechne, was der Tisch in Dollar und was der Motor in Taler vor der Senkung kostete und heute kostet. Vergleiche die vier Kanäle knapp: An welcher Entscheidung oder welchem Preis setzt jeder im Fall an? Prüfe damit den Schluss des Blogs. Erkläre am Wechselkurs, wie die Senkung die Auslandsaufträge beeinflussen kann und was die Auftragsdaten darüber aussagen.\n\n**D.** Wenn die Ankündigung Betriebe länger niedrige Zinsen erwarten lässt, wie kann sich dann ihre Inflationserwartung ändern? Erkläre in zwei Schritten den Weg bis zur heutigen Preis- oder Lohnplanung. Beurteile dann, ob die Ankündigung glaubwürdig ist. Nenne einen Grund dafür und einen dagegen, beide mit Angaben aus dem Material. Entscheide dich und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Beobachtung in den nächsten Monaten, nach der du dein Urteil ändern würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13d8e5a2-47fb-50c1-95f2-090a57953b9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Warum senken, obwohl die Inflation bei 2,6 % lag?**\nDie Zentralbank will 2 % *mittelfristig* erreichen, und ihr Zins wirkt erst mit Verzögerung. Die 2,6 % kamen von einer einmaligen Missernte, dieser Effekt läuft also aus. Entscheidend ist die Prognose: Ohne Senkung wären es in zwei Jahren nur 1,2 %, also zu wenig.\n\n**Kette für Mervia:**\n1. Leitzins 3 % → 2 %: Die Banken bekommen auf ihre Guthaben weniger Zins. Kredite zu vergeben wird im Vergleich attraktiver, und durch Konkurrenz geben sie den niedrigeren Zins weiter.\n2. Kreditzins 5,0 % → 4,2 %: Mehr Investitionen und größere Anschaffungen lohnen sich.\n3. Beantragte Kredite steigen von 50 auf 64, vergeben werden 55 statt 42.\n4. Geldschöpfung: Bei der Kreditvergabe schreibt die Bank den Betrag auf dem Konto gut, dabei entsteht neues Buchgeld.\n5. Das Geld wird ausgegeben, die Nachfrage steigt, die Betriebe sind stärker ausgelastet.\n6. Bei höherer Auslastung lassen sich Preise und Löhne eher erhöhen, die Inflationsrate steigt mit Verzögerung in Richtung 2 % (statt auf 1,2 % zu fallen).\n\n**Buchgeld (neue Kredite minus Tilgungen):**\n- vorher: 42 − 40 = **+2 Mrd. Taler**\n- nachher: 55 − 40 = **+15 Mrd. Taler**\n\nProbe: 500 + 15 = 515, passt zum Kreditbestand.\n\n**B. Wo wird die Übertragung in Tolania schwach?**\nBeim Kreditangebot der Banken. Der Zins sinkt (5,2 → 4,4 %) und die Nachfrage steigt (50 → 60), aber vergeben werden nur 30 statt 42.\n\n- Höchster Kreditbestand: 38,4 / 0,08 = 480\n- Bestand ohne neue Kredite: 500 − 40 (Tilgungen) − 10 (Ausfälle) = 450\n- Höchstens neu: 480 − 450 = **30 Mrd. Taler**\n\nGenau so viel wurde vergeben. Das Eigenkapital begrenzt also die Kredite.\n\n**Ausgeschlossen:** Fehlende Nachfrage ist nicht die Ursache, denn es wurden 60 beantragt, und über die vergebenen hinaus gab es kreditwürdige Antragsteller. (An Zentralbankguthaben fehlt es auch nicht.)\n\n**Vorschlag 2** setzt direkt an der Ursache an: Neue Aktien erhöhen das Eigenkapital, und 1 Mrd. mehr erlaubt 12,5 Mrd. mehr Kreditbestand. Eine weitere Zinssenkung (Vorschlag 1) schafft kein Eigenkapital. Sie würde eher noch mehr Nachfrage erzeugen, die nicht bedient werden kann.\n\n**C. Preise**\n| | vorher (1,25 $) | heute (1,10 $) |\n|---|---|---|\n| Tisch (400 Taler) | 400 · 1,25 = 500 $ | 400 · 1,10 = 440 $ |\n| Motor (550 $) | 550 / 1,25 = 440 Taler | 550 / 1,10 = 500 Taler |\n\n**Die vier Kanäle:**\n- Zinskanal: am Kreditzins, also an der Entscheidung zu investieren, zu kaufen oder zu sparen.\n- Kreditkanal: an der Entscheidung der Bank, ob sie Kredit gibt. Hier hakt es in Tolania.\n- Wechselkurskanal: am Preis des Talers und damit an den Preisen von Exporten und Importen.\n- Erwartungskanal: an der erwarteten Inflation und damit an der heutigen Preis- und Lohnplanung.\n\n**Der Blog liegt falsch**, weil er nur auf einen Weg schaut. Die schwache Kreditvergabe sagt nichts über Wechselkurs und Erwartungen. Auch beim Zins hat sich etwas getan (Zins gesunken, Anträge gestiegen).\n\n**Wechselkurs:** Der Zins im Dollarland blieb gleich, im Talerraum sank er. Anlagen in Taler lohnen sich weniger, der Taler wertet ab. Der Tisch wird für Dollar-Kunden billiger (500 → 440 $), das kann mehr Aufträge bringen. Die Aufträge stiegen von 20 auf 24 Mrd. (+20 %). Das passt dazu, beweist es aber nicht, weil z. B. auch die Konjunktur im Dollarland besser geworden sein kann. Gegenläufig wird der Motor teurer (440 → 500 Taler), was die Kosten des Möbelwerks erhöht.\n\n**D. Erwartungen**\n1. Betriebe rechnen länger mit niedrigen Zinsen und erwarten deshalb mehr Nachfrage nach Krediten und Waren.\n2. Darum erwarten sie eine höhere Inflation (näher an 2 %) und planen schon heute etwas höhere Preise oder stimmen höheren Lohnabschlüssen zu.\n\n**Glaubwürdigkeit**\n- **Dafür:** Zweimal hat sie ihre Zusage gehalten (Inflation danach 1,9 % und 2,1 %), und die Fachleute erwarten jetzt 1,8 % statt 1,3 %.\n- **Dagegen:** Beim dritten Mal hat sie nach vier Monaten den Zins erhöht, obwohl die Prognose erst bei 1,6 % lag (Inflation danach 1,4 %). Die Betriebe reagieren kaum (1,2 → 1,3 %).\n\n**Mein Urteil:** nur eingeschränkt glaubwürdig. Der Grund dagegen wiegt für mich schwerer, weil der Wortbruch der jüngste Fall ist und gerade die Betriebe, die Preise und Löhne festlegen, sich kaum bewegen. Allerdings kann es auch sein, dass viele Betriebe die Ankündigung gar nicht mitbekommen haben.\n\n**Wann ich mein Urteil ändern würde:** Wenn die Zentralbank in den nächsten Monaten bei 2 % bleibt, obwohl z. B. die aktuelle Inflation kurz steigt und die Prognose noch unter 2 % liegt, *und* die Erwartung der Betriebe deutlich Richtung 1,8 bis 2 % steigt, würde ich sie für glaubwürdig halten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Ein Beschluss, zwei Länder: Mervia und Tolania“ ist geschafft und gespeichert.\n\n**A: Beschluss und Wirkungskette (3/3)**\nDu hast die Senkung richtig mit der verzögerten Wirkung und der Prognose unter dem Ziel begründet, nicht mit der damaligen Rate. Die Kette bis zur Inflation ist vollständig, und +2 und +15 Milliarden Taler stimmen.\n\n**B: Schwachstelle in Tolania (3/3)**\nDie Grenze von 30 Milliarden ist sauber hergeleitet (480 − 450). Fehlende Nachfrage hast du mit dem Material ausgeschlossen und Vorschlag 2 richtig gewählt.\n\n**C: Kanäle und Blog (3/3)**\nAlle vier Preise stimmen, und jeder Kanal ist am Fall verankert. Du widerlegst den Blog über den Wechselkurs und sagst richtig, dass die Auftragsdaten dazu passen, die Ursache aber nicht beweisen.\n\n**D: Erwartungen und Glaubwürdigkeit (3/3)**\nDie Wirkung hast du als Bedingung formuliert, beide Seiten mit Daten belegt, abgewogen und eine Beobachtung genannt, die dein Urteil ändern würde.\n\n**Zwei Feinheiten ohne Punktabzug**\n- Bei D zählt für die eingehaltenen Zusagen vor allem, dass die Zentralbank bis zum Prognoseziel gewartet hat. Die spätere Inflation von 1,9 % und 2,1 % allein zeigt noch kein gehaltenes Wort.\n- Die Musterlösung kommt ebenfalls zu dem Urteil, dass die jüngste Abweichung schwerer wiegen kann. Das Gegenteil („zwei von drei Mal Wort gehalten“) wäre mit Begründung genauso richtig.\n\nAls Nächstes käme **„Geldpolitik je nach Konjunkturlage beurteilen“**.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1a57451-c226-5f7a-8745-f48c45996d52",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13d8e5a2-47fb-50c1-95f2-090a57953b9e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 23.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geldpolitik je nach Konjunkturlage beurteilen\n\nDamit beginnt die Einheit **„Geldpolitik in Aufschwung und Krise“**. Du weißt, auf welchen Wegen ein Zinsbeschluss wirkt. Jetzt geht es darum, welche Maßnahme zu welcher Lage passt und wie viel sie ausrichten kann.\n\n**Unser Fall:** Das erfundene Rollwerk baut Lastenräder und überlegt, eine neue Maschine für 200.000 Euro auf Kredit zu kaufen.\n\n**Dein erster Versuch:** Vergleiche zwei Lagen.\n\n1. **Boom:** Die Auftragsbücher sind übervoll, die Preise steigen schnell. Was sollte die Zentralbank tun, und was passiert dann beim Rollwerk?\n2. **Rezession:** Aufträge fehlen, Maschinen stehen still. Was sollte sie jetzt tun? Wirkt das beim Rollwerk genauso stark wie die Maßnahme im Boom? Warum oder warum nicht?\n\nSkizziere jeweils kurz die Wirkung auf Nachfrage, Beschäftigung und Preise. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13d8e5a2-47fb-50c1-95f2-090a57953b9e",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13d8e5a2-47fb-50c1-95f2-090a57953b9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13d8e5a2-47fb-50c1-95f2-090a57953b9e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  }
+ ]
+}

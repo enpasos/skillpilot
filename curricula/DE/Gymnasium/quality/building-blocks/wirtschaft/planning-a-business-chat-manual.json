@@ -1,0 +1,959 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f5eb270e-e501-5d56-92b1-7bf3f5f835a3",
+ "label": "planning-a-business",
+ "title": "Ein eigenes Geschäft planen",
+ "taskId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+ "contentSha256": "sha256:296ab003fcc54ce1f957b1227414879e5a7dee65f0a149104e1890ddb97bd4b1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+     "completed": true,
+     "turn": 132,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+     "completed": true,
+     "turn": 137,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 134,
+   "conversation": 23,
+   "stoppedAtGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 135,
+   "newLearningSession": true,
+   "resumedAtGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7cc05b7b9b5fd9b84a8e45d67a4f85e02a765b8ac3245308403162eec9b9b107",
+    "rubricRevision": "sha256:5f17341345fa26d3c908f4de2136f07f64b7d2e45070267df5cb1d85b811c03d",
+    "fingerprint": "sha256:05aeb186c9ed8f0b7a0938d3ce138e0a29339fe41cddd5f27a17f93dee46fbcf",
+    "passedAt": "2026-12-28T21:46:37.747837Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 138,
+   "taskCoverage": 1,
+   "handedInTurn": 139,
+   "evaluatedInTurn": 139,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 139,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 139,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7cc05b7b9b5fd9b84a8e45d67a4f85e02a765b8ac3245308403162eec9b9b107",
+    "rubricRevision": "sha256:5f17341345fa26d3c908f4de2136f07f64b7d2e45070267df5cb1d85b811c03d",
+    "fingerprint": "sha256:05aeb186c9ed8f0b7a0938d3ce138e0a29339fe41cddd5f27a17f93dee46fbcf",
+    "passedAt": "2026-12-28T21:46:37.747837Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+   "toTitle": "Den Strukturwandel einer Region beschreiben",
+   "to": {
+    "block": "a-changing-regional-economy",
+    "unitId": "ac1caa94-b688-59cd-b5a2-e38bdbff94a2"
+   },
+   "turn": 140,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 133,
+   "goalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 138,
+   "goalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 140,
+   "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:44:01.094Z",
+   "endedAt": "2026-12-28T21:45:02.295Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:45:02.814Z",
+   "endedAt": "2026-12-28T21:46:53.538Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d8cb18d-7fd9-56f5-8009-8045d44f4127": "Ein gemeinsames Projekt planen, steuern und auswerten",
+  "53829f76-2d9c-5cdd-8521-c249f57f738d": "Ein Geschäftsmodell vorstellen und durchrechnen",
+  "d580bdd3-ee05-5cac-9e87-1e275bb23c1a": "Die Schülerfirma Pausenbox vor dem Start",
+  "d634eaa0-543b-5aef-90ad-deb6cc0327bd": "Den Strukturwandel einer Region beschreiben",
+  "8328f308-ce55-54b4-8472-0340cb10ba5c": "Die Struktur der deutschen Unternehmenslandschaft mit Zahlen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.5893,
+  "learnerUsd": 0.1309,
+  "totalUsd": 0.7202
+ },
+ "startedAt": "2026-12-28T21:44:01.094Z",
+ "finishedAt": "2026-12-28T21:46:53.538Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein gemeinsames Projekt planen, steuern und auswerten**\n\nDie Frage dahinter: Wie schafft ein Team, dass alle wissen, wer was bis wann macht, und dass am Ende auch bei einer Panne nicht alles kippt?\n\n**Der Fall:** Amira, Ben, Carla und Deniz wollen ein Schülercafé eröffnen. Zuerst soll es einen Probetag geben. Alle haben Lust, aber bisher steht nur: „Wir wollen ein tolles Café.“\n\n**Deine erste Idee:**\n1. Warum reicht dieses Ziel nicht, und wie würdest du es besser formulieren?\n2. Was müsste das Team festlegen, bevor es loslegt?\n\nWenn dir Projektplanung noch neu ist, erkläre ich es dir gern zuerst am Beispiel. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53829f76-2d9c-5cdd-8521-c249f57f738d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein gemeinsames Projekt planen, steuern und auswerten\n\nEs gehört zum Thema „Ein eigenes Geschäft planen“: Damit aus einer Idee etwas wird, muss ein Team klären, wer was bis wann macht.\n\n**Unser Beispiel:** Amira, Ben, Carla und Deniz wollen ein Schülercafé mit einem Probetag eröffnen. Alle haben Lust, aber noch ist nichts verteilt. Ihr Ziel lautet bisher nur: „Es soll ein tolles Café werden.“\n\n**Deine erste Idee:** Was würdest du an diesem Ziel ändern, damit man am Ende eindeutig prüfen kann, ob es erreicht wurde? Und was müsste das Team als Nächstes festlegen?\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53829f76-2d9c-5cdd-8521-c249f57f738d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Vorschlag: Statt „tolles Café“ sollte das Ziel messbar sein, zum Beispiel: „Am Probetag im Mai verkaufen wir in der großen Pause mindestens 40 Getränke und machen dabei keinen Verlust.“ Als Nächstes müsste das Team festlegen, wer welche Aufgabe bis wann übernimmt.",
+   "coach": [
+    "Das ist ein gutes Ziel: Termin, Verkaufsmenge und Geld lassen sich am Ende einzeln mit Ja oder Nein prüfen. Noch genauer wäre ein fester Tag statt „im Mai“, denn davon aus plant man alle Termine. Auch dein nächster Schritt passt: Aufgaben, Zuständige und Fristen.\n\nDas probierst du jetzt selbst an einem neuen Fall aus.\n\n**Ein Flohmarkt in der Turnhalle**\n\nHanna, Luis, Mehmet und Zoe planen einen Flohmarkt. Ihr Ziel: Er findet an Tag 10 statt, es gibt mindestens 20 Stände, und das Team gibt höchstens 50 Euro aus.\n\n| Aufgabe | Dauer in Tagen | wartet auf |\n|---|---|---|\n| Halle reservieren | 2 | nichts |\n| Anmeldungen für Stände sammeln | 4 | Halle |\n| Flyer gestalten und verteilen | 3 | Halle |\n| Standplan zeichnen | 1 | Anmeldungen |\n| Tische aufbauen (alle zusammen) | 1 | Standplan |\n\nEine Aufgabe beginnt frühestens am Tag, nachdem die vorherige fertig ist. Luis sagt: „Ich sammle die Anmeldungen. Für die Flyer brauche ich jemand anderen.“ Mehmet übernimmt den Standplan.\n\n**Deine Aufgabe:**\n1. Gib für jede Aufgabe an, wer sie übernimmt und an welchen Tagen sie frühestens läuft.\n2. Wann gibt Luis die fertige Anmeldeliste an Mehmet weiter?\n3. Wie viele Tage Puffer bleiben vor dem Flohmarkt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wer und wann**\n\n| Aufgabe | Wer | Tage |\n|---|---|---|\n| Halle reservieren | Hanna | 1–2 |\n| Anmeldungen sammeln | Luis | 3–6 |\n| Flyer gestalten und verteilen | Zoe | 3–5 |\n| Standplan zeichnen | Mehmet | 7 |\n| Tische aufbauen | alle zusammen | 8 |\n\nDie Halle hatte noch niemand, deshalb habe ich Hanna eingeteilt. Zoe macht die Flyer, weil Luis in der Zeit die Anmeldungen sammelt. Beides kann gleichzeitig laufen, weil beide nur auf die Halle warten.\n\n**2. Übergabe**\n\nLuis gibt die fertige Liste am Ende von Tag 6 an Mehmet, damit Mehmet an Tag 7 den Standplan zeichnen kann.\n\n**3. Puffer**\n\nDer Aufbau ist an Tag 8 fertig und der Flohmarkt ist an Tag 10. Frei bleibt nur Tag 9, also **1 Tag Puffer**.\n\nKontrolle: 2 + 4 + 1 + 1 = 8 Tage für die längste Kette, und 10 − 8 − 1 (der Flohmarkttag selbst) = 1.",
+   "coach": [
+    "Alles stimmt. Du hast die parallelen Aufgaben erkannt, die Übergabe festgehalten und den Puffer mit der längsten Kette kontrolliert.\n\nJetzt läuft, wie bei echten Projekten, etwas schief. Es geht mit deinem Plan weiter.\n\n**a) Störung**\nAn Tag 5 geht die Liste mit allen Anmeldungen verloren, und das Team muss an Tag 6 neu anfangen.\n- Ist Tag 10 noch zu halten, wenn das Sammeln wieder 4 Tage dauert?\n- Zoe schlägt ein Online-Formular vor, damit dauert das Sammeln nur 2 Tage. Wie sieht der Plan dann aus?\n- Welche andere Aufgabe läuft an Tag 5 noch und kann unverändert weitergehen?\n\n**b) Werkzeuge**\nWähle für jeden Zweck ein passendes digitales Werkzeug und begründe deine Wahl:\n- Alle sollen jederzeit sehen, wer was bis wann macht.\n- Mehmet will schnell wissen, wer den Schlüssel hat.\n\n**c) Auswertung**\nDer Flohmarkt findet an Tag 10 statt. Es gibt 17 Stände, und das Team hat 45 Euro ausgegeben. Luis sagt: „Es waren über 200 Leute da. Also haben wir unser Ziel erreicht.“\n- Was ist sein Denkfehler, und wie fällt die Auswertung richtig aus?\n- Was hätte vorher im Ziel stehen müssen, damit die Besucherzahl etwas darüber aussagt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Störung**\n\n*Wieder 4 Tage:* Nein, Tag 10 ist nicht zu halten.\n- Sammeln: Tag 6–9\n- Standplan: Tag 10\n- Aufbau: Tag 11, also nach dem geplanten Flohmarkt\n\n*Mit Online-Formular (2 Tage):*\n\n| Aufgabe | Wer | Tage |\n|---|---|---|\n| Anmeldungen neu sammeln | Luis | 6–7 |\n| Standplan zeichnen | Mehmet | 8 |\n| Tische aufbauen | alle | 9 |\n| Flohmarkt | alle | 10 |\n\nDas klappt, aber es bleibt **kein Puffer** mehr. Luis gibt die Liste jetzt am Ende von Tag 7 an Mehmet. Ich nehme dabei an, dass das Formular in den 2 Tagen schon mit erstellt wird.\n\n*Weiterlaufen:* Die Flyer (Zoe, Tag 3–5) sind an Tag 5 noch dran und hängen nicht von der Liste ab. Falls darauf steht, wie man sich anmeldet, müsste man den neuen Link aber extra bekannt geben.\n\n**b) Werkzeuge**\n- **Wer macht was bis wann:** eine gemeinsame Online-Tabelle oder ein Aufgabenboard mit den Spalten Aufgabe, Wer, bis wann und Status. Alle sehen immer denselben Stand, und im Chat würde das untergehen.\n- **Wer hat den Schlüssel:** eine kurze Frage in der Messenger-Gruppe, weil Mehmet schnell eine Antwort braucht.\n\n**c) Auswertung**\n\nLuis’ Denkfehler: Die Besucherzahl stand gar nicht im Ziel. Er ersetzt die vereinbarten Kriterien nachträglich durch eine Zahl, die gut aussieht.\n\n| Kriterium | Ergebnis | erreicht? |\n|---|---|---|\n| Flohmarkt an Tag 10 | Tag 10 | ja |\n| mindestens 20 Stände | 17 (3 zu wenig) | nein |\n| höchstens 50 Euro | 45 Euro | ja |\n\nDas Ziel wurde also **nur teilweise erreicht**. Die 200 Leute sind trotzdem eine gute Information, sie ersetzen aber die fehlenden Stände nicht.\n\nDamit die Besucherzahl zählt, hätte vorher zum Beispiel im Ziel stehen müssen: „Es kommen mindestens 150 Besucher.“ Außerdem hätte man festlegen sollen, wer sie wie zählt, etwa mit einer Strichliste am Eingang.",
+   "coach": [
+    "Sehr gut, nach meiner Einschätzung beherrschst du **„Ein gemeinsames Projekt planen, steuern und auswerten“**. Das ist jetzt gespeichert.\n\n- **Störung:** Du hast gezeigt, dass Tag 10 mit 4 Tagen Sammeln nicht zu halten ist. Mit dem Formular klappt es, allerdings ohne Puffer. Auch an den neuen Übergabetermin hast du gedacht.\n- **Werkzeuge:** Du hast jedes mit seinem Zweck begründet: eine Tabelle für den gemeinsamen Stand, den Messenger für die schnelle Frage.\n- **Auswertung:** Du hast jedes Kriterium einzeln geprüft und erkannt, dass Luis den Maßstab nachträglich austauscht. Stark ist auch dein Vorschlag, vorher festzulegen, wie gezählt wird.\n\nAls Nächstes käme **„Ein Geschäftsmodell vorstellen und durchrechnen“**. Damit schließt du das aktuelle Thema weiter ab. Wollen wir damit weitermachen, oder hast du noch Fragen zur Projektplanung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "53829f76-2d9c-5cdd-8521-c249f57f738d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Geschäftsmodell vorstellen und durchrechnen\n\nJetzt geht es um die Frage, ob sich eine Geschäftsidee trägt, also ob die Verkäufe alle Kosten decken. Umsatz, Kosten und Gewinn kennst du schon, deshalb kannst du direkt an einem Fall loslegen. Wenn du erst ein Beispiel erklärt haben möchtest, sag Bescheid.\n\n**Saubere Räder am Bahnhof**\n\nLorin, Marta und Finn wollen eine Fahrradwäsche am Bahnhof eröffnen. Alle Angaben sind erfunden.\n\n- Eine Wäsche kostet 8 Euro je Rad. Am Bahnhof stellen 80 Menschen regelmäßig ihr Rad ab. Viele klagen über schmutzige Ketten und haben zu Hause keinen Platz zum Putzen.\n- Geöffnet ist an 4 Samstagen im Monat für jeweils 3 Stunden. Es gibt einen Waschplatz, und eine Wäsche dauert 30 Minuten.\n- Stellplatz und Wasser kosten fest 100 Euro im Monat. Reiniger und Öl kosten 1,50 Euro je Rad.\n- Ein Jugendtreff leiht dem Team 200 Euro für die erste Miete und das erste Material. Das Geld muss es am Jahresende zurückzahlen.\n- In einer Umfrage sagen 20 der 80 Menschen: „Einmal im Monat würde ich mein Rad für 8 Euro waschen lassen.“\n\n**a)** Stelle das Geschäftsmodell vor: Angebot, Zielgruppe, Ablauf und Finanzierung. Begründe das Angebot mit der Zielgruppe.\n\n**b)** Wie viele Wäschen im Monat decken die Kosten? Reicht dafür der eine Waschplatz, und ist die Menge bei der Zielgruppe realistisch?\n\n**c)** Lorin sagt: „Wir bekommen 200 Euro. Damit sind die festen Kosten im ersten Monat bezahlt. Also machen wir ab der ersten Wäsche Gewinn.“ Wo liegt der Denkfehler?\n\n**d)** Jetzt rückwärts: Schon 12 Wäschen im Monat sollen die Kosten decken, bei unveränderten Kosten. Welchen Preis in vollen Euro muss das Team mindestens verlangen? Nenne auch eine Gefahr dieses Preises."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d634eaa0-543b-5aef-90ad-deb6cc0327bd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Ein gemeinsames Projekt planen, steuern und auswerten“ ist als beherrscht gespeichert, und „Ein Geschäftsmodell vorstellen und durchrechnen“ ist dein aktives Lernziel.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Geschäftsmodell vorstellen und durchrechnen**\n\nDie Leitfrage lautet: **Trägt sich eine Geschäftsidee?** Decken also die Verkäufe alle Kosten? Dafür brauchst du drei Schritte:\n\n1. **Die Idee vorstellen:** Angebot, Zielgruppe, Ablauf und Finanzierung, jeweils mit Grund.\n2. **Rechnen:** Wie viele Verkäufe decken die Kosten?\n3. **Prüfen:** Ist diese Menge realistisch? Reichen Zeit und Geräte, und kaufen genug Leute?\n\n**Probier es an einem Beispiel:** Ein Team um Amira will ein Schülercafé eröffnen.\n\n- Eine Waffel kostet im Verkauf 2 €.\n- Die Zutaten kosten 0,80 € je Waffel.\n- Geräte und Reinigung kosten fest 140 € im Monat.\n\n**Wie viele Waffeln muss das Team im Monat mindestens verkaufen, damit die Kosten gedeckt sind? Wie kommst du darauf?**\n\nEin erster Versuch reicht, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d634eaa0-543b-5aef-90ad-deb6cc0327bd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne pro Waffel: 2 € − 0,80 € = 1,20 € bleiben übrig, um die festen 140 € zu decken.\n140 € : 1,20 € ≈ 116,7, also muss das Team mindestens **117 Waffeln** im Monat verkaufen (aufrunden, weil man keine halbe Waffel verkaufen kann).\n\nProbe: 117 · 1,20 € = 140,40 €, das reicht knapp. Bei 116 wären es nur 139,20 €, also zu wenig.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast berechnet, was pro Waffel übrig bleibt, richtig aufgerundet und mit 116 und 117 geprüft. Den Rechenschritt hast du damit gezeigt.\n\nJetzt wendest du alles auf einen neuen Fall an, mit Vorstellen und Prüfen. Alle Angaben sind erfunden.\n\n### Saubere Räder am Bahnhof\n\nLorin, Marta und Finn wollen eine Fahrradwäsche am Bahnhof eröffnen.\n\n- Sie waschen Räder für **8 € je Rad**. Dort stellen 80 Menschen regelmäßig ihr Rad ab. Viele klagen über schmutzige Ketten und haben zu Hause keinen Platz zum Putzen.\n- Geöffnet ist an **4 Samstagen im Monat, jeweils 3 Stunden**. Es gibt **einen Waschplatz**. Eine Wäsche dauert **30 Minuten**.\n- Stellplatz und Wasser kosten fest **100 € im Monat**. Reiniger und Öl kosten **1,50 € je Rad**.\n- Ein Jugendtreff leiht dem Team **200 €** für die erste Miete und das erste Material. Das Geld muss es am Jahresende zurückzahlen.\n- In einer Umfrage sagen 20 der 80 Menschen: „Einmal im Monat würde ich mein Rad für 8 € waschen lassen.“\n\n**a)** Stelle das Geschäftsmodell vor. Nenne die Entscheidungen zu Angebot, Zielgruppe, Ablauf und Finanzierung. Begründe das Angebot mit der Zielgruppe.\n\n**b)** Berechne, wie viele Wäschen im Monat die Kosten decken. Prüfe dann, ob der eine Waschplatz dafür reicht, und begründe, ob die Menge bei der Zielgruppe realistisch ist.\n\n**c)** Lorin sagt: „Wir bekommen 200 €. Damit sind die festen Kosten im ersten Monat bezahlt. Also machen wir ab der ersten Wäsche Gewinn.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Schon **12 Wäschen** im Monat sollen die Kosten decken. Die Kosten ändern sich nicht. Welchen Preis in vollen Euro muss das Team mindestens verlangen? Nenne auch eine Gefahr dieses Preises.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Geschäftsmodell**\n- **Angebot:** Fahrradwäsche mit Kettenreinigung für 8 € je Rad.\n- **Zielgruppe:** die 80 Menschen, die regelmäßig ihr Rad am Bahnhof abstellen.\n- **Begründung:** Viele klagen über schmutzige Ketten und haben zu Hause keinen Platz zum Putzen. Das Angebot löst also genau ihr Problem, und zwar dort, wo ihr Rad sowieso steht.\n- **Ablauf:** an 4 Samstagen je 3 Stunden, ein Waschplatz, 30 Minuten pro Rad.\n- **Finanzierung:** Der Start läuft über 200 € vom Jugendtreff, die am Jahresende zurückgezahlt werden. Die laufenden Kosten sollen aus den Einnahmen bezahlt werden.\n\n**b) Rechnung und Prüfung**\n- Pro Rad bleiben 8 € − 1,50 € = 6,50 €.\n- 100 € : 6,50 € ≈ 15,4, also braucht es mindestens **16 Wäschen** im Monat.\n- Probe: 16 · 6,50 € = 104 € reicht, 15 · 6,50 € = 97,50 € reicht nicht.\n- **Waschplatz:** 4 · 3 h = 12 h, bei 2 Rädern pro Stunde sind das höchstens 24 Wäschen. 16 passen also rein.\n- **Nachfrage:** 20 Leute sagen, sie würden einmal im Monat kommen. Für 16 Wäschen müssten 16 von diesen 20 (80 %) wirklich kommen. Das halte ich für möglich, aber **knapp und unsicher**. In Umfragen sagt man leicht Ja, bei Regen oder im Winter kommt vielleicht kaum jemand, und manche Pendler sind samstags gar nicht am Bahnhof.\n- **Rückzahlung:** Bei 16 Wäschen bleiben nur 4 € im Monat, also 48 € im Jahr. Das reicht nicht für die 200 €. Dafür müssten im Schnitt 200 € : 12 ≈ 16,67 € im Monat übrig bleiben, also (100 € + 16,67 €) : 6,50 € ≈ 17,9, **18 Wäschen**.\n\n**c) Denkfehler**\nDie 200 € sind kein verdientes Geld, sondern geliehen und müssen zurück. Die 100 € Fixkosten bleiben Kosten, auch wenn man sie erst mal mit dem geliehenen Geld bezahlt. Außerdem kommen sie jeden Monat wieder. Gewinn gibt es im Monat erst, wenn die Einnahmen höher sind als alle Kosten, also ab der 16. Wäsche und nicht ab der ersten.\n\n**d) Preis bei 12 Wäschen**\n- 12 · (p − 1,50 €) ≥ 100 €\n- p − 1,50 € ≥ 8,33 €\n- p ≥ 9,83 €, also **mindestens 10 €**.\n- Probe: 12 · 8,50 € = 102 € reicht. Bei 9 € wären es nur 12 · 7,50 € = 90 €.\n- **Gefahr:** Bei 10 € kommen vielleicht weniger Leute, sodass nicht mal 12 Wäschen zusammenkommen. Die Umfrage galt ja nur für 8 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr starke Lösung, alle Teile stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel **„Ein Geschäftsmodell vorstellen und durchrechnen“**. Das ist gespeichert.\n\n- **a)** Alle vier Entscheidungen sind da, und du begründest das Angebot mit dem Problem der Zielgruppe.\n- **b)** 16 Wäschen und höchstens 24 Plätze sind richtig. Bei der Nachfrage nennst du die nötigen 16 von 20 und zweifelst zu Recht an den Umfrage-Antworten.\n- **c)** Genau: Geliehenes Geld ist kein Umsatz, und die Fixkosten fallen jeden Monat an.\n- **d)** Mindestens 10 € stimmt, und die Gefahr ist gut begründet.\n\n**Besonders gut** war dein zusätzlicher Gedanke zur Rückzahlung, nach dem gar nicht gefragt war: 16 Wäschen decken zwar die monatlichen Kosten, erst ab 18 bleibt aber genug, um die 200 € bis zum Jahresende zurückzuzahlen.\n\nAls Nächstes würde die Abschlussaufgabe zu dieser Einheit passen, **„Die Schülerfirma Pausenbox vor dem Start“**. Das ist eine Prüfung: Du bearbeitest sie ohne Hilfen und gibst einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "53829f76-2d9c-5cdd-8521-c249f57f738d",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d580bdd3-ee05-5cac-9e87-1e275bb23c1a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Schülerfirma Pausenbox vor dem Start**\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite sie allein und gib alle Teile (A–D) einmal vollständig ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\nDie erfundene Schülerfirma Pausenbox will Pausenbrote verkaufen. Zum Team gehören Nuria, Emre, Tilda und Oskar.\n\n### Das Geschäftsmodell\n\nDie Zielgruppe sind 100 Jugendliche, die mit dem Frühbus kommen. Viele haben noch nicht gefrühstückt. Sie wollen in der ersten Pause schnell etwas essen und höchstens 3 Euro ausgeben. Die Pause dauert 15 Minuten. Zwei Ideen standen zur Wahl:\n\n| | kaltes Brot | überbackenes Brot |\n|---|---|---|\n| Herstellung | vor der Schule belegen | in der Pause backen, ein Blech mit 4 Broten braucht 6 Minuten |\n| Preis | 2,50 Euro | 3,50 Euro |\n\nEs gibt nur einen Ofen, und in ihn passt nur ein Blech.\n\nDas Team hat das kalte Brot gewählt. Es kauft Zutaten ein, belegt morgens die Brote in der Schulküche und verkauft sie in der ersten Pause auf dem Schulhof. Außerdem schreibt es einen Dienstplan und rechnet die Kasse ab. Der Förderverein der Schule leiht 100 Euro für den Start. Das Team zahlt sie am Ende des Schuljahres zurück.\n\n### Das Projekt\n\nVor dem Start plant das Team zwei Probetage. Der erste soll an Tag 8 stattfinden.\n\n| Aufgabe | zuständig | Dauer in Tagen | wartet auf |\n|---|---|---|---|\n| Rezept festlegen | Nuria | 2 | nichts |\n| Nutzung der Schulküche klären | Oskar | 3 | nichts |\n| Boxen bestellen und erhalten | Emre | 4 | Rezept |\n| Plakate machen und aufhängen | Tilda | 3 | Rezept |\n| Belegen üben | Nuria leitet, alle vier üben | 1 | Rezept, Schulküche, Boxen |\n\nDabei gilt:\n- Eine Aufgabe beginnt frühestens am Tag, nachdem alles fertig ist, worauf sie wartet.\n- Alle fünf Aufgaben müssen vor dem ersten Probetag fertig sein.\n- Jede Person arbeitet immer nur an einer Aufgabe. Jede Person kann jede Aufgabe übernehmen.\n- Keine Aufgabe lässt sich verkürzen, aufteilen oder weglassen.\n\nAm Morgen von Tag 1 wird Oskar krank. Er hat noch nichts begonnen. Ab Tag 5 kann er wieder mitarbeiten.\n\n### Die Probetage\n\nDas Projekt hatte dieses Ziel: Der erste Probetag findet an Tag 8 statt. Das Team gibt für beide Probetage zusammen höchstens 100 Euro aus. An beiden Tagen bekommt jeder, der in der Pause ein Brot kaufen will, auch eines.\n\nDer erste Probetag fand an Tag 8 statt. Das Team gab insgesamt 96 Euro aus.\n\n| | erster Probetag | zweiter Probetag |\n|---|---|---|\n| vorbereitete Brote | 30 | 30 |\n| verkaufte Brote | 14 | 18 |\n| Jugendliche, die am Ende der Pause noch ohne Brot anstanden | 0 | 7 |\n| Bäckerwagen vor der Schule | da | nicht da |\n\nAn beiden Tagen verkaufte Emre allein. Er gab das Brot aus, kassierte und gab Wechselgeld. Das dauerte 50 Sekunden je Person. Jede bediente Person kaufte ein Brot für 2,50 Euro. Der Bäckerwagen steht sonst an jedem Schultag da.\n\n### Der Start\n\nNach dem Start will die Pausenbox an 8 Tagen im Monat verkaufen. Die festen Kosten betragen 170 Euro im Monat. Zutaten und Verpackung kosten 1,10 Euro je Brot. Das Team arbeitet ohne Lohn. Rechne vereinfacht so, als blieben keine Brote übrig.\n\nTilda rechnet: „Am zweiten Probetag haben wir 45 Euro eingenommen. An acht Tagen sind das 360 Euro. Davon gehen 170 Euro feste Kosten ab. Also machen wir jeden Monat 190 Euro Gewinn.“\n\n---\n\n## Aufgaben\n\n**A.** Stelle das Geschäftsmodell der Pausenbox vor. Nenne in je einem Satz die Entscheidung zu Angebot, Zielgruppe, Ablauf und Finanzierung. Begründe dann, warum das kalte Brot besser passt als das überbackene. Nutze dafür einen Grund aus den Wünschen der Zielgruppe und einen Grund aus dem Ablauf in der Pause. Nenne außerdem einen Kernprozess und einen Unterstützungsprozess der Pausenbox.\n\n**B.** Bestimme, an welchem Tag der erste Probetag frühestens stattfinden könnte, wenn Oskar seine Aufgabe nach der Rückkehr selbst erledigt und sonst niemand etwas ändert. Passe dann den Plan so an, dass der erste Probetag an Tag 8 stattfinden kann. Gib für jede der fünf Aufgaben an, wer sie an welchen Tagen erledigt, und erkläre, warum deine Änderung funktioniert. Nenne außerdem ein digitales Werkzeug, mit dem das ganze Team den geänderten Plan nutzen kann, und begründe deine Wahl in einem Satz.\n\n**C.** Werte aus, ob das Projekt sein Ziel erreicht hat. Prüfe dafür jeden der drei Punkte des Ziels. Schließe dann vom Ergebnis des zweiten Probetags auf die Ursache: Warum gingen Jugendliche leer aus? Belege deine Antwort mit einer Rechnung. Schlage eine Änderung vor, die an dieser Ursache ansetzt, und erkläre, warum sie hilft.\n\n**D.** Erkläre den Fehler in Tildas Gewinnrechnung. Berechne, ab wie vielen verkauften Broten im Monat die Kosten der Pausenbox gedeckt sind. Gib auch an, wie viele Brote das im Durchschnitt pro Verkaufstag sind. Begründe dann, ob diese Menge bei der Zielgruppe realistisch ist. Nutze dafür die Verkaufszahlen beider Probetage und die Angabe zum Bäckerwagen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d634eaa0-543b-5aef-90ad-deb6cc0327bd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Geschäftsmodell**\n- **Angebot:** Die Pausenbox verkauft kalte, belegte Pausenbrote für 2,50 €.\n- **Zielgruppe:** Das sind die 100 Jugendlichen aus dem Frühbus, von denen viele nicht gefrühstückt haben.\n- **Ablauf:** Das Team kauft ein, belegt morgens in der Schulküche, verkauft in der ersten Pause auf dem Hof und rechnet die Kasse ab.\n- **Finanzierung:** Der Förderverein leiht 100 € für den Start, die am Schuljahresende zurückgezahlt werden, und die laufenden Kosten sollen aus den Verkäufen kommen.\n\n**Warum kalt statt überbacken?**\n- Wunsch der Zielgruppe: Sie will höchstens 3 € ausgeben. Das kalte Brot kostet 2,50 €, das überbackene mit 3,50 € wäre zu teuer.\n- Ablauf in der Pause: In 15 Minuten passen nur 2 volle Bleche zu je 6 Minuten in den Ofen, also 8 Brote (ein drittes wäre erst nach 18 Minuten fertig). Außerdem müsste man warten. Kalte Brote sind schon fertig.\n\n**Kernprozess:** Brote belegen und verkaufen. **Unterstützungsprozess:** Dienstplan schreiben (oder Kasse abrechnen).\n\n**B. Projektplan**\n\n*Ohne Änderung:* Rezept Tag 1–2, Boxen Tag 3–6, Plakate Tag 3–5. Oskar klärt die Küche erst an Tag 5–7. Üben geht dann an Tag 8, also ist der **erste Probetag frühestens an Tag 9**.\n\n*Neuer Plan:*\n\n| Aufgabe | wer | Tage |\n|---|---|---|\n| Rezept | Nuria | 1–2 |\n| Schulküche klären | **Nuria** statt Oskar | 3–5 |\n| Boxen | Emre | 3–6 |\n| Plakate | Tilda | 3–5 |\n| Belegen üben | alle vier, Nuria leitet | 7 |\n\nDas funktioniert, weil Nuria ab Tag 3 frei ist und die Küche deshalb schon an Tag 5 geklärt ist. Am Tag 7 sind die Boxen da, Oskar ist zurück und alle können üben. Danach ist an **Tag 8** der Probetag. Keine Person hat zwei Aufgaben gleichzeitig.\n\n**Werkzeug:** eine gemeinsame Online-Aufgabentafel (Kanban-Board), weil alle vier dort jederzeit denselben Stand sehen, wer was bis wann macht, und Änderungen sofort sichtbar sind.\n\n**C. Auswertung**\n- Probetag an Tag 8: **erreicht**.\n- Höchstens 100 € Ausgaben: **erreicht** (96 €).\n- Alle Kaufwilligen bekommen ein Brot: am ersten Tag ja (0 ohne Brot), am zweiten **nein** (7 ohne Brot).\n\nDas Ziel wurde also **nicht vollständig erreicht**.\n\n**Ursache:** Am Brot lag es nicht, denn 30 − 18 = 12 Brote waren noch übrig. Der Verkauf war zu langsam:\n15 min = 900 s, und 900 s : 50 s = **18 Personen**. Genau so viele wurden bedient. Für alle 18 + 7 = 25 hätte Emre 25 · 50 s = 1250 s gebraucht, also fast 21 Minuten.\n\n**Änderung:** Eine zweite Person eröffnet eine zweite Verkaufsstelle mit eigenem Wechselgeld. Dann schaffen beide zusammen 2 · 18 = 36 Personen in der Pause. Das reicht für 25 und sogar für alle 30 Brote. Mehr Brote vorzubereiten würde dagegen nichts bringen.\n\n**D. Gewinn und Kostendeckung**\n\n**Fehler:** Tilda hat nur die festen Kosten abgezogen und die 1,10 € für Zutaten und Verpackung je Brot vergessen. Richtig wäre bei 18 Broten am Tag:\n8 · 18 = 144 Brote, 360 € − 144 · 1,10 € − 170 € = 360 − 158,40 − 170 = **31,60 €** statt 190 €.\nAußerdem hat sie einen Tag ohne Bäckerwagen genommen, was nicht der Normalfall ist.\n\n**Kostendeckung:**\n2,50 € − 1,10 € = 1,40 € je Brot\n170 € : 1,40 € ≈ 121,4, also **mindestens 122 Brote im Monat**.\nProbe: 122 · 1,40 € = 170,80 € reicht, 121 · 1,40 € = 169,40 € reicht nicht.\nPro Verkaufstag: 122 : 8 = **15,25 Brote** im Durchschnitt (wenn man jeden Tag gleich viele ganze Brote plant, also 16).\n\n**Realistisch?** So wie bisher eher **nicht**. Der erste Tag ist der Normalfall, weil der Bäckerwagen sonst jeden Schultag da ist. Da wurden nur 14 Brote verkauft, und niemand stand mehr an. Hochgerechnet sind das 8 · 14 = 112 Brote, also weniger als 122. Es entstünde ein Verlust von 170 € − 112 · 1,40 € = 13,20 € im Monat. Die 18 Verkäufe (bei 25 Interessierten) gab es nur ohne Bäckerwagen.\nUnmöglich ist es aber nicht: Es fehlen nur etwa 1 bis 2 Brote pro Tag, und es gibt 100 Jugendliche in der Zielgruppe. Zwei Probetage sind auch sehr wenig, um sicher zu sein. Das Team sollte vor dem Start noch testen oder überlegen, wie es mehr Jugendliche als Kunden gewinnt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung ist **„Die Schülerfirma Pausenbox vor dem Start“** geschafft, und das Ergebnis ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Geschäftsmodell | 3 / 3 | Alle vier Entscheidungen, Begründung mit Preisgrenze und Ofen, dazu Kern- und Unterstützungsprozess |\n| **B** Projektplan | 3 / 3 | Tag 9 ohne Änderung, ein Plan ohne Überschneidungen für Tag 8 und ein begründetes Werkzeug |\n| **C** Probetage | 3 / 3 | Alle drei Zielpunkte geprüft, den Verkauf mit 900 : 50 = 18 als Engpass erkannt und eine passende Änderung vorgeschlagen |\n| **D** Kostendeckung | 3 / 3 | Fehlende Stückkosten erkannt, 122 Brote (15,25 je Tag) berechnet und mit beiden Probetagen verglichen |\n\n### Vergleich mit der Musterlösung\n\n- **B:** Dort übernimmt Tilda die Schulküche an Tag 1–3. Dein Weg mit Nuria an Tag 3–5 wird ausdrücklich auch als richtig genannt.\n- **C:** Als Alternative zur zweiten Verkaufsstelle könnten die Jugendlichen vorher bestellen und bezahlen. Dann geht der Verkauf in der Pause schneller.\n- **D:** Du hast „eher nicht realistisch“ geurteilt. Auch „erreichbar“ wäre mit passender Begründung gültig, denn an jedem Tag fehlen nur ein bis zwei Brote.\n\nAls Nächstes ist **„Den Strukturwandel einer Region beschreiben“** vorgeschlagen.\n\n**Sollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+      "expectedStateVersion": 82,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d580bdd3-ee05-5cac-9e87-1e275bb23c1a",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d634eaa0-543b-5aef-90ad-deb6cc0327bd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 21.2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Strukturwandel einer Region beschreiben**\n\nEs geht darum, wie sich verändert, wovon eine Region lebt, und was das für Betriebe und Beschäftigte bedeuten kann.\n\nHenrik erzählt seiner Enkelin Thea vom Auental:\n\n> „1990 arbeitete hier die Hälfte aller Beschäftigten in der Industrie. 2020 war es ein kleinerer Anteil. Also arbeiten dort jetzt weniger Menschen.“\n\nThea sieht aber neue Werkhallen. Das sind die Beschäftigtenzahlen (Modelldaten):\n\n| Jahr | Landwirtschaft | Industrie | Dienstleistungen | zusammen |\n|---|---|---|---|---|\n| 1990 | 4 000 | 20 000 | 16 000 | 40 000 |\n| 2005 | 3 000 | 21 000 | 26 000 | 50 000 |\n| 2020 | 3 000 | 24 000 | 33 000 | 60 000 |\n\n**Hat Henrik recht? Begründe mit Zahlen aus der Tabelle.**\n\nEin erster Versuch reicht. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8328f308-ce55-54b4-8472-0340cb10ba5c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d634eaa0-543b-5aef-90ad-deb6cc0327bd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}

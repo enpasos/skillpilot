@@ -121,7 +121,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                         "shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q2"),
                 new Walk("Hessian Mathematics Sek II GK+LK E.5", MATHEMATICS, "DE-HE", "SekII", "GK+LK", "he-upper-0-e-5"),
                 new Walk("Hessian Economics", ECONOMICS, "DE-HE", "CrossStage", "GK",
-                        "explicit-he-gk-8-78e1c6b3-06c1-54b6-ae94-a61ab598bf4a"));
+                        "economics-land-topics-78e1c6b3"));
         String only = System.getenv().getOrDefault("SKILLPILOT_TASK_WALK_ONLY", ".*");
         return walks.stream().filter(walk -> walk.name().matches(only))
                 .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));

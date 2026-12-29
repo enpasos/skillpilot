@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "c6023344-90fd-59b9-b5c6-5012b8ae16a5",
+ "label": "self-employment-or-employment",
+ "title": "Selbstständig oder angestellt",
+ "taskId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+ "contentSha256": "sha256:9eefac78abdd0e8f1c5e64a4887b48d5914a48d5a40d786fdec63e4d459c7947",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 117,
+   "firstGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 116
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+     "completed": true,
+     "turn": 119,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e07f530d-6295-5969-ae66-e674295aa248",
+     "completed": true,
+     "turn": 124,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 121,
+   "conversation": 21,
+   "stoppedAtGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 122,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa47db6904f1ce7353e2dd49898150885ec3bcf7f56c124ddb3f315543c35410",
+    "rubricRevision": "sha256:b755c2bd016ac92748b0bb7fe19f0b85c852c3bb8fabcca4361016e441193f6a",
+    "fingerprint": "sha256:171af19d78bf7c802016598b9251981171dac7ca583c82b659474fe8b6424ea6",
+    "passedAt": "2026-12-28T21:43:43.554008Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 126,
+   "taskCoverage": 1,
+   "handedInTurn": 127,
+   "evaluatedInTurn": 127,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 127,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 127,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa47db6904f1ce7353e2dd49898150885ec3bcf7f56c124ddb3f315543c35410",
+    "rubricRevision": "sha256:b755c2bd016ac92748b0bb7fe19f0b85c852c3bb8fabcca4361016e441193f6a",
+    "fingerprint": "sha256:171af19d78bf7c802016598b9251981171dac7ca583c82b659474fe8b6424ea6",
+    "passedAt": "2026-12-28T21:43:43.554008Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+   "toTitle": "Ein gemeinsames Projekt planen, steuern und auswerten",
+   "to": {
+    "block": "planning-a-business",
+    "unitId": "f5eb270e-e501-5d56-92b1-7bf3f5f835a3"
+   },
+   "turn": 128,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 116,
+   "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 120,
+   "goalId": "e07f530d-6295-5969-ae66-e674295aa248",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 126,
+   "goalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 128,
+   "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:41:13.128Z",
+   "endedAt": "2026-12-28T21:42:05.590Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:42:06.217Z",
+   "endedAt": "2026-12-28T21:44:00.585Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "96ab60e8-7645-5c34-84be-62e1c2a3cb16": "Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen",
+  "e07f530d-6295-5969-ae66-e674295aa248": "Chancen und Risiken der Selbstständigkeit abwägen",
+  "a87352ab-75f5-5ce9-b0ef-02026ed970b8": "Ronja und die Goldschmiede",
+  "0d8cb18d-7fd9-56f5-8009-8045d44f4127": "Ein gemeinsames Projekt planen, steuern und auswerten",
+  "be56c504-992d-5d63-b36b-ae94e24ca50e": "Lernkarten - Handelsrecht und Haftung",
+  "53829f76-2d9c-5cdd-8521-c249f57f738d": "Ein Geschäftsmodell vorstellen und durchrechnen"
+ },
+ "cost": {
+  "coachUsd": 0.6212,
+  "learnerUsd": 0.1083,
+  "totalUsd": 0.7295
+ },
+ "startedAt": "2026-12-28T21:41:13.128Z",
+ "finishedAt": "2026-12-28T21:44:00.585Z",
+ "transcript": [
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen**\n\nDer neue Abschnitt heißt „Selbstständig oder angestellt“: Welche Art zu arbeiten passt zu wem?\n\nLeyla (18) dreht und schneidet gern Videos und überlegt: **eigene Videofirma gründen** oder **eine Stelle im Schnittteam einer Filmfirma** suchen? Das weiß man über sie:\n\n- Ihr Film für den Sportverein musste nicht verbessert werden.\n- Sie spricht ungern Fremde an.\n- Sie hat zwei Fristen vergessen.\n- In der Film-AG hat sie Absprachen immer eingehalten, und Kritik baut sie ein.\n\n**Was würdest du Leyla im Moment raten, und warum?** Überlege dabei, was man in einer eigenen Firma können muss und was als Angestellte. Eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen\n\nEs geht darum, ob eher **Selbstständigkeit oder eine Anstellung** zu jemandem passt. Ein Beispiel:\n\n> Leyla (18) dreht und schneidet gern Videos. Ihr Film für den Sportverein musste nicht verbessert werden. Sie spricht aber ungern Fremde an und hat schon zwei Fristen vergessen. In der Film-AG hält sie Absprachen immer ein und baut Kritik ein.\n>\n> Soll sie **eine eigene Videofirma gründen** oder **eine Stelle im Schnittteam einer Filmfirma suchen**?\n\n**Was würdest du ihr im Moment raten, und warum?** Eine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon an diesem Lernziel gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast. Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Leyla erst mal zur Stelle im Schnittteam raten. Schneiden kann sie und im Team hält sie Absprachen ein, aber für eine eigene Firma müsste sie Fremde als Kunden ansprechen und selbst auf Fristen achten, und damit hat sie noch Probleme.",
+   "coach": [
+    "Das ist gut begründet. Du hast nicht nur auf Leylas Freude an Videos geschaut, sondern ihre Stärken und Lücken mit dem verglichen, was beide Wege verlangen. Dein „erst mal“ passt auch: Kunden ansprechen und Fristen einhalten kann man üben, später kann der Vergleich also anders ausgehen.\n\nProbier es jetzt selbst an einem neuen Fall:\n\n**Jaro und die Pflanzen**\n\nJaro (17) möchte später mit Pflanzen arbeiten. Er hat aufgeschrieben, was ihn beschreibt:\n\n- Er ist gern draußen und liest viel über Pflanzen.\n- Für das Schulfest hat er 12 Betriebe angesprochen. 8 davon haben etwas gespendet.\n- Er hat zwei Jahre lang die Kasse des Schulgartens geführt. Sie stimmte immer.\n- Im Gartenteam hat er mehrmals den Pflanzplan geändert, ohne jemandem Bescheid zu sagen.\n\nZwei Wege stehen zur Wahl:\n\n- **Eigener Gartenservice:** Kundschaft gewinnen, Preise und Geld planen, mit schwankenden Aufträgen umgehen, vereinbarte Arbeiten erledigen\n- **Stelle in einer großen Gärtnerei:** nach einem Wochenplan arbeiten, jede Änderung mit dem Team absprechen, Pflanzen sorgfältig pflegen\n\n**a)** Nenne ein Interesse und zwei Stärken von Jaro. Gib zu jeder Stärke den Beleg an.\n\n**b)** Vergleiche Jaros Profil mit den Anforderungen beider Wege. Leite ab, welcher Weg im Moment besser zu ihm passt. Nenne auch eine Anforderung, zu der ein Beleg fehlt.\n\n**c)** Ein Freund sagt: „Im eigenen Gartenservice hat Jaro kein Team. Dann ist es egal, dass er Änderungen nicht abspricht.“ Finde den Denkfehler.\n\n**d)** Wähle nun ein Interesse und eine Stärke, entweder von dir oder von einer erfundenen Person. Belege die Stärke mit einer Situation. Leite daraus eine passende Tätigkeit ab und begründe, ob sie eher selbstständig oder eher angestellt passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Interesse: Pflanzen (er ist gern draußen und liest viel darüber).\nStärke 1: Er kann gut auf andere zugehen und sie überzeugen. Beleg: Er hat 12 Betriebe angesprochen und 8 haben gespendet, also zwei Drittel.\nStärke 2: Er geht sorgfältig mit Geld um. Beleg: Die Kasse hat zwei Jahre lang immer gestimmt.\n\n**b)** Für den Gartenservice passen das Ansprechen (Kundschaft gewinnen) und die Kassenführung (Geld planen). Für die Gärtnerei passt sein Interesse an Pflanzen, aber dort muss jede Änderung abgesprochen werden, und genau das hat er mehrmals nicht gemacht. Deshalb passt im Moment eher der eigene Gartenservice.\nEs fehlt aber ein Beleg dafür, wie er mit schwankenden Aufträgen umgeht, also z. B. wenn im Winter wenig Geld reinkommt. Auch ob er Preise kalkulieren kann, weiß man nicht, denn eine Kasse führen ist nicht dasselbe.\n\n**c)** Er hat zwar vielleicht kein Team, aber er hat Kundschaft. Mit der sind Arbeiten vereinbart. Wenn er z. B. einfach andere Pflanzen setzt als abgemacht, ohne Bescheid zu sagen, ist die Kundin verärgert, will vielleicht nicht zahlen oder beauftragt ihn nicht mehr. Absprechen muss er also auch als Selbstständiger.\n\n**d)** Erfundene Person: Mira (16).\nInteresse: Fahrräder. Stärke: Sie kann geduldig erklären. Situation: Sie hat ihrem Nachbarsjungen an drei Nachmittagen gezeigt, wie man einen Reifen flickt, bis er es allein konnte.\nPassende Tätigkeit: Reparaturkurse in einer Fahrradwerkstatt geben. Ich würde eher eine Anstellung nehmen, weil man nur aus der Situation nicht weiß, ob sie Kunden gewinnen, Preise planen und mit unsicherem Einkommen klarkommen kann. In einer Werkstatt kann sie erklären und dabei selbst noch dazulernen. Ob sie so gut reparieren kann, dass es für Kurse reicht, müsste sie aber noch zeigen, z. B. in einem Praktikum.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel ist damit gemeistert und gespeichert.**\n\n- **a)** Du trennst Interesse und Stärke sauber und belegst beide Stärken mit dem, was Jaro wirklich getan hat.\n- **b)** Du vergleichst beide Wege, bevor du entscheidest, und siehst die offenen Punkte. Besonders gut: Eine Kasse führen ist noch keine Preiskalkulation.\n- **c)** Du hast den Denkfehler getroffen: Auch ohne Team gibt es Absprachen, nämlich mit der Kundschaft. Das heißt auch, dass Jaros Schwäche beim Gartenservice ebenfalls zählt. In b) hattest du sie nur bei der Gärtnerei genannt.\n- **d)** Du leitest die Tätigkeit aus einer belegten Stärke ab und sagst ehrlich, was Mira noch zeigen müsste.\n\nAls Nächstes käme **„Chancen und Risiken der Selbstständigkeit abwägen“**. Dort vergleichst du Selbstständigkeit und Anstellung und gibst für einen Fall eine begründete Empfehlung.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e07f530d-6295-5969-ae66-e674295aa248"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chancen und Risiken der Selbstständigkeit abwägen\n\nGerade hast du geprüft, was zu einer Person passt. Jetzt kommt dazu, was der Schritt in die Selbstständigkeit an Geld und Sicherheit bedeutet.\n\n**Timo und die Änderungsschneiderei**\n\nTimo (29) arbeitet angestellt und überlegt, einen eigenen Laden zu eröffnen. Steuern lassen wir weg.\n\n| | Angestellt | Eigener Laden |\n|---|---|---|\n| Einnahmen | 1.900 € im Monat, nach den Beiträgen zur Sozialversicherung | 20 € je Auftrag, nach Abzug des Materials |\n| Feste Kosten | keine | 1.400 € im Monat |\n| Absicherung (Krankheit, Alter …) | über die Sozialversicherung | selbst, geplant 900 € im Monat |\n| Aufträge | spielen für seinen Lohn keine direkte Rolle | guter Monat: 240, schwacher Monat: 120 (geschätzt) |\n\nZum Leben braucht er 1.600 € im Monat, und er hat 4.500 € Erspartes.\n\n**Probier es zuerst selbst:** Wie viel bleibt Timo im eigenen Laden in einem guten und in einem schwachen Monat? Und was spricht deiner Meinung nach für den Laden und was dagegen?\n\nWenn du lieber erst eine Erklärung mit Rechenweg möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e07f530d-6295-5969-ae66-e674295aa248",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel „Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen“ ist gemeistert und gespeichert. „Chancen und Risiken der Selbstständigkeit abwägen“ hast du erst begonnen. Zum Weitermachen wähle auf skillpilot.com wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Chancen und Risiken der Selbstständigkeit abwägen**\n\nEs geht um die Frage: Lohnt sich der eigene Laden, oder ist die feste Stelle die bessere Wahl? Am Ende sollst du das für einen Fall abwägen und begründet etwas empfehlen können.\n\n**Der Fall:** Timo (29) ist in einer Änderungsschneiderei angestellt und überlegt, einen eigenen Laden zu eröffnen.\n\n- **Angestellt:** Nach den Beiträgen zur Sozialversicherung bleiben ihm 1 900 € im Monat.\n- **Eigener Laden:** Jeder Auftrag bringt nach Abzug des Materials 20 €.\n- **Feste Kosten:** 1 400 € im Monat.\n- **Absicherung:** Um Krankheit, Alter usw. kümmert er sich dann selbst und plant dafür 900 € im Monat ein.\n- **Aufträge (geschätzt):** 240 in einem guten Monat, 120 in einem schwachen.\n\nSteuern lassen wir weg.\n\n**Dein erster Schritt:** Wie viel bleibt Timo im Laden nach der Absicherung in einem guten und in einem schwachen Monat? Und was wäre dein erster Eindruck: eine Chance und ein Risiko gegenüber der Stelle?\n\nWenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir zuerst. Und falls du an diesem Lernziel schon einmal gearbeitet hast: Was hast du dabei schon selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung:**\n- Guter Monat: 240 · 20 € = 4 800 €, dann 4 800 − 1 400 − 900 = **2 500 €**\n- Schwacher Monat: 120 · 20 € = 2 400 €, dann 2 400 − 1 400 − 900 = **100 €**\n\nKurze Probe: 2 500 + 2 300 = 4 800 und 100 + 2 300 = 2 400, das passt.\n\n**Erster Eindruck:** Die Chance ist, dass Timo in guten Monaten 600 € mehr hat als in der Stelle (2 500 statt 1 900 €). Das Risiko ist, dass ihm in schwachen Monaten nur 100 € bleiben, also 1 800 € weniger, weil die 1 400 € Fixkosten und die Absicherung trotzdem anfallen.",
+   "coach": [
+    "Stark, beides stimmt. Du hast auch gut erkannt, *warum* der schwache Monat so hart trifft: Fixkosten und Absicherung laufen weiter, egal wie viele Aufträge kommen.\n\n**Jetzt zur Empfehlung.** Dafür bekommst du zwei weitere Angaben:\n\n- Timo braucht **1 600 € im Monat** zum Leben.\n- Er hat **4 500 € Erspartes**.\n\n**Deine Aufgabe:** Was würdest du Timo raten, Laden oder Stelle?\n\n1. Rechne aus, wie lange sein Erspartes bei schwachen Monaten reicht.\n2. Nenne neben dem Monatsgeld noch je einen Unterschied, der für den Laden und für die Stelle spricht.\n3. Begründe, welcher Grund für dich **schwerer wiegt** und warum.\n4. Was müsste anders sein, damit du das Gegenteil empfiehlst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erspartes:** In einem schwachen Monat bleiben 100 €, er braucht aber 1 600 €. Es fehlen also 1 600 − 100 = 1 500 €.\n4 500 € : 1 500 € = **3 Monate**. Probe: 3 · 1 500 = 4 500, passt.\n\n**2. Weitere Unterschiede:**\n- Für den Laden: Timo ist sein eigener Chef und kann selbst entscheiden, was er anbietet, zu welchen Preisen und wie er arbeitet.\n- Für die Stelle: Er hat feste Arbeitszeiten, bezahlten Urlaub und muss sich nicht selbst um Kunden, Miete und Papierkram kümmern.\n\n**3. Empfehlung: erst mal die Stelle.** Am schwersten wiegt für mich das Risiko in schwachen Monaten. Schon nach 3 schwachen Monaten hintereinander wäre das Ersparte weg, und gerade am Anfang hat ein neuer Laden vielleicht noch wenige Stammkunden. Die Selbstständigkeit ist zwar ein Vorteil, bezahlt aber nicht seine Miete. Die 600 € mehr gibt es nur, wenn es gut läuft.\n\n**4. Gegenteil:** Ich würde zum Laden raten, wenn die Aufträge ziemlich sicher hoch genug wären. Um auf 1 600 € zu kommen, braucht er (1 600 + 1 400 + 900) : 20 = **195 Aufträge** im Monat. Um mehr als in der Stelle zu haben, braucht er (1 900 + 2 300) : 20 = **210 Aufträge**. Wenn er also z. B. durch feste Großkunden auch in schwachen Monaten über 210 hätte, wäre der Laden besser. Auch viel mehr Erspartes würde helfen, aber nur, wenn die guten Monate die schwachen meistens ausgleichen.",
+   "coach": [
+    "Sehr gut gelöst. Ich sehe dieses Lernziel als **erreicht, und es ist gespeichert**.\n\n**Was dir gelungen ist:**\n- Du hast richtig gerechnet, auch die 3 Monate Reserve und die beiden Schwellen von 195 und 210 Aufträgen.\n- Du hast das Monatsgeld mit anderen Unterschieden verbunden.\n- Deine Empfehlung hat einen klaren Hauptgrund, und du sagst, unter welcher Bedingung sie kippt.\n\n**Zwei Ergänzungen:**\n- Ein starkes Risiko kannst du noch mitnehmen: Wer allein gründet, **haftet** meist auch mit dem privaten Geld für die Schulden des Betriebs.\n- Bei genau 210 Aufträgen hätte Timo so viel wie in der Stelle. Erst darüber hat er mehr, das hast du mit „über 210“ richtig gesagt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt als Vorschlag „Ronja und die Goldschmiede“, eine Abschlussaufgabe.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zu Timos Fall?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e07f530d-6295-5969-ae66-e674295aa248",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e07f530d-6295-5969-ae66-e674295aa248",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a87352ab-75f5-5ce9-b0ef-02026ed970b8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib **„weiter“**, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "be56c504-992d-5d63-b36b-ae94e24ca50e",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 74,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ronja und die Goldschmiede**\n\nDas ist eine Abschlussaufgabe mit **maximal 12 Punkten**, sie läuft wie eine Klassenarbeit. Bearbeite alle Teile selbstständig und gib deine Lösung **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n*Der Fall und alle Zahlen sind erfunden. Steuern lassen wir weg.*\n\nRonja (34) ist Goldschmiedin. Sie arbeitet angestellt in der Goldschmiede Lindenhof und überlegt, ob sie eine eigene Werkstatt eröffnen soll. Sie beschreibt sich selbst. Daneben steht, was im letzten Jahr geschah.\n\n| Satz | Ronja schreibt | Was im letzten Jahr geschah |\n|---|---|---|\n| 1 | „Ich arbeite sehr genau.“ | Sie hat 500 Aufträge erledigt. Kein Stück kam wegen eines Fehlers zurück. |\n| 2 | „Ich kann Kundschaft überzeugen.“ | Auf einem Markt hat sie 40 Menschen beraten. 25 davon haben bestellt. Üblich sind dort 10 von 40. |\n| 3 | „Geld und Termine habe ich im Griff.“ | Sie hat dreimal Material zu spät bestellt. Die Abrechnung des Marktes musste eine Kollegin neu machen. |\n| 4 | „Am liebsten entwerfe ich eigenen Schmuck.“ | Im Lindenhof gibt die Chefin alle Entwürfe vor. |\n\n**Anstellung im Lindenhof**\n- Nach den Beiträgen zur Sozialversicherung hat Ronja 2 000 Euro im Monat.\n- Ist sie krank, läuft der Lohn bis zu sechs Wochen weiter.\n\n**Eigene Werkstatt**\n- Ronja würde allein gründen und allein arbeiten. Sie würde auch mit privatem Geld haften.\n- Ein Auftrag bringt im Durchschnitt 160 Euro Umsatz. Das Material dafür kostet 60 Euro.\n- Die festen Kosten betragen 1 600 Euro im Monat.\n- Für ihre Absicherung müsste Ronja selbst 800 Euro im Monat zahlen. Dieser Betrag ist in den festen Kosten nicht enthalten.\n- Sie schätzt 56 Aufträge in einem guten und 32 in einem schwachen Monat. Wie oft welcher Monat vorkommt, weiß sie nicht.\n\n**Ronjas Lage**\n- Sie lebt mit ihrem Partner und einem Kind zusammen. Der Partner hat ein festes Einkommen. Ronja muss jeden Monat 1 500 Euro zum Haushalt beitragen.\n- Sie hat 10 500 Euro Rücklagen. Für die eigene Werkstatt müsste sie davon zuerst Werkzeug für 7 000 Euro kaufen.\n\n---\n\n### Aufgaben\n\n**A.** Ronja hält die Sätze 1 bis 3 für ihre Stärken. Prüfe jeden dieser drei Sätze an dem, was im letzten Jahr geschah. Nenne dann eine Anforderung, die für die eigene Werkstatt besonders wichtig ist, und eine Anforderung, die für die Stelle im Lindenhof wichtig ist. Vergleiche jede der beiden Anforderungen mit Ronjas Profil. Gib außerdem an, ob Satz 4 eine Stärke oder ein Interesse beschreibt.\n\n**B.** Eine Freundin sagt: „Ronja entwirft am liebsten eigenen Schmuck. Also muss sie sich selbstständig machen.“ Entscheide, ob Ronjas Freude am Entwerfen allein für diesen Schluss ausreicht, und begründe deine Antwort an einer Anforderung der eigenen Werkstatt. Wähle dann ein Thema, das dich selbst interessiert, und belege eine eigene Stärke mit einem Beispiel aus Schule oder Freizeit. Vergleiche zwei Tätigkeiten zu deinem Thema: Als selbstständige Kursleitung musst du Menschen für deinen Kurs gewinnen. Als angestellte Person in einer Redaktion musst du Anleitungen nach den Vorgaben des Teams schreiben. Welche Tätigkeit passt besser zu dir? Begründe deine Wahl anhand beider Anforderungen.\n\n**C.** Ronja rechnet: „Mit 36 Aufträgen im Monat mache ich 2 000 Euro Gewinn. Dann habe ich genauso viel wie jetzt.“ Prüfe beide Aussagen. Zeige, wie viel ihr nach der Absicherung bleibt. Rechne nun rückwärts: Ronja erkrankt am Monatsanfang und ist im Folgemonat wieder gesund. Im Krankheitsmonat erledigt sie keine Aufträge und erhält als Selbstständige im Modell keine Ersatzleistung. Wie viele Aufträge müsste sie im Folgemonat erledigen, damit ihr über beide Monate zusammen so viel bleibt wie im Lindenhof? Begründe deine Rechnung.\n\n**D.** Soll Ronja die eigene Werkstatt eröffnen oder im Lindenhof bleiben? Nenne einen Grund für die Werkstatt und belege ihn mit dem Material. Vergleiche damit die Sicherheit der Stelle: Wie gut deckt der feste Lohn Ronjas Beitrag zum Haushalt? Berechne, welche Rücklage nach dem Werkzeugkauf bleibt und für wie viele schwache Monate am Stück sie den Fehlbetrag deckt. Begründe, welcher Grund für deine Entscheidung schwerer wiegt. Ronja könnte das Werkzeug auch für 200 Euro im Monat mieten. Nenne einen Vorteil und einen Nachteil gegenüber dem Kauf und sag, ob deine Empfehlung bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a87352ab-75f5-5ce9-b0ef-02026ed970b8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Stärken prüfen**\n- **Satz 1 (genau arbeiten):** Das stimmt. Bei 500 Aufträgen kam kein Stück wegen eines Fehlers zurück.\n- **Satz 2 (überzeugen):** Das stimmt für den Markt. 25 von 40 sind 62,5 %, üblich sind 10 von 40, also 25 %. Es war aber nur ein Markt.\n- **Satz 3 (Geld und Termine):** Das stimmt nicht. Sie hat dreimal zu spät bestellt, und die Abrechnung musste neu gemacht werden. Das ist eher eine Schwäche.\n- **Anforderung Werkstatt:** Geld und Termine selbst organisieren. Das passt bisher nicht zu ihrem Profil, und allein hat sie niemanden, der es auffängt.\n- **Anforderung Lindenhof:** Genau nach den Vorgaben arbeiten. Die Genauigkeit passt sehr gut. Ob sie gern nach fremden Entwürfen arbeitet, ist eine andere Frage.\n- **Satz 4** beschreibt ein **Interesse**. „Am liebsten“ sagt, was sie gern macht, aber nicht, ob sie es gut kann.\n\n**B. Freude am Entwerfen**\nNein, das reicht nicht. In der eigenen Werkstatt muss sie auch Geld und Termine im Griff haben, und genau da gab es Probleme. Freude am Entwerfen bestellt kein Material rechtzeitig.\n\n**Mein Thema: Fahrräder reparieren.** Meine Stärke ist verständliches Erklären. Zum Beispiel habe ich einem Nachbarskind Schritt für Schritt gezeigt, wie man einen Reifen flickt, und beim nächsten Mal hat es das fast allein geschafft.\nIch wähle die **Redaktion**. Dort hilft mir das Erklären direkt beim Schreiben von Anleitungen, und an Vorgaben halte ich mich auch in der Schule ganz gut. Als Kursleitung müsste ich erst Leute für den Kurs gewinnen. Werben und Fremde ansprechen fällt mir eher schwer, und dafür habe ich noch kein Beispiel, dass ich es kann.\n\n**C. Ronjas Rechnung**\n- Pro Auftrag bleiben 160 − 60 = 100 €.\n- Gewinn bei 36 Aufträgen: 36 · 100 − 1 600 = 2 000 €. **Die erste Aussage stimmt.**\n- Nach der Absicherung: 2 000 − 800 = 1 200 €. **Die zweite Aussage ist falsch**, ihr fehlen 800 € zur Stelle. Dafür bräuchte sie (2 000 + 1 600 + 800) : 100 = 44 Aufträge.\n\n**Krankheit:**\n- Lindenhof: 2 · 2 000 = 4 000 € (ein Monat liegt innerhalb der sechs Wochen Lohnfortzahlung).\n- Krankheitsmonat in der Werkstatt: 0 − 1 600 − 800 = −2 400 €, weil feste Kosten und Absicherung weiterlaufen.\n- Folgemonat: n · 100 − 2 400\n- Zusammen: n · 100 − 4 800 = 4 000, also **n = 88 Aufträge**.\n- Probe: 8 800 − 2 400 = 6 400 und 6 400 − 2 400 = 4 000. Passt.\n\n88 ist weit mehr als die 56 eines guten Monats und allein kaum zu schaffen.\n\n**D. Entscheidung**\n- **Grund für die Werkstatt:** In einem guten Monat bleiben 56 · 100 − 2 400 = 3 200 €, also 1 200 € mehr als im Lindenhof. Dass sie 25 von 40 Menschen überzeugt hat, spricht dafür, dass sie Kundschaft finden kann.\n- **Stelle:** 2 000 − 1 500 = 500 € bleiben jeden Monat über dem Haushaltsbeitrag.\n- **Werkstatt, schwacher Monat:** 32 · 100 − 2 400 = 800 €. Es fehlen 700 €.\n- **Rücklage:** 10 500 − 7 000 = 3 500 €. Das reicht für 3 500 : 700 = **5 schwache Monate** am Stück.\n\n**Ich empfehle, erst mal im Lindenhof zu bleiben.** Die Sicherheit wiegt für mich schwerer, weil ein Kind im Haushalt ist, sie privat haftet und man nicht weiß, wie oft schwache Monate kommen. Dazu kommt das Problem mit Geld und Terminen. Das Einkommen des Partners hilft zwar, aber ihren Beitrag muss sie trotzdem leisten.\n\n**Werkzeug mieten:**\n- **Vorteil:** Die 10 500 € bleiben erhalten, und wenn sie aufhört, hat sie nicht 7 000 € ins Werkzeug gesteckt.\n- **Nachteil:** Jeden Monat fallen 200 € mehr an. Schwacher Monat: 600 €, es fehlen 900 €. Guter Monat: 3 000 €. Für die 2 000 € wie in der Stelle braucht sie dann 46 statt 44 Aufträge. Nach 35 Monaten hätte sie außerdem 7 000 € Miete bezahlt.\n- Die Rücklage reicht beim Mieten für 10 500 : 900 ≈ 11,7, also 11 volle schwache Monate.\n\n**Meine Empfehlung bleibt** die Stelle, weil Mieten weder die schwankenden Aufträge noch den Ausfall bei Krankheit oder die Haftung löst. Das Risiko wird aber kleiner. Wenn sie es trotzdem versuchen will, würde ich zuerst mieten. Anders würde ich entscheiden, wenn sie sicher genug Aufträge über 44 (bzw. 46) hätte und die Organisation im Griff hätte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Ich sehe dieses Lernziel als erreicht, und es ist gespeichert. Eine sehr starke Abgabe.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Profil und Anforderungen | 3/3 | Du hast alle drei Sätze an den Ereignissen geprüft (1 und 2 belegt, 3 nicht), für beide Wege eine Anforderung mit dem Profil verglichen und Satz 4 als Interesse erkannt. |\n| **B** Interesse und eigene Wahl | 3/3 | Du hast begründet, warum Freude am Entwerfen allein nicht reicht. Deine Stärke hast du mit einem Beispiel belegt und mit beiden Tätigkeiten verglichen. |\n| **C** Rechnung | 3/3 | 2 000 € Gewinn, aber nur 1 200 € nach der Absicherung, und 88 Aufträge im Folgemonat, sauber begründet und geprüft. |\n| **D** Entscheidung | 3/3 | Beide Seiten belegt, die Sicherheit begründet stärker gewichtet, 5 schwache Monate berechnet, Vor- und Nachteil des Mietens genannt und die Empfehlung überprüft. |\n\n**Zur Musterlösung:**\n- Sie kommt auf dieselben Zahlen und empfiehlt als eine Möglichkeit ebenfalls die Stelle. Auch die Werkstatt wäre vertretbar gewesen, wenn man die eigenen Entwürfe höher gewichtet und die Rücklage als ausreichenden Puffer ansieht.\n- Als Grund für die Werkstatt nennt sie das eigene Entwerfen. Dein Grund, der höhere Verdienst in guten Monaten, zählt genauso.\n\n**Ein Punkt zum Weiterdenken (ohne Bewertung):** Die 88 Aufträge gleichen die Krankheit erst über zwei Monate aus. Schon im Krankheitsmonat bräuchte Ronja 2 400 € für Kosten und Absicherung plus 1 500 € für den Haushalt, also 3 900 €. Nach dem Werkzeugkauf hat sie nur 3 500 €. Wenn sie in diesem Monat nur die Rücklage nutzen kann, fehlen ihr **400 €**. Das stützt deine Empfehlung zusätzlich.\n\nAls Nächstes schlage ich **„Ein gemeinsames Projekt planen, steuern und auswerten“** vor. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+      "expectedStateVersion": 76,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a87352ab-75f5-5ce9-b0ef-02026ed970b8",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein gemeinsames Projekt planen, steuern und auswerten**\n\nDie Frage dahinter: Wie schafft ein Team, dass alle wissen, wer was bis wann macht, und dass am Ende auch bei einer Panne nicht alles kippt?\n\n**Der Fall:** Amira, Ben, Carla und Deniz wollen ein Schülercafé eröffnen. Zuerst soll es einen Probetag geben. Alle haben Lust, aber bisher steht nur: „Wir wollen ein tolles Café.“\n\n**Deine erste Idee:**\n1. Warum reicht dieses Ziel nicht, und wie würdest du es besser formulieren?\n2. Was müsste das Team festlegen, bevor es loslegt?\n\nWenn dir Projektplanung noch neu ist, erkläre ich es dir gern zuerst am Beispiel. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53829f76-2d9c-5cdd-8521-c249f57f738d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d8cb18d-7fd9-56f5-8009-8045d44f4127",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

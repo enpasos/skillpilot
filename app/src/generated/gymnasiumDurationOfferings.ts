@@ -827,6 +827,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-BB': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -837,6 +838,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-BE': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -847,6 +849,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-BW': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -856,6 +859,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-BY': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -865,6 +869,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-HB': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -873,6 +878,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     },
     'DE-HE': {
       'stages': [
+        'SekII',
         'CrossStage'
       ],
       'durationModels': []
@@ -880,6 +886,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-HH': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -889,6 +896,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-MV': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -898,6 +906,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-NI': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -907,6 +916,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-NW': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -916,6 +926,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-RP': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -926,6 +937,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-SH': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -936,6 +948,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-SL': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -945,6 +958,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-SN': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -954,6 +968,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-ST': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [
@@ -963,6 +978,7 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
     'DE-TH': {
       'stages': [
         'SekI',
+        'SekII',
         'CrossStage'
       ],
       'durationModels': [

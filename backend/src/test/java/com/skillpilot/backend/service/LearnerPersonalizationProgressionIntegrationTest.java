@@ -144,7 +144,8 @@ class LearnerPersonalizationProgressionIntegrationTest {
                         "Chemie",
                         "Biologie",
                         "Geschichte",
-                        "Deutsch");
+                        "Deutsch",
+                        "Wirtschaftswissenschaften");
         assertThat(subjectPlan.displayOptions())
                 .extracting(PersonalizationPlan.Option::landscapeLabel)
                 .containsExactly(

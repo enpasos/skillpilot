@@ -1549,10 +1549,13 @@ export function createRouteProfiles(
   const lowerMathIds = new Set(mathBlocks.flatMap(block => [block.taskId, ...block.practiceIds ?? []]))
   const lowerMathTasks = mathCourseTasks.map(task => task.goalId).filter(id => lowerMathIds.has(id))
   const lowerMathGoals = new Set(mathBlocks.flatMap(block => block.goalIds))
-  // So it does for the closing tasks of upper secondary Biology.
-  const upperBiologyTasks = (JSON.parse(inputs.readText(resolve(repositoryRoot, 'scripts/config/canonical-course-biologie.json'))) as {
-    blocks: { level: string; taskId: string }[]
-  }).blocks.filter(block => block.level !== 'I').map(block => block.taskId)
+  // So it does for the closing tasks of upper secondary Biology and of all grades in Economics.
+  const closingTasks = (subject: string, upperOnly: boolean) => (JSON.parse(inputs.readText(
+    resolve(repositoryRoot, `scripts/config/canonical-course-${subject}.json`))) as {
+    blocks: { level: string; taskId?: string }[]
+  }).blocks.filter(block => !upperOnly || block.level !== 'I').flatMap(block => block.taskId ? [block.taskId] : [])
+  const upperBiologyTasks = closingTasks('biologie', true)
+  const economicsTasks = closingTasks('wirtschaft', false)
   return routeProfileDefinitions.map(profile => {
     if (profile.profileId === 'canonical-math-sek1') return { ...profile,
       terminalAutonomyGoalIds: [...profile.terminalAutonomyGoalIds ?? [], ...lowerMathTasks],
@@ -1561,6 +1564,9 @@ export function createRouteProfiles(
     if (profile.profileId === 'canonical-biology-sek2') return { ...profile,
       terminalAutonomyGoalIds: upperBiologyTasks,
       courseTaskGoalIds: new Set(upperBiologyTasks) }
+    if (profile.profileId === 'canonical-economics-crossstage') return { ...profile,
+      terminalAutonomyGoalIds: economicsTasks,
+      courseTaskGoalIds: new Set(economicsTasks) }
     if (profile.landscapeId !== CANONICAL_GYM_PHYSICS_LANDSCAPE_ID) return profile
     const stage = profile.profileId === 'canonical-physics-sek1' ? 'SekI' : 'SekII'
     const explicitTargets = placements.explicitTargetIdsByStage.get(stage)!
@@ -1799,6 +1805,8 @@ function isCanonicalGymBiologySek2Goal(goal: LearningGoal): boolean {
 }
 
 function isCanonicalGymEconomicsGoal(goal: LearningGoal): boolean {
+  // A resting goal keeps its identity, but it stands in no course, so no route has to reach it.
+  if (goal.extendedData?.applicabilityProjection === 'excluded') return false
   if (goal.id === CANONICAL_GYM_ECONOMICS_MOTIVATION_GOAL_ID) return true
   if (goal.dimensionTags?.framework === 'canonical-gymnasium-economics') return true
   if (goal.tags?.includes('subject:economics')) return true
@@ -2249,7 +2257,8 @@ function evaluateRouteEndpointCompositionVisibility(
   const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik'
     : profile.profileId === 'canonical-physics-sek1' ? 'physik'
       : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie'
-        : profile.profileId === 'canonical-biology-sek2' ? 'biologie' : null
+        : profile.profileId === 'canonical-biology-sek2' ? 'biologie'
+          : profile.profileId === 'canonical-economics-crossstage' ? 'wirtschaft' : null
   const nationalTargets = new Map<string, Map<string, string>>()
   if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
     !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
@@ -6740,6 +6749,7 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-physik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-chemie.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-biologie.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-wirtschaft.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))

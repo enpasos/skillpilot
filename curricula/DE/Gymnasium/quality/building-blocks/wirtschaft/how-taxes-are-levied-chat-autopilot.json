@@ -1,0 +1,984 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a4cde4e4-9d12-55ad-b822-9aadec0746e4",
+ "label": "how-taxes-are-levied",
+ "title": "Wie Steuern erhoben werden",
+ "taskId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+ "contentSha256": "sha256:d2bd0db783911dcb44cc71ff686086e318bd5903d43e963aa11175525555aa42",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 107,
+   "firstGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+   "chosenBy": "backend",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+     "completed": true,
+     "turn": 109,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b3381018-f127-57f6-aeab-47029202a708",
+     "completed": true,
+     "turn": 114,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 110,
+   "conversation": 19,
+   "stoppedAtGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 111,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:358501ef8eb34eacd55147bc6a41b0493376ef19e5a7020f17e1a67fde63a15c",
+    "rubricRevision": "sha256:a711fe9415577130806da1ba111325d1eec4b5b99075ef74fe2f594542863dd8",
+    "fingerprint": "sha256:f7531d86bfc2dd25d6e092d2a8bc4eca9e1d0d66649c4cdedee8a58caf042ac6",
+    "passedAt": "2026-12-28T22:22:06.323007Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 116,
+   "taskCoverage": 1,
+   "handedInTurn": 117,
+   "evaluatedInTurn": 117,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 117,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 117,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:358501ef8eb34eacd55147bc6a41b0493376ef19e5a7020f17e1a67fde63a15c",
+    "rubricRevision": "sha256:a711fe9415577130806da1ba111325d1eec4b5b99075ef74fe2f594542863dd8",
+    "fingerprint": "sha256:f7531d86bfc2dd25d6e092d2a8bc4eca9e1d0d66649c4cdedee8a58caf042ac6",
+    "passedAt": "2026-12-28T22:22:06.323007Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+   "toTitle": "Den Bundeshaushalt auswerten",
+   "to": {
+    "block": "the-federal-budget",
+    "unitId": "335323e1-6869-5f64-adc3-adfa4f6c8014"
+   },
+   "turn": 117,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 109,
+   "goalId": "b3381018-f127-57f6-aeab-47029202a708",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 117,
+   "goalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:19:42.276Z",
+   "endedAt": "2026-12-28T22:20:25.233Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:20:25.888Z",
+   "endedAt": "2026-12-28T22:22:12.941Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04": "Direkte und indirekte Steuern vergleichen",
+  "b3381018-f127-57f6-aeab-47029202a708": "Progressive und proportionale Steuertarife vergleichen",
+  "6aef0ec5-e0a0-5712-a318-e3d52689ec7f": "Zwei Haushalte und die Steuerpläne von Modellland",
+  "ede2f63d-6aaf-5597-87ac-49f67d73d6a7": "Den Bundeshaushalt auswerten",
+  "b8971831-d710-5241-9148-c79cd87604d4": "Zwei Drogerieketten im Vergleich",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6253,
+  "learnerUsd": 0.1301,
+  "totalUsd": 0.7554
+ },
+ "startedAt": "2026-12-28T22:19:42.276Z",
+ "finishedAt": "2026-12-28T22:22:12.941Z",
+ "transcript": [
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gewinn, Eigenkapital und Kennzahlen (Jahr 4, in Mio. Euro)**\n\n| | Silberseife | Mooswinkel |\n|---|---|---|\n| Gewinn = Umsatz − alle Aufwendungen | 400 − 270 − 70 − 48 = **12** | 250 − 160 − 48 − 32 = **10** |\n| Gesamtkapital = gesamtes Vermögen | 10 + 6 + 64 + 120 = 200 | 15 + 3 + 32 + 75 = 125 |\n| Eigenkapital = Vermögen − Schulden | 200 − 160 = **40** | 125 − 75 = **50** |\n| Umsatzrendite | 12/400 = **3 %** | 10/250 = **4 %** |\n| Eigenkapitalquote | 40/200 = **20 %** | 50/125 = **40 %** |\n\n- Von 100 Euro Umsatz bleiben der Silberseife 3 Euro Gewinn.\n- 20 % des Vermögens der Silberseife sind mit Eigenkapital finanziert, die übrigen 80 % mit Schulden.\n- Formel (als Prozent formatiert): `=(B2-B3-B4-B5)/B2`\n\n**B. Branchenzuordnung**\n\n- Umsatz je Euro Gesamtkapital: X = 60/100 = 0,60 Euro, Y = 200/100 = 2,00 Euro. Die beiden Ketten liegen bei 400/200 = 2 und 250/125 = 2.\n- **Branche Y sind die Drogerieketten.** Sie verkaufen und ersetzen ihre Waren schnell, deshalb bringt jeder eingesetzte Euro viel Umsatz. Bei Messgeräten ist das Kapital über viele Monate in Entwicklung und Bau gebunden, das passt zu X.\n- Umsatzrendite: X = 6/60 = 10 %, Y = 5/200 = 2,5 %.\n- Eigenkapitalrentabilität: X = 6/50 = **12 %**, Y = 5/25 = **20 %**.\n- Der Schluss des Anlegers ist **falsch**. X behält mehr vom Umsatz, aber Y bringt je Euro der Eigentümer mehr. Das liegt daran, dass Y mehr Umsatz je Euro Kapital macht und weniger Eigenkapital einsetzt (25 % statt 50 % Quote). Die höhere Rendite bedeutet also auch mehr Risiko.\n- Die Silberseife liegt mit 3 % **über** dem typischen Wert von Y (2,5 %).\n\n**C. Diagramm für die Beschäftigten**\n\nDie Frage ist, ob die Kette Verluste besser auffangen kann. Dafür ist das Eigenkapital der Puffer, und zwar gemessen am Gesamtkapital. Ich nehme deshalb die Eigenkapitalquote. Als Form wähle ich Säulen, weil man so die vier Jahresenden direkt vergleichen kann.\n\n| Zeile | A: Jahr | B: Eigenkapital | C: Gesamtkapital | D: Eigenkapitalquote |\n|---|---|---|---|---|\n| 14 | Jahr | Eigenkapital | Gesamtkapital | Eigenkapitalquote |\n| 15 | Jahr 1 | 49 | 140 | `=B15/C15` → **35 %** |\n| 16 | Jahr 2 | 45 | 150 | **30 %** |\n| 17 | Jahr 3 | 45 | 180 | **25 %** |\n| 18 | Jahr 4 | 40 | 200 | **20 %** |\n\nDie Formel aus D15 habe ich bis D18 gezogen und als Prozent formatiert. Markiert habe ich A14:A18 und D14:D18 und dann ein Säulendiagramm eingefügt.\n\n- **Titel:** „Unser Puffer gegen Verluste ist von 35 % auf 20 % geschrumpft“\n- **Achsen:** waagerecht Jahr 1 bis 4 (jeweils Jahresende), senkrecht „Eigenkapital in % des Gesamtkapitals“, Skala 0 bis 40 % in 10er-Schritten\n- **Verlauf:** Die Quote sinkt jedes Jahr um 5 Prozentpunkte. Die Antwort an die Beschäftigten ist also: Nein, die Kette kann Verluste schlechter auffangen.\n- **Warum der Umsatz nicht passt:** Er zeigt nur, wie viel verkauft wurde, nicht was als Gewinn bleibt oder wie viel Eigenkapital vorhanden ist. Er stieg von 300 auf 400, während das Eigenkapital von 49 auf 40 sank.\n- **Achsenfehler:** Die Achse beginnt bei 250 statt bei 0. Die sichtbaren Säulen sind dann 50 und 150 hoch (Jahr 1 und 4). Jahr 4 sieht dreimal so groß aus, obwohl der Umsatz nur um ein Drittel höher ist.\n\n**D. Entscheidung für Frau Adeyemi**\n\n| | Silberseife | Mooswinkel |\n|---|---|---|\n| Eigenkapitalrentabilität | 12/40 = **30 %** | 10/50 = **20 %** |\n| Liquidität 2. Grades | (10 + 6)/80 = **20 %** | (15 + 3)/20 = **90 %** |\n\n- **Ertragslage (Ziel „viel Gewinn je Euro“):** Das spricht für die Silberseife, weil jeder Euro 30 statt 20 Cent bringt. Da sie genau den Bilanzwert zahlt, gilt diese Rendite auch für ihren Einsatz (bezogen auf das Eigenkapital am Jahresende).\n- **Finanzlage (Ziel „schlechte Jahre überstehen“):** Das spricht für Mooswinkel. Die Eigenkapitalquote ist doppelt so hoch (40 % statt 20 %), und die kurzfristigen Schulden sind zu 90 % statt nur zu 20 % gedeckt.\n- **Entscheidung: Mooswinkel.** Die Finanzlage wiegt schwerer. Bei der Silberseife kann schon das Bezahlen der kurzfristigen Schulden schwierig werden, und ihr Puffer schrumpft seit Jahren. Ihre hohe Rendite kommt auch durch das wenige Eigenkapital zustande. Mooswinkel bringt trotzdem noch ordentliche 20 %. Einschränkung: Auch 90 % decken die kurzfristigen Schulden nicht ganz.\n\n**Entnahmen der Silberseife im Jahr 4:**\nEigenkapital Ende Jahr 3 + Gewinn − Entnahmen = Eigenkapital Ende Jahr 4\n45 + 12 − Entnahmen = 40, also **Entnahmen = 17 Mio. Euro**.\nDie Eigentümer haben 5 Mio. Euro mehr entnommen, als verdient wurde. Das schwächt den Puffer zusätzlich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n**Die Prüfung „Zwei Drogerieketten im Vergleich“ ist damit aus meiner Sicht erreicht und gespeichert.** Eine sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Gewinn und Kennzahlen | 3 / 3 | Alle Werte richtig, Schulden vom Vermögen abgezogen, beide Kennzahlen gedeutet, Formel mit Zellbezügen |\n| **B** Branchenvergleich | 3 / 3 | Zuordnung mit Umsatz je Euro Kapital und Arbeitsweise begründet, Fehlschluss mit 12 % gegen 20 % widerlegt, Vergleich der Silberseife richtig |\n| **C** Diagramm | 3 / 3 | Eigenkapitalquote passt zur Frage, Diagramm vollständig nachvollziehbar, Umsatz- und Achsenfehler erklärt |\n| **D** Entscheidung | 3 / 3 | Zwei Gründe mit den Zielen verbunden und gewichtet, Entnahmen von 17 Mio. Euro richtig erschlossen |\n\n**Vergleich mit der Musterlösung**\n- **Diagrammform:** Dort steht ein Liniendiagramm. Deine Säulen ab 0 sind bei vier Jahreswerten genauso geeignet.\n- **Entscheidung:** Die Musterlösung wählt als mögliches Urteil ebenfalls Mooswinkel. Die Silberseife wäre auch vertretbar, wenn Frau Adeyemi ähnliche Ergebnisse wie in Jahr 4 erwartet und den höheren Gewinn stärker gewichtet.\n- **Liquidität:** Ob eine Kette pünktlich zahlen kann, hängt auch davon ab, wann Kunden zahlen und wann Schulden fällig werden. Aus den 20 % allein folgt also noch kein Zahlungsproblem. Du hast mit „kann schwierig werden“ passend vorsichtig formuliert.\n\nAls Nächstes folgt **„Direkte und indirekte Steuern vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Direkte und indirekte Steuern vergleichen**\n\nFrau Keller hat 2.000 € Einkommen im Monat, Herr Voss 5.000 € (jeweils vor Abzug der Steuern, Modellzahlen). Beide leben allein und kaufen das gleiche Fahrrad für 595 €. Darin stecken jeweils 95 € Umsatzsteuer.\n\n**Was meinst du: Trifft diese Steuer beide gleich stark?** Begründe kurz, gern mit einer Rechnung. Eine erste Vermutung reicht.\n\nWenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b3381018-f127-57f6-aeab-47029202a708"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, nein: Beide zahlen zwar 95 €, aber bei Frau Keller sind das 95 / 2.000 = 4,75 % des Einkommens und bei Herrn Voss nur 95 / 5.000 = 1,9 %. Sie trifft die Umsatzsteuer also stärker.",
+   "coach": [
+    "Genau, und dein Vergleich ist der entscheidende: In Euro zahlen beide gleich viel, **gemessen am Einkommen** trifft die Steuer Frau Keller stärker.\n\nDazu zwei Begriffe:\n- **Indirekte Steuer:** Wer sie dem Staat schuldet, soll sie nicht selbst tragen. Beim Fahrrad überweist das Geschäft die Umsatzsteuer, bezahlen sollen sie aber die Kunden über den Preis.\n- **Direkte Steuer:** Wer sie schuldet, soll sie auch selbst tragen, zum Beispiel bei der Einkommensteuer.\n\nDer Umsatzsteuersatz bezieht sich auf den Preis **ohne** Steuer. Bei 19 % ist der Preis mit Steuer also das 1,19-Fache davon.\n\nJetzt ein neuer Fall. Frau Lindner und Herr Santos leben jeweils allein. Die Beträge sind Modelldaten für einen Monat, die Käufe sind mit Umsatzsteuer angegeben.\n\n| in Euro | Frau Lindner | Herr Santos |\n|---|---|---|\n| Einkommen vor Steuern | 1.700 | 4.300 |\n| Einkommensteuer | 120 | 800 |\n| Miete, ohne Umsatzsteuer | 795 | 900 |\n| Lebensmittel, Satz 7 % | 428 | 749 |\n| andere Käufe, Satz 19 % | 357 | 1.309 |\n| Ersparnis | 0 | 542 |\n\n**a)** Entscheide für jede Steuer, ob sie direkt oder indirekt ist, und begründe es.\n- Energiesteuer auf Benzin: Ein Kraftstoffhändler schuldet sie dem Staat und rechnet sie in den Preis ein.\n- Einkommensteuer auf den Gewinn einer Fotografin: Sie überweist sie selbst.\n- Lohnsteuer von Frau Lindner: Ihr Betrieb zieht sie vom Lohn ab und überweist sie.\n\n**b)** Berechne für beide die Umsatzsteuer in Euro und ihren Anteil am Einkommen.\n\n**c)** Jemand sagt: „Indirekte Steuern belasten immer den Haushalt mit dem kleineren Einkommen stärker.“ Finde den Denkfehler. Erkläre mit der Tabelle, warum es hier anders ist.\n\n**d)** Jetzt rückwärts: Der Anteil von Herrn Santos soll unter den von Frau Lindner sinken. Sein Einkommen und seine Lebensmittel bleiben gleich. Finde eine Änderung in seiner Tabelle, die das bewirkt, und prüfe sie mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Energiesteuer:** indirekt. Der Händler schuldet sie, soll sie aber nicht selbst tragen, sondern über den Preis an die Tankenden weitergeben.\n- **Einkommensteuer der Fotografin:** direkt. Sie schuldet die Steuer und soll sie auch selbst tragen.\n- **Lohnsteuer:** direkt. Der Betrieb überweist sie zwar, zieht sie aber von Frau Lindners Lohn ab. Sie trägt sie also selbst, und es ist ihre Steuer auf ihr Einkommen. Der Betrieb ist nur die Zahlstelle.\n\n**b)** Die Steuer steckt im Preis, also rechne ich bei 7 % mit Preis · 7/107 und bei 19 % mit Preis · 19/119.\n\n| | Frau Lindner | Herr Santos |\n|---|---|---|\n| Lebensmittel (7 %) | 428 · 7/107 = 28 € | 749 · 7/107 = 49 € |\n| andere Käufe (19 %) | 357 · 19/119 = 57 € | 1.309 · 19/119 = 209 € |\n| Umsatzsteuer gesamt | 85 € | 258 € |\n| Anteil am Einkommen | 85 / 1.700 = 5,0 % | 258 / 4.300 = 6,0 % |\n\n**c)** Der Fehler ist das „immer“. Ob jemand stärker belastet wird, hängt davon ab, wie viel vom Einkommen für welche Käufe ausgegeben wird.\n\nFrau Lindner gibt viel für Miete aus (795 von 1.700 €, etwa 47 %), und darauf liegt keine Umsatzsteuer. Herr Santos gibt einen größeren Teil seines Einkommens für Käufe mit 19 % aus (1.309 / 4.300 ≈ 30 %, bei ihr 357 / 1.700 = 21 %). Das gilt, obwohl er auch 542 € spart. Deshalb ist sein Anteil hier höher.\n\n**d)** Sein Anteil muss unter 5 % liegen, also unter 0,05 · 4.300 = 215 €. Er kauft für nur 952 € statt 1.309 € andere Dinge und spart die 357 € zusätzlich (Ersparnis dann 899 €).\n\n- Steuer auf andere Käufe: 952 · 19/119 = 152 €\n- zusammen mit den Lebensmitteln: 49 + 152 = 201 €\n- Anteil: 201 / 4.300 ≈ 4,7 %, also weniger als 5,0 %\n- Probe: 800 + 900 + 749 + 952 + 899 = 4.300 €",
+   "coach": [
+    "Das ist alles richtig. **„Direkte und indirekte Steuern vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a)** Du unterscheidest sauber danach, wer die Steuer schuldet und wer sie tragen soll. Bei der Lohnsteuer hast du erkannt, dass der Betrieb nur die Zahlstelle ist.\n- **b)** Du hast die Steuer korrekt aus den Preisen mit Steuer herausgerechnet, getrennt nach 7 % und 19 %.\n- **c)** Du erklärst den Unterschied mit den Einkäufen: Frau Lindners hohe Miete ist umsatzsteuerfrei, und Herr Santos gibt trotz Sparens anteilig mehr für Käufe mit 19 % aus.\n- **d)** Deine Änderung funktioniert (4,7 % statt 5,0 %), und die Probe zeigt, dass das Budget aufgeht.\n\nEine Ergänzung zu d): Der Vergleich gilt nur für diesen Monat. Gibt Herr Santos das Ersparte später aus, fällt dann Umsatzsteuer an.\n\nJetzt ist zuerst **1 Lernkarte** aus dieser Einheit fällig, danach geht es mit „Progressive und proportionale Steuertarife vergleichen“ weiter. Ist es für dich okay, weiterzumachen, oder möchtest du noch bei Fragen zu den Steuern bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Erfolg bei den direkten und indirekten Steuern ist gespeichert. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Halbjahr ist **1 Lernkarte** fällig. Übe sie bitte zuerst in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ede2f63d-6aaf-5597-87ac-49f67d73d6a7"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "b3381018-f127-57f6-aeab-47029202a708",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Progressive und proportionale Steuertarife vergleichen\n\nFrau Keller zahlt auf 2.000 € Monatseinkommen 200 € Einkommensteuer, Herr Voss auf 5.000 € schon 1.000 €. Er verdient also zweieinhalbmal so viel, zahlt aber fünfmal so viel Steuer.\n\nIn unserem Modellland gilt pro Monat:\n\n| Teil des Einkommens | Steuersatz |\n|---|---|\n| bis 1.000 € | 0 % |\n| über 1.000 bis 3.000 € | 20 % |\n| über 3.000 € | 30 % |\n\n**Was meinst du: Woran liegt das?** Rechne dazu gern einmal nach, wie die 1.000 € von Herrn Voss zustande kommen.\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag „erklär mir das“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ede2f63d-6aaf-5597-87ac-49f67d73d6a7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es liegt daran, dass die ersten 1.000 € steuerfrei sind und höhere Teile stärker besteuert werden: Bei Herrn Voss sind es 0 € + 20 % von 2.000 € (400 €) + 30 % von 2.000 € (600 €) = 1.000 €, also 20 % seines Einkommens, bei Frau Keller nur 200 € von 2.000 € = 10 %.",
+   "coach": [
+    "Das stimmt, sowohl deine Erklärung als auch die Rechnung. Jeder Satz gilt nur für seinen Teil des Einkommens. Deshalb zahlt Herr Voss insgesamt 20 %, obwohl sein höchster Satz 30 % ist, und Frau Keller nur 10 %.\n\nDafür gibt es drei Begriffe:\n- **Durchschnittssteuersatz:** gesamte Steuer geteilt durch gesamtes Einkommen. Das hast du gerade berechnet.\n- **Grenzsteuersatz:** der Anteil, der von einem zusätzlich verdienten Euro als Steuer abgeht.\n- **Progressiv / proportional:** Beim progressiven Tarif steigt der Durchschnittssteuersatz mit dem Einkommen, beim proportionalen ist er für alle gleich.\n\nJetzt wendest du das selbst an.\n\n### Lohnt sich die Gehaltserhöhung?\n\nIn einem anderen Modellland gilt für die Einkommensteuer im Jahr:\n\n| Teil des Einkommens | Steuersatz |\n|---|---|\n| bis 10.000 € | 0 % |\n| über 10.000 bis 30.000 € | 15 % |\n| über 30.000 € | 35 % |\n\nFrau Ahrens verdient 25.000 € im Jahr, Herr Thoma 50.000 €.\n\n**a)** Berechne für beide die Steuer und den Durchschnittssteuersatz. Gib auch den Grenzsteuersatz an.\n\n**b)** Zum Vergleich steht ein proportionaler Tarif mit 15 % auf jeden Euro. Berechne für beide die Steuer. Erkläre, wer dabei mehr zahlt als bisher und wer weniger.\n\n**c)** Frau Brückner verdient 30.000 €. Ihr werden 1.000 € mehr angeboten. Sie sagt: „Dann zahle ich 35 % von 31.000 €, also 10.850 € Steuer. Ich lehne ab.“ Finde den Denkfehler und berechne, wie viel ihr von den 1.000 € wirklich bleibt.\n\n**d)** Jetzt rückwärts: Von zwei weiteren Tarifen kennst du nur Steuerbeträge.\n\n| Einkommen | Steuer nach Tarif X | Steuer nach Tarif Y |\n|---|---|---|\n| 20.000 € | 3.600 € | 2.000 € |\n| 40.000 € | 7.200 € | 6.000 € |\n| 60.000 € | 10.800 € | 12.000 € |\n\nErschließe, welcher Tarif auf diese drei Einkommen proportional wirkt und welcher progressiv. Bestimme für Tarif Y den Grenzsteuersatz zwischen 40.000 € und 60.000 €. Nimm an, dass er dort überall gleich ist.\n\nDu kannst alles auf einmal oder Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Frau Ahrens (25.000 €): Die ersten 10.000 € sind frei, auf die restlichen 15.000 € zahlt sie 15 % = **2.250 €**. Der Durchschnittssteuersatz ist 2.250 / 25.000 = **9 %**, der Grenzsteuersatz **15 %**.\n- Herr Thoma (50.000 €): 0 € + 15 % von 20.000 € (3.000 €) + 35 % von 20.000 € (7.000 €) = **10.000 €**. Der Durchschnittssteuersatz ist 10.000 / 50.000 = **20 %**, der Grenzsteuersatz **35 %**.\n\n**b)** Bei 15 % auf alles zahlt Frau Ahrens 3.750 €, also 1.500 € mehr als bisher. Herr Thoma zahlt 7.500 €, also 2.500 € weniger.\nFrau Ahrens verliert den Freibetrag, denn jetzt werden auch ihre ersten 10.000 € besteuert. Herr Thoma verliert ihn auch (+1.500 €), spart aber auf die 20.000 € über 30.000 € jeweils 20 Prozentpunkte (−4.000 €). Unterm Strich sind das −2.500 €.\n\n**c)** Der Denkfehler: Die 35 % gelten nur für den Teil über 30.000 €, nicht für das ganze Einkommen.\n- Steuer bei 30.000 €: 15 % von 20.000 € = 3.000 €\n- Steuer bei 31.000 €: 3.000 € + 35 % von 1.000 € = 3.350 €\n\nVon den 1.000 € bleiben ihr also **650 €**. Sie sollte annehmen, jedenfalls wenn man nur auf das Geld schaut und sie dafür nicht viel mehr arbeiten muss.\n\n**d)**\n- Tarif X: 3.600/20.000 = 18 %, 7.200/40.000 = 18 %, 10.800/60.000 = 18 %. Der Durchschnittssatz bleibt gleich, also wirkt X auf diese Einkommen **proportional**.\n- Tarif Y: 2.000/20.000 = 10 %, 6.000/40.000 = 15 %, 12.000/60.000 = 20 %. Der Durchschnittssatz steigt, also ist Y **progressiv**.\n- Grenzsteuersatz von Y zwischen 40.000 € und 60.000 €: (12.000 − 6.000) / (60.000 − 40.000) = 6.000 / 20.000 = **30 %**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** „Progressive und proportionale Steuertarife vergleichen“ ist damit gemeistert und gespeichert.\n\n- **a und c:** Du hast die Steuer stufenweise berechnet, Durchschnitts- und Grenzsteuersatz sauber unterschieden und den Denkfehler von Frau Brückner aufgedeckt.\n- **b:** Besonders stark ist deine Zerlegung bei Herrn Thoma: +1.500 € durch den wegfallenden Freibetrag und −4.000 € durch den niedrigeren oberen Satz. So sieht man, *warum* er weniger zahlt.\n- **d:** Du hast proportional und progressiv allein aus den Eurobeträgen erschlossen und auch den Grenzsteuersatz richtig bestimmt.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Halbjahr fällig, danach wählen wir das nächste Thema. **Sollen wir so weitermachen, oder hast du noch Fragen zu den Steuertarifen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b3381018-f127-57f6-aeab-47029202a708",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b3381018-f127-57f6-aeab-47029202a708",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6aef0ec5-e0a0-5712-a318-e3d52689ec7f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Halbjahr ist **1 Lernkarte** fällig. Übe sie bitte in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt und die nächste Prüfung ist gestartet. Hier ist die vollständige Aufgabe.\n\nDein aktives Lernziel: Zwei Haushalte und die Steuerpläne von Modellland\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen einmal ab. Rückmeldung bekommst du erst danach.\n\n---\n\nAlle Angaben sind erfundene Modelldaten für ein Jahr.\n\n**Einkommensteuer in Modellland**\n\n| Teil des Einkommens | Steuersatz |\n|---|---|\n| bis 12.000 Euro | 0 % |\n| über 12.000 bis 40.000 Euro | 25 % |\n| über 40.000 Euro | 40 % |\n\n**Umsatzsteuer in Modellland**\n\nFür Lebensmittel gilt der ermäßigte Satz von 5 %, für andere Käufe der reguläre Satz von 20 %. Beide Sätze beziehen sich auf den Preis ohne Steuer. Die Geschäfte schlagen die ganze Umsatzsteuer auf den Preis.\n\n**Zwei Haushalte**\n\nIn jedem Haushalt lebt eine Person. Einkommen meint immer das Einkommen vor Abzug der Steuern. Die Käufe sind mit Umsatzsteuer angegeben.\n\n| in Euro | Haushalt Falk | Haushalt Reuter |\n|---|---|---|\n| Einkommen | 24.000 | 60.000 |\n| Lebensmittel | 6.300 | 8.400 |\n| andere Käufe | 9.000 | 19.200 |\n\nMit dem übrigen Geld bezahlen beide die Einkommensteuer und die Miete, auf die keine Umsatzsteuer anfällt. Beide sparen außerdem einen Teil, Haushalt Falk weniger als Haushalt Reuter. Bleiben Einkommen und Miete gleich, können beide die höheren Steuern in den folgenden Vergleichen bezahlen, indem sie entsprechend weniger sparen.\n\n**Zwei mögliche Reformen**\n\nDie Regierung lässt zwei Reformen durchrechnen. Jede Reform erhöht genau einen der vier Sätze 25 %, 40 %, 5 % oder 20 % und ändert sonst nichts an den Steuern. Für die Berechnung bleiben Einkommen, gekaufte Mengen und Preise ohne Steuer gleich. Die Tabelle zeigt, wie viel Euro jeder Haushalt im Jahr zusätzlich an Steuern trägt.\n\n| | Haushalt Falk | Haushalt Reuter |\n|---|---|---|\n| Reform X | 150 | 320 |\n| Reform Y | 0 | 600 |\n\n### Aufgaben\n\n**A.** Bestimme für beide Haushalte den Durchschnittssteuersatz und den Grenzsteuersatz der Einkommensteuer. Haushalt Falk könnte im Jahr 20.000 Euro mehr verdienen und meint: „Mein jetziger Grenzsteuersatz gilt für die ganze Erhöhung.“ Beurteile diese Aussage mit dem Tarif. Berechne dann, wie viel von den 20.000 Euro nach der Einkommensteuer übrig bleibt.\n\n**B.** Eine Abgeordnete sagt: „Für Lebensmittel gilt nur der ermäßigte Satz. Deshalb ist der Anteil der Umsatzsteuer am Einkommen bei Haushalt Falk nicht größer als bei Haushalt Reuter.“ Berechne für beide Haushalte die Umsatzsteuer in Euro und ihren Anteil am Einkommen. Beurteile damit die Behauptung. Erkläre mit den Lebensmitteln und den anderen Käufen, wie die unterschiedlichen Anteile zustande kommen. Vergleiche den ermäßigten Satz mit einem Satz von 20 % auf Lebensmittel. Mengen und Preise ohne Steuer bleiben gleich. Wie viel Umsatzsteuer spart jeder Haushalt durch den ermäßigten Satz, in Euro und als Anteil am Einkommen?\n\n**C.** Schließe von der Wirkung auf die Maßnahme: Welchen der vier Sätze erhöht Reform X, und welchen erhöht Reform Y? Begründe X mit den Zahlen beider Haushalte und Y mit Falks Mehrbelastung. Gib für jede Reform an, ob sie eine direkte oder eine indirekte Steuer ändert, und begründe das damit, wer die Steuer schuldet und wer sie tragen soll. Berechne für jede Reform den neuen Satz und zeige deinen Rechenweg.\n\n**D.** Ein Minister schlägt einen neuen Einkommensteuertarif vor: „Die ersten 12.000 Euro bleiben steuerfrei. Auf jeden Euro darüber zahlen alle 30 %. Es gibt also nur noch einen Satz. Damit ist der Tarif proportional, und alle zahlen den gleichen Anteil ihres Einkommens.“ Berechne für beide Haushalte den Durchschnittssteuersatz nach dem Vorschlag. Beurteile die Behauptung des Ministers und erkläre die Wirkung des Freibetrags auf die beiden Haushalte. Nenne zum Schluss die Änderung, mit der der Vorschlag wirklich proportional würde, und gib an, welchen Durchschnittssteuersatz jeder Haushalt dann hätte, wenn es bei 30 % bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6aef0ec5-e0a0-5712-a318-e3d52689ec7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6aef0ec5-e0a0-5712-a318-e3d52689ec7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ede2f63d-6aaf-5597-87ac-49f67d73d6a7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Durchschnitts- und Grenzsteuersatz**\n\n- **Falk (24.000 €):** 25 % von 12.000 € = 3.000 €. Der Durchschnittssteuersatz ist 3.000 / 24.000 = **12,5 %**, der Grenzsteuersatz **25 %**.\n- **Reuter (60.000 €):** 25 % von 28.000 € (7.000 €) + 40 % von 20.000 € (8.000 €) = 15.000 €. Der Durchschnittssteuersatz ist **25 %**, der Grenzsteuersatz **40 %**.\n\nDie Aussage von Falk ist **falsch**. Die 25 % gelten nur bis 40.000 €, also für 16.000 € der Erhöhung. Für die restlichen 4.000 € gelten 40 %.\nZusätzliche Steuer: 4.000 € + 1.600 € = 5.600 €. Von den 20.000 € bleiben **14.400 €**.\nProbe: Die Steuer auf 44.000 € ist 7.000 € + 1.600 € = 8.600 €, das sind 5.600 € mehr als 3.000 €.\n\n**B. Umsatzsteuer**\n\nDie Käufe enthalten die Steuer schon, deshalb teile ich durch 1,05 bzw. 1,20.\n\n| | Falk | Reuter |\n|---|---|---|\n| Lebensmittel netto / USt | 6.000 € / 300 € | 8.000 € / 400 € |\n| Andere Käufe netto / USt | 7.500 € / 1.500 € | 16.000 € / 3.200 € |\n| USt gesamt | **1.800 €** | **3.600 €** |\n| Anteil am Einkommen | **7,5 %** | **6 %** |\n\nDie Behauptung ist **falsch**: Falk zahlt zwar weniger Euro, aber einen größeren Anteil seines Einkommens.\n\nDas liegt daran, dass Falk von seinem Einkommen mehr für Käufe ausgibt:\n- Lebensmittel: 26,25 % gegenüber 14 % bei Reuter. Die USt darauf ist 1,25 % gegenüber rund 0,67 % des Einkommens.\n- Andere Käufe: 37,5 % gegenüber 32 %. Die USt darauf ist 6,25 % gegenüber rund 5,33 %.\n\nMit 20 % auf Lebensmittel wären es bei Falk 1.200 € und bei Reuter 1.600 € Steuer darauf. Durch den ermäßigten Satz spart also:\n- Falk **900 €**, das sind **3,75 %** des Einkommens.\n- Reuter **1.200 €**, das sind **2 %** des Einkommens.\n\nReuter spart mehr Euro, Falk wird im Verhältnis zum Einkommen stärker entlastet.\n\n**C. Die Reformen**\n\nEin Prozentpunkt mehr bringt jeweils:\n\n| Satz | Falk | Reuter |\n|---|---|---|\n| 25 % | 120 € | 280 € |\n| 40 % | 0 € | 200 € |\n| 5 % | 60 € | 80 € |\n| 20 % | 75 € | 160 € |\n\n- **Reform X erhöht den Satz von 20 %:** 150 / 75 = 2 und 320 / 160 = 2. Beide Haushalte passen also zu 2 Prozentpunkten, der neue Satz ist **22 %**. Bei den anderen Sätzen ergeben sich für Falk und Reuter verschiedene Erhöhungen (25 %: 1,25 und ca. 1,14; 5 %: 2,5 und 4; 40 %: Falk wäre gar nicht betroffen).\n- X ändert eine **indirekte Steuer**: Die Geschäfte schulden die Umsatzsteuer dem Staat, schlagen sie aber auf den Preis, sodass die Käufer sie tragen sollen.\n- **Reform Y erhöht den Satz von 40 %:** Falk zahlt nichts zusätzlich. Das geht nur bei diesem Satz, weil er nicht über 40.000 € verdient, von den anderen drei Sätzen aber betroffen ist. 600 € / 20.000 € = 3 Prozentpunkte, der neue Satz ist **43 %**.\n- Y ändert eine **direkte Steuer**: Wer das Einkommen bezieht, schuldet die Einkommensteuer und soll sie auch selbst tragen.\n\n**D. Vorschlag des Ministers**\n\n- Falk: 30 % von 12.000 € = 3.600 €, Durchschnittssteuersatz **15 %**.\n- Reuter: 30 % von 48.000 € = 14.400 €, Durchschnittssteuersatz **24 %**.\n\nDie Behauptung ist **falsch**. Es gibt zwar nur einen positiven Satz, aber der Durchschnittssteuersatz steigt mit dem Einkommen. Der Tarif ist also **progressiv**.\nDer Grund ist der Freibetrag: Bei Falk ist die Hälfte des Einkommens steuerfrei, bei Reuter nur ein Fünftel. Deshalb wird bei Falk ein kleinerer Teil des Einkommens mit 30 % besteuert.\n\nWirklich proportional wäre der Tarif, wenn man **den Freibetrag abschafft** und 30 % ab dem ersten Euro verlangt. Dann hätten beide **30 %** Durchschnittssteuersatz (Falk 7.200 €, Reuter 18.000 €).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n„Zwei Haushalte und die Steuerpläne von Modellland“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Einkommensteuer | 3 / 3 | Alle vier Steuersätze stimmen. Du hast die Erhöhung in 16.000 € zu 25 % und 4.000 € zu 40 % aufgeteilt, so bleiben 14.400 €. |\n| **B** Umsatzsteuer | 3 / 3 | Du hast die Steuer richtig aus den Bruttobeträgen herausgerechnet, die Behauptung mit 7,5 % gegenüber 6 % widerlegt und die Ersparnis in Euro und Prozent angegeben. |\n| **C** Reformen | 3 / 3 | X ist der reguläre Umsatzsteuersatz (neu 22 %), Y der höchste Einkommensteuersatz (neu 43 %). Beide Zuordnungen und die Einordnung als indirekte bzw. direkte Steuer sind gut begründet. |\n| **D** Ministervorschlag | 3 / 3 | 15 % gegenüber 24 % zeigt, dass der Tarif progressiv ist. Du hast den Freibetrag als Grund erklärt und die richtige Änderung genannt. |\n\n**Vergleich mit der Musterlösung**\n- **C:** Die Musterlösung teilt die Mehrbelastung durch den jeweils besteuerten Betrag, zum Beispiel 150 € / 7.500 € = 2 %. Dein Weg über den Wert eines Prozentpunkts ist gleichwertig und sehr übersichtlich, weil er alle vier Sätze auf einmal prüft.\n- **D:** Die Musterlösung benennt den Fehler des Ministers noch etwas genauer: Gleich ist für beide nur der *Grenz*steuersatz von 30 %. Er verwechselt ihn mit dem *Durchschnitts*steuersatz. Das ist eine nützliche Formulierung für künftige Prüfungen, hat dich aber keinen Punkt gekostet.\n\nAls Nächstes käme **„Den Bundeshaushalt auswerten“**. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+      "expectedStateVersion": 57,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6aef0ec5-e0a0-5712-a318-e3d52689ec7f",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 16.9
+   }
+  }
+ ]
+}

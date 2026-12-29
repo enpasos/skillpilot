@@ -1,0 +1,986 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "bbd9b1ec-82bf-5dfd-9779-25cd5a0fb99f",
+ "label": "young-people-in-court",
+ "title": "Jugendliche vor Gericht",
+ "taskId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+ "contentSha256": "sha256:e780e5018991c565ee0b5a4e6e17035e6d64d8d660d388700da9c90300faf3e9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "sharing-the-cost-of-risk",
+   "how-the-government-raises-money",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/autopilot/walk-autopilot-transcript-159.json",
+   "finalSha256": "sha256:0fd902afc5d07e29fa0fc12923ad8460f13607b92359a2fb3dcdc236fba9a18f",
+   "sha256": "sha256:27ac18b032b9086569352834d7ff57a7a887c43961b3ec00b30564886fedb0e0",
+   "bytes": 601313,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 139,
+   "firstGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+   "chosenBy": "backend",
+   "startedInTurn": 138
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+     "completed": true,
+     "turn": 141,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+     "completed": true,
+     "turn": 146,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 142,
+   "conversation": 31,
+   "stoppedAtGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 143,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9ec3284bb3e47bab87e2719e0033de9e02a03522e93290e89c3746b53fc68a7d",
+    "rubricRevision": "sha256:ccd4dd1ce95c05c723a4e0543d818ee131dce1dec6e9e8956a74321464709a27",
+    "fingerprint": "sha256:3a2d980e63a52a4f1b4263ca47937ebecb4d35ea7c213dd109bdf79f421a0ce4",
+    "passedAt": "2026-12-28T21:52:12.491724Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 148,
+   "taskCoverage": 1,
+   "handedInTurn": 149,
+   "evaluatedInTurn": 149,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 149,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 149,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9ec3284bb3e47bab87e2719e0033de9e02a03522e93290e89c3746b53fc68a7d",
+    "rubricRevision": "sha256:ccd4dd1ce95c05c723a4e0543d818ee131dce1dec6e9e8956a74321464709a27",
+    "fingerprint": "sha256:3a2d980e63a52a4f1b4263ca47937ebecb4d35ea7c213dd109bdf79f421a0ce4",
+    "passedAt": "2026-12-28T21:52:12.491724Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "toTitle": "Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen",
+   "to": {
+    "block": "a-project-of-your-own",
+    "unitId": "805624ac-637f-5ba3-88db-3c0736590ef9"
+   },
+   "turn": 149,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 138,
+   "goalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 148,
+   "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 149,
+   "goalId": "596c02e3-6263-5084-8593-c5f51808326b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:49:36.714Z",
+   "endedAt": "2026-12-28T21:50:19.557Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:50:20.149Z",
+   "endedAt": "2026-12-28T21:52:19.547Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b44892ea-32dc-5a91-8bba-2f422af7c6e7": "Tatbestandsmerkmale bei Jugendstraftaten prüfen",
+  "d9a3db94-2629-53d0-80c6-801adc0f6641": "Rechtsfolgen von Jugendstraftaten beurteilen",
+  "1b1fafaf-5585-5ace-9985-74763e555b24": "Grüne Farbe an der Fahrradwerkstatt",
+  "596c02e3-6263-5084-8593-c5f51808326b": "Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen",
+  "43d5f001-9b31-5f8e-9b63-b7c19357f665": "Wer darf wie lange tanzen?",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.6308,
+  "learnerUsd": 0.1387,
+  "totalUsd": 0.7695
+ },
+ "startedAt": "2026-12-28T21:49:36.714Z",
+ "finishedAt": "2026-12-28T21:52:19.547Z",
+ "transcript": [
+  {
+   "index": 138,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Selins Einlass**\n\nEs gilt § 5 Absatz 1 JuSchG. Dort steht, die Anwesenheit „darf … nicht gestattet werden“. Verpflichtet ist also, wer den Zutritt erlaubt, hier Frau Wendt als Veranstalterin. Selin selbst wird dadurch nichts verboten.\n\nSelin ist 15, also unter 16. Sie darf nur mit einer personensorgeberechtigten oder erziehungsbeauftragten Person dabei sein. Marek ist zwar erwachsen, aber nicht personensorgeberechtigt, denn das sind nur die Eltern. Er ist auch nicht erziehungsbeauftragt, weil er nichts mit ihnen vereinbart hat. Frau Wendt durfte Selin also **nicht** hineinlassen.\n\n- **Frau Wendt** kann ein Bußgeld bekommen (§ 28 Absatz 1). Sie ist Veranstalterin und hat den Ausweis gesehen. Dass „erwachsen“ nicht reicht, hätte sie wissen müssen, also handelte sie mindestens fahrlässig.\n- **Selin** kann nach dem Auszug kein Bußgeld bekommen, weil § 28 nur Veranstalter und Gewerbetreibende nennt.\n\n**B. Theo**\n\n*Langes Bleiben:* Theo ist 17 und allein, er darf längstens bis 24 Uhr bleiben. Auch hier heißt es „gestattet werden“, und § 28 trifft, „wer als Veranstalter … gestattet“. Frau Wendt kennt sein Alter und lässt ihn weitertanzen, sie handelt also vorsätzlich und kann ein Bußgeld bekommen. Theo kann dafür nach dem Auszug keines bekommen. Ihre Aussage ist **falsch**: Ein Aufdruck auf der Karte ändert nicht, wen das Gesetz verpflichtet.\n\n*Aufkleber:* In der Stadtordnung steht „**Wer** … Aufkleber anbringt“. Das gilt für jede Person, auch für Theo. Er ist 17 und reif genug, deshalb kann er nach § 12 OWiG ein Bußgeld bekommen. Seine Aussage ist also auch **falsch**, denn minderjährig heißt nicht automatisch ohne Bußgeld.\n\n*Mit 13 Jahren* bekäme er kein Bußgeld, weil er unter 14 wäre. Verboten wäre das Kleben trotzdem.\n\n**C. Verbot und Nachtbus**\n\nDas Verbot („Niemand unter 18 Jahren darf dort noch hinein“) soll alle unter 18 vor Verletzungen schützen, und zwar bei der Veranstaltung (Gedränge, Betrunkene) und auf dem nächtlichen Heimweg.\n\n| | Veranstaltung + Heimweg | gesamt |\n|---|---|---|\n| ohne Regel | 12 + 18 | 30 |\n| Verbot | 2 + 2 | 4 |\n| Nachtbus | 12 + 2 | 14 |\n\nDer Nachtbus ist zwar milder, aber mit 14 statt 4 Verletzten nicht gleich wirksam. Er allein rechtfertigt den Schluss der Abgeordneten **nicht**.\n\nEr hilft nicht **bei der Veranstaltung selbst**: Dort bleiben es 12 Verletzte.\n\n*Zusätzliche Maßnahme:* An Abenden mit Jugendlichen wird kein Alkohol ausgeschenkt, Betrunkene werden nicht eingelassen, und die Besucherzahl wird gegen Gedränge begrenzt, mit Ordnern zur Kontrolle. Das ist milder als das Verbot, weil Jugendliche weiter hingehen dürfen.\n\n*Höchstzahl:* 4 − 1 = **höchstens 3** Verletzte bei der Veranstaltung. Probe: 3 + 1 = 4, genauso viele wie beim Verbot. Ob meine Maßnahme das schafft (von 12 auf 3), zeigt die Tabelle aber nicht.\n\n**D. Entscheidung**\n\nIch würde das Verbot **noch nicht einführen**, sondern zuerst Nachtbus und meine Maßnahme ein Jahr lang erproben.\n\n- **Gerechtigkeit:** Das Verbot schließt alle unter 18 aus, auch die, denen nichts passiert und die niemanden gefährden. Ohne Regel gingen 600 Jugendliche hin, verletzt wurden 30, das sind 30 : 600 = 5 %. Die übrigen 95 % würden mit ausgeschlossen.\n- **Wandel:** Fast alle Jugendtreffs sind geschlossen, und viele verabreden sich online zu Feiern ohne Aufsicht. Ein Verbot nähme einen weiteren beaufsichtigten Ort weg. In der Verbotsstadt gingen außerdem einige heimlich trotzdem hin.\n\n**Starker Gegengrund:** Der Schutz der Gesundheit. Mit Verbot gab es nur 4 Verletzte, mit Nachtbus 14, also 10 mehr.\n\n**Abwägung:** Das wiegt schwer, aber die Lücke liegt bei der Veranstaltung, und dort kann man gezielt ansetzen. Auch der digitale Ausweis hilft, Alter und Uhrzeitgrenzen am Eingang schnell zu kontrollieren. Deshalb ist es für mich angemessen, erst das mildere Paket zu testen, bevor man alle ausschließt.\n\n**Tatsache, die mein Urteil ändern könnte:** Wenn sich im Probejahr zeigt, dass trotz der Maßnahme deutlich mehr als 3 Jugendliche bei den Veranstaltungen verletzt werden, wäre ich eher für das Verbot.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung hast du „Wer darf wie lange tanzen?“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Selins Einlass** | 3/3 | Du hast am Wortlaut gezeigt, dass die Regel Frau Wendt verpflichtet, Alter und Begleitung sauber geprüft und die Bußgeldfolgen für beide richtig getrennt. |\n| **B. Theo** | 3/3 | Du hast beide Aussagen zurückgewiesen, „gestattet“ und „Wer“ gut unterschieden und den Fall mit 13 Jahren richtig gelöst. |\n| **C. Verbot und Nachtbus** | 3/3 | Schutzzweck, Vergleich 14 gegen 4, die Lücke bei der Veranstaltung, eine passende mildere Maßnahme und die Höchstzahl 3 stimmen alle. |\n| **D. Entscheidung** | 3/3 | Du hast klar entschieden, Gerechtigkeit und Wandel am Material belegt, den Schutz abgewogen und eine prüfbare Tatsache genannt. |\n\n**Vergleich mit der Musterlösung**\n- Sie kommt wie du zu „kein Verbot“, betont aber auch, dass das Gegenteil gut begründet werden kann.\n- Als Gegengewicht zum Schutz nennt sie, dass die Tabelle **Verletzte auf privaten Feiern nicht erfasst**. Das Verbot könnte die Gefahr also nur verlagern. Das hätte deine Abwägung noch stärker gemacht.\n- Dein Hinweis auf den digitalen Ausweis ist zweischneidig: Er erleichtert auch die Kontrolle eines Verbots und könnte deshalb ebenso *dafür* sprechen.\n\nAls Nächstes käme **„Tatbestandsmerkmale bei Jugendstraftaten prüfen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 20.2
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tatbestandsmerkmale bei Jugendstraftaten prüfen\n\nFalls du daran schon gearbeitet hast: Frühere Gespräche sehe ich nicht, sag mir dann kurz, was du schon gelöst hast. Sonst steigen wir mit einem Fall ein.\n\n**Der Fall:** Tessa (16) streitet im Jugendclub mit Emil. Sie hat gerade sein Handy in der Hand. Sekunden später liegt es mit gesplittertem Display auf dem Boden. Tessa sagt: „Es ist mir heruntergefallen.“\n\n**§ 303 Absatz 1 StGB (Sachbeschädigung):**\n> „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n\n**Deine erste Idee:** Reicht das kaputte Display, um zu sagen, dass Tessa den Tatbestand einer Straftat erfüllt hat? Was müsste das Gericht noch wissen?\n\nDu darfst einfach vermuten. Wenn dir das Prüfen von Tatbestandsmerkmalen noch neu ist, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9a3db94-2629-53d0-80c6-801adc0f6641"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das kaputte Display allein reicht noch nicht. Die Sache ist zwar fremd (Emils Handy) und beschädigt, aber das Gericht müsste noch wissen, ob Tessa es mit Absicht hat fallen lassen oder ob es wirklich ein Versehen war, denn ich glaube, bei Sachbeschädigung braucht man Vorsatz.",
+   "coach": [
+    "Deine Vermutung stimmt: Der Schaden allein reicht nicht, denn es braucht auch **Vorsatz**, obwohl das Wort nicht in § 303 steht.\n\nEine Ergänzung: Vorsatz ist mehr als Absicht. Es genügt, wenn jemand den Schaden **bewusst in Kauf nimmt**. Weil niemand in Tessas Kopf sehen kann, schließt das Gericht das aus beweisbaren Tatsachen, etwa aus dem, was Zeugen gesehen und gehört haben.\n\nJetzt bist du dran, mit einem neuen Fall.\n\n### Farbe am Lastenrad\n\nFrau Lindner besitzt ein Lastenrad mit einer Kiste aus hellem Holz. Sie hat niemandem erlaubt, daran etwas zu verändern. An einem trockenen Abend geschieht Folgendes:\n\n- Bela (15) streicht eine ganze Seite der Kiste mit dunkelroter Holzfarbe an. Vorher schreibt er einem Freund: „Die Kiste wird heute rot, das kriegt sie nie wieder ab.“ Die Farbe zieht ins Holz ein. Man müsste sie mühsam abschleifen.\n- Smilla (14) malt mit Straßenkreide eine kleine Blume auf die andere Seite. Am nächsten Morgen wäscht der Regen sie ab.\n\n**§ 303 Absatz 2 StGB:**\n> „Ebenso wird bestraft, wer unbefugt das Erscheinungsbild einer fremden Sache nicht nur unerheblich und nicht nur vorübergehend verändert.“\n\nSo sind die Wörter gemeint:\n- **Erscheinungsbild:** wie eine Sache aussieht.\n- **Unbefugt:** ohne Erlaubnis und ohne ein anderes Recht dazu.\n- **Nicht nur unerheblich:** Die Veränderung fällt deutlich auf.\n- **Nicht nur vorübergehend:** Sie verschwindet nicht bald von selbst und lässt sich nicht leicht entfernen.\n\n**a)** Prüfe für Bela jedes Merkmal von Absatz 2 und den Vorsatz. Nenne zu jedem Merkmal eine Tatsache aus dem Fall.\n\n**b)** Prüfe, an welchem Merkmal der Tatbestand bei Smilla sicher scheitert. Erkläre, warum ein einziges fehlendes Merkmal genügt.\n\n**c)** Belas Freund sagt: „Das Rad fährt wie vorher. Nichts ist kaputt, also ist der Tatbestand nicht erfüllt.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Am Gartentor von Frau Lindners Nachbarn ist ein großer Farbfleck, der nicht mehr abgeht. Theo (16) hat ihn verursacht. Trotzdem erfüllt er den Tatbestand von Absatz 2 nicht. Erfinde zwei verschiedene Tatsachen, die das erklären können, und nenne jeweils das fehlende Merkmal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bela**\n\n- **Fremde Sache:** Das Lastenrad gehört Frau Lindner, nicht Bela.\n- **Erscheinungsbild verändert:** Die Kiste war aus hellem Holz, jetzt ist eine Seite dunkelrot.\n- **Unbefugt:** Frau Lindner hat niemandem erlaubt, etwas daran zu verändern.\n- **Nicht nur unerheblich:** Eine ganze Seite ist angestrichen, das fällt deutlich auf.\n- **Nicht nur vorübergehend:** Die Farbe ist ins Holz eingezogen und müsste mühsam abgeschliffen werden.\n- **Vorsatz:** Er schreibt vorher: „Die Kiste wird heute rot, das kriegt sie nie wieder ab.“ Er weiß also, was er tut, und will es auch.\n\nErgebnis: Bela erfüllt den Tatbestand von Absatz 2.\n\n**b) Smilla**\n\nEs scheitert sicher an „nicht nur vorübergehend“, weil der Regen die Kreide schon am nächsten Morgen abwäscht. Ein fehlendes Merkmal genügt, weil alle Merkmale **gleichzeitig** erfüllt sein müssen. Ob die kleine Blume überhaupt erheblich ist, muss man dann gar nicht mehr entscheiden.\n\n**c) Denkfehler**\n\nDer Freund prüft das falsche Merkmal. Dass etwas kaputt ist oder nicht mehr funktioniert, steht nicht in Absatz 2. Dort reicht es, dass das Aussehen deutlich und dauerhaft verändert wird. Ob das Rad noch fährt, ist dafür egal.\n\n**d) Theo**\n\n1. Der Nachbar hatte Theo gebeten, das Tor in dieser Farbe zu streichen, auch an der Stelle mit dem Fleck. Dann fehlt **„unbefugt“**.\n2. Theo trug einen offenen Farbeimer am Tor vorbei, ist über eine lose Gehwegplatte gestolpert und hat nicht damit gerechnet, dass etwas passieren könnte. Dann fehlt der **Vorsatz**.\n\nKurz geprüft: In beiden Fällen bleibt der Fleck groß und dauerhaft, trotzdem fehlt jeweils eine Voraussetzung. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen.\n\n- **a)** Du hast jedes Merkmal und den Vorsatz mit einer Tatsache aus dem Fall belegt, nicht mit einer Meinung.\n- **b)** Richtig: Die Merkmale müssen **alle zusammen** erfüllt sein, weil sie im Gesetz mit „und“ verbunden sind. Fällt eines weg, ist der Tatbestand nicht erfüllt.\n- **c)** Du hast den Denkfehler genau getroffen: „Kaputt“ gehört zu Absatz 1, bei Absatz 2 geht es um das Aussehen.\n- **d)** Beide Tatsachen passen. Im ersten Fall fehlt „unbefugt“, im zweiten der Vorsatz, obwohl der Fleck jeweils bleibt.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Tatbestandsmerkmale bei Jugendstraftaten prüfen“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Rechtsfolgen von Jugendstraftaten beurteilen“: Wird Tessa jetzt bestraft wie eine Erwachsene?\n\nSollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Tatbestand?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zu den Tatbestandsmerkmalen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist heute **1 Lernkarte** fällig. Übe sie im Kartenfenster und sag mir danach Bescheid, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "596c02e3-6263-5084-8593-c5f51808326b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 61,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die eine Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Rechtsfolgen von Jugendstraftaten beurteilen\n\nStell dir vor: Tessa (16) wirft aus Wut das Handy eines Mitschülers absichtlich auf den Boden. Vor Gericht steht fest, dass das eine Sachbeschädigung war. **Wird sie jetzt bestraft wie eine Erwachsene?**\n\nWas vermutest du: Was müsste das Gericht über Tessa noch prüfen, und was sollte eine Rechtsfolge bei ihr erreichen?\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst an diesem Fall. Falls du schon daran gearbeitet hast, schreib mir kurz, was du dabei selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "596c02e3-6263-5084-8593-c5f51808326b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, mit 16 wird Tessa nicht wie eine Erwachsene bestraft. Das Gericht müsste prüfen, ob sie reif genug war, um zu verstehen, dass das Unrecht ist, und auch danach handeln konnte. Die Folge sollte sie eher erziehen, damit sie das nicht wieder tut, zum Beispiel durch Schadenersatz, eine Entschuldigung oder Sozialstunden.",
+   "coach": [
+    "Das ist ein sehr guter Start. Du hast die beiden Fähigkeiten genannt, auf die es ankommt: das Unrecht **einsehen** und **danach handeln**. Und du hast erkannt, dass es vor allem ums Erziehen geht, also darum, neuen Straftaten vorzubeugen.\n\nZwei Ergänzungen:\n\n- **Schadenersatz:** Ob Tessa das Handy bezahlen muss, ist eine eigene Frage. Das Jugendgericht kann aber eine Wiedergutmachung oder Entschuldigung als Auflage anordnen.\n- **Stufen:** Es gibt Erziehungsmaßregeln (z. B. eine Weisung), Zuchtmittel (z. B. Verwarnung, Auflage, Jugendarrest) und die Jugendstrafe. Strengeres kommt nach § 5 JGG erst infrage, wenn Erziehungsmaßregeln nicht ausreichen.\n\nJetzt bist du dran, mit einem neuen Fall.\n\n### Die Scheibe an der Haltestelle\n\nOskar (14) wirft mit einem Stein die Scheibe einer Haltestelle ein. Er will älteren Freunden imponieren. Der Tatbestand der Sachbeschädigung ist erfüllt. Vor Gericht wird bekannt:\n\n- Kurz vor dem Wurf sagte Oskar: „Das ist verboten, die Scheibe gehört uns nicht.“\n- Eine Stunde vorher sollte er für dieselben Freunde eine Straßenlampe einwerfen. Er lehnte ab und legte den Stein weg.\n- Oskar stand noch nie vor Gericht. Seine Nachmittage verbringt er fast nur mit diesen Freunden.\n\n**§ 1 Absatz 2 JGG:** „Jugendlicher ist, wer zur Zeit der Tat vierzehn, aber noch nicht achtzehn […] Jahre alt ist.“\n\n**§ 3 JGG:** „Ein Jugendlicher ist strafrechtlich verantwortlich, wenn er zur Zeit der Tat nach seiner sittlichen und geistigen Entwicklung reif genug ist, das Unrecht der Tat einzusehen und nach dieser Einsicht zu handeln. Zur Erziehung eines Jugendlichen, der mangels Reife strafrechtlich nicht verantwortlich ist, kann der Richter dieselben Maßnahmen anordnen wie das Familiengericht.“\n\nZwei Rechtsfolgen stehen zur Wahl:\n\n- **Verwarnung** (Zuchtmittel): Die Richterin hält Oskar in der Verhandlung eindringlich vor, dass er Unrecht getan hat. Weitere Pflichten hat er nicht.\n- **Weisung** (Erziehungsmaßregel): Oskar hilft an 6 Nachmittagen einem Team, das Haltestellen repariert. Eine Betreuerin spricht mit ihm darüber, wie man in einer Gruppe Nein sagt.\n\n**a)** Prüfe mit § 1 und § 3 JGG, ob Oskar strafrechtlich verantwortlich ist. Nenne für jedes Merkmal eine Tatsache.\n\n**b)** Eine Zuschauerin sagt: „Oskar ist 14. Damit steht fest, dass er verantwortlich ist.“ Finde den Denkfehler.\n\n**c)** Beurteile, welche der beiden Rechtsfolgen dem Erziehungsgedanken besser entspricht. Prüfe zuerst, ob die Weisung voraussichtlich ausreicht. Vergleiche beide dann nach einem zweiten Kriterium und nenne einen Einwand gegen dein Urteil.\n\n**d)** Jetzt rückwärts: In einem anderen Fall wusste Edda (15) bei der Tat genau, dass sie Unrecht tut. Trotzdem hält das Gericht sie nach § 3 JGG für nicht reif genug, um strafrechtlich verantwortlich zu sein. Erschließe aus § 3 JGG, was das Gericht festgestellt haben muss. Gib an, was es trotzdem anordnen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **§ 1 Abs. 2:** Oskar war zur Tatzeit 14, also ist er Jugendlicher.\n- **§ 3, Unrecht einsehen:** Ja, denn kurz vor dem Wurf sagte er: „Das ist verboten, die Scheibe gehört uns nicht.“\n- **§ 3, nach der Einsicht handeln:** Ja, denn eine Stunde vorher hat er bei der Straßenlampe Nein gesagt und den Stein weggelegt. Er konnte sich also auch gegen die Freunde entscheiden.\n\nErgebnis: Oskar ist strafrechtlich verantwortlich. Dass er imponieren wollte, erklärt die Tat, zeigt aber für mich nicht, dass er nicht anders konnte.\n\n**b)** Mit 14 steht nur fest, dass er Jugendlicher ist und überhaupt verantwortlich sein *kann*. Ob er es ist, muss das Gericht nach § 3 für ihn und für diese Tat einzeln prüfen.\n\n**c)** Ich halte die **Weisung** für besser.\n- **Reicht sie aus?** Ich vermute ja. Oskar steht zum ersten Mal vor Gericht, und die Weisung setzt am Problem an, nämlich am Nein-Sagen in der Gruppe. Dann braucht es nach § 5 kein Zuchtmittel.\n- **Zweites Kriterium, Bezug zur Tat:** Beim Reparieren von Haltestellen sieht er, welche Arbeit sein Schaden macht. Die Verwarnung ist nur ein Gespräch vor Gericht, danach verbringt er seine Nachmittage wahrscheinlich wieder genauso mit den Freunden.\n- **Einwand:** 6 Nachmittage belasten ihn viel mehr. Weil es seine erste Tat ist und er schon einmal Nein gesagt hat, könnte auch eine Verwarnung genügen.\n\n**d)** Edda wusste, dass es Unrecht ist, die Einsicht war also da. Dann muss das Gericht festgestellt haben, dass sie wegen ihrer Entwicklung noch **nicht reif genug war, nach dieser Einsicht zu handeln**, zum Beispiel weil sie sich gegen starken Gruppendruck nicht wehren konnte. Bestraft wird sie dann nicht. Der Richter kann aber dieselben Maßnahmen anordnen wie das Familiengericht, um sie zu erziehen, zum Beispiel Hilfe durch das Jugendamt.",
+   "coach": [
+    "**Stark gelöst.** Das Lernziel „Rechtsfolgen von Jugendstraftaten beurteilen“ hast du damit aus meiner Sicht erreicht, und es ist gespeichert.\n\n- **a)** Du hast Alter, Einsicht und Handeln nach der Einsicht getrennt geprüft und jeweils mit einer passenden Tatsache belegt. Auch richtig: Das Motiv „imponieren“ allein zeigt nicht, dass er nicht anders konnte.\n- **b)** Genau: Mit 14 *kann* er verantwortlich sein, das muss aber nach § 3 eigens geprüft werden.\n- **c)** Dein Urteil ist gut begründet: erst die Frage, ob die Weisung ausreicht, dann der Bezug zur Tat und ein echter Einwand.\n- **d)** Richtig erschlossen: Die Einsicht war da, also fehlte die Fähigkeit, danach zu handeln. Der Gruppendruck ist ein mögliches Beispiel, der Fall selbst sagt dazu nichts.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du dein nächstes Ziel wählen.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zum Jugendstrafrecht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9a3db94-2629-53d0-80c6-801adc0f6641",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b1fafaf-5585-5ace-9985-74763e555b24"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Übe sie im Kartenfenster und sag mir danach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 63,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet, eine Prüfung, und stelle dir jetzt die Aufgabe.\n\nDein aktives Lernziel: Grüne Farbe an der Fahrradwerkstatt\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab.\n\n---\n\nAlle Personen und Angaben sind erfunden.\n\n**Die Tat.** Herrn Sommer gehört das Haus, in dem er eine Fahrradwerkstatt betreibt. Im Januar 2026 erlaubt er Ronja, eine Wand zu besprühen. Er sagt: „Aber nur die Rückwand im Hof. Die Vorderwand bleibt weiß.“ Am 8. März schreibt Ronja einer Freundin: „Am Dienstag kommt mein Zeichen auf die Vorderwand, auch wenn die weiß bleiben soll.“ Am Dienstag, dem 10. März 2026, sprüht sie dort mit grüner Lackfarbe ein Zeichen. Es ist 3 Meter breit. Regen und Wasser lösen die Farbe nicht. Eine Fachfirma braucht einen Tag und Spezialgeräte, um sie zu entfernen. Vor Gericht sagt Ronja: „Herr Sommer hat mir das Sprühen doch erlaubt. Und die Firma bekommt die Farbe weg, also ist sie nur vorübergehend da.“\n\n**Über Ronja.** Sie ist am 2. Juni 2008 geboren. Im Herbst 2025 hat ein Gericht sie verwarnt, weil sie eine Haltestelle bemalt hatte. Im Februar 2026 wollten Freunde mit ihr ein fremdes Garagentor besprühen. Ronja sagte: „Das gehört uns nicht, das ist nicht in Ordnung“, und ging nach Hause. Zur Tat vom 10. März erklärt sie: Viele sollten ihr Zeichen sehen, und ihre Freunde sollten sie bewundern. Wie viel Arbeit Herr Sommer damit hat, habe sie sich nicht überlegt. Im Juli 2026 schrieb sie ihm einen Brief. Darin steht, warum die Tat falsch war. Im August 2026 hat sie eine Ausbildung begonnen. Im September 2026 steht sie vor Gericht.\n\n**Kenos Fleck.** Auch Keno war am 10. März dabei. Er hat einen großen Lackfleck auf der Holztür der Werkstatt verursacht. Fest steht: Keno muss Herrn Sommer dafür 240 Euro Schadenersatz zahlen. Strafrechtliche Folgen hat der Fleck für ihn nicht. Wie alt Keno ist und wie der Fleck entstand, steht hier nicht.\n\n**Zwei Vorschläge.** Sie sind für den Fall gedacht, dass das Gericht für Ronja eine Rechtsfolge anordnet.\n\n- **Vorschlag Arrest:** 1 Woche Jugendarrest, ein Zuchtmittel. Ronja fehlt dann 5 Tage in der Ausbildung. In dieser Woche führt eine Fachkraft mit ihr 2 Gespräche über die Tat.\n- **Vorschlag Team:** eine Weisung, also eine Erziehungsmaßregel. Ronja arbeitet an 8 Samstagen in einem Team mit, das Farbe von Wänden entfernt. Betroffene erzählen dort, was solche Schäden für sie bedeuten. Nach den Modelldaten für das Team haben 4 der letzten 10 Jugendlichen vorzeitig aufgehört.\n\n### Gesetzesauszug\n\n- **§ 303 StGB:** „(1) Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft. (2) Ebenso wird bestraft, wer unbefugt das Erscheinungsbild einer fremden Sache nicht nur unerheblich und nicht nur vorübergehend verändert.“\n- **§ 19 StGB** (vereinfacht): Wer bei der Tat noch keine vierzehn Jahre alt ist, ist strafrechtlich nicht verantwortlich.\n- **§ 1 Absatz 2 JGG:** „Jugendlicher ist, wer zur Zeit der Tat vierzehn, aber noch nicht achtzehn […] Jahre alt ist.“\n- **§ 2 Absatz 1 JGG:** „Die Anwendung des Jugendstrafrechts soll vor allem erneuten Straftaten eines Jugendlichen oder Heranwachsenden entgegenwirken.“ Heranwachsende sind achtzehn bis zwanzig Jahre alt.\n- **§ 3 JGG:** „Ein Jugendlicher ist strafrechtlich verantwortlich, wenn er zur Zeit der Tat nach seiner sittlichen und geistigen Entwicklung reif genug ist, das Unrecht der Tat einzusehen und nach dieser Einsicht zu handeln.“\n- **§ 5 Absatz 2 JGG:** „Die Straftat eines Jugendlichen wird mit Zuchtmitteln oder mit Jugendstrafe geahndet, wenn Erziehungsmaßregeln nicht ausreichen.“\n- **§ 823 Absatz 1 BGB:** „Wer vorsätzlich oder fahrlässig […] das Eigentum […] eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet.“\n- **§ 828 BGB** (vereinfacht): Kinder unter sieben Jahren sind für einen Schaden nicht verantwortlich. Wer mindestens sieben, aber noch keine achtzehn Jahre alt ist, ist grundsätzlich verantwortlich, wenn er beim Handeln die nötige Einsicht hatte.\n\n### Aufgaben\n\n**A.** Prüfe, ob Ronja am 10. März den Tatbestand von § 303 Absatz 2 StGB erfüllt hat. Nenne zu jedem Merkmal und zum Vorsatz eine Tatsache aus dem Fall und halte das Ergebnis fest. Gehe dabei auf beide Einwände ein, die Ronja vor Gericht vorbringt. Gib außerdem an, welche Strafe das Wort „Ebenso“ in Absatz 2 meint.\n\n**B.** Erschließe zwei verschiedene Gründe, von denen jeder für sich das Ergebnis bei Keno erklären kann. Zeige bei jedem Grund, warum der Fleck keine strafrechtlichen Folgen hat und warum Keno trotzdem zahlen muss. Gib außerdem an, wozu der Schadenersatz dient und wozu das Jugendstrafrecht vor allem dient.\n\n**C.** Ein Nachbar sagt: „Ronja ist inzwischen 18. Also gilt § 3 JGG für sie nicht mehr. Ihre Reife müsste das Gericht ohnehin nicht prüfen, denn der Brief vom Juli beweist, dass sie das Unrecht versteht.“ Beurteile beide Schlüsse des Nachbarn mit § 1 und § 3 JGG. Prüfe dann selbst, ob Ronja strafrechtlich verantwortlich ist. Stütze jedes der beiden Merkmale der Reife auf eine passende Tatsache. Gib außerdem an, wie alt Ronja am Tag der Tat war.\n\n**D.** Beurteile, welcher der beiden Vorschläge dem Erziehungsgedanken besser entspricht. Prüfe dazu mit § 5 Absatz 2 JGG, ob der Vorschlag Team bei Ronja voraussichtlich ausreicht. Vergleiche beide Vorschläge außerdem nach einem Kriterium deiner Wahl. Benutze für die Prüfung und für den Vergleich je eine Angabe aus dem Material. Begründe dann, was für dein Urteil am schwersten wiegt. Nenne zum Schluss einen Einwand gegen dein Urteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b1fafaf-5585-5ace-9985-74763e555b24"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b1fafaf-5585-5ace-9985-74763e555b24"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "596c02e3-6263-5084-8593-c5f51808326b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tatbestand von § 303 Abs. 2 StGB**\n\n- **Fremde Sache:** Das Haus mit der Vorderwand gehört Herrn Sommer, nicht Ronja.\n- **Erscheinungsbild verändert:** Sie hat ein grünes Zeichen auf die Wand gesprüht.\n- **Unbefugt:** Erlaubt war nur die Rückwand im Hof. Er hatte sogar gesagt, dass die Vorderwand weiß bleibt. Ihr erster Einwand hilft ihr also nicht.\n- **Nicht nur unerheblich:** Das Zeichen ist 3 Meter breit.\n- **Nicht nur vorübergehend:** Regen und Wasser lösen die Lackfarbe nicht. Dass eine Fachfirma sie entfernen kann, ändert daran nichts. Sie verschwindet nicht von selbst, und es braucht einen Tag und Spezialgeräte. Damit ist auch der zweite Einwand widerlegt.\n- **Vorsatz:** Am 8. März schrieb sie, ihr Zeichen komme auf die Vorderwand, „auch wenn die weiß bleiben soll“. Sie wusste es und wollte es.\n\n**Ergebnis:** Der Tatbestand ist erfüllt. „Ebenso“ meint: Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe. Das ist der Rahmen im StGB. Bei Jugendlichen richten sich die Folgen aber nach dem JGG.\n\n**B. Kenos Fleck**\n\n*Grund 1: Keno war noch keine 14 (z. B. 12).*\n- Keine Straffolge, weil er nach § 19 StGB strafrechtlich nicht verantwortlich ist.\n- Er zahlt trotzdem, weil er nach § 828 BGB ab 7 Jahren verantwortlich ist, wenn er die nötige Einsicht hatte. Außerdem muss er den Schaden nach § 823 vorsätzlich oder fahrlässig verursacht haben.\n\n*Grund 2: Er hat den Fleck nur fahrlässig verursacht (z. B. ist er gestolpert, weil er mit der offenen Dose herumgerannt ist).*\n- Keine Straffolge, weil Sachbeschädigung nur bei Vorsatz strafbar ist. Das steht nicht im Auszug, das weiß ich aus dem Unterricht.\n- Er zahlt trotzdem, weil § 823 BGB auch Fahrlässigkeit erfasst (mit der nötigen Einsicht nach § 828, falls er minderjährig ist).\n\nDer **Schadenersatz** soll den Schaden von Herrn Sommer ausgleichen. Das **Jugendstrafrecht** soll vor allem neuen Straftaten entgegenwirken, vor allem durch Erziehung.\n\n**C. Verantwortlichkeit**\n\nAlter am Tattag: Sie ist am 2. Juni 2008 geboren und hatte am 10. März 2026 noch nicht Geburtstag gehabt. Sie war also **17**.\n\n- **Schluss 1 ist falsch:** Nach § 1 Abs. 2 zählt das Alter zur Zeit der Tat. Sie war Jugendliche, also gilt § 3, auch wenn sie beim Prozess 18 ist.\n- **Schluss 2 ist falsch:** § 3 fragt nach der Reife zur Zeit der Tat. Der Brief kam vier Monate später, und die Einsicht kann auch erst danach gekommen sein. Außerdem sagt er nichts darüber, ob sie damals nach der Einsicht handeln konnte.\n\nEigene Prüfung:\n- **Einsicht:** Ja. Im Februar sagte sie zum Garagentor: „Das gehört uns nicht, das ist nicht in Ordnung.“\n- **Danach handeln:** Ja. Damals ging sie auch nach Hause, obwohl ihre Freunde sprühen wollten. Dass sie am 10. März bewundert werden wollte, zeigt nicht, dass sie nicht anders konnte.\n\n**Ergebnis:** Ronja ist strafrechtlich verantwortlich.\n\n**D. Arrest oder Team**\n\n**Reicht das Team?** Ich denke, voraussichtlich ja. Nach § 5 Abs. 2 kommt ein Zuchtmittel wie Arrest nur infrage, wenn Erziehungsmaßregeln nicht ausreichen. Gegen das Ausreichen spricht, dass sie 2025 schon verwarnt wurde und trotzdem wieder gesprüht hat. Dafür spricht, dass sie im Februar Nein gesagt hat, den Brief geschrieben und eine Ausbildung begonnen hat. Eine solche Weisung mit Bezug zur Tat wurde in den Angaben bei ihr auch noch nicht versucht.\n\n**Vergleich nach der Ausbildung:** Beim Arrest fehlt sie 5 Tage, das könnte die Ausbildung gefährden, die ihr Halt gibt. Das Team findet an 8 Samstagen statt und stört die Ausbildung wahrscheinlich nicht.\n\n**Am schwersten wiegt für mich,** dass das Team genau an ihrem Problem ansetzt. Sie sagt, sie habe nicht überlegt, wie viel Arbeit Herr Sommer hat. Im Team macht sie diese Arbeit selbst und hört Betroffene. Das kann eher neue Taten verhindern als eine Woche Arrest mit nur 2 Gesprächen. Deshalb halte ich den **Vorschlag Team** für besser.\n\n**Einwand:** Nach den Modelldaten haben 4 der letzten 10 Jugendlichen vorzeitig aufgehört. Zusammen mit der erfolglosen Verwarnung könnte man sagen, dass das Team nicht sicher genug wirkt und etwas Spürbareres nötig ist. Allerdings haben 6 von 10 durchgehalten, und die Zahl sagt nicht, wie es bei Ronja läuft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Aus meiner Sicht hast du „Grüne Farbe an der Fahrradwerkstatt“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Tatbestand | 3 / 3 | Alle Merkmale und den Vorsatz mit Tatsachen belegt, beide Einwände widerlegt, Strafe richtig genannt |\n| **B** Kenos Fleck | 3 / 3 | Zwei unabhängige Gründe (unter 14, nur fahrlässig), jeweils Straffreiheit und Zahlungspflicht erklärt, beide Ziele genannt |\n| **C** Verantwortung | 3 / 3 | Beide Schlüsse mit Blick auf die Tatzeit widerlegt, Einsicht und Handeln getrennt belegt, Alter 17 |\n| **D** Rechtsfolge | 3 / 3 | Geprüft, ob das Team reicht, nach der Ausbildung verglichen, gewichtet und einen Einwand genannt |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Dass nur vorsätzliche Sachbeschädigung strafbar ist, stand nicht im Auszug. Du hast es richtig aus eigenem Wissen ergänzt.\n- **C:** Die Verwarnung von 2025 wäre ein zusätzliches Indiz dafür, dass Ronja das Unrecht einsehen konnte.\n- **D:** Dass das Team die Ausbildung nicht stört, gilt nur, wenn Ronja samstags frei hat. Auch ein Urteil für den Arrest wäre möglich gewesen, wenn man gut begründet, warum die Weisung nicht ausreicht.\n\nAls Nächstes käme das Lernziel **„Eine Frage aus Wirtschaft und Recht in einem Projekt untersuchen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "earnedPoints": 12,
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b1fafaf-5585-5ace-9985-74763e555b24",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596c02e3-6263-5084-8593-c5f51808326b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 19
+   }
+  }
+ ]
+}

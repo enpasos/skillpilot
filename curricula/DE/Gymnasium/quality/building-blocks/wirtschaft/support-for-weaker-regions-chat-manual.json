@@ -1,0 +1,794 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6e935f33-552d-53e0-bebb-c57134a111a7",
+ "label": "support-for-weaker-regions",
+ "title": "Schwächere Regionen fördern",
+ "taskId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+ "contentSha256": "sha256:61955bbfffcc001fe6021ee3af1aca64a9a7e9718dac2f54bf5333c9f16915d6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+     "completed": true,
+     "turn": 47,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 9,
+   "stoppedAtGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8304cfbb238eb642502019a04732e08e304ca866d59a9eee95c2c8c239f4ad6c",
+    "rubricRevision": "sha256:ff3affbb25bad232076a38f7c86b73b64cabf7c47172fd8b3a3d883a0760a388",
+    "fingerprint": "sha256:72accd87b8826db7a21635c2c82d438f76899a0aa611dbc051580fc2b4beb064",
+    "passedAt": "2026-12-28T22:38:59.537245Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8304cfbb238eb642502019a04732e08e304ca866d59a9eee95c2c8c239f4ad6c",
+    "rubricRevision": "sha256:ff3affbb25bad232076a38f7c86b73b64cabf7c47172fd8b3a3d883a0760a388",
+    "fingerprint": "sha256:72accd87b8826db7a21635c2c82d438f76899a0aa611dbc051580fc2b4beb064",
+    "passedAt": "2026-12-28T22:38:59.537245Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "toTitle": "Die Theorie optimaler Währungsräume anwenden",
+   "to": {
+    "block": "what-a-currency-area-needs",
+    "unitId": "6d3ac021-28a1-5272-8653-f7d8eb2097eb"
+   },
+   "turn": 50,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:37:08.624Z",
+   "endedAt": "2026-12-28T22:37:33.748Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:37:34.735Z",
+   "endedAt": "2026-12-28T22:39:16.619Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60": "Regionalförderung der EU beurteilen",
+  "bd84f12a-6d03-537f-8680-b30de5dec907": "Norwin und Salbek: zehn Jahre Förderung",
+  "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8": "Die Theorie optimaler Währungsräume anwenden",
+  "575c08d4-204f-5f78-8f2f-1994db6f19ee": "Handelsmuster mit der Faktorproportionentheorie erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5654,
+  "learnerUsd": 0.0834,
+  "totalUsd": 0.6488
+ },
+ "startedAt": "2026-12-28T22:37:08.624Z",
+ "finishedAt": "2026-12-28T22:39:16.619Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regionalförderung der EU beurteilen\n\nMit ihrer **Kohäsionspolitik** fördert die EU zum Beispiel Straßen, Bildung und Forschung, um wirtschaftliche Unterschiede zwischen Regionen zu verringern. Die spannende Frage ist, wann das Geld wirklich wirkt.\n\n**Ein Fall zum Einstieg** (Modelldaten):\nZwei Regionen liegen beim BIP je Einwohner bei 60 % des EU-Mittels und bekommen gleich viel Förderung.\n\n- **Velda** baut eine Straße zum Hafen und eine Berufsschule. Nachher liegt es bei **69 %**.\n- **Korin** baut einen Flughafen. Nachher liegt es bei **64 %**.\n- Eine **ähnliche Region ohne Förderung** startet auch bei 60 % und erreicht **64 %**.\n\n**Deine erste Einschätzung:** Was hat die Förderung in Velda und in Korin jeweils bewirkt? Und woran könnte der Unterschied liegen?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regionalförderung der EU beurteilen\n\nDie Leitfrage: **Wann hilft EU-Förderung einer ärmeren Region wirklich beim Aufholen?** Die EU will mit ihrer Kohäsionspolitik wirtschaftliche Unterschiede verringern und fördert dafür etwa Straßen, Bildung und Forschung.\n\nVelda und Korin sind zwei erfundene EU-Regionen. Beide bekommen gleich viel Förderung. Angegeben ist ihr BIP je Einwohner in Prozent des EU-Mittels (Modelldaten):\n\n| Region | vorher | nachher |\n|---|---|---|\n| Velda | 60 % | 69 % |\n| Korin | 60 % | 64 % |\n| ähnliche Region **ohne** Förderung | 60 % | 64 % |\n\nVelda baute eine Straße zum Hafen und eine Berufsschule. Korin baute einen Flughafen, den kaum ein Betrieb brauchte.\n\n**Dein erster Versuch:** Wie viel von Veldas und Korins Aufholen würdest du der Förderung zuschreiben, und warum?\n\nEine vorläufige Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast. Dann knüpfe ich daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei Velda würde ich nur 5 Prozentpunkte der Förderung zuschreiben. Sie ist um 9 Punkte gestiegen (60 → 69), aber die ähnliche Region ohne Förderung auch schon um 4 (60 → 64), also 9 − 4 = 5.\n\nBei Korin sind es 4 − 4 = 0 Punkte, vermutlich weil den Flughafen kaum ein Betrieb brauchte und die Firmen dadurch nicht produktiver wurden. Das gilt aber nur, wenn die Vergleichsregion wirklich ähnlich ist.",
+   "coach": [
+    "**Das ist richtig gerechnet und gut begründet.** Die 4 Punkte hätte es vermutlich auch ohne Förderung gegeben, deshalb bleiben 5 für Velda und 0 für Korin. Deine Einschränkung zur Vergleichsregion ist wichtig: Die Zahlen sind nur eine Schätzung. Dass es bei Korin am kaum genutzten Flughafen liegt, ist eine plausible Erklärung, die die Tabelle allein aber nicht beweist.\n\nJetzt schauen wir, **unter welchen Bedingungen** Förderung wirkt, an zwei neuen Regionen (wieder Modelldaten). Perlan und Tarvik bekamen über sieben Jahre je 210 Millionen Euro Förderung.\n\n**Perlan** baute ein schnelles Internetnetz und bot Kurse für Betriebe an. Die Verwaltung schreibt: „Das Geld ist ausgegeben, und das Netz ist fertig. Damit ist die Wirkung bewiesen.“\n\n**Tarvik** bekam das Geld für Berufsschulen, jedes Jahr gleich viel. Ohne Förderung hätte Tarvik dafür wie bisher jährlich 50 Millionen Euro aus eigenen Mitteln ausgegeben. Seit dem Start der Förderung sind es nur noch 25 Millionen Euro.\n\n**a)** Finde den Denkfehler der Verwaltung in Perlan. Erkläre, was nach dem Bau noch geschehen muss, damit das Netz das BIP der Region auf Dauer erhöht.\n\n**b)** Berechne, wie viel mehr Geld die Berufsschulen in Tarvik jetzt jährlich haben als ohne Förderung. Erkläre, warum nicht die ganze Förderung zusätzlich bei ihnen ankommt. Nenne die Bedingung für gute Förderung, die hier kaum erfüllt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. In einem neuen Gespräch sehe ich unseren Verlauf nicht, schreib dann also kurz dazu: „Die Förderwirkung aus dem Vergleich mit einer Region ohne Förderung habe ich schon geschätzt, offen sind die Bedingungen für gute Förderung.“\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regionalförderung der EU beurteilen\n\nDie Leitfrage: **Wann hilft EU-Geld einer ärmeren Region wirklich beim Aufholen?** Diese Förderung heißt **Kohäsionspolitik**. Sie soll wirtschaftliche Unterschiede verringern, etwa durch Geld für Straßen, Bildung oder Forschung.\n\nVelda und Korin sind zwei erfundene EU-Regionen. Beide bekommen gleich viel Förderung. Die Tabelle zeigt ihr BIP je Einwohner in Prozent des EU-Mittels:\n\n| Region | vorher | nachher | Was wurde gebaut? |\n|---|---|---|---|\n| Velda | 60 % | 69 % | Straße zum Hafen und Berufsschule |\n| Korin | 60 % | 64 % | Flughafen, den kaum ein Betrieb braucht |\n| ähnliche Region ohne Förderung | 60 % | 64 % | keine geförderten Projekte |\n\nAlle drei Regionen hätten sich ohne Förderung vermutlich ähnlich entwickelt.\n\n**Was meinst du: Hat die Förderung in Velda und in Korin gewirkt, jeweils wie stark, und woran könnte der Unterschied liegen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: In Velda hat die Förderung gewirkt. Ohne Geld wäre die Region wohl auch auf 64 % gekommen, also sind nur 69 − 64 = 5 Prozentpunkte der Förderung zuzurechnen und nicht die ganzen 9. In Korin ist es 64 − 64 = 0, dort hat sie also keine erkennbare Wirkung gehabt.\n\nDer Unterschied könnte daran liegen, dass Straße und Berufsschule den Betrieben nützen, weil sie Transport erleichtern und Fachkräfte ausbilden, während den Flughafen kaum jemand braucht.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast nicht die ganzen 9 Prozentpunkte der Förderung zugeschrieben, sondern die 4 abgezogen, die wohl auch ohne sie gekommen wären. Das gilt nur, soweit die Vergleichsregion wirklich zeigt, was sonst passiert wäre.\n\nDeine Erklärung trifft zwei Bedingungen guter Förderung:\n\n- **Engpass beseitigen:** Das Projekt behebt etwas, das die Produktion bremst.\n- **Ergänzung:** Projekt, Betriebe und Fachkräfte passen zusammen.\n\nDazu kommen zwei weitere:\n\n- **Zusätzlichkeit:** Für das Vorhaben wird mehr ausgegeben, als ohne Förderung zu erwarten wäre.\n- **Gute Verwaltung:** Sie prüft den Bedarf und sichert den späteren Unterhalt.\n\n**Jetzt ein neuer Fall** (Modelldaten). Perlan und Tarvik bekamen über sieben Jahre je 210 Millionen Euro Förderung.\n\n**a)** Perlan baute ein schnelles Internetnetz und bot Kurse für Betriebe an. Die Verwaltung schreibt: „Das Geld ist ausgegeben, und das Netz ist fertig. Damit ist die Wirkung bewiesen.“ Finde den Denkfehler. Erkläre Schritt für Schritt, was nach dem Bau noch geschehen muss, damit das Netz das BIP der Region auf Dauer erhöht.\n\n**b)** Tarvik bekam das Geld für Berufsschulen, jedes Jahr gleich viel. Ohne Förderung hätte Tarvik dafür wie bisher jährlich 50 Millionen Euro aus eigenen Mitteln ausgegeben. Seit dem Start der Förderung sind es nur noch 25 Millionen. Wie viel mehr Geld haben die Berufsschulen jetzt jährlich als ohne Förderung? Warum kommt nicht die ganze Förderung zusätzlich bei ihnen an, und welche Bedingung ist hier kaum erfüllt?\n\n**c)** Perlan bekommt weitere 60 Millionen Euro. Ein Technikzentrum im Hauptort würde vielen Betrieben nützen und das BIP stärker erhöhen. Kurse und Busse für abgelegene Dörfer würden das BIP weniger erhöhen, dort sind aber die Einkommen am niedrigsten. Nenne eine Tatsachenfrage und eine Wertfrage in diesem Streit. Entscheide dich und wäge dabei einen Grund für jeden Plan ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Denkfehler: Dass das Geld ausgegeben und das Netz fertig ist, zeigt nur, dass gebaut wurde. Ob die Region dadurch mehr produziert, weiß man damit noch nicht.\n\nDamit das BIP auf Dauer steigt:\n1. Betriebe müssen das Netz anschließen und tatsächlich nutzen.\n2. Die Beschäftigten müssen damit umgehen können, dabei helfen die Kurse, wenn sie besucht werden.\n3. Die Betriebe müssen dadurch etwas ändern, z. B. schneller arbeiten, neue Produkte anbieten oder neue Kunden erreichen.\n4. So steigen Produktivität und Produktion und damit das BIP.\n5. Das Netz muss gewartet und erneuert werden, und die geschulten Leute sollten in der Region bleiben.\n\nOb das BIP *wegen* der Förderung gestiegen ist, müsste man wieder mit einer ähnlichen Region ohne Förderung vergleichen.\n\n**b)**\n- Förderung pro Jahr: 210 : 7 = 30 Mio. €\n- Mit Förderung: 25 + 30 = 55 Mio. €\n- Ohne Förderung: 50 Mio. €\n- Zusätzlich: 55 − 50 = **5 Mio. € pro Jahr**\n\nProbe: 30 Förderung − 25 eingesparte eigene Mittel = 5.\n\nNicht alles kommt zusätzlich an, weil Tarvik 25 Mio. € eigenes Geld durch Fördergeld ersetzt und anderswo verwenden kann. Die **Zusätzlichkeit** ist also kaum erfüllt.\n\n**c)**\n- Tatsachenfrage: Wie stark würden die beiden Pläne das BIP und die Einkommen in den Dörfern jeweils erhöhen?\n- Wertfrage: Ist mehr Wachstum für die ganze Region wichtiger, oder dass die Ärmsten aufholen?\n\nIch würde die Kurse und Busse wählen. Für das Technikzentrum spricht, dass es vielen Betrieben nützt und das BIP stärker erhöht. Für Kurse und Busse spricht, dass sie dort helfen, wo die Einkommen am niedrigsten sind. Das ist mir hier wichtiger, weil vom Wachstum im Hauptort bei den Dörfern vielleicht wenig ankommt. Ich nehme dafür weniger Wachstum in Kauf. Wenn die Dorfbewohner aber auch gut zum Zentrum pendeln könnten und dort Arbeit fänden, würde ich anders entscheiden.",
+   "coach": [
+    "**Alle drei Teile sind gut gelöst. „Regionalförderung der EU beurteilen“ hast du aus meiner Sicht erreicht, und es ist so gespeichert.**\n\n- **a)** Du trennst das fertige Netz von seiner Wirkung und begründest die Kette von der Nutzung bis zum BIP, einschließlich Wartung und Fachkräften. Den Vergleich mit einer ähnlichen Region hast du von dir aus mitgedacht.\n- **b)** Die 5 Millionen Euro stimmen. Du hast richtig erkannt, dass Fördergeld eigenes Geld ersetzt und deshalb die Zusätzlichkeit kaum erfüllt ist.\n- **c)** Du trennst Tatsachen- und Wertfrage, wägst beide Pläne ab, benennst den Preis deiner Entscheidung und sagst, wann du anders urteilen würdest.\n\nAls Nächstes ist die Prüfungsaufgabe **„Norwin und Salbek: zehn Jahre Förderung“** vorgeschlagen. Sie schließt diesen Abschnitt ab, und du bearbeitest sie ohne Hilfen. **Wollen wir damit weitermachen, oder hast du erst noch Fragen zur Regionalförderung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a8b5b56-8c4e-5ed2-81f9-7fea08c98e60",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Norwin und Salbek: zehn Jahre Förderung\n\nDies ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und ohne Hilfen. Gib bitte alle Teile (A bis D) zusammen in einer Abgabe ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Material 1: Zwei Regionen**\n\nDie Regionen Norwin und Salbek bekamen über zehn Jahre gleich viel Förderung von der EU. Zu jeder gibt es eine Vergleichsregion. Sie war ihr am Anfang wirtschaftlich sehr ähnlich und bekam keine Förderung. Die Einwohnerzahlen blieben in allen vier Regionen gleich. Preisunterschiede sind herausgerechnet.\n\n| BIP je Einwohner in Euro | vorher | nachher |\n|---|---|---|\n| EU-Mittel | 30 000 | 40 000 |\n| Norwin | 21 000 | 27 200 |\n| Vergleichsregion zu Norwin | 21 000 | 25 200 |\n| Salbek | 18 000 | 26 800 |\n| Vergleichsregion zu Salbek | 18 000 | 26 400 |\n\nIn diesen zehn Jahren schlossen in Norwin und in seiner Vergleichsregion alle Kohlegruben. In Salbek und in seiner Vergleichsregion kamen viel mehr Touristen als früher.\n\n**Material 2: Die Projekte**\n\n- **Norwin:** Vor dem Start fragte die Verwaltung die Maschinenbauer der Region, was ihnen fehlt. Sie nannten Fachkräfte und ein Labor, in dem sie neue Maschinen prüfen können. Das Geld floss in Umschulungen für frühere Bergleute und in ein Prüflabor. Heute arbeiten 3 000 umgeschulte Menschen bei den Maschinenbauern in Norwin.\n- **Salbek:** Das Geld floss in eine Autobahn zur Großstadt Lindhafen. Sie liegt außerhalb der Region. Die Betriebe in Salbek hatten schon vor dem Start gemeldet, dass ihnen Fachkräfte fehlen. Heute fahren 9 000 Menschen aus Salbek zur Arbeit nach Lindhafen. Vor dem Bau waren es 3 000.\n\nBeide Projekte wurden pünktlich fertig.\n\n**Material 3: Ein Vorschlag für die Zukunft**\n\nIm Modell muss eine Region bisher mindestens 15 % der Kosten eines Projekts selbst zahlen. Den Rest zahlt die EU. Künftig soll jede Region mindestens 40 % selbst zahlen. Die Begründung lautet: „Wer mehr eigenes Geld einsetzt, wählt seine Projekte sorgfältiger aus.“ Eine erfundene Studie hat 20 andere geförderte Regionen untersucht.\n\n| Durchschnitt der Gruppe | Eigenanteil 40 % | Eigenanteil 15 % |\n|---|---|---|\n| Zahl der Regionen | 12 | 8 |\n| BIP je Einwohner vor der Förderung, Anteil am EU-Mittel | 72 % | 50 % |\n| geschätzte Wirkung der Förderung in Prozentpunkten | 4 | 1 |\n\nDie Region Elvar liegt bei 45 % des EU-Mittels. Sie plant eine Berufsschule für 100 Millionen Euro. Selbst kann sie dafür höchstens 20 Millionen Euro aufbringen.\n\n---\n\n**Aufgaben**\n\n**A.** Berechne für Norwin und für Salbek den Anteil am EU-Mittel vorher und nachher. Entscheide für jede der beiden Regionen, ob sie aufgeholt hat. Erkläre dabei, warum der Anstieg in Euro allein diese Frage nicht beantwortet.\n\n**B.** Eine Abgeordnete sagt: „Man muss nur schauen, welche der beiden Regionen aufgeholt hat. Dort hat die Förderung gewirkt, in der anderen nicht.“ Beurteile diese Behauptung. Schätze dazu für beide Regionen die Wirkung der Förderung in Prozentpunkten und begründe dein Vorgehen. Nenne außerdem einen Grund, warum eine solche Schätzung unsicher bleibt.\n\n**C.** Schließe nun von der Wirkung auf eine mögliche Ursache. Erkläre mit Material 2, warum die Förderung in den beiden Regionen verschieden stark gewirkt haben kann. Zeige für jede Region in zwei Schritten, was das Projekt vermutlich verändert hat und was daraus für das BIP der Region folgt. Leite daraus eine Bedingung ab, unter der ein Projekt zum Aufholen beitragen kann. Nenne außerdem einen Vorteil der Autobahn für Menschen in Salbek, den das BIP der Region nicht zeigt.\n\n**D.** Beurteile den Vorschlag aus Material 3 und entscheide, ob die EU ihn annehmen oder ablehnen soll. Nenne einen Grund dafür und einen Grund dagegen. Stütze beide auf Angaben aus Material 3. Mindestens einer der beiden Gründe soll zeigen, was der Vorschlag für die Unterschiede zwischen den Regionen bedeuten kann. Begründe, welcher Grund schwerer wiegt. Erkläre zum Schluss mit einer Angabe aus der Tabelle, warum die Studie offenlässt, ob der höhere Eigenanteil die stärkere Wirkung verursacht hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteil am EU-Mittel**\n\n- Norwin vorher: 21 000 : 30 000 = **70 %**, nachher: 27 200 : 40 000 = **68 %**\n- Salbek vorher: 18 000 : 30 000 = **60 %**, nachher: 26 800 : 40 000 = **67 %**\n\nSalbek hat aufgeholt (+7 Prozentpunkte), Norwin nicht (−2 Prozentpunkte).\n\nDer Anstieg in Euro reicht nicht, weil auch das EU-Mittel gestiegen ist. Norwin hat 6 200 € zugelegt, das EU-Mittel aber 10 000 €. In Prozent wuchs Norwin um rund 29,5 %, die EU um rund 33 %. Salbek wuchs um rund 49 %. Aufholen heißt hier, den Anteil am Mittel zu erhöhen. Der Abstand in Euro ist auch in Salbek größer geworden (von 12 000 auf 13 200 €).\n\n**B. Die Behauptung der Abgeordneten**\n\nSie ist falsch. Entscheidend ist nicht, ob die Region aufgeholt hat, sondern wie sie ohne Förderung dagestanden hätte. Dafür nehme ich die Vergleichsregion, weil sie am Anfang sehr ähnlich war, keine Förderung bekam und dieselbe Entwicklung erlebt hat (Grubenschließungen bzw. mehr Touristen).\n\n- Vergleich zu Norwin: 25 200 : 40 000 = 63 %. Wirkung: 68 − 63 = **5 Prozentpunkte** (2 000 € je Einwohner)\n- Vergleich zu Salbek: 26 400 : 40 000 = 66 %. Wirkung: 67 − 66 = **1 Prozentpunkt** (400 € je Einwohner)\n\nEs ist also eher umgekehrt: In Norwin hat die Förderung stärker gewirkt, obwohl die Region zurückgefallen ist, weil sie den Rückfall gebremst hat. Salbeks Aufholen wäre großteils auch ohne Förderung passiert, vermutlich durch den Tourismus.\n\nUnsicher bleibt die Schätzung, weil die Vergleichsregion nie ganz gleich ist. Zum Beispiel könnten in einer der beiden Regionen mehr Touristen angekommen sein oder sich zufällig ein großer Betrieb angesiedelt haben.\n\n**C. Mögliche Ursachen**\n\nNorwin:\n1. Umschulung und Prüflabor beheben, was den Maschinenbauern gefehlt hat. 3 000 frühere Bergleute arbeiten jetzt dort, und neue Maschinen können geprüft werden.\n2. Die Betriebe können dadurch mehr und vermutlich bessere Maschinen herstellen. Das erhöht das BIP in Norwin.\n\nSalbek:\n1. Die Autobahn macht den Weg nach Lindhafen leichter, die Zahl der Pendler stieg von 3 000 auf 9 000. Der Fachkräftemangel in Salbek wurde damit nicht behoben, er könnte sich sogar verschärft haben.\n2. Was die Pendler herstellen, zählt zum BIP von Lindhafen und nicht zum BIP von Salbek, denn das BIP misst die Produktion am Arbeitsort. Deshalb steigt Salbeks BIP durch das Projekt nur wenig.\n\nBedingung: Ein Projekt trägt zum Aufholen bei, wenn es einen Engpass beseitigt, der die Produktion *in der Region* bremst, und Betriebe und Fachkräfte dort es auch nutzen können.\n\nVorteil der Autobahn: Die Menschen aus Salbek haben mehr Arbeitsplätze zur Auswahl und können in Lindhafen vielleicht mehr verdienen. Dieses Einkommen bringen sie mit nach Hause, im BIP von Salbek steht es aber nicht.\n\n**D. Vorschlag zum Eigenanteil**\n\nIch würde ihn **ablehnen**.\n\nGrund dafür: Wer mehr eigenes Geld zahlt, hat einen Anreiz, genauer zu prüfen, ob das Projekt gebraucht wird. In der Studie hatten die Regionen mit 40 % Eigenanteil eine Wirkung von 4 statt 1 Prozentpunkt.\n\nGrund dagegen: Ärmere Regionen können den Anteil womöglich nicht aufbringen. Elvar (45 % des EU-Mittels) müsste bei 100 Mio. € künftig 40 Mio. € zahlen, hat aber höchstens 20 Mio. €. Bisher reichen 15 Mio. €. Die Berufsschule würde also in dieser Form nicht gebaut. Dann bekämen eher die reicheren Regionen Förderung, und die Unterschiede könnten wachsen.\n\nDer Grund dagegen wiegt für mich schwerer, weil die Förderung gerade den ärmsten Regionen beim Aufholen helfen soll und der Vorteil beim sorgfältigen Auswählen nicht sicher belegt ist. Sorgfalt kann man auch anders verlangen, etwa durch eine Prüfung des Bedarfs vorab.\n\nWarum die Studie die Ursache offenlässt: Die Gruppen waren schon vor der Förderung verschieden, nämlich 72 % gegenüber 50 % des EU-Mittels. Die Regionen mit 40 % waren also reicher und hatten vielleicht auch eine bessere Verwaltung, mehr Betriebe und mehr Fachkräfte. Die stärkere Wirkung kann daran liegen und nicht am höheren Eigenanteil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden** (nötig waren 10). Die Prüfungsaufgabe „Norwin und Salbek“ ist aus meiner Sicht gemeistert und so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Anteile stimmen (70 → 68 %, 60 → 67 %). Du begründest richtig, dass auch das EU-Mittel gestiegen ist und deshalb der Anteil zählt. |\n| **B** | 3 / 3 | Du weist die Behauptung zurück, nutzt die Vergleichsregionen als Maßstab für „ohne Förderung“, kommst auf 5 gegen 1 Prozentpunkt und nennst einen Grund für die Unsicherheit. |\n| **C** | 3 / 3 | Beide Wirkungsketten sind schlüssig, mit dem Unterschied zwischen Arbeitsort und Wohnort, einer klaren Bedingung und einem Vorteil, den das BIP nicht zeigt. |\n| **D** | 3 / 3 | Du wägst einen Grund für und einen gegen den Vorschlag ab, zeigst die Folge für ärmere Regionen wie Elvar und erklärst, warum die Studie die Ursache offenlässt. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich stimmt deine Abgabe mit ihr überein. Stark ist, dass du zusätzlich den gewachsenen Abstand in Euro bei Salbek bemerkt hast. Auch die Alternative in D, vorab den Bedarf zu prüfen, geht über die Lösung hinaus.\n\nZwei Feinheiten, ohne Punktabzug:\n- **B:** Dass der Tourismus Salbeks Aufholen trägt, ist plausibel. Belegt ist aber nur, dass auch die Vergleichsregion fast ebenso aufgeholt hat.\n- **D:** Annehmen wäre ebenfalls vertretbar gewesen, wenn man begründet, dass Geld mit wenig Wirkung auch armen Regionen kaum hilft.\n\nAls Nächstes ist **„Die Theorie optimaler Währungsräume anwenden“** vorgeschlagen. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Theorie optimaler Währungsräume anwenden\n\nZuerst ein Fall: Das erfundene Euroland **Soleda** lebt vom Tourismus. Plötzlich bleiben viele Gäste weg, und 100 000 Menschen verlieren ihre Arbeit. In den anderen Euroländern läuft es gut, deshalb senkt die Europäische Zentralbank den Leitzins nicht. Eine eigene Währung, die abwerten könnte, hat Soleda auch nicht.\n\nSo ein plötzliches Ereignis, das die Länder unterschiedlich trifft, heißt **asymmetrischer Schock**. Die Theorie optimaler Währungsräume fragt, unter welchen Bedingungen sich eine gemeinsame Währung trotzdem lohnt.\n\n**Was meinst du: Was könnte die Krise in Soleda abfedern, wenn Zinssenkung und Abwertung wegfallen?** Nenne, was dir einfällt, und erkläre bei einer Idee, wie sie den Arbeitslosen hilft.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Bedingungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

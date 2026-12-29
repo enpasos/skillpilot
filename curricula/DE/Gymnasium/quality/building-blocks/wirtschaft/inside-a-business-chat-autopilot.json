@@ -1,0 +1,858 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "e8ee1457-8819-500b-ae44-1b6cd6f4092a",
+ "label": "inside-a-business",
+ "title": "Ein Unternehmen von innen",
+ "taskId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+ "contentSha256": "sha256:2c6d0c9a59c203167d9bdf2a8cc87517a9481dd0a768f3c3d5d91d013d53fb22",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "32279527-c33f-504d-9ce0-b9892804d093",
+     "completed": true,
+     "turn": 42,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+     "completed": true,
+     "turn": 46,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+     "completed": true,
+     "turn": 49,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 9,
+   "stoppedAtGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:636db512aa851820338d95020b94c6be4dbf65a59eab9fd8e69010cedc8a7f9e",
+    "rubricRevision": "sha256:63040a7525ff22fad2c3c56eabe30ee3936c076be43327186dc2ae64901d727c",
+    "fingerprint": "sha256:daa3c78317d78eb1dbe277c3ec7de4de6bcd0042a7841310570bf7de2f4d04f1",
+    "passedAt": "2026-12-28T21:27:27.743479Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:636db512aa851820338d95020b94c6be4dbf65a59eab9fd8e69010cedc8a7f9e",
+    "rubricRevision": "sha256:63040a7525ff22fad2c3c56eabe30ee3936c076be43327186dc2ae64901d727c",
+    "fingerprint": "sha256:daa3c78317d78eb1dbe277c3ec7de4de6bcd0042a7841310570bf7de2f4d04f1",
+    "passedAt": "2026-12-28T21:27:27.743479Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+   "toTitle": "Ziele von Unternehmen unterscheiden",
+   "to": {
+    "block": "who-a-business-answers-to",
+    "unitId": "bf9eff23-de75-50c1-9a86-dbcee055717d"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "32279527-c33f-504d-9ce0-b9892804d093",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:24:55.490Z",
+   "endedAt": "2026-12-28T21:25:36.190Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:25:36.795Z",
+   "endedAt": "2026-12-28T21:27:33.711Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "32279527-c33f-504d-9ce0-b9892804d093": "Produktionsfaktoren eines Betriebs bestimmen",
+  "6d4a38df-527c-534b-8c0a-c6b546dae5b1": "Den Aufbau eines Unternehmens erklären",
+  "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4": "Kernprozesse und Unterstützungsprozesse unterscheiden",
+  "a20f82c1-d114-5cb3-9511-d201da0954eb": "Schreibtische aus der Tischlerei Fuchsbau",
+  "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a": "Ziele von Unternehmen unterscheiden",
+  "8f4ecbbe-f5d5-536e-83d3-1c915f488d76": "Döner in Modellstadt: vom Grill in die App"
+ },
+ "cost": {
+  "coachUsd": 0.5274,
+  "learnerUsd": 0.1501,
+  "totalUsd": 0.6775
+ },
+ "startedAt": "2026-12-28T21:24:55.490Z",
+ "finishedAt": "2026-12-28T21:27:33.711Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gleichgewicht**\n\nAngebot im Juni (jeweils 200 weniger): 5 € → 200, 6 € → 300, 7 € → 400, 8 € → 500.\n\n- **Januar:** 6 €, 500 Döner (nachgefragt = angeboten).\n- **Juni:** 7 €, 400 Döner.\n- **Beim alten Preis von 6 € im Juni:** 500 nachgefragt, 300 angeboten, es fehlen **200 Döner**.\n\n**Wirkungskette:** Fleisch wird teurer → die Kosten je Döner steigen → die Läden bieten bei jedem Preis weniger an → bei 6 € ist die Nachfrage größer als das Angebot → manche Kunden gehen leer aus, und die Läden merken, dass sie mehr verlangen können → der Preis steigt → manche Kunden verzichten (500 → 400), und für die Läden lohnt sich wieder mehr Angebot (300 → 400) → bei 7 € passt beides zusammen.\n\nDort bleibt der Preis stehen, weil es bei einem höheren Preis Reste gäbe (bei 8 €: 500 angeboten, nur 300 nachgefragt) und der Preis wieder sinken würde. Darunter würden wieder Döner fehlen.\n\n**B. Carlas Aussage**\n\n**Vorhersage:** Der Preis steigt von 6 auf 7 €, also um 1 € bzw. etwa 16,7 %.\n\n| Laden | Änderung | in Prozent |\n|---|---|---|\n| Bahnhofsgrill | +1,30 € | ca. 18,1 % |\n| Drehpunkt | +1,10 € | ca. 17,2 % |\n| Grillhaus Nord | +0,90 € | ca. 15,3 % |\n\nDas Modell ist nicht wertlos. Es sagt die Richtung richtig voraus und die Größe ungefähr. Die einzelnen Preise trifft es aber nicht.\n\n**Zwei Annahmen, die nicht zutreffen:**\n1. **Alle Güter sind gleich (homogen):** Der Drehpunkt backt sein Brot selbst. Deshalb kann das Modell nicht erklären, warum jemand dort mehr zahlt als im Grillhaus Nord.\n2. **Alle kennen alle Angebote (vollkommene Information):** Viele Reisende am Bahnhof kennen die anderen Läden nicht. Deshalb kann das Modell nicht erklären, warum der Bahnhofsgrill mit dem höchsten Preis trotzdem Kunden hat.\n\n**Carlas letzter Satz** stimmt nicht. Nebenan gibt es belegte Brötchen für 4,50 €. Wird der Döner viel teurer, weichen manche Kunden darauf aus. Frau Kern hat dort mehr Spielraum, aber nicht unbegrenzt.\n\n**C. Die App**\n\nGesamtpreise:\n- Drehpunkt: 8,50 + 2,50 = **11,00 €**\n- Bahnhofsgrill: 9,00 + 1,00 = **10,00 €**\n- Grillhaus Nord: 7,80 + 2,70 = **10,50 €**\n\n**Vermutung:** Die App sortiert nach dem Anteil, den der Laden an sie zahlt. Die Reihenfolge passt genau: 30 %, 25 %, 20 %. Bei nur drei Läden ist das aber kein Beweis.\n\n**Was nicht passt:**\n- **Bewertung:** 4,3, 4,1, 4,6. Der am besten bewertete Laden steht ganz hinten.\n- **Lieferzeit:** 35, 40, 25 Minuten. Der schnellste Laden steht ebenfalls hinten.\n- Auch der Gesamtpreis passt nicht (11,00, 10,00, 10,50 €).\n\n**Folgen:**\n- **Kunden, die den ersten Treffer nehmen,** zahlen 11,00 statt 10,00 € beim Bahnhofsgrill. Sie bekommen auch nicht den am besten bewerteten Laden.\n- **Das Grillhaus Nord** bekommt trotz 4,6 Sternen wahrscheinlich weniger Bestellungen. Es könnte sich gedrängt fühlen, einen höheren Anteil zu zahlen, um nach oben zu rutschen.\n\n**D. Herrn Thieles Plan**\n\nJe App-Döner bleiben 1,95 − 1,00 = 0,95 €.\n\n- **Mit App:** 80 · 3,50 € + 60 · 0,95 € = 280 € + 57 € = **337 €**\n- **Ohne App:** 100 · 3,50 € = **350 €**\n\nMit dem Plan bleiben ihm also **13 € weniger** an einem Abend.\n\n**Herr Thiele**\n- Vorteil: Er verkauft 140 statt 100 Döner und steht in der App auf Platz 1, wird also gut gesehen.\n- Nachteil: Er hat 13 € weniger, und die App kann den Anteil jeden Monat ändern.\n- **Urteil:** Der Nachteil wiegt schwerer. Er hat mehr Arbeit und trotzdem weniger Geld. Für den Platz 1 zahlt er vermutlich auch den höchsten Anteil. Er sollte den Plan so nicht umsetzen. Anders wäre es, wenn er über die App mindestens 74 Döner verkaufen würde und im Laden alles gleich bliebe (70 € Lücke : 0,95 € ≈ 73,7).\n\n**Kunden**\n- Vorteil: Sie können Preise und Bewertungen vergleichen und von zu Hause bestellen, beim Drehpunkt weiterhin zum gleichen App-Preis.\n- Nachteil: In der App zahlen sie dort 11,00 € statt 7,50 € im Laden, und die App speichert Adressen und Bestellungen.\n- **Urteil:** Für die Kunden wiegt der Vorteil schwerer, dass er in der App bleibt. Die App ist eine zusätzliche Möglichkeit: Wer die 3,50 € sparen oder seine Daten nicht hergeben will, kann weiter in den Laden gehen. Das gilt nur, solange sie wissen, dass Platz 1 nicht unbedingt das beste Angebot ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Schwelle lag bei 10 Punkten. Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Gleichgewicht** | 3 / 3 | Alle Werte stimmen: 6 € und 500 Döner, 7 € und 400 Döner, 200 fehlen. Deine Wirkungskette erklärt, wie Nachfrage und Angebot auf den höheren Preis reagieren und warum er bei 7 € bleibt. |\n| **B. Modell und Grenzen** | 3 / 3 | Du hast Vorhersage und Preisänderungen verglichen, zwei verletzte Annahmen mit Beleg und Folge genannt und Carlas letzten Satz mit den Brötchen widerlegt. |\n| **C. Liefer-App** | 3 / 3 | Die Gesamtpreise sind richtig, die Vermutung zum App-Anteil ist belegt, und Bewertung und Lieferzeit passen nicht dazu. Beide Folgen sind erklärt. |\n| **D. Thieles Plan** | 3 / 3 | 337 € und 350 € stimmen. Du hast beide Seiten getrennt abgewogen und begründet. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort wird zuerst die Annahme „viele unabhängige Anbieter“ genannt. In Modellstadt gibt es nur drei, weil Frau Kerns drei Läden als ein Anbieter zählen. Das war nicht nötig, da deine zwei Annahmen reichen, ist aber ein starkes drittes Argument.\n- **C:** Du hast richtig eingeschränkt, dass die passende Reihenfolge noch **kein Beweis** ist. Die tatsächliche Regel nennt die App nicht.\n- **D:** Bei Herrn Thiele wäre auch das Gegenurteil möglich: Er nimmt die 13 € in Kauf, wenn ihm neue Kunden das wert sind. Deine Rechnung, ab wann sich die App lohnt (74 App-Döner), geht über die Aufgabe hinaus.\n\nAls Nächstes käme **„Produktionsfaktoren eines Betriebs bestimmen“**.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 20.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Produktionsfaktoren eines Betriebs bestimmen\n\nEs geht darum, was ein Betrieb alles braucht, um etwas herzustellen, und wie diese Dinge zusammenspielen. Das gehört zum Thema „Ein Unternehmen von innen“.\n\nNimm den erfundenen Fahrradbetrieb **Kranich**: In der Halle stehen vier Leute, Werkzeug und Kisten voller Reifen.\n\n**Was braucht Kranich noch, damit ein Fahrrad entsteht?** Nenne ein paar Dinge, die dir einfallen, auch solche, die man nicht anfassen kann. Versuch dann, sie in Gruppen zu sortieren.\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d4a38df-527c-534b-8c0a-c6b546dae5b1"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mir fallen ein: Rohstoffe und Teile wie Rahmen, Reifen und Schrauben, Maschinen und Werkzeug, die Halle, Strom, Geld, eine Chefin, die alles plant, und das Wissen, wie man ein Rad zusammenbaut.\n\nSortiert würde ich sagen: **Menschen/Arbeit** (die vier Leute, die Chefin), **Sachen zum Benutzen** (Halle, Werkzeug, Maschinen), **Material, das verbraucht wird** (Rahmen, Reifen, Schrauben, Strom) und **Unsichtbares** (Wissen, Planung). Beim Geld bin ich unsicher, wohin es gehört.",
+   "coach": [
+    "Das ist ein guter Start. Du hast auch an Dinge gedacht, die man nicht anfassen kann, und Benutztes von Verbrauchtem getrennt.\n\nÜblicherweise unterscheidet man **vier Produktionsfaktoren**:\n\n| Faktor | Was gehört dazu? | Bei Kranich |\n|---|---|---|\n| **Arbeit** | was Menschen mit Körper und Kopf tun | die vier Leute, auch das Planen der Chefin |\n| **Natur** | Boden, Rohstoffe aus der Natur, Wasser, Sonne | das Grundstück, auf dem die Halle steht |\n| **Kapital** | hergestellte Dinge, mit denen man weiter produziert | Halle, Werkzeug, Maschinen, gekaufte Reifen, Rahmen und Schrauben, Strom aus dem Netz |\n| **Wissen** | Können, Erfahrung, Pläne | wie man ein Rad zusammenbaut |\n\n- **Gekaufte Teile:** Ein Reifen wurde schon von jemandem hergestellt. Deshalb zählt er zum Kapital, auch wenn er verbraucht wird.\n- **Geld:** Beim Produktionsfaktor Kapital geht es um Dinge. Geld in der Kasse baut noch kein Rad. Es hilft erst, wenn Kranich davon zum Beispiel Werkzeug kauft.\n\nJetzt bist du dran, mit einem neuen Betrieb.\n\n**Tomaten aus der Gärtnerei**\n\nDie erfundene Gärtnerei Morgentau baut Tomaten an. Dazu gehören: der Boden, das Sonnenlicht, Regenwasser, ein Gewächshaus, Gießkannen, das Gießen, das Pflücken und die Erfahrung, woran man kranke Pflanzen erkennt.\n\n**a)** Ordne alle acht Angaben den Faktoren Arbeit, Natur, Kapital und Wissen zu. Begründe die Zuordnung beim Gewächshaus und beim Regenwasser.\n\n**b)** Wähle zwei verschiedene Faktoren aus der Liste. Erkläre, warum sie einander brauchen. Sag dazu, was geschieht, wenn einer von beiden fehlt.\n\n**c)** Das Gießen von Hand kostet jeden Tag 3 Arbeitsstunden. Mit einer Bewässerungsanlage wäre es noch 1 Arbeitsstunde am Tag. Berechne, wie viele Arbeitsstunden die Anlage in 7 Tagen spart. Erkläre, welcher Faktor hier welchen ersetzt und warum das nur zum Teil gelingt.\n\n**d)** Jetzt rückwärts: Eine andere Gärtnerei erntet genauso viele Tomaten wie im Vorjahr. Sie verbraucht dafür nur 800 statt 1 000 Liter Wasser am Tag. Wie könnte neues Wissen erklären, dass die Gärtnerei bei gleicher Ernte weniger Wasser braucht? Beschreibe eine Möglichkeit.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- **Arbeit:** Gießen, Pflücken\n- **Natur:** Boden, Sonnenlicht, Regenwasser\n- **Kapital:** Gewächshaus, Gießkannen\n- **Wissen:** Erfahrung, woran man kranke Pflanzen erkennt\n\nDas Gewächshaus ist Kapital, weil Menschen es gebaut haben und man damit immer wieder Tomaten produziert. Das Regenwasser ist Natur, weil es von selbst vom Himmel kommt und niemand es hergestellt hat.\n\n**b) Arbeit und Wissen**\nSie brauchen einander, weil jemand die Pflanzen anschauen und behandeln muss (Arbeit), aber auch wissen muss, worauf man achtet (Wissen). Fehlt das Wissen, gießt und pflückt man zwar fleißig, übersieht aber kranke Pflanzen. Dann stecken sich andere an und die Ernte wird kleiner. Fehlt die Arbeit, nützt das Wissen nichts, weil keiner etwas tut.\n\n**c) Rechnung**\nGespart pro Tag: 3 h − 1 h = 2 h\nIn 7 Tagen: 7 · 2 h = **14 Arbeitsstunden**\nProbe: 7 · 3 h = 21 h und 7 · 1 h = 7 h, 21 h − 7 h = 14 h ✓\n\nHier ersetzt Kapital (die Anlage) Arbeit. Das klappt nur zum Teil, weil noch 1 Stunde am Tag bleibt. Jemand muss die Anlage wahrscheinlich einstellen, kontrollieren und reparieren. Und das Pflücken übernimmt sie gar nicht.\n\n**d) Weniger Wasser**\nDie Gärtnerei könnte gelernt haben, dass man das Wasser besser langsam und direkt an die Wurzeln gibt und am frühen Morgen gießt, statt mittags alles nass zu machen. Dann verdunstet weniger und weniger läuft daneben. Die Pflanzen bekommen trotzdem genug, also bleibt die Ernte gleich, obwohl es 200 Liter am Tag weniger sind (1 000 − 800).",
+   "coach": [
+    "**Alles richtig: „Produktionsfaktoren eines Betriebs bestimmen“ ist gemeistert und gespeichert.** 🎉\n\n- **a)** Alle acht Angaben sitzen, und deine beiden Begründungen treffen den Kern: Das Gewächshaus wurde gebaut, um damit weiter zu produzieren, das Regenwasser hat niemand hergestellt.\n- **b)** Du hast beide Richtungen erklärt: Arbeit ohne Wissen und Wissen ohne Arbeit. So zeigt sich, dass sich die Faktoren ergänzen.\n- **c)** Die 14 Stunden stimmen. Stark ist auch dein Hinweis, dass die Anlage gar nicht pflückt.\n- **d)** Dein Beispiel ist gut nachvollziehbar. Hier ersetzt **Wissen** einen Teil von **Natur**, nämlich Wasser.\n\nAls Nächstes käme **„Den Aufbau eines Unternehmens erklären“**: welche Bereiche ein Betrieb hat und wie sie zusammenarbeiten.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zu den Produktionsfaktoren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "32279527-c33f-504d-9ce0-b9892804d093",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Produktionsfaktoren sind gespeichert, und beim nächsten Mal kann es mit dem Aufbau eines Unternehmens weitergehen.\n\nWenn du wiederkommst, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). Bis dann, und gut gemacht heute! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Aufbau eines Unternehmens erklären\n\nStell dir vor: Im März bestellt ein Fahrradladen beim Hersteller Kranich **60 Kinderräder**. Am **2. Mai** sollen sie im Laden stehen. Wer im Betrieb muss jetzt was tun?\n\nDarum geht es: Wie ein Unternehmen aufgebaut ist und wie seine Bereiche zusammenarbeiten. Fünf davon sind wichtig:\n\n- Beschaffung\n- Produktion\n- Absatz\n- Finanzierung\n- Personalwesen\n\n**Deine erste Idee:** Was müssen diese Bereiche jeweils für den Auftrag erledigen, und wer braucht dafür etwas von wem? Stichworte reichen, und Raten ist erlaubt.\n\nWenn dir die Begriffe noch nichts sagen, erkläre ich sie dir zuerst am Fahrradbeispiel. Falls du an diesem Ziel schon gearbeitet hast: Frühere Gespräche sehe ich hier nicht, also schreib mir kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine erste Idee: Die Beschaffung kauft die Teile wie Rahmen, Räder und Bremsen, die Produktion baut daraus die 60 Räder, und der Absatz spricht mit dem Laden und liefert bis zum 2. Mai. Die Finanzierung gibt das Geld für die Teile, bevor der Laden bezahlt, und das Personalwesen sorgt dafür, dass genug Leute da sind, weil die Produktion sonst nicht fertig wird.",
+   "coach": [
+    "Das ist ein starker Start. Alle fünf Bereiche haben bei dir die passende Aufgabe. Du hast auch schon zwei Abhängigkeiten erkannt: Die Beschaffung braucht Geld, und die Produktion braucht genug Leute.\n\nErgänzen möchte ich, dass zwischen den Bereichen auch **Informationen** fließen müssen. Der Absatz muss der Produktion melden, dass 60 Räder bis zum 2. Mai gebraucht werden. Sonst weiß sie nicht, was sie bauen soll. Über den fünf Bereichen steht außerdem die **Leitung**, die Ziele setzt und die letzten Entscheidungen trifft.\n\nJetzt probier es an einem neuen Fall, ohne meine Hilfe:\n\n**T-Shirts für den Sportverein**\n\nDie erfundene Druckerei Buntspecht bedruckt T-Shirts. Ein Sportverein bestellt 240 Stück für Freitag. Im Lager liegen 90 unbedruckte T-Shirts. An der Druckmaschine arbeitet immer eine Person. Sie schafft 20 Stück je Stunde. In dieser Woche sind dafür bisher 8 Arbeitsstunden eingeplant.\n\n**a)** Ordne jede Aufgabe einem der fünf Bereiche zu: Farbe bestellen, dem Verein ein Angebot schicken, T-Shirts bedrucken, eine Aushilfe suchen, prüfen, ob das Geld bis zum Monatsende reicht.\n\n**b)** Berechne, wie viele T-Shirts und wie viele Arbeitsstunden noch fehlen. Sag, welcher Bereich welche der beiden Zahlen erfahren muss und warum.\n\n**c)** Jetzt rückwärts: Finde zu jeder Lage den Bereich, der für das Problem zuständig ist. Begründe.\n- **Lage eins:** Aufträge, T-Shirts, Farbe und Geld sind da. Trotzdem steht die Maschine am Montag still. Alle, die sie bedienen können, haben gleichzeitig frei.\n- **Lage zwei:** Am 10. Mai soll neue Farbe gekauft werden. Das Konto ist leer. Seit Wochen war bekannt, dass die nächste große Zahlung erst am 25. Mai kommt.\n\n**d)** Der Inhaber eines anderen Betriebs sagt: „Wir sind nur zu dritt. Also gibt es bei uns keine Beschaffung und keine Finanzierung.“ Erkläre seinen Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Farbe bestellen: Beschaffung\n- dem Verein ein Angebot schicken: Absatz\n- T-Shirts bedrucken: Produktion\n- eine Aushilfe suchen: Personalwesen\n- prüfen, ob das Geld bis Monatsende reicht: Finanzierung\n\n**b) Rechnung**\n- T-Shirts: 240 bestellt − 90 im Lager = **150 T-Shirts fehlen**\n- Zeit: 240 : 20 je Stunde = 12 Stunden nötig, 12 − 8 eingeplant = **4 Stunden fehlen**\n- Probe: 12 · 20 = 240, das passt.\n\nDie 150 T-Shirts muss die **Beschaffung** erfahren, weil sie die Shirts rechtzeitig vor Freitag nachbestellen muss. Die 4 Stunden muss das **Personalwesen** erfahren, weil es jemanden für Mehrarbeit oder eine Aushilfe finden muss. Da immer nur eine Person an der Maschine arbeitet, müssen die 4 Stunden auch zeitlich noch vor Freitag an die Maschine passen.\n\n**c) Rückwärts**\n- **Lage eins: Personalwesen.** Material, Aufträge und Geld sind da, es fehlt nur jemand, der die Maschine bedient. Das Personalwesen hätte die freien Tage so planen müssen, dass immer jemand da ist.\n- **Lage zwei: Finanzierung.** Es war seit Wochen bekannt, dass das Geld erst am 25. Mai kommt. Die Finanzierung hätte die Lücke ab dem 10. Mai vorher überbrücken müssen, zum Beispiel mit einem Kredit oder einem späteren Zahlungstermin beim Lieferanten, den sie mit der Beschaffung abspricht.\n\n**d) Denkfehler**\nDer Inhaber verwechselt Bereiche mit eigenen Abteilungen oder Personen. Ein Bereich ist eine Aufgabe, die erledigt werden muss. Auch zu dritt muss jemand Material einkaufen (Beschaffung) und darauf achten, dass genug Geld für Rechnungen da ist (Finanzierung). Eine Person kann dabei mehrere Bereiche übernehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung beherrschst du das Lernziel **„Den Aufbau eines Unternehmens erklären“**, und es ist gespeichert.\n\n- **a)** Alle fünf Aufgaben hast du richtig zugeordnet.\n- **b)** Beide Fehlmengen stimmen (150 T-Shirts, 4 Stunden), und du hast begründet, wer welche Zahl braucht. Gut ist auch dein Hinweis, dass die 4 Stunden noch vor Freitag an die Maschine passen müssen.\n- **c)** Du hast von beiden Störungen auf den richtigen Bereich geschlossen. Bei Lage zwei zeigt deine Idee mit dem späteren Zahlungstermin auch, wie Finanzierung und Beschaffung zusammenarbeiten.\n- **d)** Du hast den Kern getroffen: Ein Bereich ist eine Aufgabe, keine Abteilung oder Person.\n\nAls Nächstes käme **„Kernprozesse und Unterstützungsprozesse unterscheiden“**: Welche Abläufe bringen die Leistung direkt zur Kundschaft, und welche machen diese Arbeit erst möglich?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Aufbau eines Unternehmens?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d4a38df-527c-534b-8c0a-c6b546dae5b1",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kernprozesse und Unterstützungsprozesse unterscheiden\n\nZurück zum Fahrradhersteller Kranich: Am Dienstag kommen Reifen an, ein Rad wird montiert, Löhne werden abgerechnet und ein Lagerprogramm wird gepflegt. **Was davon bringt das Fahrrad in den Laden?**\n\nEin **Prozess** ist eine Folge von Schritten, die zu einem Ergebnis führt. Man unterscheidet zwei Arten:\n\n- **Kernprozess:** Er trägt direkt zu dem bei, was die Kundschaft bekommt. Beispiel: das Rad montieren.\n- **Unterstützungsprozess:** Er schafft die Voraussetzungen, damit andere diese Leistung erbringen können. Beispiel: Löhne abrechnen.\n\n„Unterstützung“ heißt dabei nicht „unwichtig“. Die Wörter sagen nur, wie nah ein Prozess an der Leistung für die Kundschaft ist.\n\n**Jetzt du:** Kranich lässt abends die Werkstatthalle putzen. Eine Reinigungsfirma putzt für ihre Kundschaft Büros. Ist das Putzen jeweils ein Kern- oder ein Unterstützungsprozess, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei Kranich ist das Putzen ein **Unterstützungsprozess**: Die Kundschaft bekommt Fahrräder, und die saubere Halle hilft nur dabei, dass die Werkstatt gut arbeiten kann.\n\nBei der Reinigungsfirma ist das Putzen ein **Kernprozess**, denn das saubere Büro ist genau die Leistung, die ihre Kundschaft bekommt.\n\nAlso kommt es nicht auf die Tätigkeit selbst an, sondern darauf, was der Betrieb für seine Kundschaft leistet.",
+   "coach": [
+    "Genau, und dein letzter Satz bringt es auf den Punkt: Die Einordnung hängt davon ab, was der Betrieb für seine Kundschaft leistet.\n\nJetzt ein größerer Fall:\n\n**Ein Tag in der Handywerkstatt**\n\nDer erfundene Betrieb Pixelklinik repariert Handys. Drei Personen reparieren je 5 Handys am Tag. Im Betrieb gibt es diese Prozesse:\n\n- Handys annehmen und den Fehler suchen\n- das kaputte Display austauschen\n- die Arbeitszeiten planen\n- die Auftragsdaten sichern, also Kopien davon speichern\n- das reparierte Handy zurückgeben\n\n**a)** Ordne jeden Prozess als Kernprozess oder Unterstützungsprozess ein. Gib jeweils einen kurzen Grund an.\n\n**b)** Nils arbeitet dort und sagt: „Für gesicherte Daten zahlt niemand. Das lassen wir weg.“ Erkläre seinen Denkfehler. Zeig in zwei Schritten, wie das Weglassen am Ende die Kundschaft treffen kann.\n\n**c)** Jetzt rückwärts: Eine Woche lang werden nur 5 Handys am Tag fertig. Der Kundschaft sind aber für jeden Tag so viele Reparaturen zugesagt, wie alle drei Personen zusammen schaffen. Es gibt genug Ersatzteile, und alle Geräte der Werkstatt funktionieren. Die Zusagen standen schon fest, als zwei Personen für dieselbe Woche Urlaub bekamen. Erschließe, welcher Prozess versagt hat. Erkläre anhand der Angaben zu Ersatzteilen und Geräten, welche Ursachen du ausschließen kannst. Berechne, wie viele Reparaturen in 5 Arbeitstagen fehlen.\n\n**d)** Pixelklinik überlegt, das Putzen der Werkstatt an eine Putzfirma abzugeben. Das entlastet das Team, aber die Firma kommt nur einmal pro Woche. Wie würdest du entscheiden? Sag, wer dabei gewinnt und wer verliert, welche Folge für dich schwerer wiegt und warum, und nenne einen Einwand gegen deine Wahl."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnung**\n- Handys annehmen und Fehler suchen: **Kernprozess**, weil damit die Reparatur für die Kundschaft beginnt.\n- Display austauschen: **Kernprozess**, weil das die bezahlte Leistung selbst ist.\n- Arbeitszeiten planen: **Unterstützungsprozess**, weil er nur dafür sorgt, dass zum Reparieren Leute da sind.\n- Auftragsdaten sichern: **Unterstützungsprozess**, weil davon noch kein Handy repariert ist, aber die Arbeit abgesichert wird.\n- Repariertes Handy zurückgeben: **Kernprozess**, weil die Kundschaft erst dann ihre Leistung bekommt.\n\n**b) Denkfehler von Nils**\nEr meint, was nicht direkt bezahlt wird, sei unwichtig. Die Kernprozesse hängen aber davon ab.\n1. Der Computer fällt aus, und ohne Kopie sind die Auftragsdaten weg.\n2. Dann weiß niemand mehr sicher, welches Handy wem gehört, welcher Fehler vorliegt und was zugesagt war. Die Kundschaft wartet länger oder bekommt im schlimmsten Fall das falsche Gerät zurück.\n\n**c) Rückwärts**\nVersagt hat das **Planen der Arbeitszeiten**, ein Unterstützungsprozess. Ersatzteile sind genug da, also liegt es nicht am Nachschub. Alle Geräte funktionieren, also liegt es auch nicht an der Technik. Die Zusagen standen schon fest, trotzdem haben zwei Personen gleichzeitig Urlaub bekommen.\n\nRechnung:\n- zugesagt: 3 · 5 = 15 Reparaturen je Tag\n- fertig: 5 je Tag (das schafft genau eine Person)\n- es fehlen 15 − 5 = 10 je Tag, in 5 Tagen 10 · 5 = **50 Reparaturen**\n- Probe: 75 zugesagt − 25 fertig = 50\n\n**d) Putzfirma**\nIch würde nur abgeben, wenn das Team zwischendurch selbst kurz sauber macht, also vor allem die Arbeitstische jeden Tag abwischt. Die Firma übernimmt einmal pro Woche das gründliche Putzen.\n- Gewinner: das Team, weil es mehr Zeit zum Reparieren hat, und die Putzfirma, weil sie einen Auftrag bekommt.\n- Verlierer: der Betrieb, weil er die Firma bezahlen muss. Ohne das tägliche Abwischen würde auch die Kundschaft verlieren, weil Staub unter das neue Display kommen kann.\n- Schwerer wiegt für mich die Entlastung, weil dadurch eher die Zusagen eingehalten werden. Die Sauberkeit lässt sich mit wenigen Minuten am Tag trotzdem sichern.\n- Einwand: Das tägliche Abwischen kostet wieder Zeit, und vielleicht macht es am Ende keiner. Dann wäre es besser, selbst zu putzen oder die Firma öfter kommen zu lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles stimmt. Nach meiner Einschätzung beherrschst du **„Kernprozesse und Unterstützungsprozesse unterscheiden“**, und das ist gespeichert.\n\n- **a)** Alle fünf Prozesse sind richtig eingeordnet, jeweils mit Blick auf die Leistung für die Kundschaft.\n- **b)** Deine zwei Schritte zeigen klar, wie aus fehlenden Kopien ein Problem für die Kundschaft wird.\n- **c)** Du hast die Ursache gefunden, Ersatzteile und Geräte ausgeschlossen und richtig gerechnet (50 fehlende Reparaturen).\n- **d)** Deine Entscheidung nennt Gewinner, Verlierer, Gewichtung und Einwand. Stark ist die Bedingung mit dem täglichen Abwischen.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Schreibtische aus der Tischlerei Fuchsbau“** mit höchstens 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Hinweise oder Zwischenkontrollen gibt es nicht, die Auswertung kommt danach.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu den Prozessen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aa9db8f6-c81e-5247-8f84-5f2b968ab2c4",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schreibtische aus der Tischlerei Fuchsbau\n\nDas ist die Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite A bis D allein und schick mir alles zusammen als eine Abgabe.\n\n---\n\nAlle Angaben sind erfunden.\n\n**Der Betrieb.** Die Tischlerei Fuchsbau baut Schreibtische. Sie kauft Baumstämme aus einem nahen Wald und sägt sie in der eigenen Werkstatt zu Brettern. Dann schneidet das Team die Teile zu, schleift und lackiert sie und baut die Tische zusammen.\n\n| Person | Aufgaben |\n|---|---|\n| Frau Okafor | leitet den Betrieb |\n| Herr Lindner | bestellt Stämme, Schrauben und Lack |\n| Werkstattteam | baut die Tische |\n| Frau Demir | berät die Kundschaft, nimmt Aufträge an, liefert die Tische aus |\n| Herr Maurer | plant das Geld und bezahlt Rechnungen, stellt Leute ein und rechnet Löhne ab |\n\n**Die Fräse.** Seit Januar schneidet das Team die Teile mit einer computergesteuerten Fräse zu. Das ist eine Maschine, die Holz in Form schneidet. Früher kostete das Zuschneiden 7 Arbeitsstunden je Tisch, jetzt sind es 4. In einer normalen Woche werden 10 Tische zugeschnitten. Die Fräse läuft nur, solange jemand dabei ist, der sie steuert und prüft. Das hat bisher nur Jana aus dem Team gelernt. Sie arbeitet 40 Stunden pro Woche und tut nichts anderes.\n\n**Protokoll einer Woche im Juni**\n- Bestellt sind 10 Tische. Stämme, Schrauben und Lack dafür liegen bereit und sind bezahlt.\n- Das ganze Team ist jeden Tag da.\n- Von Montag bis Mittwoch schneidet Jana jeden Tag 2 Tische zu. Am Donnerstagmorgen startet die Fräse nicht mehr. Ein Teil in ihr ist stark abgenutzt. Sie steht bis Freitagabend still.\n- Von Hand schneidet niemand zu. Alle zugeschnittenen Tische werden noch in dieser Woche fertig.\n- In der Anleitung der Fräse steht: „Alle drei Monate prüfen und abgenutzte Teile wechseln.“ Im Prüfheft steht nur ein Eintrag: „Januar: Fräse eingebaut.“\n\n**Zwei Angebote.** Fuchsbau will einen Ablauf an eine andere Firma abgeben. Beide Angebote kosten gleich viel und sparen gleich viele Arbeitsstunden. Nur eines soll angenommen werden.\n- **Lieferdienst:** Er bringt die Tische bis zur Haustür. Bisher baut Frau Demir sie im Zimmer auf und erfährt dabei, was den Leuten gefällt und was sie stört.\n- **Büroservice:** Er rechnet die Löhne ab. Fragen zum Lohn beantwortet er erst nach einer Woche. Bisher klärt Herr Maurer sie am selben Tag.\n\n### Aufgaben\n\n**A.** Nenne zu jedem der Faktoren Arbeit, Natur, Kapital und Wissen ein Beispiel aus dem Betrieb und begründe die Zuordnung kurz. Berechne, wie viele Arbeitsstunden die Fräse pro Woche beim Zuschneiden spart. Frau Okafor sagt nun: „Die Maschine ersetzt die Arbeit. Mit einer zweiten gleichen Fräse schneiden wir also sofort doppelt so viele Tische zu, auch wenn wir sonst nichts ändern.“ Beurteile diese Behauptung mit dem, was du über das Zusammenwirken und Ersetzen der Faktoren weißt.\n\n**B.** Ordne die Bereiche Beschaffung, Produktion, Absatz, Finanzierung und Personalwesen den Personen oder dem Team zu. Nimm dann an: Herr Maurer fällt vier Wochen lang aus, und niemand übernimmt seine Aufgaben. Eine Rechnung für Stämme ist noch offen. Der Forstbetrieb liefert erst wieder, wenn sie bezahlt ist. Das Holz reicht noch eine Woche. Ersatz gibt es nicht. Danach sind weitere Tische fällig, die das Team erst bauen muss. Erkläre Schritt für Schritt, was die offene Rechnung auslöst, bis die Kundschaft es merkt. Nenne in jedem Schritt den betroffenen Bereich und den Grund. Gib an, ab wann der Produktion das Holz fehlt.\n\n**C.** Nutze das Protokoll der Juniwoche. Berechne, wie viele bestellte Tische am Ende der Woche fehlen. Erschließe, was bei der Pflege der Fräse wahrscheinlich versäumt wurde. Begründe deine Vermutung mit der Anleitung und dem Prüfheft. Schließe zwei andere mögliche Ursachen für die fehlenden Tische mit je einer Angabe aus dem Protokoll aus. Ordne die versäumte Tätigkeit als Kernprozess oder Unterstützungsprozess ein und erkläre, was der Ausfall der Fräse für den weiteren Zuschnitt bedeutete.\n\n**D.** Herr Lindner sagt zu den zwei Angeboten: „Kernprozess ist nur, was in der Werkstatt geschieht. Das Ausliefern ist also genauso Unterstützung wie das Abrechnen der Löhne.“ Beurteile diese Behauptung und ordne dabei beide Abläufe mit Begründung ein. Entscheide dann, welches Angebot Fuchsbau annehmen soll. Begründe deine Entscheidung mit einer Angabe aus dem Material und nenne einen Einwand dagegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Faktoren, Fräse und Behauptung**\n\n- **Arbeit:** Das Werkstattteam schleift, lackiert und baut die Tische zusammen. Hier setzen Menschen ihre Arbeitskraft ein.\n- **Natur:** Die Baumstämme aus dem Wald, weil das Holz ein Rohstoff aus der Natur ist.\n- **Kapital:** Die Fräse. Sie wurde selbst hergestellt und wird genutzt, um etwas anderes herzustellen.\n- **Wissen:** Jana hat gelernt, die Fräse zu steuern und zu prüfen. Ohne dieses Können läuft die Maschine nicht.\n\n**Ersparnis:** 7 − 4 = 3 Stunden je Tisch, 3 · 10 = **30 Arbeitsstunden pro Woche**. Probe: 70 − 40 = 30.\n\n**Behauptung von Frau Okafor:** Sie stimmt so nicht. Die Fräse ersetzt nur einen Teil der Arbeit, denn je Tisch bleiben 4 Stunden. Die Faktoren müssen zusammenwirken: Eine Fräse läuft nur, wenn jemand dabei ist, der sie bedienen kann. Das kann nur Jana, und sie ist mit 10 · 4 = 40 Stunden schon voll ausgelastet. Eine zweite Fräse würde ohne eine zweite geschulte Person stillstehen. Für doppelt so viele Tische bräuchte man außerdem mehr Holz.\n\n**B. Bereiche und offene Rechnung**\n\n- Beschaffung: Herr Lindner\n- Produktion: Werkstattteam\n- Absatz: Frau Demir\n- Finanzierung: Herr Maurer (Geld planen, Rechnungen bezahlen)\n- Personalwesen: Herr Maurer (einstellen, Löhne abrechnen)\n\nFrau Okafor leitet den ganzen Betrieb.\n\nKette:\n1. **Finanzierung:** Die Rechnung bleibt offen, weil Herr Maurer ausfällt und niemand ihn vertritt.\n2. **Beschaffung:** Herr Lindner bekommt keine neuen Stämme, weil der Forstbetrieb erst nach der Bezahlung liefert. Ersatz gibt es nicht.\n3. **Produktion:** Das Holz reicht noch eine Woche. **Ab Beginn der zweiten Woche** fehlt es, und das Team kann die weiteren Tische nicht bauen. Da Herr Maurer vier Wochen fehlt, löst sich das nicht von allein. Die Stämme müssten nach der Lieferung auch erst noch gesägt werden.\n4. **Absatz:** Frau Demir kann die fälligen Tische nicht ausliefern, weil sie nicht gebaut sind. Jetzt merkt es die Kundschaft.\n\n**C. Juniwoche**\n\nZugeschnitten: Montag bis Mittwoch 3 · 2 = 6 Tische. Es fehlen 10 − 6 = **4 Tische**.\n\n**Vermutung:** Wahrscheinlich wurde die **Wartung** versäumt, also das Prüfen und Wechseln abgenutzter Teile. Laut Anleitung ist das alle drei Monate nötig. Eingebaut wurde die Fräse im Januar, also wäre etwa im April eine Prüfung fällig gewesen. Im Prüfheft steht aber nur der Einbau, und jetzt ist ein Teil stark abgenutzt.\n\nAndere Ursachen scheiden aus:\n- **Material** war es nicht, denn Stämme, Schrauben und Lack lagen bereit und waren bezahlt.\n- **Fehlende Leute** waren es nicht, denn das ganze Team war jeden Tag da, also auch Jana.\n\nDie Wartung ist ein **Unterstützungsprozess**: Durch sie entsteht noch kein Tisch, aber sie macht den Zuschnitt erst möglich. Der Ausfall bedeutete, dass der Zuschnitt, ein Kernprozess, am Donnerstag und Freitag ganz stillstand, weil auch niemand von Hand zuschneidet.\n\n**D. Angebote**\n\n**Lindners Behauptung** ist falsch. Es kommt nicht darauf an, ob etwas in der Werkstatt geschieht, sondern ob es direkt zu dem beiträgt, was die Kundschaft bekommt.\n- Das **Ausliefern** ist ein **Kernprozess**, denn erst dadurch kommt der Tisch zur Kundschaft und steht aufgebaut im Zimmer.\n- Das **Abrechnen der Löhne** ist ein **Unterstützungsprozess**. Es sorgt dafür, dass das Team bezahlt wird und weiterarbeitet, gehört aber nicht zur Leistung für die Kundschaft.\n\n**Entscheidung:** Ich würde den **Büroservice** annehmen. Beim Ausliefern erfährt Frau Demir, was den Leuten gefällt und was sie stört. Dieses Wissen kann Fuchsbau nutzen, um die Tische zu verbessern, und es ginge mit dem Lieferdienst verloren, der außerdem nur bis zur Haustür liefert.\n\n**Einwand:** Fragen zum Lohn werden dann erst nach einer Woche statt am selben Tag beantwortet. Wenn jemand zu wenig Geld bekommen hat, ist das für die Person ärgerlich und kann die Stimmung im Team verschlechtern. Trotzdem wiegt für mich der direkte Kontakt zur Kundschaft schwerer. Für dringende Fälle könnte Herr Maurer weiter Ansprechpartner bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Faktoren mit passendem Beispiel und Grund, 30 gesparte Stunden. Die Behauptung hast du richtig widerlegt: Nur Jana kann die Fräse bedienen, und sie ist voll ausgelastet. |\n| **B** | 3 / 3 | Alle Bereiche richtig zugeordnet, lückenlose Kette von der Finanzierung bis zum Absatz, Holzmangel ab der zweiten Woche. |\n| **C** | 3 / 3 | 4 fehlende Tische, versäumte Wartung mit Anleitung und Prüfheft begründet, zwei Ursachen ausgeschlossen, als Unterstützungsprozess eingeordnet und die Folge erklärt. |\n| **D** | 3 / 3 | Lindners Behauptung widerlegt, beide Abläufe eingeordnet, begründet entschieden und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Teil C:** Sie weist zusätzlich darauf hin, dass das Prüfheft offenlässt, ob nur der Eintrag fehlt. Dein „wahrscheinlich“ war deshalb genau richtig.\n- **Teil D:** Auch der Lieferdienst wäre mit guter Begründung möglich gewesen. Dann blieben Lohnfragen am selben Tag geklärt, aber die Kundschaft müsste den Tisch selbst hineintragen und aufbauen.\n\nAls Nächstes käme **„Ziele von Unternehmen unterscheiden“**: Geht es einem Betrieb nur um den Gewinn, und wann stehen sich seine Ziele im Weg?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a20f82c1-d114-5cb3-9511-d201da0954eb",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 18.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2f5df184-de04-569f-b926-f133ca6dcbe3",
+ "label": "why-we-need-laws",
+ "title": "Wozu es Recht gibt",
+ "taskId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+ "contentSha256": "sha256:4af28dfa54b7cd332a079cccb26fc66adea9c5911e83fa84e0686c108352a372",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 120,
+   "firstGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 119
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+     "completed": true,
+     "turn": 122,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+     "completed": true,
+     "turn": 127,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 124,
+   "conversation": 21,
+   "stoppedAtGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 125,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7aa71a598aac5f8bb1a74d675bdd70d4fc489e6b27d8bbe242bb05e3c30933ec",
+    "rubricRevision": "sha256:dc021c0747b161abcbf5378fa8cbdf2ca24fecbb80d723cebcd210571b2acd54",
+    "fingerprint": "sha256:97b851281e7f3e7dc7d7fffc9f954fdcbcacf976389ee0d70d5ec01356af3a18",
+    "passedAt": "2026-12-28T21:44:15.298262Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 129,
+   "taskCoverage": 1,
+   "handedInTurn": 130,
+   "evaluatedInTurn": 130,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 130,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 130,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7aa71a598aac5f8bb1a74d675bdd70d4fc489e6b27d8bbe242bb05e3c30933ec",
+    "rubricRevision": "sha256:dc021c0747b161abcbf5378fa8cbdf2ca24fecbb80d723cebcd210571b2acd54",
+    "fingerprint": "sha256:97b851281e7f3e7dc7d7fffc9f954fdcbcacf976389ee0d70d5ec01356af3a18",
+    "passedAt": "2026-12-28T21:44:15.298262Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+   "toTitle": "Vertragsschluss und Vertragsfolgen erklären",
+   "to": {
+    "block": "when-a-purchase-is-legally-binding",
+    "unitId": "651fc441-6c50-5968-a0e8-31d66c6d45f0"
+   },
+   "turn": 131,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 119,
+   "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 123,
+   "goalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 129,
+   "goalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 131,
+   "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:41:50.920Z",
+   "endedAt": "2026-12-28T21:42:43.013Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:42:43.620Z",
+   "endedAt": "2026-12-28T21:44:32.043Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bb7f2a2a-95c3-5375-8323-51a808e945e6": "Zweck und Wirkung von Rechtsregeln untersuchen",
+  "2aee114f-d0d2-516f-8f95-1b72f707401d": "Die Notwendigkeit einer Rechtsregel beurteilen",
+  "3b019f9c-5b50-5820-b675-64a9ba06faf0": "Flohmarkt in Modellstadt: Was drei Regeln bewirken",
+  "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5": "Vertragsschluss und Vertragsfolgen erklären",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht",
+  "f6a445cb-50d9-5d22-80af-e669509758b0": "Urheberrecht und Persönlichkeitsrecht beachten"
+ },
+ "cost": {
+  "coachUsd": 0.5536,
+  "learnerUsd": 0.1061,
+  "totalUsd": 0.6597
+ },
+ "startedAt": "2026-12-28T21:41:50.920Z",
+ "finishedAt": "2026-12-28T21:44:32.043Z",
+ "transcript": [
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zweck und Wirkung von Rechtsregeln untersuchen**\n\nBeim Verbraucherschutz hast du gesehen, was eine staatliche Regel bewirken soll. Jetzt geht es darum, **wer eine Regel durchsetzen kann** und was das für ihre Wirkung bedeutet.\n\n**Der Fall:** Ruben (24) steht ein Fahrrad im Weg. Wütend tritt er dagegen, um es zu beschädigen. Das Rad gehört Emma (18). Die Reparatur kostet 90 €.\n\nZwei Regeln passen dazu:\n\n> **§ 823 BGB** (Bürgerliches Gesetzbuch): „Wer vorsätzlich oder fahrlässig […] das Eigentum […] eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet.“\n\n> **§ 303 StGB** (Strafgesetzbuch): „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n\nDabei unterscheidet man zwei Bereiche:\n- **Privatrecht** regelt, was Menschen oder Betriebe einander schulden.\n- **Öffentliches Recht** regelt, was der Staat anordnen, verbieten oder bestrafen darf.\n\n**Was meinst du: Welcher Paragraf gehört zu welchem Bereich? Und bekommt Emma ihre 90 € schon dadurch, dass Ruben bestraft wird?**\n\nSchreib deine erste Idee mit kurzer Begründung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zweck und Wirkung von Rechtsregeln untersuchen\n\nDu kennst schon, wie der Staat Verbraucher durch Regeln schützt. Jetzt geht es darum, wer eine Regel durchsetzen kann und ob sie dann auch wirkt.\n\n**Der Fall:** Ruben (24) tritt wütend gegen ein Fahrrad, das ihm im Weg steht, um es zu beschädigen. Das Rad gehört Emma (18). Die Reparatur kostet 90 Euro.\n\nZwei Gesetze passen dazu:\n\n- **§ 823 BGB** (Bürgerliches Gesetzbuch): „Wer vorsätzlich oder fahrlässig […] das Eigentum […] eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet.“\n- **§ 303 StGB** (Strafgesetzbuch): „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n\n**Der Schlüssel:** Frag dich bei jeder Regel, wer sich darin gegenübersteht.\n- **Privatrecht** regelt, was Menschen oder Betriebe einander schulden.\n- **Öffentliches Recht** regelt, was der Staat anordnen, verbieten oder bestrafen darf.\n\n**Deine erste Idee:** Welches der beiden Gesetze gehört zum Privatrecht und welches zum öffentlichen Recht? An welchen Wörtern im Text erkennst du das?\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, § 823 BGB gehört zum Privatrecht, weil dort steht „dem anderen zum Ersatz … verpflichtet“, also Ruben schuldet Emma etwas. § 303 StGB ist öffentliches Recht, weil da „wird … bestraft“ steht und das der Staat mit Freiheits- oder Geldstrafe macht.",
+   "coach": [
+    "Richtig, beides stimmt und ist gut am Wortlaut belegt. Bei § 823 stehen sich Ruben und Emma gegenüber, bei § 303 der Staat und Ruben.\n\n**Was noch dazukommt:** Eine Regel wirkt nicht von allein, jemand muss sie durchsetzen. Im Privatrecht muss die betroffene Person ihren Anspruch selbst verlangen und notfalls klagen. Im öffentlichen Recht handelt der Staat, zum Beispiel Polizei, Gericht oder eine Behörde. Eine Behörde kann für kleinere Verstöße ein **Bußgeld** verlangen, das an den Staat geht.\n\n**Jetzt ein neuer Fall für dich: Der Roller auf dem Leitstreifen**\n\nClara (20) stellt einen Leihroller mitten auf einen Leitstreifen. Das sind Rillen im Gehweg, die blinde Menschen mit einem Stock ertasten. Ben (31) ist blind. Er folgt dem Streifen und stößt gegen den Roller. Sein Stock zerbricht. Ein neuer kostet 60 Euro. Zwei Regeln passen zum Fall:\n\n- **Regel Leitstreifen** (erfundene Regel aus Modellstadt): „Auf einem Leitstreifen darf niemand ein Fahrzeug abstellen. Das Ordnungsamt kann dafür ein Bußgeld verhängen.“ Das Ordnungsamt ist eine Behörde der Stadt.\n- **§ 823 Absatz 1 BGB:** „Wer vorsätzlich oder fahrlässig […] das Eigentum […] eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet.“\n\na) Ordne beide Regeln dem öffentlichen Recht oder dem Privatrecht zu. Belege das jeweils mit Wörtern aus dem Text.\n\nb) Nenne für jede Regel den Zweck. Gib an, wer sie durchsetzen kann.\n\nc) Clara sagt: „Ich habe schon 40 Euro Bußgeld bezahlt. Also muss ich Ben nichts mehr zahlen.“ Finde den Denkfehler. Gib an, wie viel Clara insgesamt zahlen muss.\n\nd) Jetzt rückwärts: Nach 1 Jahr stehen noch genauso viele Roller auf den Leitstreifen wie vor der Regel. Erschließe zwei mögliche Ursachen, die mit der Durchsetzung zu tun haben. Schlage zu einer davon eine Änderung vor."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Regel Leitstreifen: **öffentliches Recht**. „Darf niemand … abstellen“ ist ein Verbot für alle, und „das Ordnungsamt kann … ein Bußgeld verhängen“ zeigt, dass eine Behörde gegenüber der Person handelt.\n- § 823 BGB: **Privatrecht**. „Ist dem anderen zum Ersatz … verpflichtet“ heißt, dass eine Person einer anderen etwas schuldet.\n\n**b) Zweck und Durchsetzung**\n- Regel Leitstreifen: Der Weg soll frei bleiben, damit blinde Menschen sicher gehen können. Sie soll also *vorher* verhindern, dass etwas passiert. Durchsetzen kann sie das Ordnungsamt.\n- § 823: Wer einen Schaden erleidet, soll ihn *nachher* ersetzt bekommen. Durchsetzen muss das Ben selbst: Er verlangt das Geld von Clara und kann notfalls klagen. Das Gericht entscheidet dann.\n\n**c) Denkfehler**\nClara wirft zwei verschiedene Schulden in einen Topf. Das Bußgeld geht an die Stadt, weil sie gegen das Verbot verstoßen hat. Ben bekommt davon nichts. Sein Stock muss extra ersetzt werden, weil Clara ihn fahrlässig beschädigt hat: Sie hätte damit rechnen müssen, dass jemand gegen den Roller stößt.\n\nRechnung: 40 € (an die Stadt) + 60 € (an Ben) = **100 €**\n\n**d) Mögliche Ursachen**\n1. Das Ordnungsamt kontrolliert zu selten, sodass kaum jemand erwischt wird.\n2. Bei Leihrollern weiß das Amt oft nicht, wer den Roller dort abgestellt hat, und kann deshalb kein Bußgeld verhängen.\n\nÄnderung zu 2: Der Verleiher muss speichern, wer den Roller zuletzt benutzt hat, und das dem Ordnungsamt bei einem Verstoß mitteilen. Dann trifft das Bußgeld die richtige Person. Ob das wirklich hilft, müsste man prüfen, indem man die falsch abgestellten Roller vorher und nachher zählt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen. **Das Lernziel „Zweck und Wirkung von Rechtsregeln untersuchen“ ist damit geschafft und gespeichert.**\n\n- **a)** Beide Zuordnungen sind richtig und am Wortlaut belegt. Noch knapper: Beim Leitstreifen stehen sich die Stadt und die Person gegenüber, bei § 823 zwei Privatleute.\n- **b)** Du hast gut unterschieden: Das Verbot soll *vorher* schützen, der Schadensersatz *nachher* ausgleichen.\n- **c)** Richtig erkannt und gerechnet: 40 € an die Stadt und 60 € an Ben, zusammen 100 €.\n- **d)** Beide Ursachen liegen bei der Durchsetzung, und dein Vorschlag passt zur zweiten. Stark ist auch, dass du die Wirkung durch Zählen vorher und nachher prüfen willst.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach ginge es mit **„Die Notwendigkeit einer Rechtsregel beurteilen“** weiter.\n\nMagst du zuerst die Karte machen, oder hast du noch Fragen zum Roller-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2aee114f-d0d2-516f-8f95-1b72f707401d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Notwendigkeit einer Rechtsregel beurteilen\n\nBeim Roller ging es darum, *wie* eine Regel wirkt. Jetzt fragst du: **Braucht es sie überhaupt, oder reicht Fairness?** (Die Lernkarte kannst du später noch machen.)\n\n**Ein Fall:** Samir (14) trägt mit Zustimmung seiner Eltern nach der Schule 1 Stunde lang Prospekte aus. Die Arbeit ist leicht und für ihn geeignet. Um 17 Uhr ist er fertig. Nun sagt sein Chef: „Ab morgen arbeitest du 4 Stunden, bis 20 Uhr.“\n\n**§ 5 Absatz 3 JArbSchG** (Jugendarbeitsschutzgesetz): „Die Kinder dürfen nicht mehr als zwei Stunden täglich, […] nicht zwischen 18 und 8 Uhr […] beschäftigt werden.“ Kind heißt hier: unter 15 Jahre alt.\n\n**Vier Fragen helfen beim Urteilen:**\n- **Schaden:** Wie schwer ist er, und wen trifft er?\n- **Gegenwehr:** Kann sich der Schwächere selbst wehren?\n- **Mildere Lösung:** Genügt eine Absprache, auch wenn sich jemand nicht daran hält?\n- **Preis der Regel:** Welche Freiheit und welches Geld kostet sie?\n\n**Deine erste Idee:** Denk dir die Regel weg. Was könnte mit Samir passieren, und hältst du die Regel deshalb für nötig?\n\nEine kurze Vermutung reicht. Du kannst auch zuerst eine Erklärung am Beispiel haben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Heute hast du **„Zweck und Wirkung von Rechtsregeln untersuchen“** geschafft, und das ist gespeichert.\n\nBeim nächsten Mal geht es mit **„Die Notwendigkeit einer Rechtsregel beurteilen“** weiter. Falls diese Sitzung dann abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bei den Lernkarten dieser Einheit ist **1 Karte fällig**. Wenn du magst, fang damit an. Oder wir machen direkt hier weiter:\n\n**Dein aktives Lernziel: Die Notwendigkeit einer Rechtsregel beurteilen**\n\nDie Frage dahinter: Braucht es für ein Problem wirklich ein Gesetz, oder reicht es, wenn alle fair sind?\n\n**Ein Fall:** Samir (14) trägt mit Zustimmung seiner Eltern nach der Schule 1 Stunde lang Prospekte aus und ist um 17:00 Uhr fertig. Nun sagt sein Chef: „Ab morgen arbeitest du 4 Stunden, bis 20:00 Uhr.“\n\nDas Jugendarbeitsschutzgesetz erlaubt Kindern (hier: unter 15) höchstens 2 Stunden täglich und keine Arbeit zwischen 18:00 und 8:00 Uhr.\n\n**Denk dir dieses Gesetz einmal weg:** Was könnte dann passieren, mit Samir oder auch mit anderen? Und hältst du die Regel für nötig?\n\nSchreib einfach deine erste Idee, sie muss noch nicht fertig sein. Wenn du lieber erst eine Erklärung möchtest, wie man so etwas beurteilt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ohne das Gesetz könnte der Chef Samir einfach länger arbeiten lassen, und dann hätte er kaum noch Zeit für Hausaufgaben oder Schlaf. Ich halte die Regel für nötig, weil man sich nicht darauf verlassen kann, dass alle fair sind, und ein 14-Jähriger sich gegen den Chef schlecht wehren kann, vor allem wenn er das Geld will oder Angst hat, den Job zu verlieren.",
+   "coach": [
+    "Das ist gut begründet. Du nennst eine konkrete Folge (kaum Zeit für Hausaufgaben und Schlaf) und erklärst, warum Fairness allein nicht reicht: Samir ist der Schwächere und hat Angst um den Job.\n\nZwei Dinge kannst du noch mitnehmen:\n\n- Die Regel hat auch einen **Preis**: Sie schränkt Samir selbst ein, falls er freiwillig länger arbeiten will.\n- Eine feste Uhrzeit hilft, **Streit zu klären**, weil man prüfen kann, ob die Grenze überschritten wurde.\n\nProbier das jetzt an einem neuen Fall, diesmal ohne Hilfe.\n\n**Zwei Regeln für den Skateplatz**\n\nDer neue Skateplatz im erfundenen Modellstadt liegt neben einem Pflegeheim. Viele Fahrer kommen aus anderen Orten und kennen einander nicht. Die Menschen im Heim können nicht einfach umziehen. In 3 von 30 Nächten im Juni fuhr noch nach 22:00 Uhr jemand auf dem Platz. Davon wurden viele im Heim wach. Der Stadtrat denkt über zwei Regeln nach. Bei beiden könnte das Ordnungsamt ein Bußgeld verhängen.\n\n- **Regel Nacht:** Von 22:00 Uhr bis 07:00 Uhr darf niemand auf dem Platz fahren.\n- **Regel Rampe:** Wer 10 Minuten auf der Rampe gefahren ist, macht Platz für andere.\n\n**a)** Beschreibe in drei Schritten, was ohne die Regel Nacht geschehen könnte. Begründe jeden Schritt.\n\n**b)** Prüfe, ob die Regel Rampe als Rechtsregel nötig ist. Nutze die Fragen nach dem Schaden, der Gegenwehr und einer milderen Lösung.\n\n**c)** Malte sagt: „In den meisten Nächten war es ruhig. Fast alle sind fair. Also ist die Regel Nacht überflüssig.“ Berechne, in wie viel Prozent der Nächte nach 22:00 Uhr niemand fuhr. Erkläre dann den Denkfehler.\n\n**d)** Beurteile, ob die Regel Nacht nötig ist. Nenne je einen Grund dafür und dagegen und wäge ab. Dann rückwärts: Nenne einen Umstand, unter dem du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ohne die Regel Nacht**\n\n1. Einige fahren auch nach 22:00 Uhr, weil es nicht verboten ist. Viele kommen von außerhalb, kennen die Leute im Heim nicht und merken vielleicht gar nicht, dass sie stören.\n2. Die Menschen im Heim werden wach. Sie können nicht wegziehen und sich also kaum schützen. Schlechter Schlaf schadet gerade alten oder kranken Menschen.\n3. Es gibt Streit, den man schwer lösen kann. Ohne feste Uhrzeit kann jeder sagen, es sei noch nicht zu spät, und das Ordnungsamt kann nichts machen. Weil ständig andere Fahrer da sind, hilft es auch wenig, mit einzelnen zu reden.\n\n**b) Regel Rampe**\n\n- **Schaden:** Wer warten muss, ärgert sich und kommt weniger zum Fahren. Das ist eher klein und nicht dauerhaft.\n- **Gegenwehr:** Die Wartenden sind selbst vor Ort und können fragen, ob sie auch mal drankommen, oder später wiederkommen. Jüngere trauen sich das vielleicht weniger.\n- **Milder:** Ein Schild mit der Bitte, sich abzuwechseln, oder eine Platzregel ohne Bußgeld.\n\nIch finde, als Rechtsregel mit Bußgeld ist sie nicht nötig. Außerdem könnte man die 10 Minuten schwer kontrollieren.\n\n**c) Maltes Aussage**\n\nNächte ohne Fahrer: 30 − 3 = 27\n27 : 30 = 0,9 = **90 %**\nProbe: 3 von 30 sind 10 %, und 90 % + 10 % = 100 %.\n\nDer Denkfehler: Dass fast alle fair sind, heißt nicht, dass niemand gestört wird. Schon eine einzelne Person kann viele im Heim wecken. Die Regel ist gerade für die wenigen da, die sich nicht daran halten würden. 3 Nächte im Monat wären hochgerechnet ungefähr 36 im Jahr, wenn es so bleibt. Man weiß auch nicht, ob im Juni schon eine Regel galt oder wie es in den Ferien ist.\n\n**d) Urteil zur Regel Nacht**\n\n- **Dafür:** Die Heimbewohner werden geschädigt, können nicht ausweichen und sich schlecht wehren. Die Fahrer sind fremd, deshalb reicht Absprache wahrscheinlich nicht.\n- **Dagegen:** Auch die 90 % ruhigen Nächte zeigen, dass es meistens klappt. Die Regel verbietet auch leises Fahren, und vielleicht würde schon ein Schild oder das Ausschalten des Lichts reichen.\n\nIch halte die Regel für nötig, weil der Schlaf der Bewohner wichtiger ist als das Fahren nach 22:00 Uhr, und tagsüber kann man ja weiter fahren.\n\n**Anders urteilen** würde ich, wenn man den Platz nachts einfach abschließen könnte. Dann gäbe es eine mildere Lösung ohne Bußgeld, die genauso gut schützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark gelöst. **„Die Notwendigkeit einer Rechtsregel beurteilen“ hast du aus meiner Sicht erreicht, und das ist gespeichert.**\n\n- **a)** Deine drei Schritte bauen aufeinander auf und sind jeweils begründet, vom Weiterfahren über den gestörten Schlaf bis zum schwer lösbaren Streit.\n- **b)** Du hast Schaden, Gegenwehr und mildere Lösung sauber geprüft und auch an die Jüngeren gedacht.\n- **c)** 90 % stimmt, und du hast den Denkfehler getroffen: Schon wenige können viele stören.\n- **d)** Du wägst Schutz gegen Freiheit ab, und das abschließbare Tor ist ein passender Umstand für ein anderes Urteil.\n\nEin kleiner Feinschliff zu d): Die 90 % ruhigen Nächte sind für sich noch kein starkes Gegenargument, das hast du in c) selbst gezeigt. Stärker ist dein Punkt, dass die Regel auch leises Fahren verbietet.\n\nBei den Lernkarten dieser Einheit ist noch **1 Karte fällig**. Danach käme als Nächstes die Abschlussaufgabe **„Flohmarkt in Modellstadt: Was drei Regeln bewirken“**, eine Prüfung, die du allein bearbeitest.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2aee114f-d0d2-516f-8f95-1b72f707401d",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b019f9c-5b50-5820-b675-64a9ba06faf0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt zum Üben gestartet. Bearbeite und bewerte sie in der Kartenansicht und schreib mir danach **„weiter“**. Dann geht es mit der Abschlussaufgabe zum Flohmarkt weiter.\n\nFalls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 78,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist erledigt.\n\n**Dein aktives Lernziel: Flohmarkt in Modellstadt: Was drei Regeln bewirken**\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Vor der Abgabe gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Angaben sind erfunden. In Modellstadt gibt es jedes Jahr einen Flohmarkt. Dort gelten drei Gesetze von Modellland:\n\n- **Regel Rettungsweg:** „Der Rettungsweg muss frei bleiben. Wer einen Stand darauf stellt, muss ein Bußgeld zahlen.“\n- **Regel Kaution:** „Wer für eine gemietete Sache eine Kaution erhalten hat, muss sie dem Kunden spätestens 7 Tage nach der Rückgabe der Sache zurückzahlen.“\n- **Regel Kinderstand:** „Ein Kind unter 14 Jahren darf nur verkaufen, wenn eine erwachsene Person am Stand ist. Sonst kann das Ordnungsamt den Stand schließen.“\n\nEin Rettungsweg ist ein Weg für Feuerwehr und Krankenwagen. Eine Kaution ist Geld, das ein Kunde als Sicherheit hinterlegt. Er bekommt es wieder, wenn er die Sache heil zurückgibt.\n\n**Die Tische.** Der Verleih Klappfix hat 200 Kunden je einen Tisch vermietet. Jeder Kunde hat 5 Euro Kaution hinterlegt. Alle haben ihren Tisch pünktlich und heil zurückgegeben. Nach 7 Tagen hatte noch niemand seine Kaution zurück. Klappfix antwortet nur auf Briefe mit dem Mietbeleg. Ein Brief kostet 1 Euro Porto und etwa 30 Minuten Zeit. 14 Kunden schickten einen Brief und bekamen ihre 5 Euro sofort. Die übrigen unternahmen nichts und bekamen nichts. Im Jahr davor lief es genauso.\n\n**Die Kinderstände.** Die Regel Kinderstand gilt erst seit diesem Jahr. Im Jahr davor redeten einige erwachsene Händler so lange auf Kinder ein, bis diese ihre Spiele weit unter Wert hergaben. An den meisten Ständen gab es kein Problem. In diesem Jahr meldete niemand mehr so einen Fall. Im Jahr davor gab es 40 Kinderstände. In diesem Jahr waren es 28, weil manche Kinder keinen Erwachsenen fanden, der den ganzen Tag Zeit hatte.\n\n### Aufgaben\n\n**A.** Ordne jede der drei Regeln dem öffentlichen Recht oder dem Privatrecht zu. Begründe jede Zuordnung mit dem Wortlaut der Regel. Nenne außerdem für die Regel Rettungsweg und für die Regel Kaution je einen Zweck.\n\n**B.** Berechne, wie viel Prozent der Kunden ihre Kaution mit einem Brief verlangt haben. Berechne auch, wie viel Euro Kaution Klappfix am Ende behalten hat. Gib mit den Angaben aus dem Fall eine mögliche Erklärung dafür, dass die Regel Kaution hier so wenig bewirkt. Beginne damit, wer die Rückzahlung durchsetzen kann, und ende mit dem Verhalten von Klappfix.\n\n**C.** Eine Abgeordnete möchte die Regel Kaution um einen Satz ergänzen: „Zahlt ein Verleih zu spät, kann das Ordnungsamt ein Bußgeld verhängen.“ Kontrollen beim Verleih sind nicht geplant. Sie sagt: „Sobald der Satz im Gesetz steht, zahlt jeder Verleih pünktlich.“ Erkläre, was der neue Satz gegenüber heute verbessern kann. Beurteile dann ihre Behauptung und begründe dein Urteil. Gib außerdem an, wer das Geld aus dem Bußgeld erhält und ob die Kunden damit schon ihre Kaution zurückhaben.\n\n**D.** Eine Besucherin sagt: „Seit die Regel Kinderstand gilt, hat niemand mehr einen Fall gemeldet. Das beweist: Die Regel ist nötig.“ Beurteile diesen Schluss. Entscheide danach selbst, ob die Regel nötig ist. Erkläre dazu, was ohne die Regel geschehen könnte und warum. Stelle dem einen Grund gegen die Regel aus dem Material gegenüber und begründe, was für dich schwerer wiegt. Nenne zum Schluss eine mildere Lösung, die Kinder schützen könnte, ohne dass an jedem Stand ein Erwachsener sein muss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b019f9c-5b50-5820-b675-64a9ba06faf0"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Öffentliches Recht oder Privatrecht**\n\n- **Rettungsweg: öffentliches Recht.** „Wer einen Stand darauf stellt, muss ein Bußgeld zahlen.“ Ein Bußgeld verlangt der Staat von jemandem, der gegen eine Vorschrift verstößt. Hier stehen sich also Staat und Bürger gegenüber. **Zweck:** Feuerwehr und Krankenwagen sollen im Notfall durchkommen, damit Leben und Gesundheit geschützt sind.\n- **Kaution: Privatrecht.** „… muss sie dem Kunden spätestens 7 Tage nach der Rückgabe … zurückzahlen.“ Es geht um zwei Vertragspartner, Vermieter und Kunde. Eine Behörde oder ein Bußgeld kommt nicht vor. **Zweck:** Der Kunde soll sein Geld rechtzeitig zurückbekommen, der Vermieter darf es nicht einfach behalten.\n- **Kinderstand: öffentliches Recht.** „Sonst kann das Ordnungsamt den Stand schließen.“ Eine Behörde kann von oben eingreifen.\n\n**B. Die Tische**\n\n- Anteil mit Brief: 14 : 200 = 0,07 = **7 %**\n- Ohne Brief: 200 − 14 = 186 Kunden\n- Behaltene Kaution: 186 · 5 € = **930 €**\n- Probe: 200 · 5 € = 1000 €, davon 14 · 5 € = 70 € zurückgezahlt, 1000 € − 70 € = 930 €\n\n**Erklärung:** Durchsetzen muss die Rückzahlung der Kunde selbst, weil keine Behörde das für ihn tut. Dafür braucht er den Mietbeleg, 1 € Porto und etwa 30 Minuten, und am Ende bleiben ihm nur 4 € Vorteil. Vielen ist das zu viel Aufwand, manche haben vielleicht auch den Beleg verloren oder kennen ihr Recht nicht. Klappfix kann damit rechnen, zahlt nur an die, die schreiben, und behält den Rest. Weil das im Vorjahr genauso lief, lohnt sich dieses Verhalten für Klappfix offenbar.\n\n**C. Der neue Satz**\n\n**Was besser werden kann:** Heute muss sich jeder Kunde selbst um sein Geld kümmern. Mit dem Satz hat Klappfix zusätzlich etwas zu verlieren. Ein Kunde könnte den Verleih beim Ordnungsamt melden, und wenn das Bußgeld höher ist als der Gewinn, kann das abschrecken.\n\n**Behauptung:** Sie stimmt so nicht. Ein Satz im Gesetz wirkt nicht von allein. Kontrollen sind nicht geplant, also erfährt das Ordnungsamt wahrscheinlich nur etwas, wenn sich jemand meldet, und bei 5 € machen das vielleicht wenige. Außerdem „kann“ das Amt ein Bußgeld verhängen, es muss nicht. Manche Verleiher zahlen dann vielleicht pünktlicher, aber sicher nicht jeder.\n\n**Geld:** Das Bußgeld geht an den Staat bzw. die Stadtkasse, nicht an die Kunden. Sie haben damit ihre Kaution noch nicht zurück und müssen sie weiterhin selbst verlangen.\n\n**D. Die Kinderstände**\n\n**Der Schluss** ist nicht sicher. Dass etwas nach der Regel passiert, beweist nicht, dass es wegen der Regel passiert. Es gab nur 28 statt 40 Stände, die aufdringlichen Händler waren vielleicht nicht da, oder Kinder haben Fälle nicht gemeldet. Außerdem ist es nur ein Jahr Vergleich. Und selbst wenn die Regel wirkt, ist noch nicht gezeigt, dass nichts Milderes genauso wirken würde.\n\n**Ohne die Regel** könnten einige Händler wieder auf Kinder einreden, bis diese ihre Spiele zu billig hergeben. Kinder kennen den Wert oft nicht gut und trauen sich schwer, einem Erwachsenen Nein zu sagen. Der Händler verdient daran, hat also einen Grund, es wieder zu tun.\n\n**Dagegen:** Es gab 40 − 28 = 12 Kinderstände weniger, das sind 30 %. Manche Kinder durften nicht verkaufen, obwohl es an den meisten Ständen gar kein Problem gab.\n\n**Abwägung:** Für mich wiegt der Schutz schwerer, weil die Kinder sich schlecht selbst wehren können und ein weggegebenes Spiel meistens weg ist. Ich halte die Regel deshalb für nötig, solange es keinen anderen Schutz gibt.\n\n**Mildere Lösung:** Ein eigener Kinderbereich, in dem ein paar Erwachsene vom Veranstalter gemeinsam auf alle Stände aufpassen und bei denen Kinder Hilfe holen können. Dann bräuchte nicht jedes Kind den ganzen Tag einen eigenen Erwachsenen. Wenn das gut klappt, wäre die jetzige strenge Regel nicht mehr nötig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung **„Flohmarkt in Modellstadt“** ist aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Zuordnung und Zwecke | 3 / 3 | Alle drei Regeln richtig zugeordnet und am Wortlaut begründet, beide Zwecke passen. |\n| **B** Die Tische | 3 / 3 | 7 % und 930 € stimmen. Deine Erklärung führt schlüssig vom Kunden über den Aufwand zum Verhalten von Klappfix. |\n| **C** Der neue Satz | 3 / 3 | Du nennst die mögliche Abschreckung, zeigst, warum der Satz allein nichts garantiert, und weißt, dass das Bußgeld nicht an die Kunden geht. |\n| **D** Die Kinderstände | 3 / 3 | Du erkennst, dass „danach“ nicht „deswegen“ heißt, wägst Schutz gegen 12 Stände weniger ab und nennst eine mildere Lösung. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen.\n\n- **Zu B:** Die Musterlösung sagt ausdrücklich, dass die Kunden notfalls auch **klagen** könnten. Bei 5 € wird das aber kaum jemand tun.\n- **Zu D:** Sie zeigt, dass auch das Gegenurteil möglich ist: Wenn eine Ansprechperson für alle Kinderstände schnell helfen kann, dürfte die Freiheit zu verkaufen schwerer wiegen. Dein Kinderbereich geht in dieselbe Richtung.\n\nAls Nächstes käme **„Vertragsschluss und Vertragsfolgen erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+      "expectedStateVersion": 80,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b019f9c-5b50-5820-b675-64a9ba06faf0",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 18
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vertragsschluss und Vertragsfolgen erklären**\n\nNachdem du gerade Regeln eingeordnet hast, geht es jetzt um eine Frage, die bei fast jedem Kauf im Alltag steckt: Ab wann ist man wirklich gebunden, und was kann man tun, wenn die andere Seite nicht liefert?\n\n**Ein Fall:** Jonas (19) zeigt Mira (20) sein Fahrrad und sagt: „Ich verkaufe es dir für 300 Euro.“ Mira antwortet sofort: „Ja, für 300 Euro nehme ich es.“ Am Samstag wollen sie Fahrrad und Geld tauschen. Niemand hat etwas unterschrieben.\n\n**Ein Gesetzesauszug dazu (§ 433 BGB, gekürzt):** „Durch den Kaufvertrag wird der Verkäufer einer Sache verpflichtet, dem Käufer die Sache zu übergeben und das Eigentum an der Sache zu verschaffen. […] Der Käufer ist verpflichtet, dem Verkäufer den vereinbarten Kaufpreis zu zahlen und die gekaufte Sache abzunehmen.“\n\nWas meinst du:\n\n1. Gibt es schon am Gesprächstag einen Vertrag, und woran machst du das fest?\n2. Was darf Mira von Jonas verlangen, und was Jonas von Mira?\n\nEine erste Vermutung reicht. Wenn du lieber erst erklärt haben möchtest, wie ein Vertrag zustande kommt, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

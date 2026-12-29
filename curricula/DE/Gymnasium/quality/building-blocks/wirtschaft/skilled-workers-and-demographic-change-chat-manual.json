@@ -1,0 +1,935 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7cfa577f-cc3f-58fe-ad81-83586f6cb9c7",
+ "label": "skilled-workers-and-demographic-change",
+ "title": "Fachkräfte und Demografie",
+ "taskId": "97213419-d950-5c9a-a11b-e71348269a5a",
+ "contentSha256": "sha256:b332e11ab775537fe12ef390c8b7362844f7cb865c752c6aaa9114fc1ed31eac",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 188,
+   "firstGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 187
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+     "completed": true,
+     "turn": 190,
+     "conversation": 35,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+     "completed": true,
+     "turn": 195,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 192,
+   "conversation": 35,
+   "stoppedAtGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 193,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "97213419-d950-5c9a-a11b-e71348269a5a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:48c9c61d3e57db5ed85ac65f01bc4bd9b83a0f5bd20cdf8686cb81741ad78dde",
+    "rubricRevision": "sha256:7f241b2abbe7f2b06f66437fe0c152eade8c8ea4aab6397c1221f426af1e0fe5",
+    "fingerprint": "sha256:ea86972d5cdb122356aa1c764d6f3ee680ba3c01089cf02496d78656b1ca1c3c",
+    "passedAt": "2026-12-28T22:42:27.861080Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 196,
+   "taskCoverage": 1,
+   "handedInTurn": 197,
+   "evaluatedInTurn": 197,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 197,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 197,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:48c9c61d3e57db5ed85ac65f01bc4bd9b83a0f5bd20cdf8686cb81741ad78dde",
+    "rubricRevision": "sha256:7f241b2abbe7f2b06f66437fe0c152eade8c8ea4aab6397c1221f426af1e0fe5",
+    "fingerprint": "sha256:ea86972d5cdb122356aa1c764d6f3ee680ba3c01089cf02496d78656b1ca1c3c",
+    "passedAt": "2026-12-28T22:42:27.861080Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+   "toTitle": "Die Wirkung einer Weiterbildung beurteilen",
+   "to": {
+    "block": "what-works-against-unemployment",
+    "unitId": "3540cc29-7030-5c98-9085-a3c8799eff39"
+   },
+   "turn": 198,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 187,
+   "goalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 191,
+   "goalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 196,
+   "goalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 198,
+   "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:39:46.453Z",
+   "endedAt": "2026-12-28T22:40:36.209Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:40:36.944Z",
+   "endedAt": "2026-12-28T22:42:46.591Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b727bdda-ea96-5acd-b23f-ed94777ba7a0": "Folgen des demografischen Wandels für den Arbeitsmarkt erklären",
+  "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b": "Wege der Fachkräftesicherung bewerten",
+  "97213419-d950-5c9a-a11b-e71348269a5a": "Pflege und Banken: Wiesental plant für zehn Jahre",
+  "b84f3f68-4d35-5277-9c9d-a6506d147414": "Die Wirkung einer Weiterbildung beurteilen",
+  "eee7217a-c2fb-58b6-ba84-2a8d5235edb5": "Arbeitsmarktpolitische Maßnahmen Fällen zuordnen"
+ },
+ "cost": {
+  "coachUsd": 0.5724,
+  "learnerUsd": 0.1323,
+  "totalUsd": 0.7047
+ },
+ "startedAt": "2026-12-28T22:39:46.453Z",
+ "finishedAt": "2026-12-28T22:42:46.591Z",
+ "transcript": [
+  {
+   "index": 187,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen des demografischen Wandels für den Arbeitsmarkt erklären\n\nEs geht um eine erfundene Modellregion, Auetal: Dort arbeiten **1 000 Fahrkräfte** in Bussen, alle in Vollzeit, und bei 20 € Stundenlohn werden genau so viele gebraucht.\n\n| Alter heute | Fahrkräfte |\n|---|---|\n| unter 35 Jahren | 200 |\n| 35 bis 54 Jahre | 450 |\n| ab 55 Jahren | 350 |\n\nIn den nächsten zehn Jahren gehen im Modell alle ab 55 in Rente. Außerdem wechseln 50 Jüngere den Beruf, und 250 Menschen kommen neu dazu. Der Fahrplan soll gleich bleiben.\n\n**Was meinst du: Fehlen in zehn Jahren Leute am Steuer, und was würde dann mit dem Lohn passieren?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Folgen des demografischen Wandels für den Arbeitsmarkt erklären**\n\nEs geht darum, was es für offene Stellen und Löhne bedeutet, wenn in einem Beruf viele Ältere in Rente gehen.\n\n**Ein Beispiel zum Einstieg** (erfundene Modellregion Auetal):\nDort arbeiten 1.000 Menschen in Vollzeit als Busfahrkräfte. Beim heutigen Stundenlohn von 20 € werden auch genau 1.000 gebraucht.\n\n| Alter heute | Fahrkräfte |\n|---|---|\n| unter 35 Jahren | 200 |\n| 35 bis 54 Jahre | 450 |\n| ab 55 Jahren | 350 |\n\n**Was meinst du: Fehlen in zehn Jahren Leute am Steuer?** Sag einfach deine erste Idee: Was lässt sich aus der Tabelle schließen, und welche Angaben bräuchtest du noch?\n\nWenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an diesem Beispiel. Falls du schon einmal daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ja, wahrscheinlich fehlen Leute, weil die 350 ab 55 in zehn Jahren zum größten Teil in Rente sind und es dann ohne Nachwuchs nur noch etwa 650 wären. Dafür müsste ich aber wissen, wie viele neu anfangen oder von anderswo dazukommen, wie viele sonst den Beruf wechseln und ob dann immer noch 1.000 gebraucht werden.",
+   "coach": [
+    "**Das ist ein guter Ansatz.** Du hast nicht einfach von „viele Ältere“ auf „Mangel“ geschlossen, sondern die offenen Punkte benannt: Zugänge, Berufswechsel und künftige Nachfrage. Deine 650 stimmen, wenn alle 350 in Rente gehen und niemand nachkommt oder wechselt.\n\nJetzt kannst du das an einem neuen Fall durchrechnen und auch den Lohn mit ins Spiel bringen.\n\n### Wer verlegt in zehn Jahren die Leitungen?\n\nAlle Angaben sind erfundene Modelldaten. In der Modellregion Nordtal verlegen 600 Elektronikerinnen und Elektroniker Leitungen in Gebäuden. Beim heutigen Lohn werden genau so viele gebraucht.\n\n| Alter heute in Jahren | Beschäftigte |\n|---|---|\n| unter 35 | 150 |\n| 35 bis 54 | 270 |\n| ab 55 | 180 |\n\nAlle ab 55 gehen in den nächsten zehn Jahren in Rente, die Jüngeren noch nicht. Außerdem wechseln 30 Jüngere den Beruf. Neu in den Beruf kommen 120 Menschen. In zehn Jahren brauchen die Betriebe beim heutigen Lohn 640 Fachkräfte, weil mehr Gebäude umgebaut werden.\n\n**a)** Berechne, wie viele Fachkräfte in zehn Jahren beim heutigen Lohn ihre Arbeit anbieten. Berechne dann, wie viele Stellen offen bleiben.\n\n**b)** Erkläre in einer Wirkungskette, wie sich der Lohn im Modell verändert. Zeig, wie der neue Lohn die Lücke von beiden Seiten verkleinert.\n\n**c)** Eine Betriebsleiterin sagt: „180 Leute gehen in Rente. Also bleiben in zehn Jahren 180 Stellen offen.“ Erkläre, was sie alles übersieht.\n\n**d)** Jetzt rückwärts: Die Region Südtal hat heute genau dieselben Beschäftigten, Abgänge und Zugänge wie Nordtal. Trotzdem ist dort in zehn Jahren beim heutigen Lohn keine Stelle offen, und 20 Fachkräfte finden keine Stelle. Erschließe, wie viele Fachkräfte die Betriebe in Südtal dann brauchen. Nenne eine mögliche Ursache und die Folge für den Lohn.\n\nVersuch es selbst. Stichworte und Pfeile reichen für die Wirkungskette, und wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nAngebot in zehn Jahren: 600 − 180 (Rente) − 30 (Wechsel) + 120 (neu) = **510 Fachkräfte**\nOffene Stellen: 640 − 510 = **130**\nProbe über die Veränderungen: 180 + 30 − 120 = 90 weniger Angebot, dazu 40 mehr Nachfrage, also 90 + 40 = 130.\n\n**b)**\nNachfrage (640) > Angebot (510) → Betriebe konkurrieren um Fachkräfte → sie bieten mehr Lohn → Lohn steigt.\n\nDann von beiden Seiten:\n- Angebot steigt: Mehr Leute machen die Ausbildung oder kommen aus anderen Regionen, weniger wechseln weg, manche stocken Stunden auf.\n- Nachgefragte Menge sinkt: Handwerkerleistungen werden teurer, manche verschieben den Umbau, und Betriebe sparen Arbeit, z. B. durch vorgefertigte Teile.\n\n→ Die Lücke wird kleiner. Ganz zu ist sie im Modell erst, wenn Angebot und Nachfrage beim neuen Lohn gleich sind. Das kann dauern, weil eine Ausbildung Jahre braucht.\n\n**c)**\nSie übersieht:\n- die 120 Neuen (Lücke kleiner)\n- die 30, die wechseln (Lücke größer)\n- die 40 zusätzlich gebrauchten Fachkräfte (Lücke größer)\n- dass der Lohn steigen kann und die Lücke dann schrumpft\n\nRechnung: 180 − 120 + 30 + 40 = 130, nicht 180.\n\n**d)**\nDas Angebot ist wie in Nordtal 510. Wenn 20 keine Stelle finden, brauchen die Betriebe 510 − 20 = **490 Fachkräfte**.\nMögliche Ursache: Es wird viel weniger gebaut und umgebaut, z. B. weil Kredite teuer sind.\nFolge: Es gibt mehr Anbieter als Stellen, also gerät der Lohn unter Druck und sinkt im Modell. In echt sinken Löhne wegen Verträgen aber oft nicht sofort, sie steigen dann vielleicht nur langsamer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Folgen des demografischen Wandels für den Arbeitsmarkt erklären“ ist damit geschafft und gespeichert.**\n\n- **a)** 510 Fachkräfte und 130 offene Stellen stimmen, und deine Gegenprobe (90 weniger Angebot plus 40 mehr Nachfrage) sichert das Ergebnis gut ab.\n- **b)** Deine Wirkungskette zeigt beide Seiten: Beim höheren Lohn bieten mehr Menschen ihre Arbeit an, und die Betriebe fragen weniger nach. Gut ist auch der Hinweis, dass das wegen der Ausbildungszeit dauern kann.\n- **c)** Du hast alles erfasst, was die Betriebsleiterin übersieht. 180 Renten sind eben nicht 180 offene Stellen.\n- **d)** Der Rückschluss auf 490 ist richtig, mit passender Ursache und Lohnfolge. Gegenüber den heutigen 600 ist die Nachfrage dort also deutlich gesunken. Deshalb entsteht trotz der Renten ein Überschuss.\n\nAls Nächstes käme **„Wege der Fachkräftesicherung bewerten“**: Was hilft gegen den Mangel, wie schnell wirkt es und wo sind die Grenzen?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wege der Fachkräftesicherung bewerten**\n\nZurück nach Auetal, diesmal mit neuen Modelldaten: In zehn Jahren fehlen **150 Fahrkräfte** in Vollzeit, wenn Lohn und Fahrplan gleich bleiben. Das Geld reicht nur für **zwei Wege** dagegen.\n\nDie Tabelle zeigt, wie viele Vollzeitkräfte jeder Weg zusätzlich bringt oder durch Technik einspart:\n\n| | nach 1 Jahr | nach 5 Jahren | nach 10 Jahren |\n|---|---|---|---|\n| **Lücke ohne Maßnahme** | 15 | 75 | 150 |\n| Ausbildung | 0 | 20 | 70 |\n| Zuwanderung | 5 | 40 | 50 |\n| Höhere Erwerbsbeteiligung | 15 | 35 | 15 |\n| Automatisierung | 0 | 10 | 50 |\n\n*Höhere Erwerbsbeteiligung* heißt: Mehr Menschen arbeiten oder suchen Arbeit, zum Beispiel weil sie in den Beruf zurückkehren oder länger im Beruf bleiben.\n\n**Welche zwei Wege würdest du wählen, und warum?** Überlege dabei:\n- Wie weit schließen sie die Lücke, früh und spät?\n- Warum wirken sie so schnell oder langsam, und wie lange halten sie an?\n- Wo liegt bei jedem der beiden die Grenze?\n\nEine erste Einschätzung reicht. Wenn du lieber zuerst eine Erklärung zu den vier Wegen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, denn die aktuelle Sitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege der Fachkräftesicherung bewerten\n\nEs geht um die Frage: **Wenn Fachkräfte fehlen, welche Wege helfen wie stark, wie schnell und wie lange, und wo stoßen sie an Grenzen?** Was du dazu schon in früheren Gesprächen gelöst hast, sehe ich nicht. Hier ist eine Aufgabe, die alles verbindet.\n\n### Zu wenige Köche im Seetal\n\nAlle Angaben sind erfundene Modelldaten. In der Modellregion Seetal fehlen $36$ Köchinnen und Köche, gerechnet in Vollzeitkräften. Ohne Maßnahme bleibt die Lücke zehn Jahre lang so groß. Eine Vollzeitkraft arbeitet $40$ Stunden pro Woche. Vier Vorschläge liegen vor:\n\n- **Mehr Stunden:** $50$ Teilzeitkräfte arbeiten dauerhaft je $8$ Stunden pro Woche mehr, sobald die Betriebe feste Arbeitszeiten anbieten. Das gelingt in wenigen Monaten.\n- **Ausbildung:** Zum Start und danach jedes Jahr beginnt ein neuer Jahrgang mit $20$ zusätzlichen Auszubildenden. Die Ausbildung dauert drei Jahre. Aus jedem Jahrgang stehen danach $15$ dauerhaft als Vollzeitkraft in der Region zur Verfügung.\n- **Zuwanderung:** $30$ Fachkräfte ziehen zu. Nach einem Jahr sind Sprache und Anerkennung geschafft, und $24$ arbeiten als Vollzeitkraft in der Region. Nach zehn Jahren sind es noch $12$.\n- **Automatisierung:** Große Küchen kaufen Maschinen zum Schneiden und Spülen. Nach zwei Jahren brauchen sie $8$ Vollzeitkräfte weniger.\n\n**a)** Berechne, wie viele Vollzeitkräfte der Vorschlag „Mehr Stunden“ bringt. Berechne auch, wie viele die Ausbildung genau fünf Jahre nach dem Start gebracht hat.\n\n**b)** Gib für jeden Vorschlag an, ob er das Angebot erhöht oder die Nachfrage senkt. Begründe, warum „Mehr Stunden“ schneller wirkt als die Ausbildung.\n\n**c)** Ein Hotelbesitzer sagt: „Die Ausbildung schließt nach fünf Jahren die ganze Lücke. Also reicht sie allein.“ Beurteile das für das Ziel nach fünf Jahren und für Küchen, die früher Hilfe brauchen. Nenne auch eine Grenze der Ausbildung.\n\n**d)** Jetzt rückwärts: Der Rat wählt zuerst nur „Mehr Stunden“ und „Zuwanderung“. Dann hört er einen Einwand und nimmt die Ausbildung dazu. Erschließe mit Zahlen, welches Argument vorher gefehlt hat.\n\nSchick mir deine Lösung, gern auch in Stichpunkten. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Mehr Stunden: 50 · 8 h = 400 h pro Woche, 400 : 40 = **10 Vollzeitkräfte**.\n- Ausbildung: Die Jahrgänge starten im Jahr 0, 1, 2, … und sind jeweils 3 Jahre später fertig, also im Jahr 3, 4, 5. Nach genau fünf Jahren sind das 3 Jahrgänge: 3 · 15 = **45 Vollzeitkräfte** (der dritte wird gerade fertig, den zähle ich mit).\n\n**b)**\n- Mehr Stunden, Ausbildung und Zuwanderung erhöhen das **Angebot** an Arbeit.\n- Die Automatisierung senkt die **Nachfrage**, weil die Küchen 8 Vollzeitkräfte weniger brauchen.\n- „Mehr Stunden“ wirkt schneller, weil die Leute schon ausgebildet sind und in der Region arbeiten. Es braucht nur feste Arbeitszeiten, und das geht in wenigen Monaten. Bei der Ausbildung kommt die erste fertige Kraft erst nach 3 Jahren.\n\n**c)**\n- Für das Ziel nach fünf Jahren hat der Hotelbesitzer im Modell recht: 45 ist größer als 36, rechnerisch sind es sogar 9 mehr als nötig.\n- Für Küchen, die früher Hilfe brauchen, reicht sie nicht. In den ersten zwei Jahren bringt sie 0, nach 3 Jahren 15 (es fehlen noch 21), nach 4 Jahren 30 (es fehlen noch 6).\n- Grenze: Es müssen sich jedes Jahr 20 zusätzliche Leute finden, die Köchin oder Koch werden wollen, und Betriebe, die sie ausbilden. Außerdem bleiben von 20 nur 15 in der Region.\n\n**d)**\n- Nach 1 Jahr: 10 + 24 = 34, es fehlen nur noch 2. Das sieht fast gelöst aus.\n- Nach 10 Jahren: 10 + 12 = 22, es fehlen wieder 36 − 22 = **14**.\n- Das fehlende Argument war also die **Dauerhaftigkeit**: Die Zuwanderung lässt nach, weil nicht alle bleiben. Die Ausbildung hilft kurzfristig nicht, liefert aber nach und nach dauerhaft Nachwuchs. Nach 10 Jahren sind 8 Jahrgänge fertig (Start im Jahr 0 bis 7), also 8 · 15 = 120. Damit wären die 14 locker gedeckt. Vielleicht bräuchte man dann sogar nicht mehr jedes Jahr so viele zusätzliche Azubis.",
+   "coach": [
+    "**Das ist alles richtig, auch die Rechnungen.** Stark ist, dass du bei c) zwischen dem Ziel nach fünf Jahren und den Jahren davor unterscheidest. Bei d) hast du die fehlende Dauer mit Zahlen belegt (nach zehn Jahren fehlen 14) und gezeigt, dass die Ausbildung das auffängt.\n\nFür das Lernziel fehlen noch zwei Dinge: ein Urteil über die **Automatisierung** und eines über eine **höhere Erwerbsbeteiligung**. Dazu eine kurze Anschlussaufgabe, weiter mit erfundenen Daten:\n\nDer Rat in Seetal bleibt zunächst bei „Mehr Stunden“ und „Zuwanderung“, ohne Ausbildung. Er kann **nur einen** weiteren Vorschlag bezahlen:\n\n- **Rückkehr:** $24$ gelernte Köchinnen und Köche, die derzeit weder arbeiten noch Arbeit suchen, fangen nach einem halben Jahr mit je $30$ Stunden pro Woche an. Viele von ihnen sind älter. Nach zehn Jahren arbeiten nur noch so viele von ihnen, dass es $6$ Vollzeitkräfte sind.\n- **Automatisierung:** wie oben. Nach zwei Jahren werden $8$ Vollzeitkräfte weniger gebraucht, solange die Maschinen laufen.\n\n**a)** Welchen Vorschlag würdest du wählen? Vergleiche beide danach, wie stark, wie schnell und wie lange sie wirken, nenne für jeden eine Grenze und begründe deine Entscheidung.\n\n**b)** Warum steigt durch „Rückkehr“ die Erwerbsbeteiligung, durch „Mehr Stunden“ aber nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Rückkehr bringt am Anfang 24 · 30 h = 720 h pro Woche, 720 : 40 = **18 Vollzeitkräfte**. Die Automatisierung senkt den Bedarf um **8**, also von 36 auf 28.\n\n| Zeitpunkt | Lücke mit Rückkehr | Lücke mit Automatisierung |\n|---|---|---|\n| nach ½ Jahr | 36 − 10 − 18 = 8 | 36 − 10 = 26 |\n| nach 1 Jahr | 36 − 10 − 24 − 18 = −16 (16 mehr als nötig) | 36 − 10 − 24 = 2 |\n| nach 2 Jahren (Zuwanderung noch mit 24 angenommen) | −16 | 28 − 34 = −6 (6 mehr als nötig) |\n| nach 10 Jahren | 36 − 10 − 12 − 6 = **8** | 28 − 10 − 12 = **6** |\n\n- **Stärke:** Rückkehr ist zuerst viel stärker (18 statt 8), nach zehn Jahren aber schwächer (6 statt 8).\n- **Tempo:** Rückkehr wirkt nach einem halben Jahr, die Automatisierung erst nach zwei Jahren.\n- **Dauer:** Die Automatisierung bleibt, solange die Maschinen laufen. Die Rückkehr lässt nach.\n- **Grenze Rückkehr:** Die Leute müssen wirklich zurückwollen, dafür braucht es wohl gute Arbeitsbedingungen. Und viele sind älter und hören früher auf.\n- **Grenze Automatisierung:** Sie hilft nur großen Küchen und nur beim Schneiden und Spülen, nicht beim Kochen. Kleine Gasthäuser haben davon nichts.\n\n**Entscheidung:** Ich würde die **Rückkehr** wählen. Die Lücke ist am Anfang am größten, weil die Zugezogenen erst nach einem Jahr arbeiten, und da hilft die Rückkehr sofort. Der Nachteil ist, dass nach zehn Jahren 8 statt 6 fehlen. Wenn dem Rat die lange Frist am wichtigsten ist, spricht das für die Maschinen. Keiner von beiden schließt die Lücke dauerhaft, deshalb bräuchte man später doch die Ausbildung.\n\n**b)** Zur Erwerbsbeteiligung zählt, wer arbeitet oder Arbeit sucht, gemessen an der Bevölkerung im erwerbsfähigen Alter. Die Rückkehrer haben vorher weder gearbeitet noch gesucht, also kommen sie neu dazu und die Quote steigt. Die Teilzeitkräfte bei „Mehr Stunden“ arbeiten schon und zählen bereits mit. Es steigen nur ihre Stunden, nicht die Zahl der Personen.",
+   "coach": [
+    "**Dein Ergebnis stimmt vollständig. Das Lernziel „Wege der Fachkräftesicherung bewerten“ ist damit gemeistert und gespeichert.**\n\n- **Vergleich:** Du hast beide Wege zu mehreren Zeitpunkten gegen die Lücke gehalten. So wird sichtbar, dass die Rückkehr am Anfang vorn liegt und nach zehn Jahren die Automatisierung.\n- **Urteil:** Deine Entscheidung für die Rückkehr ist gut begründet. Du sagst auch, was dafür in Kauf zu nehmen ist und bei welcher Gewichtung die Wahl anders ausfiele.\n- **Erwerbsbeteiligung:** Du trennst sauber zwischen mehr Personen und mehr Stunden.\n\nAls Nächstes wird die Prüfungsaufgabe **„Pflege und Banken: Wiesental plant für zehn Jahre“** vorgeschlagen. Du löst sie allein, und Rückmeldung gibt es erst nach der Abgabe.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fbd0f7b-839b-5fe5-a257-8e0f6d24751b",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97213419-d950-5c9a-a11b-e71348269a5a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflege und Banken: Wiesental plant für zehn Jahre\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **gesammelt in einer Abgabe** ab. Rückmeldung gibt es erst danach.\n\n---\n\nAlle Regionen, Länder und Zahlen sind erfundene Modelldaten. Alle Beschäftigten sind ausgebildete Fachkräfte und arbeiten in Vollzeit. Jede Stelle ist eine Vollzeitstelle.\n\n### Material: Zwei Berufe in Wiesental\n\n| | Pflege | Banken |\n|---|---|---|\n| Beschäftigte heute, unter $35$ Jahre | $500$ | $120$ |\n| Beschäftigte heute, $35$ bis $54$ Jahre | $1\\,000$ | $360$ |\n| Beschäftigte heute, ab $55$ Jahre | $500$ | $320$ |\n| Beschäftigte heute insgesamt | $2\\,000$ | $800$ |\n| Jüngere, die in den nächsten zehn Jahren den Beruf verlassen | $200$ | $60$ |\n| Neue, die in den nächsten zehn Jahren dazukommen | $450$ | $140$ |\n| Bedarf in zehn Jahren beim heutigen Lohn | $2\\,100$ | $500$ |\n\nHeute stimmen Angebot und Bedarf in beiden Berufen überein. Alle ab $55$ Jahre gehen in den nächsten zehn Jahren in Rente, die Jüngeren noch nicht. Der Bedarf ändert sich, weil es mehr sehr alte Menschen gibt und weil viele Bankkunden ihre Geschäfte online erledigen.\n\n### Material: Zwei Nachbarregionen\n\nOst und West wählten vor zehn Jahren je einen der vier Wege Ausbildung, Zuwanderung, höhere Erwerbsbeteiligung oder Automatisierung. Es wurden immer gleich viele Menschen gleich gut gepflegt. Der Lohn blieb gleich. Ohne die Maßnahme hätte sich keine Zahl geändert. Alle, die in einer der beiden Regionen in der Pflege arbeiten, wohnen auch dort. Ausgebildete Pflegekräfte ohne Pflegestelle in ihrer Wohnregion arbeiten nicht und suchen keine Arbeit.\n\n| Region | Angabe | zu Beginn | nach einem Jahr | nach fünf Jahren | nach zehn Jahren |\n|---|---|---|---|---|---|\n| Ost | ausgebildete Pflegekräfte, die dort wohnen | $1\\,000$ | $1\\,000$ | $1\\,000$ | $1\\,000$ |\n| Ost | davon vor Ort in der Pflege beschäftigt | $800$ | $860$ | $860$ | $860$ |\n| Ost | Bedarf an Pflegekräften | $900$ | $900$ | $900$ | $900$ |\n| West | ausgebildete Pflegekräfte, die dort wohnen | $1\\,000$ | $1\\,000$ | $1\\,000$ | $1\\,000$ |\n| West | davon vor Ort in der Pflege beschäftigt | $800$ | $800$ | $800$ | $800$ |\n| West | Bedarf an Pflegekräften | $900$ | $900$ | $880$ | $840$ |\n\n### Material: Zwei Strategien für die Pflege in Wiesental\n\nWiesental hat Geld für genau eine von zwei Strategien. Beide kosten gleich viel. Ihre Wirkung ist in der ersten Tabelle noch nicht enthalten.\n\n- **Strategie Ausbildung:** Zum Start und danach jedes Jahr beginnt ein neuer Jahrgang mit $40$ zusätzlichen Auszubildenden. Die Ausbildung dauert drei Jahre. Aus jedem Jahrgang bleiben danach $30$ Pflegekräfte in der Region. Ob sich jedes Jahr genug Bewerber finden, ist unsicher.\n- **Strategie Zuwanderung:** Die Region wirbt fünf Jahre lang ausgebildete Pflegekräfte aus dem Modellland Norania an. Sprache und Anerkennung dauern etwa ein Jahr. Einige ziehen später in andere Regionen. Auch in Norania sind Pflegekräfte knapp.\n\n| Zusätzliche Pflegekräfte | nach zwei Jahren | nach fünf Jahren | nach zehn Jahren |\n|---|---|---|---|\n| Strategie Ausbildung | $0$ | $90$ | $240$ |\n| Strategie Zuwanderung | $100$ | $130$ | $90$ |\n\nIn zwei Jahren öffnet in Wiesental ein neues Pflegeheim. Es sucht dann $80$ zusätzliche Pflegekräfte. Sie sind im Bedarf der ersten Tabelle schon enthalten.\n\n---\n\n### Aufgaben\n\n**A.** Berechne für die Pflege und für die Banken in Wiesental, wie viel Prozent der Beschäftigten heute mindestens $55$ Jahre alt sind. Berechne dann für die Pflege das Angebot an Arbeitskräften in zehn Jahren beim heutigen Lohn und vergleiche es mit dem Bedarf. Bei den Banken rechne rückwärts: Wie viele Neue müssten in den zehn Jahren dazukommen, damit das Angebot beim heutigen Lohn genau zum Bedarf passt? Vergleiche diese Zahl mit den Neuen, die laut Tabelle dazukommen. Gib für jeden Beruf an, wie viele Stellen offen bleiben oder wie viele Kräfte keine Stelle finden.\n\n**B.** In einem Leserbrief steht: „Man muss nur auf den Anteil der Beschäftigten ab $55$ Jahren schauen. Wo er höher ist, bleiben später mehr Stellen offen, und dort steigen die Löhne stärker.“ Beurteile diese Behauptung mit den Daten beider Berufe. Erkläre für die Pflege, warum sich der Lohn im Modell verändert und warum Arbeitskräfte und Arbeitgeber auf den neuen Lohn reagieren. Gib außerdem an, in welche Richtung der Lohn in den Banken im Modell gedrängt wird.\n\n**C.** Erschließe für Ost und für West, welchen der vier Wege die Region gewählt hat. Begründe es jeweils damit, welche Zahlen sich ändern und welche gleich bleiben. Vergleiche, um wie viele Stellen jeder Weg die ursprüngliche Lücke nach einem und nach zehn Jahren verkleinert. Beurteile, welcher Weg sich für rasche Hilfe in einer anderen Region eignet, wenn beide Wege dort genauso wirken. Nenne zu jedem Weg eine Grenze, die sich in der Tabelle zeigt.\n\n**D.** Bewerte die beiden Strategien für Wiesental. Wie schnell hilft jede Strategie, und wie verändert sich ihre Wirkung bis zum zehnten Jahr? Berechne für beide, wie viele Stellen nach zehn Jahren offen bleiben. Rechne mit der Personallücke aus Teil A beim heutigen Lohn und mit demselben Bedarf. Entscheide dann, welche Strategie die Region wählen soll. Stelle dazu den stärksten Grund für jede Strategie gegenüber und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Grenze der Strategie, die du gewählt hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 109
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n*Anteil ab 55 Jahren*\n- Pflege: 500 : 2000 = **25 %**\n- Banken: 320 : 800 = **40 %**\n\n*Pflege in zehn Jahren (beim heutigen Lohn)*\n- Angebot: 2000 − 500 (Rente) − 200 (Berufswechsel oder Ausstieg) + 450 (Neue) = **1750**\n- Bedarf: 2100\n- 2100 − 1750 = **350 Stellen bleiben offen.**\n\n*Banken rückwärts*\n- Von heute bleiben: 800 − 320 − 60 = 420\n- Nötige Neue: 500 − 420 = **80**\n- Laut Tabelle kommen 140, also 60 mehr als nötig. Das Angebot ist 560, der Bedarf 500, also **finden 60 Kräfte keine Stelle.**\n\n**B.**\nDie Behauptung stimmt so nicht. Die Banken haben mit 40 % den höheren Anteil Älterer, trotzdem gibt es dort 60 Kräfte zu viel. Die Pflege hat nur 25 %, aber 350 offene Stellen. Der Anteil ab 55 zeigt nur, wie viele in Rente gehen. Man muss auch die Berufswechsler, die Neuen und vor allem den künftigen Bedarf ansehen. Der steigt in der Pflege von 2000 auf 2100 und sinkt bei den Banken von 800 auf 500.\n\n*Lohn in der Pflege:* Beim heutigen Lohn ist die Nachfrage nach Arbeitskräften größer als das Angebot (2100 gegen 1750). Arbeitgeber konkurrieren um die knappen Kräfte, deshalb **steigt der Lohn**.\n- Arbeitskräfte reagieren, weil sich der Beruf mehr lohnt: Mehr Menschen lernen ihn, wechseln hinein oder kehren zurück, und weniger steigen aus. Das Angebot nimmt zu.\n- Arbeitgeber reagieren, weil jede Kraft teurer wird: Sie fragen weniger Kräfte nach, zum Beispiel weil sie mehr Technik einsetzen oder weniger Leistungen anbieten.\n\nSo verkleinert sich die Lücke. Neue Ausbildungen brauchen aber Zeit.\n\n*Banken:* Das Angebot ist größer als die Nachfrage, der Lohn wird im Modell **nach unten** gedrängt.\n\n**C.**\n\n*Ost: höhere Erwerbsbeteiligung*\n- Die Zahl der ausgebildeten Pflegekräfte, die dort wohnen, bleibt bei 1000. Also war es weder Ausbildung noch Zuwanderung.\n- Der Bedarf bleibt bei 900. Also war es keine Automatisierung.\n- Die Beschäftigten steigen von 800 auf 860. Es arbeiten also 60 Leute mehr, die vorher weder gearbeitet noch gesucht haben.\n\n*West: Automatisierung*\n- Die Ausgebildeten (1000) und die Beschäftigten (800) bleiben gleich.\n- Nur der Bedarf sinkt von 900 auf 880 und dann auf 840.\n\n*Vergleich* (ursprüngliche Lücke: 900 − 800 = 100)\n\n| | Lücke nach 1 Jahr | verkleinert um | Lücke nach 10 Jahren | verkleinert um |\n|---|---|---|---|---|\n| Ost | 900 − 860 = 40 | 60 | 40 | 60 |\n| West | 900 − 800 = 100 | 0 | 840 − 800 = 40 | 60 |\n\nFür rasche Hilfe eignet sich der Weg von **Ost**, weil er schon nach einem Jahr 60 Stellen bringt. Nach zehn Jahren sind beide gleich stark.\n\n*Grenzen*\n- Ost: Nach dem ersten Jahr kommt nichts mehr dazu (es bleibt bei 860), und 40 Stellen bleiben offen.\n- West: Die Wirkung kommt spät (nach einem Jahr 0, nach fünf Jahren 20), und auch hier bleiben 40 offen.\n\n**D.**\n\n*Tempo und Verlauf*\n- Ausbildung: nach zwei Jahren 0, nach fünf Jahren 90, nach zehn Jahren 240. Sie startet langsam und wächst dann.\n- Zuwanderung: nach zwei Jahren 100, nach fünf Jahren 130, nach zehn Jahren 90. Sie hilft schnell und lässt später nach, weil nur fünf Jahre geworben wird und einige wegziehen.\n\n*Offene Stellen nach zehn Jahren*\n- Ausbildung: 350 − 240 = **110**\n- Zuwanderung: 350 − 90 = **260**\n\n*Abwägung*\n- Stärkster Grund für die Zuwanderung: Sie bringt nach zwei Jahren 100 Kräfte und könnte damit die 80 Stellen im neuen Pflegeheim abdecken. Die Ausbildung bringt dann noch niemanden.\n- Stärkster Grund für die Ausbildung: Nach zehn Jahren bleiben 150 Stellen weniger offen, und der Nachwuchs kommt jedes Jahr weiter.\n\n**Ich wähle die Ausbildung.** Die große Lücke entsteht durch Rente und mehr sehr alte Menschen, sie ist also nicht nur vorübergehend. Deshalb wiegt die dauerhafte und viel stärkere Wirkung für mich schwerer. Schon nach fünf Jahren liegt die Zuwanderung nur noch 40 vorn (130 gegen 90). Außerdem wirbt sie Kräfte aus Norania ab, wo sie auch fehlen. Der Preis meiner Wahl ist, dass das Pflegeheim am Anfang keine Hilfe aus der Strategie bekommt.\n\n*Grenze der Ausbildung:* Es ist unsicher, ob sich jedes Jahr 40 zusätzliche Bewerber finden. Selbst wenn das klappt, bleiben nach zehn Jahren noch 110 Stellen offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12. Die Prüfung ist bestanden, gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Angebot und Bedarf | 3 / 3 | Beide Anteile (25 % und 40 %) stimmen. Alle Ab- und Zugänge sind berücksichtigt: 350 offene Stellen in der Pflege, 60 Kräfte ohne Stelle bei den Banken. |\n| **B** Leserbrief und Lohn | 3 / 3 | Du widerlegst die Behauptung mit dem Vergleich beider Berufe, erklärst die Reaktionen beider Seiten auf den höheren Lohn und nennst die Richtung bei den Banken. |\n| **C** Ost und West | 3 / 3 | Beide Wege sind sauber aus den Zahlen erschlossen, nach einem und zehn Jahren verglichen und jeweils mit einer Grenze versehen. |\n| **D** Zwei Strategien | 3 / 3 | Du stellst je den stärksten Grund gegenüber, gewichtest klar, rechnest richtig (110 und 260) und nennst eine Grenze. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Zu B:** Sie zeigt noch, dass bei den Banken auch das Angebot sinkt, von 800 auf 560, also um 240. Der Bedarf sinkt aber um 300. Mit diesem Zusatz wird die Widerlegung noch anschaulicher.\n- **Zu D:** Die Zuwanderung zu wählen wäre ebenso gut möglich gewesen. Dafür spricht, dass Menschen, die in zwei Jahren einen Heimplatz brauchen, nicht auf fertige Auszubildende warten können. Es zählt die Begründung der Gewichtung.\n\nAls Nächstes wird **„Die Wirkung einer Weiterbildung beurteilen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+      "expectedStateVersion": 109,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97213419-d950-5c9a-a11b-e71348269a5a",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Weiterbildung beurteilen\n\nDie Kernfrage lautet: **Ein Anbieter wirbt: „60 % unserer Teilnehmenden haben Arbeit.“ Heißt das, der Kurs wirkt?** Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Sonst probier dich gleich an dieser Übung.\n\n### Ein Kurs für Softwaretests\n\nEin erfundener Verein bietet Arbeitslosen einen Kurs für Softwaretests an. Er dauert acht Monate. Die Vergleichsgruppe besteht aus Arbeitslosen derselben Stadt, die sich nicht angemeldet haben. Alle Zahlen sind Modelldaten.\n\n| Zeit nach dem Kursstart | Teilnehmende mit Arbeit | Vergleichsgruppe mit Arbeit |\n|---|---|---|\n| vier Monate | $4$ von $80$ | $24$ von $120$ |\n| zwanzig Monate | $56$ von $80$ | $60$ von $120$ |\n\nEinen Berufsabschluss hatten schon vor dem Kurs $60$ von $80$ Teilnehmenden und $48$ von $120$ Personen der Vergleichsgruppe.\n\n**a)** Berechne für beide Zeitpunkte die Anteile mit Arbeit und den Abstand in Prozentpunkten.\n\n**b)** Eine Zeitung schreibt nach vier Monaten: „Der Kurs schadet. Die Teilnehmenden finden seltener Arbeit als andere.“ Erkläre, was daran richtig ist und wo der Denkfehler liegt.\n\n**c)** Beurteile, wie gut die Daten nach zwanzig Monaten eine Wirkung des Kurses belegen. Nenne einen Grund dafür und einen Grund dagegen. Benutze die Angaben zum Berufsabschluss. Zeigt der Abstand die Wirkung eher zu groß oder eher zu klein? Begründe deine Einschätzung mit einer Annahme oder erkläre, warum die Richtung offenbleibt.\n\n**d)** Jetzt rückwärts: Für den nächsten Kurs gibt es $160$ Anmeldungen und $80$ Plätze. Beschreibe einen Vergleich, der eine Wirkung besser belegen könnte. Gib auch an, bei welchem Ergebnis dieses Vergleichs kaum ein Vorteil durch den Kurs zu erkennen wäre."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee7217a-c2fb-58b6-ba84-2a8d5235edb5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.5
+   }
+  }
+ ]
+}

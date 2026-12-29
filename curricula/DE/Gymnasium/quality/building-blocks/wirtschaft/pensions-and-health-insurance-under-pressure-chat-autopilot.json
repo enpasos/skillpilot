@@ -1,0 +1,785 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5963b1f9-38ab-5d04-be6d-4946c6660eb9",
+ "label": "pensions-and-health-insurance-under-pressure",
+ "title": "Rente und Krankenkasse unter Druck",
+ "taskId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+ "contentSha256": "sha256:a4b3d4ee3a7245a7b6a69c8cb1b068c906aed7519d88bbb00badeba1f7f8218b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 169,
+   "firstGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+   "chosenBy": "backend",
+   "startedInTurn": 168
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+     "completed": true,
+     "turn": 170,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+     "completed": true,
+     "turn": 174,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 171,
+   "conversation": 31,
+   "stoppedAtGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 172,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6e55c1262cd2099423e5709bf0811fa64358a412dba0885bddb5fc1a13259eb4",
+    "rubricRevision": "sha256:0e4aff62b22b1488b84b0ded9a53d71f962f452e2f405f5dc128835361de1704",
+    "fingerprint": "sha256:9fdfdd97d9efeeb3fea9456c15c4f7a57542f0c48261b31a6e1388ac1445d256",
+    "passedAt": "2026-12-28T22:36:42.783520Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 175,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6e55c1262cd2099423e5709bf0811fa64358a412dba0885bddb5fc1a13259eb4",
+    "rubricRevision": "sha256:0e4aff62b22b1488b84b0ded9a53d71f962f452e2f405f5dc128835361de1704",
+    "fingerprint": "sha256:9fdfdd97d9efeeb3fea9456c15c4f7a57542f0c48261b31a6e1388ac1445d256",
+    "passedAt": "2026-12-28T22:36:42.783520Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+   "toTitle": "Verteilungswirkung von Sozialleistungen bestimmen",
+   "to": {
+    "block": "reforming-the-welfare-state",
+    "unitId": "dec0c35e-5622-5165-942f-216fe62be916"
+   },
+   "turn": 176,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 168,
+   "goalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 170,
+   "goalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 174,
+   "goalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 176,
+   "goalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:34:38.643Z",
+   "endedAt": "2026-12-28T22:35:17.407Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:35:18.364Z",
+   "endedAt": "2026-12-28T22:36:48.001Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c7341b02-3da3-50f8-a750-5d10ed7c9958": "Umlage und Kapitaldeckung vergleichen",
+  "e20f9304-5048-5e52-89ce-b80e978d1097": "Gesetzliche Sozialversicherung nach Finanzierbarkeit und Gerechtigkeit beurteilen",
+  "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7": "Modellland plant seine Rente und seine Krankenkasse",
+  "7c9efc27-e74f-5a82-bf56-95a9aa21cb94": "Verteilungswirkung von Sozialleistungen bestimmen",
+  "c688081a-c466-5b43-9d42-7da779796eda": "Kitaplätze und Pflege: Modellstadt muss entscheiden",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.4985,
+  "learnerUsd": 0.1219,
+  "totalUsd": 0.6204
+ },
+ "startedAt": "2026-12-28T22:34:38.643Z",
+ "finishedAt": "2026-12-28T22:36:48.001Z",
+ "transcript": [
+  {
+   "index": 168,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Punktesystem**\n\n| Regel | Grundsatz | Merkmal |\n|---|---|---|\n| Arbeit | Leistungsgerechtigkeit | Stunden Lohnarbeit der Eltern |\n| Betreuung | Bedarfsgerechtigkeit | fehlende Betreuung |\n| Sprache | Chancengerechtigkeit | Förderbedarf, um in der Schule mithalten zu können |\n| Los | Gleichbehandlung | keines, bei Punktgleichstand haben alle die gleiche Chance |\n\n- Arndt: 80 Stunden, also 8 Punkte\n- Berg: 2 (Arbeit) + 4 (Betreuung) + 3 (Sprache) = 9 Punkte\n- Gleichstand: 2 + x + 3 = 8, also **x = 3 Punkte** für Betreuung. Dann würde das Los entscheiden.\n\nNach der Leistungsgerechtigkeit bekommt Familie Arndt den Platz, weil beide Eltern zusammen viermal so viele Stunden arbeiten wie Frau Berg. Nach der Bedarfsgerechtigkeit bekommt ihn Frau Berg, weil sie keine Betreuung hat, während bei Arndts die Großeltern aufpassen. Die Urteile sind verschieden, weil die Grundsätze auf verschiedene Merkmale schauen.\n\n**B. Datum der Anmeldung**\n\n- Schon bei der Geburt da: 56 / 80 = **70 %**\n- Zugezogen: 4 / 40 = **10 %**\n\n1. Zugezogene können ihr Kind erst anmelden, wenn sie in Modellstadt wohnen. Ansässige können das schon ab der Geburt.\n2. Weil die Kinder etwa gleich alt sind und das frühere Datum gewinnt, stehen die Zugezogenen weiter hinten und bekommen viel seltener einen Platz.\n\nDie Behauptung stimmt so nicht. Die Regel gilt zwar formal für alle gleich, aber nicht alle haben die gleiche Möglichkeit, sie zu erfüllen. Sie benachteiligt also die Zugezogenen, auch wenn das vielleicht nicht beabsichtigt ist.\n\n**C. Produktion im Monat**\n\n- Ohne Hilfe: 50 · 2.000 € = 100.000 €\n- Zuschuss: 40 · 2.000 € = 80.000 €, also **20.000 € weniger**\n- Tagespflege: 70 · 2.000 € = 140.000 €, also **40.000 € mehr**\n\nZuschuss: Ohne Lohn bekommt man 600 €, mit 2.000 € Lohn nichts mehr. Arbeiten bringt dann nur noch 1.400 € mehr statt 2.000 €. Bei kleinen Jobs bis etwa 667 € bleiben von jedem Euro sogar nur 10 Cent zusätzlich. Deshalb können einige mit der Arbeit aufhören.\n\nTagespflege: Die Angehörigen sind tagsüber versorgt, also haben die Pflegenden Zeit für Lohnarbeit. Der Lohn kürzt nichts, der Anreiz zu arbeiten bleibt voll erhalten.\n\n**D. Prüfung des Schlusses**\n\nDer Schluss ist falsch. Die Produktion sagt, wie viel hergestellt wird, aber nicht, wer die Hilfe bekommt.\n\n*Ertrag und Einsatz:* Die Tagespflege bringt gegenüber dem Zuschuss 140.000 € − 80.000 € = 60.000 € mehr Produktion. Die Stadt gibt nur 42.000 € − 36.000 € = 6.000 € mehr aus. Das ist aber nicht der ganze zusätzliche Einsatz:\n- 30 Personen mehr arbeiten und setzen dafür ihre Zeit ein.\n- Die Tagespflege braucht Personal und Räume. Der Zuschuss ist dagegen vor allem eine Umverteilung von Geld und verbraucht selbst kaum Arbeit oder Material (außer Verwaltung). Der zusätzliche Einsatz dafür kann also viel größer als 6.000 € sein.\n- Für die Mehrproduktion braucht man auch Material und Maschinen.\n\nDie 60.000 € sind deshalb kein reiner Gewinn.\n\n*Verteilung nach Bedarfsgerechtigkeit:* Bei der Tagespflege gehen die 30 mit den kränksten Angehörigen leer aus, obwohl sie wahrscheinlich die Hilfe am nötigsten haben. 20 von ihnen haben keinen Lohn und würden beim Zuschuss 600 € bekommen. Nach dem Bedarf spricht das für den Zuschuss.\n\n*Zusammen:* Die beiden Überlegungen stehen sich entgegen: Die Produktion spricht für die Tagespflege, der Bedarf der 30 für den Zuschuss. Offen bleibt, ob die Tagespflege nach Abzug des ganzen Einsatzes wirklich effizienter ist.\n\n*Entscheidung:* Ich wähle die **Tagespflege**. Sie entlastet 70 Pflegende direkt, hält sie im Beruf und bringt deutlich mehr Produktion bei nur 6.000 € höheren Ausgaben der Stadt. \n\n*Einwand:* Gerade die 30 schwersten Fälle bekommen gar nichts. Wer den Bedarf am höchsten gewichtet, müsste den Zuschuss wählen. Man könnte den 30 zusätzlich eine eigene Hilfe geben, das würde aber mehr kosten und wäre keine der beiden Varianten mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Du hast die Prüfung bestanden.** Damit ist „Kitaplätze und Pflege“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Grundsätze | 3/3 | Alle vier Zuordnungen mit Merkmal stimmen, ebenso der Gleichstand bei 3 Punkten. Du erklärst klar, warum Leistung und Bedarf verschieden urteilen. |\n| **B** Anmeldedatum | 3/3 | 70 % und 10 % stimmen. Du trennst sauber zwischen formal gleicher Regel und ungleicher Möglichkeit, sie zu erfüllen. |\n| **C** Produktion | 3/3 | −20.000 € und +40.000 € stimmen, und beide Wirkungen sind über Anreiz bzw. gewonnene Zeit erklärt. |\n| **D** Urteil | 3/3 | Du prüfst den Schluss, vergleichst Ertrag und Einsatz, wendest die Bedarfsgerechtigkeit an und nennst Entscheidung und Einwand. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- **C:** Die 2.000 € sind der Wert der hergestellten Güter, nicht unbedingt der Lohn. Deine Rechnung „1.400 € mehr“ gilt nur, wenn man beides gleichsetzt.\n- **D:** Dein Argument „nur 6.000 € höhere Ausgaben“ trägt wenig, weil du selbst gezeigt hast, dass das nicht der ganze Einsatz ist. Stärker wäre ein Satz, warum die Beschäftigungschancen der 70 für dich schwerer wiegen als der Bedarf der 30. Die Chancengerechtigkeit passt dafür gut.\n\n**Zur Musterlösung:** Sie kommt in A bis C zu denselben Ergebnissen. In B ergänzt sie, dass die genauen Anteile nicht allein aus der Regel folgen, weil die einzelnen Anmeldedaten unbekannt sind. In D wählt ihr Beispielurteil den Zuschuss, weil der Bedarf der sonst Unversorgten schwerer wiegt. Sie lässt aber ausdrücklich auch die Tagespflege gelten. Außerdem weist sie darauf hin, dass bei der Tagespflege ein Teil der Pflegezeit zu Hause wegfällt, was man beim zusätzlichen Einsatz mitbedenken muss.\n\nAls Nächstes käme **„Umlage und Kapitaldeckung vergleichen“**, also die Frage, woher das Geld für die Renten kommt und wer zahlt, wenn es nicht reicht. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "expectedStateVersion": 76,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c688081a-c466-5b43-9d42-7da779796eda",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 21
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umlage und Kapitaldeckung vergleichen\n\nEs geht um eine Frage, die unter „Rente und Krankenkasse unter Druck“ gehört: **Woher kommt das Geld für die Renten, und wen trifft es, wenn es nicht mehr reicht?**\n\nDu kannst direkt mit der Aufgabe loslegen. Wenn dir das Thema noch neu ist oder du unsicher bist, erkläre ich es dir vorher an einem Beispiel. Falls du schon einmal an diesem Ziel gearbeitet hast: Was hattest du dabei bereits gelöst?\n\n### Weniger Beschäftigte in Norland\n\nNorland ist ein erfundenes Land. In die Rentenkasse zahlen $200$ Beschäftigte ein. Jeder verdient $3\\,000$ Euro brutto im Monat. Der Beitragssatz beträgt $20\\,\\%$. Beschäftigte und Arbeitgeber zahlen je die Hälfte. Der Staat gibt $30\\,000$ Euro im Monat aus Steuern dazu. Es gibt $100$ Rentner, und jeder bekommt $1\\,500$ Euro im Monat. Später zahlen nur noch $160$ Beschäftigte ein. Alles andere bleibt gleich.\n\n**a)** Zeige, dass Einnahmen und Ausgaben der Kasse am Anfang gleich hoch sind. Berechne dann die Lücke, die später entsteht.\n\n**b)** Die Lücke soll mit einer einzigen Anpassung geschlossen werden. Berechne den neuen Beitragssatz, den neuen Zuschuss und die neue Rente, jeweils für sich. Gib zu jeder Anpassung an, wen sie belastet.\n\n**c)** Jetzt rückwärts: Tariq hat selbst für das Alter gespart. Er wollte $180\\,000$ Euro in gleichen Beträgen über $15$ Jahre auszahlen lassen. Kurz vor Rentenbeginn rechnet er neu und kommt nur noch auf $800$ Euro im Monat. Nenne zwei verschiedene Ursachen, die das jede für sich erklären können. Belege jede mit einer Rechnung. Erträge während der Auszahlung lassen wir weg.\n\n**d)** Eine Beschäftigte in Norland sagt: „Meine Beiträge liegen in der Rentenkasse für mich bereit. Wie viele Menschen später einzahlen, kann mir egal sein.“ Erkläre ihren Denkfehler.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c9efc27-e74f-5a82-bf56-95a9aa21cb94"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Am Anfang:\n- Beiträge: 200 · 3 000 € · 0,20 = 120 000 €\n- plus Zuschuss 30 000 €, also Einnahmen von 150 000 €\n- Ausgaben: 100 · 1 500 € = 150 000 €, also gleich hoch.\n\nSpäter: 160 · 3 000 € · 0,20 = 96 000 €, plus 30 000 € sind 126 000 €. Die **Lücke ist 24 000 € im Monat**.\n\n**b)**\n- **Beitragssatz:** Aus Beiträgen müssen 150 000 − 30 000 = 120 000 € kommen. Die Lohnsumme ist 160 · 3 000 = 480 000 €. 120 000 / 480 000 = **25 %** (vorher 20 %). Das belastet die Beschäftigten und die Arbeitgeber, je 12,5 % statt 10 %, also pro Person je 75 € mehr im Monat.\n- **Zuschuss:** 150 000 − 96 000 = **54 000 €** (24 000 € mehr). Das belastet die Steuerzahler, dazu können auch Rentner gehören. Oder das Geld fehlt an anderer Stelle im Staatshaushalt.\n- **Rente:** 126 000 / 100 = **1 260 €** (240 € bzw. 16 % weniger). Das belastet die Rentner.\n\nProbe: 480 000 · 0,25 + 30 000 = 150 000 € ✓\n\n**c)** Geplant waren 180 000 € / (15 · 12) = 1 000 € im Monat.\n- **Ursache 1, weniger Kapital:** Zum Beispiel sind seine Anlagen kurz vor der Rente im Kurs gefallen. 800 € · 180 Monate = 144 000 €. Wenn er also nur noch 144 000 € hat (36 000 € bzw. 20 % weniger), kommen 800 € raus.\n- **Ursache 2, längere Auszahlung:** Er rechnet damit, länger zu leben, und muss das Geld strecken. 180 000 € / 800 € = 225 Monate = 18,75 Jahre statt 15.\n\n**d)** Ihre Beiträge werden nicht für sie aufgehoben. Bei der Umlage wird das Geld, das sie heute einzahlt, gleich an die heutigen Rentner ausgezahlt. Ihre eigene Rente müssen später die dann Beschäftigten bezahlen (plus Staatszuschuss). Wenn das weniger sind, entsteht eine Lücke wie in a), und dann bekommt sie vielleicht weniger Rente, oder die anderen müssen mehr zahlen. Es kann ihr also nicht egal sein. Sie erwirbt durch die Beiträge zwar einen Anspruch, aber keinen Geldtopf.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Aus meiner Sicht beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **a) und b):** Lücke und alle drei Anpassungen stimmen, mit den belasteten Gruppen. Deine Probe und der Hinweis, dass ein höherer Zuschuss anderswo im Haushalt fehlen kann, sind gut.\n- **c):** Du hast zwei unabhängige Ursachen gefunden und beide sauber berechnet: weniger Kapital (144 000 €) oder längere Auszahlung (18,75 Jahre).\n- **d):** Du hast Anspruch und Geldtopf klar unterschieden.\n\nEine Ergänzung zum Vergleich: Bei der Umlage entscheidet die Politik, wer eine Lücke trägt. Bei einem Auszahlplan wie Tariqs trifft sie ihn selbst.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Lernziel „Gesetzliche Sozialversicherung nach Finanzierbarkeit und Gerechtigkeit beurteilen“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu Umlage und Kapitaldeckung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) am besten über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht und sag mir danach Bescheid, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c9efc27-e74f-5a82-bf56-95a9aa21cb94"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 78,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "e20f9304-5048-5e52-89ce-b80e978d1097",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Gesetzliche Sozialversicherung nach Finanzierbarkeit und Gerechtigkeit beurteilen\n\nDie Leitfrage: **Bleibt eine Versicherung bezahlbar, wenn mehr Menschen Hilfe brauchen, und wer soll die Mehrkosten tragen?** Probier dich direkt an diesem Fall:\n\n### Mehr Menschen brauchen Pflege\n\nEine erfundene Pflegekasse zahlt für jeden Menschen, der dauerhaft Hilfe braucht, 2 000 Euro im Monat. Die Lohnsumme ist der Lohn aller Mitglieder zusammen. Den Beitrag zahlen Beschäftigte und Arbeitgeber je zur Hälfte.\n\n| Modelldaten je Monat | heute | in 10 Jahren |\n|---|---|---|\n| Lohnsumme | 5 000 000 Euro | 6 000 000 Euro |\n| Menschen mit Pflegebedarf | 100 | 150 |\n\nDer Beitragssatz beträgt heute 4 %.\n\n**a)** Berechne für heute und für die Zeit in 10 Jahren Einnahmen und Ausgaben. Der Beitragssatz und der Betrag je Person bleiben dabei gleich. Wie groß ist die Lücke?\n\n**b)** Zwei Wege können die Lücke in 10 Jahren schließen. *Weg Beitrag* erhöht den Beitragssatz. *Weg Leistung* senkt den Betrag je Person. Berechne beide neuen Werte. Gib an, was sich für eine Beschäftigte mit 3 000 Euro Lohn und für einen Menschen mit Pflegebedarf jeweils ändert.\n\n**c)** Jemand sagt: „Die Löhne steigen doch. Also wachsen die Einnahmen von allein mit, und die Kasse hat kein Problem.“ Finde den Denkfehler. Rechne dann rückwärts: Wie hoch müsste die Lohnsumme in 10 Jahren sein, damit 4 % ausreichen?\n\n**d)** Beurteile, welchen der beiden Wege die Kasse wählen soll. Nenne für jeden Weg einen Grund aus einem benannten Gerechtigkeitsgrundsatz oder aus der Finanzierung. Begründe, welcher Grund für dich schwerer wiegt.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen. Wenn dir das Thema noch neu ist, erkläre ich es dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c9efc27-e74f-5a82-bf56-95a9aa21cb94"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Heute: Einnahmen 4 % von 5 000 000 = 200 000 €, Ausgaben 100 · 2 000 = 200 000 €. Es gibt keine Lücke.\n- In 10 Jahren: Einnahmen 4 % von 6 000 000 = 240 000 €, Ausgaben 150 · 2 000 = 300 000 €. Die Lücke ist **60 000 € im Monat**.\n\n**b)**\n- Weg Beitrag: 300 000 / 6 000 000 = **5 %**\n- Weg Leistung: 240 000 / 150 = **1 600 € je Person**\n\nBeschäftigte mit 3 000 € Lohn: Bei 4 % sind es zusammen 120 €, ihr Anteil ist 60 €. Bei 5 % sind es 150 €, ihr Anteil ist 75 €. Sie zahlt also 15 € mehr im Monat, der Arbeitgeber auch. Beim Weg Leistung ändert sich für sie nichts.\n\nMensch mit Pflegebedarf: Beim Weg Leistung bekommt er 400 € weniger im Monat (20 %). Beim Weg Beitrag bleibt es bei 2 000 €.\n\n**c)** Der Denkfehler ist, nur auf die Einnahmen zu schauen. Die Lohnsumme steigt um 20 %, die Zahl der Pflegebedürftigen aber um 50 %. Damit 4 % reichen, muss gelten: 0,04 · Lohnsumme = 300 000, also Lohnsumme = **7 500 000 €**. Das wären 50 % mehr als heute statt nur 20 %. Probe: 4 % von 7 500 000 = 300 000.\n\n**d)** Ich würde den Weg Beitrag wählen.\n- Für den Weg Beitrag spricht die Bedarfsgerechtigkeit: Wer Pflege braucht, braucht gleich viel Hilfe, auch wenn es mehr Pflegebedürftige gibt.\n- Für den Weg Leistung spricht die Finanzierung: Der Beitrag bleibt bei 4 %, Arbeit wird nicht teurer und die Jüngeren werden nicht zusätzlich belastet.\n\nFür mich wiegt der Bedarf schwerer. 400 € weniger treffen jemanden, der sich kaum selbst helfen kann, viel stärker als 15 € mehr eine Beschäftigte mit 3 000 € Lohn. Anders sähe ich es vielleicht, wenn der Beitrag immer weiter steigen müsste, weil es dann für die Jüngeren irgendwann zu viel wird.",
+   "coach": [
+    "**Alles richtig. Das Lernziel zur gesetzlichen Sozialversicherung ist gemeistert und gespeichert.**\n\n- **Rechnung:** Lücke, neuer Beitragssatz, neuer Betrag je Person und die Wirkung auf beide Betroffenen stimmen.\n- **Denkfehler:** Du hast erkannt, dass es auf das Verhältnis der beiden Wachstumsraten ankommt (20 % gegenüber 50 %). Die nötige Lohnsumme von 7,5 Millionen € stimmt auch.\n- **Urteil:** Du stellst Bedarfsgerechtigkeit und Finanzierung gegenüber, gewichtest am konkreten Fall und nennst, wann du anders entscheiden würdest.\n\nZum Weiterdenken: Auch beim Weg Beitrag sind die 5 % nur für die Zahlen in 10 Jahren berechnet. Wächst die Zahl der Pflegebedürftigen danach weiter schneller als die Lohnsumme, entsteht wieder eine Lücke.\n\nAls Nächstes steht die Prüfungsaufgabe **„Modellland plant seine Rente und seine Krankenkasse“** an (12 Punkte). Du bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\nIst es okay, wenn wir dorthin weitergehen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e20f9304-5048-5e52-89ce-b80e978d1097",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modellland plant seine Rente und seine Krankenkasse\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle vier Teile selbstständig und gib sie in einer vollständigen Abgabe ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material 1: Rentenkasse\n\nDie Rentenkasse von Modellland arbeitet mit der Umlage. Die Renten sollen genauso stark steigen wie die Löhne. Den Beitrag zahlen Beschäftigte und Arbeitgeber je zur Hälfte.\n\n| Je Monat | heute | in 20 Jahren nach heutigem Plan |\n|---|---|---|\n| Beschäftigte, die einzahlen | 10 Millionen | 9 Millionen |\n| Durchschnittslohn | 3 000 Euro | 4 000 Euro |\n| Beitragssatz | 20 % | 20 % |\n| Zuschuss aus Steuern | 1,2 Milliarden Euro | 1,8 Milliarden Euro |\n| Rentner | 4 Millionen | 4,5 Millionen |\n| Durchschnittsrente | 1 800 Euro | 2 400 Euro |\n\n### Material 2: Drei Pläne für die Rentenkasse\n\nJeder Plan ändert in der rechten Spalte von Material 1 genau eine dieser drei Zahlen: den Beitragssatz, den Zuschuss aus Steuern oder die Durchschnittsrente. Damit schließt er die ganze Lücke. Die Tabelle zeigt die Folgen in 20 Jahren, verglichen mit dem heutigen Plan. Frau Cordes ist selbstständig. Sie zahlt keine Beiträge an die Rentenkasse und bekommt keine Rente von ihr.\n\n| | Plan X | Plan Y | Plan Z |\n|---|---|---|---|\n| Frau Adler, angestellt | hat weniger Geld | hat weniger Geld | keine Änderung |\n| ihr Arbeitgeber | hat höhere Lohnkosten | keine höheren Lohnkosten | keine höheren Lohnkosten |\n| Herr Blum, Rentner | keine Änderung | hat weniger Geld | hat weniger Geld |\n| Frau Cordes, selbstständig | keine Änderung | hat weniger Geld | keine Änderung |\n\n### Material 3: Eigenes Sparen\n\nHerr Engel spart mit Kapitaldeckung für das Alter. Zum Rentenbeginn wird er 360 000 Euro haben. Sie sollen in gleichen Monatsbeträgen ausgezahlt werden und genau für die erwartete Dauer seiner Rente reichen. Er hat mit 20 Jahren Rente gerechnet. Neue Zahlen zeigen, dass die Menschen in Modellland länger leben. Er rechnet jetzt mit 24 Jahren. Erträge während der Auszahlung, Gebühren und Steuern lassen wir weg.\n\n### Material 4: Krankenkasse Modellstadt\n\nDie Kasse hat 50 000 Mitglieder. Im kommenden Jahr beträgt die Lohnsumme 200 Millionen Euro im Monat. Der Beitragssatz beträgt 16 %. Beschäftigte und Arbeitgeber zahlen je die Hälfte. Die Behandlungen werden 36 Millionen Euro im Monat kosten. In jedem weiteren Jahr wachsen die Lohnsumme um 2 % und die Ausgaben um 5 %.\n\n- **Vorschlag Beitrag:** Der Beitragssatz steigt so weit, dass er die Ausgaben des kommenden Jahres genau deckt. Alle Krankenhäuser bleiben.\n- **Vorschlag Klinik:** Das Krankenhaus im Norden schließt. Der Beitragssatz bleibt bei 16 %. Nach einer Schätzung sinken die Ausgaben im kommenden Jahr auf 32 Millionen Euro im Monat und wachsen danach nur um 2 % im Jahr. Für die 5 000 Mitglieder im Norden dauert der Weg ins nächste Krankenhaus dann 45 statt 10 Minuten.\n\n---\n\n### Aufgaben\n\n**A.** Berechne mit Material 1 die Einnahmen und die Ausgaben der Rentenkasse für beide Zeitpunkte. Gib an, ob Geld fehlt und wie viel. Erkläre dann in zwei Schritten, warum sich die Lage der Kasse verändert, obwohl sie in 20 Jahren mehr einnimmt als heute. Ein Schritt behandelt die Einnahmen, der andere die Ausgaben.\n\n**B.** Erschließe aus Material 2, welche Zahl jeder der drei Pläne ändert. Begründe jede Zuordnung mit einem Merkmal, das den Plan in der Tabelle von den anderen unterscheidet. Berechne für jeden Plan den neuen Wert dieser Zahl.\n\n**C.** Jemand sagt: „Bei der Kapitaldeckung spart jeder sein eigenes Geld. Also ist es für die Rente egal, ob die Menschen länger leben. Dieses Problem hat nur die Umlage.“ Beurteile die Behauptung. Erkläre dazu für beide Verfahren, woher das Geld für die Renten kommt und wer im jeweiligen Modell die Folgen einer längeren Rentendauer trägt. Gehe davon aus, dass jeden Monat weiterhin gleich viele Menschen neu in Rente gehen. Halte auch die übrigen Bedingungen gleich. Berechne außerdem den Monatsbetrag von Herrn Engel vor und nach seiner neuen Rechnung.\n\n**D.** Berechne den Beitragssatz im Vorschlag Beitrag. Beurteile dann, welchen Vorschlag die Krankenkasse wählen soll. Stelle dazu einen Grund der Finanzierbarkeit und einen Grund aus einem benannten Gerechtigkeitsgrundsatz einander gegenüber, die für verschiedene Vorschläge sprechen. Stütze beide auf Material 4. Prüfe bei der Finanzierbarkeit für beide Vorschläge auch die Zeit nach dem kommenden Jahr. Begründe, welcher Grund für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einnahmen und Ausgaben der Rentenkasse (je Monat)**\n\n| | heute | in 20 Jahren |\n|---|---|---|\n| Lohnsumme | 10 Mio. · 3 000 = 30 Mrd. € | 9 Mio. · 4 000 = 36 Mrd. € |\n| Beiträge (20 %) | 6,0 Mrd. € | 7,2 Mrd. € |\n| Zuschuss | 1,2 Mrd. € | 1,8 Mrd. € |\n| **Einnahmen** | **7,2 Mrd. €** | **9,0 Mrd. €** |\n| **Ausgaben** | 4 Mio. · 1 800 = **7,2 Mrd. €** | 4,5 Mio. · 2 400 = **10,8 Mrd. €** |\n| Lücke | keine | **1,8 Mrd. €** |\n\n- **Einnahmen:** Die Löhne steigen zwar um ein Drittel, aber es zahlen 10 % weniger Menschen ein. Die Lohnsumme wächst deshalb nur um 20 %, die Einnahmen mit Zuschuss um 25 %.\n- **Ausgaben:** Die Renten steigen wie die Löhne um ein Drittel, und zusätzlich gibt es 12,5 % mehr Rentner. Die Ausgaben wachsen dadurch um 50 %, also stärker als die Einnahmen.\n\n**B. Die drei Pläne**\n\n- **Plan X ändert den Beitragssatz:** Nur hier hat der Arbeitgeber höhere Lohnkosten, weil er die Hälfte des Beitrags zahlt.\n  (10,8 − 1,8) / 36 = **25 %** statt 20 %\n- **Plan Y ändert den Steuerzuschuss:** Nur hier hat auch Frau Cordes weniger Geld. Sie zahlt keine Beiträge und bekommt keine Rente, ist also nur über die Steuern betroffen.\n  10,8 − 7,2 = **3,6 Mrd. €** statt 1,8 Mrd. €\n- **Plan Z ändert die Durchschnittsrente:** Nur hier ist allein Herr Blum betroffen.\n  9,0 Mrd. / 4,5 Mio. = **2 000 €** statt 2 400 €\n\n**C. Die Behauptung ist falsch.**\n\n- **Umlage:** Die Renten werden aus den laufenden Beiträgen der Beschäftigten und Arbeitgeber und aus Steuern bezahlt. Gehen jeden Monat gleich viele neu in Rente und leben alle länger, dann gibt es gleichzeitig mehr Rentner. Die Ausgaben steigen. Je nach Entscheidung tragen das die Beitragszahler, die Steuerzahler oder die Rentner.\n- **Kapitaldeckung:** Die Rente kommt aus dem selbst angesparten Vermögen (mit den Erträgen aus der Ansparzeit). Dasselbe Geld muss für mehr Monate reichen. Die Folgen trägt der Sparer selbst: Er bekommt weniger im Monat, oder er muss vorher mehr oder länger sparen.\n\nHerr Engel:\n- vorher: 360 000 / (20 · 12) = **1 500 €**\n- nachher: 360 000 / (24 · 12) = **1 250 €**\n\nDas sind 250 € oder rund 17 % weniger im Monat. Das Problem haben also beide Verfahren, es trifft nur andere Personen.\n\n**D. Krankenkasse**\n\nBeitragssatz im Vorschlag Beitrag: 36 / 200 = **18 %**\n\n*Finanzierbarkeit (spricht für die Klinikschließung):*\n- Klinik, kommendes Jahr: 16 % von 200 Mio. = 32 Mio. Einnahmen, Ausgaben 32 Mio., also gedeckt. Danach wachsen beide um 2 %, es bleibt gedeckt (Jahr 2: 32,64 Mio. und 32,64 Mio.).\n- Beitrag, kommendes Jahr: gedeckt. Im Jahr danach sind die Einnahmen 18 % von 204 = 36,72 Mio., die Ausgaben 36 · 1,05 = 37,8 Mio. Es fehlen 1,08 Mio. im Monat, der Satz müsste auf rund 18,5 % steigen und danach immer weiter.\n\n*Bedarfsgerechtigkeit (spricht für den Vorschlag Beitrag):* Wer krank ist, soll die nötige Behandlung erreichen können. Für 5 000 Mitglieder im Norden, also jedes zehnte, verlängert sich der Weg von 10 auf 45 Minuten. Im Notfall kann das gefährlich sein, und Ältere ohne Auto trifft es besonders.\n\n**Urteil:** Ich würde den Vorschlag Beitrag wählen. Die 35 Minuten mehr Weg wiegen für mich schwerer, weil ein geschlossenes Krankenhaus kaum wieder öffnet und im Notfall die Gesundheit auf dem Spiel steht. Die Mehrbelastung ist spürbar, aber begrenzt: Bei durchschnittlich 4 000 € Lohn (200 Mio. / 50 000) sind 2 Prozentpunkte 80 €, je 40 € für Beschäftigte und Arbeitgeber. Allerdings ist das keine Dauerlösung, weil die Ausgaben schneller wachsen als die Lohnsumme. Die Kasse müsste also zusätzlich anderswo sparen. Anders würde ich entscheiden, wenn die Notfallversorgung im Norden auch ohne die Klinik schnell gesichert wäre. Außerdem sind die 32 Mio. nur eine Schätzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Finanzierungslücke | 3/3 | Alle Werte und die Lücke von 1,8 Mrd. € stimmen. Du erklärst beide Seiten: Einnahmen +25 %, Ausgaben +50 %. |\n| **B** Drei Pläne | 3/3 | Jeder Plan ist an seinem unterscheidenden Merkmal erkannt. 25 %, 3,6 Mrd. € und 2 000 € sind richtig. |\n| **C** Umlage und Kapitaldeckung | 3/3 | Behauptung widerlegt, mit Geldquelle und Lastträger für beide Verfahren. 1 500 € und 1 250 € stimmen. |\n| **D** Krankenkasse | 3/3 | 18 % ist richtig. Du prüfst beide Vorschläge auch für die Folgezeit, stellst Finanzierbarkeit und Bedarfsgerechtigkeit gegenüber und gewichtest begründet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** Sie ergänzt einen Sonderfall. Verspricht eine Versicherung eine feste Rente auf Lebenszeit, trägt zunächst sie das Risiko der längeren Auszahlung und nicht der Sparer.\n- **D:** Sie kommt beispielhaft zum selben Urteil wie du, lässt aber auch die Klinikschließung gelten. Das Argument dafür: Der Satz bleibt stabil, wenn die Schätzung stimmt und das nächste Krankenhaus trotz längerem Weg erreichbar ist.\n\nAls Nächstes käme das Lernziel **„Verteilungswirkung von Sozialleistungen bestimmen“**: Wer gewinnt und wer zahlt unterm Strich bei einer Sozialleistung?\n\nIst es okay, wenn wir dorthin weitergehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+      "expectedStateVersion": 80,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a161c3d-6aa8-5a6c-a187-c9bb0eb0e4e7",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 19.4
+   }
+  }
+ ]
+}

@@ -286,7 +286,7 @@ def place_tasks(sections, goals, bound=frozenset()):
 
     # Single-profile equivalent of TaskUnitPlacement.scheduledReview. An Abitur or review
     # problem may revisit one earlier goal without becoming another exit task for its unit.
-    national = re.fullmatch(r"de-de-gym-(?:sekii-)?(math|physics|chemistry|biology)-(?:gk|lk)", sections.root.id)
+    national = re.fullmatch(r"de-de-gym-(?:sekii-)?(math|physics|chemistry|biology|economics)-(?:gk|lk)", sections.root.id)
     subject = national[1] if national else None
     outcome = {}
     for section in sections:

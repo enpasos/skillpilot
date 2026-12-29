@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b9ae42fe-940b-55ef-b4f4-8dd6a76c6506",
+ "label": "how-market-prices-are-set",
+ "title": "Wie ein Preis entsteht",
+ "taskId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+ "contentSha256": "sha256:98a7e04e4bc21077d9a44eeaa285a9149456cce39a2213978b540411844bfbd1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42b46cd813e34958c5a8bc97d8a3d9843462f788bc714dade824df5f84fb5e95",
+    "rubricRevision": "sha256:1c187a3f4a8cd87d2cb25c849d5b211b7e0287f8564a542452fe83fc0249811f",
+    "fingerprint": "sha256:7e5b3bd57cfcaae4cd5c14312710d193d02daeb8c5dcebd4e9126e8c3c57d103",
+    "passedAt": "2026-12-28T21:20:25.060406Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42b46cd813e34958c5a8bc97d8a3d9843462f788bc714dade824df5f84fb5e95",
+    "rubricRevision": "sha256:1c187a3f4a8cd87d2cb25c849d5b211b7e0287f8564a542452fe83fc0249811f",
+    "fingerprint": "sha256:7e5b3bd57cfcaae4cd5c14312710d193d02daeb8c5dcebd4e9126e8c3c57d103",
+    "passedAt": "2026-12-28T21:20:25.060406Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+   "toTitle": "Marktformen nach der Zahl unabhängiger Anbieter bestimmen",
+   "to": {
+    "block": "many-sellers-or-just-one",
+    "unitId": "5df20d07-5df6-537e-9c4b-71104f67922d"
+   },
+   "turn": 21,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:17:56.220Z",
+   "endedAt": "2026-12-28T21:18:58.770Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:18:59.393Z",
+   "endedAt": "2026-12-28T21:20:41.420Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e77472b8-17e4-59bf-a717-dc9c29c85383": "Die Preisbildung auf einem Markt erklären",
+  "5ef6c56e-e058-504c-b0be-4d4ac3380fc9": "Preisänderungen mit Angebot und Nachfrage begründen",
+  "c4e68ca6-af51-52d6-b4c0-88e6ec044720": "Kirschen zwischen Hagel und Hitze",
+  "273809d9-bc31-5c1b-8a58-149dd61d2ba0": "Marktformen nach der Zahl unabhängiger Anbieter bestimmen",
+  "32279527-c33f-504d-9ce0-b9892804d093": "Produktionsfaktoren eines Betriebs bestimmen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6056,
+  "learnerUsd": 0.1047,
+  "totalUsd": 0.7103
+ },
+ "startedAt": "2026-12-28T21:17:56.220Z",
+ "finishedAt": "2026-12-28T21:20:41.420Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Preisbildung auf einem Markt erklären\n\nDie Frage dabei: **Die Verkäufer schreiben den Preis aufs Schild. Aber können sie ihn wirklich allein bestimmen?**\n\nSamstag auf dem Wochenmarkt: Viele Stände verkaufen die gleichen Erdbeeren in gleich großen Schalen. Die Zahlen sind erfunden.\n\n| Preis in Euro je Schale | nachgefragte Schalen (wollen die Kunden kaufen) | angebotene Schalen (wollen die Stände verkaufen) |\n|---|---|---|\n| 2 | 100 | 10 |\n| 3 | 80 | 20 |\n| 4 | 60 | 30 |\n| 5 | 40 | 40 |\n| 6 | 20 | 50 |\n\n**Deine erste Idee:** Angenommen, alle Stände verlangen **6 Euro**. Was passiert an diesem Samstag, und was werden die Stände deshalb vermutlich tun? Und bei welchem Preis hätte niemand mehr einen Grund, etwas zu ändern?\n\nEine Vermutung reicht. Wenn dir Angebot und Nachfrage neu sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Preisbildung auf einem Markt erklären\n\nIch weiß nicht, ob du dazu schon etwas bearbeitet hast. Falls ja, schreib mir kurz, was du gelöst hast, dann machen wir dort weiter. Sonst starten wir hier:\n\n**Samstag auf dem Wochenmarkt:** Viele Stände verkaufen gleiche Schalen Erdbeeren. Die Zahlen sind erfunden und gelten für alle Kunden bzw. alle Stände zusammen.\n\n| Preis je Schale | Kunden wollen kaufen | Stände wollen verkaufen |\n|---|---|---|\n| 2 € | 100 | 10 |\n| 3 € | 80 | 20 |\n| 4 € | 60 | 30 |\n| 5 € | 40 | 40 |\n| 6 € | 20 | 50 |\n\n**Deine erste Idee:** Alle Stände schreiben morgens **6 €** auf ihr Schild. Was passiert deiner Meinung nach im Lauf des Tages, und warum?\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, bei 6 € bleiben viele Stände auf ihren Erdbeeren sitzen, weil sie 50 Schalen verkaufen wollen, die Kunden aber nur 20 kaufen wollen. Im Lauf des Tages werden deshalb wohl manche den Preis senken, um ihre Schalen noch loszuwerden, vielleicht bis etwa 5 €, wo beide Mengen mit 40 gleich sind.",
+   "coach": [
+    "**Richtig überlegt.** Bei 6 € gibt es einen **Angebotsüberschuss** von 50 − 20 = 30 Schalen. Deshalb senken Stände den Preis. Dabei passiert auf beiden Seiten etwas: Die Kunden wollen dann mehr kaufen, und die Stände wollen weniger anbieten. So schrumpft der Überschuss, bis er bei 5 €, dem **Gleichgewichtspreis**, verschwunden ist.\n\nJetzt bist du mit einem neuen Fall dran.\n\n**Waffeln auf dem Stadtfest**\n\nAuf einem Stadtfest verkaufen viele Stände die gleichen Waffeln. Die Zahlen sind erfunden und gelten für einen Tag.\n\n- Preis je Waffel in Euro: 1, 2, 3, 4\n- Nachgefragte Waffeln: 500, 400, 300, 200\n- Angebotene Waffeln: 50, 250, 450, 650\n\n**a)** Ordne jedem Preis in einer Tabelle die nachgefragte und die angebotene Menge zu. Zeichne daraus beide Kurven auf Papier und verbinde die Punkte jeder Kurve mit geraden Linien. Beschreibe beide Achsen mit Einheit und den Verlauf der Kurven. Für die Punkte genügt ein Verweis auf deine Tabelle. Lies den Gleichgewichtspreis und die Gleichgewichtsmenge ab.\n\n**b)** Am Morgen verlangen alle Stände 4 €. Erkläre in Schritten, warum der Preis im Modell nicht so bleibt.\n\n**c)** An einem anderen Tag gilt dieselbe Tabelle. Beim verlangten Preis fehlen auf dem ganzen Fest 150 Waffeln. Welcher Preis aus der Tabelle war das? In welche Richtung bewegt er sich, und warum?\n\n**d)** Emre sagt: „Bei 4 € werden die meisten Waffeln angeboten. Also werden bei 4 € auch die meisten verkauft.“ Finde den Denkfehler und widerlege ihn mit Zahlen.\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib die Antworten dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n| Preis je Waffel | nachgefragt | angeboten |\n|---|---|---|\n| 1 € | 500 | 50 |\n| 2 € | 400 | 250 |\n| 3 € | 300 | 450 |\n| 4 € | 200 | 650 |\n\nIch habe es auf Papier gezeichnet, kann dir aber gerade nur beschreiben, wie es aussieht. Die waagerechte Achse ist die Menge (Waffeln pro Tag, 0 bis 700), die senkrechte der Preis (Euro je Waffel, 0 bis 4). Die Punkte sind die aus der Tabelle, jeweils gerade verbunden. Die Nachfragekurve fällt (höherer Preis, kleinere Menge), die Angebotskurve steigt (höherer Preis, größere Menge).\n\nDie Kurven schneiden sich zwischen 2 € und 3 €, genau in der Mitte: Der Gleichgewichtspreis ist **2,50 €**, die Gleichgewichtsmenge **350 Waffeln**.\nProbe: Nachfrage (400 + 300) : 2 = 350, Angebot (250 + 450) : 2 = 350.\n\n**b)**\n1. Bei 4 € werden 650 Waffeln angeboten, aber nur 200 nachgefragt.\n2. Es gibt also einen Angebotsüberschuss von 650 − 200 = 450 Waffeln.\n3. Die Stände, die nichts loswerden, senken den Preis, um Kunden anzulocken.\n4. Dadurch wollen die Kunden mehr kaufen und die Stände weniger anbieten.\n5. Das geht so weiter, bis der Überschuss bei 2,50 € weg ist.\n\n**c)** Es fehlen 150 Waffeln, also ist die Nachfrage um 150 größer als das Angebot. Das ist bei **2 €** so: 400 − 250 = 150. (Bei 3 € ist der Unterschied auch 150, aber da sind zu viele da.) Der Preis steigt, weil manche Kunden leer ausgehen und die Stände merken, dass sie auch mehr verlangen können. Dann wird weniger nachgefragt und mehr angeboten, bis 2,50 €.\n\n**d)** Emre verwechselt „angeboten“ mit „verkauft“. Verkaufen kann man nur, was auch jemand kaufen will. Bei 4 € werden zwar 650 angeboten, aber nur 200 gekauft. Bei 3 € sind es 300 verkaufte und bei 2,50 € sogar 350. Bei 4 € werden also nicht die meisten verkauft.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Die Preisbildung auf einem Markt erklären“, und es ist **gespeichert**.\n\n- **a)** Tabelle und Diagramm, wie du es beschrieben hast, passen. Stark ist, dass du den Gleichgewichtspunkt zwischen zwei Tabellenzeilen gefunden und nachgerechnet hast: 2,50 € und 350 Waffeln.\n- **b)** Deine Kette vom Überschuss über die Preissenkung bis zur Reaktion beider Seiten ist vollständig.\n- **c)** Du hast den Mangel bei 2 € richtig vom Überschuss bei 3 € unterschieden, obwohl beide Male 150 herauskommt.\n- **d)** Du hast „angeboten“ und „verkauft“ sauber getrennt und Emre mit Zahlen widerlegt.\n\nIn dieser Lerneinheit ist **1 Karteikarte fällig**. Danach wäre als nächstes Thema „Preisänderungen mit Angebot und Nachfrage begründen“ dran.\n\nSollen wir so weitermachen, zuerst mit der Karte, oder hast du noch Fragen zur Preisbildung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5ef6c56e-e058-504c-b0be-4d4ac3380fc9"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist jetzt im Lernkarten-Fenster bereit. Überlege dir zuerst selbst die Antwort, decke sie dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit den Preisänderungen durch Angebot und Nachfrage weiter. Falls bei dir kein Fenster mit der Karte erscheint, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Preisänderungen mit Angebot und Nachfrage begründen\n\nHier geht es darum, was passiert, wenn sich etwas *außerhalb* des Preises ändert.\n\n**Zurück zu den Erdbeeren:** Im März kostet die Schale 5 €, und es werden 40 Schalen verkauft. Im Juni ist die Ernte auf den Feldern sehr gut. Sonst bleibt alles gleich.\n\nDie wichtigste Frage ist immer zuerst: **Wer will beim alten Preis jetzt eine andere Menge, die Kunden oder die Verkäufer?**\n\n**Deine erste Idee:**\n1. Ändert die gute Ernte das Angebot oder die Nachfrage, und warum?\n2. Was passiert dann mit dem Gleichgewichtspreis und der Gleichgewichtsmenge?\n\nWenn du lieber erst eine Erklärung mit Zahlen möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef6c56e-e058-504c-b0be-4d4ac3380fc9"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "273809d9-bc31-5c1b-8a58-149dd61d2ba0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Gespeichert ist, dass du „Die Preisbildung auf einem Markt erklären“ gemeistert hast. Bei den Preisänderungen haben wir gerade erst angefangen.\n\nZum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Preisänderungen mit Angebot und Nachfrage begründen**\n\nDu hast schon gezeigt, dass du die Preisbildung auf einem Markt erklären kannst. Jetzt geht es darum, was passiert, wenn sich auf diesem Markt etwas **ändert**.\n\n**Zum Einstieg:** Im März kostet eine Schale Erdbeeren 5 Euro. Im Juni reifen die Früchte auf den Feldern, und die Ernte ist gut. Wir nehmen an, dass sonst alles gleich bleibt.\n\n1. Wer will beim alten Preis von 5 Euro jetzt eine andere Menge: die Kunden oder die Verkäufer? Hat sich also das Angebot oder die Nachfrage verändert?\n2. Was passiert dadurch mit dem Gleichgewichtspreis und der Gleichgewichtsmenge, und **warum**?\n\nSchreib einfach, wie du es dir denkst, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "273809d9-bc31-5c1b-8a58-149dd61d2ba0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Verkäufer wollen beim alten Preis eine andere Menge: Weil die Ernte gut ist, wollen sie bei 5 Euro mehr Schalen verkaufen. Also hat sich das Angebot verändert, es ist größer geworden (die Angebotskurve verschiebt sich nach rechts). Die Kunden wollen bei 5 Euro erstmal genauso viel wie vorher, weil sonst alles gleich bleibt.\n\n2. Der Gleichgewichtspreis sinkt und die Gleichgewichtsmenge steigt. Bei 5 Euro gibt es jetzt mehr Erdbeeren, als gekauft werden, also einen Angebotsüberschuss. Damit die Verkäufer nicht auf ihren Schalen sitzen bleiben, senken sie den Preis. Bei einem niedrigeren Preis kaufen die Leute mehr, die Nachfragekurve bleibt dabei gleich, man bewegt sich nur auf ihr entlang. Das geht so lange, bis angebotene und nachgefragte Menge wieder gleich sind.",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du hast am alten Preis geprüft, welche Seite eine andere Menge will, den Preisrückgang mit dem Überschuss erklärt und die Bewegung entlang der Nachfragekurve von einer Verschiebung unterschieden.\n\nJetzt wende das auf einen neuen Fall an, in dem mehr passiert.\n\n**Gebrauchte Fahrräder**\n\nIn einer erfundenen Stadt verkaufen viele Leute ähnliche gebrauchte Fahrräder. Im Gleichgewicht kostet ein Rad 120 Euro, und im Monat werden 80 Räder verkauft.\n\n- **Erstes Ereignis:** Die Fahrkarten für den Bus werden deutlich teurer.\n- **Zweites Ereignis:** Ein Fahrradverleih schließt und verkauft alle seine Räder in der Stadt. Bei jedem Preis wollen die früheren Leihkunden genauso viele Räder kaufen wie vor der Schließung.\n\n**a)** Betrachte jedes Ereignis für sich allein. Verändert sich das Angebot oder die Nachfrage? Begründe und sag voraus, wie sich Gleichgewichtspreis und Menge verändern.\n\n**b)** In einem anderen Jahr gab es keines der beiden Ereignisse. Im Winter fiel der Gleichgewichtspreis von 120 Euro auf 100 Euro. Die Gleichgewichtsmenge fiel von 80 auf 60 Räder im Monat. Nur eine Seite des Marktes hatte sich verändert. Welche war es, und woran erkennst du das? Nenne eine mögliche Ursache.\n\n**c)** Jonas sagt zum zweiten Ereignis: „Der Preis sinkt. Dadurch steigt die Nachfrage, und deshalb klettert der Preis wieder auf 120 Euro.“ Finde den Denkfehler.\n\n**d)** Nun treten beide Ereignisse gleichzeitig ein. Was kannst du sicher vorhersagen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Jedes Ereignis für sich**\n\n*Busfahrkarten werden teurer:* Die **Nachfrage** nach Rädern steigt. Das Fahrrad ist eine Alternative zum Bus, deshalb wollen bei 120 Euro mehr Leute ein Rad kaufen. Am Angebot ändert sich nichts. Bei 120 Euro gibt es dann einen Nachfrageüberschuss, also steigt der Preis. Dadurch werden auch mehr Leute ihr Rad verkaufen (Bewegung entlang der Angebotskurve).\n→ **Preis steigt, Menge steigt.**\n\n*Verleih schließt:* Das **Angebot** wird größer, weil bei jedem Preis zusätzlich die Leihräder zum Verkauf stehen. Die Nachfrage bleibt gleich, weil die früheren Leihkunden laut Aufgabe nicht mehr kaufen wollen als vorher. Bei 120 Euro gibt es einen Angebotsüberschuss.\n→ **Preis sinkt, Menge steigt.**\n\n**b) Winter**\n\nDie **Nachfrage** ist gesunken. Das erkenne ich daran, dass Preis und Menge beide gefallen sind, also in dieselbe Richtung. Wäre das Angebot kleiner geworden, wäre zwar die Menge gefallen, aber der Preis gestiegen. Wäre das Angebot größer geworden, wäre der Preis gefallen, aber die Menge gestiegen.\nMögliche Ursache: Bei Kälte, Nässe und Glätte wollen weniger Leute Rad fahren und deshalb auch weniger ein Rad kaufen.\n\n**c) Jonas' Denkfehler**\n\nEr verwechselt die Nachfrage mit der nachgefragten Menge. Weil der Preis sinkt, wird zwar mehr gekauft, aber das ist nur eine Bewegung entlang der Nachfragekurve. Die Kurve selbst verschiebt sich nicht. Deshalb gibt es keinen Grund, warum der Preis wieder auf 120 Euro steigen sollte. Er bleibt beim neuen, niedrigeren Gleichgewicht, solange sich sonst nichts ändert.\n\n**d) Beide Ereignisse gleichzeitig**\n\nDie Nachfrage steigt und das Angebot steigt.\n- **Menge:** Beides erhöht die Menge, also **steigt sie sicher** (über 80 Räder).\n- **Preis:** Die höhere Nachfrage treibt ihn nach oben, das höhere Angebot drückt ihn nach unten. Das kann man **nicht sicher** sagen. Ist die Nachfrageänderung stärker, steigt der Preis. Ist die Angebotsänderung stärker, sinkt er. Wenn beide gleich stark wirken, bleibt er bei 120 Euro.\n\nKurze Kontrolle: Die Richtungen in d) passen zu den Einzelfällen in a).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Preisänderungen mit Angebot und Nachfrage begründen“ ist gemeistert und gespeichert.** Deine Abgabe war vollständig richtig:\n\n- **a)** Du hast beide Ereignisse richtig zugeordnet, mit dem Verhalten beim alten Preis begründet und die Folgen für Preis und Menge korrekt vorhergesagt.\n- **b)** Du hast aus der gleichen Richtung von Preis und Menge auf die Nachfrage geschlossen und die anderen Möglichkeiten sauber ausgeschlossen.\n- **c)** Du hast den Kern getroffen: Eine Änderung der nachgefragten Menge ist keine Verschiebung der Nachfrage.\n- **d)** Du hast Menge und Preis getrennt geprüft und erkannt, dass nur die Menge sicher vorhersagbar ist.\n\nAls Nächstes schlage ich die Abschlussaufgabe **„Kirschen zwischen Hagel und Hitze“** vor. Dort stellst du einen Kirschenmarkt in Tabelle und Diagramm dar, prüfst zwei Aussagen und erklärst, wie Wetterereignisse Preis und Menge verändern. Sie läuft wie eine schriftliche Prüfung, ohne Hilfen bis zur Abgabe. Für das Diagramm brauchst du Stift und Papier und am besten eine Möglichkeit, ein Foto zu schicken.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ef6c56e-e058-504c-b0be-4d4ac3380fc9",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c4e68ca6-af51-52d6-b4c0-88e6ec044720"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kirschen zwischen Hagel und Hitze**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal gemeinsam ab. Bis dahin gebe ich keine Hinweise oder Zwischenbewertungen. Du brauchst Stift und Papier, und zu deiner Zeichenbeschreibung kannst du ein Foto der Zeichnung schicken.\n\n---\n\n### Material\n\nAuf einem Großmarkt kaufen Läden und Saftereien jeden Tag große Mengen frischer Kirschen. Eine Safterei presst aus Obst Saft. Viele Obsthöfe bieten Kirschen gleicher Qualität an. Alle Zahlen sind erfunden und gelten für einen Tag.\n\n**Nachfrage:** Bei einem Preis von 2 Euro je Kilogramm wollen alle Käufer zusammen 800 Kilogramm kaufen. Mit jedem Euro, den das Kilogramm mehr kostet, wollen sie 100 Kilogramm weniger kaufen.\n\n**Angebot:** Es gibt zwei Gruppen von Höfen. Andere Anbieter gibt es nicht.\n\n| Preis in Euro je Kilogramm | Angebot der Talhöfe in Kilogramm | Angebot der Hanghöfe in Kilogramm |\n|---|---|---|\n| 2 | 200 | 100 |\n| 3 | 300 | 150 |\n| 4 | 400 | 200 |\n| 5 | 500 | 250 |\n| 6 | 600 | 300 |\n\n**Hagel:** Eines Tages zerstört Hagel die ganze Ernte der Hanghöfe. Sie können nichts mehr anbieten. Die Talhöfe bleiben verschont und bieten weiter die Mengen aus der Tabelle an. Was die Käufer bei jedem Preis kaufen wollen, bleibt gleich.\n\n**Hitzewelle:** Eine Woche nach dem Hagel beginnt eine Hitzewelle. Viele Menschen trinken nun mehr Kirschsaft. Die Saftereien pressen ihn aus frischen Kirschen vom Großmarkt. Der Ernte schadet die Hitze nicht.\n\n### Aufgaben\n\n**A.** Betrachte den Markt vor dem Hagel. Erstelle eine Tabelle mit der gesamten nachgefragten und der gesamten angebotenen Menge für die Preise von 2 bis 6 Euro. Trage die Punkte für Nachfrage und Angebot auf Papier ein und verbinde die Punkte jeder Kurve mit geraden Linien. Beschreibe deine Zeichnung so, dass man sie nachzeichnen kann: beide Achsen mit Einheit, die Punkte beider Kurven und ihren Verlauf. Gib den Gleichgewichtspreis und die Gleichgewichtsmenge an.\n\n**B.** Betrachte zwei einzelne Tage vor dem Hagel. An jedem dieser Tage galt von morgens bis abends ein einziger Preis für alle Höfe. Es war jeweils ein Preis aus der Tabelle, aber an den zwei Tagen nicht derselbe.\n\n- **Erster Tag:** Schon am Vormittag waren alle angebotenen Kirschen verkauft, zusammen 450 Kilogramm. Eine Händlerin sagt: „Kein Kilogramm ist übrig. Also war der Markt im Gleichgewicht.“\n- **Zweiter Tag:** Bis zum Abend wurden zusammen 400 Kilogramm verkauft. Die übrigen angebotenen Kirschen blieben liegen.\n\nErmittle für beide Tage den Preis. Vergleiche für beide Tage die angebotene mit der nachgefragten Menge und gib den Unterschied in Kilogramm an. Beurteile damit die Aussage der Händlerin. Sag für jeden Tag voraus, wie sich der Preis danach im Modell bewegt. Begründe jeweils, warum die Höfe so reagieren.\n\n**C.** Betrachte den Markt nach dem Hagel und vor der Hitzewelle. Sag, welche Seite des Marktes sich verändert hat und welche nicht. Erkläre, was beim bisherigen Gleichgewichtspreis geschieht. Zeige dann, wie die Höfe und die Käufer auf dem Weg zum neuen Gleichgewicht reagieren. Bestimme den neuen Gleichgewichtspreis und die neue Gleichgewichtsmenge.\n\n**D.** Vergleiche den Markt während der Hitzewelle mit dem Gleichgewicht unmittelbar vor der Hitzewelle. Alles andere bleibt gleich. In einem Marktbericht steht: „Die Hitze steigert das Angebot an frischen Kirschen. Deshalb sinkt ihr Preis.“ Prüfe die Aussage. Erkläre, welche Marktseite sich verändert und was beim bisherigen Preis geschieht. Gib an, wie sich Gleichgewichtspreis und Gleichgewichtsmenge ändern. Begründe beide Änderungen mit dem Verhalten der Höfe. Erkläre dabei in einem Satz, wie der Durst auf Kirschsaft den Markt für frische Kirschen erreicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "273809d9-bc31-5c1b-8a58-149dd61d2ba0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Markt vor dem Hagel**\n\nNachfrage: 800 kg bei 2 €, je Euro mehr 100 kg weniger. Angebot gesamt = Talhöfe + Hanghöfe.\n\n| Preis (€/kg) | nachgefragt (kg) | angeboten (kg) |\n|---|---|---|\n| 2 | 800 | 200 + 100 = 300 |\n| 3 | 700 | 300 + 150 = 450 |\n| 4 | 600 | 400 + 200 = 600 |\n| 5 | 500 | 500 + 250 = 750 |\n| 6 | 400 | 600 + 300 = 900 |\n\n**Zeichnung:** Die waagerechte Achse ist die Menge in kg (0 bis 1000), die senkrechte der Preis in € je kg (0 bis 7).\n- Nachfrage, Punkte (Menge | Preis): (800|2), (700|3), (600|4), (500|5), (400|6). Die Gerade fällt von rechts unten nach links oben.\n- Angebot: (300|2), (450|3), (600|4), (750|5), (900|6). Die Gerade steigt von links unten nach rechts oben.\n- Schnittpunkt: (600|4)\n\n**Gleichgewicht: 4 € je kg und 600 kg.**\n\n**B. Zwei Tage**\n\n*Erster Tag:* Alles Angebotene wurde verkauft, 450 kg. Das Angebot ist 450 kg bei **3 €**. Nachgefragt werden dort 700 kg, also gibt es einen **Nachfrageüberschuss von 250 kg**.\nDie Händlerin hat unrecht: Dass nichts übrig ist, reicht nicht. Im Gleichgewicht müssen auch alle Käufer, die zu diesem Preis kaufen wollen, etwas bekommen. Hier gehen 250 kg Kaufwunsch leer aus.\nDer **Preis steigt**: Die Höfe merken, dass sie mehr verlangen können und trotzdem alles loswerden. Beim höheren Preis lohnt es sich für sie auch, mehr anzubieten.\n\n*Zweiter Tag:* Verkauft wird immer nur die kleinere der beiden Mengen. 400 kg passt nur zu **6 €**: Dort werden 400 kg nachgefragt, aber 900 kg angeboten. Das ist ein **Angebotsüberschuss von 500 kg**. (Bei den anderen Preisen wäre die kleinere Menge 300, 450, 600 oder 500 kg.)\nDer **Preis sinkt**: Die Höfe wollen nicht auf den Kirschen sitzen bleiben, die schnell verderben, und unterbieten sich. Beim niedrigeren Preis bieten sie weniger an.\n\n**C. Nach dem Hagel**\n\nDas **Angebot** hat sich verändert: Es ist kleiner geworden (Kurve nach links), weil die Hanghöfe ausfallen. Die **Nachfrage** bleibt gleich.\n\nBeim alten Preis von 4 € werden nur noch 400 kg angeboten, aber 600 kg nachgefragt. Es gibt also einen Nachfrageüberschuss von 200 kg, und der Preis steigt.\nDabei bieten die Talhöfe mehr an (von 400 auf 500 kg, Bewegung entlang der neuen Angebotskurve), weil es sich beim höheren Preis mehr lohnt. Die Käufer wollen weniger (von 600 auf 500 kg, Bewegung entlang der Nachfragekurve), weil es ihnen teurer ist.\n\n**Neues Gleichgewicht: 5 € je kg und 500 kg** (angeboten 500 = nachgefragt 500).\n\n**D. Hitzewelle**\n\nDie Aussage ist **falsch**. Die Hitze verändert die Ernte nicht, also nicht das Angebot, sondern die **Nachfrage**.\nDer Weg zum Kirschenmarkt: Die Leute wollen mehr Kirschsaft trinken, deshalb brauchen die Saftereien mehr frische Kirschen und wollen bei jedem Preis mehr davon kaufen (Nachfragekurve nach rechts).\n\nBeim bisherigen Preis von 5 € wollen die Käufer jetzt mehr als 500 kg, die Talhöfe bieten aber nur 500 kg an. Es entsteht ein Nachfrageüberschuss.\n- **Der Preis steigt**, weil die Höfe bei der Knappheit mehr verlangen können.\n- **Die Menge steigt**, weil es sich für die Talhöfe beim höheren Preis lohnt, mehr zu ernten und anzubieten. Das ist eine Bewegung entlang der Angebotskurve, keine Verschiebung des Angebots.\n\nGenaue Zahlen für das neue Gleichgewicht kann man nicht nennen, weil nicht gesagt ist, wie viel mehr nachgefragt wird.\n\nEin Foto hänge ich nicht an, die Zeichnung ist oben beschrieben. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen nötig: 10). Die Prüfung „Kirschen zwischen Hagel und Hitze“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Beide Hofgruppen richtig addiert, Kurven nachzeichenbar beschrieben, Achsen mit Größe und Einheit, Gleichgewicht bei 4 € und 600 kg. |\n| **B** | 3 / 3 | Preise 3 € und 6 € richtig erschlossen, Fehlmenge 250 kg und Überschuss 500 kg, Aussage der Händlerin widerlegt, Preisreaktionen begründet. |\n| **C** | 3 / 3 | Angebot gesunken, Nachfrage unverändert, Reaktion beider Seiten erklärt, neues Gleichgewicht bei 5 € und 500 kg. |\n| **D** | 3 / 3 | Bericht widerlegt, Weg vom Saftdurst zum Kirschenmarkt erklärt, Preis und Menge steigen, ohne dass sich die Angebotskurve verschiebt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. Besonders gut war in B deine Gegenprobe, warum bei 400 verkauften Kilogramm nur 6 € passen. In D hast du richtig erkannt, dass sich ohne Angaben zur Stärke der Nachfrageänderung keine neuen Zahlen nennen lassen.\n\n**Ein kleiner Tipp ohne Punktabzug:** Schreib auch in C direkt dazu, *warum* der Preis bei einem Mangel steigt, nämlich weil die Höfe auch teurer noch Käufer finden. Du hattest das in B und D begründet.\n\nAls Nächstes schlage ich **„Marktformen nach der Zahl unabhängiger Anbieter bestimmen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "273809d9-bc31-5c1b-8a58-149dd61d2ba0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Marktformen nach der Zahl unabhängiger Anbieter bestimmen**\n\nBisher hast du Märkte mit vielen Anbietern untersucht. Jetzt geht es darum, was für ein Markt vorliegt, je nachdem, wie viele dort anbieten, und was diese Zahl über den Wettbewerb verrät.\n\n**Zum Einstieg:** Frieda zählt in ihrer Innenstadt 4 Dönerläden. 2 davon gehören Herrn Brandt, der für beide den Preis festlegt. Die anderen 2 Läden haben je eine eigene Besitzerin.\n\n1. Wie viele Anbieter hat dieser Markt, deiner Meinung nach? Warum?\n2. Kennst du schon eine Bezeichnung für so einen Markt?\n3. Kann Frieda allein aus dieser Zahl schließen, wie stark der Wettbewerb ist?\n\nSchreib einfach deine erste Idee. Wenn dir die Begriffe neu sind, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

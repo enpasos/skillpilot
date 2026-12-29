@@ -1,0 +1,896 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "55279dca-6c1b-52f5-b695-1543f278c12e",
+ "label": "when-skilled-workers-emigrate",
+ "title": "Wenn Fachkräfte auswandern",
+ "taskId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+ "contentSha256": "sha256:848c8543c29c93a8b6b07f9813708549fcb0084a40d35e6d00fd292dbb5a160f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 172,
+   "firstGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 171
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+     "completed": true,
+     "turn": 178,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 174,
+   "conversation": 31,
+   "stoppedAtGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 175,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd24ab6a72304dd5fa71e53ac638033ee7744d161fa90239c7da10102adaa237",
+    "rubricRevision": "sha256:b997edb0c2450df1d3870307da95807917ad64bab21ba802f376b896c14e52cd",
+    "fingerprint": "sha256:8a6f2314c2e741000175055031ca0d807599eeb454d9439e9d14daf69d030574",
+    "passedAt": "2026-12-28T23:13:53.057556Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 180,
+   "taskCoverage": 1,
+   "handedInTurn": 181,
+   "evaluatedInTurn": 181,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 181,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 181,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd24ab6a72304dd5fa71e53ac638033ee7744d161fa90239c7da10102adaa237",
+    "rubricRevision": "sha256:b997edb0c2450df1d3870307da95807917ad64bab21ba802f376b896c14e52cd",
+    "fingerprint": "sha256:8a6f2314c2e741000175055031ca0d807599eeb454d9439e9d14daf69d030574",
+    "passedAt": "2026-12-28T23:13:53.057556Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+   "toTitle": "Die Wirkung eines Entwicklungsprogramms beurteilen",
+   "to": {
+    "block": "when-development-cooperation-works",
+    "unitId": "de439137-39a2-55fb-8dd9-608485878330"
+   },
+   "turn": 182,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 171,
+   "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 180,
+   "goalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 182,
+   "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:11:21.780Z",
+   "endedAt": "2026-12-28T23:11:55.457Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:11:56.353Z",
+   "endedAt": "2026-12-28T23:14:09.294Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6de44afa-7f91-5fa4-9292-ec06e86e97a4": "Folgen der Abwanderung von Fachkräften analysieren",
+  "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2": "Pflegekräfte aus Savia: Soll die Anwerbung weitergehen?",
+  "b8c7458a-7642-53bf-b20e-d2a715ff6ed7": "Die Wirkung eines Entwicklungsprogramms beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2": "Akteure der Entwicklungszusammenarbeit vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6008,
+  "learnerUsd": 0.1242,
+  "totalUsd": 0.725
+ },
+ "startedAt": "2026-12-28T23:11:21.780Z",
+ "finishedAt": "2026-12-28T23:14:09.294Z",
+ "transcript": [
+  {
+   "index": 171,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Abwanderung von Fachkräften analysieren\n\nDie Kernfrage: **Wer gewinnt und wer verliert, wenn ausgebildete Menschen auswandern, und was folgt daraus für eine Anwerberegel?** Die Abwanderung heißt auch Brain Drain. Geld, das Ausgewanderte an ihre Familien schicken, heißt Rücküberweisung.\n\nDu kannst es direkt an diesem Fall versuchen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\n## Softwarefachkräfte verlassen Brisa\n\nBrisa und Nordal sind erfundene Länder, alle Zahlen sind Modelldaten. Brisa hat 5 Millionen Einwohner. Vor vier Jahren arbeiteten dort 10 000 Softwarefachkräfte. Seitdem ist Folgendes geschehen:\n\n- 2 400 Softwarefachkräfte wanderten nach Nordal aus. 400 arbeiten wieder als Softwarefachkräfte in Brisa. Die übrigen arbeiten weiter als Softwarefachkräfte in Nordal.\n- 800 Menschen haben den Beruf nur gelernt, weil sie auf eine Stelle im Ausland hofften. Sie sind dann doch in Brisa geblieben und arbeiten dort.\n- Alle übrigen Zugänge und Abgänge gleichen sich aus. Die Einwohnerzahl ist gleich geblieben.\n- Die Ausgewanderten überweisen ihren Familien zusammen 9 Millionen Euro im Jahr.\n- Eine Ausbildung kostet den Staat Brisa 12 000 Euro.\n- In Nordal würden ohne die Zugewanderten 8 000 Softwarefachkräfte fehlen.\n\n**a)** Berechne, wie viele Softwarefachkräfte heute in Brisa arbeiten. Gib auch an, wie viele es vor vier Jahren und heute je 10 000 Einwohner sind. Berechne dann, um wie viel Prozent die Lücke in Nordal geschrumpft ist.\n\n**b)** Erkläre, wem die Rücküberweisungen helfen und warum durch die Zahlungen allein nicht mehr Softwarefachkräfte in Brisa arbeiten.\n\n**c)** Eine Zeitung in Brisa schreibt: „Hätte niemand auswandern können, hätten wir heute 2 400 Softwarefachkräfte mehr.“ Finde den Denkfehler und berechne den richtigen Unterschied.\n\n**d)** Brisa plant eine Regel: „Wer die staatlich bezahlte Ausbildung macht, muss danach drei Jahre in Brisa arbeiten oder 12 000 Euro an den Staat zurückzahlen.“ Erschließe zuerst, welche Folgen der Abwanderung die Regel mildern soll. Nenne dann einen Grund dafür und einen dagegen. Begründe, welcher für dich schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Folgen der Abwanderung von Fachkräften analysieren**\n\nWenn gut ausgebildete Menschen ein Land verlassen: Wer gewinnt, wer verliert? Und sollte das Zielland sie überhaupt gezielt anwerben?\n\n**Unser Fall** (erfundene Länder, Modelldaten):\n\nIn Talora leben 10 Millionen Menschen. Am Anfang halten dort 20.000 Elektrofachkräfte das Stromnetz instand. Im Land Vestin ist der Lohn viel höher. Innerhalb von fünf Jahren passiert Folgendes:\n\n| Elektrofachkräfte aus bzw. in Talora | Anzahl |\n|---|---|\n| nach Vestin ausgewandert | 4.800 |\n| davon später zurückgekehrt | 800 |\n| zusätzlich ausgebildet, weil sie auf Auslandslöhne hofften, dann aber geblieben | 1.000 |\n\nAlle übrigen Zugänge und Abgänge gleichen sich aus, und die Einwohnerzahl bleibt gleich. Die Ausgewanderten arbeiten in Vestin in ihrem Beruf.\n\n**Dein erster Versuch:**\n1. Wie viele Elektrofachkräfte arbeiten nach fünf Jahren in Talora, und wie viele sind das je 10.000 Einwohner, verglichen mit dem Anfang?\n2. Was könnte diese Veränderung für die Menschen in Talora und in Vestin bedeuten?\n\nRechne und überlege ruhig laut, es muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n\nBestand nach fünf Jahren: 20.000 − 4.800 + 800 + 1.000 = **17.000 Elektrofachkräfte**\n\nJe 10.000 Einwohner (10 Mio. Einwohner sind 1.000 mal 10.000):\n- Anfang: 20.000 / 1.000 = **20**\n- nach fünf Jahren: 17.000 / 1.000 = **17**\n\nDas sind 3 weniger je 10.000 Einwohner, also −15 %. Probe: netto sind 4.000 weg, minus die 1.000 zusätzlich Ausgebildeten, also 3.000 weniger. Das passt.\n\n**2. Was das bedeuten könnte**\n\n- **Talora:** Weniger Leute halten das Stromnetz instand, also dauern Reparaturen vermutlich länger und es gibt vielleicht mehr Ausfälle, was auch Betriebe trifft. Außerdem hat der Staat wahrscheinlich die Ausbildung bezahlt und verliert Steuern. Wer bleibt, könnte aber mehr Lohn bekommen, weil Fachkräfte knapper sind. Die Rückkehrer bringen vielleicht neues Wissen mit.\n- **Vestin:** Es bekommt Fachkräfte, ohne die Ausbildung bezahlt zu haben, und hat mehr Steuereinnahmen. Für die einheimischen Elektrofachkräfte könnte der Lohn langsamer steigen.\n- **Die Ausgewanderten** selbst gewinnen wahrscheinlich, weil sie mehr verdienen.\n\nWas mich wundert: Die Hoffnung auf Auslandslöhne sorgt auch dafür, dass mehr Leute ausgebildet werden. Könnte es dann sein, dass Talora am Ende sogar mehr Fachkräfte hat als ohne Abwanderung? Hier ist das ja nicht so.",
+   "coach": [
+    "Alles richtig: 17.000 Fachkräfte, statt 20 nur noch 17 je 10.000 Einwohner, also 15 % weniger. Gut ist auch, dass du Talora, Vestin und die Ausgewanderten selbst getrennt betrachtest und deine Vermutungen als solche kennzeichnest.\n\n**Zu deiner Frage:** Ja, das kann passieren. Man spricht dann von **Brain Gain**. Ohne Auswanderungsmöglichkeit hätte Talora in unserem Modell 20.000 Fachkräfte. Netto wandern 4.000 ab. Erst wenn die Hoffnung aufs Ausland **mehr als 4.000** zusätzliche Menschen zur Ausbildung bringt, die dann bleiben, steht Talora besser da. Hier sind es nur 1.000.\n\nOb das gelingt, hängt zum Beispiel davon ab, ob es genug Ausbildungsplätze gibt und wie viele der zusätzlich Ausgebildeten wirklich bleiben. Allgemein garantiert ist es nicht.\n\n**Jetzt bist du dran: Soll Vestin so anwerben?**\n\nWeitere Modelldaten:\n- Ohne die Zugewanderten aus Talora würden in Vestin 10.000 Elektrofachkräfte fehlen.\n- Die 4.000 Ausgewanderten, die noch in Vestin sind, schicken ihren Familien je 3.000 Euro im Jahr.\n- Eine Ausbildung kostet den Staat Talora 15.000 Euro und dauert drei Jahre.\n\nVestin will weiter gezielt anwerben. Vorgeschlagen wird diese Regel: **„Vestin zahlt für jede angeworbene Fachkraft 15.000 Euro an Ausbildungszentren in Talora.“**\n\n1. Um wie viel Prozent verkleinern die Zugewanderten die Lücke in Vestin?\n2. Jemand in Vestin sagt: „Die Regel braucht es nicht. Das Geld, das nach Talora überwiesen wird, gleicht den Verlust längst aus.“ Was hältst du davon?\n3. Wie beurteilst du die Regel? Welche Folge soll sie mildern, und schafft sie das? Nenne einen Grund dafür und einen dagegen und entscheide, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch nicht abgeschlossen: Die Beurteilung der Anwerberegel ist noch offen.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Falls du dann in einem neuen Chat bist, kenne ich unser Gespräch nicht mehr. Sag mir dann kurz, was du schon gelöst hast.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Abwanderung von Fachkräften analysieren\n\nDabei geht es darum, was die Abwanderung für Herkunfts- und Zielland bedeutet und wie man eine Regel zur Anwerbung beurteilt.\n\n**Ein Fall zum Einstieg** (erfundene Länder, Modelldaten):\nTalora hat 10 Millionen Einwohner. 20 000 Elektrofachkräfte halten dort das Stromnetz instand. Im Nachbarland Vestin ist der Lohn viel höher, und in fünf Jahren wandern 4 800 von ihnen dorthin aus.\n\n**Deine erste Einschätzung: Wer gewinnt dabei, wer verliert, und fehlen Talora am Ende wirklich genau 4 800 Fachkräfte?**\n\nEine Vermutung in ein paar Sätzen reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Vestin gewinnt, weil es fertig ausgebildete Fachkräfte bekommt, und auch die Ausgewanderten verdienen mehr. Talora verliert wahrscheinlich, unter anderem die Ausbildungskosten und Leute für das Stromnetz. Ich glaube aber nicht, dass am Ende genau 4 800 fehlen, weil manche zurückkommen könnten und vielleicht auch mehr Leute eine Elektroausbildung anfangen, wenn sich damit Auslandschancen eröffnen.",
+   "coach": [
+    "Das ist eine sehr gute Vermutung. Du hast beide Länder und die Ausgewanderten selbst im Blick, und deine beiden Gründe gegen die „genau 4 800“ treffen zu:\n\n- **Rückkehr:** Im Fall Talora kommen 800 zurück.\n- **Bildungsanreiz:** 1 000 Menschen lernen den Beruf zusätzlich, weil sie auf Auslandschancen hoffen. Das hilft Talora aber nur, soweit sie danach auch bleiben, was in diesem Modell alle tun.\n\nDamit fehlen am Ende 20 000 − 17 000 = **3 000** Fachkräfte. Die starke Abwanderung ausgebildeter Menschen heißt **Brain Drain**.\n\nZwei Dinge kommen noch dazu:\n- Ausgewanderte schicken oft Geld nach Hause (**Rücküberweisungen**).\n- Um die Versorgung zu beurteilen, rechnet man die Fachkräfte je 10 000 Einwohner. Ein Landesdurchschnitt kann dabei verdecken, dass eine Region besonders stark betroffen ist.\n\nJetzt bist du an einem neuen Fall dran. Rechne und begründe selbst; du kannst die Teile auch nacheinander schicken.\n\n---\n\n**Softwarefachkräfte verlassen Brisa**\n\nBrisa und Nordal sind erfundene Länder, alle Zahlen sind Modelldaten. Brisa hat 5 Millionen Einwohner. Vor vier Jahren arbeiteten dort 10 000 Softwarefachkräfte. Seitdem ist Folgendes geschehen:\n\n- 2 400 Softwarefachkräfte wanderten nach Nordal aus. 400 arbeiten wieder als Softwarefachkräfte in Brisa. Die übrigen arbeiten weiter als Softwarefachkräfte in Nordal.\n- 800 Menschen haben den Beruf nur gelernt, weil sie auf eine Stelle im Ausland hofften. Sie sind dann doch in Brisa geblieben und arbeiten dort.\n- Alle übrigen Zugänge und Abgänge gleichen sich aus. Die Einwohnerzahl ist gleich geblieben.\n- Die Ausgewanderten überweisen ihren Familien zusammen 9 Millionen Euro im Jahr.\n- Eine Ausbildung kostet den Staat Brisa 12 000 Euro.\n- In Nordal würden ohne die Zugewanderten 8 000 Softwarefachkräfte fehlen.\n\n**a)** Berechne, wie viele Softwarefachkräfte heute in Brisa arbeiten. Gib auch an, wie viele es vor vier Jahren und heute je 10 000 Einwohner sind. Berechne dann, um wie viel Prozent die Lücke in Nordal geschrumpft ist.\n\n**b)** Erkläre, wem die Rücküberweisungen helfen und warum durch die Zahlungen allein nicht mehr Softwarefachkräfte in Brisa arbeiten.\n\n**c)** Eine Zeitung in Brisa schreibt: „Hätte niemand auswandern können, hätten wir heute 2 400 Softwarefachkräfte mehr.“ Finde den Denkfehler und berechne den richtigen Unterschied.\n\n**d)** Brisa plant eine Regel: „Wer die staatlich bezahlte Ausbildung macht, muss danach drei Jahre in Brisa arbeiten oder 12 000 Euro an den Staat zurückzahlen.“ Erschließe zuerst, welche Folgen der Abwanderung die Regel mildern soll. Nenne dann einen Grund dafür und einen dagegen. Begründe, welcher für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nHeute in Brisa: 10 000 − 2 400 + 400 + 800 = **8 800** Softwarefachkräfte.\n\nJe 10 000 Einwohner (5 Mio. Einwohner sind 500-mal 10 000):\n- vor vier Jahren: 10 000 / 500 = **20**\n- heute: 8 800 / 500 = **17,6**\n\nNordal: Dort sind noch 2 400 − 400 = 2 000 Zugewanderte. Ohne sie wäre die Lücke 8 000, mit ihnen ist sie 6 000. 2 000 / 8 000 = **25 % kleiner**.\n\n**b)**\nDie 9 Mio. Euro helfen vor allem den Familien, weil sie mehr Einkommen haben und mehr ausgeben oder sparen können. Davon kann auch die Wirtschaft in Brisa etwas haben, weil die Nachfrage steigt. Mehr Softwarefachkräfte gibt es dadurch aber nicht automatisch: Die Ausgewanderten bleiben in Nordal, und das Geld geht an private Haushalte und nicht direkt in Ausbildungsplätze oder höhere Löhne für Fachkräfte.\n\n**c)**\nDie Zeitung tut so, als wäre ohne Auswanderung alles andere gleich geblieben. Sie vergisst, dass 400 zurückgekommen sind und dass 800 den Beruf ohne die Auslandschance gar nicht gelernt hätten.\nOhne Auswanderung wären es 10 000, heute sind es 8 800. Der Unterschied ist also nur **1 200**.\n\n**d)**\nDie Regel soll zwei Folgen mildern: dass in Brisa Fachkräfte fehlen und dass der Staat Ausbildungen bezahlt, von denen dann Nordal profitiert.\n\n- **Dafür:** Wer geht, zahlt die 12 000 Euro zurück, und wer bleibt, hilft mindestens drei Jahre in Brisa. Der Staat hat also in beiden Fällen etwas von der Ausbildung.\n- **Dagegen:** Die Regel könnte abschrecken. Wenn die Auslandschance schlechter wird, lernen vielleicht weniger Leute den Beruf, vor allem solche, die sich eine Rückzahlung nicht leisten können.\n\nFür mich wiegt das Dafür schwerer, weil man trotzdem noch auswandern darf und es fair ist, etwas zurückzugeben, wenn der Staat die Ausbildung bezahlt hat. Ich würde aber verlangen, dass man in Raten zahlen kann. Falls sich durch die Regel viel weniger Leute ausbilden lassen, würde ich anders entscheiden.",
+   "coach": [
+    "Alles richtig gerechnet und gut begründet.\n\n- **a)** 8 800 Fachkräfte, 20 und 17,6 je 10 000 Einwohner und eine um 25 % kleinere Lücke stimmen.\n- **b)** Du trennst sauber zwischen dem Nutzen für die Familien und den fehlenden Fachkräften.\n- **c)** Der Unterschied ist tatsächlich 1 200. Entscheidend sind vor allem die 800, die es ohne Auslandschance nicht gegeben hätte.\n- **d)** Du nennst beide Ziele, wägst ab und sagst sogar, unter welcher Bedingung du anders entscheiden würdest. Das ist stark.\n\nEines fehlt noch: Deine Regel setzte beim Herkunftsland an. Zum Lernziel gehört auch eine Regel zur **Anwerbung**, also eine, die beim Zielland ansetzt.\n\n**Letzte Aufgabe zu Brisa und Nordal:**\nNordal will im nächsten Jahr 500 Softwarefachkräfte aus Brisa anwerben. Vorgeschlagen wird: „Nordal zahlt für jede angeworbene Fachkraft 12 000 Euro an Ausbildungszentren in Brisa.“ Eine Ausbildung dauert in diesem Modell drei Jahre und kostet weiterhin 12 000 Euro.\n\n**Beurteile die Regel:** Welche Folge der Abwanderung kann sie mildern, und wie weit und wie schnell gelingt das? Wäge einen Vorteil gegen einen Nachteil ab und komm zu einem eigenen Urteil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Welche Folgen kann die Regel mildern?**\nVor allem zwei: dass Brisa für eine Ausbildung bezahlt hat, die dann Nordal nutzt, und dass in Brisa Softwarefachkräfte fehlen.\n\n**Wie weit?**\n500 × 12 000 € = **6 Mio. €**. Das reicht rechnerisch für 500 neue Ausbildungen (6 000 000 / 12 000 = 500), also genau so viele, wie angeworben werden. Das klappt aber nur, wenn die Zentren wirklich zusätzliche Plätze schaffen, sich genug Leute bewerben, alle abschließen und danach in Brisa bleiben.\n\n**Wie schnell?**\nErst nach drei Jahren. Die 500 gehen aber schon im nächsten Jahr. Wenn sonst alles gleich bleibt:\n- nächstes Jahr: 8 800 − 500 = 8 300, also 8 300 / 500 = **16,6 je 10 000 Einwohner**\n- frühestens drei Jahre nach Ausbildungsstart: höchstens 8 300 + 500 = 8 800, also wieder **17,6**\n\nAuch dann liegt Brisa noch unter den 20 von früher. Die Regel gleicht höchstens die neue Anwerbung aus, nicht die bisherige Lücke.\n\n**Vorteil gegen Nachteil**\n- Vorteil: Nordal als Gewinner beteiligt sich an den Kosten, und Brisa kann neu ausbilden, ohne jemandem das Auswandern zu verbieten.\n- Nachteil: Mindestens drei Jahre lang fehlen die Leute. Außerdem gehen vermutlich Fachkräfte mit Erfahrung, und die Neuen sind erst Anfänger. Von den Neuen könnten auch wieder welche auswandern.\n\n**Mein Urteil**\nIch finde die Regel sinnvoll, aber allein nicht ausreichend. Der Vorteil wiegt für mich schwerer, weil Brisa ohne die Regel bei einer Abwanderung gar kein Geld dafür bekäme. Ich würde aber verlangen, dass Nordal schon drei Jahre vor der Anwerbung zahlt oder die 500 über mehrere Jahre verteilt anwirbt. Außerdem sollte kontrolliert werden, dass wirklich zusätzliche Ausbildungsplätze entstehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.** 🎉\n\nDie 6 Mio. € und 500 Ausbildungsplätze hast du richtig berechnet und klar an Bedingungen geknüpft. Du siehst auch den Zeitverzug: erst 16,6 je 10 000 Einwohner, frühestens drei Jahre später wieder 17,6. Besonders gut ist, dass die Regel höchstens die neue Anwerbung ausgleicht und dass Anfänger erfahrene Fachkräfte nicht sofort ersetzen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, die du zuerst wiederholen kannst. Danach würde die Prüfungsaufgabe **„Pflegekräfte aus Savia: Soll die Anwerbung weitergehen?“** die Einheit abschließen.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zu diesem Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und dich einschätzen.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach geht es mit der Prüfungsaufgabe zu den Pflegekräften aus Savia weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "55279dca-6c1b-52f5-b695-1543f278c12e",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 104,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflegekräfte aus Savia: Soll die Anwerbung weitergehen?\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Bewerten und besprechen kann ich erst danach.\n\n---\n\nSavia und Merin sind erfundene Länder, alle Zahlen sind Modelldaten.\n\n### Material 1: Fünf Jahre Anwerbung\n\nSeit fünf Jahren wirbt Merin Pflegekräfte aus Savia an. Merin nimmt nur Pflegekräfte, die schon mindestens fünf Jahre in ihrem Beruf gearbeitet haben. Die Einwohnerzahlen sind in dieser Zeit gleich geblieben.\n\n| Savia | Einwohner | Pflegekräfte vor der Anwerbung | Pflegekräfte heute |\n|---|---|---|---|\n| Städte | 8 Millionen | 24 000 | 26 400 |\n| ländliche Gebiete | 12 Millionen | 18 000 | 12 000 |\n| ganzes Land | 20 Millionen | 42 000 | 38 400 |\n\n- Wegen der Anwerbung gingen 9 000 Pflegekräfte aus Savia nach Merin. Ohne die Anwerbung wäre in diesen fünf Jahren keine von ihnen dorthin gegangen. 1 800 von ihnen sind zurückgekehrt und arbeiten wieder als Pflegekräfte in Savia. Die anderen arbeiten weiter als Pflegekräfte in Merin.\n- Die üblichen Zugänge und Abgänge, etwa durch Ausbildung und Rente, gleichen sich in Savia aus. Ohne die Anwerbung wäre die Zahl der Pflegekräfte dort also gleich geblieben.\n- Eine Pflegekraft verdient in Savia 500 Euro im Monat, in Merin 2 700 Euro. Der Lohn in Savia hat sich in den fünf Jahren nicht geändert. Der Staat hat dort auch nicht stärker für den Beruf geworben.\n- Die Ausbildung einer Pflegekraft kostet den Staat Savia 8 000 Euro.\n- Die Ausgewanderten haben ihren Familien in den fünf Jahren zusammen 90 Millionen Euro überwiesen.\n- In Merin würden heute ohne die Anwerbung 36 000 Pflegekräfte fehlen.\n\n### Material 2: Entwurf einer Vereinbarung\n\n1. Merin darf weiter Pflegekräfte in Savia anwerben, solange Savia im Landesdurchschnitt mindestens 18 Pflegekräfte je 10 000 Einwohner hat.\n2. Merin zahlt für jede neu angeworbene Pflegekraft 4 000 Euro an das Gesundheitsministerium von Savia. Das Ministerium entscheidet allein, wofür es das Geld ausgibt.\n\nUnterschreibt Savia nicht, dann wirbt Merin dort nicht mehr an und zahlt nichts. Pflegekräfte aus Savia dürfen sich aber weiter selbst in Merin bewerben.\n\n### Aufgaben\n\n**A.** Berechne für die Städte und für die ländlichen Gebiete von Savia, wie viele Pflegekräfte vor der Anwerbung und heute auf 10 000 Einwohner kommen. Erkläre damit, wo in Savia die Versorgung schwieriger geworden sein kann. Berechne aus Auswanderung und Rückkehr, wie viele Pflegekräfte Merin durch die Anwerbung gewonnen hat und um wie viel Prozent sich dadurch die Lücke verkleinert hat.\n\n**B.** Vergleiche die Zahl der Pflegekräfte in ganz Savia vor der Anwerbung und heute mit den Zahlen zu Auswanderung und Rückkehr. Berechne daraus, wie viele Pflegekräfte außer den Rückkehrern unter dem Strich hinzugekommen sind. Erkläre dann in zwei Schritten, wie die Aussicht auf eine Stelle in Merin mehr Menschen zur Ausbildung bewegt haben könnte und warum sie nach dem Abschluss zunächst in Savia arbeiten könnten. Beziehe Merins Anforderung an die Berufserfahrung ein. Gib an, ob die Rechnung allein zeigt, dass die Aussicht auf eine Stelle in Merin den Zuwachs erklärt.\n\n**C.** Eine Abgeordnete in Merin sagt: „Im Landesdurchschnitt kommen in Savia auf 10 000 Einwohner nicht einmal 2 Pflegekräfte weniger als früher. Und die Rücküberweisungen sind höher als das, was die Ausbildung aller 9 000 Ausgewanderten gekostet hat. Savia hat also keinen Schaden.“ Prüfe mit je einer Rechnung, ob die ersten beiden Sätze stimmen. Beurteile dann den Schluss im dritten Satz. Gehe dabei auf den Durchschnitt und auf das Geld ein.\n\n**D.** Soll Savia den Entwurf aus Material 2 unterschreiben? Nenne einen Grund dafür und einen Grund dagegen und stütze jeden auf eine Angabe aus dem Material. Mögliche Kriterien sind Versorgung, Kosten, Gerechtigkeit und Freiheit. Entscheide dich und begründe, welcher Grund für dich schwerer wiegt. Schlag zum Schluss eine Änderung am Entwurf vor und sag, welchen Nachteil sie mildert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nStädte (8 Mio. sind 800-mal 10 000):\n- vorher: 24 000 / 800 = **30**\n- heute: 26 400 / 800 = **33**\n\nLändliche Gebiete (12 Mio. sind 1 200-mal 10 000):\n- vorher: 18 000 / 1 200 = **15**\n- heute: 12 000 / 1 200 = **10**\n\nSchwieriger geworden sein kann die Versorgung auf dem Land, denn dort kommt jetzt ein Drittel weniger Pflegekräfte auf 10 000 Einwohner. In den Städten ist die Zahl sogar gestiegen.\n\nGewinn für Merin: 9 000 − 1 800 = **7 200** Pflegekräfte. Die Lücke wäre ohne Anwerbung 36 000 und ist jetzt 28 800. 7 200 / 36 000 = **20 % kleiner**.\n\n**B.**\nOhne weitere Zugänge wären es in Savia 42 000 − 9 000 + 1 800 = 34 800. Tatsächlich sind es 38 400. Außer den Rückkehrern sind also unter dem Strich **3 600** hinzugekommen.\n\nSo könnte das passiert sein:\n1. In Merin verdient man 2 700 statt 500 Euro, also das 5,4-Fache. Wegen dieser Aussicht lohnt sich die Ausbildung für mehr Menschen.\n2. Merin nimmt nur Leute mit mindestens fünf Jahren Berufserfahrung. Nach dem Abschluss müssen sie also erst arbeiten, zum Beispiel in Savia.\n\nDie Rechnung allein zeigt nicht, dass die Aussicht auf Merin der Grund ist. Sie zeigt nur, dass es den Zuwachs gibt. Dass der Lohn in Savia gleich blieb und der Staat nicht stärker geworben hat, schließt zwei andere Erklärungen aus und macht meine plausibler. Ein Beweis wäre aber zum Beispiel erst eine Befragung der Auszubildenden nach ihren Gründen. Außerdem könnten die Neuen nach fünf Jahren auch gehen.\n\n**C.**\nErster Satz: 42 000 / 2 000 = 21 und 38 400 / 2 000 = 19,2. Das sind 1,8 weniger, der Satz **stimmt**.\n\nZweiter Satz: 9 000 × 8 000 € = 72 Mio. €. Die Überweisungen von 90 Mio. € sind höher, der Satz **stimmt** auch.\n\nDer Schluss „Savia hat keinen Schaden“ ist trotzdem **falsch**:\n- Der Durchschnitt verdeckt, dass es auf dem Land von 15 auf 10 gesunken ist. Die Städte gleichen das nur in der Statistik aus, den Kranken auf dem Land hilft das nicht.\n- Die 90 Mio. € gehen an die Familien und nicht an den Staat, der die Ausbildung bezahlt hat. Sie ersetzen auch nicht automatisch eine Pflegekraft. Den Familien helfen sie aber schon.\n\n**D.**\n**Dafür (Kosten):** Savia bekommt 4 000 € für jede neu angeworbene Person. Ohne Unterschrift gibt es nichts, und Pflegekräfte können sich trotzdem selbst bewerben und gehen.\n\n**Dagegen (Versorgung):** Die Grenze von 18 gilt nur für den Landesdurchschnitt. Der liegt bei 19,2, obwohl das Land nur 10 hat. Rechnerisch dürften es noch 38 400 − 36 000 = 2 400 weniger werden, bevor die Grenze erreicht ist, und die könnten vor allem auf dem Land fehlen.\n\n**Entscheidung:** Ich würde den Entwurf **so nicht unterschreiben**. Die Versorgung wiegt für mich schwerer als das Geld, weil die Menschen auf dem Land jetzt schon viel schlechter versorgt sind. Die 4 000 € decken nur die halben Ausbildungskosten, und das Ministerium muss damit nichts für die Pflege tun. Dass dann Geld wegfällt und manche trotzdem gehen, ist ein echter Nachteil. Die 9 000 wären aber ohne Anwerbung nicht gegangen, deshalb erwarte ich, dass es ohne sie deutlich weniger sind. Wie viele sich selbst bewerben, weiß ich nicht.\n\n**Änderung:** Die Grenze von 18 soll für die ländlichen Gebiete einzeln gelten und nicht nur für das ganze Land. Das mildert den Nachteil, dass das Land trotz gutem Durchschnitt weiter Personal verliert. Weil dort jetzt nur 10 sind, dürfte Merin vorerst nicht anwerben, oder man müsste vereinbaren, dass nur in Städten angeworben wird, solange diese über 18 liegen. Dabei müsste man aufpassen, dass nicht Leute vom Land in die frei werdenden Stadtstellen wechseln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nNach meiner Bewertung ist die Prüfungsaufgabe **bestanden und gespeichert**.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Regionen und Lücke | 3 / 3 | 30 → 33 in den Städten und 15 → 10 auf dem Land, mit richtiger Folgerung für die Versorgung. Merins Gewinn von 7 200 und die um 20 % kleinere Lücke stimmen. |\n| **B** Zusätzlicher Zuwachs | 3 / 3 | 3 600 richtig berechnet, Lohnanreiz und Berufserfahrung zu einer Erklärung verbunden. Du sagst klar, dass die Rechnung allein die Ursache nicht zeigt. |\n| **C** Aussage der Abgeordneten | 3 / 3 | Beide Vergleiche geprüft (1,8 weniger; 72 gegenüber 90 Mio. €) und den Schluss mit Durchschnitt und Geld widerlegt. |\n| **D** Vereinbarung | 3 / 3 | Beide Seiten mit Material belegt, gewichtet, entschieden und eine passende Änderung vorgeschlagen. |\n\n**Im Vergleich zur Musterlösung**\n- Sie schlägt ebenfalls als mögliches Urteil vor, so nicht zu unterschreiben, und die Grenze von 18 für jede Region einzeln anzuwenden.\n- Unterschreiben wäre gut begründet genauso richtig gewesen. Dann könnte man etwa verlangen, dass das Geld in Ausbildung und Stellen auf dem Land fließt.\n\n**Über die Musterlösung hinaus** hast du bedacht, dass Pflegekräfte vom Land in frei werdende Stadtstellen wechseln könnten. Damit zeigst du, wo auch deine eigene Änderung eine Lücke hätte.\n\nDamit ist auch die Einheit „Wenn Fachkräfte auswandern“ abgeschlossen. Als Nächstes käme **„Die Wirkung eines Entwicklungsprogramms beurteilen“**.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+      "expectedStateVersion": 106,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c5b2aa3-fa4b-5211-8080-c3641adcf2c2",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8c7458a-7642-53bf-b20e-d2a715ff6ed7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung eines Entwicklungsprogramms beurteilen\n\nHier geht es darum, wie sicher man sagen kann, dass eine Verbesserung wirklich **am Programm** liegt, und wem es genützt hat.\n\n**Ein Fall zum Einstieg** (Modellland, Modelldaten):\nIn Tamora gibt die Organisation Schultopf an einigen Schulen ein Jahr lang warmes Essen aus. Vorher kamen dort an einem gewöhnlichen Tag 60 von 100 Kindern zur Schule, danach sind es 78. Schultopf meldet:\n\n> „Wir haben 900 000 Essen ausgegeben. Der Schulbesuch stieg um 18 Prozentpunkte. So stark wirkt unser Programm.“\n\n**Was meinst du: Kann man das so sagen? Und was müsstest du wissen, um es zu prüfen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

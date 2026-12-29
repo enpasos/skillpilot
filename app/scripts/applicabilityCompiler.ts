@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import type { ApplicabilityMap, LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { normalizeJurisdictionCode, type KnownJurisdiction } from '../src/utils/jurisdictionMetadata'
 import { discoverActiveMemoryCardReviewConfigs } from './memoryCardReviewConfigDiscovery'
+import { applyMappingReplacements } from './lib/goalMappingReplacement'
 import { liveVerificationInputs, withVerificationInputSnapshot, type VerificationInputReader } from './lib/verificationInputSnapshot'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -14,6 +15,7 @@ const canonicalOverviewFile = join(canonicalDir, 'DE_DEU_S_GYM_CANONICAL_OVERVIE
 const sourceLandscapeRegistryFile = join(curriculaDir, 'DE', 'Gymnasium', 'provenance', 'source-landscape-registry.json')
 const canonicalGoalProvenanceRegistryFile = join(curriculaDir, 'DE', 'Gymnasium', 'provenance', 'canonical-goal-provenance-registry.json')
 const canonicalGoalApplicabilityOverrideRegistryFile = join(curriculaDir, 'DE', 'Gymnasium', 'provenance', 'canonical-goal-applicability-override-registry.json')
+const courseConfigDir = join(repoRoot, 'scripts', 'config')
 const reportDir = join(repoRoot, 'tmp', 'applicability')
 
 const SUPPORTED_DIMENSION = 'jurisdiction' as const
@@ -37,6 +39,7 @@ type EvidenceKind =
   | 'override'
   | 'child-union'
   | 'requires-closure'
+  | 'course-block'
   | 'memory-review-origin'
   | 'assessment-requires'
 
@@ -50,6 +53,9 @@ interface GoalMappingFile {
   sourceLandscapeId?: string
   targetLandscapeId?: string
   mappings?: GoalMappingEntry[]
+  decisions?: Array<{ sourceGoalId?: string }>
+  replacesEarlierMappings?: boolean
+  replacesSourceLandscapeIds?: string[]
 }
 
 interface SourceLandscapeRegistryEntry {
@@ -77,6 +83,9 @@ interface LoadedMappingFile {
   targetLandscapeId?: string
   jurisdiction: KnownJurisdiction | null
   mappings: GoalMappingEntry[]
+  decisions?: Array<{ sourceGoalId?: string }>
+  replacesEarlierMappings?: boolean
+  replacesSourceLandscapeIds?: string[]
 }
 
 interface MappingEvidenceReference {
@@ -587,8 +596,25 @@ function loadMappingFiles(inputs: VerificationInputReader = liveVerificationInpu
         targetLandscapeId: raw.targetLandscapeId,
         jurisdiction: jurisdictionFromPath(file),
         mappings: Array.isArray(raw.mappings) ? raw.mappings : [],
+        ...(raw.replacesEarlierMappings === true ? {
+          decisions: raw.decisions, replacesEarlierMappings: true, replacesSourceLandscapeIds: raw.replacesSourceLandscapeIds,
+        } : {}),
       }
     })
+}
+
+interface CourseBlock { id: string; goalIds: string[] }
+
+/** The building blocks of the courses of which every Land takes whole blocks (`landsTakeWholeBlocks`). */
+function loadWholeBlocks(inputs: VerificationInputReader = liveVerificationInputs): CourseBlock[] {
+  if (!inputs.exists(courseConfigDir)) return []
+  return [...inputs.readDirectory(courseConfigDir)]
+    .map((entry) => entry.name)
+    .filter((name) => /^canonical-course-[a-z-]+\.json$/u.test(name))
+    .sort()
+    .map((name) => JSON.parse(inputs.readText(join(courseConfigDir, name))) as { landsTakeWholeBlocks?: boolean; blocks: CourseBlock[] })
+    .filter((course) => course.landsTakeWholeBlocks === true)
+    .flatMap((course) => course.blocks)
 }
 
 function getProvenanceLandscapeIds(
@@ -818,7 +844,8 @@ declare const applicabilitySnapshot: unique symbol
 export type ApplicabilityInputSnapshot = Readonly<{ [applicabilitySnapshot]: true }>
 const loadedCompilerInputs = [
   'app/scripts/applicabilityCompiler.ts', 'app/scripts/memoryCardReviewConfigDiscovery.ts',
-  'app/scripts/lib/verificationInputSnapshot.ts', 'app/src/utils/jurisdictionMetadata.ts',
+  'app/scripts/lib/verificationInputSnapshot.ts', 'app/scripts/lib/goalMappingReplacement.ts',
+  'app/src/utils/jurisdictionMetadata.ts',
   'app/scripts/prerequisiteReductionProof.ts', 'app/scripts/auditTransitiveMinimality.ts', 'app/package-lock.json',
 ].map(relativePath => {
   const path = resolve(repoRoot, relativePath)
@@ -837,6 +864,7 @@ function loadApplicabilityInputs(inputs: VerificationInputReader, bindGeneration
     throw new Error('Applicability overview changed; start a fresh process')
   return {
     mappingFiles: loadMappingFiles(inputs), landscapePathById: loadLandscapePathIndex(inputs),
+    wholeBlocks: loadWholeBlocks(inputs),
     sourceLandscapeRegistry: loadSourceLandscapeRegistry(inputs),
     canonicalGoalProvenanceRegistry: loadCanonicalGoalProvenanceRegistry(inputs),
     canonicalGoalApplicabilityOverrideRegistry: loadCanonicalGoalApplicabilityOverrideRegistry(inputs),
@@ -932,7 +960,7 @@ export function buildApplicabilityCompilation(
     validateBasisReference({ landscapeId, goalId })
   }
 
-  const { mappingFiles, landscapePathById, sourceLandscapeRegistry, canonicalGoalProvenanceRegistry,
+  const { mappingFiles, wholeBlocks, landscapePathById, sourceLandscapeRegistry, canonicalGoalProvenanceRegistry,
     canonicalGoalApplicabilityOverrideRegistry, memoryReviewOriginReferencesByMemoryGoalKey } = captured
     ? captured.loaded ??= loadApplicabilityInputs(inputs, true) : loadApplicabilityInputs(inputs)
 
@@ -948,6 +976,17 @@ export function buildApplicabilityCompilation(
       goalMap.set(entry.canonicalGoalId, files)
     }
     mappingEvidenceByTarget.set(mappingFile.targetLandscapeId, goalMap)
+  }
+
+  // What the curricula of the Länder name today. An earlier mapping keeps a goal valid but chooses no block.
+  const namedByGoalKey = new Map<string, Set<SupportedJurisdiction>>()
+  for (const { targetLandscapeId, jurisdiction, mappings } of applyMappingReplacements(mappingFiles)) {
+    if (!targetLandscapeId || !isSupportedJurisdiction(jurisdiction)) continue
+    for (const { canonicalGoalId } of mappings) {
+      if (!canonicalGoalId) continue
+      const key = goalKey(targetLandscapeId, canonicalGoalId)
+      namedByGoalKey.set(key, (namedByGoalKey.get(key) ?? new Set()).add(jurisdiction!))
+    }
   }
 
   const reports: LandscapeApplicabilityReport[] = []
@@ -1513,6 +1552,22 @@ export function buildApplicabilityCompilation(
     canonical.landscape.goals.forEach((goal) => {
       compileGoal(canonical.landscape.landscapeId, goal.id)
     })
+
+    // A Land chooses whole building blocks. Where its curriculum names one goal of a block, the other goals of the
+    // block are prepared there, and the block ends with its own closing task.
+    for (const block of wholeBlocks) {
+      const goalIds = block.goalIds.filter((goalId) => canonical.goalById.has(goalId))
+      for (const namedGoalId of goalIds) {
+        for (const value of namedByGoalKey.get(goalKey(canonical.landscape.landscapeId, namedGoalId)) ?? []) {
+          for (const goalId of goalIds) {
+            if (goalId === namedGoalId || isApplicabilityProjectionExcluded(canonical.goalById.get(goalId)!)) continue
+            addJurisdictionApplicability(canonical.landscape.landscapeId, goalId, value, {
+              dimension: SUPPORTED_DIMENSION, value, kind: 'course-block', source: `block ${block.id} with ${namedGoalId}`,
+            })
+          }
+        }
+      }
+    }
 
     let applicabilityChanged = true
     while (applicabilityChanged) {

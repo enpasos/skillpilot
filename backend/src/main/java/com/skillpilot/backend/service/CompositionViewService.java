@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -26,6 +27,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 import org.springframework.util.StringUtils;
@@ -73,6 +75,7 @@ public class CompositionViewService {
     private final Map<List<Map<String, Object>>, List<Map<String, Object>>> mergedViewRoots =
             new LinkedHashMap<>(16, 0.75f, true);
     private Map<String, List<String>> mergedViewGraph;
+    private final Map<String, Map<String, List<String>>> formerLandSections = new HashMap<>();
 
     public CompositionViewService(LandscapeProperties properties, ObjectMapper objectMapper) {
         this(properties, objectMapper, null);
@@ -137,7 +140,7 @@ public class CompositionViewService {
         }
 
         Map<String, Object> node = findStructureNode(view.get("rootNodes"), reference.nodeId());
-        if (node == null && hasNationalCourseHistory(reference.viewId())) {
+        if (node == null && hasCourseHistory(reference.viewId())) {
             // A filtered section (extension choice, task placement) must stay filtered. Only an address
             // that disappeared from the authored course itself can name a pre-cut section.
             var authored = learnerViews.containsKey(reference.viewId()) ? findViewById(reference.viewId()) : view;
@@ -158,7 +161,7 @@ public class CompositionViewService {
         }
 
         return new CompositionStructureResolution(
-                syntheticGoalId,
+                COMPOSITION_SYNTHETIC_PREFIX + reference.viewId() + COMPOSITION_STRUCTURE_SEPARATOR + reference.nodeId(),
                 reference.viewId(),
                 reference.nodeId(),
                 asString(node.get("label")),
@@ -243,11 +246,55 @@ public class CompositionViewService {
             "merged:de-de-gym-biology-lk+de-de-gym-biology-gk",
             "de-de-gym-sekii-biology-gk",
             "de-de-gym-sekii-biology-lk",
-            "merged:de-de-gym-sekii-biology-lk+de-de-gym-sekii-biology-gk");
+            "merged:de-de-gym-sekii-biology-lk+de-de-gym-sekii-biology-gk",
+            "de-de-gym-seki-economics",
+            "de-de-gym-economics-gk",
+            "de-de-gym-economics-lk",
+            "merged:de-de-gym-economics-lk+de-de-gym-economics-gk",
+            "de-de-gym-sekii-economics-gk",
+            "de-de-gym-sekii-economics-lk",
+            "merged:de-de-gym-sekii-economics-lk+de-de-gym-sekii-economics-gk");
+
+    private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
 
     /**
-     * The course without a Land leaves out what single Länder require. Few Länder have a Biology view of their own for
-     * these stages and courses yet, so a learner of any other Land keeps the catalog as the structure (25 December 2026).
+     * On 28 December 2026 every Land took over the blocks of the common course of Economics, so nearly all sections of
+     * its earlier views went. Their trees stand in the same history as those of the course without a Land.
+     */
+    private static final Set<String> PREVIOUS_LAND_COURSES = Stream.of("bb", "be", "bw", "by", "hb", "he", "hh", "mv",
+            "ni", "nw", "rp", "sh", "sl", "sn", "st", "th").map(land -> "de-" + land + "-gym-").flatMap(land -> {
+                String gk = land + "economics-gk.view-current678-20261010-author-v1";
+                String lk = land + "economics-lk.view-current678-20261010-author-v1";
+                String upperGk = land + "sekii-economics-gk";
+                String upperLk = land + "sekii-economics-lk";
+                return Stream.of(land + "seki-economics", gk, lk, "merged:" + lk + "+" + gk,
+                        upperGk, upperLk, "merged:" + upperLk + "+" + upperGk);
+            }).collect(Collectors.toUnmodifiableSet());
+
+    /**
+     * Two courses of Economics without a Land carried a date and a version in their view IDs from 10 October 2026 until
+     * the common course of 28 December 2026. Stored plans, foci and backups name their sections by these IDs. Only the
+     * name of the view is read as today's: what a section held then stands in {@link #previousCourseRoots}.
+     */
+    private static final Map<String, String> RENAMED_VIEWS = Map.of(
+            "de-gym-economics-de-de-gym-economics-gk.view-company-finance-consumer-labour48-current597-20261010-author-v1",
+            "de-de-gym-economics-gk",
+            "de-gym-economics-de-de-gym-economics-lk.view-company-finance-consumer-labour48-current597-20261010-author-v1",
+            "de-de-gym-economics-lk");
+
+    /** The ID a view has today, alone or in a merged course. A service that still holds the renamed view keeps its ID. */
+    private String currentViewId(String viewId) {
+        if (viewId.startsWith("merged:")) {
+            return Arrays.stream(viewId.substring("merged:".length()).split("\\+", -1)).map(this::currentViewId)
+                    .collect(Collectors.joining("+", "merged:", ""));
+        }
+        String current = RENAMED_VIEWS.get(viewId);
+        return current == null || findViewById(viewId) != null ? viewId : current;
+    }
+
+    /**
+     * The course without a Land leaves out what single Länder require. A learner of a Land without a view of its own for
+     * one of these stages and courses keeps the catalog as the structure (Biology on 25 December 2026).
      */
     private static final Set<String> COURSES_ONLY_WITHOUT_A_LAND = Set.of(
             "de-de-gym-biology-lk", "de-de-gym-sekii-biology-gk", "de-de-gym-sekii-biology-lk");
@@ -273,6 +320,65 @@ public class CompositionViewService {
         return packageState == null && viewId != null && PREVIOUS_NATIONAL_COURSES.contains(viewId);
     }
 
+    /** As {@link #hasNationalCourseHistory} for the view of a Land that took over the common course. */
+    boolean hasLandCourseHistory(String viewId) {
+        return packageState == null && viewId != null && PREVIOUS_LAND_COURSES.contains(viewId);
+    }
+
+    private boolean hasCourseHistory(String viewId) {
+        return hasNationalCourseHistory(viewId) || hasLandCourseHistory(viewId);
+    }
+
+    /**
+     * Whether the older tasks have left this view ({@link NationalPlanHistory#withdrawnTasks}): the course without a Land,
+     * which a package may supply, and every view of a Land that took over the common course. A package has no history of
+     * a Land, so the plan there keeps the tasks as long as its earlier sections cannot be read.
+     */
+    boolean leftOlderTasks(String viewId, String landscapeId) {
+        return isNationalCourse(viewId, () -> landscapeId)
+                || ECONOMICS.equals(landscapeId) && hasLandCourseHistory(viewId);
+    }
+
+    /** A goal the view of a Land planned before the common course and plans no more. */
+    boolean wasTargetInLand(String viewId, String goalId) {
+        return hasLandCourseHistory(viewId) && NationalPlanHistory.formerTargets(viewId).contains(goalId);
+    }
+
+    /**
+     * The sections a Land's view had before the common course and has no more, by their address, with the goals they
+     * named. Every other view has none here: the emptied sections of the course without a Land are listed one by one.
+     * A combined course merges both of its trees against the catalog, so a change of the catalog clears this cache
+     * together with the merged trees.
+     */
+    Map<String, List<String>> formerLandSections(String viewId) {
+        if (!hasLandCourseHistory(viewId)) return Map.of();
+        synchronized (mergedViewCacheLock) {
+            var known = formerLandSections.get(viewId);
+            if (known != null) return known;
+            var current = findViewById(viewId);
+            var sections = new LinkedHashMap<String, List<String>>();
+            if (current != null) collectFormerSections(previousCourseRoots(current), current, sections);
+            known = Collections.unmodifiableMap(sections);
+            formerLandSections.put(viewId, known);
+            return known;
+        }
+    }
+
+    private static void collectFormerSections(Object former, Map<String, Object> current, Map<String, List<String>> sections) {
+        for (var node : asNodeList(former)) {
+            if (!"structure".equals(node.get("kind"))) continue;
+            String id = asString(node.get("id"));
+            if (findStructureNode(current.get("rootNodes"), id) == null) {
+                var goals = new LinkedHashSet<String>();
+                collectReferencedGoalIds(node, goals);
+                // A combined course can leave a section of one course empty. Such a section never had an address.
+                if (!goals.isEmpty()) sections.put(COMPOSITION_SYNTHETIC_PREFIX + current.get("viewId")
+                        + COMPOSITION_STRUCTURE_SEPARATOR + id, List.copyOf(goals));
+            }
+            collectFormerSections(node.get("children"), current, sections);
+        }
+    }
+
     /** Preparations that belonged to this exact offering before its prerequisite graph changed. */
     private static final class FormerPreparations {
         private static final Map<String, Set<String>> BY_VIEW = readFormerPreparations();
@@ -292,6 +398,11 @@ public class CompositionViewService {
         return packageState == null && viewId != null && FormerPreparations.BY_VIEW.containsKey(viewId);
     }
 
+    /** Whether a stored plan can keep goals this view of a Land lost: preparations, or targets of its earlier course. */
+    boolean hasLandHistory(String viewId) {
+        return hasPreparationHistory(viewId) || hasLandCourseHistory(viewId);
+    }
+
     boolean wasPreparation(String viewId, String goalId) {
         return hasPreparationHistory(viewId) && FormerPreparations.BY_VIEW.get(viewId).contains(goalId);
     }
@@ -304,19 +415,26 @@ public class CompositionViewService {
     }
 
     private Object formerCourseRoots(String viewId, String landscapeId) {
-        if (!hasNationalCourseHistory(viewId)) return null;
+        if (!hasCourseHistory(viewId)) return null;
         var current = findViewById(viewId);
         if (current == null || !viewId.equals(current.get("viewId"))
                 || !landscapeId.equals(current.get("landscapeId"))) return null;
         return previousCourseRoots(current);
     }
 
-    /** Direct and unfocused selections carry no section. Check the old course of the active subject and profile. */
+    /**
+     * Direct and unfocused selections carry no section. Check the old course of the active subject and profile: what its
+     * tree named. In Economics a goal could also be planned as a requirement without a place in the tree, so there the
+     * goals the course lost count as well. The other subjects read their earlier plans by the tree alone.
+     */
     List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
         var ids = new LinkedHashSet<String>();
         for (String viewId : viewIds) {
             ids.addAll(formerPreparations(viewId, landscapeId));
-            for (var node : asNodeList(formerCourseRoots(viewId, landscapeId))) collectReferencedGoalIds(node, ids);
+            var roots = formerCourseRoots(viewId, landscapeId);
+            if (roots == null) continue;
+            for (var node : asNodeList(roots)) collectReferencedGoalIds(node, ids);
+            if (ECONOMICS.equals(landscapeId)) ids.addAll(NationalPlanHistory.formerTargets(viewId));
         }
         return List.copyOf(ids);
     }
@@ -339,7 +457,7 @@ public class CompositionViewService {
 
     /**
      * A stored plan can name a section before the national course was regrouped on 17 December 2026
-     * (Chemistry on 23 December, Biology on 25 December 2026).
+     * (Chemistry on 23 December, Biology on 25 December, Economics on 28 December 2026, there also in every Land).
      * Resolve its address only in the same repository course. The old tree contributes no offerings,
      * learning places or new targets. LearnerService intersects the references with the current targets
      * and the plan keeps the atoms it actually captured. A combined course uses its original merge.
@@ -350,9 +468,10 @@ public class CompositionViewService {
             case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "physik-20261217";
             case "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0" -> "chemie-20261223";
             case "08a43a1b-d97e-522c-9dfa-c950a493364e" -> "biologie-20261225";
+            case ECONOMICS -> "wirtschaft-20261228";
             default -> null;
         };
-        if (history == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;
+        if (history == null) return null;
         var previous = previousCourses.computeIfAbsent(history, this::readPreviousCourse);
         if (view.get("mergedFromViewIds") instanceof List<?> ids) {
             if (ids.size() != 2 || !view.get("viewId").equals("merged:" + ids.get(0) + "+" + ids.get(1))) return null;
@@ -380,11 +499,20 @@ public class CompositionViewService {
             if (resource == null) throw new IllegalStateException("Missing course history " + path);
             try (var zipped = new GZIPInputStream(resource)) {
                 Map<String, String> files = objectMapper.readValue(zipped, new TypeReference<>() {});
+                Map<String, Map<String, Object>> courses = new LinkedHashMap<>();
+                for (var file : files.entrySet()) {
+                    courses.put(file.getKey(), objectMapper.readValue(file.getValue(), MAP_TYPE));
+                }
                 Map<String, Map<String, Object>> views = new LinkedHashMap<>();
-                for (String text : files.values()) {
-                    var course = objectMapper.readValue(text, MAP_TYPE);
+                for (var course : courses.values()) {
+                    // An offering that had no view of its own names the file with the tree its learners read then.
+                    if (course.remove("rootNodesOf") instanceof String file) {
+                        course.put("rootNodes", courses.get(file).get("rootNodes"));
+                    }
                     String id = asString(course.get("viewId"));
-                    if (!hasNationalCourseHistory(id) || views.putIfAbsent(id, course) != null) {
+                    id = RENAMED_VIEWS.getOrDefault(id, id);
+                    course.put("viewId", id);
+                    if (!hasCourseHistory(id) || views.putIfAbsent(id, course) != null) {
                         throw new IllegalStateException("Invalid course history " + path);
                     }
                 }
@@ -395,7 +523,7 @@ public class CompositionViewService {
         }
     }
 
-    /** The view a section reference names, or null when the ID is no section reference. */
+    /** The view a section reference names, by its current ID, or null when the ID is no section reference. */
     public String structureReferenceViewId(String syntheticGoalId) {
         CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
         return reference == null ? null : reference.viewId();
@@ -628,7 +756,7 @@ public class CompositionViewService {
         }
     }
 
-    private static CompositionStructureReference parseStructureReference(String syntheticGoalId) {
+    private CompositionStructureReference parseStructureReference(String syntheticGoalId) {
         if (!StringUtils.hasText(syntheticGoalId)
                 || !syntheticGoalId.startsWith(COMPOSITION_SYNTHETIC_PREFIX)) {
             return null;
@@ -646,7 +774,7 @@ public class CompositionViewService {
         if (!StringUtils.hasText(viewId) || !StringUtils.hasText(nodeId)) {
             return null;
         }
-        return new CompositionStructureReference(viewId, nodeId);
+        return new CompositionStructureReference(currentViewId(viewId), nodeId);
     }
 
     private static List<Map<String, Object>> findStructurePath(
@@ -1595,6 +1723,7 @@ public class CompositionViewService {
                         mergedViewGraph = Collections.unmodifiableMap(snapshot);
                     }
                     mergedViewRoots.clear();
+                    formerLandSections.clear();
                 } else if (immutableCopy) {
                     // Equal content in a new immutable copy: keep the trees and
                     // recognise this instance from now on.

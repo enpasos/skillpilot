@@ -1,0 +1,1100 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6e6ad699-e9ec-5e2c-ac46-745de10ba850",
+ "label": "fiscal-policy-in-a-downturn",
+ "title": "Der Staat hält dagegen",
+ "taskId": "44b364d4-61c2-513b-9378-027a4770e756",
+ "contentSha256": "sha256:1a27d060edad232d3cdc0d76fc0633459219c961fbfec36640e0c43507e1a18c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 7,
+   "stoppedAtGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "44b364d4-61c2-513b-9378-027a4770e756",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7f563af7bff4b137fcce17656214c906e4962c2f07677baea134c547d01893e7",
+    "rubricRevision": "sha256:ac32233eaecf2d6f366a084bd73cca07162caf6918ebb7517713a067bf74b7e4",
+    "fingerprint": "sha256:0e9d6e99a1bb3da48c112e51a30e6add836a98554df7a0928fd5ede651bb259d",
+    "passedAt": "2026-12-28T22:05:46.245397Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 44,
+   "taskCoverage": 1,
+   "handedInTurn": 45,
+   "evaluatedInTurn": 45,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 45,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 45,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7f563af7bff4b137fcce17656214c906e4962c2f07677baea134c547d01893e7",
+    "rubricRevision": "sha256:ac32233eaecf2d6f366a084bd73cca07162caf6918ebb7517713a067bf74b7e4",
+    "fingerprint": "sha256:0e9d6e99a1bb3da48c112e51a30e6add836a98554df7a0928fd5ede651bb259d",
+    "passedAt": "2026-12-28T22:05:46.245397Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+   "toTitle": "Staatsverschuldung im europäischen Vergleich auswerten",
+   "to": {
+    "block": "rules-on-government-borrowing",
+    "unitId": "354d67c9-89bc-5337-b7f9-33e463af3609"
+   },
+   "turn": 46,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 44,
+   "goalId": "44b364d4-61c2-513b-9378-027a4770e756",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:02:45.439Z",
+   "endedAt": "2026-12-28T22:03:51.682Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:03:52.246Z",
+   "endedAt": "2026-12-28T22:06:07.306Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c": "Den Multiplikator berechnen und Verdrängung erklären",
+  "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0": "Fiskalpolitische Instrumente bewerten",
+  "44b364d4-61c2-513b-9378-027a4770e756": "Brücken, Einmalzahlung oder weniger Steuern? Ein Modellland im Abschwung",
+  "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09": "Staatsverschuldung im europäischen Vergleich auswerten",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702": "Quellen des Wirtschaftswachstums erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7248,
+  "learnerUsd": 0.1326,
+  "totalUsd": 0.8574
+ },
+ "startedAt": "2026-12-28T22:02:45.439Z",
+ "finishedAt": "2026-12-28T22:06:07.306Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Multiplikator berechnen und Verdrängung erklären**\n\nDu kennst schon, wie ein Nachfrageausfall sich von Runde zu Runde verstärkt. Jetzt geht es um die Gegenrichtung: Der Staat gibt zusätzlich Geld aus. Du sollst berechnen, wie stark das wirkt, und erklären, warum die Wirkung im Inland kleiner ausfallen kann.\n\n**Die Frage zum Einstieg:** Ein Modellland steckt im Abschwung. Der Staat leiht sich Geld und lässt für **8 Milliarden Euro** Schulen reparieren. Von jedem zusätzlichen Euro Einkommen geben die Haushalte **75 Cent** aus.\n\n**Steigt die Produktion im Inland um genau 8 Milliarden Euro, um mehr oder um weniger? Was könnte die Wirkung bremsen?**\n\nSchreib mir deine Vermutung, gern mit einer kurzen Rechnung. Oder sag „erklär es mir“, dann zeige ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Multiplikator berechnen und Verdrängung erklären\n\nDen Nachfrageausfall im Modell kannst du schon berechnen. Jetzt geht es andersherum: Der Staat hält dagegen.\n\n**Unsere Frage:** Ein Modellland steckt im Abschwung. Der Staat leiht sich Geld und lässt für **8 Milliarden Euro** Schulen reparieren. Von jedem zusätzlichen Euro Einkommen geben die Haushalte **75 Cent** im Inland aus und sparen den Rest.\n\n**Steigt die Produktion im Inland dadurch um genau 8 Milliarden Euro, um mehr oder um weniger?**\n\nSchreib mir deine erste Vermutung mit einer kurzen Begründung, gern auch mit einer Rechnung. Ein Fehler ist dabei völlig in Ordnung. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es Schritt für Schritt durch.\n\nFalls du an diesem Ziel schon früher gearbeitet hast: Was hast du bereits gelöst? Das frühere Gespräch sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Produktion steigt um mehr als 8 Milliarden, weil die 8 Milliarden bei Handwerkern und Firmen als Einkommen ankommen und davon wieder 75 % ausgegeben werden, also 8 + 6 + 4,5 + … = 8 / (1 − 0,75) = 32 Milliarden Euro. Ich bin mir aber nicht sicher, ob das in Wirklichkeit so viel wäre, weil sich der Staat das Geld ja leiht.",
+   "coach": [
+    "Richtig: Es sind **mehr als 8 Milliarden**, und deine Rechnung stimmt. Im Modell ohne Importe ist der Multiplikator 4, die Produktion steigt also um 32 Milliarden Euro.\n\nDein Zweifel ist auch berechtigt. Die 32 Milliarden gelten nur unter bestimmten Annahmen, und das Leihen kann eine davon ins Wanken bringen. Wie genau, kannst du in dieser Aufgabe selbst herausfinden.\n\n**Deiche für den Inselstaat**\n\nEin kleiner Inselstaat im Modell lässt für 4 Milliarden Euro Deiche bauen. Alle Aufträge gehen an Firmen im Inland. Von jedem zusätzlichen Euro Einkommen geben die Haushalte 80 Cent aus. Weil die Insel wenig selbst herstellt, fließen 60 dieser 80 Cent in Importe.\n\n**a)** Berechne den Multiplikator und die gesamte zusätzliche Produktion zweimal: zuerst so, als blieben alle 80 Cent im Inland, dann mit den Importen. Deute den Unterschied in einem Satz.\n\n**b)** Der Staat leiht sich das Geld für die Deiche. Erkläre Schritt für Schritt, wie das private Investitionen verdrängen kann. Nenne eine Lage, in der kaum etwas verdrängt wird.\n\n**c)** Nimm an, dass private Investitionen von 1 Milliarde Euro im Inland wegfallen. Ein Berater rechnet: „Mit Importen steigt die Produktion um den Wert aus a). Davon ziehe ich 1 Milliarde Euro ab.“ Finde den Denkfehler und rechne richtig.\n\n**d)** Jetzt rückwärts: Später baut der Staat noch einmal für 4 Milliarden Euro Deiche, wieder nur mit Firmen im Inland. Diesmal steigt die Produktion insgesamt nur um 2,5 Milliarden Euro. Berechne, wie viel private Nachfrage im Inland verdrängt wurde.\n\nVersuch es zuerst allein. Wenn du irgendwo festhängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Multiplikator und zusätzliche Produktion**\n\n- Ohne Importe: Multiplikator = 1 / (1 − 0,8) = 5, also 5 · 4 = **20 Mrd. €**.\n- Mit Importen: Im Inland bleiben nur 80 − 60 = 20 Cent. Multiplikator = 1 / (1 − 0,2) = 1,25, also 1,25 · 4 = **5 Mrd. €**.\n- Probe: 4 + 0,8 + 0,16 + … ≈ 5, das passt.\n\nDeutung: Weil ein großer Teil des zusätzlichen Einkommens ins Ausland fließt, kommt er dort als Nachfrage an und nicht bei den Firmen der Insel. Deshalb wirkt das Programm im Inland viel schwächer.\n\n**b) Verdrängung**\n\n1. Der Staat will sich Geld leihen, dadurch steigt die Nachfrage nach Krediten.\n2. Bei gleichem Angebot an Erspartem steigt der Zins.\n3. Für Firmen werden Kredite teurer, und manche Investitionen lohnen sich nicht mehr.\n4. Diese Firmen investieren weniger, die private Nachfrage sinkt und bremst den Effekt der Deiche.\n\nKaum verdrängt wird in einer tiefen Rezession, wenn Firmen ohnehin wenig Kredite wollen, viel gespart wird und die Zentralbank den Zins niedrig hält. Dann steigt der Zins kaum.\n\n**c) Denkfehler des Beraters**\n\nEr zieht die 1 Milliarde nur einmal ab. Die weggefallene Investition wäre aber auch bei jemandem Einkommen geworden und hätte weitere Ausgaben ausgelöst. Sie wirkt also auch mit dem Multiplikator.\n\nNetto zusätzliche Nachfrage: 4 − 1 = 3 Mrd. €\nProduktion: 1,25 · 3 = **3,75 Mrd. €** (statt 5 − 1 = 4 Mrd. €)\n\n**d) Rückwärts**\n\nNetto-Nachfrage = 2,5 / 1,25 = 2 Mrd. €\nVerdrängt: 4 − 2 = **2 Mrd. €**\nProbe: (4 − 2) · 1,25 = 2,5, stimmt.\n\nIch habe dabei angenommen, dass der Multiplikator gleich geblieben ist und die verdrängte Nachfrage ganz im Inland weggefallen ist. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n\n- **a)** Beide Multiplikatoren (5 und 1,25) und beide Ergebnisse stimmen, und deine Deutung trifft den Kern.\n- **b)** Deine Kette vom Kredit über den Zins zur gestrichenen Investition ist vollständig, und auch dein Gegenbeispiel passt.\n- **c)** Du hast den Denkfehler genau erkannt: Auch die weggefallene Investition wirkt mit dem Multiplikator, deshalb sind es 3,75 Milliarden Euro.\n- **d)** 2 Milliarden Euro ist richtig, und deine Annahmen dazu sind sinnvoll.\n\nBevor ich das Ziel abhake, fehlt noch ein kurzer Fall, den deine Antworten bisher nicht abdecken:\n\n**Ein Jahr später** bestellt der Inselstaat noch einmal Deiche für 4 Milliarden Euro. Die Zentralbank sorgt dafür, dass der **Zins unverändert bleibt**. Alle Baufirmen der Insel sind aber schon **voll ausgelastet**. Außerdem liefert eine ausländische Firma Bauteile im Wert von 1 Milliarde Euro direkt an den Staat, der Rest des Auftrags geht an Firmen im Inland.\n\n1. Wie viel zusätzliche Nachfrage kommt in der ersten Runde bei Firmen im Inland an, wenn man die Auslastung zunächst außer Acht lässt?\n2. Kann trotz des unveränderten Zinses private Nachfrage verdrängt werden? Erkläre, wie, und was das für die Produktion im Inland bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erste Runde**\n\n4 Mrd. € Auftrag − 1 Mrd. € Bauteile aus dem Ausland = **3 Mrd. €** kommen bei Firmen im Inland an.\n\nOhne Auslastungsproblem wären das mit dem Multiplikator insgesamt 1,25 · 3 = 3,75 Mrd. €.\n\n**2. Verdrängung trotz gleichem Zins**\n\nJa, das geht, nur nicht über den Zins, sondern über die knappen Kapazitäten:\n\n1. Die Baufirmen sind schon voll ausgelastet und können nicht einfach mehr bauen.\n2. Wenn der Staat trotzdem Deiche bestellt, konkurriert er mit privaten Kunden um dieselben Arbeiter und Maschinen.\n3. Die Baupreise und vielleicht auch die Löhne steigen, oder die Wartezeiten werden länger.\n4. Manche private Kunden verschieben oder streichen deshalb ihre Bauprojekte, zum Beispiel eine Firma ihre neue Lagerhalle.\n\nFür die Produktion heißt das: Sie steigt real um deutlich weniger als 3,75 Mrd. €, im Extremfall fast gar nicht. Dann wird nur anders verteilt, was gebaut wird (Deiche statt privater Bauten), und der Rest verpufft in höheren Preisen. Wie groß der Effekt genau ist, kann man aus den Angaben nicht berechnen. Er wäre kleiner, wenn andere Branchen noch freie Kapazitäten haben oder Baufirmen Überstunden machen können.",
+   "coach": [
+    "**Beides ist richtig.** In der ersten Runde kommen 3 Milliarden Euro im Inland an. Und du hast den zweiten Weg der Verdrängung sauber erklärt: Auch bei unverändertem Zins können ausgelastete Baufirmen dazu führen, dass private Kunden zurückstehen und die Preise steigen.\n\n**„Den Multiplikator berechnen und Verdrängung erklären“ hast du damit nach meiner Einschätzung geschafft, und das ist gespeichert.** Du kannst den Multiplikator mit und ohne Importe berechnen, beide Wege der Verdrängung erklären und auch rückwärts rechnen.\n\nJetzt ist in dieser Einheit **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Fiskalpolitische Instrumente bewerten“** dran: Ausgabenprogramm, Steuersenkung oder Transferzahlung.\n\nMöchtest du zuerst die Karte machen? Du kannst auch direkt zum neuen Thema gehen oder erst noch Fragen zum Multiplikator stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fiskalpolitische Instrumente bewerten\n\nJetzt weißt du, wie stark eine erste Nachfrage wirken kann. Nun geht es darum, mit welchem Mittel der Staat sie am besten anstößt.\n\n**Unsere Frage:** Ein Modellland ist im Abschwung. Fachleute erwarten, dass die Produktion noch **9 Monate** sinkt und dann wieder steigt. Die Regierung will einmalig **8 Milliarden Euro** einsetzen. Sie hat drei Möglichkeiten:\n\n| Mittel | Was passiert? | Beginn der Wirkung |\n|---|---|---|\n| **Ausgabenprogramm** | Der Staat lässt Brücken von Firmen im Inland bauen. | nach 14 Monaten |\n| **Steuersenkung** | Ein Jahr lang weniger Einkommensteuer; entlastet Haushalte mit hohem Einkommen um mehr Euro. | nach 4 Monaten |\n| **Transferzahlung** | Einmalige Zahlung an Haushalte mit niedrigem Einkommen. | nach 2 Monaten |\n\n**Welches Mittel würdest du wählen, und warum?**\n\nEin erster Gedanke in ein bis zwei Sätzen reicht. Du kannst auch sagen „erklär es mir“, dann gehen wir die drei Mittel zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Den Multiplikator berechnen und Verdrängung erklären“ ist als geschafft gespeichert. Bei den fiskalpolitischen Instrumenten steigen wir später ein.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Möchtest du damit beginnen?\n\nOder wir steigen direkt ein. Dein aktives Lernziel: Fiskalpolitische Instrumente bewerten"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann legen wir los. Unser Fall:\n\nEin Modellland steckt im Abschwung. Fachleute erwarten, dass die Produktion noch **9 Monate** sinkt und dann wieder steigt. Die Regierung will einmalig **8 Milliarden Euro** einsetzen. Der Multiplikator ist **2,5**.\n\n| Mittel | Was passiert? | Davon wird Nachfrage im Inland | Beginn der Wirkung |\n|---|---|---|---|\n| **Ausgabenprogramm** | Der Staat lässt Brücken von inländischen Firmen bauen. | der ganze Betrag | nach 14 Monaten |\n| **Steuersenkung** | ein Jahr lang weniger Einkommensteuer, in Euro entlastet sie vor allem hohe Einkommen | 40 Cent je Euro | nach 4 Monaten |\n| **Transferzahlung** | Einmalzahlung an Haushalte mit niedrigem Einkommen | 70 Cent je Euro | nach 2 Monaten |\n\n**Welches Mittel würdest du der Regierung empfehlen, und warum?**\n\nEine erste Vermutung genügt. Wenn du magst, rechne dazu aus, wie viel zusätzliche Produktion jedes Mittel ohne Verdrängung bringt. Falls dir das noch neu ist, sag einfach „erklär mir das“, dann gehen wir es gemeinsam durch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die **Transferzahlung** empfehlen.\n\nGerechnet habe ich ohne Verdrängung, also Betrag × Anteil Inlandsnachfrage × 2,5:\n\n- Ausgabenprogramm: 8 · 1,0 = 8 Mrd., mal 2,5 = **20 Mrd. €**\n- Steuersenkung: 8 · 0,4 = 3,2 Mrd., mal 2,5 = **8 Mrd. €**\n- Transfer: 8 · 0,7 = 5,6 Mrd., mal 2,5 = **14 Mrd. €**\n\nDas Ausgabenprogramm bringt zwar am meisten, wirkt aber erst nach 14 Monaten. Da geht die Produktion schon seit etwa 5 Monaten wieder nach oben, der Staat würde also den Aufschwung anheizen statt den Abschwung zu bremsen. Die Transferzahlung wirkt schon nach 2 Monaten und bringt mehr als die Steuersenkung. Außerdem kommt sie bei Haushalten mit niedrigem Einkommen an, was ich auch gerechter finde.",
+   "coach": [
+    "**Richtig gerechnet und gut begründet.** Du hast Wirkung und Zeitbedarf mit der Konjunkturlage verbunden: Eine große Wirkung hilft wenig, wenn sie zu spät kommt. Dass du die Transferzahlung gerechter findest, ist ein Werturteil. Es ist ein legitimes Argument, lässt sich aber anders als deine Zahlen nicht nachrechnen.\n\nJetzt prüfen wir, ob dein Urteil auch in anderen Lagen trägt. Neues Modellland: Der Multiplikator ist **1,5**, die Regierung kann einmalig **6 Milliarden Euro** einsetzen.\n\n| Vorschlag | Anteil, der zu erster Nachfrage im Inland wird | erste Nachfrage beginnt |\n|---|---|---|\n| Schienen erneuern | 90 % | nach 15 Monaten |\n| Einkommensteuer ein Jahr lang senken | 50 % | nach 3 Monaten |\n| Einmalzahlung an Haushalte mit niedrigem Einkommen | 80 % | nach 1 Monat |\n\nRechne wieder ohne Verdrängung und vergleiche zwei Lagen:\n\n- **Lage Kurz:** Der Abschwung dauert wohl noch 6 Monate.\n- **Lage Lang:** Er dauert wohl noch drei Jahre.\n\n**Empfiehl für jede Lage einen Vorschlag.** Begründe mit Wirkung und Zeitbedarf und nenne jeweils einen Grund, der **gegen** deine Wahl spricht. Sag außerdem kurz, was in diesen Lagen für oder gegen die **Steuersenkung** spricht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung ohne Verdrängung** (6 Mrd. × Anteil × 1,5):\n\n- Schienen: 6 · 0,9 = 5,4, mal 1,5 = **8,1 Mrd. €**\n- Steuersenkung: 6 · 0,5 = 3,0, mal 1,5 = **4,5 Mrd. €**\n- Einmalzahlung: 6 · 0,8 = 4,8, mal 1,5 = **7,2 Mrd. €**\n\nKontrolle: Alle Werte liegen unter 6 · 1,5 = 9 Mrd., das passt.\n\n**Lage Kurz (noch 6 Monate): Einmalzahlung**\nSie wirkt schon nach 1 Monat, also mitten im Abschwung, und bringt 7,2 Mrd. Die Schienen kämen erst nach 15 Monaten, also etwa 9 Monate nach dem Ende des Abschwungs.\n*Dagegen spricht:* Es ist ein Strohfeuer. Danach bleibt nichts Dauerhaftes wie bei einer Schiene, aber die Schulden bleiben. Außerdem sind die 80 % nur eine Annahme. Wenn die Leute aus Unsicherheit mehr sparen, wirkt sie schwächer.\n\n**Lage Lang (noch drei Jahre): Schienen erneuern**\nDie Wirkung beginnt nach 15 Monaten, dann bleiben noch rund 21 Monate Abschwung. Sie bringt mit 8,1 Mrd. am meisten, und die bessere Infrastruktur nützt auch langfristig.\n*Dagegen spricht:* In den ersten 15 Monaten passiert noch nichts an Nachfrage, obwohl der Abschwung schon läuft. Planung und Bau können sich auch verzögern, und wenn die Baufirmen ausgelastet sind, steigen eher die Preise. Der Vorsprung zur Einmalzahlung ist mit 0,9 Mrd. auch nicht groß.\n\n**Steuersenkung**\n*Dafür:* Sie wirkt schnell (nach 3 Monaten), in der kurzen Lage also noch rechtzeitig und in der langen viel früher als die Schienen.\n*Dagegen:* Sie bringt mit 4,5 Mrd. am wenigsten, weil viel gespart wird. In der kurzen Lage läuft sie ein Jahr lang und damit noch in den Aufschwung hinein. In der langen Lage endet sie, während der Abschwung noch andauert. Die Einmalzahlung ist in beiden Punkten, Tempo und Wirkung, besser.",
+   "coach": [
+    "**Sehr gut, alles richtig.** Du hast „Fiskalpolitische Instrumente bewerten“ gemeistert, und das ist gespeichert.\n\n- **Rechnung:** Alle drei Werte stimmen, und deine Kontrolle gegen 9 Mrd. € ist eine gute Idee.\n- **Lagen:** Du hast die Empfehlung an die Dauer des Abschwungs angepasst, statt bei der Transferzahlung zu bleiben.\n- **Gegengründe:** Sie treffen echte Schwachstellen deiner Wahl, etwa die unsichere Sparquote und die späte Wirkung der Schienen.\n- **Steuersenkung:** Du hast erkannt, dass neben dem Beginn auch zählt, wie lange sie läuft.\n\nAls Nächstes ist **1 Lernkarte** fällig, damit würde ich anfangen. Danach käme die Prüfungsaufgabe „Brücken, Einmalzahlung oder weniger Steuern? Ein Modellland im Abschwung“.\n\n**Ist es okay, so weiterzumachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "550a050a-36bb-5b9e-ae0a-1afc7f9a0df0",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "44b364d4-61c2-513b-9378-027a4770e756"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie im Kartenfenster und schreib danach **„weiter“**, dann geht es mit der Prüfungsaufgabe „Brücken, Einmalzahlung oder weniger Steuern? Ein Modellland im Abschwung“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Brücken, Einmalzahlung oder weniger Steuern? Ein Modellland im Abschwung\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile A–D zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Die Bewertung bekommst du nach der Abgabe.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Die Lage heute\n\n| Quartal | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Auftragseingang (Index) | 102 | 97 | 92 | 88 |\n| Industrieproduktion (Index) | 104 | 103 | 99 | 95 |\n\nFachleute erwarten, dass die Produktion noch etwa 12 Monate sinkt und danach kräftig steigt.\n\n### Das Verhalten der Haushalte\n\nVon jedem zusätzlichen Euro, den die Haushalte als Lohn oder Gewinn bekommen, sparen sie 30 Cent. Für 20 Cent kaufen sie Importe. Den Rest geben sie für Güter aus dem Inland aus.\n\n### Drei Instrumente\n\nDie Regierung leiht sich einmalig 12 Milliarden Euro und will damit genau ein Instrument bezahlen.\n\n- **Bauprogramm:** Der Staat lässt Brücken reparieren, die sonst in wenigen Jahren für Lastwagen gesperrt würden.\n- **Einmalzahlung:** Das Geld geht an die Haushalte mit niedrigem Einkommen. Das sind 3 von 10 Haushalten.\n- **Steuersenkung:** Ein Jahr lang sinken die Steuern auf Einkommen. Das entlastet 9 von 10 Haushalten. Wer viel verdient, spart mehr Steuern.\n\nErste Ausgaben sind beim Bauprogramm die Zahlungen des Staates an Firmen. Bei den beiden anderen Instrumenten sind es die Käufe, die die Haushalte direkt mit dem erhaltenen Geld machen. Die Tabelle enthält alle ersten Ausgaben. Folgerunden sind nicht enthalten.\n\n| Milliarden Euro | Bauprogramm | Einmalzahlung | Steuersenkung |\n|---|---|---|---|\n| erste Ausgaben in den Monaten 1 bis 12 | 2 | 9 | 5 |\n| erste Ausgaben in den Monaten 13 bis 24 | 10 | 0 | 0 |\n| Importe, die in diesen ersten Ausgaben enthalten sind | 2 | 1 | 1 |\n\nDie Importe beim Bauprogramm sind Spezialmaschinen. Sie werden erst nach Monat 12 gekauft.\n\n### Ein früheres Programm\n\nVor sechs Jahren, am Ende eines langen Aufschwungs, gab es schon einmal ein Bauprogramm. Es kostete ebenfalls 12 Milliarden Euro, und davon gingen ebenfalls 2 Milliarden Euro in importierte Maschinen. Die Haushalte teilten zusätzliches Einkommen genauso auf wie heute. Die Produktion im Inland stieg durch dieses Programm insgesamt nur um 8 Milliarden Euro. Die Baufirmen hatten damals schon vorher Aufträge für mehr als ein Jahr. Als der Staat sich das Geld lieh, stieg der Zins für Kredite an Betriebe von 4 % auf 6 %.\n\n### Aufgaben\n\n**A.** Berechne den Multiplikator von heute. Berechne dann, um wie viel das neue Bauprogramm die Produktion im Inland insgesamt erhöht. Nimm dafür an, dass es keine private Nachfrage verdrängt. Erkläre an den ersten beiden Runden mit ihren Beträgen, warum die Produktion um mehr steigt als die ersten Ausgaben im Inland. Erkläre auch, warum Importe die Wirkung im Inland verkleinern.\n\n**B.** Rechne für das frühere Programm im selben Modell mit demselben Multiplikator. Nur Verdrängung mindert die erste Nachfrage nach Gütern aus dem Inland. Berechne aus der Gesamtwirkung, wie viel private Inlandsnachfrage dadurch im betrachteten Zeitraum ausfiel. Erkläre mit einer Angabe aus dem Material Schritt für Schritt, wie es dazu gekommen sein könnte. Erkläre außerdem mit einer Zeile der Tabelle „Die Lage heute“, warum es heute in der Wirtschaft insgesamt eher freie Kapazitäten geben könnte.\n\n**C.** Eine Beraterin sagt: „Das Bauprogramm erhöht die Produktion insgesamt am stärksten. Also ist es das beste Mittel gegen diesen Abschwung. Wann das Geld ankommt, ist Nebensache.“ Berechne zuerst, um wie viel die Einmalzahlung und die Steuersenkung die Produktion insgesamt erhöhen, wieder ohne Verdrängung. Vergleiche dann für das Bauprogramm und die Einmalzahlung die ersten Ausgaben im Inland in den Monaten 1 bis 12. Beurteile damit den Schluss der Beraterin. Erkläre dabei, was geschehen kann, wenn der größte Teil des Bauprogramms erst nach Monat 12 ankommt.\n\n**D.** Entscheide, welches der drei Instrumente die Regierung wählen soll. Begründe deine Wahl mit einer Angabe zur Wirkung oder zum Zeitbedarf. Nenne dann für jedes der beiden anderen Instrumente einen starken Grund, der für dieses Instrument spricht, und stütze ihn auf das Material. Wäge ab, warum deine Wahl trotzdem besser ist. Beschreibe zum Schluss eine andere Konjunkturlage, in der du anders entscheiden würdest, und sag, welches Instrument du dann wählst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44b364d4-61c2-513b-9378-027a4770e756"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "44b364d4-61c2-513b-9378-027a4770e756",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44b364d4-61c2-513b-9378-027a4770e756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44b364d4-61c2-513b-9378-027a4770e756",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Multiplikator und Bauprogramm**\n\nVon 1 € zusätzlichem Einkommen gehen 30 ct ins Sparen und 20 ct in Importe. 50 ct bleiben für inländische Güter.\nMultiplikator = 1 / (1 − 0,5) = **2**\n\nErste Ausgaben: 2 + 10 = 12 Mrd. €. Davon sind 2 Mrd. € Importe, im Inland bleiben **10 Mrd. €**.\nGesamtwirkung ohne Verdrängung: 10 · 2 = **20 Mrd. €**\n\n- **Runde 1:** Der Staat bezahlt Firmen, im Inland werden 10 Mrd. € produziert. Das wird bei Beschäftigten und Eigentümern zu Einkommen.\n- **Runde 2:** Diese geben davon die Hälfte im Inland aus, also 5 Mrd. €. Dafür wird wieder produziert, und es entsteht neues Einkommen.\n\nDanach folgen 2,5 Mrd., 1,25 Mrd. und so weiter, zusammen 20 Mrd. €. Die Produktion steigt also um mehr als die 10 Mrd. €, weil Ausgaben des einen Einkommen des anderen sind.\n\nImporte verkleinern die Wirkung, weil mit diesem Geld im Ausland produziert wird. Die 2 Mrd. € für Spezialmaschinen fehlen schon in Runde 1, und in jeder weiteren Runde fließen wieder 20 ct je Euro ab.\n\n**B. Das frühere Programm**\n\nOhne Verdrängung wären es auch 20 Mrd. € gewesen. Tatsächlich waren es 8 Mrd. €.\nWirksame erste Nachfrage: 8 / 2 = 4 Mrd. €\nAusgefallene private Inlandsnachfrage: 10 − 4 = **6 Mrd. €**\nProbe: (10 − 6) · 2 = 8. Passt.\n\nSo könnte es gekommen sein:\n1. Der Staat leiht sich 12 Mrd. € und fragt damit zusätzlich Kredit nach.\n2. Der Zins für Betriebe steigt von 4 % auf 6 %.\n3. Kredite werden teurer, manche Investitionen lohnen sich nicht mehr.\n4. Die Betriebe verschieben oder streichen sie, und inländische Anbieter bekommen weniger Aufträge.\n\nDazu kommt, dass die Baufirmen schon für mehr als ein Jahr ausgelastet waren. Zusätzliche Aufträge können dann eher die Preise treiben und private Bauherren verdrängen.\n\nHeute: Der Auftragseingang ist von 102 auf 88 gefallen (Quartal 1 bis 4). Es kommt also weniger neue Arbeit herein, und in der Wirtschaft insgesamt dürften Maschinen und Personal eher frei sein. Ob das auch für die Brückenbaufirmen gilt, zeigt die Zahl aber nicht.\n\n**C. Die Aussage der Beraterin**\n\n- Einmalzahlung: (9 − 1) · 2 = **16 Mrd. €**\n- Steuersenkung: (5 − 1) · 2 = **8 Mrd. €**\n\nErste Ausgaben im Inland in den Monaten 1 bis 12:\n- Bauprogramm: **2 Mrd. €** (die Importe kommen erst später)\n- Einmalzahlung: 9 − 1 = **8 Mrd. €**\n\nSie hat recht, dass das Bauprogramm insgesamt am stärksten wirkt (20 gegenüber 16 Mrd. €). Daraus folgt aber nicht, dass es das beste Mittel gegen *diesen* Abschwung ist. Die Produktion sinkt noch etwa 12 Monate, und in dieser Zeit liefert die Einmalzahlung viermal so viel erste Nachfrage.\n\nBeim Bauprogramm kommen 10 − 2 = 8 der 10 Mrd. € Inlandsausgaben erst in den Monaten 13 bis 24, also wenn die Produktion schon kräftig steigt. Dann kann es den Aufschwung überhitzen: Preise und eventuell Zinsen steigen, und private Nachfrage wird verdrängt wie beim früheren Programm. Die 20 Mrd. € würden dann nicht erreicht. Der Zeitpunkt ist also keine Nebensache.\n\n**D. Entscheidung**\n\nIch wähle die **Einmalzahlung**. Sie bringt 8 Mrd. € erste Inlandsnachfrage noch während des Abschwungs und insgesamt 16 Mrd. € (ohne Verdrängung).\n\n**Für das Bauprogramm** spricht: Die Brücken würden sonst in wenigen Jahren für Lastwagen gesperrt, und es bringt mit 20 Mrd. € am meisten. Das ist ein dauerhafter Nutzen, den die Einmalzahlung nicht hat.\n*Abwägung:* Die Reparatur ist nötig, aber die Sperrung droht erst in einigen Jahren. Man kann sie getrennt planen und finanzieren. Gegen den Abschwung jetzt kommt das Geld zu spät.\n\n**Für die Steuersenkung** spricht: Sie entlastet 9 von 10 Haushalten, die Einmalzahlung erreicht nur 3 von 10. Auch mittlere Einkommen hätten also etwas davon.\n*Abwägung:* Sie bringt nur 4 Mrd. € erste Inlandsnachfrage und 8 Mrd. € insgesamt, halb so viel wie die Einmalzahlung. Wer viel verdient, spart mehr Steuern. Die breite Entlastung ist ein Gerechtigkeitsargument (ein Werturteil), gegen den Abschwung hilft sie weniger.\n\n**Andere Lage:** Die Produktion sinkt voraussichtlich noch drei Jahre, die Baufirmen haben freie Kapazitäten und der Zins steigt durch den Kredit kaum. Dann würde ich das **Bauprogramm** wählen. Auch die Ausgaben in den Monaten 13 bis 24 fallen dann in den Abschwung, es wirkt am stärksten und die Brücken bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). In meiner Bewertung hast du die Prüfung „Brücken, Einmalzahlung oder weniger Steuern?“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Multiplikator und Bauprogramm | 3/3 | Multiplikator 2, Importmaschinen abgezogen, Runden mit 10 und 5 Mrd. € über das Einkommen erklärt, 20 Mrd. € insgesamt, Wirkung der Importe begründet |\n| **B** Früheres Programm | 3/3 | 6 Mrd. € Verdrängung richtig zurückgerechnet, Weg über den Zins Schritt für Schritt erklärt, heutige freie Kapazitäten mit dem Auftragseingang belegt |\n| **C** Aussage der Beraterin | 3/3 | 16 und 8 Mrd. € berechnet, 2 gegen 8 Mrd. € in den ersten 12 Monaten verglichen, Folge der Verspätung erklärt |\n| **D** Entscheidung | 3/3 | Wahl begründet, beide Alternativen fair dargestellt und abgewogen, andere Konjunkturlage mit anderem Instrument genannt |\n\n**Vergleich mit der Musterlösung:** Du kommst zu denselben Ergebnissen und auch zur Einmalzahlung. Diese ist dort nur ein mögliches Urteil, ein gut begründetes Votum für eines der anderen Instrumente wäre genauso viel wert gewesen. Besonders gut war deine Einschränkung in B, dass der gesamtwirtschaftliche Auftragseingang nichts Sicheres über die Brückenbaufirmen sagt.\n\n**Zwei Feinheiten ohne Punktabzug:**\n- **C:** Überhitzung droht vor allem bei knappen Kapazitäten. Sind noch Kapazitäten frei, kann das verspätete Programm den Aufschwung auch einfach verstärken, ohne viel zu verdrängen.\n- **D:** „Man kann die Brücken getrennt finanzieren“ ist eine Zusatzannahme. Laut Aufgabe bezahlt die Regierung mit dem Kredit genau ein Instrument, woher später Geld käme, bleibt offen.\n\nAls nächstes Thema steht **„Staatsverschuldung im europäischen Vergleich auswerten“** an. **Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "44b364d4-61c2-513b-9378-027a4770e756",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44b364d4-61c2-513b-9378-027a4770e756",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44b364d4-61c2-513b-9378-027a4770e756",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 20.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Staatsverschuldung im europäischen Vergleich auswerten\n\nItaliens Staat hat von 2023 bis 2025 jedes Jahr mehr ausgegeben als eingenommen. Trotzdem war seine **Schuldenquote** Ende 2025 niedriger als Ende 2022. In Frankreich stieg sie.\n\n| in Prozent des BIP | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|\n| Schuldenquote Frankreich | 111,4 | 109,5 | 112,6 | 115,7 |\n| Defizitquote Frankreich | 4,7 | 5,4 | 5,8 | 5,1 |\n| Schuldenquote Italien | 138,4 | 134,0 | 134,3 | 136,7 |\n| Defizitquote Italien | 8,1 | 7,1 | 3,4 | 3,1 |\n\n*Quelle: Eurostat, Stand Oktober 2026.*\n\nZwei Begriffe dazu:\n- **Schuldenquote** = Schuldenstand (alles, was der Staat an einem Stichtag schuldet) geteilt durch das nominale BIP\n- **Defizitquote** = Defizit (Ausgaben minus Einnahmen eines Jahres) geteilt durch das nominale BIP\n\n**Wie kann die Schuldenquote sinken, obwohl der Staat neue Schulden macht?** Schreib deine erste Idee auf. Wenn das neu für dich ist, sag einfach „erklär mir das“, dann gehen wir es an einem Zahlenbeispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.7
+   }
+  }
+ ]
+}
