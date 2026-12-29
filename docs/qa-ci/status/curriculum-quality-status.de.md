@@ -19,9 +19,9 @@ Review-Bindung: frozen-goal-scoped-prerequisite-reduction-v9; current-or-certifi
 | M1 | 0 |
 | M2 | 0 |
 | M3 | 0 |
-| M4 | 1 |
+| M4 | 0 |
 | M5 | 0 |
-| M6 | 4 |
+| M6 | 5 |
 | M7 | 5 |
 
 ## Didaktisch geprüfte Einheiten
@@ -50,7 +50,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Mathematik (Gymnasium, DE) | M7 | 1690 | 1412 | 31/31 | 16/16 | 2 | 0 | 0 |
 | Musik (Gymnasium, DE) | M0 | 76 | 52 | 2/2 | 2/16 | 0 | 2 | 0 |
 | Physik (Gymnasium, DE) | M7 | 1234 | 1097 | 25/25 | 16/16 | 2 | 0 | 0 |
-| Politik und Wirtschaft (Gymnasium, DE) | M4 | 710 | 637 | 31/31 | 16/16 | 1 | 2 | 1 |
+| Politik und Wirtschaft (Gymnasium, DE) | M6 | 716 | 643 | 31/31 | 16/16 | 1 | 1 | 0 |
 | Polnisch (Gymnasium, DE) | M0 | 5 | 4 | 0/1 | 0/16 | 0 | 1 | 1 |
 | Russisch (Gymnasium, DE) | M0 | 8 | 7 | 0/1 | 0/16 | 0 | 1 | 1 |
 | Spanisch (Gymnasium, DE) | M0 | 83 | 59 | 2/2 | 2/16 | 0 | 2 | 0 |
@@ -65,7 +65,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M9 | M9 | M9 |
-| Politik und Wirtschaft | M4 | M4 | M4 |
+| Politik und Wirtschaft | M6 | M6 | M6 |
 | Wirtschaftswissenschaften | M9 | M9 | M9 |
 
 ## Mapping-Pipeline
@@ -322,37 +322,37 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Physik (Gymnasium, DE) | DE-ST - Physik Sekundarstufe II (Sachsen-Anhalt, Fachlehrplan Gymnasium 2022 Source-Extraction) | DE-ST | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 30 | 575 | 0 | 575 | 0% | - |  |
 | Physik (Gymnasium, DE) | DE-TH - Physik Sekundarstufe I (Thueringen, Lehrplan Gymnasium 2012 Source-Extraction) | DE-TH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 7 | 179 | 2 | 177 | 1% | - |  |
 | Physik (Gymnasium, DE) | DE-TH - Physik Sekundarstufe II (Thueringen, Lehrplan Gymnasium 2012/2024 Source-Extraction) | DE-TH | 2/2 URL; lokaler Cache 2/2 | 3/3 | - | 11 | 240 | 0 | 240 | 0% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Brandenburg, Zeilen des politischen Fachs) | DE-BB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 9 | 65 | 38 | 27 | 58% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Brandenburg, Zeilen des politischen Fachs) | DE-BB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 56 | 29 | 27 | 52% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Brandenburg, Zeilen des politischen Fachs) | DE-BB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 9 | 65 | 42 | 23 | 65% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Brandenburg, Zeilen des politischen Fachs) | DE-BB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 56 | 28 | 28 | 50% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Berlin, Zeilen des politischen Fachs) | DE-BE | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 9 | 65 | 42 | 23 | 65% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Berlin, Zeilen des politischen Fachs) | DE-BE | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 56 | 27 | 29 | 48% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Gemeinschaftskunde Kursstufe (Baden-Wuerttemberg, BP2016 Source-Extraction) | DE-BW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 22 | 145 | 29 | 116 | 20% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Berlin, Zeilen des politischen Fachs) | DE-BE | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 56 | 28 | 28 | 50% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Gemeinschaftskunde Kursstufe (Baden-Wuerttemberg, BP2016 Source-Extraction) | DE-BW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 22 | 145 | 30 | 115 | 21% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Gemeinschaftskunde Sekundarstufe I (Baden-Wuerttemberg, BP2016 Source-Extraction) | DE-BW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 13 | 81 | 26 | 55 | 32% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Gesellschaft (Bayern, LehrplanPLUS Source-Extraction) | DE-BY | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 46 | 345 | 179 | 166 | 52% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Gesellschaft (Bayern, LehrplanPLUS Source-Extraction) | DE-BY | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 46 | 345 | 176 | 169 | 51% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Bremen, Zeilen des politischen Fachs) | DE-HB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 7 | 42 | 27 | 15 | 64% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Bremen, Zeilen des politischen Fachs) | DE-HB | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 5 | 42 | 32 | 10 | 76% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Oberstufe (Hessen, alle inhaltlichen Zeilen des Kerncurriculums 2024) | DE-HE | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 28 | 122 | 99 | 23 | 81% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Hessen, G9 Source-Extraction) | DE-HE | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 71 | 45 | 26 | 63% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | PGW Sekundarstufe I (Hamburg, Bildungsplan 2022 FULL Source-Extraction) | DE-HH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 12 | 90 | 66 | 24 | 73% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | PGW Studienstufe (Hamburg, Bildungsplan 2022 FULL Source-Extraction) | DE-HH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 150 | 67 | 83 | 45% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Mecklenburg-Vorpommern, Zeilen des politischen Fachs) | DE-MV | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 46 | 18 | 28 | 39% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | PGW Studienstufe (Hamburg, Bildungsplan 2022 FULL Source-Extraction) | DE-HH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 150 | 69 | 81 | 46% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Mecklenburg-Vorpommern, Zeilen des politischen Fachs) | DE-MV | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 8 | 46 | 19 | 27 | 41% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Sozialkunde Sekundarstufe I (Mecklenburg-Vorpommern, Rahmenplan FULL Source-Extraction) | DE-MV | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 19 | 123 | 39 | 84 | 32% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik-Wirtschaft Oberstufe (Niedersachsen, KC 2018 FULL Source-Extraction) | DE-NI | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 18 | 130 | 70 | 60 | 54% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik-Wirtschaft Sekundarstufe I (Niedersachsen, KC 2015 FULL Source-Extraction) | DE-NI | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 90 | 71 | 19 | 79% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Sozialwissenschaften/Wirtschaft Oberstufe (Nordrhein-Westfalen, KLP GOSt Full Source-Extraction) | DE-NW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 211 | 76 | 135 | 36% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik-Wirtschaft Sekundarstufe I (Niedersachsen, KC 2015 FULL Source-Extraction) | DE-NI | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 90 | 72 | 18 | 80% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Sozialwissenschaften/Wirtschaft Oberstufe (Nordrhein-Westfalen, KLP GOSt Full Source-Extraction) | DE-NW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 11 | 211 | 82 | 129 | 39% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Wirtschaft-Politik Sekundarstufe I (Nordrhein-Westfalen, KLP G9 2019 Full Source-Extraction) | DE-NW | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 14 | 100 | 43 | 57 | 43% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Sozialkunde Sekundarstufe I (Rheinland-Pfalz, Lehrplan 2021 FULL Source-Extraction) | DE-RP | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 10 | 90 | 39 | 51 | 43% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Sozialkunde Sekundarstufe II (Rheinland-Pfalz, Lehrplan 2022 FULL Source-Extraction) | DE-RP | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 16 | 158 | 73 | 85 | 46% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Sozialkunde Sekundarstufe II (Rheinland-Pfalz, Lehrplan 2022 FULL Source-Extraction) | DE-RP | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 16 | 158 | 74 | 84 | 47% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Wirtschaft/Politik Oberstufe (Schleswig-Holstein, Fachanforderungen 2016 Full Source-Extraction) | DE-SH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 24 | 168 | 96 | 72 | 57% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Wirtschaft/Politik Sekundarstufe I (Schleswig-Holstein, Fachanforderungen 2016 Full Source-Extraction) | DE-SH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 16 | 119 | 77 | 42 | 65% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Saarland, Zeilen des politischen Fachs) | DE-SL | 3/3 URL; lokaler Cache 3/3 | 3/3 | - | 8 | 89 | 38 | 51 | 43% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Saarland, Zeilen des politischen Fachs) | DE-SL | 3/3 URL; lokaler Cache 3/3 | 3/3 | - | 8 | 89 | 40 | 49 | 45% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Sozialkunde und Wirtschaft Sekundarstufe I (Saarland, Lehrplan FULL Source-Extraction) | DE-SL | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 7 | 52 | 27 | 25 | 52% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | GRW Sekundarstufe I (Sachsen, Lehrplan FULL Source-Extraction) | DE-SN | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 14 | 113 | 54 | 59 | 48% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | GRW Sekundarstufe II (Sachsen, Lehrplan FULL Source-Extraction) | DE-SN | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 19 | 131 | 50 | 81 | 38% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Sachsen-Anhalt, Zeilen des politischen Fachs) | DE-ST | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 10 | 56 | 24 | 32 | 43% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Sachsen-Anhalt, Zeilen des politischen Fachs) | DE-ST | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 6 | 35 | 11 | 24 | 31% | - |  |
 | Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe I (Thüringen, Zeilen des politischen Fachs) | DE-TH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 5 | 36 | 18 | 18 | 50% | - |  |
-| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Thüringen, Zeilen des politischen Fachs) | DE-TH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 9 | 63 | 34 | 29 | 54% | - |  |
+| Politik und Wirtschaft (Gymnasium, DE) | Politik und Wirtschaft Sekundarstufe II (Thüringen, Zeilen des politischen Fachs) | DE-TH | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 9 | 63 | 36 | 27 | 57% | - |  |
 | Polnisch (Gymnasium, DE) | Polnisch (Gymnasium) | DE-BY | Keine Extraktion | 0/3 | MAPPING-1 | 0 | 0 | 0 | 0 | 0% | - |  |
 | Russisch (Gymnasium, DE) | Russisch (Gymnasium) | DE-BY | Keine Extraktion | 0/3 | MAPPING-1 | 0 | 0 | 0 | 0 | 0% | - |  |
 | Spanisch (Gymnasium, DE) | Spanisch (Gymnasium) | DE-BY | 1/1 URL; lokaler Cache 1/1 | 3/3 | - | 1 | 6 | 1 | 5 | 17% | - |  |
@@ -408,7 +408,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Mathematik (Gymnasium, DE) | 16/16 | 825 | 1412 | 16 | 9979 | 9979 | 9979 | 0 | 9979 | 0 | 0 | 0 | 0 | 0 | 786 (100%) |
 | Musik (Gymnasium, DE) | 2/16 | 38 | 52 | 2 | 242 | 242 | 242 | 0 | 242 | 0 | 0 | 0 | 0 | 0 | 38 (100%) |
 | Physik (Gymnasium, DE) | 16/16 | 517 | 1097 | 16 | 6290 | 6290 | 6290 | 0 | 6290 | 0 | 0 | 0 | 0 | 0 | 440 (100%) |
-| Politik und Wirtschaft (Gymnasium, DE) | 16/16 | 534 | 637 | 16 | 3140 | 3140 | 3140 | 0 | 3140 | 0 | 0 | 0 | 0 | 0 | 252 (100%) |
+| Politik und Wirtschaft (Gymnasium, DE) | 16/16 | 538 | 643 | 16 | 3140 | 3140 | 3140 | 0 | 3140 | 0 | 0 | 0 | 0 | 0 | 254 (100%) |
 | Polnisch (Gymnasium, DE) | 0/16 | 3 | 4 | 1 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 (100%) |
 | Russisch (Gymnasium, DE) | 0/16 | 6 | 7 | 1 | 0 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 6 (100%) |
 | Spanisch (Gymnasium, DE) | 2/16 | 44 | 59 | 2 | 50 | 50 | 50 | 0 | 50 | 0 | 0 | 0 | 0 | 0 | 44 (100%) |
