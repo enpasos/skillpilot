@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-26T21:40:00.694Z
+Generated: 2026-12-29T09:06:41.689Z
 
 Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
@@ -38,14 +38,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | Status | Count |
 | --- | --- |
 | `accepted` | 33 |
-| `accepted_pilot` | 2 |
-| `ai_candidate` | 1 |
-| `ai-reviewed` | 4 |
-| `candidate` | 7 |
-| `draft` | 8 |
-| `needs_review` | 6 |
-| `pending-independent-actual-review` | 3 |
-| `pilot` | 429 |
+| `pilot` | 460 |
 
 ## Ledger Decisions
 

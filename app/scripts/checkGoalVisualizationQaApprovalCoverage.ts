@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -8,11 +8,14 @@ import {
   isAiApprovedForCurrentAsset,
   type AiApprovalRecord,
 } from '../src/utils/goalVisualizationQaStatus'
+import { curatedImageStatus } from '../src/utils/resourceLinkLanguage'
+import type { SkillLandscape } from '../src/landscapeTypes'
 import { validateDirectedQuantityArrowImageEvidence } from './lib/directedQuantityArrowVisualizationQa'
 
 interface QaApprovalRecord extends AiApprovalRecord {
   goalId: string
   title?: string
+  landscapePath?: string
   visualizationState: 'available' | 'missing'
   humanApproved?: unknown
   humanIssueIdentified?: unknown
@@ -35,6 +38,17 @@ export const unapprovedActiveGoalVisualizations = (
 ): QaApprovalRecord[] => records.filter((record) => (
   record.visualizationState === 'available'
   && !hasCurrentGoalVisualizationApproval(record)
+))
+
+// The coach offers a picture only under a curated status. A picture that passed its review and kept the status of
+// an earlier stage, such as "candidate", stays invisible to every learner without any error.
+export const approvedButHiddenGoalVisualizations = <T extends QaApprovalRecord>(
+  records: T[],
+  statusOf: (goalId: string) => unknown,
+): T[] => records.filter((record) => (
+  record.visualizationState === 'available'
+  && isAiApprovedForCurrentAsset(record)
+  && !curatedImageStatus(statusOf(record.goalId))
 ))
 
 // Product-owner-directed display of one known-imperfect image is not a V approval.
@@ -107,6 +121,28 @@ const main = (): void => {
     console.log(
       `${subject}: approval coverage passed (${active.length - displayExceptions.length} approved active visualization(s), `
       + `${displayExceptions.length} exact-hash owner-directed pilot display exception(s); exceptions do not satisfy M7 gate V).`,
+    )
+  })
+
+  const qaDirectory = resolve(repoRoot, 'curricula/DE/Gymnasium/quality/goal-visualization-qa')
+  const registers = subjects.length > 0
+    ? subjects.map((subject) => `${subject}.qa.json`)
+    : readdirSync(qaDirectory).filter((name) => name.endsWith('.qa.json')).sort()
+  registers.forEach((name) => {
+    const { subject, records } = JSON.parse(readFileSync(resolve(qaDirectory, name), 'utf8')) as QaLedger
+    const statuses = new Map([...new Set(records.map((record) => record.landscapePath!))].flatMap((path) => (
+      (JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8')) as SkillLandscape).goals.map((goal): [string, unknown] => (
+        [goal.id, goal.resourceLinks?.find((link) => link.type === 'goal-visualization' && link.role === 'primary')?.reviewStatus]
+      ))
+    )))
+    const hidden = approvedButHiddenGoalVisualizations(records, (goalId) => statuses.get(goalId))
+    if (hidden.length === 0) {
+      console.log(`${subject}: the coach shows every approved goal visualization.`)
+      return
+    }
+    failures.push(
+      `${subject}: ${hidden.length} approved goal visualization(s) carry a reviewStatus the coach does not show; set it to "pilot":`,
+      ...hidden.map((record) => `- ${record.goalId} (${record.title ?? 'untitled'}): ${String(statuses.get(record.goalId))}`),
     )
   })
 

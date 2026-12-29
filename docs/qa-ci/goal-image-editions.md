@@ -106,6 +106,10 @@ of the dot product, see below.
 - The frozen registry of the prerequisite reviews (`AGENTS.md` §2.2) counts a goal as unchanged when only its image got an
   English edition. The reviewed goal that it hands to other readings is the goal without the edition. An English edition
   without a register entry is an ordinary change of the goal.
+- The same holds for the review status of a German image. Until 29 December 2026 the coach left out 79 approved images of
+  Mathematics, Chemistry and Biology, because their links still had the status of an earlier stage, such as `candidate` or
+  `draft`. They have `pilot` now, and `formerStatuses` in the register keeps the earlier status for the evidence that binds
+  it. `check:goal-visualization-approval-coverage` fails when an approved image has a status that hides it.
 - In Linear Algebra, whose blocks were read in both languages, the digest covers the English edition as before.
 
 ## Special cases

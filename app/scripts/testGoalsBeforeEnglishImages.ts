@@ -18,6 +18,9 @@ const authored = structuredClone(goal)
 assert.equal(JSON.stringify(goalBeforeEnglishImage(goal, former)), JSON.stringify({ ...goal, resourceLinks: [film, image] }))
 assert.deepEqual(goal, authored, 'the goal itself stays as it is')
 assert.equal(goalBeforeEnglishImage({ ...goal, id: 'b' }, former).resourceLinks, goal.resourceLinks, 'another goal keeps its links')
+const shown = { ...goal, resourceLinks: [film, { ...image, reviewStatus: 'pilot' }] }
+assert.equal(JSON.stringify(goalBeforeEnglishImage(shown, new Map([['a', { reviewStatus: 'draft' }]]))),
+  JSON.stringify({ ...goal, resourceLinks: [film, { ...image, reviewStatus: 'draft' }] }), 'an earlier review status comes back at its place')
 const edited = { ...goal, title: 'Neu', resourceLinks: [film, { ...goal.resourceLinks[1], altText: 'Neu' }] }
 assert.deepEqual(goalBeforeEnglishImage(edited, former), { ...edited, resourceLinks: [film, { ...image, altText: 'Neu' }] }, 'other changes stay visible')
 
@@ -40,4 +43,4 @@ const typescript = readdirSync(resolve(root, folder)).filter(name => name.endsWi
   return `${name} ${createHash('sha256').update(JSON.stringify(catalog, null, 2) + '\n').digest('hex')}`
 })
 assert.deepEqual(typescript, python)
-console.log(`Goals before their English images: ${editions.size} editions, ${typescript.length} catalogs read alike in TypeScript and Python.`)
+console.log(`Goals before their English images: ${editions.size} former links, ${typescript.length} catalogs read alike in TypeScript and Python.`)
