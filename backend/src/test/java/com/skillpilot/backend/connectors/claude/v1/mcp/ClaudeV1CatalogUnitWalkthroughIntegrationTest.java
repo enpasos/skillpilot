@@ -55,13 +55,13 @@ import org.springframework.web.server.ResponseStatusException;
 /**
  * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 that a Gymnasium subject delivered
  * without a view takes its catalog clusters as units, with AutoPilot off and on: English in Hesse (upper stage),
- * Biology in Bavaria (upper stage), Politics and Economics in Bavaria (lower stage), German in Bremen and Italian in
- * Bavaria (upper stage, subjects without a single exam). A learner who has passed what one unit requires outside it
- * focuses the unit through the published navigation options (its focus is the cluster's goal ID) and learns it in chat
- * only, every goal of it up to the last: a regular target that no exam and no deck covers must be passed itself
- * (Product Owner, 3 December 2026), so no goal of a catalog unit is waived, also in a subject without exams. The unit's
- * complete plan selection is its atoms. The subject root is a unit too: its opening, the subject's orientation goal,
- * comes first for a learner who starts there.
+ * Biology in Bavaria (upper stage), Spanish and Russian in Bavaria (lower stage), German in Bremen and Italian in
+ * Bavaria (upper stage). Russian, German in Bremen and Italian are subjects without a single exam. A learner who has
+ * passed what one unit requires outside it focuses the unit through the published navigation options (its focus is the
+ * cluster's goal ID) and learns it in chat only, every goal of it up to the last: a regular target that no exam and no
+ * deck covers must be passed itself (Product Owner, 3 December 2026), so no goal of a catalog unit is waived, also in
+ * a subject without exams. The unit's complete plan selection is its atoms. The subject root is a unit too: its
+ * opening, the subject's orientation goal, comes first for a learner who starts there.
  *
  * <p>The task rule of package A runs on the catalog as on every learner tree, the clusters being its sections (rule 3):
  * a unit's atoms hold the tasks moved into it. A cluster the rule leaves without a goal ("Übungen Q1" of English in
@@ -87,7 +87,8 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String ENGLISH = "c8c84073-46ae-57ec-898a-882d08d7a72f";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
-    private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
+    private static final String SPANISH = "90eedebf-9ea8-5247-85dd-31c147f907c3";
+    private static final String RUSSIAN = "242ba9bd-7ec7-5ec3-a15e-4f0f2b01aa37";
     private static final String GERMAN = "67bd301b-e11a-582d-94ba-4f4b1a4cefff";
     private static final String ITALIAN = "25c6b527-10d6-5d92-9d76-fab23585f29b";
     private static final String ENGLISH_ROOT = "c787e8c5-fc6e-5a8b-8482-92a8fe65553f";
@@ -115,11 +116,12 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                         "aefe30a8-cb8e-54dc-b1db-da7634f32584", null),
                 new Walk("Biologie Bayern SekII, Q1.1", BIOLOGY, "DE-BY", "SekII",
                         "9eb03a1e-33e2-5a40-9307-7769d5df08e9", null),
-                // A unit of a subject without exams: before 3 December 2026 the automatic completion waived all its goals.
-                new Walk("Politik und Wirtschaft Bayern SekI, Kommune und Bayern", POLITICS, "DE-BY", "SekI",
-                        "77e75973-99ea-53b5-b0ee-0148cce19bea", null),
-                new Walk("Politik und Wirtschaft Bayern SekI, Q1.1 Verfassung und Rechtsstaat", POLITICS, "DE-BY", "SekI",
-                        "8438a4b4-1275-51de-a222-c421b243d6fc", null),
+                new Walk("Spanisch Bayern SekI, Identidades personales y convivencia", SPANISH, "DE-BY", "SekI",
+                        "3c1dd829-980b-595f-b854-d3fc8287f5af", null),
+                // A subject without exams in the lower stage: before 3 December 2026 the automatic completion waived all
+                // its goals.
+                new Walk("Russisch Bayern SekI, the subject root", RUSSIAN, "DE-BY", "SekI",
+                        "19432aca-4835-5af0-9424-a1e0cbd5ec13", "90e9542c-d052-5919-b6f7-ab461d155e75"),
                 // A subject without exams (its four decks cover five regular targets): a cluster two levels down, and the root.
                 new Walk("Deutsch Bremen SekII, E1 Sprache", GERMAN, "DE-HB", "SekII",
                         "53462f11-c368-51df-bb68-c36a83d761b1", null),

@@ -70,6 +70,7 @@ class LearningPlanNationalCourseIntegrationTest {
     private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+    private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
     /** The common course gave two courses of Economics new view IDs. All other courses without a Land kept theirs. */
     private static final Map<String, String> EARLIER_VIEW_IDS = Map.of(
             "de-de-gym-economics-gk", "de-gym-economics-de-de-gym-economics-gk.view-company-finance-consumer-labour48"
@@ -984,6 +985,140 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(goals).allSatisfy(goal -> assertThat(results.getOrDefault(goal, 0.0)).isZero());
     }
 
+    // Actual addresses and selections from 8e801440fe. Insert them before the first read, without a history column.
+    private static final String AGENDA_SETTING = "a3385cdf-8d2d-5651-a36a-c1425a26f539";
+    private static final String ELECTORAL_SYSTEMS = "5d336c20-70ac-5f22-b676-58d3493a4609";
+    private static final String SOCIAL_POLICY_DECK = "mem_de_gym_powi_market_social_policy";
+
+    @ParameterizedTest
+    @CsvSource({"DE-HE, GK", "DE-HE, LK", "DE-HE, GK+LK", "DE-HE,",
+            "DE-NI, GK", "DE-NI, LK", "DE-NI, GK+LK", "DE-NI,"})
+    void oneFormerPoliticsSectionReadsInTheLearnersCourse(String land, String course) throws Exception {
+        String region = land.toLowerCase(Locale.ROOT);
+        String base = region + "-gym-politics-economics";
+        String node = ":structure:" + region.substring(3) + "-powi-q1";
+        String old = "composition:" + base + "-crossstage" + node;
+        String view = course == null || "GK+LK".equals(course) ? "merged:" + base + "-lk+" + base + "-gk"
+                : base + "-" + course.toLowerCase(Locale.ROOT);
+        String current = "composition:" + view + node;
+        String second = "DE-NI".equals(land) ? ELECTORAL_SYSTEMS : "4e205cdf-f7e9-5aa4-9775-1cb24c635aec";
+        assertThat(views.formerSectionGoals(current, POLITICS)).contains(AGENDA_SETTING, second);
+        checkPoliticsSelection(land, "CrossStage", course, old, current, List.of(AGENDA_SETTING, second));
+    }
+
+    @Test
+    void lowerStageOfHesseReadsTheRenamedPoliticsViewAndKeepsItsFormerDeck() throws Exception {
+        String node = ":structure:de-he-powi-seki-root";
+        String old = "composition:de-he-gym-politics-economics-seki" + node;
+        String current = "composition:de-he-gym-seki-politics-economics" + node;
+        checkPoliticsSelection("DE-HE", "SekI", null, old, current,
+                List.of("21575a88-37f1-5b45-bca9-9c7bac3057be", SOCIAL_POLICY_DECK));
+    }
+
+    /** No exact stage view meant catalog clusters, including Sek I in Lower Saxony and every upper stage alone. */
+    @ParameterizedTest
+    @CsvSource({", SekI,", "DE-BY, SekI,", "DE-NI, SekI,",
+            ", CrossStage, GK", ", CrossStage, LK", ", CrossStage, GK+LK",
+            "DE-BY, CrossStage, GK", "DE-BY, CrossStage, LK", "DE-BY, CrossStage, GK+LK",
+            ", SekII, GK", ", SekII, LK", ", SekII, GK+LK",
+            "DE-BY, SekII, GK", "DE-BY, SekII, LK", "DE-BY, SekII, GK+LK",
+            "DE-HE, SekII, GK", "DE-HE, SekII, LK", "DE-HE, SekII, GK+LK",
+            "DE-NI, SekII, GK", "DE-NI, SekII, LK", "DE-NI, SekII, GK+LK"})
+    void earlierPoliticsCatalogTopicsRemainPlanAndFocusRoots(String land, String stage, String course) throws Exception {
+        boolean lower = "SekI".equals(stage);
+        String topic = lower ? "bb341613-10ba-5d25-a331-36831bf766e3" : "bfb89889-8e70-5a5a-839e-9c711fd21940";
+        var goals = lower ? List.of("71298797-aec5-5477-99c8-52d659d50bcc", "2356af89-e021-5d64-9525-00ab3de91b7a")
+                : List.of(AGENDA_SETTING, ELECTORAL_SYSTEMS);
+        checkPoliticsSelection(land, stage, course, topic, topic, goals);
+    }
+
+    private void checkPoliticsSelection(String land, String stage, String course, String stored, String current,
+            List<String> goals) throws Exception {
+        String id = createLearner(POLITICS, false);
+        var learner = owners.findById(id).orElseThrow();
+        learner.setFollowLearningPlans(false);
+        learner.setPersonalCurriculum(config(land, POLITICS, stage, course));
+        owners.saveAndFlush(learner);
+        focus.saveAndFlush(new PlannedGoal(learner, stored));
+        var fresh = learners.getPlanningScope(id, POLITICS).scopeAtomicGoalIds();
+        assertThat(fresh).contains(goals.getFirst());
+        if (goals.contains(ELECTORAL_SYSTEMS) && "DE-BY".equals(land)) {
+            assertThat(fresh).doesNotContain(goals.getLast());
+        }
+        assertThat(learners.getPlannedGoals(id)).containsExactly(current);
+        assertThat(learners.getLearningPlanFocusAtomicGoalIds(id, POLITICS, List.of(current))).contains(goals.getFirst());
+
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("lernen", "learning", stored, "Lernen",
+                day.minusDays(6), day, null, goals, List.of(stored), true);
+        var exam = new LearnerLearningPlanApi.Block("termin", "milestone", null, "Prüfung",
+                null, null, day.plusDays(3), null, List.of(stored), true);
+        storeRow(id, POLITICS, List.of(block, exam));
+        var read = plans.getPlan(id, POLITICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::focusGoalIds)
+                .containsExactly(List.of(current), List.of(current));
+        assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(goals);
+        assertThat(learners.getPlanningScope(id, POLITICS).scopeAtomicGoalIds()).containsAll(goals);
+        assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactly(stored);
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, POLITICS).orElseThrow().getBlocksJson())
+                .contains(stored);
+        var edited = plans.upsert(id, POLITICS,
+                new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Umbenannt", read.blocks()), day);
+        assertThat(edited.stale()).isFalse();
+        assertThat(edited.blocks().getFirst().atomicGoalIds()).containsExactlyInAnyOrderElementsOf(goals);
+    }
+
+    @Test
+    void anEarlierPoliticsMilestoneLosesOnlyItsEmptiedSectionAlsoInABackup() throws Exception {
+        String id = createLearner(POLITICS, false);
+        String other = createLearner(POLITICS, false);
+        for (String learner : List.of(id, other)) selectCourse(learner, config("DE-HE", POLITICS, "CrossStage", "GK"));
+        String old = "composition:de-he-gym-politics-economics-crossstage:structure:he-powi-";
+        String current = "composition:de-he-gym-politics-economics-gk:structure:he-powi-q1";
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("lernen", "learning", old + "q1", "Lernen",
+                day.minusDays(6), day, null, List.of(AGENDA_SETTING), List.of(old + "q1"), true);
+        var exam = new LearnerLearningPlanApi.Block("termin", "milestone", null, "Prüfung",
+                null, null, day.plusDays(3), null, List.of(old + "q1", old + "q2"), true);
+        storeRow(id, POLITICS, List.of(block, exam));
+        learners.importLearner(other, backupRoundTrip(id, false));
+        for (String learner : List.of(id, other)) {
+            var read = plans.getPlan(learner, POLITICS, day);
+            assertThat(read.stale()).isFalse();
+            assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::focusGoalIds)
+                    .containsExactly(List.of(current), List.of(current));
+        }
+    }
+
+    @Test
+    void retiredPoliticsGoalsAndTasksLeaveThePlanButTheirResultsStay() throws Exception {
+        String id = createLearner(POLITICS, false);
+        String retired = "65ab1087-a09e-5da38-31a0-3fcb04718ac6"; // No explicit type in the catalog.
+        String task = "20930722-b209-51d3-b4a2-5b825fb47fb4";
+        String former = "4e205cdf-f7e9-5aa4-9775-1cb24c635aec";
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        assertThat(learners.getPlanningScope(id, POLITICS).scopeAtomicGoalIds()).doesNotContain(former, retired, task);
+        var goals = List.of(AGENDA_SETTING, former, retired, task);
+        storeRow(id, POLITICS, List.of(new LearnerLearningPlanApi.Block("lernen", "learning", AGENDA_SETTING,
+                "Lernen", day.minusDays(6), day, null, goals, goals, true)));
+        for (String goal : List.of(retired, task)) {
+            masteries.saveAndFlush(new Mastery(owners.findById(id).orElseThrow(), goal, 1.0));
+        }
+        var read = plans.getPlan(id, POLITICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactly(AGENDA_SETTING, former);
+        assertThat(read.blocks().getFirst().focusGoalIds()).containsExactly(AGENDA_SETTING, former);
+        var edit = plans.upsert(id, POLITICS, new LearnerLearningPlanApi.UpsertRequest(
+                read.revision(), "Umbenannt", read.blocks()), day);
+        assertThat(edit.stale()).isFalse();
+        assertThat(learners.getMastery(id)).containsEntry(retired, 1.0).containsEntry(task, 1.0);
+        String other = createLearner(POLITICS, false);
+        learners.importLearner(other, backupRoundTrip(id, true));
+        assertThat(plans.getPlan(other, POLITICS, day).stale()).isFalse();
+        assertThat(learners.getMastery(other)).containsEntry(retired, 1.0).containsEntry(task, 1.0);
+    }
+
     static Stream<Arguments> coursesOfEconomicsThatReadAnEarlierPlan() {
         String gk = "de-de-gym-economics-gk";
         String lk = "de-de-gym-economics-lk";
@@ -1737,7 +1872,7 @@ class LearningPlanNationalCourseIntegrationTest {
                 ROOT, root,
                 "__skillpilot_stage_scope_sek1__", Map.of("selected", true),
                 "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
-                subject, lower ? Map.of("selected", true) : Map.of("selected", true, "filterId", course),
+                subject, lower || course == null ? Map.of("selected", true) : Map.of("selected", true, "filterId", course),
                 "__skillpilotPersonalizationFlow", Map.of(
                         "rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true)));
         if (lower) config.remove("__skillpilot_stage_scope_sek2__");
