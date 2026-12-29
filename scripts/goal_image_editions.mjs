@@ -10,7 +10,8 @@
  * image. A record binds what the reviewer compared: the German image and its texts, the English file and its texts. When
  * one of them changes, the English edition needs a new review. `formerTexts` keeps what the link said in English before,
  * null where it said nothing: earlier evidence reads the goals without the English editions
- * (app/scripts/lib/goalsBeforeEnglishImages.ts, scripts/goals_before_english_images.py). While the images are being made,
+ * (app/scripts/lib/goalsBeforeEnglishImages.ts, scripts/goals_before_english_images.py). In the same way `formerStatuses`
+ * keeps the review status that some German images carried before the coach could show them. While the images are being made,
  * missing ones are only counted. A register with `"complete": true` refuses them.
  *
  * The list for `add` holds one entry per image: the fields of a record without `formerTexts`, the link texts titleEn,
@@ -189,6 +190,10 @@ export function checkEditions(root, all = subjects(root), bytesOf = reader()) {
       if (twin && twin.originalSha256 !== record.originalSha256) fail(record.goalId, `the English file is that of ${twin.goalId}, which has another German image`)
       files.set(record.englishSha256, record)
       if (record.edition === 'translated') { row.translated += 1; row.bytes += english?.length ?? 0 } else row.languageNeutral += 1
+    }
+    for (const [goalId, status] of Object.entries(register?.formerStatuses ?? {})) {
+      if (!images.has(goalId)) fail(goalId, 'formerStatuses names a goal without an image')
+      else if (!text(status) || status === images.get(goalId).reviewStatus) fail(goalId, 'formerStatuses names no earlier review status of the German image')
     }
     const recorded = new Set(records.map(record => record.goalId))
     for (const [goalId, link] of images) {
