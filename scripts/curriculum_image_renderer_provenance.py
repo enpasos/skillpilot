@@ -53,9 +53,9 @@ TRUSTED_MANIFESTS_BY_SUBJECT = {
 # Separate editions need their own reviewed replay programs and measured outputs.
 ENGLISH_MANIFESTS_BY_SUBJECT: dict[str, dict[str, str]] = {
     "mathematik": {
-        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest-20261230.json": "sha256:b7ecf9309e3fa6e347206871fd4fa3993e404ecb7859dcbd6ce2a5fb801b11e2",
-        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest-20261229.json": "sha256:7f8931fb5e482c91f92b9b95d9ab9ae8f52aeec6d098bc30828015b7e8ebb032",
-        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest.json": "sha256:c263da0cbb181386f1264d491d70e3dfd965e30f535675123536440588bf9278",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest-20261230.json": "sha256:78cf67d120a8ef309946e5742c325f7df892d976cefa54c7631f9d01b8fb25bc",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest-20261229.json": "sha256:0e1aa0f36091d9532fd503993fe1423df1f33d1b03002b5e7bba7b14a90d85cb",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest.json": "sha256:2b98685bdb55d820a124c43eb0da43b995a0d486b406231c336e32cdd0ac189f",
     },
 }
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"

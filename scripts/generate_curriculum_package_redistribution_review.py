@@ -1062,6 +1062,9 @@ def load_source_model(release_root: Path) -> SourceModel:
             raise ReviewError(f"Renderer provenance record does not bind the current resource {resource_id!r}")
         if general is not None and drawing is not None:
             raise ReviewError(f"General and historical renderer evidence overlap: {resource_id!r}")
+        # The complete package compares these two as well, but it is checked only after a merge.
+        if general is not None and legacy_license_note != general["declaredLicense"]:
+            raise ReviewError(f"Renderer manifest and image link name different licences: {resource_id!r}")
         own_program = general is not None and general["techniqueKind"] == "own-program"
         composite = general is not None and general["techniqueKind"] == "imagegen-composite"
         if general is not None and not (own_program or composite):

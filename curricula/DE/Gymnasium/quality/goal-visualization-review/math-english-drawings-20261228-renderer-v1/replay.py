@@ -69,7 +69,7 @@ def manifest(name: str) -> str:
     if not plans or not name.startswith("manifest"):
         raise SystemExit("Name a manifest*.json and lay the plans of its drawings beside this program")
     catalog = json.loads((ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json").read_bytes())
-    links = {goal["id"]: [link.get("urlEn") for link in goal.get("resourceLinks", [])] for goal in catalog["goals"]}
+    links = {goal["id"]: goal.get("resourceLinks", []) for goal in catalog["goals"]}
     program, records = bound(f"{folder}/replay.py"), []
     for file in plans:
         plan = json.loads(file.read_bytes())
@@ -79,9 +79,11 @@ def manifest(name: str) -> str:
         output, picture = bound(source), draw(plan)
         if not (ROOT / source).read_bytes() == (ROOT / "app/public" / artifact).read_bytes() == picture or plan["assetSha256"] != sha256(picture):
             raise SystemExit(f"{goal}: the entered image is not the drawn one")
+        # Both editions share one link and its licence note, and the package compares the record with it.
+        [(place, link)] = [(place, link) for place, link in enumerate(links[goal]) if link.get("urlEn") == f"/{artifact}"]
         records.append({
-            "ownerGoalId": goal, "resourceId": f"goal-resource:{goal}:{links[goal].index('/' + artifact)}:en", "artifactPath": artifact,
-            "declaredProvider": provider, "originProvider": provider, "declaredLicense": "CC-BY-4.0", "techniqueKind": "own-program",
+            "ownerGoalId": goal, "resourceId": f"goal-resource:{goal}:{place}:en", "artifactPath": artifact,
+            "declaredProvider": provider, "originProvider": provider, "declaredLicense": link["license"], "techniqueKind": "own-program",
             "output": {**output, "publicPath": f"app/public/{artifact}"}, "prompt": bound(source.replace(".png", ".prompt.md")),
             "programPath": program["path"], "programSha256": program["sha256"],
             "command": ["python3", "-B", program["path"], "--goal", goal, "--edition", "en", "--output", f"tmp/renderer-replay/{goal}.en.png"],

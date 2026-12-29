@@ -122,8 +122,9 @@ labels of the German drawing and sets the English ones. A plan per image, `<goal
 fonts and places. On dotted paper, on a grid line or for a formula at a new place an area names a piece of the German drawing
 instead of a colour, and the program repeats that piece. Name a new manifest as second argument of the entry tool, for example
 `manifest-20270104.json`. The tool names drawings without a plan before it writes anything. It records the new plans in the
-manifest and registers its digest in `ENGLISH_MANIFESTS_BY_SUBJECT` of `scripts/curriculum_image_renderer_provenance.py`. The
-manifests of earlier packages stay as they are.
+manifest and registers its digest in `ENGLISH_MANIFESTS_BY_SUBJECT` of `scripts/curriculum_image_renderer_provenance.py`. Each
+record repeats the licence note of the image link, which serves both editions, and the package compares the two. The manifests
+of earlier packages stay as they are. They bind the bytes of the program, so a change of the program renews all of them.
 
 **The measuring strip** (`2c97548a`) is rendered from an SVG of the assessments. Its English edition needs an English SVG and,
 in its `.en.prompt.md`, the same lines about source, command and digests as in the German `prompt.de.md`. The entry tool keeps
