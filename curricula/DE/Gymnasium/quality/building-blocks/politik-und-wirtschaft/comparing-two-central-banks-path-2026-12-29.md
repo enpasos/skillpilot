@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:137b7ae35bb0d70f87ecb00411a18a46bba0ca9e6ac997c252751b86f7e089a7
+Closing task: Two economies face their next interest rate decision (c60acf3e-5a26-56ee-92cb-59f40a43c53a)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:29bcb8aa6046d963b4441a7b080633b6907a9f991aeafaed8e6fe5abbd09c298, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: The change list adds the goal image description in both languages. The German description matches the supplied picture, and the English description conveys the same information using the corresponding English labels. The shared $2.8\%$ current inflation rate, Auen’s down arrow, Fels’s up arrow and the two planned factory units agree with the lesson. The picture illustrates Auen and Fels, so it supplies no finished answer to the Linde–Moor exercise or the closing task.
+Path:
+- Geldpolitik im internationalen Vergleich erklären: The lesson builds on the prior goals on mandates, interest-rate transmission, inflation and balancing flows to teach policy comparison, the distinction between customer deposits and bank reserves, and weighing price stability against jobs, with a correct $900$-euro example and correct exercise results of $92$ and $73$ billion euros in closing holdings, changes of $+9$ and $-3$ billion euros, forecast gaps of $-1.1$ and $+0.1$ percentage points, a $26$-billion-euro reserve credit with no direct change in customer deposits, and a hypothetical purchase split of $13$ billion euros per seller group.
+Closing task:
+- A. Uses the taught chain from the policy rate through credit costs, spending and demand to prices. The new step is testing whether moves in opposite directions to the same final rate imply the same demand impulse.
+- B. Uses the prior work on balancing flows and the exercise on how the counterparty determines which account changes. The new step is isolating the bond effect from the net deposit change, recovering the commercial-bank share and explaining how equal net changes can conceal opposite effects.
+- C. Uses the lesson’s comparison of mandates and economic outlooks and the exercise’s comparison under a shared mandate. The new step is selecting two pairs that match on different factors and using both comparisons to test a single-cause explanation.
+- D. Uses the lesson’s weighing of inflation against employment and its example of how a changed forecast can alter that weighing. The new step is comparing forecasts for two policy options after a cost shock and specifying a forecast change that would reverse the judgement.
+Must fix: none.
