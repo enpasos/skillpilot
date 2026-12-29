@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { SkillLandscape } from '../../src/landscapeTypes'
+import type { SharedBlock } from '../subjectExportSharedBlocks'
 import type { SchoolCourse } from './schoolBuildingBlocks'
 
 const catalogs = {
@@ -23,6 +24,7 @@ function lenders(repositoryRoot: string, landscapeId: string | undefined) {
   const courseOf = (name: WholeBlockSubject) => read<SchoolCourse>(`scripts/config/canonical-course-${name}.json`)
   const taken = courseOf(subject).blocks.filter(({ from }) => from)
   return [...new Set(taken.map(({ from }) => from as WholeBlockSubject))].map(name => ({
+    landscapeId: catalogs[name].landscapeId,
     goals: read<SkillLandscape>(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${catalogs[name].name}.de.json`).goals,
     blocks: courseOf(name).blocks.filter(({ id }) => taken.some(block => block.from === name && block.id === id)),
   }))
@@ -35,6 +37,18 @@ function lenders(repositoryRoot: string, landscapeId: string | undefined) {
  */
 export const lendingSubjectGoalIds = (repositoryRoot: string, landscapeId: string | undefined): ReadonlySet<string> =>
   new Set(lenders(repositoryRoot, landscapeId).flatMap(({ goals }) => goals.map(({ id }) => id)))
+
+/** What a package of this course says about them: every shared block with its owner, and the card decks of the owners. */
+export function lentBlocks(repositoryRoot: string, landscapeId: string | undefined): { blocks: SharedBlock[]; deckIds: ReadonlySet<string> } {
+  const owners = lenders(repositoryRoot, landscapeId)
+  return {
+    blocks: owners.flatMap(({ landscapeId: owner, blocks }) => blocks.map(({ id, goalIds, taskId }) => {
+      if (!taskId) throw new Error(`${id}: a shared block has no closing task`)
+      return { blockId: id, landscapeId: owner, goalIds, taskId }
+    })),
+    deckIds: new Set(owners.flatMap(({ goals }) => goals.filter(({ tags }) => tags?.includes('memorization')).map(({ id }) => id))),
+  }
+}
 
 /**
  * The catalog as its course teaches it: with the goals and closing tasks of the blocks it takes from other subjects.

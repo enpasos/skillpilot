@@ -10,6 +10,7 @@ import {
 } from './subjectExportVisualizationMetadata'
 import { parseSubjectExportSourceReferences } from './subjectExportSourceReferences'
 import { readPreparationEvidence, readPreparationCanonicalGraphs } from './subjectExportPreparationEvidence'
+import { isSameSharedBlockEvidence, isSharedBlockEvidence, readSharedBlocks, sharedBlockTargets, type SharedBlock } from './subjectExportSharedBlocks'
 import { collectCompositionProjectionRoleGoalIds, type CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   isSubjectExportGoalVisualizationPath,
@@ -893,6 +894,7 @@ export const validateExternalCompositionGoalReferences = (
   views: Array<{ path: string; data: JsonValue }>,
   localGoalIds: ReadonlySet<string>,
   localGraph: ReadonlyMap<string, { requires?: readonly string[]; contains?: readonly string[] }> = new Map(),
+  sharedBlocks: readonly SharedBlock[] = [],
 ) => {
   const isJsonObject = (entry: JsonValue | undefined): entry is Record<string, JsonValue> => (
     entry !== undefined && entry !== null && typeof entry === 'object' && !Array.isArray(entry)
@@ -901,16 +903,32 @@ export const validateExternalCompositionGoalReferences = (
   const byViewPath = new Map<string, Set<string>>()
   const declaredOccurrences = new Set<string>()
   const declaredPreparations = new Map<string, string>()
+  const declaredShared = new Set<string>()
+  // A node without a role is a target, as in every view.
+  const roleOf = (node: Record<string, JsonValue>) => node.projectionRole ?? 'target'
   for (const { path, data } of views) assertSupportedCompositionViewFormat(data, path)
   if (value === undefined) return { issues, byViewPath }
   if (!Array.isArray(value)) return { issues: ['External composition references must be an array'], byViewPath }
   const viewByPath = new Map(views.map((view) => [view.path, view.data]))
   const keys = ['fromViewId', 'fromViewPath', 'nodeKind', 'projectionRole', 'targetGoalId',
     'targetLandscapeId', 'targetFrameworkId', 'targetSubject', 'targetTitle']
+  const references = value.filter(isJsonObject)
+  const owners = new Map(references.map((reference) => [String(reference.targetGoalId), String(reference.targetLandscapeId)]))
+  const deckIds = new Set(references.filter(({ sharedBlockEvidence }) => isSharedBlockEvidence(sharedBlockEvidence)
+    && sharedBlockEvidence.kind === 'cardDeck').map(({ targetGoalId }) => String(targetGoalId)))
+  const sharedByView = new Map<string, ReturnType<typeof sharedBlockTargets>>()
+  const sharedTargetsOf = (path: string) => {
+    const view = viewByPath.get(path)
+    if (!sharedByView.has(path)) sharedByView.set(path, sharedBlockTargets(
+      (isJsonObject(view) && Array.isArray(view.rootNodes) ? view.rootNodes : []) as unknown as CompositionViewNode[], localGraph,
+      { blocks: sharedBlocks, ownerOf: (id) => owners.get(id), isDeck: (id) => deckIds.has(id) }))
+    return sharedByView.get(path)!
+  }
   value.forEach((reference) => {
-    const preparation = isJsonObject(reference) && reference.projectionRole === 'target'
-      ? reference.preparationEvidence : undefined
-    const allowedKeys = preparation ? [...keys, 'preparationEvidence'] : keys
+    const target = isJsonObject(reference) && reference.projectionRole === 'target'
+    const preparation = target ? reference.preparationEvidence : undefined
+    const shared = target ? reference.sharedBlockEvidence : undefined
+    const allowedKeys = [...keys, ...(preparation ? ['preparationEvidence'] : []), ...(shared ? ['sharedBlockEvidence'] : [])]
     if (!isJsonObject(reference)
       || Object.keys(reference).length !== allowedKeys.length
       || !Object.keys(reference).every((key) => allowedKeys.includes(key))
@@ -918,7 +936,8 @@ export const validateExternalCompositionGoalReferences = (
         .every((key) => typeof reference[key] === 'string' && String(reference[key]).trim().length > 0)
       || !(reference.targetFrameworkId === null || typeof reference.targetFrameworkId === 'string')
       || !['goalEntry', 'canonicalSubtree'].includes(String(reference.nodeKind))
-      || (reference.projectionRole !== 'prerequisiteOnly' && !preparation)
+      || (reference.projectionRole !== 'prerequisiteOnly' && !preparation === !shared)
+      || (shared && (reference.nodeKind !== 'goalEntry' || !isSharedBlockEvidence(shared)))
       || (preparation && (reference.nodeKind !== 'goalEntry' || !isJsonObject(preparation)
         || Object.keys(preparation).sort().join(',') !== 'consumerGoalId,requiredByPath'))
       || localGoalIds.has(String(reference.targetGoalId))) {
@@ -930,7 +949,7 @@ export const validateExternalCompositionGoalReferences = (
     const visit = (node: JsonValue) => {
       if (!isJsonObject(node)) return
       if (node.goalId === reference.targetGoalId && node.kind === reference.nodeKind
-        && node.projectionRole === reference.projectionRole) {
+        && (shared ? roleOf(node) : node.projectionRole) === reference.projectionRole) {
         const sourceEvidence = preparation
           ? readPreparationEvidence(node.placementEvidence, String(node.goalId), localGoalIds) : null
         if (!preparation || (sourceEvidence && isJsonObject(preparation)
@@ -961,11 +980,16 @@ export const validateExternalCompositionGoalReferences = (
       }
     }
     const path = String(reference.fromViewPath)
+    if (isSharedBlockEvidence(shared) && !isSameSharedBlockEvidence(sharedTargetsOf(path).get(String(reference.targetGoalId)), shared)) {
+      issues.push(`External target does not belong to a whole shared block: ${path}: ${reference.targetGoalId}`)
+      return
+    }
     const declared = byViewPath.get(path) ?? new Set<string>()
     declared.add(String(reference.targetGoalId))
     byViewPath.set(path, declared)
     const occurrence = JSON.stringify([path, reference.targetGoalId, reference.nodeKind, reference.projectionRole])
     declaredOccurrences.add(occurrence)
+    if (shared) declaredShared.add(occurrence)
     if (preparation && isJsonObject(preparation)) declaredPreparations.set(occurrence,
       JSON.stringify({ consumerGoalId: preparation.consumerGoalId, requiredByPath: preparation.requiredByPath }))
   })
@@ -975,9 +999,9 @@ export const validateExternalCompositionGoalReferences = (
     const invalidGoalIds = new Set<string>()
     const visit = (node: JsonValue) => {
       if (!isJsonObject(node)) return
-      const occurrence = JSON.stringify([path, node.goalId, node.kind, node.projectionRole])
+      const occurrence = JSON.stringify([path, node.goalId, node.kind, roleOf(node)])
       if (typeof node.goalId === 'string' && declared.has(node.goalId)
-        && (!declaredOccurrences.has(occurrence) || (node.projectionRole === 'target'
+        && (!declaredOccurrences.has(occurrence) || (roleOf(node) === 'target' && !declaredShared.has(occurrence)
           && declaredPreparations.get(occurrence) !== JSON.stringify(readPreparationEvidence(node.placementEvidence, node.goalId, localGoalIds))))) {
         issues.push(`External composition occurrence has an undeclared node kind or projection role: ${path}: ${node.goalId}`)
         invalidGoalIds.add(node.goalId)
@@ -1626,7 +1650,8 @@ const validatePackage = (zipPath: string, readinessDir: string): PackageValidati
     const preparationCatalogs = readPreparationCanonicalGraphs(externalDependencies.preparationCanonicalGraphs, goalIdSet)
     const acquisitionReferences = Array.isArray(externalDependencies.viewReferences)
       ? externalDependencies.viewReferences.filter((reference) => reference !== null && typeof reference === 'object'
-        && !Array.isArray(reference) && reference.projectionRole === 'target') : []
+        && !Array.isArray(reference) && reference.projectionRole === 'target' && reference.sharedBlockEvidence === undefined) : []
+    const sharedBlocks = readSharedBlocks(externalDependencies.sharedBlocks, goalIdSet)
     const ownerIssues = acquisitionReferences.filter(reference => {
       const ref = reference as Record<string, JsonValue>
       return preparationCatalogs.owners.get(String(ref.targetGoalId)) !== ref.targetLandscapeId
@@ -1638,9 +1663,11 @@ const validatePackage = (zipPath: string, readinessDir: string): PackageValidati
       viewEntries.map((entry) => ({ path: entry.slice(archiveRoot.length + 1), data: readZipEntryJson(zipPath, entry) })),
       goalIdSet,
       new Map([...preparationCatalogs.graph, ...goals.map(goal => [goal.id, goal] as const)]),
+      sharedBlocks.blocks,
     )
-    check(checks, 'external-composition-references-file-valid', externalViewReferences.issues.length === 0,
-      externalViewReferences.issues.slice(0, 3).join(' | ') || 'source-bound external composition references')
+    const externalViewIssues = [...sharedBlocks.issues, ...externalViewReferences.issues]
+    check(checks, 'external-composition-references-file-valid', externalViewIssues.length === 0,
+      externalViewIssues.slice(0, 3).join(' | ') || 'source-bound external composition references')
     const viewUnknownRefs = viewEntries.flatMap((entry) => unresolvedCompositionGoalReferences(
       readZipEntryJson(zipPath, entry), goalIdSet, new Set([
         ...declaredExternalGoalIds,

@@ -323,6 +323,7 @@ const buildSubjectPackage = (subject: string, options: CliOptions): BatchPackage
     cwd: appRoot,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 64 * 1024 * 1024, // a failed package lists every finding
   })
 
   const summary = parseSingleBuildSummary(stdout)

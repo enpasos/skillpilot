@@ -26,6 +26,8 @@ import {
   validateExternalCompositionGoalReferences,
 } from './validateSubjectExportPackages'
 import { SUBJECT_EXPORT_MEMORY_CARD_REVIEW_CONFIGS } from './runSubjectExportReleaseGate'
+import { readSharedBlocks, type SharedBlock } from './subjectExportSharedBlocks'
+import { lentBlocks } from './lib/lendingSubjects'
 import {
   isSubjectExportGoalVisualizationPath,
   legacySubjectExportGoalVisualizationPath,
@@ -364,6 +366,55 @@ assert(validateExternalCompositionGoalReferences(preparationRefs,
   [{ path: preparationViews[0].path, data: overriddenConsumerView }], overrideLocalIds, overrideGraph).issues.length > 0,
   'package validation honors the same source-role specificity')
 
+// A course can teach whole blocks of another subject. Its views name them as ordinary targets, without a role, and the
+// package names each block, so that a reader can check that a view takes it whole.
+const lentBlock: SharedBlock = { blockId: 'lent-block', landscapeId: 'fixture-economics', goalIds: ['lent-a', 'lent-b'], taskId: 'lent-task' }
+const lentOwners = new Map(['lent-a', 'lent-b', 'lent-task', 'lent-deck', 'other-goal'].map(goalId => [goalId, {
+  goalId, targetLandscapeId: 'fixture-economics', targetFrameworkId: null, targetSubject: 'Wirtschaftswissenschaften', targetTitle: goalId,
+}]))
+const lentView = (goalIds: string[], extra: Array<Record<string, string>> = []) => [{ path: 'data/views/lent.view.json', data: {
+  viewId: 'lent-view', landscapeId: 'fixture-politics',
+  rootNodes: [{ kind: 'structure', children: [...['local', ...goalIds].map(goalId => ({ kind: 'goalEntry', goalId })), ...extra] }],
+} }]
+const collectLent = (views: ReturnType<typeof lentView>, errors: string[]) => collectExternalCompositionGoalReferences(
+  views, local, lentOwners, errors, new Map(), { blocks: [lentBlock], deckIds: new Set(['lent-deck']) })
+const checkLent = (references: Parameters<typeof validateExternalCompositionGoalReferences>[0], views: ReturnType<typeof lentView>, blocks = [lentBlock]) =>
+  validateExternalCompositionGoalReferences(references, views, local, new Map(), blocks).issues
+const wholeBlock = lentView(['lent-a', 'lent-b', 'lent-task', 'lent-deck'])
+const lentErrors: string[] = []
+const lentReferences = collectLent(wholeBlock, lentErrors)
+assert.deepEqual(lentErrors, [])
+assert.deepEqual(lentReferences.map(reference => (reference as Record<string, unknown>).sharedBlockEvidence), [
+  ...Array(3).fill({ kind: 'block', blockId: 'lent-block' }), { kind: 'cardDeck' }])
+assert.deepEqual(checkLent(lentReferences, wholeBlock), [])
+const sortedKeys = (value: unknown) => JSON.parse(JSON.stringify(value, (_key, part) => part && typeof part === 'object' && !Array.isArray(part)
+  ? Object.fromEntries(Object.entries(part).sort(([left], [right]) => left < right ? -1 : 1)) : part))
+assert.deepEqual(checkLent(sortedKeys(lentReferences), wholeBlock), [], 'a package writes the fields of its files in alphabetical order')
+const preparedPart = lentView(['lent-a', 'lent-task'], [{ kind: 'goalEntry', goalId: 'lent-b', projectionRole: 'prerequisiteOnly' }])
+const preparedErrors: string[] = []
+assert.deepEqual(checkLent(collectLent(preparedPart, preparedErrors), preparedPart), [], 'a Land can need one goal of the block only as a preparation')
+assert.deepEqual(preparedErrors, [])
+for (const goalIds of [['lent-a', 'lent-task'], ['lent-a', 'lent-b'], ['other-goal']]) {
+  const errors: string[] = [], views = lentView(goalIds)
+  collectLent(views, errors)
+  assert.equal(errors.length, goalIds.length, 'a part of a block, a block without its task and a goal outside every block are no targets')
+  const claimed = goalIds.map(targetGoalId => ({ ...lentReferences[0] as Record<string, unknown>, targetGoalId })) as typeof lentReferences
+  assert.equal(checkLent(claimed, views).length, goalIds.length, 'nor can a package claim them')
+}
+assert(checkLent(lentReferences, wholeBlock, []).length > 0, 'a package that names no shared block cannot teach its goals')
+assert(checkLent(lentReferences, wholeBlock, [{ ...lentBlock, landscapeId: 'fixture-physics' }]).length > 0, 'the owner of the block has to match')
+for (const evidence of [{ kind: 'block', blockId: 'another-block' }, { kind: 'cardDeck' }, { kind: 'block' }, 'lent-block']) {
+  const forged = structuredClone(lentReferences)
+  Object.assign(forged[0] as Record<string, unknown>, { sharedBlockEvidence: evidence })
+  assert(checkLent(forged, wholeBlock).length > 0, 'the reason of a target is checked at the view, never believed')
+}
+assert.deepEqual(readSharedBlocks(undefined, local), { blocks: [], issues: [] })
+assert.deepEqual(readSharedBlocks([lentBlock], local).issues, [])
+for (const wrong of [{}, [{ ...lentBlock, title: 'extra' }], [{ ...lentBlock, goalIds: [] }], [lentBlock, lentBlock], [{ ...lentBlock, taskId: 'local' }]]) {
+  assert(readSharedBlocks(wrong, local).issues.length > 0)
+  assert.equal(readSharedBlocks(wrong, local).blocks.length, 0, 'a malformed list proves nothing')
+}
+
 // Exercise the current regressions with the actual production sanitizer and
 // view resolver. These checks only read the curricula; no QA state is written.
 const canonicalDir = 'curricula/DE/Gymnasium/canonical'
@@ -463,6 +514,21 @@ assert.deepEqual(validateExternalCompositionGoalReferences(physicsViewReferences
     ...readPreparationCanonicalGraphs(collectPreparationCanonicalGraphs(physicsViewReferences, physicsIds), physicsIds).graph,
     ...physics.goals.map(goal => [goal.id, goal] as const),
   ])).issues, [], 'finished package payloads retain every declared foreign acquisition contract')
+// Politics and Economics teaches whole blocks of Economics: every view declares them, and the finished package proves them.
+const politicsViewDir = 'curricula/DE/Gymnasium/composition-views/politik-und-wirtschaft'
+const politicsPath = `${canonicalDir}/DE_DEU_S_GYM_CANONICAL_POLITIKWIRTSCHAFT.de.json`
+const politics = readJson(politicsPath) as { landscapeId: string; goals: Goal[] }
+const politicsIds = new Set(politics.goals.map(goal => goal.id))
+const politicsViews = readdirSync(resolve(repoRoot, politicsViewDir)).filter(file => file.endsWith('.view.json'))
+  .map(file => ({ path: `data/views/${file}`, data: readJson(`${politicsViewDir}/${file}`) }))
+const politicsLent = lentBlocks(repoRoot, politics.landscapeId), politicsErrors: string[] = []
+const politicsReferences = collectExternalCompositionGoalReferences(
+  politicsViews, politicsIds, canonicalGoalIndex(resolve(repoRoot, politicsPath)), politicsErrors, undefined, politicsLent)
+assert.deepEqual(politicsErrors, [])
+assert(politicsLent.blocks.length > 100 && politicsReferences.length > 1000)
+assert.deepEqual(readSharedBlocks(politicsLent.blocks, politicsIds).issues, [])
+assert.deepEqual(validateExternalCompositionGoalReferences(politicsReferences, politicsViews, politicsIds,
+  new Map(politics.goals.map(goal => [goal.id, goal] as const)), politicsLent.blocks).issues, [])
 // The first child opens each regular section. In Saarland the cart follows in upper secondary.
 const motionClosingId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
 // In the common course the cart experiment opens E1 and its closing task
