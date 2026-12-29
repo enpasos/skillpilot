@@ -844,6 +844,9 @@ test('a selection ends when the walk stays away from its focus, a whole course n
   assert.deepEqual(decide([...elsewhere(7), at('extra')]), { action: 'learner', escalate: false }, 'a further task of the focus is inside')
   assert.deepEqual(decide([...elsewhere(7), at('practice'), at(null)]), { action: 'learner', escalate: false }, 'and so is an exam on a goal of a block that stands elsewhere in the view')
   assert.deepEqual(decide([at('g1'), ...Array.from({ length: 7 }, () => at(null))]), { action: 'learner', escalate: false }, 'turns without a goal are the stall rule\'s')
+  const cards = Array.from({ length: 14 }, () => at(null))
+  assert.deepEqual(decide([at('g1'), ...cards, at('mole')]), { action: 'learner', escalate: false }, 'eight decks before a goal elsewhere are no way from the focus')
+  assert.deepEqual(decide([at('g1'), ...cards, ...elsewhere(7)]), { action: 'end', reason: 'stalled' })
   assert.deepEqual(decide([at('g1'), ...elsewhere(7)], { plan: plan() }), { action: 'learner', escalate: false })
 })
 

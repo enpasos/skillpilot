@@ -560,6 +560,8 @@ function reportedScores(text, maxPoints) {
         && /^\s*(?:[·×]\s*\p{L}|\p{L}{1,3}(?:[²³]|\^))/u.test(after)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
+      // "Du hast den Fehler gefunden (33 statt 13 Punkte)" corrects a number of the task, no mark. "Du hast 10 statt 12 Punkte erreicht" stays one.
+      if (!explicit && match[2] === undefined && /\d\s*(?:statt|anstatt|instead of)\s*$/iu.test(before) && !/^\s*(?:erreicht|erzielt|bekommen|geschafft|earned|scored)\b/iu.test(after)) continue
       // "Du hast 17 Punkte links und 31 rechts gezählt" counts the dots of a picture, no mark.
       if (!explicit && match[2] === undefined && /^\s*(?:links|rechts|oben|unten|(?:in|auf) der (?:linken|rechten|oberen|unteren)|im (?:linken|rechten|oberen|unteren)|(?:on|in) the (?:left|right|top|bottom))(?!\p{L})/iu.test(after)) continue
       // "Die Bestehensgrenze liegt bei 11" names the threshold. In "Du hast die

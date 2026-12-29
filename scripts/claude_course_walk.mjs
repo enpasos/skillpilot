@@ -368,12 +368,16 @@ function answeredGoals(turns, before) {
   return new Set(turnContext(work, [{ number: turns[0]?.conversation, before }]).firstAnswer.keys())
 }
 
-/** The turns since the walk left the focus of its selection for goals elsewhere in the subject; 0 while it stays in the focus. */
+/**
+ * The turns since a goal outside the focus of the selection became active; 0 while the walk stays in the focus. Card practice before
+ * that goal has no active goal and counts for nothing: after one paper of the Abitur eight decks can be due.
+ */
 export function turnsAway(plan, turns) {
   if (!plan.selection) return 0
   const inside = goalId => plan.blockOf.has(goalId) || [plan.decks, plan.otherGoalIds, plan.examIds].some(ids => ids.includes(goalId))
   const away = turns.slice(turns.findLastIndex(turn => turn.after?.activeGoalId && inside(turn.after.activeGoalId)) + 1)
-  return away.some(turn => turn.after?.activeGoalId) ? away.length : 0
+  const left = away.findIndex(turn => turn.after?.activeGoalId)
+  return left < 0 ? 0 : away.length - left
 }
 
 /**
