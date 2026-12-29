@@ -17,6 +17,9 @@ import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.LearnerService;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -31,6 +34,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -71,6 +75,7 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
     @Autowired LearnerRepository learners;
     @Autowired MasteryRepository masteries;
     @Autowired LearnerService learnerService;
+    @Autowired JdbcTemplate jdbc;
     @Autowired ObjectMapper mapper;
     private String learnerId;
     private String session;
@@ -106,7 +111,7 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         JsonNode middle = context().path("levelCompletion");
         assertThat(middle.path("complete").asBoolean(true)).isFalse();
 
-        // The learner has studied everything else; the last regular target is learned in a new chat.
+        // The learner has studied everything else in the days before; the last regular target is learned in a new chat.
         String last = lastRegularTarget(regular, structural, learned);
         credit(structural, regular, last);
         newChat();
@@ -182,7 +187,11 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         return regular.stream().filter(id -> !learned.contains(id) && !required.contains(id)).findFirst().orElseThrow();
     }
 
-    /** Prior learning: every atomic goal of the scope except the card decks and the last regular target is passed. */
+    /**
+     * Prior learning: every atomic goal of the scope except the card decks and the last regular target was passed three
+     * days ago. A card is checked at the earliest on the day after its learning goal, so goals passed today keep every
+     * deck waiting whose cards belong to them.
+     */
     private void credit(Map<String, LearningGoal> structural, Set<String> regular, String last) {
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
         Learner learner = learners.findById(learnerId).orElseThrow();
@@ -196,6 +205,8 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         }
         assertThat(regular).contains(last);
         masteries.saveAllAndFlush(credited);
+        jdbc.update("update mastery set updated_at = ? where skillpilot_id = ?",
+                Timestamp.from(Instant.now().minus(Duration.ofDays(3))), learnerId);
     }
 
     private static boolean atomic(LearningGoal goal) {
