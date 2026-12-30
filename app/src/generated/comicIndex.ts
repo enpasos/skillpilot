@@ -3594,6 +3594,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wärme auf Umwegen! Kalorimetrie und Satz von Hess",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/satz-von-hess",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.de.thumb.webp"
+      },
+      "en": {
+        "title": "Heat via Detour! Calorimetry and Hess's Law",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/satz-von-hess/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zehn Kelvin mehr, vielfaches Tempo! Die RGT-Regel",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/rgt-regel",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Ten Kelvins Warmer, Multiply the Speed! The RGT Rule",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/rgt-regel/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Außen Ruhe, innen Dauerbetrieb! Dynamisches Gleichgewicht",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/gleichgewicht-dynamik",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.de.thumb.webp"
+      },
+      "en": {
+        "title": "Still Outside, Nonstop Inside! Dynamic Equilibrium",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/gleichgewicht-dynamik/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eine Zahl für alle Mischungen! Das Massenwirkungsgesetz",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/massenwirkungsgesetz",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Constant for Every Mix! The Law of Mass Action",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/massenwirkungsgesetz/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dem Zwang geschickt ausweichen! Prinzip von Le Chatelier",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/le-chatelier",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.de.thumb.webp"
+      },
+      "en": {
+        "title": "Counteracting Every Disturbance! Le Chatelier's Principle",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/le-chatelier/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum 450 °C trotz kleinerer Ausbeute? Haber-Bosch-Kompromiss",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/haber-bosch",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why 450 °C Despite Lower Yield? The Haber-Bosch Compromise",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/haber-bosch/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4040,6 +4148,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/chemie/q1-reaktionen-und-makromolekuele",
       "en": "/comics/chemie/q1-reaktionen-und-makromolekuele/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q2",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q2-energetik-kinetik-gleichgewicht",
+      "en": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/en"
     },
     "coursePaths": {
       "de": "/comics/chemie",
