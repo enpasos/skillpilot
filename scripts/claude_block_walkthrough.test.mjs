@@ -149,6 +149,7 @@ test('a results-only backup is signed over the exact data the import route check
   const data = `{"learner":null,"mastery":{"${ids[0]}":{"value":1.0,"updatedAt":null},"${ids[1]}":{"value":1.0,"updatedAt":null}},"plannedGoals":null,"copySources":null}`
   assert.equal(body, `{"data":${data},"signature":"${createHmac('sha256', secret).update(data).digest('hex')}"}`)
   assert.deepEqual(Object.keys(JSON.parse(body).data.mastery), ids)
+  assert.doesNotThrow(() => signedResultsArchive(['237feda9-e701-56ae0-c47d-e814a35ac70e'], secret), 'an older ID of Politics and Economics')
   assert.throws(() => signedResultsArchive(ids, 'short'), /signing secret/u)
   assert.throws(() => signedResultsArchive(['not-a-goal'], secret), /goal IDs/u)
 })
