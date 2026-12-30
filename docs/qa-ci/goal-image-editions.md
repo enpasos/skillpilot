@@ -49,7 +49,9 @@ subject gets this mark with its last package.
    division, points as (2 | 4). Where German separates numbers with a semicolon, English takes a comma: [−2, 2]. Place-value
    charts read Th, H, T, O. Prompts contain no IDs and not the name SkillPilot.
    In the texts of the link a formula stands between `$…$` exactly where the German text sets it.
-4. Save a JPEG of quality 90 in the size of the original, or a PNG where JPEG visibly harms fine lines.
+4. Save a JPEG of quality 90 in the size of the original, or a PNG where JPEG visibly harms fine lines. A transparent ground
+   becomes white before the text is replaced: the goal card shows every image on white, and a JPEG keeps no transparency.
+   Fifteen German images have such areas (counted on 28 December 2026).
 5. Another run, which did not make the image and does not know the maker's notes, compares both images: every number, sign,
    arrow, axis, label and unit, German remains, the look at phone size, and the English alt text. Every image gets a verdict
    of its own.
@@ -74,7 +76,7 @@ Its steps:
 
 1. `goal_image_editions.mjs add` writes the record, the file to both places and the link. It writes nothing unless every image
    of the list passes the check. An image outside the list that no longer holds does not stop it.
-2. `make_map_pictures.py` makes the small versions for the boxes of the learning map.
+2. `make_map_pictures.py` makes the small versions for the boxes of the learning map, a transparent ground in white as well.
 3. The receipt of the Physics arrow check, which names the bytes of the Physics catalog, and the source inputs of the goal
    books of Chemistry and Biology, which name those of their catalogs.
 4. The copies of the images that the backend serves, which are generated and lie outside Git, and the transparency inventory
@@ -86,7 +88,9 @@ Before a package look at the open pull requests. When one changes the same catal
 package holds 150 to 200 images of one subject.
 
 Then run the checks of a curriculum change ([QA lanes](index.md)) and compare the levels and the number of blocks with M9
-with `main`. For Mathematics the complete package run `scripts/run_curriculum_release_model_conformance.sh` belongs to it.
+with `main`. For Mathematics the package run `scripts/run_curriculum_release_model_conformance.sh` belongs to it. Pull requests
+skip the full standalone package, which is checked only after the merge. So start "Optional Package CI" on the branch by hand
+when a package of Mathematics brings program drawings.
 
 ## What other evidence sees
 
@@ -104,6 +108,10 @@ of the dot product, see below.
 - The frozen registry of the prerequisite reviews (`AGENTS.md` §2.2) counts a goal as unchanged when only its image got an
   English edition. The reviewed goal that it hands to other readings is the goal without the edition. An English edition
   without a register entry is an ordinary change of the goal.
+- The same holds for the review status of a German image. Until 29 December 2026 the coach left out 79 approved images of
+  Mathematics, Chemistry and Biology, because their links still had the status of an earlier stage, such as `candidate` or
+  `draft`. They have `pilot` now, and `formerStatuses` in the register keeps the earlier status for the evidence that binds
+  it. `check:goal-visualization-approval-coverage` fails when an approved image has a status that hides it.
 - In Linear Algebra, whose blocks were read in both languages, the digest covers the English edition as before.
 
 ## Special cases
@@ -121,7 +129,8 @@ fonts and places. On dotted paper, on a grid line or for a formula at a new plac
 instead of a colour, and the program repeats that piece. Name a new manifest as second argument of the entry tool, for example
 `manifest-20270104.json`. The tool names drawings without a plan before it writes anything. It records the new plans in the
 manifest and registers its digest in `ENGLISH_MANIFESTS_BY_SUBJECT` of `scripts/curriculum_image_renderer_provenance.py`. The
-manifests of earlier packages stay as they are.
+manifests of earlier packages stay as they are. The licence note of a drawing in the manifest is the one of its image in the
+catalog, and the redistribution review refuses any other.
 
 **The measuring strip** (`2c97548a`) is rendered from an SVG of the assessments. Its English edition needs an English SVG and,
 in its `.en.prompt.md`, the same lines about source, command and digests as in the German `prompt.de.md`. The entry tool keeps
@@ -132,6 +141,11 @@ what stands below its own text there. So write these lines into the file first a
 reads it without the register. The package with its English edition therefore adds a short review note beside
 `curricula/DE/Gymnasium/quality/assessment-completion/math-dot-product-projection-2026-12-25.md` and gives the profile a new
 revision with this note and the new `scopeRevision`. `CompletionCatalogTest` checks it.
+
+**The film in the README.** `docs/readme/learning-path.en.webp` walks along the path to `00245a43` and shows the small pictures
+of its boxes and the image of `af3d6bff`. When one of them changes, `npm --prefix app run render:goal-path-previews` draws the
+film anew. The command needs ffmpeg and a running backend, whose address it takes as its argument. It also writes the previews
+under `app/public/path-previews/`. Commit those only when they look different.
 
 **Origin beside the image.** For Mathematics the entry tool writes `<goal-id>.en.prompt.md` beside the image. The package reads
 the goal, the file, the address and the provider of the original there.

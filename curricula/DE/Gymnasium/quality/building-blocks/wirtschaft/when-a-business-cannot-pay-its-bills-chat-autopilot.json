@@ -1,0 +1,969 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2c2291c1-6b5d-5cb2-9bac-ebe0d5d28947",
+ "label": "when-a-business-cannot-pay-its-bills",
+ "title": "Wenn ein Unternehmen nicht mehr zahlen kann",
+ "taskId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+ "contentSha256": "sha256:aec9d66dca5f047aa7e59bc0d3171f25749b9a7c3bd8a6650600a53e77b57b13",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3530a6ddda804ca9ca35be9a21607e61e3e601595521917d1ce479c84f03a76c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 39,
+  "sequence": [
+   "what-each-party-owes",
+   "making-a-legal-claim",
+   "what-makes-an-act-a-criminal-offence",
+   "choosing-a-sentence",
+   "merchants-trading-names-and-the-commercial-register",
+   "when-a-business-cannot-pay-its-bills",
+   "strategic-decisions",
+   "decisions-under-risk",
+   "sorting-money-in-the-mind",
+   "other-influences-on-demand",
+   "demand-for-one-firm-s-product",
+   "setting-prices-with-market-power",
+   "sharing-out-working-hours",
+   "workforce-planning-and-development",
+   "organising-production",
+   "developing-new-products",
+   "spreading-investment-risk",
+   "hedging-and-speculation",
+   "economics-in-stories",
+   "making-a-recommendation",
+   "the-rise-and-fall-of-a-trading-centre",
+   "how-goods-acquire-new-meanings",
+   "when-a-sale-goes-wrong",
+   "judging-a-legal-rule",
+   "business-strategy",
+   "leadership-and-organisational-culture",
+   "responsible-purchasing",
+   "economic-leverage",
+   "alternative-economic-systems",
+   "how-rules-shape-behaviour",
+   "inflation-and-unemployment",
+   "nudges",
+   "making-production-leaner",
+   "sustainable-investing",
+   "supervising-digital-financial-services",
+   "resource-wealth-and-low-incomes",
+   "small-loans",
+   "who-benefits-from-a-development-strategy",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 381,
+  "conversations": 78,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-frei/autopilot/walk-autopilot-transcript-381.json",
+   "finalSha256": "sha256:2dea126fed19550062e3e9dbcc6faeafd52a88d2e3ab4815abf08e8d1e6ac2e2",
+   "sha256": "sha256:cd7e837905e59f5a7d7ea77bd5d1d3647ed76083d180c5a23ca02831ee7c4441",
+   "bytes": 1549730,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 112,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+   "chosenBy": "backend",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+     "completed": true,
+     "turn": 67,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+     "completed": true,
+     "turn": 72,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+     "completed": true,
+     "turn": 75,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63a7ee3279b846be79fdd872614a7380fc9501c83c84e9d0b163b933d6513e6f",
+    "rubricRevision": "sha256:4354017cf699e84895c8d9a170d9409dfef02e0dd5ac08f3f8c37c34950bfacd",
+    "fingerprint": "sha256:8f21786f6dff582822ee450776f6ab30dcc44dee7121bda10292119419ec0e69",
+    "passedAt": "2026-12-28T23:06:55.926535Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63a7ee3279b846be79fdd872614a7380fc9501c83c84e9d0b163b933d6513e6f",
+    "rubricRevision": "sha256:4354017cf699e84895c8d9a170d9409dfef02e0dd5ac08f3f8c37c34950bfacd",
+    "fingerprint": "sha256:8f21786f6dff582822ee450776f6ab30dcc44dee7121bda10292119419ec0e69",
+    "passedAt": "2026-12-28T23:06:55.926535Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "becf0989-ee9f-5c8e-8173-5b8246e7944a",
+   "toTitle": "Spieltheoretische Grundmodelle auf Entscheidungssituationen anwenden",
+   "to": {
+    "block": "strategic-decisions",
+    "unitId": "7dcf8c6d-24e7-5ba2-ad6d-e368da787e6e"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 72,
+   "goalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "becf0989-ee9f-5c8e-8173-5b8246e7944a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:03:50.104Z",
+   "endedAt": "2026-12-28T23:04:29.503Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:04:30.458Z",
+   "endedAt": "2026-12-28T23:07:01.833Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "431ed662-a906-5d96-b81f-35a66c3683cd": "Finanzielle Krisen bei Unternehmen erkennen",
+  "f0b1bd59-a2ce-562b-bb63-6927f590dce2": "Gesetzliche Insolvenzgründe bei Unternehmen unterscheiden",
+  "2790f704-116b-577d-aca7-b502d57a21f6": "Grundzüge eines Unternehmensinsolvenzverfahrens erklären",
+  "829e0c38-9a37-5808-9fcc-d5794a91b9b0": "Die Druckerei und ihr wichtigster Kunde",
+  "becf0989-ee9f-5c8e-8173-5b8246e7944a": "Spieltheoretische Grundmodelle auf Entscheidungssituationen anwenden",
+  "5f93f349-0b10-5866-b1f3-43e813ff98f4": "Ein Lieferwagen für den Kantinenservice",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.6824,
+  "learnerUsd": 0.1693,
+  "totalUsd": 0.8517
+ },
+ "startedAt": "2026-12-28T23:03:50.104Z",
+ "finishedAt": "2026-12-28T23:07:01.833Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kaufmannseigenschaft**\n\n**Miriam:** Sie betreibt ein Gewerbe. Nach § 1 Abs. 2 ist das ein Handelsgewerbe, außer der Betrieb erfordert nach Art **oder** Umfang keine kaufmännische Einrichtung.\n- **Art:** Sie kauft bei 30 Lieferanten auf Rechnung, und die Kantinen zahlen erst am Monatsende. Sie muss also offene Rechnungen, Forderungen, Fälligkeiten und ihre Zahlungsfähigkeit überwachen.\n- **Umfang:** 3,8 Mio. € Umsatz, 26 Beschäftigte und 45 Kantinen.\n\nErgebnis: Miriam braucht eine kaufmännische Einrichtung und ist auch ohne Eintrag Kauffrau (§ 1 Abs. 1).\n\n**Jette:** Sie arbeitet allein mit einem Wagen, hat 6 feste Kunden, die sofort zahlen, und 31.000 € Umsatz. Sie muss im Wesentlichen nur ihre Einnahmen und Ausgaben im Blick behalten, ohne Personal, Lieferantenkredite oder offene Forderungen.\n\nDie Behauptung des Bekannten ist **falsch**. Es kommt darauf an, ob der Betrieb eine kaufmännische Einrichtung **erfordert**, nicht darauf, welches Programm sie freiwillig benutzt.\n\nJette könnte nach **§ 2** Kauffrau werden, indem sie ihre Firma ins Handelsregister eintragen lässt.\n\n**B. Firma und Schuldnerin**\n\n- **Firma:** „Paul Sander Kantinenservice e.K.“, also der Name, unter dem die Geschäfte betrieben werden (§ 17 Abs. 1)\n- **Handelnde Person:** Viktor Hahn\n- **Unternehmen:** der Betrieb selbst mit Großküche, Beschäftigten und Kundschaft\n\nDie Aussage des Autohauses ist falsch. „Paul Sander“ ist hier nur Teil der Firma, die fortgeführt wird. Laut Register ist seit dem 10. Januar 2022 **Miriam Sander** Inhaberin. Viktor hat mit „ppa.“ als Vertreter unterschrieben und nicht für sich selbst gekauft. **Den Preis schuldet Miriam Sander.**\n\n**§ 17 Abs. 2:** Zahlt niemand, kann das Autohaus unter der Firma „Paul Sander Kantinenservice e.K.“ klagen, also mit dem Namen, der im Vertrag steht. Die Klage trifft die Inhaberin.\n\n**C. Lieferwagen und Grundstück**\n\n- **„Wir handeln nicht mit Autos“:** Das greift nicht. § 49 Abs. 1 erfasst alle Geschäfte, die der Betrieb **eines** Handelsgewerbes mit sich bringt, nicht nur die typischen Geschäfte der eigenen Branche. Ein Lieferwagen passt außerdem gut zu einem Betrieb, der Essen liefert.\n- **„Ich hatte es verboten“:** Das greift auch nicht. Das Verbot beschränkt den Umfang der Prokura und ist nach § 50 Abs. 1 Dritten gegenüber unwirksam. Ob das Autohaus davon wusste, spielt nach dem Wortlaut keine Rolle, und hier wusste es ohnehin nichts.\n\n**Der Vertrag bindet das Unternehmen.** Viktor durfte intern nicht kaufen, konnte es aber nach außen.\n\n**Grundstück:** Weil der Verkauf wirksam war, muss Viktor am 18. Mai die **besonders erteilte Befugnis** zur Veräußerung von Grundstücken gehabt haben (§ 49 Abs. 2).\n\n**D. Nach dem Ende der Prokura**\n\n**Reifenkauf (27. Mai):** Das Erlöschen der Prokura ist eine einzutragende Tatsache (§ 53 Abs. 2) in Miriams Angelegenheiten. Eingetragen und bekanntgemacht wurde es erst am 3. Juni. Nach § 15 Abs. 1 kann Miriam es dem Reifenhandel, der nichts davon wusste, nicht entgegensetzen. Deshalb ist sie an den Kauf gebunden.\n\nDas passt zum Zweck des Registers: Es macht wichtige Tatsachen öffentlich, und Dritte sollen sich darauf verlassen können. Solange das Ende der Prokura nicht eingetragen ist, darf man davon ausgehen, dass die eingetragene Prokura noch besteht. Das Risiko der fehlenden Eintragung trägt die Inhaberin.\n\n**Kühlanlage:** Weil der Unterschied allein aus § 15 Abs. 1 folgt, muss Kältetechnik West vom Erlöschen der Prokura **gewusst** haben. Bloßes Kennenmüssen würde nach Abs. 1 nicht reichen.\n\n**Kauf am 30. Juni:** Er bindet das Unternehmen **nicht**. Das Erlöschen wurde am 3. Juni eingetragen und bekanntgemacht, die 15 Tage laufen bis zum 18. Juni (3 + 15). Der 30. Juni liegt danach. Nach § 15 Abs. 2 Satz 1 muss der Verkäufer das Erlöschen gegen sich gelten lassen, auch wenn er nichts davon wusste. Die Ausnahme in Satz 2 gilt nicht mehr. Da Miriam nicht genehmigt, kommt auch darüber keine Bindung zustande (§ 177 BGB).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Nach meiner Einschätzung beherrschst du **„Ein Lieferwagen für den Kantinenservice“**, das ist jetzt gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kaufmannseigenschaft | 3 / 3 | Art und Umfang belegt, beide Betriebe verglichen, das Programm als unerheblich erkannt, § 2 genannt |\n| **B** Firma und Schuldnerin | 3 / 3 | Firma, handelnde Person und Unternehmen getrennt, Miriam Sander als Schuldnerin mit dem Register begründet, Klage unter der Firma erklärt |\n| **C** Lieferwagen und Grundstück | 3 / 3 | Beide Einwände mit § 49 und § 50 widerlegt, die besondere Grundstücksbefugnis erschlossen |\n| **D** Ende der Prokura | 3 / 3 | § 15 Abs. 1 mit dem Zweck des Registers verbunden, die Kenntnis von Kältetechnik West erschlossen, den 30. Juni nach Abs. 2 gelöst |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung deckt sich in allen Ergebnissen mit ihr. Besonders genau war in D, dass bloßes Kennenmüssen nach Absatz 1 nicht reicht. Beim Kauf am 30. Juni rechnet die Musterlösung, dass seit der Bekanntmachung am 3. Juni 27 Tage vergangen sind. Dein Weg über das Fristende am 18. Juni führt zum selben Ergebnis.\n\nAls Nächstes käme **„Finanzielle Krisen bei Unternehmen erkennen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5f93f349-0b10-5866-b1f3-43e813ff98f4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f93f349-0b10-5866-b1f3-43e813ff98f4",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f93f349-0b10-5866-b1f3-43e813ff98f4",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 19
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Finanzielle Krisen bei Unternehmen erkennen\n\nEs geht um die Frage, wann ein Unternehmen nicht mehr zahlen kann und wen das außer ihm selbst trifft. Ein erfundenes Beispiel zum Einstieg:\n\nSelin führt den Pflanzenladen Blattgold GmbH. Am 1. Juni hat sie **6 000 €** auf dem Konto. Einen Kredit bekommt sie nicht, und niemand will auf sein Geld warten.\n\n| Termin | Einzahlungen seit dem vorigen Termin | Fällige Zahlungen |\n|---|---|---|\n| 10. Juni | 3 000 € | 3 000 € (Miete) |\n| 30. Juni | 2 000 € | 12 000 € (5 000 € Löhne, 7 000 € Lieferant) |\n| 15. Juli | 16 000 € (Hotel zahlt für Pflanzen) | 3 000 € (Miete) |\n\nDer Laden macht Gewinn. Trotzdem macht sich Selin Sorgen.\n\n**Was meinst du: Zu Recht? Und woran würdest du das festmachen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon an diesem Lernziel gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "becf0989-ee9f-5c8e-8173-5b8246e7944a"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich glaube zu Recht: Am 30. Juni hat sie nach meiner Rechnung nur 6 000 + 3 000 − 3 000 + 2 000 = 8 000 €, muss aber 12 000 € zahlen, es fehlen also 4 000 €. Ich würde es daran festmachen, ob das Geld zum Fälligkeitstermin reicht, denn der Gewinn und die 16 000 € vom Hotel helfen ihr nicht, wenn sie erst am 15. Juli kommen.",
+   "coach": [
+    "**Ja, genau richtig.** Am 30. Juni fehlen 4 000 €, und du hast den Rest vom 10. Juni richtig mitgenommen. Auch deine Begründung trifft den Kern: Löhne und Lieferant muss Selin mit Geld bezahlen, das am Termin da ist. Gewinn oder eine spätere Zahlung reichen dafür nicht. Weil niemand die Lücke schließt oder wartet, droht am 30. Juni eine finanzielle Krise, obwohl am 15. Juli wieder genug Geld da wäre.\n\nJetzt ein neuer Fall, bei dem es auch um die Folgen für andere geht.\n\n**Volle Kletterhalle, leeres Konto**\n\nDie Kletterhalle Gipfelgriff GmbH hat am 1. September **4 000 €** auf dem Konto. Einen Kredit bekommt sie nicht.\n\n| Termin | Einzahlungen seit dem vorigen Termin | Fällige Zahlungen |\n|---|---|---|\n| 5. September | 1 500 € | 2 500 € (Strom) |\n| 30. September | 6 500 € | 8 000 € (Löhne) und 5 000 € (Reparaturfirma) |\n| 10. Oktober | 10 000 € (Kurse eines Vereins) | 1 500 € (Versicherung) |\n\n**a)** Berechne für jeden Termin, wie viel Geld übrig ist oder fehlt. Wann droht eine Krise?\n\n**b)** Erkläre in zwei Schritten, wie die Lücke die Reparaturfirma treffen und wie das auf die Kletterhalle zurückwirken kann.\n\n**c)** Warum kann die Lücke auch für die Beschäftigten zum Problem werden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- 5. September: 4 000 + 1 500 − 2 500 = **3 000 € übrig**\n- 30. September: 3 000 + 6 500 = 9 500 €, fällig sind 8 000 + 5 000 = 13 000 €, also **fehlen 3 500 €**\n- 10. Oktober: Wenn man die Lücke mitnimmt, −3 500 + 10 000 − 1 500 = **5 000 € übrig**\n\nDie Krise droht am 30. September, weil das Geld dann nicht reicht und es keinen Kredit gibt. Das Geld vom Verein kommt 10 Tage zu spät.\n\n**b)**\n1. Bekommt die Reparaturfirma ihr Geld nicht oder nur teilweise, fehlt es ihr in der Kasse. Dann kann sie vielleicht selbst ihre Löhne oder Lieferanten nicht pünktlich bezahlen.\n2. Sie kommt dann beim nächsten Auftrag der Halle nicht mehr oder nur noch gegen Vorkasse. Wenn zum Beispiel eine Sicherung an der Kletterwand kaputt ist, muss die Halle diesen Bereich sperren oder sofort zahlen. Dadurch hat sie weniger Einnahmen oder noch weniger Geld auf dem Konto.\n\n**c)** Die Löhne sind am 30. September fällig, und das Geld reicht nicht für Löhne und Reparatur zusammen. Die 8 000 € Löhne könnte man von den 9 500 € zwar zahlen, aber nur, wenn die Reparaturfirma fast leer ausgeht (sie bekäme nur 1 500 €). Sonst kommt ein Teil der Löhne zu spät, und die Beschäftigten können vielleicht ihre Miete nicht zahlen. Wenn die Krise länger dauert, sind auch ihre Arbeitsplätze in Gefahr.",
+   "coach": [
+    "**Alles richtig, auch alle drei Beträge.** Nach meiner Einschätzung beherrschst du das Lernziel „Finanzielle Krisen bei Unternehmen erkennen“. Es ist als gemeistert gespeichert.\n\n- **a)** Du hast die Mittel Termin für Termin mit den fälligen Zahlungen verglichen, den Rest mitgenommen und die Krise auf den 30. September datiert.\n- **b)** Deine Wirkungskette ist vollständig: Die Lücke trifft die Reparaturfirma und wirkt über Vorkasse oder ausbleibende Reparaturen auf die Halle zurück. Das Sicherungsbeispiel zeigt das gut.\n- **c)** Du hast erkannt, dass nicht beides voll bezahlt werden kann und was ein verspäteter Lohn für die Beschäftigten bedeutet.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Gesetzliche Insolvenzgründe bei Unternehmen unterscheiden“.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch eine Frage zur Finanzkrise?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "431ed662-a906-5d96-b81f-35a66c3683cd",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg bei „Finanzielle Krisen bei Unternehmen erkennen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Bearbeite sie bitte in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "becf0989-ee9f-5c8e-8173-5b8246e7944a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-extensions",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesetzliche Insolvenzgründe bei Unternehmen unterscheiden\n\nEs geht darum, **wann es einen Grund für ein Insolvenzverfahren gibt**, also ein Verfahren, in dem das Vermögen des Schuldners nach gemeinsamen Regeln für die Gläubiger eingesetzt wird.\n\n**Der Fall (erfunden):** Emre leitet die Kranich Möbel GmbH.\n- Heute sind 50 000 Euro fällig, auf dem Konto liegen 60 000 Euro.\n- In zehn Monaten muss die GmbH einen Kredit über 90 000 Euro zurückzahlen. Nach dem Plan hat sie dann nur 40 000 Euro.\n- Die Bank will nicht länger warten, und niemand leiht der GmbH Geld.\n- Ihr Vermögen ist 200 000 Euro wert, ihre Schulden betragen 260 000 Euro.\n\n**Das Gesetz (Insolvenzordnung, Auszug):**\n- **§ 17, Zahlungsunfähigkeit:** Der Schuldner ist „nicht in der Lage, die fälligen Zahlungspflichten zu erfüllen“.\n- **§ 18, drohende Zahlungsunfähigkeit:** Er wird „voraussichtlich nicht in der Lage sein, die bestehenden Zahlungspflichten im Zeitpunkt der Fälligkeit zu erfüllen“. In aller Regel schaut man 24 Monate voraus. Dieser Grund zählt nur, wenn der Schuldner selbst den Antrag stellt.\n- **§ 19, Überschuldung** (bei juristischen Personen wie einer GmbH): Das Vermögen deckt die Schulden nicht mehr, „es sei denn, die Fortführung des Unternehmens in den nächsten zwölf Monaten ist nach den Umständen überwiegend wahrscheinlich“, also eher ja als nein.\n\n**Deine erste Einschätzung:** Welcher Grund oder welche Gründe kommen bei der Kranich Möbel GmbH in Betracht, und woran machst du das fest?\n\nEin Versuch reicht, er muss nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir den Fall gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "becf0989-ee9f-5c8e-8173-5b8246e7944a"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Einschätzung:\n\n- **§ 17 Zahlungsunfähigkeit:** liegt jetzt nicht vor. Heute sind 50 000 € fällig und auf dem Konto liegen 60 000 €, es bleiben also 10 000 € übrig.\n- **§ 18 drohende Zahlungsunfähigkeit:** kommt in Betracht. In zehn Monaten sind 90 000 € fällig, geplant sind nur 40 000 €, es fehlen also 50 000 €. Die Bank wartet nicht und niemand leiht Geld. Das liegt innerhalb der 24 Monate. Diesen Grund kann aber nur die GmbH selbst mit einem Antrag geltend machen.\n- **§ 19 Überschuldung:** kommt auch in Betracht. Das Vermögen von 200 000 € deckt die Schulden von 260 000 € nicht, es fehlen 60 000 €. Die Fortführung in den nächsten zwölf Monaten ist wohl nicht überwiegend wahrscheinlich, weil schon nach zehn Monaten 50 000 € fehlen und es keine Geldquelle gibt. Deshalb greift die Ausnahme nicht.\n\nIch denke also, dass § 18 und § 19 vorliegen und § 17 nicht.",
+   "coach": [
+    "**Das ist vollständig richtig.** Du hast für jeden Paragrafen das passende Merkmal mit den Zahlen verbunden. Gut ist auch, dass du bei § 19 nach der fehlenden Deckung noch die Fortführung geprüft hast und bei § 18 an das Antragsrecht gedacht hast.\n\nJetzt wendest du das auf neue Fälle an, bei denen die Zahlen anders liegen. Es gilt der Gesetzesauszug von oben. Alle Betriebe sind erfunden.\n\n**Drei Betriebe, drei Zahlenbilder**\n\n- **Wäscherei Perlweiß GmbH:** Seit zwei Monaten sind 80 000 Euro fällig. Auf dem Konto liegen 15 000 Euro. In den nächsten Monaten kommt kaum Geld herein, und niemand gibt Kredit. Das Vermögen ist 300 000 Euro wert, die Schulden betragen 220 000 Euro.\n- **Sprachschule Wortbrücke GmbH:** Sie zahlt jede Rechnung pünktlich. Das Vermögen ist 120 000 Euro wert, die Schulden betragen 150 000 Euro. Eine Geldgeberin hat verbindlich zugesagt, für die nächsten drei Jahre jedes fehlende Geld zu zahlen.\n- **Fahrradladen Jaro Wendt:** Jaro ist Einzelunternehmer. Er kann sicher alle Rechnungen zahlen, die vor dem Kredittermin in 15 Monaten fällig werden, und er will weitermachen. Dann ist ein Kredit über 40 000 Euro fällig. Er wird voraussichtlich nur 12 000 Euro haben, und die Bank verlängert nicht. Das Vermögen ist 50 000 Euro wert, die Schulden betragen 70 000 Euro.\n\n**a)** Bestimme für jeden Betrieb, welcher Eröffnungsgrund in Betracht kommt oder dass keiner vorliegt. Begründe mit den Merkmalen und den Zahlen.\n\n**b)** Die Geschäftsführerin der Wäscherei sagt: „Unser Vermögen ist größer als unsere Schulden. Also gibt es keinen Eröffnungsgrund.“ Erkläre ihren Denkfehler.\n\n**c)** Ein Bekannter sagt zu Jaro: „Wäre dein Laden eine GmbH mit denselben Zahlen, dann wäre sie heute überschuldet.“ Prüfe diese Behauptung in zwei Schritten.\n\n**d)** Jetzt rückwärts: Ein halbes Jahr später ist die Sprachschule überschuldet, obwohl Vermögen und Schulden gleich geblieben sind. Erschließe, was sich geändert haben kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die drei Betriebe**\n\n**Wäscherei Perlweiß GmbH: § 17 Zahlungsunfähigkeit**\n- Fällig sind 80 000 €, vorhanden 15 000 €, es fehlen also 65 000 €.\n- Das dauert schon zwei Monate, es kommt kaum Geld herein und niemand gibt Kredit. Es ist also nicht nur ein kurzer Engpass.\n- § 19 liegt nicht vor, denn 300 000 € Vermögen decken 220 000 € Schulden (80 000 € Überschuss).\n- § 18 passt nicht mehr, weil das Problem schon eingetreten ist und nicht erst droht.\n\n**Sprachschule Wortbrücke GmbH: kein Eröffnungsgrund**\n- § 17: nein, sie zahlt alles pünktlich.\n- § 18: nein, fehlendes Geld ist für drei Jahre verbindlich zugesagt, also länger als die 24 Monate.\n- § 19: Es fehlt zwar Deckung (150 000 € − 120 000 € = 30 000 €). Wegen der Zusage ist die Fortführung in den nächsten zwölf Monaten aber überwiegend wahrscheinlich, also greift die Ausnahme.\n\n**Fahrradladen Jaro Wendt: § 18 drohende Zahlungsunfähigkeit**\n- § 17: nein, zurzeit kann er zahlen.\n- § 18: In 15 Monaten sind 40 000 € fällig, er hat voraussichtlich 12 000 €, es fehlen 28 000 €. Das liegt innerhalb der 24 Monate. Den Antrag kann dafür nur Jaro selbst stellen.\n- § 19: gilt für ihn nicht, weil er als Einzelunternehmer keine juristische Person ist.\n\n**b) Denkfehler der Geschäftsführerin**\nSie prüft nur die Überschuldung. Die Gründe sind aber unabhängig voneinander, und einer reicht. Vermögen ist nicht dasselbe wie Geld auf dem Konto: Es kann z. B. in Maschinen oder Gebäuden stecken, mit denen man die fälligen Rechnungen nicht sofort bezahlen kann. Die Wäscherei ist deshalb trotz 80 000 € Überschuss zahlungsunfähig.\n\n**c) Behauptung über Jaros Laden als GmbH**\n1. Deckung: 50 000 € Vermögen gegen 70 000 € Schulden, es fehlen 20 000 €.\n2. Fortführung: Er kann vor dem Kredittermin alles zahlen und will weitermachen. Der Termin liegt erst in 15 Monaten, also außerhalb der zwölf Monate. Die Fortführung ist damit überwiegend wahrscheinlich.\n\nDie Behauptung ist also **falsch**, die GmbH wäre heute nicht überschuldet. § 18 käme trotzdem in Betracht, weil man dort weiter vorausschaut.\n\n**d) Sprachschule ein halbes Jahr später**\nWenn Vermögen und Schulden gleich sind, fehlen weiter 30 000 €. Geändert haben muss sich also die Fortführungsprognose: Sie ist nicht mehr überwiegend wahrscheinlich. Mögliche Ursachen:\n- Die Geldgeberin fällt aus, z. B. weil sie selbst zahlungsunfähig ist oder die Zusage wirksam aufgehoben wurde, und es gibt keinen Ersatz. Dann fehlt voraussichtlich innerhalb von zwölf Monaten Geld.\n- Oder die Gesellschafter haben beschlossen, die Schule bald zu schließen.\n\nDass nur ein halbes Jahr vergangen ist, reicht allein nicht, denn von den drei Jahren Zusage wären noch zweieinhalb übrig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Meiner Einschätzung nach beherrschst du das Lernziel „Gesetzliche Insolvenzgründe bei Unternehmen unterscheiden“, und das ist gespeichert.\n\nBesonders überzeugt haben mich diese Punkte:\n- **Geld und Vermögen:** Du trennst sauber zwischen Zahlungsfähigkeit und Deckung der Schulden. Deshalb kann die Wäscherei trotz 80 000 € Vermögensüberschuss zahlungsunfähig sein.\n- **Fortführung:** Bei der Sprachschule und bei Jaro als gedachter GmbH hast du gesehen, dass fehlende Deckung allein noch keine Überschuldung ist.\n- **Rechtsform:** § 19 hast du bei Jaro als Einzelunternehmer richtig ausgeschlossen.\n- **Rückwärts gedacht:** Bei d) hast du erkannt, dass sich bei gleichen Zahlen nur die Prognose geändert haben kann.\n\nAls Nächstes käme **„Grundzüge eines Unternehmensinsolvenzverfahrens erklären“**: was nach dem Antrag passiert und was die Gläubiger am Ende bekommen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Insolvenzgründen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0b1bd59-a2ce-562b-bb63-6927f590dce2",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundzüge eines Unternehmensinsolvenzverfahrens erklären\n\nDu weißt jetzt, wann ein Eröffnungsgrund in Betracht kommt. Nun geht es darum, **was danach passiert und wer am Ende wie viel Geld bekommt**.\n\n**Der Fall (erfunden):** Emre stellt für die überschuldete Kranich Möbel GmbH einen Insolvenzantrag. Der Holzlieferant bekommt noch 12 000 Euro von ihr und atmet auf: „Jetzt kümmert sich das Gericht. Also bekomme ich mein Geld.“\n\n**Zusätzliche Angaben:**\n- Der Verkauf des Vermögens bringt voraussichtlich nur 85 000 Euro, weil gebrauchte Maschinen einzeln wenig einbringen.\n- Die Kosten des Verfahrens betragen 20 000 Euro.\n- Die Forderungen aller Gläubiger betragen zusammen 260 000 Euro.\n\n**Das Gesetz (Insolvenzordnung, Auszug):**\n- **§ 13:** „Das Insolvenzverfahren wird nur auf schriftlichen Antrag eröffnet. Antragsberechtigt sind die Gläubiger und der Schuldner.“\n- **§ 26:** Das Gericht weist den Antrag ab, „wenn das Vermögen des Schuldners voraussichtlich nicht ausreichen wird, um die Kosten des Verfahrens zu decken“. Das gilt nicht, wenn jemand genug Geld vorschießt.\n- **§ 53:** Aus dem Vermögen im Verfahren (der Insolvenzmasse) werden die Kosten und sonstigen Masseverbindlichkeiten zuerst bezahlt. Sonstige gibt es hier nicht.\n- **§ 1:** Die Gläubiger werden „gemeinschaftlich“ befriedigt, also gemeinsam bezahlt. Nimm hier an, dass alle denselben Prozentsatz ihrer Forderung erhalten (die Quote).\n\n**Deine erste Einschätzung:** Hat der Holzlieferant recht? Was muss noch passieren, und mit wie viel Geld kann er ungefähr rechnen?\n\nProbier es einfach. Wenn du es lieber erst erklärt haben möchtest, sag „erklär es mir“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, er bekommt wahrscheinlich nicht alles: Das Gericht muss erst den Eröffnungsgrund und die Kostendeckung prüfen (hier reichen 85 000 € für 20 000 € Kosten), dann wird das Verfahren eröffnet, das Vermögen verkauft und der Rest verteilt. Es bleiben 85 000 − 20 000 = 65 000 €, das ist eine Quote von 65 000 / 260 000 = 25 %, also für ihn ungefähr 0,25 · 12 000 € = 3 000 €.",
+   "coach": [
+    "**Richtig gerechnet und richtig gedacht:** Erst prüft das Gericht, dann wird eröffnet, verwertet und verteilt. Der Holzlieferant bekommt etwa 3 000 Euro, **9 000 Euro bleiben offen**. Ergänzend: Bei der Eröffnung ernennt das Gericht einen Insolvenzverwalter, der das Vermögen verkauft und den Erlös verteilt.\n\nJetzt wendest du das selbst auf einen neuen Fall an. Die §§ 13, 26 und 53 gelten wie oben.\n\n**Das Tanzstudio und seine Gläubiger**\n\nDas erfundene Tanzstudio Taktwerk GmbH ist zahlungsunfähig. Frau Osei hat ihm eine Musikanlage geliefert und bekommt noch 20 000 Euro. Sie stellt schriftlich einen Insolvenzantrag. Ein Gutachten erwartet, dass der Verkauf des Vermögens 48 000 Euro bringt. Die Kosten des Verfahrens betragen 18 000 Euro. Das Gericht eröffnet das Verfahren. Alle Forderungen der Insolvenzgläubiger betragen zusammen 200 000 Euro, die von Frau Osei gehört dazu. Nach Abzug der Kosten wird der gesamte Rest verteilt. Für alle genannten Forderungen gilt dieselbe Quote.\n\n**a)** Ordne den drei Schritten Antrag, Gerichtsentscheidung und Verteilung je eine Angabe aus dem Fall und den passenden Paragrafen zu.\n\n**b)** Berechne mit dem geschätzten Erlös die Quote, die Auszahlung an Frau Osei und den offenen Betrag.\n\n**c)** Frau Osei hatte erwartet: „Ich habe den Antrag gestellt. Also bekomme ich mein Geld zuerst und vollständig.“ Erkläre ihren Denkfehler. Gib außerdem an, wie das Gericht entschieden hätte, wenn das Vermögen voraussichtlich nur 10 000 Euro gebracht hätte, und was Frau Osei dagegen hätte tun können.\n\n**d)** Jetzt rückwärts: In einem anderen Verfahren bekommt ein Gläubiger für seine Forderung von 12 000 Euro genau 2 400 Euro. Alle Forderungen betragen zusammen 150 000 Euro, die Kosten 15 000 Euro. Auch hier wird der gesamte Rest nach Abzug der Kosten mit derselben Quote auf alle Forderungen verteilt. Bestimme, wie viel der Verkauf des Vermögens gebracht hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Drei Schritte**\n- **Antrag (§ 13):** Frau Osei stellt als Gläubigerin schriftlich einen Insolvenzantrag.\n- **Gerichtsentscheidung (§ 26):** Die erwarteten 48 000 € decken die Kosten von 18 000 €. Der Antrag wird also nicht mangels Masse abgewiesen, und das Gericht eröffnet das Verfahren. Dass die GmbH zahlungsunfähig ist (§ 17), ist der nötige Eröffnungsgrund.\n- **Verteilung (§ 53, § 1):** Zuerst werden die Kosten von 18 000 € bezahlt, dann wird der Rest gemeinschaftlich an die Gläubiger verteilt.\n\n**b) Quote**\n- Rest: 48 000 − 18 000 = 30 000 €\n- Quote: 30 000 / 200 000 = 15 %\n- Frau Osei: 0,15 · 20 000 = 3 000 €\n- Offen: 20 000 − 3 000 = 17 000 €\n\n**c) Denkfehler**\nDer Antrag setzt nur das Verfahren in Gang, er gibt ihr keinen Vorrang. Vorab werden nur die Kosten und sonstigen Masseverbindlichkeiten bezahlt. Danach werden die Gläubiger gemeinsam befriedigt, hier alle mit derselben Quote. Weil das Geld nicht für alle reicht, bekommt auch sie nur einen Teil.\n\nBei nur 10 000 € Erlös wären die Kosten von 18 000 € nicht gedeckt, und das Gericht hätte den Antrag nach § 26 abgewiesen. Frau Osei hätte das verhindern können, indem sie genug Geld vorschießt, hier mindestens 18 000 − 10 000 = 8 000 €.\n\n**d) Rückwärts**\n- Quote: 2 400 / 12 000 = 20 %\n- Verteilter Betrag: 0,20 · 150 000 = 30 000 €\n- Erlös: 30 000 + 15 000 Kosten = **45 000 €**\n- Probe: (45 000 − 15 000) / 150 000 = 20 %, und 20 % von 12 000 € sind 2 400 €. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Auch hier alles richtig, a) bis d).** Meiner Einschätzung nach beherrschst du das Lernziel „Grundzüge eines Unternehmensinsolvenzverfahrens erklären“, und das ist gespeichert.\n\n- **Drei Schritte:** Du hast Antrag, Gerichtsentscheidung und Verteilung sauber getrennt und jeweils mit Fall und Paragraf belegt.\n- **Quote:** 15 %, also 3 000 € für Frau Osei und 17 000 € offen.\n- **Keine Garantie:** Du hast erklärt, warum der Antrag weder Vorrang noch volle Bezahlung bringt, und den nötigen Vorschuss von mindestens 8 000 € bestimmt.\n- **Rückwärtsrechnung:** 45 000 € Erlös, inklusive Probe.\n\nAls Nächstes käme die **Prüfungsaufgabe „Die Druckerei und ihr wichtigster Kunde“** mit 12 Punkten. Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal vollständig ab.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen zum Insolvenzverfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2790f704-116b-577d-aca7-b502d57a21f6",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Druckerei und ihr wichtigster Kunde\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nAlle Betriebe und Zahlen sind erfunden.\n\n### Der Plan der Druckerei\nDie Druckerei Farbklang GmbH hat am 1. April 30 000 Euro auf dem Konto. So hatte sie geplant:\n\n| Termin | Einzahlungen seit dem vorigen Termin in Euro | fällige Zahlungen in Euro |\n|---|---|---|\n| 30. April | 40 000 | 50 000 |\n| 31. Mai | 90 000, davon 60 000 vom Verlag Zeilensprung | 80 000, davon 40 000 an die Papierfabrik |\n| 30. Juni | 35 000 | 44 000 |\n\nDie Einzahlungen sind immer rechtzeitig zum Termin auf dem Konto. Am 1. April erfährt Farbklang von zwei Änderungen:\n- **Änderung Verlag:** Die 60 000 Euro kommen nicht im Mai. Der Verlag hat einen Insolvenzantrag gestellt. Falls überhaupt Geld kommt, dann frühestens im November.\n- **Änderung Papier:** Die Rechnung der Papierfabrik ist um 6 000 Euro höher als geplant. Sie bleibt am 31. Mai fällig.\n\nBis Ende Juni bekommt Farbklang weder einen Kredit noch einen Zahlungsaufschub und kann auch durch den Verkauf von Vermögen kein zusätzliches Geld beschaffen. Alle Zahlungspflichten im Plan bestehen schon am 1. April. Das Vermögen von Farbklang würde beim Verkauf 290 000 Euro bringen. Die offene Rechnung des Verlags ist darin vorsichtig mit 0 Euro angesetzt. Die Schulden betragen 250 000 Euro.\n\n### Zwei Anträge\nBis zum 3. April hat Farbklang jede fällige Rechnung bezahlt. Am 2. April beantragt die Papierfabrik als Gläubigerin ein Insolvenzverfahren über Farbklang. Das Gericht findet für diesen Antrag keinen Eröffnungsgrund. Am 3. April stellt Farbklang selbst einen Antrag. An den Zahlen hat sich nichts geändert. Diesmal sieht das Gericht einen Eröffnungsgrund.\n\n### Ein Brief vom Verlag\nDer Verlag Zeilensprung GmbH ist zahlungsunfähig. Das Gericht hat über seinen Antrag noch nicht entschieden. Ein Gutachten vergleicht zwei Wege, das Vermögen des Verlags zu verkaufen. Der Verkauf in Teilen macht mehr Arbeit.\n\n| in Euro | Verkauf im Ganzen | Verkauf in Teilen |\n|---|---|---|\n| erwarteter Erlös | 96 000 | 108 000 |\n| Kosten des Verfahrens | 24 000 | 39 000 |\n\nAlle Forderungen gegen den Verlag betragen zusammen 240 000 Euro, die 60 000 Euro von Farbklang gehören dazu. Nach Abzug der Kosten wird der gesamte Rest verteilt. Für alle genannten Forderungen gilt dieselbe Quote. Der Verlag schreibt an Farbklang: „Der Antrag ist gestellt, und wir sind zahlungsunfähig. Damit ist das Verfahren eröffnet. Der Verkauf in Teilen bringt den höheren Erlös. Also bekommen auch Sie dabei mehr Geld.“\n\n### Gesetzesauszug (InsO)\n- **§ 17 Absatz 2:** „Der Schuldner ist zahlungsunfähig, wenn er nicht in der Lage ist, die fälligen Zahlungspflichten zu erfüllen. […]“\n- **§ 18 Absatz 1:** „Beantragt der Schuldner die Eröffnung des Insolvenzverfahrens, so ist auch die drohende Zahlungsunfähigkeit Eröffnungsgrund.“ **Absatz 2:** „Der Schuldner droht zahlungsunfähig zu werden, wenn er voraussichtlich nicht in der Lage sein wird, die bestehenden Zahlungspflichten im Zeitpunkt der Fälligkeit zu erfüllen. In aller Regel ist ein Prognosezeitraum von 24 Monaten zugrunde zu legen.“\n- **§ 19 Absatz 1:** „Bei einer juristischen Person ist auch die Überschuldung Eröffnungsgrund.“ **Absatz 2:** „Überschuldung liegt vor, wenn das Vermögen des Schuldners die bestehenden Verbindlichkeiten nicht mehr deckt, es sei denn, die Fortführung des Unternehmens in den nächsten zwölf Monaten ist nach den Umständen überwiegend wahrscheinlich. […]“\n- **§ 26 Absatz 1:** „Das Insolvenzgericht weist den Antrag auf Eröffnung des Insolvenzverfahrens ab, wenn das Vermögen des Schuldners voraussichtlich nicht ausreichen wird, um die Kosten des Verfahrens zu decken. […]“\n- **§ 53:** „Aus der Insolvenzmasse sind die Kosten des Insolvenzverfahrens und die sonstigen Masseverbindlichkeiten vorweg zu berichtigen.“\n\n---\n\n### Aufgaben\n**A.** Berechne mit beiden Änderungen für alle drei Termine, wie viel Geld Farbklang nach den fälligen Zahlungen übrig hat oder wie viel fehlt. Was offenbleibt, ist beim nächsten Termin weiter fällig. Nenne den ersten Termin mit einer Lücke. Prüfe danach mit Rechnung für jede der beiden Änderungen, ob sie auch allein bis zum 30. Juni eine Lücke ausgelöst hätte. Bestimme so die Ursache der Lücke.\n\n**B.** Erkläre, warum das Gericht bei denselben Zahlen nur für den zweiten Antrag einen Eröffnungsgrund sieht. Prüfe dazu alle drei Eröffnungsgründe für Farbklang am 2. April und am 3. April mit dem Gesetzestext und den Angaben. Nutze auch dein Ergebnis aus A. Gib außerdem an, welcher Eröffnungsgrund am 31. Mai für die dann fälligen Zahlungen in Betracht kommt, wenn sich bis dahin nichts ändert.\n\n**C.** Der Brief des Verlags zieht zwei Schlüsse: Das Verfahren sei eröffnet, und der Verkauf in Teilen bringe Farbklang mehr Geld. Beurteile beide Schlüsse mit § 26, § 53 und den Angaben. Sag dabei auch, welche Entscheidung des Gerichts hier zu erwarten ist. Berechne für den Verkaufsweg, der Farbklang mehr bringt, die Quote und den Betrag für Farbklang. Erkläre, warum auch dabei ein Teil der Forderung offenbleibt.\n\n**D.** Die Geschäftsführerin von Farbklang sagt: „Angenommen, das Verfahren beim Verlag wird eröffnet und wir bekommen unseren Anteil schon am 31. Mai. Dann können wir bis zum 30. Juni alles pünktlich bezahlen.“ Prüfe diese Aussage mit deinen Ergebnissen aus A und C. Nimm dabei den Verkaufsweg, der Farbklang mehr bringt. Berechne dann, wie hoch die Quote beim Verlag mindestens sein müsste, damit die Aussage stimmt. Erkläre zum Schluss in zwei Schritten, wie eine Lücke bei Farbklang die Papierfabrik und danach deren Beschäftigte treffen kann. Begründe jeden Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Liquiditätsplan mit beiden Änderungen**\n\n| Termin | verfügbar | fällig | Ergebnis |\n|---|---|---|---|\n| 30. April | 30 000 + 40 000 = 70 000 | 50 000 | 20 000 übrig |\n| 31. Mai | 20 000 + 30 000 = 50 000 | 80 000 + 6 000 = 86 000 | **36 000 fehlen** |\n| 30. Juni | 35 000 | 36 000 offen + 44 000 = 80 000 | 45 000 fehlen |\n\nDie erste Lücke entsteht am **31. Mai**.\n\n- **Nur Änderung Verlag:** April 20 000 übrig. Mai: 50 000 − 80 000 = 30 000 fehlen. Juni: 35 000 − (30 000 + 44 000) = 39 000 fehlen. Sie löst also allein eine Lücke aus.\n- **Nur Änderung Papier:** April 20 000 übrig. Mai: 110 000 − 86 000 = 24 000 übrig. Juni: 24 000 + 35 000 − 44 000 = 15 000 übrig. Es entsteht keine Lücke.\n\n**Ursache** ist der Ausfall der Verlagszahlung. Die höhere Papierrechnung vergrößert die Lücke nur (Ende Juni 45 000 statt 39 000).\n\n**B. Die zwei Anträge**\n\n| Grund | 2. April (Antrag Papierfabrik) | 3. April (Antrag Farbklang) |\n|---|---|---|\n| § 17 | nein, alle fälligen Rechnungen sind bezahlt | nein, aus demselben Grund |\n| § 18 | zählt nicht, weil eine Gläubigerin den Antrag stellt | **ja** |\n| § 19 | nein, 290 000 decken 250 000 (40 000 Überschuss) | nein, ebenso |\n\n§ 18 ist am 3. April erfüllt: Die Pflichten bestehen schon, und laut A kann Farbklang sie am 31. Mai voraussichtlich nicht erfüllen (36 000 fehlen). Das liegt innerhalb der 24 Monate, und Kredit, Aufschub oder Verkäufe gibt es nicht. Die Lage ist an beiden Tagen gleich, aber dieser Grund gilt nach § 18 Abs. 1 nur beim Antrag des Schuldners. Bei § 19 kommt es auf die Fortführung nicht an, weil das Vermögen die Schulden deckt.\n\n**Am 31. Mai** kommt **§ 17 Zahlungsunfähigkeit** in Betracht: 86 000 sind fällig, 50 000 vorhanden. Bis Ende Juni lässt sich die Lücke nicht schließen.\n\n**C. Der Brief des Verlags**\n\n**1. „Das Verfahren ist eröffnet“: falsch.** Antrag und Zahlungsunfähigkeit reichen nicht, das Gericht muss erst entscheiden. Nach § 26 prüft es, ob das Vermögen die Kosten deckt. Das ist bei beiden Wegen so (96 000 > 24 000 und 108 000 > 39 000). Zu erwarten ist also, dass das Verfahren eröffnet wird.\n\n**2. „Verkauf in Teilen bringt mehr Geld“: falsch.** Nach § 53 gehen die Kosten vorweg ab.\n\n- Im Ganzen: 96 000 − 24 000 = 72 000. Quote 30 %, für Farbklang **18 000**.\n- In Teilen: 108 000 − 39 000 = 69 000. Quote 28,75 %, für Farbklang 17 250.\n\nDer Teilverkauf bringt 12 000 mehr Erlös, kostet aber 15 000 mehr. Für Farbklang ist der Verkauf im Ganzen um 750 besser.\n\nOffen bleiben dabei 60 000 − 18 000 = **42 000**, weil nur 72 000 für Forderungen von 240 000 da sind.\n\n**D. Aussage der Geschäftsführerin**\n\nMit 18 000 am 31. Mai:\n- Mai: 50 000 + 18 000 = 68 000, fällig 86 000, es fehlen 18 000.\n- Juni: 35 000, fällig 18 000 + 44 000 = 62 000, es fehlen 27 000.\n\nDie Aussage ist **falsch**.\n\n**Mindestquote:** Der Anteil sei x. Im Mai muss x mindestens 36 000 sein. Bis Ende Juni gilt: 50 000 + x − 86 000 + 35 000 − 44 000 ≥ 0, also x ≥ 45 000. Die Quote muss mindestens 45 000 / 60 000 = **75 %** sein.\nProbe: Mai 95 000 − 86 000 = 9 000 übrig. Juni 9 000 + 35 000 − 44 000 = 0. Passt.\n\n**Folgen der Lücke:**\n1. **Farbklang → Papierfabrik:** Die Fabrik soll am 31. Mai 46 000 bekommen. Weil Farbklang nicht alle fälligen Rechnungen zahlen kann, kann ein Teil davon ausbleiben oder verspätet kommen. Dann fehlt der Fabrik Geld, mit dem sie gerechnet hat.\n2. **Papierfabrik → Beschäftigte:** Hat die Fabrik keine ausreichenden Reserven oder Kredite, kann sie selbst Zahlungen wie Löhne nicht pünktlich leisten oder muss Kosten senken, etwa durch Kurzarbeit oder Stellenabbau. Das muss aber nicht eintreten, es hängt von ihrer eigenen Finanzlage ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Meiner Einschätzung nach ist die Aufgabe „Die Druckerei und ihr wichtigster Kunde“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Liquiditätsplan | 3 / 3 | Alle drei Termine stimmen (+20 000, −36 000, −45 000). Du hast beide Änderungen einzeln geprüft und so den Verlagsausfall als Ursache nachgewiesen. |\n| **B** Zwei Anträge | 3 / 3 | Du hast alle drei Gründe für beide Tage geprüft und den Unterschied beim Antragsteller gefunden. Für den 31. Mai nennst du richtig § 17. |\n| **C** Brief des Verlags | 3 / 3 | Beide Schlüsse sind widerlegt: Das Gericht entscheidet, und erst nach Abzug der Kosten zeigt sich, was verteilt wird (30 %, 18 000 €). |\n| **D** Folgen | 3 / 3 | Die Aussage ist mit Zahlen widerlegt, die Mindestquote von 75 % samt Probe stimmt, und beide Schritte der Folgenkette sind begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich im Kern mit ihr. In D, Schritt 1, ergänzt die Musterlösung ein Glied, das du kürzer gefasst hast: Die Papierfabrik hat das Geld für ihre **eigenen fälligen Zahlungen** eingeplant. Genau deshalb kann sich die Lücke zu ihr fortsetzen. Das kostet keinen Punkt, macht die Begründung aber noch dichter.\n\nAls Nächstes käme ein neues Thema: **„Spieltheoretische Grundmodelle auf Entscheidungssituationen anwenden“**. Dabei geht es darum, wie dein Ergebnis auch von den Entscheidungen anderer abhängt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "829e0c38-9a37-5808-9fcc-d5794a91b9b0",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "becf0989-ee9f-5c8e-8173-5b8246e7944a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "becf0989-ee9f-5c8e-8173-5b8246e7944a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 21.9
+   }
+  }
+ ]
+}

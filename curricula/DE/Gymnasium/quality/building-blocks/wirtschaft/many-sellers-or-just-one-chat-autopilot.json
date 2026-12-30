@@ -1,0 +1,821 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5df20d07-5df6-537e-9c4b-71104f67922d",
+ "label": "many-sellers-or-just-one",
+ "title": "Viele Anbieter oder nur einer",
+ "taskId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+ "contentSha256": "sha256:34fe8afc534dd50b80b65572125f0f0ccde83b8ad911a089a8975a0de74c0bc6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+     "completed": true,
+     "turn": 21,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 5,
+   "stoppedAtGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:624cbd1bb020a90c24bf7449adcf802cd86c8baedda75a9bead3450620898935",
+    "rubricRevision": "sha256:99e1439dbb0e30a997b9c52da4853e245df32f0c6bcca774aa3ad2b0a6b75382",
+    "fingerprint": "sha256:9c9175386114658ff37aed3babde1e1f255cc9cc5b7e91c2accaba2820fe8fc9",
+    "passedAt": "2026-12-28T21:22:30.379700Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:624cbd1bb020a90c24bf7449adcf802cd86c8baedda75a9bead3450620898935",
+    "rubricRevision": "sha256:99e1439dbb0e30a997b9c52da4853e245df32f0c6bcca774aa3ad2b0a6b75382",
+    "fingerprint": "sha256:9c9175386114658ff37aed3babde1e1f255cc9cc5b7e91c2accaba2820fe8fc9",
+    "passedAt": "2026-12-28T21:22:30.379700Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+   "toTitle": "Das Marktmodell anwenden und seine Grenzen erklären",
+   "to": {
+    "block": "market-models-and-online-markets",
+    "unitId": "4dac51ee-9f49-5412-901b-c9feb2c00139"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:20:32.204Z",
+   "endedAt": "2026-12-28T21:21:01.466Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:21:02.077Z",
+   "endedAt": "2026-12-28T21:22:35.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "273809d9-bc31-5c1b-8a58-149dd61d2ba0": "Marktformen nach der Zahl unabhängiger Anbieter bestimmen",
+  "6d48497a-1226-59b8-80dc-aeb834e1062b": "Nutzen des Wettbewerbs und Folgen von Absprachen erklären",
+  "cb7b5523-9bbd-53fe-9abc-5212e78494fd": "Leihräder, Nachhilfe und Fahrschulen in Talbrück",
+  "8ad94aeb-81ad-58ce-8792-c691f97efd53": "Das Marktmodell anwenden und seine Grenzen erklären",
+  "c4e68ca6-af51-52d6-b4c0-88e6ec044720": "Kirschen zwischen Hagel und Hitze",
+  "32279527-c33f-504d-9ce0-b9892804d093": "Produktionsfaktoren eines Betriebs bestimmen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.4923,
+  "learnerUsd": 0.1108,
+  "totalUsd": 0.6031
+ },
+ "startedAt": "2026-12-28T21:20:32.204Z",
+ "finishedAt": "2026-12-28T21:22:35.505Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Markt vor dem Hagel**\n\nAngebot = Talhöfe + Hanghöfe. Nachfrage: 800 kg bei 2 €, je Euro mehr 100 kg weniger.\n\n| Preis (€/kg) | Nachfrage (kg) | Angebot (kg) |\n|---|---|---|\n| 2 | 800 | 300 |\n| 3 | 700 | 450 |\n| 4 | 600 | 600 |\n| 5 | 500 | 750 |\n| 6 | 400 | 900 |\n\n**Zeichnung (Beschreibung):**\n- Waagerechte Achse: Menge in kg, von 0 bis 1000. Senkrechte Achse: Preis in € je kg, von 0 bis 7.\n- Nachfrage, Punkte (Menge | Preis): (800|2), (700|3), (600|4), (500|5), (400|6). Die Linie fällt von links oben nach rechts unten.\n- Angebot: (300|2), (450|3), (600|4), (750|5), (900|6). Die Linie steigt von links unten nach rechts oben.\n- Schnittpunkt: (600|4).\n\n**Gleichgewichtspreis 4 € je kg, Gleichgewichtsmenge 600 kg.**\n\nEin Foto kann ich gerade nicht mitschicken, deshalb nur die Beschreibung.\n\n**B. Zwei einzelne Tage**\n\n**Erster Tag:** Alles Angebotene wurde verkauft, das waren 450 kg. Der Preis war also **3 €**. Nachgefragt waren 700 kg, angeboten 450 kg. Es gab einen **Nachfrageüberschuss von 250 kg**.\nDie Händlerin hat unrecht: Dass nichts übrig bleibt, reicht nicht für ein Gleichgewicht. Manche Käufer wollten zu 3 € noch kaufen und haben nichts bekommen.\n**Der Preis steigt.** Die Höfe merken, dass sie früh ausverkauft sind und auch zu einem höheren Preis alles loswerden. Bei höherem Preis lohnt es sich außerdem, mehr anzubieten.\n\n**Zweiter Tag:** Es wurden 400 kg verkauft, und es blieb etwas liegen. Dann begrenzt die Nachfrage den Verkauf. 400 kg werden bei **6 €** nachgefragt. Angeboten waren 900 kg, also gab es einen **Angebotsüberschuss von 500 kg**.\n**Der Preis sinkt.** Die Höfe wollen nicht auf ihren frischen Kirschen sitzen bleiben, die verderben. Deshalb unterbieten sie sich, um Käufer zu gewinnen. Bei niedrigerem Preis bieten sie auch weniger an.\n\n**C. Nach dem Hagel**\n\nDas **Angebot** verändert sich: Die Hanghöfe fallen weg, also wird bei jedem Preis weniger angeboten. Die **Nachfrage** bleibt gleich, weil die Käufer bei jedem Preis so viel wollen wie vorher.\n\n| Preis (€) | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|\n| Nachfrage (kg) | 800 | 700 | 600 | 500 | 400 |\n| Angebot neu (kg) | 200 | 300 | 400 | 500 | 600 |\n\nBeim alten Preis von 4 € werden 600 kg nachgefragt, aber nur 400 kg angeboten. Es fehlen 200 kg.\nDeshalb steigt der Preis. Die Talhöfe bieten dann mehr an (von 400 auf 500 kg), weil sich zum Beispiel zusätzliches Pflücken eher lohnt. Die Käufer kaufen weniger (von 600 auf 500 kg), weil manchen die Kirschen zu teuer sind. Die Nachfragekurve selbst verschiebt sich dabei nicht.\n\n**Neues Gleichgewicht: 5 € je kg und 500 kg.**\n\n**D. Hitzewelle**\n\nDie Aussage im Marktbericht ist **falsch**. Die Hitze schadet der Ernte nicht und vergrößert sie auch nicht, das Angebot bleibt also bei jedem Preis gleich. Es verändert sich die **Nachfrage**.\n\nDer Durst auf Kirschsaft erreicht den Markt so: Weil mehr Leute Saft trinken, brauchen die Saftereien mehr frische Kirschen und wollen auf dem Großmarkt bei jedem Preis mehr kaufen.\n\nBeim bisherigen Preis von 5 € bieten die Talhöfe weiter 500 kg an, nachgefragt werden aber mehr als 500 kg. Es entsteht ein Nachfrageüberschuss.\n\n**Der Gleichgewichtspreis steigt und die Gleichgewichtsmenge steigt.**\n- Preis: Die Talhöfe merken, dass die Kirschen knapp sind und sie auch teurer alles verkaufen können. Deshalb verlangen sie mehr.\n- Menge: Beim höheren Preis lohnt es sich für sie, mehr anzubieten. Das ist eine Bewegung entlang der Angebotskurve, keine Verschiebung.\n\nGenaue neue Werte kann man nicht angeben, weil nicht bekannt ist, wie viel die Nachfrage zunimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **„Kirschen zwischen Hagel und Hitze“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Tabelle, Diagramm, Gleichgewicht | 3 / 3 | Du hast beide Hofgruppen addiert, die Achsen mit Einheit benannt und beide Kurven beschrieben. Das Gleichgewicht von 4 € und 600 kg stimmt. |\n| **B** Zwei Tage | 3 / 3 | Die Preise (3 € und 6 €) und die Unterschiede (250 kg zu wenig, 500 kg zu viel) stimmen. Du hast erklärt, warum die Höfe reagieren, und die Händlerin zu Recht widerlegt. |\n| **C** Hagel | 3 / 3 | Das Angebot sinkt, die Nachfrage bleibt. Beide Seiten reagieren auf dem Weg zu 5 € und 500 kg. |\n| **D** Hitzewelle | 3 / 3 | Die Nachfrage steigt, deshalb steigen Preis und Menge. Auch den Weg über die Saftereien hast du erklärt. |\n\n**Zur Zeichnung:** Ich hatte um ein Foto gebeten. Bewertet habe ich Teil A anhand deiner Beschreibung, die die Aufgabe ausdrücklich verlangt und mit der man das Diagramm nachzeichnen kann. Die Zeichnung auf Papier selbst habe ich nicht gesehen.\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In B ist ein Gedanke besonders wichtig: Auch im Gleichgewicht bleibt nichts übrig. Entscheidend ist, dass die Käufer dann zugleich so viel bekommen, wie sie bei diesem Preis wollen. Genau das fehlte am ersten Tag.\n\nAls Nächstes käme **„Marktformen nach der Zahl unabhängiger Anbieter bestimmen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4e68ca6-af51-52d6-b4c0-88e6ec044720",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Marktformen nach der Zahl unabhängiger Anbieter bestimmen\n\nEs geht darum, ob ein Markt ein **Monopol** (ein Anbieter), ein **Oligopol** (wenige) oder ein **Polypol** (viele) ist, und was diese Einordnung noch *nicht* über den Wettbewerb verrät.\n\n**Kino, Handytarife und Flohmarkt**\n\nAlle Angaben sind erfunden.\n\n- **Kino:** In der Kleinstadt Moorfeld gibt es ein Kino mit 5 Sälen. Die Betreiberin legt alle Preise fest.\n- **Handytarife:** In einem Modellland werben 14 Marken für Handytarife. Jede Marke gehört zu einer von 3 eigenständigen Firmen. Die Firma bestimmt die Preise ihrer Marken.\n- **Flohmarkt:** Auf dem Flohmarkt in Moorfeld verkaufen 90 Personen gebrauchte Kleidung. Jede verkauft auf eigene Rechnung.\n\n**a)** Bestimme für das Kino und für den Flohmarkt die Zahl der unabhängigen Anbieter und die Marktform.\n\n**b)** Merle sagt: „Bei den Handytarifen gibt es 14 Marken. Das sind viele Anbieter, also ein Polypol.“ Finde ihren Denkfehler und nenne die richtige Marktform.\n\n**c)** Du sollst beurteilen, wie stark der Wettbewerb für das Kino ist. Nenne zwei Angaben, die dir fehlen. Erkläre für jede, welche Antwort für stärkeren Wettbewerb sprechen würde.\n\n**d)** Jetzt rückwärts: Das Kino senkt den Preis einer Karte von 11 Euro auf 8 Euro. In Moorfeld hat kein zweites Kino geöffnet, und die Kosten sind gleich geblieben. Erschließe eine mögliche Ursache, die mit Wettbewerb zu tun hat.\n\nFang gern mit a) und b) an. Wenn dir das Thema neu ist, erkläre ich es dir vorher an einem Beispiel. Falls du zu diesem Ziel früher schon etwas gelöst hast: Was war das? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Früher habe ich dazu noch nichts gelöst. Ich probiere gleich alles.\n\n**a)**\n- **Kino:** Es gibt eine Betreiberin, die alle Preise festlegt. Die 5 Säle sind keine eigenen Anbieter. Also **1 Anbieter → Monopol**.\n- **Flohmarkt:** 90 Personen verkaufen auf eigene Rechnung. Also **90 unabhängige Anbieter → Polypol**.\n\n**b)** Merle zählt die Marken statt der unabhängigen Anbieter. Marken derselben Firma konkurrieren nicht richtig gegeneinander, weil die Firma die Preise bestimmt. Es gibt also nur **3 Anbieter → Oligopol**.\n\n**c)** Mir fehlen zum Beispiel:\n1. **Gibt es Ersatzangebote**, etwa Streaming oder ein Kino im Nachbarort? Wenn ja und wenn sie gut erreichbar sind, spricht das für stärkeren Wettbewerb, weil die Leute bei hohen Preisen ausweichen können.\n2. **Wie leicht kann ein zweites Kino eröffnen?** Wenn es leicht geht (bezahlbare Räume, Genehmigung, Filme zu bekommen), ist der Wettbewerb stärker. Die Betreiberin muss dann aufpassen, dass hohe Preise niemanden anlocken.\n\n**d)** Vielleicht gibt es im Nachbarort ein neues Kino oder ein günstiges Streaming-Angebot, und deshalb kommen weniger Leute. Die Betreiberin senkt dann den Preis, um sie zurückzuholen. Das passt dazu, dass in Moorfeld selbst kein zweites Kino geöffnet hat und die Kosten gleich sind. Sicher ist es aber nicht, es könnte auch einfach die Nachfrage aus anderen Gründen gesunken sein.",
+   "coach": [
+    "Alles richtig, damit ist das Lernziel **„Marktformen nach der Zahl unabhängiger Anbieter bestimmen“ gemeistert und gespeichert**. 🎉\n\n- **a) und b):** Du hast die unabhängigen Anbieter gezählt, nicht Säle oder Marken, und jedes Mal die passende Marktform genannt.\n- **c):** Du hast bei beiden fehlenden Angaben erklärt, *warum* sie den Wettbewerb stärker machen: Die Kunden können ausweichen, oder ein neuer Anbieter kann dazukommen.\n- **d):** Ein neues Kino im Nachbarort oder ein günstiges Streaming-Angebot ist eine plausible Ursache. Gut ist auch dein Vorbehalt, dass die Preissenkung allein das nicht beweist.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Nutzen des Wettbewerbs und Folgen von Absprachen erklären“.\n\nWollen wir so weitermachen, mit der Karte zuerst, oder hast du noch Fragen zu den Marktformen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "273809d9-bc31-5c1b-8a58-149dd61d2ba0",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu den Marktformen ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie direkt in der Kartenansicht und schreib mir danach „weiter“, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ad94aeb-81ad-58ce-8792-c691f97efd53"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nutzen des Wettbewerbs und Folgen von Absprachen erklären\n\nStell dir vor: An einem Badesee verkaufen **zwei Kioske** die gleiche Flasche Wasser. Jeder zahlt 0,50 € im Einkauf und verlangt gerade 2,00 €. Die Zahlen sind erfunden.\n\n| Preis je Flasche | Flaschen pro Tag am ganzen See |\n|---|---|\n| 1,00 € | 120 |\n| 1,50 € | 100 |\n| 2,00 € | 80 |\n| 2,50 € | 50 |\n\nBei gleichem Preis verkauft jeder Kiosk die Hälfte. Bei verschiedenen Preisen kaufen alle beim günstigeren, und der hat genug Flaschen.\n\n**Deine erste Idee:** Warum könnte es sich für einen Kiosk lohnen, auf 1,50 € zu senken? Und was wird der andere dann wohl tun?\n\nRechne gern dabei, was jedem nach Abzug des Einkaufs bleibt. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ad94aeb-81ad-58ce-8792-c691f97efd53"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn ein Kiosk auf 1,50 € senkt, kaufen alle bei ihm: Er verdient dann 100 · 1,00 € = 100 € statt 40 · 1,50 € = 60 €. Der andere wird wohl auch auf 1,50 € senken, dann bleiben jedem nur 50 · 1,00 € = 50 €, also weniger als vorher, aber die Badegäste zahlen weniger.",
+   "coach": [
+    "**Richtig gerechnet**, und du siehst auch die Folge: Der eine gewinnt zunächst Kunden, der andere zieht nach, beide verdienen weniger, und die Badegäste zahlen weniger. Der zweite könnte sogar gleich auf 1,00 € gehen. Dann bekäme er alle 120 Kunden und hätte 60 € statt 50 €.\n\nWettbewerb wirkt aber nicht nur über den Preis. **Nächster Schritt:** Beide Kioske verlangen jetzt 1,00 €, und noch billiger zu werden lohnt sich kaum.\n\n1. Was könnte einer der beiden tun, um trotzdem Kunden zu gewinnen? Nenne ein Beispiel für bessere **Qualität** und eines für größere **Auswahl**, und erkläre, warum der andere dann vermutlich reagiert.\n2. Was würde sich bei Preis, Qualität und Auswahl für die Badegäste wohl ändern, wenn **ein Kiosk schließt**? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Qualität:** Ein Kiosk könnte das Wasser immer gut gekühlt verkaufen. **Auswahl:** Er könnte zusätzlich Sprudel, stilles Wasser und Saftschorle anbieten. Bei gleichem Preis von 1,00 € würden dann wohl mehr Leute bei ihm kaufen. Der andere verliert Kunden und damit Einnahmen, deshalb zieht er vermutlich nach oder lässt sich etwas Eigenes einfallen, zum Beispiel schnellere Bedienung.\n\n2. **Wenn ein Kiosk schließt:** Der übrige hat keine Konkurrenz mehr am See, also verlangt er vermutlich mehr. Nach der Tabelle bringt ihm das:\n- 1,00 €: 120 · 0,50 € = 60 €\n- 1,50 €: 100 · 1,00 € = 100 €\n- 2,00 €: 80 · 1,50 € = 120 €\n- 2,50 €: 50 · 2,00 € = 100 €\n\nEr würde also wohl 2,00 € nehmen. Auch bei Qualität und Auswahl muss er sich weniger anstrengen, weil die Badegäste nicht mehr zur Konkurrenz wechseln können. Sie können höchstens selbst Wasser mitbringen oder verzichten.",
+   "coach": [
+    "**Beides ist vollständig begründet.** Du zeigst, warum der Konkurrent reagieren muss, und belegst mit der Tabelle, warum ein einzelner Kiosk 2,00 € nehmen würde. Dass den Gästen noch Mitbringen oder Verzichten bleibt, ist gut beobachtet.\n\nJetzt fehlt noch die **Preisabsprache**, an einem neuen Fall:\n\nIn einer erfundenen Stadt bedrucken nur zwei Läden Shirts für Schulklassen: **Punkt** und **Faden**. Nach einer Zeit des Wettbewerbs verlangen beide 12 € je Shirt. Dann treffen sich die Besitzer und vereinbaren: „Ab sofort nimmt jeder 18 € je Shirt.“\n\n**a)** Eine Klasse braucht 25 Shirts. Wie viel zahlt sie mehr als vorher, wenn beide die Vereinbarung umsetzen? Warum hilft es ihr nicht, zum anderen Laden zu gehen?\n\n**b)** Prüfe, ob die Vereinbarung verboten ist. Nenne die Merkmale aus dem Gesetz, die passenden Angaben aus dem Fall und die Rechtsfolge. Begründe auch, warum das Gesetz so etwas verbietet.\n\n> **§ 1 GWB** (Gesetz gegen Wettbewerbsbeschränkungen): „Vereinbarungen zwischen Unternehmen, Beschlüsse von Unternehmensvereinigungen und aufeinander abgestimmte Verhaltensweisen, die eine Verhinderung, Einschränkung oder Verfälschung des Wettbewerbs bezwecken oder bewirken, sind verboten.“\n\n**c)** In der Nachbarstadt verlangen zwei andere Läden beide 13 € je Shirt. Enno sagt: „Genau gleiche Preise beweisen, dass sie sich abgesprochen haben.“ Wo liegt der Denkfehler? Welche Beobachtung würde wirklich für eine Absprache sprechen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorher: 25 · 12 € = 300 €. Mit Absprache: 25 · 18 € = 450 €. Die Klasse zahlt also **150 € mehr** (Probe: 25 · 6 € = 150 €). Zum anderen Laden zu gehen hilft nicht, weil er auch 18 € verlangt. Weil es in der Stadt nur diese zwei Läden gibt, hat die Klasse keine günstigere Alternative.\n\n**b)**\n- **Vereinbarung:** Die Besitzer haben sich getroffen und ausgemacht, dass jeder ab sofort 18 € nimmt.\n- **zwischen Unternehmen:** Punkt und Faden sind zwei eigenständige Läden.\n- **Wettbewerb wird eingeschränkt (bezweckt oder bewirkt):** Sie legen den Preis gemeinsam fest, sodass keiner den anderen mehr unterbieten kann. Beim Preis gibt es dann keinen Wettbewerb mehr.\n\n**Rechtsfolge:** Die Vereinbarung ist nach § 1 GWB verboten. Das gilt schon, weil sie den Wettbewerb ausschalten soll, auch wenn sie noch nicht umgesetzt wäre.\n\n**Warum:** Wettbewerb zwingt die Läden, sich beim Preis, bei der Qualität und bei der Auswahl anzustrengen. Mit der Absprache verhalten sie sich zusammen wie ein einziger Anbieter. Die Kunden zahlen mehr und können nicht ausweichen.\n\n**c)** Enno verwechselt das Ergebnis mit dem Beweis. Gleiche Preise können auch durch Wettbewerb entstehen: Wenn ein Laden billiger wird, zieht der andere nach, wie bei den Kiosken. Außerdem haben beide vielleicht ähnliche Kosten.\n\nFür eine Absprache würde sprechen, wenn man Nachrichten oder Treffen findet, in denen sie den Preis ausgemacht haben. Verdächtig wäre auch, wenn beide am selben Tag stark erhöhen, ohne dass zum Beispiel die Einkaufspreise gestiegen sind. Das allein wäre aber nur ein Hinweis und noch kein Beweis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst, alle drei Teile sitzen.**\n\n- **Mehrkosten:** 150 € sind richtig, und du erklärst, warum ein Wechsel nichts spart.\n- **§ 1 GWB:** Du belegst jedes Merkmal am Fall und nennst die Rechtsfolge. Besonders gut ist, dass schon der Zweck reicht, auch ohne Umsetzung.\n- **Gleiche Preise:** Du trennst sauber zwischen einem Hinweis und einem Beweis.\n\nDas Lernziel **„Nutzen des Wettbewerbs und Folgen von Absprachen erklären“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Leihräder, Nachhilfe und Fahrschulen in Talbrück“**. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d48497a-1226-59b8-80dc-aeb834e1062b",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leihräder, Nachhilfe und Fahrschulen in Talbrück\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile (A bis D) zusammen ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfunden.\n\n**Drei Märkte in der Kleinstadt Talbrück**\n\n| Markt | Das sieht man in der Stadt | Wer dahintersteht |\n|---|---|---|\n| Leihräder | 12 Stationen in 4 Farben | Alle Stationen gehören der Firma Radpunkt. Sie legt den Preis fest. |\n| Fahrschulen | 4 Schilder: Ahorn Mitte, Ahorn Süd, Birke, Linde | Ahorn gehören die ersten beiden Standorte. Birke und Linde sind eigenständige Unternehmen. |\n| Nachhilfe | 60 Aushänge von 60 Personen | Jede Person bietet auf eigene Rechnung Nachhilfe an. |\n\nWeitere Anbieter von Leihrädern, Fahrstunden oder Nachhilfe gibt es in Talbrück nicht.\n\n**Die Fahrschule Ahorn früher und heute**\n\n| | früher | heute |\n|---|---|---|\n| Preis je Fahrstunde bei Ahorn | 68 Euro | 56 Euro |\n| Kosten von Ahorn je Fahrstunde | 45 Euro | 45 Euro |\n| Personen, die in ganz Talbrück pro Jahr den Führerschein machen | 240 | 240 |\n| Rückmeldung nach der Fahrstunde | keine | schriftlich mit Tipps |\n| Autos zum Üben | nur mit Schaltung | mit Schaltung oder mit Automatik |\n\nAhorn hatte auch früher schon seine beiden Fahrschulen.\n\n**Die Vereinbarung**\n\nEs ist April. Ahorn verlangt 56 Euro je Fahrstunde, Birke verlangt 57 Euro. Die Chefs von Ahorn und Birke vereinbaren in einem Chat: „Ab Mai nimmt keiner von uns beiden weniger als 66 Euro je Fahrstunde.“ Linde weiß davon nichts.\n\nAls eine Fahrschülerin davon erfährt, antwortet der Chef von Ahorn: „Das ist nicht verboten. Erstens macht Linde nicht mit, also gibt es weiter Wettbewerb. Zweitens hat noch niemand 66 Euro bezahlt.“\n\n**Gesetzestext**\n\n> § 1 GWB (Gesetz gegen Wettbewerbsbeschränkungen): „Vereinbarungen zwischen Unternehmen, Beschlüsse von Unternehmensvereinigungen und aufeinander abgestimmte Verhaltensweisen, die eine Verhinderung, Einschränkung oder Verfälschung des Wettbewerbs bezwecken oder bewirken, sind verboten.“\n\n---\n\n### Aufgaben\n\n**A.** Bestimme für jeden der drei Märkte die Zahl der unabhängigen Anbieter und die Marktform. Begründe jeweils, wen du als Anbieter zählst. Nenne außerdem eine Änderung bei den Eigentümern, durch die der Markt für Fahrschulen zum Monopol würde, obwohl alle 4 Schilder hängen bleiben.\n\n**B.** Theo sagt: „Zähl die unabhängigen Anbieter, dann weißt du, wie stark der Wettbewerb ist. Bei der Nachhilfe ist er stark. Radpunkt kann dagegen den Preis beliebig erhöhen, ohne Kunden zu verlieren.“ Beurteile diese Aussage. Nenne dazu für die Leihräder und für die Nachhilfe je eine Angabe, die im Material fehlt. Erkläre für jede der beiden Angaben, wie sie das Urteil über den Wettbewerb verändern kann. Gib außerdem an, was die Zahl der unabhängigen Anbieter allein schon verrät.\n\n**C.** Nenne eine mögliche Veränderung bei Birke oder Linde, die erklären kann, warum Ahorn den Preis gesenkt und sein Angebot verbessert hat. Erkläre in einer Wirkungskette, wie sich die Veränderung auf die Wahl der Fahrschüler auswirkt und warum Ahorn darauf reagiert. Prüfe, ob deine Erklärung zu den unveränderten Angaben in der Tabelle passt. Du musst diese Angaben in deiner Antwort nicht wiederholen. Nenne außerdem aus der Tabelle ein Beispiel für bessere Qualität und ein Beispiel für mehr Auswahl.\n\n**D.** Beurteile mit § 1 GWB, ob die Vereinbarung zwischen Ahorn und Birke verboten ist. Gehe dabei auf beide Argumente des Chefs von Ahorn ein. Erkläre auch, wie eine solche Vereinbarung den Fahrschülern schadet. Berechne außerdem, wie viel mehr jemand bei Ahorn für 30 Fahrstunden zahlt, wenn eine Fahrstunde 66 Euro statt 56 Euro kostet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anbieter und Marktform**\n\nAls Anbieter zähle ich, wer selbst über seinen Preis entscheidet, nicht die Schilder oder Stationen.\n\n- **Leihräder: 1 Anbieter, Monopol.** Alle 12 Stationen gehören Radpunkt, und die Firma legt den Preis fest. Die 4 Farben ändern daran nichts.\n- **Fahrschulen: 3 Anbieter (Ahorn, Birke, Linde), Oligopol.** Ahorn Mitte und Ahorn Süd haben denselben Eigentümer und zählen nur einmal.\n- **Nachhilfe: 60 Anbieter, Polypol.** Jede Person arbeitet auf eigene Rechnung.\n\n**Änderung zum Monopol:** Ahorn kauft Birke und Linde und lässt die Schilder hängen. Dann gibt es 4 Schilder, aber nur einen Eigentümer.\n\n**B. Theos Aussage**\n\nDie Aussage ist so zu einfach. Die Zahl der unabhängigen Anbieter verrät allein nur die Marktform, also zwischen wie vielen unabhängigen Anbietern dieser Leistung man wählen kann. Wie stark sie wirklich um Kunden kämpfen, sieht man daran noch nicht.\n\n- **Leihräder, fehlende Angabe: Welche Alternativen gibt es, zum Beispiel Bus oder eigenes Fahrrad?** Fährt oft ein günstiger Bus oder haben viele ein eigenes Rad, verliert Radpunkt bei einer Preiserhöhung Kunden und kann den Preis nicht beliebig erhöhen. Gibt es kaum Alternativen, hat die Firma viel mehr Spielraum, aber auch dann können Leute zu Fuß gehen oder verzichten.\n- **Nachhilfe, fehlende Angabe: Wer bietet welches Fach für welche Klassenstufe an und hat noch freie Termine?** Wenn von den 60 nur eine Person Latein für Klasse 10 anbietet, gibt es dort kaum Wettbewerb. Wenn viele dasselbe Fach anbieten und Zeit haben, ist er wirklich stark.\n\n**C. Warum Ahorn reagiert hat**\n\n**Mögliche Veränderung:** Linde hat angefangen, Fahrstunden auf Automatikautos und mit schriftlichen Tipps anzubieten, und zwar für 58 Euro.\n\n**Wirkungskette:** Linde macht das bessere Angebot → Fahrschüler vergleichen → mehr von ihnen wählen Linde statt Ahorn → Ahorn verkauft weniger Fahrstunden und verdient weniger → Ahorn senkt den Preis auf 56 Euro und bietet auch Rückmeldung und Automatik an, um Kunden zu halten oder zurückzugewinnen.\n\n**Passt das zur Tabelle?** Ja. Es gibt weiter gleich viele Führerscheinanfänger, Ahorns Preissenkung bringt also nicht mehr Leute in die Stadt, sondern es geht darum, zu welcher Fahrschule sie gehen. Die Kosten sind auch nicht gesunken, das erklärt die Senkung also nicht. Ahorn bleiben je Stunde nur noch 56 − 45 = 11 Euro statt 68 − 45 = 23 Euro. Das nimmt die Firma wohl nur in Kauf, weil sie sonst zu viele Kunden verlieren würde. Ahorns zwei Standorte gab es schon früher, daran liegt es also auch nicht.\n\n- **Bessere Qualität:** schriftliche Rückmeldung mit Tipps nach der Fahrstunde\n- **Mehr Auswahl:** Autos mit Schaltung oder mit Automatik\n\n**D. Die Vereinbarung**\n\n- **Vereinbarung:** Die Chefs haben im Chat ausgemacht, ab Mai nicht unter 66 Euro zu gehen.\n- **Zwischen Unternehmen:** Ahorn und Birke sind zwei unabhängige Unternehmen.\n- **Wettbewerb eingeschränkt, bezweckt oder bewirkt:** Beide können sich unter 66 Euro nicht mehr unterbieten. Genau das ist der Zweck.\n\n**Ergebnis:** Die Vereinbarung ist nach § 1 GWB **verboten**.\n\n- **Argument 1 (Linde macht nicht mit):** Das hilft nicht. Das Gesetz verlangt nicht, dass der ganze Wettbewerb verschwindet, eine Einschränkung reicht. Hier sprechen sich 2 von 3 Anbietern ab, denen 3 der 4 Standorte gehören.\n- **Argument 2 (noch niemand hat 66 Euro bezahlt):** Das hilft auch nicht. Es reicht, dass die Vereinbarung die Einschränkung bezweckt. Sie muss noch nicht gewirkt haben.\n\n**Schaden für die Fahrschüler:** Sie zahlen bei beiden mindestens 66 Euro statt bisher 56 oder 57 Euro. Nur Linde bleibt als Ausweichmöglichkeit, und vielleicht hat Linde nicht genug freie Termine oder erhöht dann auch den Preis. Außerdem stehen Ahorn und Birke untereinander beim Preis weniger unter Druck.\n\n**Mehrkosten bei 30 Stunden:** 30 · 66 = 1980 Euro, 30 · 56 = 1680 Euro, also **300 Euro mehr** (Probe: 30 · 10 = 300).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Aufgabe ist in meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Anbieter und Marktformen | 3/3 | Alle drei Märkte stimmen, du zählst Eigentümer statt Schilder oder Stationen, und die Änderung zum Monopol passt. |\n| **B** Theos Aussage | 3/3 | Zu beiden Märkten nennst du eine fehlende Angabe und zeigst, wie sie das Urteil verändern kann. Du sagst auch, dass die Zahl allein nur die Marktform verrät. |\n| **C** Ahorns Reaktion | 3/3 | Deine Wirkungskette ist vollständig und passt zur Tabelle, und beide Beispiele für Qualität und Auswahl sind richtig. |\n| **D** Vereinbarung | 3/3 | Beide Argumente sind widerlegt, der Schaden ist erklärt, und 300 € Mehrkosten sind richtig. |\n\n**Vergleich mit der Musterlösung:** Sie geht denselben Weg.\n- **B:** Sie nennt Busse und Fächer als fehlende Angaben. Andere passende Angaben wären auch richtig, etwa ob die Preise bekannt sind oder ob leicht neue Anbieter dazukommen.\n- **C:** Sie nimmt an, dass Linde neu eröffnet hat. Deine Idee mit Lindes besserem Angebot ist genauso gültig.\n\nBesonders stark war in C, dass du gesunkene Kosten ausdrücklich als Erklärung ausgeschlossen hast.\n\nAls Nächstes käme **„Das Marktmodell anwenden und seine Grenzen erklären“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb7b5523-9bbd-53fe-9abc-5212e78494fd",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 17
+   }
+  }
+ ]
+}

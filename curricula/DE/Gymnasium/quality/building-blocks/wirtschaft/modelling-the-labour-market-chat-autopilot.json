@@ -1,0 +1,690 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "62a003a5-f4a3-54c3-9ee7-50573eae1871",
+ "label": "modelling-the-labour-market",
+ "title": "Der Arbeitsmarkt im Modell",
+ "taskId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+ "contentSha256": "sha256:5b1c0553a946d703fea456c4b1c8e3556471f9af5ce4ae6ff742d2fd66113bc9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+     "completed": true,
+     "turn": 16,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 12,
+   "conversation": 3,
+   "stoppedAtGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 13,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:acbe17dba50a77717692c31424217536823ab22e2afb6444a90a51a6c6b00bc2",
+    "rubricRevision": "sha256:440738ca9cfca1adf4c3d9d1d2ac76dc4cb8cb67619b05bda9252a7b0207c388",
+    "fingerprint": "sha256:0a21cd39279bae7b48bb7dcb795ccce87cd16ddb7fc2aa24eca9df780efac627",
+    "passedAt": "2026-12-28T22:22:16.558180Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 17,
+   "taskCoverage": 1,
+   "handedInTurn": 18,
+   "evaluatedInTurn": 18,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 18,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 18,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:acbe17dba50a77717692c31424217536823ab22e2afb6444a90a51a6c6b00bc2",
+    "rubricRevision": "sha256:440738ca9cfca1adf4c3d9d1d2ac76dc4cb8cb67619b05bda9252a7b0207c388",
+    "fingerprint": "sha256:0a21cd39279bae7b48bb7dcb795ccce87cd16ddb7fc2aa24eca9df780efac627",
+    "passedAt": "2026-12-28T22:22:16.558180Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "toTitle": "Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären",
+   "to": {
+    "block": "using-models-to-guide-policy",
+    "unitId": "0566117f-4b45-5e51-83bc-2aacaef9983a"
+   },
+   "turn": 18,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:20:16.558Z",
+   "endedAt": "2026-12-28T22:20:43.395Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:20:44.177Z",
+   "endedAt": "2026-12-28T22:22:23.766Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a8105cbe-09f4-556d-b3c4-19a307e342d9": "Den Arbeitsmarkt in zwei Modellen erklären",
+  "8d13c786-fb9e-5bf7-9942-24b3b1e655dd": "Mehr Lohn in Hotels und Gaststätten",
+  "b2419b68-8e21-5cee-8afc-34e3b07d2a87": "Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären",
+  "a524b5f6-58e5-5305-9129-e1ff74c73146": "Zwei Krisen in den USA",
+  "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3": "Geldschöpfung in Bankbilanzen darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.4731,
+  "learnerUsd": 0.1253,
+  "totalUsd": 0.5984
+ },
+ "startedAt": "2026-12-28T22:20:16.558Z",
+ "finishedAt": "2026-12-28T22:22:23.766Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Meine Abgabe\n\n### A. Zwei Erklärungen für den Abschwung ab 2007\n\n**Güterwirtschaftliche Kette**\n1. *Material:* Bis 2006 wurden sehr viele Häuser gebaut, dann fanden sich für viele keine Käufer mehr.\n2. Die Nachfrage nach neuen Häusern sinkt, und Baufirmen sitzen auf unverkauften Häusern. Deshalb beginnen sie weniger neue. Neue Wohnhäuser zählen zu den Investitionen, also sinken diese.\n3. Die Baufirmen bestellen weniger Material und Maschinen. Die Zulieferer verkaufen weniger und sind schlechter ausgelastet. Sie brauchen keine zusätzlichen Maschinen und verschieben teils auch Ersatzkäufe.\n4. Produktion und Beschäftigung sinken, damit auch Einkommen und Konsum. Die Güternachfrage fällt weiter, und die Investitionen werden noch stärker gebremst (wie bei der Weberei).\n\n**Monetäre Kette**\n1. *Material:* Im Sommer 2007 fielen immer mehr riskante Kredite aus.\n2. Die Banken machen Verluste, wegen der weiterverkauften Kreditbündel auch in Europa. Dadurch haben sie weniger Eigenkapital als Puffer.\n3. Weil unklar ist, wer noch wie viele faule Kredite hat, werden die Banken vorsichtig, auch untereinander. Die Insolvenz von Lehman im September 2008 dürfte das stark verschärft haben.\n4. Kredite werden strenger geprüft, teurer oder abgelehnt.\n5. Betriebe können Investitionen nicht finanzieren, Haushalte keine Häuser oder Autos. Nachfrage und Investitionen sinken, danach die Produktion.\n\n**Rechnung Investitionen:** 2 827 − 1 947 = 880; 880 / 2 827 ≈ 0,311. Sie sanken um rund **31,1 %**.\nProbe: 31 % von 2 827 sind etwa 876, das passt.\n\n### B. Der Blog-Schluss\n\nDer Schluss ist **nicht haltbar**.\n\n- **Was die Reihenfolge zeigt:** Die Investitionen sanken schon, als der Kreditbestand noch wuchs. Ein sinkender *Gesamtbestand* kann also nicht der erste Anstoß für diesen Rückgang gewesen sein.\n- **Was sie nicht beweist:** Dass das Frühere die Ursache ist und dass Geld und Kredit keine Rolle spielten. Der Bestand zählt alle noch ausstehenden Kredite, auch alte. Neue Kredite können schon schwerer zu bekommen sein, während der Bestand noch steigt. Vielleicht haben Firmen auch vorhandene Kreditzusagen abgerufen (das ist eine Vermutung von mir).\n- **Gegen „allein“:** Im Sommer 2007 fielen immer mehr riskante Kredite aus. Das liegt im dritten Quartal 2007, also gleichzeitig mit dem erneuten Rückgang der Investitionen und über ein Jahr vor dem Rückgang des Kreditbestands. Es ist eine Störung auf der Kreditseite, die Banken Verluste bringt und die Kreditvergabe bremsen kann. Außerdem sanken die Investitionen erstmals schon 2006, was zum Hausbau passt. Die Güterseite spielt also mit, aber nicht unbedingt allein.\n\n**Rechnung Kreditbestand:** 6 992 − 6 468 = 524; 524 / 6 468 ≈ 0,081. Er wuchs noch um rund **8,1 %** (zu jeweiligen Preisen, also nicht real).\n\n### C. Nordland und Südland\n\n| Bewilligungsquote | vorher | jetzt |\n|---|---|---|\n| Nordland | 800 / 1 000 = 80 % | 480 / 600 = 80 % |\n| Südland | 800 / 1 000 = 80 % | 490 / 980 = 50 % |\n\n- **Nordland: eher güterwirtschaftlich.** Die Banken bewilligen denselben Anteil wie vorher. Es gibt weniger Kredite, weil 40 % weniger beantragt werden. Dazu fällt die Auslastung von 90 auf 65 %: Die Betriebe verkaufen weniger und wollen weniger Maschinen.\n- **Südland: eher monetär.** Die Anträge sind fast gleich (−2 %), aber die Quote fällt von 80 auf 50 %, obwohl das Risiko ähnlich ist. Die Banken geben also weniger. Die Auslastung ist mit 88 % noch fast so hoch wie vorher.\n- **Niedrigere Zinsen:** In **Nordland** dürften sie weniger zusätzliche Maschinenkäufe auslösen. Bei 65 % Auslastung stehen 35 % der Kapazität frei. Die Betriebe können mehr herstellen, ohne eine Maschine zu kaufen, auch wenn der Kredit billig ist.\n\n### D. Der Zeitungsschluss\n\n**Beurteilung:** Er ist nicht haltbar.\n- Es werden nur zwei Krisen verglichen, die sich auch in anderem unterscheiden können, z. B. darin, wie stark die Nachfrage einbrach oder wie Staat und Zentralbank reagierten. „Allein“ lässt sich so nicht zeigen.\n- Ab 2007 wuchs M2 um (8 511 − 7 483) / 7 483 ≈ 13,7 %, und trotzdem sank die Produktion um (101,2 − 83,8) / 101,2 ≈ 17,2 %. Eine wachsende Geldmenge hat den Abschwung also nicht verhindert. Auch der Kreditbestand sank später, obwohl M2 bis Ende 2009 insgesamt höher lag. Geldmenge und Kredit sind nicht dasselbe.\n- Ohne Eingreifen wäre der Rückgang vielleicht größer gewesen, das kann man mit den Daten aber nicht prüfen.\n\n**Güterwirtschaftlich**\n- *Verständlich:* Nach dem Bauboom bleiben Häuser unverkauft, Bau und Investitionen brechen ein.\n- *Offen:* Warum machen Banken in Europa Verluste, und warum wird daraus eine Bankenkrise?\n\n**Monetär**\n- *Verständlich:* Kreditausfälle breiten sich über die weiterverkauften Bündel auf viele Banken aus, bis zur Lehman-Insolvenz.\n- *Offen:* Warum fanden die vielen neuen Häuser keine Käufer, und wie viel des Rückgangs kommt von fehlendem Kredit und wie viel von fehlender Nachfrage?\n\n**Gewichtung:** Ich gebe der **monetären Erklärung etwas mehr Gewicht**.\n- *Grund monetär:* Riskante Kredite, ihr Ausfall und die Weitergabe an Banken weltweit erklären, warum aus einem Problem am Häusermarkt eine so breite Krise wurde.\n- *Grund güterwirtschaftlich:* Zu viele Häuser und ein erster Investitionsrückgang schon 2006, also vor den gehäuften Ausfällen.\n- *Abwägung:* Der güterwirtschaftliche Grund erklärt gut den Beginn. Ein Überangebot in einer Branche erklärt für mich aber schlechter, warum die Industrieproduktion insgesamt so stark fiel. Dafür ist die Ausbreitung über die Banken wichtig.\n- *Einwand:* Der Kreditbestand sank erst ab November 2008, die Industrieproduktion schon ab Januar 2008, und die Zentralbank senkte ab Herbst 2007 die Zinsen. Man könnte also sagen, der Kreditrückgang war eher Folge der schwachen Nachfrage. Entscheiden könnte man das besser mit Daten zu Kreditanträgen und Bewilligungen wie in Aufgabe C.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Aus meiner Sicht ist die Prüfung **„Zwei Krisen in den USA“** damit erreicht und gespeichert. Sehr starke Arbeit! 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Zwei begründete Ketten, jede mit Einstieg am Material. Der Schritt von der schwächeren Nachfrage zu den Investitionen ist klar, und 31,1 % stimmt. |\n| **B** | 3 / 3 | Du hast sauber getrennt, was die Reihenfolge ausschließt und was sie nicht beweist. Die Kreditausfälle sprechen gut gegen „allein“, und 8,1 % stimmt. |\n| **C** | 3 / 3 | Die Quoten sind richtig (80 → 80 % und 80 → 50 %), beide Zuordnungen sind belegt, und Nordland ist mit der freien Kapazität begründet. |\n| **D** | 3 / 3 | Du hast den Schluss zurückgewiesen, beide Erklärungen mit Leistung und Lücke dargestellt, abgewogen und einen Einwand genannt. |\n\n**Feinschliff fürs nächste Mal (ohne Abzug):**\n\n- **D, Zeiträume:** Die Geldmengenzahlen für 2007 ff. reichen bis Dezember 2009, die Produktionszahlen nur bis Juni 2009. Das ist ein weiteres handfestes Argument gegen den Zeitungsschluss.\n- **D, dein Einwand:** Du hast mit dem spät sinkenden Kreditbestand argumentiert. In B hattest du selbst gezeigt, dass der Bestand noch wachsen kann, obwohl neue Kredite schon knapper sind. Das solltest du beim Einwand dazusagen, sonst wirkt er stärker, als er ist.\n- **C, Nordland:** Die gleiche Bewilligungsquote schließt strengere Kreditbedingungen nicht ganz aus, etwa höhere Zinsen, die manche vom Antrag abhalten.\n\n**Zum Vergleich mit der Musterlösung:** Sie gibt als *mögliches* Urteil ebenfalls der monetären Erklärung mehr Gewicht, vor allem wegen der Ausbreitung der Verluste ins Ausland. Gut begründet wären auch die güterwirtschaftliche Erklärung oder gleiches Gewicht gewesen. Als offen nennt sie außerdem, wie viel des Investitionsrückgangs überhaupt auf den Wohnungsbau entfiel.\n\nAls Nächstes käme **„Den Arbeitsmarkt in zwei Modellen erklären“**, mit der Frage, ob ein Mindestlohn Stellen kostet. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Arbeitsmarkt in zwei Modellen erklären\n\n**Die Frage dazu:** In einem Modellland arbeiten 1 Million Menschen in einfachen Berufen für 12 Euro je Stunde. Die Regierung plant einen Mindestlohn von 14 Euro, also eine Untergrenze für den Bruttostundenlohn. **Kostet das Stellen?**\n\nZwei Modelle können darauf verschieden antworten:\n\n- **Neoklassisches Modell:** Die Betriebe fragen Arbeit nach, die Menschen bieten sie an, und der Lohn ist der Preis. Ein Betrieb stellt ein, solange eine weitere Arbeitsstunde mindestens so viel einbringt, wie sie kostet.\n- **Nachfrageorientiertes Modell:** Betriebe stellen so viele Menschen ein, wie sie für die Güter brauchen, die sie verkaufen können.\n\nAm Ende sollst du beide Modelle erklären und vergleichen können, was ein Mindestlohn in ihnen mit Löhnen und Beschäftigung macht.\n\n**Dein erster Gedanke:** Was passiert mit der Beschäftigung in jedem der beiden Modelle, und warum? Eine Vermutung reicht.\n\nWenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es an einem Zahlenbeispiel durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Im neoklassischen Modell kostet der Mindestlohn Stellen, wenn 14 Euro über dem Gleichgewichtslohn liegen, weil Arbeit teurer wird und sich manche Stunden für die Betriebe nicht mehr lohnen. Im nachfrageorientierten Modell muss keine Stelle wegfallen und es könnten sogar welche entstehen, weil die Leute mit mehr Lohn mehr kaufen und die Betriebe dann mehr produzieren.",
+   "coach": [
+    "**Das ist eine gute Vermutung.** Du nennst für das neoklassische Modell die entscheidende Bedingung: Der Mindestlohn muss über dem Gleichgewichtslohn liegen. Auch der Gedanke mit der Kaufkraft passt zum zweiten Modell. Ob mehr Lohn dort schon reicht, um die Nachfrage zu erhöhen, kannst du jetzt an neuen Zahlen prüfen.\n\n## Mehr Lohn in den Gärtnereien\n\nIn einem Modellland suchen viele Gärtnereien Hilfskräfte. Einen Mindestlohn gibt es noch nicht. Die Zahlen sind erfunden. Zwischen den Zeilen ändern sich die Mengen gleichmäßig.\n\n| Lohn in Euro je Stunde | nachgefragte Stellen | Personen, die arbeiten wollen |\n|---|---|---|\n| 11 | 26 000 | 20 000 |\n| 13 | 22 000 | 22 000 |\n| 15 | 18 000 | 24 000 |\n\n**a)** Zwei Mindestlöhne sind im Gespräch: 12 Euro und 14 Euro. Bestimme für beide im neoklassischen Modell den Lohn, die Zahl der besetzten Stellen und die Zahl der Personen ohne Stelle. Begründe die Veränderungen.\n\n**b)** Gehe im nachfrageorientierten Modell vom selben Stundenlohn und derselben Zahl besetzter Stellen aus wie im neoklassischen Modell ohne Mindestlohn. Der Mindestlohn beträgt 14 Euro, und zunächst behalten alle ihre Stelle. Jede Hilfskraft arbeitet 1 500 Stunden im Jahr. Absatz, Preise und übrige Kosten bleiben zunächst gleich. Der ganze Gewinn fließt den Eigentümern zu. Hilfskräfte geben von jedem Euro 90 Cent aus, Eigentümer 40 Cent. Die Preise bleiben auch bei zusätzlichen Käufen fest. Für zusätzliche Produktion stehen Maschinen und Arbeitskräfte bereit. Zu jeder Stelle gehören Güter für 55 000 Euro im Jahr. Berechne die Wirkung auf die Zahl der Stellen in der ersten Runde. Erkläre, warum das Ergebnis anders ausfällt als in a).\n\n**c)** Jetzt rückwärts: Im Modell aus b) arbeiten nach der ersten Runde genau so viele Menschen wie vorher, weil die Gärtnereien weniger investieren. Erschließe, um welchen Betrag sie ihre Investitionen gekürzt haben.\n\n**d)** Zum Schluss echte Daten. Im April 1992 erhöhte der US-Bundesstaat New Jersey den Mindestlohn von 4,25 auf 5,05 US-Dollar. Im benachbarten Pennsylvania blieb er gleich. Zwei Forscher befragten vorher und nachher Schnellrestaurants. Pennsylvania diente als Vergleichsgruppe. Sie soll zeigen, wie sich die Beschäftigung ohne die Erhöhung entwickelt hätte. Das setzt voraus, dass sonst in beiden Gebieten Ähnliches geschah. Teilzeitkräfte sind in volle Stellen umgerechnet.\n\n| volle Stellen je Restaurant im Mittel | vorher | nachher |\n|---|---|---|\n| New Jersey | 20,44 | 21,03 |\n| Pennsylvania | 23,33 | 21,17 |\n\nBerechne beide Veränderungen und ihren Unterschied. Kai sagt: „Damit ist das nachfrageorientierte Modell bewiesen.“ Finde seinen Denkfehler.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hattest schon einen guten Ansatz, vor allem mit dem Gleichgewichtslohn als Bedingung.\n\n„Den Arbeitsmarkt in zwei Modellen erklären“ habe ich noch nicht als gemeistert gespeichert. Wenn du weitermachst, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Hast du bis dahin Teile der Gärtnerei-Aufgabe gelöst, schick sie einfach mit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Arbeitsmarkt in zwei Modellen erklären\n\n**Die Frage für heute:** In einem Modellland arbeiten 1 Million Menschen in einfachen Berufen für 12 Euro brutto je Stunde. Die Regierung plant einen Mindestlohn von 14 Euro. **Kostet das Stellen?**\n\nZwei Modelle geben darauf unter Umständen verschiedene Antworten:\n\n- **Neoklassisches Modell**\n- **Nachfrageorientiertes Modell**\n\nAm Ende kannst du erklären, wie beide Arbeitsangebot und Arbeitsnachfrage sehen, was der Mindestlohn jeweils mit Löhnen und Beschäftigung macht und unter welchen Annahmen das gilt.\n\n**Dein erster Gedanke:** Was würde ein Betrieb tun, wenn jede Arbeitsstunde plötzlich 2 Euro mehr kostet? Und fällt dir ein Grund ein, warum der höhere Lohn auch Stellen sichern oder schaffen könnte?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst das neoklassische Modell an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: Wenn jede Stunde 2 Euro mehr kostet, würde der Betrieb wohl weniger Stunden nachfragen, also Leute entlassen, weniger neu einstellen oder mehr Maschinen nutzen. Stellen sichern könnte der höhere Lohn aber, wenn die Beschäftigten das zusätzliche Geld ausgeben und die Betriebe dadurch mehr verkaufen und wieder mehr Arbeit brauchen.",
+   "coach": [
+    "Beide Gedanken treffen den Kern. Der erste ist die Logik des neoklassischen Modells, der zweite die des nachfrageorientierten.\n\nBeim zweiten fehlt noch ein Glied: Die 2 Euro, die die Beschäftigten mehr bekommen, muss jemand bezahlen. Darauf kommen wir gleich zurück.\n\n**Zuerst das neoklassische Modell.** Arbeit wird hier wie ein Gut auf einem Markt behandelt, und der Lohn ist ihr Preis.\n\n- **Arbeitsnachfrage (Betriebe):** Sie stellen ein, solange eine weitere Stunde mindestens so viel einbringt, wie sie kostet. Weil Räume und Maschinen gleich bleiben, bringt jede zusätzliche Kraft etwas weniger ein. Bei höherem Lohn lohnen sich also weniger Stellen.\n- **Arbeitsangebot (Menschen):** Bei höherem Lohn wollen mehr arbeiten, weil er öfter aufwiegt, was sie dafür aufgeben, etwa freie Zeit.\n\n| Lohn in Euro | nachgefragte Stellen | Personen, die arbeiten wollen |\n|---|---|---|\n| 10 | 1 200 000 | 800 000 |\n| 12 | 1 000 000 | 1 000 000 |\n| 14 | 800 000 | 1 200 000 |\n\n**Jetzt du:** Was passiert in diesem Modell mit Lohn, besetzten Stellen und Menschen ohne Stelle,\n\n1. wenn der Mindestlohn **14 Euro** beträgt,\n2. wenn er nur **11 Euro** beträgt?\n\nBegründe jeweils kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mindestlohn 14 Euro**\n\nEr liegt über dem Gleichgewichtslohn von 12 Euro (dort sind Nachfrage und Angebot beide 1 000 000). Weniger als 14 Euro darf nicht gezahlt werden, also gilt:\n\n- Lohn: 14 Euro\n- Besetzte Stellen: 800 000, weil die Betriebe nicht mehr nachfragen. Mehr Arbeitswillige schaffen keine Stelle.\n- Ohne Stelle, obwohl sie arbeiten wollen: 1 200 000 − 800 000 = **400 000**\n\nDavon haben 200 000 ihre bisherige Stelle verloren (1 000 000 − 800 000). Die anderen 200 000 wollen erst wegen des höheren Lohns arbeiten und finden nichts.\n\n**2. Mindestlohn 11 Euro**\n\nEr liegt unter dem Gleichgewichtslohn und verbietet damit nichts, was am Markt passiert. Die Betriebe dürfen ja mehr als 11 Euro zahlen.\n\n- Lohn: bleibt 12 Euro\n- Besetzte Stellen: 1 000 000\n- Ohne Stelle: niemand, der für 12 Euro arbeiten will\n\nKurz geprüft: Würden die Betriebe nur 11 Euro zahlen, wollten sie mehr Leute einstellen, als arbeiten wollen. Dann würden sie sich gegenseitig überbieten, bis der Lohn wieder bei 12 Euro ist.",
+   "coach": [
+    "Beides stimmt, samt Begründung. Du hast auch sauber getrennt, wer seine Stelle verliert und wer erst durch den höheren Lohn eine sucht.\n\n**Jetzt das nachfrageorientierte Modell.** Hier fragen die Betriebe vor allem: *Wie viele Güter können wir verkaufen?* Danach richtet sich, wie viele Menschen sie brauchen. Das Arbeitsangebot ist nur die Obergrenze. Ob ein Mindestlohn Stellen schafft, hängt deshalb davon ab, was er mit den gesamten Ausgaben macht.\n\nPrüf das an einem neuen Fall (Zahlen erfunden):\n\nIn einem Modellland arbeiten ohne Mindestlohn **22 000 Hilfskräfte** in Gärtnereien für **13 Euro** je Stunde. Nun kommt ein Mindestlohn von **14 Euro**, und zunächst behalten alle ihre Stelle.\n\n- Jede Hilfskraft arbeitet 1 500 Stunden im Jahr.\n- Absatz, Preise und übrige Kosten bleiben zunächst gleich. Der ganze Gewinn fließt den Eigentümern zu.\n- Hilfskräfte geben von jedem Euro 90 Cent aus, Eigentümer 40 Cent.\n- Die Preise bleiben auch bei zusätzlichen Käufen fest, und für zusätzliche Produktion stehen Maschinen und Arbeitskräfte bereit.\n- Zu jeder Stelle gehören Güter für 55 000 Euro im Jahr.\n\n**a)** Wie wirkt der Mindestlohn in der ersten Runde auf die Zahl der Stellen? Rechne und erkläre.\n\n**b)** Angenommen, nach der ersten Runde arbeiten doch genau so viele Menschen wie vorher, weil die Gärtnereien weniger investieren. Um welchen Betrag haben sie ihre Investitionen gekürzt?\n\n**c)** Warum kann dieses Modell zu einem anderen Ergebnis kommen als das neoklassische?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Erste Runde**\n\n- Zusätzliche Lohnsumme: 22 000 × 1 500 Stunden × 1 € = 33 Mio. € im Jahr. Weil Absatz, Preise und übrige Kosten gleich bleiben, sinkt der Gewinn der Eigentümer um denselben Betrag.\n- Hilfskräfte geben mehr aus: 0,9 × 33 Mio. = +29,7 Mio. €\n- Eigentümer geben weniger aus: 0,4 × 33 Mio. = −13,2 Mio. €\n- Zusammen: **+16,5 Mio. €** zusätzliche Nachfrage\n- Stellen: 16,5 Mio. / 55 000 = **300 zusätzliche Stellen**\n\nKontrolle: (0,9 − 0,4) × 33 Mio. = 16,5 Mio.\n\nDie Stellen entstehen, weil die Hilfskräfte von jedem umverteilten Euro mehr ausgeben als die Eigentümer. Sie müssen aber nicht in den Gärtnereien entstehen, sondern dort, wo das Geld ausgegeben wird.\n\n**b) Kürzung der Investitionen**\n\nDamit die Beschäftigung gleich bleibt, darf sich die gesamte Nachfrage nicht ändern. Die Investitionen müssen also um **16,5 Mio. €** gesunken sein (+29,7 − 13,2 − 16,5 = 0).\n\n**c) Warum ein anderes Ergebnis?**\n\nIm neoklassischen Modell ist der Lohn vor allem ein Kostenfaktor: Wird die Arbeit teurer als im Gleichgewicht, werden weniger Stellen nachgefragt. Im nachfrageorientierten Modell ist der Lohn auch Einkommen und damit Nachfrage nach Gütern. Wenn die Betriebe mehr verkaufen können, brauchen sie trotz höherer Löhne nicht weniger oder sogar mehr Leute.\n\nDas gilt aber nur unter den Annahmen: Die Preise bleiben fest, es gibt freie Maschinen und Arbeitskräfte, und die Investitionen brechen nicht ein. Wie b) zeigt, kann der Effekt sonst verschwinden.",
+   "coach": [
+    "**Das Lernziel ist geschafft und gespeichert.**\n\n- **Neoklassisch:** Du hast den verbindlichen vom unwirksamen Mindestlohn unterschieden und die 400 000 ohne Stelle richtig in verlorene Stellen und zusätzliche Arbeitswillige zerlegt.\n- **Nachfrageorientiert:** Die 300 Stellen und die 16,5 Mio. € stimmen. Du hast auch erkannt, dass die Stellen nicht unbedingt in den Gärtnereien entstehen.\n- **Vergleich:** Lohn als Kostenfaktor gegenüber Lohn als Einkommen und Nachfrage ist der entscheidende Unterschied, und du hast die Bedingungen dazu genannt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Mehr Lohn in Hotels und Gaststätten“** (12 Punkte). Sie funktioniert wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, die Rückmeldung kommt danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zu den beiden Modellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mehr Lohn in Hotels und Gaststätten\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile A–D allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nIm Gastgewerbe von Modellland, also in Hotels und Gaststätten, gilt bisher ein Mindestlohn von 12 Euro je Stunde. Er soll auf 15 Euro steigen.\n\n### Material 1: Arbeitsmarkt für Hilfskräfte im Gastgewerbe\n\nViele Betriebe suchen Hilfskräfte, und viele Menschen bieten diese Arbeit an. Zwischen den Zeilen ändern sich die Mengen gleichmäßig.\n\n| Lohn in Euro je Stunde | nachgefragte Stellen | Personen, die arbeiten wollen |\n|---|---|---|\n| 11 | 68 000 | 58 000 |\n| 13 | 60 000 | 60 000 |\n| 15 | 52 000 | 62 000 |\n\nEine Zeitung rechnet damit im neoklassischen Modell: „Bisher gilt ein Mindestlohn von 12 Euro. Bei diesem Lohn fragen die Betriebe 64 000 Stellen nach, bei 15 Euro nur noch 52 000. Also fallen 12 000 Stellen weg.“\n\n### Material 2: Annahmen für das nachfrageorientierte Modell\n\n- Der gezahlte Stundenlohn steigt von 13 auf 15 Euro. Zunächst behalten alle ihre Stelle. Ihre Löhne steigen zusammen um 180 Millionen Euro im Jahr.\n- Die Betriebe erhöhen ihre Preise. Die Gäste kommen so oft wie bisher und zahlen für dieselben Leistungen zusammen 180 Millionen Euro mehr. Die Gewinne bleiben gleich. Außerhalb des Gastgewerbes sind die Preise fest.\n- Die Beschäftigten geben von jedem zusätzlichen Euro Lohn 90 Cent für Güter außerhalb des Gastgewerbes aus.\n- Für jeden Euro, den die Gäste im Gastgewerbe mehr zahlen, kaufen sie für 70 Cent weniger Güter außerhalb des Gastgewerbes. Den Rest finanzieren sie durch geringeres Sparen.\n- Die Investitionen ändern sich nicht. Maschinen sind frei, und genug Menschen suchen Arbeit.\n- Außerhalb des Gastgewerbes entsteht oder verschwindet eine Stelle, wenn die Nachfrage dort bei festen Preisen um 45 000 Euro im Jahr steigt oder sinkt. Es zählt nur die erste Runde.\n\nEin Verband der Beschäftigten rechnet so: „Die Beschäftigten kaufen für 0,9 · 180 = 162 Millionen Euro mehr. Die Gewinne bleiben gleich, also fehlt niemandem Geld. Es entstehen 162 000 000 / 45 000 = 3 600 Stellen.“\n\n### Material 3: Studie aus dem Nachbarland\n\nIm Nachbarland hat nur die Region Nord ihren Mindestlohn erhöht. In der Region Süd blieb er gleich. Sonst entwickelten sich beide Regionen ähnlich. Die Studie hat Stellen im Gastgewerbe gezählt und Teilzeitkräfte in volle Stellen umgerechnet. Die Löhne vor der Erhöhung und die Einkäufe der Menschen hat sie nicht untersucht.\n\n| volle Stellen je Betrieb im Mittel | vorher | nachher |\n|---|---|---|\n| Region Nord | 12,0 | 11,6 |\n| Region Süd | 12,5 | 12,1 |\n\nEin Verband der Betriebe sagt: „In Nord gibt es nach der Erhöhung weniger Stellen je Betrieb als vorher. Also stimmt das neoklassische Modell, und jeder höhere Mindestlohn kostet Stellen.“\n\n---\n\n### Aufgaben\n\n**A.** Prüfe die Zeitungsrechnung im neoklassischen Modell mit Material 1. Erkläre, warum selbst bei einem gezahlten Stundenlohn von 12 Euro keine 64 000 Stellen besetzt wären. Bestimme dann den tatsächlichen Ausgangslohn, die Zahl der besetzten Stellen vor der Erhöhung und den Stellenverlust. Erkläre aus dem Verhalten beider Marktseiten, warum nach der Erhöhung mehr Personen ohne Stelle sind, als Stellen wegfallen. Gib auch an, wie viele Personen ohne Stelle sind.\n\n**B.** Prüfe die Rechnung des Verbands der Beschäftigten mit Material 2. Erkläre, wie die Ausgaben der Beschäftigten und der Gäste den Personalbedarf beeinflussen und welche Rolle das Arbeitsangebot spielt. Berechne die Stellenänderung und gib an, wo sie eintritt. Vergleiche mit A, was sich beim gezahlten Stundenlohn und bei den Stellen im Gastgewerbe ändert.\n\n**C.** Eine Forscherin benutzt ebenfalls das nachfrageorientierte Modell aus Material 2. Sie ändert genau eine Annahme über die Ausgaben außerhalb des Gastgewerbes. Nun gibt es nach der Erhöhung 400 Stellen weniger als vorher. Rechne von diesen Stellen auf die Änderung der Nachfrage zurück. Erschließe damit eine Annahme, die sie geändert haben kann, und berechne den Wert, den sie dafür eingesetzt hat. Erkläre, warum dadurch Stellen wegfallen. Erkläre außerdem, worin sich dieser Grund vom Grund für den Stellenverlust im neoklassischen Modell unterscheidet.\n\n**D.** Beurteile die Behauptung des Verbands der Betriebe mit Material 3. Berechne dazu die Veränderung in beiden Regionen und erkläre, was der Vergleich über die Wirkung der Erhöhung zeigt. Nenne dann für jedes der beiden Modelle eine Bedingung, unter der es zu diesem Vergleich passt, und begründe sie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zeitungsrechnung (neoklassisches Modell)**\n\n*Bei 12 €:* Die Werte liegen in der Mitte zwischen 11 € und 13 €. Nachgefragt werden 64 000 Stellen, arbeiten wollen aber nur 59 000 Personen. Besetzt werden könnten also höchstens 59 000 Stellen.\n\n*Tatsächlicher Ausgangslohn:* Bei 12 € fehlen 5 000 Arbeitskräfte. Die Betriebe überbieten sich deshalb, und der Lohn steigt bis **13 €**, wo Nachfrage und Angebot beide **60 000** sind. Der Mindestlohn von 12 € wirkt also gar nicht, weil er unter dem Gleichgewichtslohn liegt.\n\n*Stellenverlust bei 15 €:* 60 000 − 52 000 = **8 000 Stellen** (nicht 12 000). Die Zeitung geht von Stellen aus, die nie besetzt waren.\n\n*Ohne Stelle:* 62 000 − 52 000 = **10 000 Personen**. Das sind mehr als die 8 000 weggefallenen Stellen, weil zwei Dinge zusammenkommen:\n- Die Betriebe fragen beim höheren Lohn 8 000 Stellen weniger nach.\n- 2 000 Personen mehr wollen bei 15 € arbeiten (62 000 − 60 000).\n\n**B. Rechnung des Verbands der Beschäftigten**\n\nDer Verband vergisst die Gäste. Die Gewinne bleiben zwar gleich, aber die Gäste bezahlen die höheren Löhne über die Preise.\n- Beschäftigte: 0,9 · 180 Mio. = +162 Mio. € Nachfrage außerhalb\n- Gäste: 0,7 · 180 Mio. = −126 Mio. € Nachfrage außerhalb\n- Zusammen: +36 Mio. €\n- Stellen: 36 000 000 / 45 000 = **+800 Stellen** (nicht 3 600), und zwar **außerhalb des Gastgewerbes**\n\nDie Ausgaben bestimmen, wie viel verkauft wird und damit, wie viel Personal gebraucht wird. Im Gastgewerbe kommen die Gäste so oft wie bisher, also bleibt der Personalbedarf dort gleich. Das Arbeitsangebot schafft keine Stellen, es ist nur die Obergrenze. Da genug Menschen Arbeit suchen, können die 800 Stellen besetzt werden.\n\n*Vergleich mit A:* Der gezahlte Lohn steigt in beiden Modellen von 13 € auf 15 €. Neoklassisch fallen im Gastgewerbe 8 000 Stellen weg (60 000 → 52 000). Nachfrageorientiert bleibt die Zahl der Stellen dort unverändert.\n\n**C. Die Forscherin**\n\nNachfrageänderung: −400 · 45 000 € = **−18 Mio. €**\n\nIch nehme an, sie hat die Reaktion der Gäste geändert. Die Beschäftigten geben weiter 162 Mio. € mehr aus:\n162 − x · 180 = −18, also x · 180 = 180 und damit **x = 1,00**.\n\nDie Gäste kaufen also für jeden zusätzlich im Gastgewerbe gezahlten Euro außerhalb für 1 € weniger. Sie sparen nicht weniger, sondern gleichen alles durch Verzicht aus.\nKontrolle: 162 − 180 = −18 Mio., und −18 Mio. / 45 000 = −400.\n\nDie Stellen fallen weg, weil die Gäste ihre Ausgaben stärker kürzen (180 Mio.), als die Beschäftigten sie erhöhen (162 Mio.). Außerhalb wird weniger verkauft, also braucht man dort weniger Personal.\n\n*Unterschied zum neoklassischen Modell:* Dort fallen Stellen im Gastgewerbe weg, weil die Arbeit für die Betriebe zu teuer ist und sich manche Stelle nicht mehr lohnt. Hier fallen sie außerhalb weg, wo sich die Löhne in diesem Modell nicht ändern, weil die Nachfrage nach Gütern fehlt.\n\n**D. Behauptung des Verbands der Betriebe**\n\n- Nord: 11,6 − 12,0 = −0,4 Stellen (etwa −3,3 %)\n- Süd: 12,1 − 12,5 = −0,4 Stellen (etwa −3,2 %)\n\nDie Behauptung ist nicht haltbar. Süd hat ohne Erhöhung denselben Rückgang. Der Rückgang in Nord wäre also wohl auch ohne höheren Mindestlohn gekommen. Verglichen mit Süd ist praktisch keine Wirkung auf die Stellen je Betrieb zu erkennen.\n\nDas beweist aber nicht, dass ein höherer Mindestlohn nie Stellen kostet. Die Studie betrachtet nur diesen Fall und nur das Gastgewerbe. Sie zählt außerdem Stellen je Betrieb: Falls in Nord Betriebe geschlossen haben, sieht man das darin nicht unbedingt.\n\n*Bedingungen, unter denen die Modelle passen:*\n- **Neoklassisch:** Der neue Mindestlohn liegt nicht über dem Lohn, der in Nord ohnehin gezahlt wurde (Gleichgewichtslohn). Dann ist er nicht verbindlich und ändert weder Lohn noch Stellen. Die Löhne vorher hat die Studie nicht untersucht, also ist das möglich.\n- **Nachfrageorientiert:** Die Betriebe im Gastgewerbe verkaufen nach der Erhöhung so viel wie vorher, zum Beispiel weil die Gäste trotz höherer Preise gleich oft kommen. Dann brauchen sie gleich viel Personal. Was außerhalb passiert, erfasst die Studie nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Mehr Lohn in Hotels und Gaststätten“ geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast nachgefragte und besetzte Stellen getrennt, 13 € und 60 000 als Ausgangspunkt bestimmt und die 10 000 ohne Stelle aus beiden Marktseiten erklärt. |\n| **B** | 3 / 3 | Du hast die Gäste einbezogen, 800 Stellen außerhalb des Gastgewerbes berechnet und die Rolle des Arbeitsangebots richtig eingeordnet. |\n| **C** | 3 / 3 | Du hast sauber zurückgerechnet (−18 Mio. €, 1 € Verzicht je Euro Aufpreis), geprüft und beide Gründe für Stellenverluste unterschieden. |\n| **D** | 3 / 3 | Du hast mit Süd verglichen, für beide Modelle eine passende Bedingung genannt und die Grenzen der Studie erkannt. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A:** Du könntest noch die Gründe hinter dem Verhalten nennen: Manche Arbeitsstunde bringt weniger als 15 € ein, und für mehr Menschen wiegt der höhere Lohn die aufgegebene freie Zeit auf.\n- **C:** Auch andere Änderungen führen zu −400 Stellen, etwa 54 Mio. € weniger Investitionen oder eine Ausgabequote der Beschäftigten von 60 statt 90 Cent. Verlangt war nur eine.\n- **D:** Deine Anmerkung, dass „Stellen je Betrieb“ Betriebsschließungen verdecken kann, geht über die Musterlösung hinaus.\n\nAls Nächstes käme **„Nutzen und Grenzen volkswirtschaftlicher Modelle an Maßnahmen erklären“**. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d13c786-fb9e-5bf7-9942-24b3b1e655dd",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2419b68-8e21-5cee-8afc-34e3b07d2a87",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 18.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "141dec0f-abb9-575f-bf2e-ad426fd9cab4",
+ "label": "why-prices-rise-or-fall",
+ "title": "Warum Preise steigen oder fallen",
+ "taskId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+ "contentSha256": "sha256:0cbef00fe63b6f269289d29b2889fb67893cea3a48f6e1b3fd980910dee5c6b1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 96,
+   "firstGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+   "chosenBy": "backend",
+   "startedInTurn": 95
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+     "completed": true,
+     "turn": 99,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+     "completed": true,
+     "turn": 104,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 19,
+   "stoppedAtGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3842c416f7cbc208d1d20e47ec00f4e3113cfc6609cc1983e199e290d8d5bd9",
+    "rubricRevision": "sha256:a104639c22d84e54aae6e4cb8cb85b41ecad0ace47d3ddd2a13fccb30b6d8646",
+    "fingerprint": "sha256:0458253ee9f64b4d311dd386a9f4f15ae3bb5170ad4612fd5798348a3f9eba37",
+    "passedAt": "2026-12-28T22:20:23.893402Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 105,
+   "taskCoverage": 1,
+   "handedInTurn": 106,
+   "evaluatedInTurn": 106,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 106,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 106,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3842c416f7cbc208d1d20e47ec00f4e3113cfc6609cc1983e199e290d8d5bd9",
+    "rubricRevision": "sha256:a104639c22d84e54aae6e4cb8cb85b41ecad0ace47d3ddd2a13fccb30b6d8646",
+    "fingerprint": "sha256:0458253ee9f64b4d311dd386a9f4f15ae3bb5170ad4612fd5798348a3f9eba37",
+    "passedAt": "2026-12-28T22:20:23.893402Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "toTitle": "Mandat und Unabhängigkeit der Europäischen Zentralbank erklären",
+   "to": {
+    "block": "an-independent-central-bank",
+    "unitId": "6f5ab6d9-9981-523a-a556-e71ca94440bb"
+   },
+   "turn": 106,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 95,
+   "goalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 104,
+   "goalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:18:10.169Z",
+   "endedAt": "2026-12-28T22:19:00.633Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:19:01.281Z",
+   "endedAt": "2026-12-28T22:20:29.386Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8ebbbe19-43dd-53ff-a6d0-9d94a5973616": "Ursachen von Inflation und Deflation erklären",
+  "25278ecf-2e77-556e-9fe6-8f0b954cc680": "Inflation und Deflation an historischen Fällen analysieren",
+  "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6": "Teures Öl und fallende Preise",
+  "9f190f81-e103-5afd-8ab3-d29c73f51a13": "Mandat und Unabhängigkeit der Europäischen Zentralbank erklären",
+  "73aeb26d-72f9-558c-a825-814c43d6fbe9": "Preisbericht aus einem Modellland",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.5061,
+  "learnerUsd": 0.1142,
+  "totalUsd": 0.6203
+ },
+ "startedAt": "2026-12-28T22:18:10.169Z",
+ "finishedAt": "2026-12-28T22:20:29.386Z",
+ "transcript": [
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Preisindex und Inflationsrate**\n\nPreise im Vergleich zum Basisjahr (= 100):\n\n| Gut | Vorjahr | dieses Jahr |\n|---|---|---|\n| Reis | 2,40 / 2,00 → 120 | 3,00 / 2,00 → 150 |\n| Strom | 4,50 / 2,50 → 180 | 4,05 / 2,50 → 162 |\n| Haarschnitt | 25,00 / 25,00 → 100 | 25,50 / 25,00 → 102 |\n\n- Index Vorjahr: 0,2 · 120 + 0,2 · 180 + 0,6 · 100 = 24 + 36 + 60 = **120**\n- Index dieses Jahr: 0,2 · 150 + 0,2 · 162 + 0,6 · 102 = 30 + 32,4 + 61,2 = **123,6**\n- Inflationsrate: (123,6 − 120) / 120 = 3,6 / 120 = **3 %**\n\nDer Index 123,6 heißt: Der Warenkorb, der im Basisjahr 100 € gekostet hat, kostet jetzt 123,60 €. Die Preise sind also im gewichteten Durchschnitt um 23,6 % gestiegen.\n\n**Teil B: Der Blogger**\n\n- Reis: 3,00 / 2,40 = 1,25, also +25 % ✓\n- Strom: 4,05 / 4,50 = 0,90, also −10 % ✓\n- Haarschnitt: 25,50 / 25,00 = 1,02, also +2 % ✓\n\nSeine Preisänderungen stimmen. Er gibt aber jeder Gruppe das gleiche Gewicht von einem Drittel. Das Statistikamt gewichtet nach den Ausgabenanteilen im Basisjahr mit 20 %, 20 % und 60 %. Laut Teil A beträgt die Rate 3 %, seine 5,7 % sind also **zu hoch**. Vor allem der Reis zählt bei ihm zu stark und das Übrige zu schwach.\n\nNebenbei: Die Basisgewichte darf man nicht direkt auf die Änderungen zum Vorjahr anwenden. Im Vorjahreskorb sind die Anteile 24/120 = 20 %, 36/120 = 30 % und 60/120 = 50 %. Damit ergibt sich 0,2 · 25 + 0,3 · (−10) + 0,5 · 2 = 3 %, was zu A passt.\n\n**Teil C: Herr Brandt**\n\nEr gibt mehr für **Energie** aus.\n\nBegründung: Sein Anteil für Nahrung ist mit 20 % genauso groß wie im Durchschnitt. Er kann sich also nur bei der Aufteilung der restlichen 80 % auf Energie und Übriges unterscheiden. Im Vorjahr liegt sein Index mit 134,4 über dem Durchschnitt von 120. Energie stand da bei 180, das Übrige nur bei 100. Ein höherer Index ist also nur möglich, wenn er mehr als 20 % für Energie und dafür weniger als 60 % für Übriges ausgibt.\n\nSeine Nullrate bezieht sich auf das **Vorjahr** (von 134,4 auf 134,4), nicht auf das Basisjahr. Gegenüber dem Basisjahr kostet sein Einkauf **34,4 % mehr**: Was damals 100 € kostete, kostet ihn jetzt 134,40 €.\n\n**Teil D: Frau Castell**\n\n- Vorjahr: 0,4 · 120 + 0,15 · 180 + 0,45 · 100 = 48 + 27 + 45 = 120\n- Dieses Jahr: 0,4 · 150 + 0,15 · 162 + 0,45 · 102 = 60 + 24,3 + 45,9 = 130,2\n- Anstieg: 10,2 / 120 = **8,5 %**\n\n*Geschäftsführerin:* Ihre Aussage ist **falsch**, weil sie von „allen“ spricht. Die 3 % gelten für den durchschnittlichen Warenkorb. Frau Castells Korb wird um 8,5 % teurer, ihr Lohn steigt nur um 3 %. 1,03 / 1,085 ≈ 0,949, sie kann sich also rund 5 % weniger von ihrem bisherigen Warenkorb leisten. Für andere kann es anders aussehen: Herr Brandt könnte sich mit 3 % mehr Lohn sogar mehr leisten, wenn er dort arbeiten würde.\n\n*Frau Castell:* Dass es bei ihr nicht reicht, **stimmt**. Ihr Schluss, das Statistikamt habe falsch gerechnet, ist aber **falsch**. Das Amt misst die Teuerung für den Durchschnittshaushalt. Sie gibt viel mehr für Nahrung aus (40 % statt 20 %), und gerade Reis ist stark teurer geworden (+25 %). Ihre persönliche Rate weicht deshalb ab, obwohl beide Rechnungen richtig sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung **„Preisbericht aus einem Modellland“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Indizes (120 und 123,6) und die Rate von 3 % stimmen, ebenso die Deutung gegenüber dem Basisjahr. |\n| **B** | 3 / 3 | Du hast die drei Änderungen nachgerechnet, die Gleichgewichtung des Bloggers den Ausgabenanteilen gegenübergestellt und gezeigt, dass 5,7 % zu hoch sind. |\n| **C** | 3 / 3 | Du hast den höheren Energieanteil schlüssig aus dem Vorjahr hergeleitet, die Nullrate richtig eingeordnet und den Abstand von 34,4 % zum Basisjahr genannt. |\n| **D** | 3 / 3 | Der Anstieg von 8,5 % stimmt, und beide Aussagen hast du mit Begründung richtig beurteilt. |\n\n**Vergleich mit der Musterlösung**\n\n- **Teil C:** Die Lösung argumentiert vor allem mit diesem Jahr: Nahrung und Übriges wurden teurer, trotzdem blieb Brandts Index gleich. Ausgleichen kann das nur die billigere Energie, und dafür braucht er einen größeren Energieanteil. Dein Weg über das Vorjahr ist dort ausdrücklich als zweiter Weg genannt.\n- **Teil D:** Ergänzen könntest du, dass Frau Castell auch weniger für Energie ausgibt (15 % statt 20 %). Die Verbilligung beim Strom entlastet sie deshalb weniger. Dafür gibt es keinen Abzug.\n- **Teil B:** Dein Zusatz zu den Anteilen im Vorjahreskorb ist richtig und geht über das Verlangte hinaus.\n\nAls nächstes Thema steht **„Ursachen von Inflation und Deflation erklären“** an.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen von Inflation und Deflation erklären\n\nDabei geht es darum, warum Preise auf breiter Front steigen oder fallen und wie aus einem ersten Anstoß eine anhaltende Entwicklung werden kann.\n\n**Ein Fall zum Einstieg:** In einem Modellland wird Energie plötzlich doppelt so teuer. Frau Okafor führt dort eine Bäckerei. Ein Brot kostet bei ihr 5,00 Euro, davon sind bisher 0,50 Euro Energiekosten. Ein Jahr später ist nicht nur Brot teurer, sondern fast alles.\n\n**Wie kommt das, was meinst du?** Beschreib deine Vermutung in eigenen Worten, sie muss noch nicht vollständig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f190f81-e103-5afd-8ab3-d29c73f51a13"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, wenn Energie doppelt so teuer wird, steigen bei fast allen Betrieben die Kosten (bei Frau Okafor beim Brot von 0,50 auf 1,00 Euro), und sie geben das über höhere Preise weiter. Dann wollen die Leute wahrscheinlich mehr Lohn, was die Preise nochmal nach oben treibt, aber wie das genau zusammenhängt, weiß ich noch nicht so richtig.",
+   "coach": [
+    "Deine Grundidee stimmt: Energie wird teurer, die Kosten je Brot steigen, und die Betriebe geben das über die Preise weiter. Das nennt man **Kostendruck**. Weil Energie fast überall gebraucht wird, steigt nicht nur der Brotpreis, sondern das allgemeine Preisniveau.\n\n**Zu den Löhnen, dem Teil, der dir noch unklar ist:**\n\n1. Die Preise steigen, also können die Beschäftigten mit demselben Lohn weniger kaufen.\n2. Deshalb fordern sie mehr Lohn.\n3. Setzen sie das durch, ist das für Frau Okafor ein **neuer Kostenanstieg**: Jetzt kostet nicht nur die Energie mehr, sondern auch die Arbeit je Brot (sofern die Beschäftigten nicht entsprechend mehr schaffen).\n4. Gibt sie das wieder weiter, steigen die Preise erneut, und die Kaufkraft sinkt wieder.\n\nSo kann aus einem einmaligen Anstoß ein Kreislauf werden. Man spricht von **Zweitrundeneffekten**, hier von der Lohn-Preis-Spirale. Das passiert nicht automatisch: Es hängt davon ab, ob höhere Löhne durchgesetzt und weitergegeben werden.\n\n**Jetzt du:** Der Preisindex steht vor dem Energieschock bei 100 und ein Jahr danach bei 106. Die Energie bleibt teuer, wird aber nicht noch teurer.\n\n- **Land A:** Sonst ändert sich nichts, Löhne und Erwartungen bleiben gleich.\n- **Land B:** Alle rechnen damit, dass die Preise weiter steigen. Von Lohnerhöhungen ist noch keine Rede.\n\nWie entwickelt sich die Inflation im zweiten Jahr jeweils, und warum? Erkläre für Land B auch, was Betriebe und Haushalte tun könnten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Jahr 1:** (106 − 100) / 100 = 6 % Inflation.\n\n**Land A:** Ich denke, die Inflation geht im zweiten Jahr auf etwa 0 % zurück. Die Energie ist zwar immer noch teuer, wird aber nicht *noch* teurer, und Löhne und Erwartungen bleiben gleich. Der Index bleibt also ungefähr bei 106: (106 − 106) / 106 = 0 %. Die Preise sinken aber nicht wieder, sie bleiben nur auf dem höheren Niveau. Dabei nehme ich an, dass alle Betriebe die höheren Kosten schon im ersten Jahr weitergegeben haben.\n\n**Land B:** Hier steigen die Preise wahrscheinlich weiter, die Inflation bleibt also über 0 %, wie hoch, kann man aus den Angaben nicht berechnen.\n- Betriebe könnten ihre Preise schon vorsorglich erhöhen, weil sie damit rechnen, dass Einkauf und später auch Löhne teurer werden.\n- Haushalte könnten größere Käufe vorziehen, z. B. eine Waschmaschine jetzt kaufen statt nächstes Jahr. Dann steigt die Nachfrage, und wenn die Betriebe nicht so schnell mehr herstellen können, können sie noch mehr verlangen.\n\nDie Erwartung sorgt dann selbst mit dafür, dass sie eintritt, auch ohne dass schon Löhne erhöht wurden. Das passiert aber nur, wenn die Leute wirklich so handeln und genug Geld zum Vorziehen haben.",
+   "coach": [
+    "Das ist sehr gut gelöst. Du hast ein **hohes** Preisniveau sauber von einem **steigenden** getrennt: In Land A bleibt alles teuer, die Inflation ist aber bei etwa 0 %. Für Land B hast du schlüssig erklärt, wie sich Erwartungen selbst erfüllen können, und auch die Bedingungen dafür genannt.\n\nJetzt fehlen noch andere Ursachen und die Gegenrichtung. Hier sind drei neue Modellländer:\n\n- **Land C:** Die Fabriken und Handwerksbetriebe sind fast vollständig ausgelastet. Nun bestellt der Staat sehr viele neue Schulen und Brücken, und gleichzeitig kaufen die Haushalte deutlich mehr ein.\n- **Land D:** Die wichtigsten Kunden im Ausland bestellen plötzlich viel weniger. Die Betriebe bleiben auf ihren Waren sitzen.\n- **Land E:** Neue Maschinen machen die Herstellung in vielen Branchen deutlich billiger. Die Einkommen bleiben stabil.\n\n**a)** Was passiert jeweils mit dem Preisniveau, und was ist die Ursache?\n\n**b)** Erkläre für Land D Schritt für Schritt, wie aus dem ersten Anstoß ein **anhaltender** Rückgang werden kann.\n\n**c)** Ist in Land E dieselbe Entwicklung zu befürchten wie in Land D? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Land C:** Das Preisniveau steigt. Staat und Haushalte fragen gleichzeitig mehr nach, aber die Betriebe sind fast voll ausgelastet und können kaum mehr herstellen. Die Ursache ist also die höhere Nachfrage (Nachfrageinflation, glaube ich).\n- **Land D:** Das Preisniveau sinkt eher, weil die Nachfrage aus dem Ausland wegbricht und die Betriebe ihre Waren loswerden müssen. Das geht aber nur auf breiter Front, wenn viele Branchen betroffen sind.\n- **Land E:** Das Preisniveau sinkt auch eher, aber wegen der Angebotsseite: Die Kosten je Stück gehen runter, und die Betriebe können billiger anbieten, vor allem wenn es Konkurrenz gibt.\n\n**b)** Land D:\n1. Die Bestellungen aus dem Ausland fallen weg und die Lager werden voll.\n2. Die Betriebe senken die Preise und produzieren weniger.\n3. Deshalb gibt es Kurzarbeit oder Entlassungen, vielleicht auch niedrigere Löhne.\n4. Die Haushalte haben weniger Einkommen oder Angst um ihren Job und kaufen weniger.\n5. Wenn sie außerdem erwarten, dass alles noch billiger wird, verschieben sie Käufe. Auch die Betriebe investieren dann weniger.\n6. Die Nachfrage sinkt also noch mehr und die Preise fallen weiter. Dann geht es wieder bei Schritt 2 los.\n\nDas wäre eine Deflationsspirale. Sie passiert aber nicht automatisch, der Staat könnte zum Beispiel gegensteuern.\n\n**c)** Nein, eher nicht. In Land E fallen die Preise, weil die Herstellung billiger ist, und nicht, weil keiner kauft. Die Einkommen bleiben stabil, also können sich die Leute sogar mehr leisten, und die Betriebe verdienen trotz niedrigerer Preise nicht unbedingt weniger. Es gibt also keinen Grund für Entlassungen. Anders wäre es vielleicht, wenn durch die neuen Maschinen viele ihren Job verlieren würden, aber dann blieben die Einkommen ja nicht stabil.",
+   "coach": [
+    "Richtig gelöst, alle drei Fälle. **Nach meiner Einschätzung beherrschst du „Ursachen von Inflation und Deflation erklären“, und das ist jetzt gespeichert.**\n\n- Du hast Kostendruck, Nachfrage als Preistreiber, Nachfrageeinbruch und sinkende Herstellungskosten sicher unterschieden.\n- Deine Kette für Land D schließt sich zu einem Kreislauf, und du hast gesagt, dass er nicht automatisch entsteht.\n- In Land E hast du richtig begründet, warum sinkende Preise bei stabilen Einkommen nicht von selbst in eine Abwärtsspirale führen.\n\nZwei Feinheiten zu den Begriffen: Für Land C sagt man auch **Nachfragesog**. Und von Deflation spricht man erst, wenn das allgemeine Preisniveau **anhaltend** sinkt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Inflation und Deflation an historischen Fällen analysieren“.\n\n**Ist es okay, wenn wir so weitermachen, oder möchtest du erst noch Fragen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls die aktuelle Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zum Einstieg ist **1 Lernkarte** aus dieser Einheit (Halbjahr Q2) fällig. Übe sie in der Kartenansicht und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f190f81-e103-5afd-8ab3-d29c73f51a13"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Inflation und Deflation an historischen Fällen analysieren\n\nDie Grundlagen dafür hast du schon: die Inflationsrate bestimmen und Ursachen erklären. Jetzt wendest du beides auf echte Fälle an, und wir starten in Deutschland.\n\nDie Inflationsrate lag **2022 bei 6,9 %** und **2023 bei 5,9 %**. Aylin wundert sich:\n\n> „Die Inflation ist doch gesunken. Warum wird mein Einkauf dann nicht billiger?“\n\n**Was würdest du ihr antworten?** Setze dafür das Preisniveau von 2021 auf 100, berechne den Stand für 2022 und 2023 und erkläre mit deinen Zahlen, was gesunken ist und was nicht.\n\nEin erster Versuch reicht völlig. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f190f81-e103-5afd-8ab3-d29c73f51a13"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Aylin sagen: Gesunken ist nur die Inflationsrate, also das Tempo, mit dem die Preise steigen, nicht das Preisniveau selbst.\n\nRechnung:\n- 2021: 100\n- 2022: 100 · 1,069 = 106,9\n- 2023: 106,9 · 1,059 ≈ 113,21\n\nProbe: 113,21 / 106,9 ≈ 1,059, das passt.\n\n2022 sind die Preise um 6,9 Punkte gestiegen, 2023 noch einmal um etwa 6,3 Punkte. Das Preisniveau ist also weiter gestiegen, nur prozentual etwas langsamer. Insgesamt ist der Einkauf 2023 im Schnitt rund 13,2 % teurer als 2021. Billiger würde er erst bei einer negativen Inflationsrate, also bei Deflation. Das gilt aber für den Durchschnitt des Warenkorbs, einzelne Produkte können trotzdem billiger geworden sein.",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du trennst das Tempo (die Rate) vom Stand (dem Preisniveau), rechnest vom Vorjahreswert weiter und beachtest, dass sich einzelne Produkte anders entwickeln können als der Durchschnitt.\n\nJetzt kommt der zweite Fall: **die USA in der Weltwirtschaftskrise.**\n\n| Jahr | Preisindex (1982 bis 1984 = 100) | Industrieproduktion (2022 = 100) |\n|---|---|---|\n| 1929 | 17,1 | 7,51 |\n| 1930 | 16,7 | 6,24 |\n| 1931 | 15,2 | 5,17 |\n| 1932 | 13,7 | 4,05 |\n\n1. Berechne die Inflationsraten für 1930, 1931 und 1932.\n2. Liegt hier Deflation vor? Begründe.\n3. Welche Ursache ist wahrscheinlich: ein Einbruch der Nachfrage oder eine Veränderung bei den Kosten? Begründe mit Preisen **und** Produktion."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Inflationsraten** (Rate = (neu − alt) / alt)\n- 1930: (16,7 − 17,1) / 17,1 ≈ **−2,3 %**\n- 1931: (15,2 − 16,7) / 16,7 ≈ **−9,0 %**\n- 1932: (13,7 − 15,2) / 15,2 ≈ **−9,9 %**\n\n**2. Deflation?** Ja. Die Raten sind drei Jahre hintereinander negativ, also sinkt das Preisniveau selbst und nicht nur das Tempo wie bei Aylin. Insgesamt sind es von 1929 bis 1932: 13,7 / 17,1 − 1 ≈ −19,9 %.\n\n**3. Ursache:** Wahrscheinlich ein Einbruch der Nachfrage. Die Industrieproduktion ist gleichzeitig stark gefallen:\n- 1930: 6,24 / 7,51 − 1 ≈ −16,9 %\n- 1931: 5,17 / 6,24 − 1 ≈ −17,1 %\n- 1932: 4,05 / 5,17 − 1 ≈ −21,7 %\n- insgesamt: 4,05 / 7,51 − 1 ≈ −46,1 %\n\nWenn die Nachfrage wegbricht, verkaufen die Unternehmen weniger, produzieren weniger und senken die Preise. Preise und Menge gehen also in dieselbe Richtung. Wären dagegen die Kosten gesunken, könnten die Unternehmen billiger anbieten: Die Preise würden fallen, aber die Produktion würde eher steigen. Das passt nicht zu den Zahlen.\n\nAllein aus der Tabelle sehe ich aber nicht, *warum* die Nachfrage eingebrochen ist.",
+   "coach": [
+    "Deine Analyse stimmt in allen drei Punkten. Du hast die Raten richtig berechnet und die Deflation mit dem anhaltend sinkenden Preisniveau begründet. Für die Ursache hast du Preise und Produktion zusammen gelesen und die Gegenerklärung über sinkende Kosten geprüft. Auch deine Einschränkung ist richtig: Die Tabelle zeigt nicht, warum die Nachfrage eingebrochen ist. Ein wichtiger Grund war, dass viele Banken zusammenbrachen und Kredite knapp wurden.\n\n**Das Lernziel „Inflation und Deflation an historischen Fällen analysieren“ ist damit geschafft und gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Teures Öl und fallende Preise“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25278ecf-2e77-556e-9fe6-8f0b954cc680",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teures Öl und fallende Preise\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**Material 1: Westdeutschland in den 1970er Jahren (echte Daten)**\n\nIm Herbst 1973 drosselten wichtige Ölländer ihre Förderung. Viele Betriebe in Westdeutschland brauchten Öl zum Heizen, für den Transport oder als Rohstoff. Für 1974 wurden in vielen Branchen deutlich höhere Löhne vereinbart.\n\n| Jahr | Mittlerer Weltmarktpreis für Rohöl in US-Dollar je Barrel | Preisindex der Lebenshaltung in Westdeutschland (1995 = 100) |\n|---|---|---|\n| 1973 | 2,81 | 48,1 |\n| 1974 | 10,97 | 51,4 |\n| 1975 | 10,43 | 54,5 |\n\nAlle Werte sind Jahresdurchschnitte. Ein Barrel ist ein Fass mit rund 159 Litern. Der Preisindex misst das Preisniveau für alle privaten Haushalte.\n\n**Material 2: USA ab 1929 (echte Daten)**\n\n| Jahr | Preisindex (1982 bis 1984 = 100) | Produktion der Industrie (2022 = 100) |\n|---|---|---|\n| 1929 | 17,1 | 7,51 |\n| 1930 | 16,7 | 6,24 |\n| 1931 | 15,2 | 5,17 |\n| 1932 | 13,7 | 4,05 |\n| 1933 | 13,0 | 4,77 |\n\nAuch diese Werte sind Jahresdurchschnitte.\n\n**Material 3: Modellland Berland (erfundene Daten)**\n\n| | Jahr 1 | Jahr 2 | Jahr 3 |\n|---|---|---|---|\n| Preisindex | 100 | 94 | 92 |\n| Produktion (Jahr 1 = 100) | 100 | 92 | 86 |\n\nDas durchschnittliche Einkommen eines Haushalts betrug im Jahr 1 monatlich 2 600 Euro. Im Jahr 3 sind es nur noch 2 300 Euro. In einer Umfrage im Jahr 3 sagten 55 von 100 Haushalten: „Wir verschieben große Käufe, weil wir mit sinkenden Preisen rechnen.“\n\n---\n\n**Aufgaben**\n\n**A.** Berechne, um wie viel Prozent der Ölpreis und um wie viel Prozent das Preisniveau von 1973 auf 1974 stieg. Erkläre dann in mindestens zwei Schritten, wie teureres Öl die Preise vieler anderer Güter steigen lassen kann. Erkläre auch, warum das Preisniveau viel weniger stieg als der Ölpreis.\n\n**B.** Jemand behauptet: „1975 war die Inflationsrate niedriger als 1974. Außerdem kostete Öl etwas weniger. Also ist das Preisniveau 1975 gesunken.“ Berechne die Inflationsrate für 1975 und beurteile die Behauptung mit den Daten. Erkläre dann, wie die höheren Löhne trotz des billigeren Öls zu einem höheren Jahresmittel der Verbraucherpreise 1975 beigetragen haben könnten. Nutze dabei die Angabe zu den Löhnen.\n\n**C.** Jemand sagt über die USA: „Das Muster von 1932 auf 1933 zeigt, dass sinkende Kosten den ganzen Preisrückgang ausgelöst haben.“ Prüfe den Schluss. Vergleiche dazu Preisindex und Industrieproduktion von 1929 bis 1932 und von 1932 auf 1933. Erkläre, welche Ursache zum frühen Verlauf passt und warum. Berechne die Inflationsrate für 1933 und vergleiche das Tempo des Preisrückgangs mit 1932. Was zeigt der Jahresvergleich über die Deflation, und was bleibt über den Verlauf innerhalb von 1933 offen?\n\n**D.** Ein Berater in Berland sagt im Jahr 3: „Im Durchschnitt ist alles billiger als im Jahr 1. Deshalb können die Haushalte mehr kaufen, und der Preisrückgang endet bald von selbst.“ Berechne, wie viel das Einkommen aus dem Jahr 3 in Preisen des Jahres 1 wert ist. Beurteile dann die Aussage. Erkläre dazu in mindestens drei Schritten, wie sich der Preisrückgang in Berland fortsetzen kann, und nutze die Angaben zum Einkommen und zur Umfrage."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ölpreisschock 1973 bis 1974**\n\n- Ölpreis: (10,97 − 2,81) / 2,81 ≈ **+290,4 %**\n- Preisniveau: (51,4 − 48,1) / 48,1 ≈ **+6,9 %**\n\nWirkungskette:\n1. Teureres Öl erhöht die Kosten der Betriebe, die damit heizen, transportieren oder es als Rohstoff nutzen.\n2. Die Betriebe geben diese Kosten zumindest teilweise über höhere Preise weiter.\n3. Das trifft auch Güter, in denen man das Öl nicht sieht. Lebensmittel müssen zum Beispiel transportiert werden. Wenn ein Betrieb Vorprodukte teurer einkauft, verlangt er selbst wieder mehr.\n\nDas Preisniveau stieg viel weniger, weil Öl nur ein Teil der Kosten und der Ausgaben der Haushalte ist. Löhne, Mieten, Maschinen usw. haben sich nicht annähernd vervierfacht. Außerdem können manche Betriebe die Kosten nicht voll weitergeben.\n\n**B. 1975**\n\nInflationsrate: (54,5 − 51,4) / 51,4 ≈ **+6,0 %**\n\nDie Behauptung ist **falsch**. Die Rate ist zwar von 6,9 % auf 6,0 % gesunken, sie ist aber weiter positiv. Das Preisniveau ist also von 51,4 auf 54,5 gestiegen, nur langsamer. Öl wurde etwas billiger (10,43 / 10,97 − 1 ≈ −4,9 %), blieb aber fast viermal so teuer wie 1973. Außerdem ist es nur ein Kostenfaktor.\n\nLöhne: Die 1974 vereinbarten höheren Löhne erhöhen die Kosten der Betriebe auch noch 1975. Die Betriebe können deshalb ihre Preise anheben. Zusätzlich haben die Beschäftigten mehr Geld und könnten mehr nachfragen. Weil der Index ein Jahresdurchschnitt ist, zählen auch Preiserhöhungen, die erst im Lauf von 1974 kamen, im Mittel von 1975 voll mit. Das ist eine mögliche Erklärung, die Daten beweisen sie nicht.\n\n**C. USA**\n\n| Zeitraum | Preisindex | Industrieproduktion |\n|---|---|---|\n| 1929 bis 1932 | 13,7 / 17,1 − 1 ≈ −19,9 % | 4,05 / 7,51 − 1 ≈ −46,1 % |\n| 1932 bis 1933 | 13,0 / 13,7 − 1 ≈ −5,1 % | 4,77 / 4,05 − 1 ≈ +17,8 % |\n\nZum frühen Verlauf passt ein **Einbruch der Nachfrage**: Preise und Produktion sinken gemeinsam, weil die Betriebe weniger verkaufen, weniger herstellen und die Preise senken. Bei bloß sinkenden Kosten würde man eher eine steigende Produktion erwarten.\n\nDer Schluss ist **nicht haltbar**. Von 1932 auf 1933 sinken die Preise und die Produktion steigt. Das sieht zwar wie ein Kosteneffekt aus, beweist ihn aber nicht. Und selbst wenn die Kosten 1933 eine Rolle spielten, erklärt das nicht den ganzen Rückgang seit 1929, der zum größten Teil bei fallender Produktion passierte.\n\nInflationsrate 1933: **≈ −5,1 %**, 1932 waren es (13,7 − 15,2) / 15,2 ≈ −9,9 %. Die Deflation ging also weiter, aber nur noch etwa halb so schnell. Offen bleibt, was innerhalb von 1933 geschah. Preise oder Produktion könnten im Lauf des Jahres schon wieder gestiegen oder erst gefallen sein, das verdeckt der Jahresdurchschnitt.\n\n**D. Berland**\n\nEinkommen in Preisen von Jahr 1: 2 300 · 100 / 92 = **2 500 Euro**\nVergleich: 2 500 / 2 600 − 1 ≈ −3,8 %\n\nDie Aussage ist **falsch**. Die Preise sind im Durchschnitt um 8 % gesunken (nicht unbedingt „alles“), das Einkommen aber um etwa 11,5 %. Die Haushalte können im Schnitt also **weniger** kaufen.\n\nSo kann es weitergehen:\n1. 55 von 100 Haushalten erwarten sinkende Preise und verschieben große Käufe. Auch das geringere Einkommen bremst die Ausgaben. Die Nachfrage sinkt.\n2. Die Betriebe verkaufen weniger, senken die Preise und drosseln die Produktion (schon von 100 auf 86).\n3. Sie kürzen Arbeitszeit, Löhne oder Stellen, sodass die Einkommen weiter sinken.\n4. Dadurch geht die Nachfrage noch mehr zurück und die Preise fallen weiter. Der Kreislauf verstärkt sich selbst.\n\nDass der Preisrückgang von −6,0 % (Jahr 2) auf −2,1 % (Jahr 3) langsamer wurde, heißt noch nicht, dass er endet. Sicher ist die Fortsetzung aber auch nicht: Die Umfrage zeigt nur, was Haushalte sagen, und die Nachfrage könnte sich wieder erholen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfungsaufgabe „Teures Öl und fallende Preise“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Anstiege stimmen (290 % und 6,9 %). Du führst die Kette über die Kosten der Betriebe bis zu den Preisen anderer Güter und erklärst, dass Öl nur ein Teil der Kosten und Ausgaben ist. |\n| **B** | 3 / 3 | Mit 6,0 % und dem Indexanstieg widerlegst du die Behauptung. Auch der Weg von den Löhnen über Kosten und Preise zum Jahresmittel 1975 ist erklärt. |\n| **C** | 3 / 3 | Du vergleichst beide Phasen und begründest den Nachfrageeinbruch. Du erkennst, dass das Muster von 1933 die Ursache am Anfang nicht belegt, und lässt den Verlauf innerhalb des Jahres offen. |\n| **D** | 3 / 3 | Die 2 500 Euro stimmen. Du zeigst die gesunkene Kaufkraft und erklärst den sich verstärkenden Kreislauf, ohne ihn als sicher darzustellen. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich kommst du zu denselben Ergebnissen. Ein Punkt zur Schärfung in B: Höhere Löhne erhöhen die Kosten **je Stück** nur, wenn nicht gleichzeitig entsprechend mehr je Arbeitsstunde hergestellt wird. Die Musterlösung nennt diese Bedingung ausdrücklich. Punkte kostet das nicht.\n\nAls Nächstes käme **„Mandat und Unabhängigkeit der Europäischen Zentralbank erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "expectedStateVersion": 44,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 15.4
+   }
+  }
+ ]
+}

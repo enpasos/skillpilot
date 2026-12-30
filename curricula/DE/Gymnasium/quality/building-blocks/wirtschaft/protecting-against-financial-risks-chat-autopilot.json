@@ -1,0 +1,670 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2158f533-d225-5664-a94c-04954a73538e",
+ "label": "protecting-against-financial-risks",
+ "title": "Risiken absichern",
+ "taskId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+ "contentSha256": "sha256:cff8c7b46fb50619a06104cdb1b66a5411d37b4547b61b990ab835cba51219bb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 150,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/autopilot/walk-autopilot-transcript-150.json",
+   "finalSha256": "sha256:6cb129e0ecac30f023d6b30cac564a1d41b7a654e62bd6497b4c3187a7d2c529",
+   "sha256": "sha256:b4350bf83a087700babbe987eb95f14f8ced1b003c21b83161932eabf5ed523b",
+   "bytes": 524795,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "chosenBy": "backend",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+     "completed": true,
+     "turn": 66,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 63,
+   "conversation": 13,
+   "stoppedAtGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 64,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:411228727b25132b4f3a89528a3a8d4cd880ce98556ee366790a85af3205b1ce",
+    "rubricRevision": "sha256:dab8c5cec25075bcb877b8e9658115c982993dc6aad2ebf35db8e72f1e478219",
+    "fingerprint": "sha256:dc4fbeeec9fbcfb7942adfe454fbebbc6b25fdff0e37f241b735396fa61a38c0",
+    "passedAt": "2026-12-28T21:30:58.987316Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 67,
+   "taskCoverage": 1,
+   "handedInTurn": 68,
+   "evaluatedInTurn": 68,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 68,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 68,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:411228727b25132b4f3a89528a3a8d4cd880ce98556ee366790a85af3205b1ce",
+    "rubricRevision": "sha256:dab8c5cec25075bcb877b8e9658115c982993dc6aad2ebf35db8e72f1e478219",
+    "fingerprint": "sha256:dc4fbeeec9fbcfb7942adfe454fbebbc6b25fdff0e37f241b735396fa61a38c0",
+    "passedAt": "2026-12-28T21:30:58.987316Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+   "toTitle": "Kreditarten und Kreditsicherheiten vergleichen",
+   "to": {
+    "block": "borrowing-and-debt",
+    "unitId": "6f5dc8c8-5c8d-590f-bccb-c6d07f81a19f"
+   },
+   "turn": 68,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 66,
+   "goalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:29:27.943Z",
+   "endedAt": "2026-12-28T21:29:47.596Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:29:48.117Z",
+   "endedAt": "2026-12-28T21:31:04.467Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9e9c1f94-4f3f-5182-8a94-82f3e038991b": "Risiken einschätzen und Versicherungen auswählen",
+  "e42dbc31-db5a-5381-aa26-1e0e2b009b7c": "Fünf Angebote für Tarek",
+  "1153a5a3-89b7-567b-8b8f-0128a91cde41": "Kreditarten und Kreditsicherheiten vergleichen",
+  "8af908ef-72d2-56c3-b4db-737a07c11b6e": "Der Jugendzirkus legt sein Geld an"
+ },
+ "cost": {
+  "coachUsd": 0.3772,
+  "learnerUsd": 0.0872,
+  "totalUsd": 0.4644
+ },
+ "startedAt": "2026-12-28T21:29:27.943Z",
+ "finishedAt": "2026-12-28T21:31:04.467Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trapezgeld (5 000 €)**\n\n| | Tagesgeld | Festgeld |\n|---|---|---|\n| Zinsen Jahr 1 | 5 000 € · 0,02 = 100 € | 5 000 € · 0,03 = 150 € |\n| Stand nach Jahr 1 | 5 100 € | 5 150 € |\n| Zinsen Jahr 2 | 5 100 € · 0,005 = 25,50 € | 5 150 € · 0,03 = 154,50 € |\n| **Stand am Ende** | **5 125,50 €** | **5 304,50 €** |\n\nNachteile:\n- **Tagesgeld:** Es bringt weniger als das Festgeld (hier 179 € weniger).\n- **Festgeld:** Man kommt erst nach zwei Jahren an das Geld, beim Tagesgeld jederzeit.\n- **Aktienfonds:** Er ist nicht geschützt und kann an Wert verlieren, anders als beim Festgeld steht das Ergebnis nicht fest.\n\n**B. Notkasse**\n\nIch empfehle das **Tagesgeld**. Eine Reparatur kann schon morgen nötig sein, dann muss der Zirkus sofort zahlen können. Beim Festgeld ginge das nicht, und beim Fonds könnte der Wert gerade dann niedrig sein.\n\nZinsen im ersten Jahr: Festgeld 2 000 € · 0,03 = 60 €, Tagesgeld 2 000 € · 0,02 = 40 €. Das Festgeld brächte **20 € mehr**.\n\nDer Fonds passt für ein drittes Sparziel gut, wenn:\n1. **das Geld lange nicht gebraucht wird und der Verkaufstermin frei ist.** Der Wert schwankt. Nach einem Tief kann der Zirkus dann warten und muss nicht mit Verlust verkaufen. Eine Erholung ist aber nicht sicher.\n2. **der Zirkus einen Verlust verkraften kann**, zum Beispiel weil es ein Wunsch ist, der auch kleiner ausfallen darf. Der Wert kann deutlich sinken (bisher bis zu 25 % in zwei Jahren), dafür sind auch höhere Gewinne möglich als beim Festgeld.\n\n**C. Emil**\n\n- Vor langer Zeit: 1 000 € + 60 € = 1 060 €. In Preisen vom Jahresanfang: 1 060 € : 1,08 ≈ **981,48 €**\n- Letztes Jahr: 1 000 € + 20 € = 1 020 €. In Preisen vom Jahresanfang: 1 020 € : 1,01 ≈ **1 009,90 €**\n\nEmil hat nicht recht. Vor langer Zeit gab es zwar mehr Euro Zinsen, aber die Preise stiegen mit 8 % stärker als das Geld mit 6 %. Die Kaufkraft ist also gesunken. Letztes Jahr ist sie gestiegen, weil 2 % Zins über 1 % Inflation liegen. Sein Denkfehler ist, nur die Euro Zinsen zu vergleichen und nicht, was man sich davon kaufen kann.\n\n**D. Trapez**\n\nPreis in zwei Jahren: 5 000 € · 1,04 = 5 200 €, dann 5 200 € · 1,04 = **5 408 €**.\nFestgeld: 5 408 € − 5 304,50 € = **103,50 € fehlen**.\n\n**Leonies Begründung stimmt nicht.** 20 % Gewinn war bisher das beste Ergebnis und ist nicht versprochen. Damit wären es 6 000 €, also 592 € mehr als nötig. Bei 25 % Verlust wären es aber nur 3 750 €, dann fehlen 1 658 €. Um den Preis zu erreichen, müsste der Fonds mindestens 8,16 % in zwei Jahren gewinnen (5 408 : 5 000 = 1,0816). Geschützt vor der Preissteigerung ist der Zirkus also nicht auf jeden Fall.\n\n**Verfügbarkeit:** Beide sind rechtzeitig da. Das Festgeld wird nach genau zwei Jahren frei, und beim Fonds wird laut Tabelle rechtzeitig ausgezahlt.\n\n**Grund für das Festgeld:** Der Betrag von 5 304,50 € steht fest und ist durch die Einlagensicherung geschützt.\n**Grund für den Aktienfonds:** Er kann bis zu etwa 6 000 € bringen (nach den bisherigen Ergebnissen), dann wäre das Trapez ganz bezahlt. Mit dem Festgeld reicht es bei 4 % Preissteigerung sicher nicht.\n\n**Meine Entscheidung: Festgeld.** Die Sicherheit wiegt für mich schwerer, weil der Kauftermin feststeht und der Zirkus bei einem Tief nicht länger warten kann, ohne den Kauf zu verschieben. 103,50 € kann man wahrscheinlich mit zusätzlichen Auftritten verdienen, 1 658 € wären viel schwieriger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Der Jugendzirkus legt sein Geld an“, und es ist gespeichert.\n\n| Teil | Punkte | Was gut war |\n|---|---|---|\n| **A** Zinsen und Nachteile | 3 / 3 | Beide Jahre richtig mit Zinseszins und wechselndem Zinssatz: 5 125,50 € und 5 304,50 €. Zu jeder Anlage hast du einen echten Vergleich genannt. |\n| **B** Notkasse und Fonds | 3 / 3 | Tagesgeld wegen des sofortigen Zugriffs, 20 € Zinsunterschied. Beide Umstände für den Fonds hast du aus den Wertschwankungen begründet. |\n| **C** Emils Behauptung | 3 / 3 | Kaufkraft für beide Jahre berechnet (981,48 € und 1 009,90 €) und den Denkfehler klar benannt. |\n| **D** Trapez | 3 / 3 | Preis und Lücke richtig, Leonie widerlegt, Verfügbarkeit geprüft und die Gründe gegeneinander abgewogen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie zeigt bei D, dass selbst 5 % Gewinn mit dem Fonds nicht reichen würden: 5 250 € statt 5 408 €, es fehlten 158 €. Deine Grenze von mindestens 8,16 % beantwortet das noch allgemeiner. Auch die Entscheidung für den Fonds wäre mit guter Begründung möglich, etwa wenn der Zirkus den Kauf verschieben kann und will.\n\nAls Nächstes käme **„Risiken einschätzen und Versicherungen auswählen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.1
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Risiken einschätzen und Versicherungen auswählen**\n\nStarten wir mit einem Fall:\n\n> Nele (19) zieht für ihre Ausbildung in ein eigenes Zimmer. Sie hat **900 Euro Reserve** und kann **8 Euro im Monat** für Versicherungen ausgeben. Zwei Angebote kosten je **5 Euro** im Monat, für beide reicht es also nicht:\n>\n> - eine **Handyversicherung**\n> - eine **private Haftpflichtversicherung**. Sie zahlt, wenn Nele aus Unachtsamkeit anderen schadet und den Schaden ersetzen muss.\n\nDazu erfundene Zahlen für 1 000 Personen in einem Jahr:\n\n| Risiko | Fälle | Schaden je Fall |\n|---|---|---|\n| Handy geht kaputt | 200 | 200 Euro |\n| Radunfall, bei dem man andere verletzt | 2 | 20 000 Euro |\n\n**Welche Versicherung würdest du Nele raten, und warum?** Nutze dabei, wie *häufig* und wie *hoch* die Schäden sind.\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag es einfach, dann erkläre ich es dir zuerst. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1153a5a3-89b7-567b-8b8f-0128a91cde41"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Nele zur Haftpflicht raten: Ein Handyschaden ist zwar viel häufiger (200 von 1 000, also 20 %), aber 200 Euro kann sie aus ihren 900 Euro Reserve selbst bezahlen. Ein Unfall mit Verletzten ist sehr selten (2 von 1 000), aber 20 000 Euro könnte sie nicht stemmen.",
+   "coach": [
+    "**Richtig begründet.** Du hast die Häufigkeit und die Schadenshöhe getrennt betrachtet und die Höhe an Neles Reserve gemessen. Genau darauf kommt es an: Nach einem solchen Unfall würden ihr 19 100 Euro fehlen.\n\nJetzt geht es darum, **wie eine Versicherung so große Summen überhaupt zahlen kann**. Dafür ein neuer Fall mit erfundenen Zahlen:\n\n> Helena und Deniz wohnen mit ihrem Kind in einem eigenen kleinen Haus. Ihre Reserve beträgt 3 000 Euro. Von 1 000 Haushalten brennt in einem Jahr bei **einem** das Haus ab, der Schaden ist **240 000 Euro**.\n>\n> 1 000 Haushalte versichern sich gegen den Brand. Der Versicherer braucht zusätzlich **60 000 Euro** im Jahr für Personal und Büro.\n\n1. Berechne den Beitrag je Haushalt **im Jahr** und **im Monat**.\n2. Erkläre, warum der Versicherer einer Familie 240 000 Euro zahlen kann, obwohl sie selbst nur wenig eingezahlt hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Risiken einschätzen und Versicherungen auswählen\n\nHaushaltsbudget und Sparziele hast du schon nachgewiesen. Jetzt geht es darum, was passiert, wenn etwas Ungeplantes dein Budget sprengt.\n\n**Ein Fall zum Einstieg:** Nele (19) zieht für ihre Ausbildung in ein eigenes Zimmer. Sie hat 900 Euro Reserve und kann im Monat höchstens 8 Euro für Versicherungen ausgeben. Zwei Angebote kosten je 5 Euro, also geht nur eines:\n\n- eine **Handyversicherung**\n- eine **private Haftpflichtversicherung**: Sie zahlt, wenn Nele aus Unachtsamkeit anderen schadet und den Schaden ersetzen muss.\n\n**Welche würdest du Nele empfehlen, und warum?** Eine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1153a5a3-89b7-567b-8b8f-0128a91cde41"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Nele die private Haftpflichtversicherung empfehlen. Wenn ihr Handy kaputtgeht, ist das ärgerlich, aber sie kann es von den 900 Euro Reserve ersetzen. Wenn sie dagegen aus Versehen jemanden verletzt oder einen großen Wasserschaden verursacht, kann das viele tausend Euro kosten, und das könnte sie nie bezahlen.",
+   "coach": [
+    "Ja, die Haftpflicht ist die richtige Wahl, und deine Begründung trifft den Kern: Entscheidend ist, ob Nele den Schaden aus ihrer Reserve selbst bezahlen könnte.\n\nJetzt ein neuer Fall, in dem du Risiken ordnest und erklärst, wie eine Versicherung funktioniert. Ben hat **1.500 Euro Reserve**. Die Zahlen sind erfunden und gelten für 1.000 Personen in einem Jahr:\n\n| Risiko | Fälle | Schaden je Fall |\n|---|---|---|\n| Fahrrad wird gestohlen | 50 | 600 Euro |\n| Wasserschaden in der Wohnung darunter, für den man haftet | 5 | 12.000 Euro |\n| Brille geht kaputt | 150 | 150 Euro |\n\n1. Ordne die drei Risiken einmal **nach der Häufigkeit** und einmal **nach der Schadenshöhe**. Welches davon sollte Ben unbedingt absichern?\n2. Alle 1.000 Personen versichern sich gegen den Wasserschaden. Der Versicherer braucht zusätzlich 12.000 Euro im Jahr für Personal und Büro. **Wie hoch ist der Beitrag** je Person im Jahr und im Monat?\n3. Erkläre in eigenen Worten: **Wie kann der Versicherer 12.000 Euro zahlen**, obwohl die betroffene Person selbst viel weniger eingezahlt hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ordnen**\n\n- Nach Häufigkeit: Brille (150 von 1.000, also 15 %), dann Fahrrad (50, also 5 %), dann Wasserschaden (5, also 0,5 %).\n- Nach Schadenshöhe: Wasserschaden (12.000 €), dann Fahrrad (600 €), dann Brille (150 €).\n\nUnbedingt absichern sollte Ben den **Wasserschaden**. Er ist zwar am seltensten, aber 12.000 € kann er mit 1.500 € Reserve nicht bezahlen. Fahrrad und Brille könnte er zur Not selbst tragen.\n\n**2. Beitrag**\n\n- Schäden im Jahr: 5 · 12.000 € = 60.000 €\n- Plus Personal und Büro: 60.000 € + 12.000 € = 72.000 €\n- Je Person im Jahr: 72.000 € : 1.000 = **72 €**\n- Je Person im Monat: 72 € : 12 = **6 €**\n\nProbe: 1.000 · 6 € · 12 = 72.000 €, passt.\n\n**3. Warum der Versicherer 12.000 € zahlen kann**\n\nAlle 1.000 Personen zahlen in einen gemeinsamen Topf ein, aber nur wenige (hier etwa 5) haben wirklich einen Schaden. Das Geld der vielen ohne Schaden bezahlt also die Schäden der wenigen. Niemand weiß vorher, wen es trifft, aber der Versicherer kann bei vielen Personen ungefähr abschätzen, wie viele Fälle es werden. Wer keinen Schaden hat, bekommt sein Geld nicht zurück, hatte dafür aber das Jahr über den Schutz.",
+   "coach": [
+    "Alles richtig: Du hast die Risiken nach Häufigkeit und Schadenshöhe geordnet, die Absicherung mit Bens Reserve begründet, den Beitrag korrekt berechnet (72 € im Jahr, 6 € im Monat) und das Prinzip des gemeinsamen Topfs klar erklärt.\n\nDamit ist **„Risiken einschätzen und Versicherungen auswählen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes steht die Prüfungsaufgabe **„Fünf Angebote für Tarek“** an (12 Punkte). Sie funktioniert wie eine schriftliche Arbeit: Du löst alle Teile selbstständig und gibst sie einmal gesammelt ab, die Bewertung bekommst du danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu Versicherungen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fünf Angebote für Tarek\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie **einmal gesammelt** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n*Alle Zahlen sind erfundene Modelldaten.*\n\n**Tareks Lage.** Tarek (20) macht eine Ausbildung und ist in eine kleine Wohnung gezogen. Er lebt von seinem Lohn. Seine Reserve beträgt 1.200 Euro. Mehr könnte er bei einem Schaden nicht bezahlen. Für neue Versicherungen hat er höchstens 12 Euro im Monat. Krankenversichert ist er schon. Über seine Eltern ist er nicht mehr mitversichert. Er bekommt fünf Angebote. Im Modell bezahlt jede Versicherung den Schaden ganz.\n\n| Angebot | Wann zahlt die Versicherung? | Fälle im Jahr je 1.000 Personen | Schaden im schlimmsten Fall | Beitrag im Monat |\n|---|---|---|---|---|\n| Handy | Das Handy fällt herunter und geht kaputt | 200 | 250 Euro | 6 Euro |\n| Fahrrad | Das Rad wird gestohlen | 80 | 450 Euro | 4 Euro |\n| Hausrat | Feuer, Wasser oder Einbruch treffen Möbel, Kleidung und Geräte | 10 | 2.500 Euro | 3 Euro |\n| Private Haftpflicht | Tarek schadet aus Unachtsamkeit anderen und muss den Schaden ersetzen | 4 | 500.000 Euro | 5 Euro |\n| Einkommensschutz | Tarek kann wegen Krankheit lange nicht arbeiten | 3 | Für seine nötigen Ausgaben fehlen ihm bis zu zehn Jahre lang jeden Monat 800 Euro. | 11 Euro |\n\n**Die Fahrradversicherung.** Sie hat 1.000 Versicherte und zahlt für jedes gestohlene Rad 450 Euro. Für Personal und Büro braucht der Versicherer 12.000 Euro im Jahr. Die Beiträge decken genau die erwarteten Schäden und diese Kosten. In diesem Jahr zahlt jeder Versicherte 48 Euro. Im nächsten Jahr verlangt der Versicherer 66 Euro. Die Zahl der Versicherten, der Betrag je Rad und die Kosten für Personal und Büro bleiben gleich.\n\n**Junas Bilanz.** Tareks Kollegin Juna hatte fünf Jahre lang die Handyversicherung und die private Haftpflichtversicherung, zu denselben Beiträgen wie in der Tabelle. Ihre Reserve betrug immer etwa 1.000 Euro. Sie sagt: „Für das Handy habe ich 360 Euro eingezahlt. Die Versicherung hat mir zwei Reparaturen für je 250 Euro bezahlt. Für die Haftpflicht habe ich 300 Euro eingezahlt und nichts bekommen. Also war die Handyversicherung richtig und die Haftpflicht ein Fehler.“\n\n---\n\n**A.** Ordne jedes der fünf Risiken ein. Ist es häufig oder selten? Ist der Schaden im schlimmsten Fall für Tarek klein oder groß? Häufig heißt hier: mindestens 50 Fälle im Jahr je 1.000 Personen. Erkläre, woran du bei Tarek kleine und große Schäden unterscheidest. Gib außerdem an, welches Risiko du anders einordnen würdest, wenn seine Reserve 3.000 Euro betrüge.\n\n**B.** Berechne, mit wie vielen gestohlenen Rädern die Fahrradversicherung im nächsten Jahr rechnet. Erkläre damit, warum der Beitrag für alle steigt. Erkläre dann in zwei Schritten, warum die Versicherung jemandem 450 Euro zahlen kann, der selbst erst 48 Euro eingezahlt hat.\n\n**C.** Berechne, wie viel mehr Geld Juna von der Handyversicherung bekommen hat, als sie eingezahlt hat. Beurteile dann, ob sie allein aus den bisherigen Auszahlungen schließen kann, welche Versicherung für sie sinnvoll war. Nenne dazu einen Grund, der die Handyversicherung betrifft, und einen Grund, der die Haftpflicht betrifft.\n\n**D.** Tarek will sich vor Schäden schützen, die ihn in Schulden bringen würden. Entscheide, welche Versicherung oder welche Versicherungen er abschließen soll. Gib den gesamten Beitrag im Monat an und prüfe, ob er ins Budget passt. Begründe deine Auswahl mit zwei Gründen, die sich auf das Material stützen. Nenne dann eine andere Auswahl, die auch ins Budget passt, und einen guten Grund für sie. Erkläre, warum deine Gründe für dich schwerer wiegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Risiken einordnen**\n\nAls **klein** zählt für mich ein Schaden, den Tarek aus seiner Reserve von 1.200 € bezahlen kann. Als **groß** zählt einer, der höher ist, weil er dann Schulden machen müsste.\n\n| Risiko | Häufigkeit (je 1.000) | Schaden im schlimmsten Fall |\n|---|---|---|\n| Handy | häufig (200) | klein (250 €) |\n| Fahrrad | häufig (80) | klein (450 €) |\n| Hausrat | selten (10) | groß (2.500 €) |\n| Haftpflicht | selten (4) | groß (500.000 €) |\n| Einkommensschutz | selten (3) | groß (bis 800 € · 12 · 10 = 96.000 €) |\n\nBei 3.000 € Reserve würde ich den **Hausrat** als klein einordnen, weil er 2.500 € dann selbst bezahlen könnte. Danach wäre allerdings nicht mehr viel Reserve übrig (500 €).\n\n**Teil B: Fahrradversicherung**\n\n- Einnahmen im nächsten Jahr: 1.000 · 66 € = 66.000 €\n- Davon für Schäden: 66.000 € − 12.000 € = 54.000 €\n- Erwartete Räder: 54.000 € : 450 € = **120 Räder**\n- Zum Vergleich dieses Jahr: (48.000 € − 12.000 €) : 450 € = 80 Räder\n\nDer Versicherer rechnet also mit 40 Diebstählen mehr, das sind 18.000 € mehr Schäden. Weil alle Schäden aus den Beiträgen bezahlt werden, verteilt sich das auf alle 1.000 Versicherten: 18 € mehr pro Person, auch für die, denen nichts gestohlen wird.\n\nWarum 450 € bei nur 48 € Einzahlung möglich sind:\n1. Alle 1.000 Versicherten zahlen in einen gemeinsamen Topf ein (48.000 €).\n2. Nur wenige (etwa 80) haben einen Schaden. Deshalb reicht der Topf, um ihnen je 450 € zu zahlen. Das Geld der anderen ohne Schaden trägt das mit.\n\n**Teil C: Junas Bilanz**\n\n- Eingezahlt fürs Handy: 6 € · 12 · 5 = 360 €\n- Bekommen: 2 · 250 € = 500 €\n- **Sie hat 140 € mehr bekommen als eingezahlt.**\n\nAllein aus den Auszahlungen kann sie **nicht** schließen, welche Versicherung sinnvoll war.\n- **Handy:** Mit etwa 1.000 € Reserve hätte sie eine Reparatur für 250 € selbst bezahlen können, sogar zwei. Dass sie im Plus ist, war eher Glück. Im Schnitt kommen nur 200 : 1.000 · 250 € = 50 € Schaden pro Jahr zusammen, sie zahlt aber 72 € im Jahr.\n- **Haftpflicht:** Dass nichts passiert ist, heißt nicht, dass der Schutz unnötig war. Ein Schaden von bis zu 500.000 € hätte sie in hohe Schulden gebracht, und vorher wusste sie nicht, ob es sie trifft.\n\n**Teil D: Tareks Auswahl**\n\nSchulden bringen können Hausrat, Haftpflicht und Einkommensschutz. Alle drei kosten zusammen 3 € + 5 € + 11 € = 19 €, das ist zu viel.\n\n**Meine Wahl: Haftpflicht und Hausrat.** Das kostet 5 € + 3 € = **8 € im Monat** und passt ins Budget von 12 € (4 € bleiben übrig).\n\n1. Die Haftpflicht deckt den mit Abstand größten Schaden ab (bis 500.000 €), und Tarek ist nicht mehr über seine Eltern versichert.\n2. Mit beiden sind zwei der drei Schuldenrisiken abgedeckt. Zusammen sind das 10 + 4 = 14 Fälle je 1.000, beim Einkommensschutz sind es 3. Der Hausratschaden von 2.500 € übersteigt seine Reserve um 1.300 €.\n\n**Andere Auswahl:** nur der Einkommensschutz für 11 € im Monat. Dafür spricht: Tarek lebt von seinem Lohn, und wenn er lange krank ist, fehlen ihm jeden Monat 800 €, insgesamt bis zu 96.000 €. Schon nach zwei Monaten würde seine Reserve nicht mehr reichen.\n\n**Warum meine Gründe für mich schwerer wiegen:** Der Haftpflichtschaden kann gut fünfmal so hoch sein wie die Einkommenslücke, und ich sichere zwei Risiken ab, die zusammen häufiger vorkommen. Der Nachteil ist, dass das Risiko einer langen Krankheit offen bleibt. Wenn sein Budget später steigt, sollte er das als Nächstes absichern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Risiken einordnen | 3 / 3 | Alle fünf richtig eingeordnet, „klein“ und „groß“ an der Reserve gemessen, und bei 3.000 € wird der Hausratschaden klein. |\n| **B** Fahrradversicherung | 3 / 3 | 120 erwartete Räder richtig berechnet, die Erhöhung mit mehr Diebstählen und die Auszahlung mit dem gemeinsamen Topf erklärt. |\n| **C** Junas Bilanz | 3 / 3 | 140 € Plus berechnet und für beide Versicherungen gezeigt, warum die bisherige Auszahlung allein nichts beweist. |\n| **D** Tareks Auswahl | 3 / 3 | 8 € liegen im Budget, die Wahl ist aus dem Material begründet, gegen eine Alternative abgewogen, und du benennst die offene Lücke. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten stimmen im Kern damit überein. Zu Teil D nennt sie auch die umgekehrte Entscheidung als gleichwertig: nur den Einkommensschutz, weil die monatliche Lücke von 800 € schwerer wiegen kann als der höhere, aber einmalige Haftpflichtschaden. Entscheidend ist die Begründung.\n\n**Ein Tipp ohne Punktabzug:** In D hast du angeführt, dass Haftpflicht und Hausrat zusammen häufiger vorkommen als der Arbeitsausfall. Stärker ist dein anderes Argument: Beide Schäden kann Tarek nicht selbst bezahlen, und für 8 € sind beide abgedeckt.\n\nDie Prüfung **„Fünf Angebote für Tarek“** ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes kommt **„Kreditarten und Kreditsicherheiten vergleichen“**. **Sollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e42dbc31-db5a-5381-aa26-1e0e2b009b7c",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 17.1
+   }
+  }
+ ]
+}

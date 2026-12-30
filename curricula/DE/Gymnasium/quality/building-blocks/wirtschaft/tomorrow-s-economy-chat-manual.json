@@ -1,0 +1,1151 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a11891cf-2440-58cf-9185-20a44becef81",
+ "label": "tomorrow-s-economy",
+ "title": "Die Wirtschaft von morgen",
+ "taskId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+ "contentSha256": "sha256:e3b76df88355e0215a1cb86962fe2ab16aa54e0122063b80daed2cfca96fd978",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 202,
+   "firstGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 201
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+     "completed": true,
+     "turn": 203,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+     "completed": true,
+     "turn": 208,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+     "completed": true,
+     "turn": 211,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 205,
+   "conversation": 37,
+   "stoppedAtGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 206,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0a3d9fd34af195e96b9a4f488a90f12d08a38b0607bef6653bd3223e51e5086",
+    "rubricRevision": "sha256:620d1270dcb2513d21fedda52fcc54939355325dba835bb6d0474c608091f05b",
+    "fingerprint": "sha256:04f0d05d5316773272d20753babeff66467a3347320943a8a4f4aa65ad45234e",
+    "passedAt": "2026-12-28T23:23:26.502093Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 212,
+   "taskCoverage": 1,
+   "handedInTurn": 213,
+   "evaluatedInTurn": 213,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 213,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 213,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0a3d9fd34af195e96b9a4f488a90f12d08a38b0607bef6653bd3223e51e5086",
+    "rubricRevision": "sha256:620d1270dcb2513d21fedda52fcc54939355325dba835bb6d0474c608091f05b",
+    "fingerprint": "sha256:04f0d05d5316773272d20753babeff66467a3347320943a8a4f4aa65ad45234e",
+    "passedAt": "2026-12-28T23:23:26.502093Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+   "toTitle": "Globalisierung mit Daten beschreiben und Ursachen zuordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 215,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 201,
+   "goalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 204,
+   "goalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 209,
+   "goalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 212,
+   "goalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 215,
+   "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:19:20.160Z",
+   "endedAt": "2026-12-28T23:20:12.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T23:20:13.687Z",
+   "endedAt": "2026-12-28T23:24:01.988Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7d399b4d-d057-5284-8e2c-6778e023307d": "Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten",
+  "7727b988-e62c-5ebf-8e2f-0c719b13881c": "Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen",
+  "94fe52f5-c5f6-592b-87eb-9a983dc2d78f": "Lösungsansätze für ein gesamtwirtschaftliches Problem erörtern",
+  "4d444690-7139-5fc8-8271-6faa6da6fbcb": "Arbeit im Jahr 2045",
+  "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d": "Globalisierung mit Daten beschreiben und Ursachen zuordnen",
+  "1582ec45-1655-5f7c-a2bd-a3fc00e583fa": "Strategien transnationaler Unternehmen analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.8957,
+  "learnerUsd": 0.2457,
+  "totalUsd": 1.1414
+ },
+ "startedAt": "2026-12-28T23:19:20.160Z",
+ "finishedAt": "2026-12-28T23:24:01.988Z",
+ "transcript": [
+  {
+   "index": 201,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten\n\nHier geht es darum, wie die Digitalisierung einen Markt verändert, **wie das Recht darauf antwortet** und wer die Folgen spürt. Wenn dir etwas davon neu ist, erkläre ich es dir gern zuerst an einem Beispiel. Sonst probier dich direkt an diesem Fall:\n\n### Ferienwohnung statt Mietwohnung\n\nIn der erfundenen Stadt Seeblick gab es $10\\,000$ Mietwohnungen. Davon sind $400$ zu Ferienwohnungen geworden, seit eine Plattform Gäste aus aller Welt vermittelt. Für eine typische Wohnung gilt:\n\n- Als Mietwohnung bringt sie $900$ Euro im Monat.\n- Feriengäste zahlen $100$ Euro je Nacht. Die Reinigung kostet $20$ Euro je Nacht.\n- Früher fanden Eigentümer mit Zeitungsanzeigen Gäste für $6$ Nächte im Monat. Mit der Plattform sind es $15$ Nächte. Sie behält $10$ Euro je Nacht.\n\nDer Stadtrat beschließt eine Satzung. So heißt eine Rechtsregel, die eine Stadt für ihr Gebiet erlässt. Der erfundene Text lautet: „Eine ganze Wohnung darf an höchstens $90$ Nächten im Jahr an Feriengäste vermietet werden.“\n\n**a)** Berechne, was einem Eigentümer im Monat aus Feriengästen blieb und heute bleibt. Erkläre damit in einer Wirkungskette, wie die Digitalisierung den Wohnungsmarkt in Seeblick verändert.\n\n**b)** Erkläre den Zweck der Satzung. Zeige mit einer Rechnung für ein Jahr, warum sie Wohnungen auf den Mietmarkt zurückbringen kann.\n\n**c)** Jemand sagt: „Die Plattform reißt keine einzige Wohnung ab. Also hat sie mit dem Wohnungsmarkt nichts zu tun.“ Finde den Denkfehler.\n\n**d)** Beurteile die Satzung an ihren Folgen für zwei betroffene Gruppen. Nenne eine Tatsache, die dein Urteil ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94fe52f5-c5f6-592b-87eb-9a983dc2d78f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 37,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten\n\nEs geht darum, an einem konkreten Fall zu zeigen, wie die Digitalisierung die Wirtschaft verändert, wie das Recht darauf reagiert und wen die Folgen wie treffen.\n\n### Ferienwohnung statt Mietwohnung\n\nIn der erfundenen Stadt Seeblick gab es 10 000 Mietwohnungen. Davon sind 400 zu Ferienwohnungen geworden, seit eine Plattform Gäste aus aller Welt vermittelt. Für eine typische Wohnung gilt:\n\n- Als Mietwohnung bringt sie 900 Euro im Monat.\n- Feriengäste zahlen 100 Euro je Nacht. Die Reinigung kostet 20 Euro je Nacht.\n- Früher fanden Eigentümer mit Zeitungsanzeigen Gäste für 6 Nächte im Monat. Mit der Plattform sind es 15 Nächte. Sie behält 10 Euro je Nacht.\n\nDer Stadtrat beschließt eine Satzung. So heißt eine Rechtsregel, die eine Stadt für ihr Gebiet erlässt. Der erfundene Text lautet: „Eine ganze Wohnung darf an höchstens 90 Nächten im Jahr an Feriengäste vermietet werden.“\n\n**a)** Berechne, was einem Eigentümer im Monat aus Feriengästen blieb und heute bleibt. Erkläre damit in einer Wirkungskette, wie die Digitalisierung den Wohnungsmarkt in Seeblick verändert.\n\n**b)** Erkläre den Zweck der Satzung. Zeige mit einer Rechnung für ein Jahr, warum sie Wohnungen auf den Mietmarkt zurückbringen kann.\n\n**c)** Jemand sagt: „Die Plattform reißt keine einzige Wohnung ab. Also hat sie mit dem Wohnungsmarkt nichts zu tun.“ Finde den Denkfehler.\n\n**d)** Beurteile die Satzung an ihren Folgen für zwei betroffene Gruppen. Nenne eine Tatsache, die dein Urteil ändern könnte.\n\nDu kannst alles auf einmal lösen oder mit **a)** anfangen. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel. Und falls du diesen Fall schon einmal bearbeitet hast, schreib mir kurz, was du gelöst hast, dann bekommst du eine neue Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94fe52f5-c5f6-592b-87eb-9a983dc2d78f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche alles auf einmal.\n\n**a)** Gewinn je Nacht früher: 100 − 20 = 80 €. Bei 6 Nächten sind das **480 € im Monat**.\nHeute: 100 − 20 − 10 = 70 €. Bei 15 Nächten sind das **1 050 € im Monat**.\nFrüher lag die Miete mit 900 € klar vorne, heute bringen Feriengäste 150 € mehr.\n\nWirkungskette: Plattform → Eigentümer finden viel leichter Gäste (15 statt 6 Nächte) → Ferienvermietung lohnt sich mehr als Vermieten → Wohnungen werden umgewandelt (400 von 10 000, also 4 %) → das Angebot an Mietwohnungen sinkt → bei gleicher Nachfrage steigen vermutlich die Mieten und die Suche wird schwerer.\n\n**b)** Zweck: Wohnungen sollen wieder an Leute vermietet werden, die in Seeblick wohnen.\nMit Grenze: 90 · 70 € = 6 300 € im Jahr.\nAls Mietwohnung: 12 · 900 € = 10 800 € im Jahr.\nOhne Grenze: 12 · 1 050 € = 12 600 € im Jahr.\nMit der Satzung bringt die Mietwohnung also 4 500 € mehr als die Ferienwohnung, deshalb lohnt sich das Zurückwechseln.\n\n**c)** Der Fehler ist, nur die Zahl der Gebäude anzuschauen. Für den Mietmarkt zählt, wie viele Wohnungen zur Miete *angeboten* werden. Eine Ferienwohnung steht noch da, fehlt aber im Angebot.\n\n**d)** Mieter und Wohnungssuchende: Sie gewinnen, weil bis zu 400 Wohnungen zurückkommen können und das den Druck auf die Mieten senkt.\nEigentümer mit Ferienwohnung: Sie verlieren, pro Wohnung 12 600 − 10 800 = 1 800 € im Jahr, wenn sie zur Miete zurückgehen.\nMein Urteil: Ich halte die Satzung für sinnvoll, weil Wohnen ein Grundbedürfnis ist und die Eigentümer immer noch Einnahmen haben, nur etwas weniger. Außerdem verbietet sie die Ferienvermietung nicht ganz.\nÄndern würde sich mein Urteil, wenn die Stadt die 90 Nächte gar nicht kontrollieren kann und deshalb kaum eine Wohnung zurückkommt. Dann hätte man den Eingriff, aber fast keinen Nutzen für die Mieter.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel „Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten“, und es ist so gespeichert.\n\n- **a)** Beide Beträge (480 € und 1 050 €) sind richtig. Deine Wirkungskette ist lückenlos, und „bei gleicher Nachfrage steigen vermutlich die Mieten“ nennt die Annahme und lässt die nötige Vorsicht erkennen.\n- **b)** Du hast die richtigen Jahresbeträge verglichen: 6 300 € gegen 10 800 €. Die 12 600 € zeigen zusätzlich, warum es ohne Grenze anders aussieht.\n- **c)** Genau der Punkt: Gebäudebestand und Mietangebot sind nicht dasselbe.\n- **d)** Du wägst zwei Gruppen ab, begründest mit einem Wert (Wohnen als Grundbedürfnis) und nennst eine prüfbare Tatsache (die Kontrolle), die dein Urteil kippen könnte.\n\nEin kleiner Zusatz für noch schärfere Urteile: Auch Feriengäste und Betriebe, die vom Tourismus leben, könnten durch die Satzung verlieren. Das wäre ein weiteres Gegenargument.\n\nAls Nächstes käme „Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen“. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu Seeblick bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7727b988-e62c-5ebf-8e2f-0c719b13881c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen\n\nNiemand weiß, wie die Wirtschaft in zwanzig Jahren aussieht, trotzdem muss man heute entscheiden. Dafür brauchst du drei Werkzeuge:\n\n- **Szenario:** ein mögliches Bild der Zukunft („Wenn diese Annahmen gelten, dann folgt das“). Es ist keine Vorhersage.\n- **Plausibel:** Die Annahmen widersprechen sich nicht und sind gut begründet, auch im Vergleich mit der bisherigen Entwicklung.\n- **Umsetzbar:** Wer handelt, darf es beschließen, und Geld, Zeit und Zustimmung reichen.\n\n### Wie lange fährt der Skilift noch?\n\nDer erfundene Ort Hochalm betreibt einen Skilift. An jedem Betriebstag, also an jedem Tag, an dem der Lift fährt, nimmt er 40 000 Euro ein. Bisher fährt er genau an den Schneetagen. Die Kosten betragen 2,8 Millionen Euro im Jahr, egal wie oft der Lift fährt. Vor zwanzig Jahren gab es 120 Schneetage im Jahr, heute sind es 100. Der Gemeinderat betrachtet zwei Szenarien für die Zeit in zwanzig Jahren:\n\n- „Weiter so“: 80 Schneetage\n- „Schneller Wandel“: 50 Schneetage\n\n**a)** Berechne den Gewinn oder Verlust des Lifts heute und in beiden Szenarien. Vergleiche die Annahmen mit der bisherigen Entwicklung und sag, welches Szenario einen zusätzlichen Grund braucht.\n\n**b)** Ein Ratsmitglied entwirft ein drittes Szenario: „Dank Schneekanonen haben wir weiter 100 Betriebstage. Die Kanonen brauchen viel Strom und Wasser. Die Kosten bleiben bei 2,8 Millionen Euro.“ Welche zusätzliche Annahme wäre nötig, damit die jährlichen Gesamtkosten gleich bleiben? Verbessere das Szenario.\n\n**c)** Jetzt rückwärts: Bei wie vielen Schneetagen macht der Lift ohne Schneekanonen weder Gewinn noch Verlust? Um wie viele Tage pro Jahr müsste die Zahl der Schneetage im Mittel sinken, damit das in zwanzig Jahren erreicht ist?\n\n**d)** Der Ort hat 1,5 Millionen Euro frei. Zwei Handlungsmöglichkeiten stehen zur Wahl. Schneekanonen kosten einmalig 6 Millionen Euro und dazu 0,6 Millionen Euro im Jahr. Sie bringen in beiden Szenarien 20 zusätzliche Betriebstage im Jahr und brauchen eine Genehmigung des Landes. Wanderwege kosten einmalig 0,5 Millionen Euro und bringen jedes Jahr 0,3 Millionen Euro Überschuss. Die Gemeinde darf die Wege im Modell selbst beschließen. Beurteile, wie umsetzbar beide Möglichkeiten sind, und vergleiche, was sie in beiden Szenarien im Jahr bringen. Leite für jedes Szenario, das du nach a) für plausibel hältst, aus dem Jahresergebnis eine Empfehlung für Hochalm ab.\n\nLeg gern direkt los, auch Teil für Teil. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, erkläre ich dir die Methode an einer Einkaufsstadt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94fe52f5-c5f6-592b-87eb-9a983dc2d78f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Die Skilift-Aufgabe ist noch offen. Wenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen\n\nDie Kernfrage ist, wie man heute klug entscheidet, obwohl niemand weiß, wie die Zukunft aussieht. Falls du daran schon einmal gearbeitet hast: Was hast du dabei bereits selbst gelöst? Sonst starte direkt mit dieser Aufgabe. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\n### Wie lange fährt der Skilift noch?\n\nDer erfundene Ort Hochalm betreibt einen Skilift. An jedem Betriebstag, also an jedem Tag, an dem der Lift fährt, nimmt er 40 000 Euro ein. Bisher fährt er genau an den Schneetagen. Die Kosten betragen 2,8 Millionen Euro im Jahr, egal wie oft der Lift fährt. Vor zwanzig Jahren gab es 120 Schneetage im Jahr, heute sind es 100. Der Gemeinderat betrachtet zwei Szenarien für die Zeit in zwanzig Jahren:\n\n- **„Weiter so“:** 80 Schneetage\n- **„Schneller Wandel“:** 50 Schneetage\n\n**a)** Berechne den Gewinn oder Verlust des Lifts heute und in beiden Szenarien. Vergleiche die Annahmen mit der bisherigen Entwicklung und sag, welches Szenario einen zusätzlichen Grund braucht.\n\n**b)** Ein Ratsmitglied entwirft ein drittes Szenario: „Dank Schneekanonen haben wir weiter 100 Betriebstage. Die Kanonen brauchen viel Strom und Wasser. Die Kosten bleiben bei 2,8 Millionen Euro.“ Welche zusätzliche Annahme wäre nötig, damit die jährlichen Gesamtkosten gleich bleiben? Verbessere das Szenario.\n\n**c)** Jetzt rückwärts: Bei wie vielen Schneetagen macht der Lift ohne Schneekanonen weder Gewinn noch Verlust? Um wie viele Tage pro Jahr müsste die Zahl der Schneetage im Mittel sinken, damit das in zwanzig Jahren erreicht ist?\n\n**d)** Der Ort hat 1,5 Millionen Euro frei. Zwei Handlungsmöglichkeiten stehen zur Wahl:\n\n- **Schneekanonen:** Sie kosten einmalig 6 Millionen Euro und dazu 0,6 Millionen Euro im Jahr. Sie bringen in beiden Szenarien 20 zusätzliche Betriebstage im Jahr und brauchen eine Genehmigung des Landes.\n- **Wanderwege:** Sie kosten einmalig 0,5 Millionen Euro und bringen jedes Jahr 0,3 Millionen Euro Überschuss. Die Gemeinde darf die Wege im Modell selbst beschließen.\n\nBeurteile, wie umsetzbar beide Möglichkeiten sind, und vergleiche, was sie in beiden Szenarien im Jahr bringen. Leite für jedes Szenario, das du nach a) für plausibel hältst, aus dem Jahresergebnis eine Empfehlung für Hochalm ab.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken. Schreib bitte deine Rechenwege und Begründungen dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94fe52f5-c5f6-592b-87eb-9a983dc2d78f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gewinn = Betriebstage · 40 000 € − 2,8 Mio. €\n\n- Heute: 100 · 0,04 Mio. = 4,0 Mio., also **+1,2 Mio. €**\n- „Weiter so“: 80 · 0,04 = 3,2 Mio., also **+0,4 Mio. €**\n- „Schneller Wandel“: 50 · 0,04 = 2,0 Mio., also **−0,8 Mio. €**\n\nBisher sind die Schneetage in 20 Jahren um 20 gesunken (1 pro Jahr). „Weiter so“ setzt genau das fort. „Schneller Wandel“ bedeutet 50 Tage weniger, also 2,5 pro Jahr. Dafür braucht es einen zusätzlichen Grund, z. B. dass sich die Erwärmung beschleunigt.\n\n**b)** Damit die Kosten bei 2,8 Mio. bleiben, müssten Strom, Wasser und Betrieb der Kanonen an anderer Stelle komplett eingespart werden, was unrealistisch ist. Besser wäre: „Mit Schneekanonen gibt es 20 Betriebstage mehr als Schneetage. Die jährlichen Kosten steigen um 0,6 Mio. auf 3,4 Mio. €, dazu kommen einmalig 6 Mio. €.“ (Die Zahlen habe ich aus d.) 100 Betriebstage hätte man dann nur bei 80 Schneetagen, bei 50 wären es nur 70.\n\n**c)** 2 800 000 / 40 000 = **70 Schneetage**. Von 100 auf 70 sind es 30 Tage in 20 Jahren, also **1,5 Tage pro Jahr**. Probe: 100 − 20 · 1,5 = 70. Das ist schneller als bisher.\n\n**d) Umsetzbarkeit**\n\n- Kanonen: 6 Mio. bei nur 1,5 Mio. freiem Geld, es fehlen 4,5 Mio. Außerdem braucht man die Genehmigung des Landes. Das ist also unsicher.\n- Wanderwege: 0,5 Mio. sind bezahlbar (1,0 Mio. bleiben übrig), und die Gemeinde entscheidet selbst. Das ist gut umsetzbar.\n\n**Jahresergebnis** (Lift läuft weiter)\n\nDie Kanonen bringen 20 · 0,04 − 0,6 = +0,2 Mio. pro Jahr, die Wege +0,3 Mio.\n\n| | ohne alles | mit Kanonen | mit Wegen |\n|---|---|---|---|\n| Weiter so | +0,4 | +0,6 | +0,7 |\n| Schneller Wandel | −0,8 | −0,6 | −0,5 |\n\n**Empfehlung:** Ich halte beide Szenarien für plausibel, „Weiter so“ als Fortsetzung des Trends und den schnellen Wandel als möglich, falls es sich beschleunigt.\n\n- „Weiter so“: Wanderwege, weil sie mehr bringen, weniger kosten und machbar sind.\n- „Schneller Wandel“: auch Wanderwege, aber das reicht nicht, weil weiter 0,5 Mio. Verlust bleiben. Der Ort müsste zusätzlich prüfen, den Lift zu verkleinern oder zu schließen. Ob die 2,8 Mio. dann wirklich wegfallen, weiß ich aus der Aufgabe aber nicht.\n\nDa die Wege in beiden Fällen besser abschneiden, kann man sie jetzt schon beschließen, ohne zu wissen, welches Szenario eintritt. Dazu würde ich die Schneetage jährlich beobachten.",
+   "coach": [
+    "Das ist eine starke Lösung: Alle Rechnungen stimmen, und deine Begründungen tragen.\n\n- **Plausibilität:** Du hast beide Szenarien am bisherigen Trend gemessen und benannt, was der schnelle Wandel zusätzlich braucht.\n- **Kanonen-Szenario:** Du hast den versteckten Widerspruch bei den Kosten erkannt. Gut ist auch, dass 100 Betriebstage nur bei 80 Schneetagen herauskämen.\n- **Empfehlung:** Du hast gesehen, dass die Wege in beiden Fällen helfen, aber beim schnellen Wandel nicht reichen. Die offene Frage zu den wegfallenden Kosten hast du ehrlich benannt.\n\nBeim Skilift waren die Szenarien und die Möglichkeiten größtenteils vorgegeben. Jetzt bist du mit dem Entwerfen dran.\n\n### Wer pflegt in Talheim?\n\nAlle Angaben sind erfunden.\n\n| | vor zehn Jahren | heute |\n|---|---|---|\n| Pflegebedürftige | 160 | 200 |\n| Pflegekräfte (Vollzeit) | 45 | 50 |\n\nHeute versorgt eine Pflegekraft im Schnitt 4 Personen. In den nächsten zwanzig Jahren gehen 20 der heutigen 50 Kräfte in Rente.\n\nDie Gemeinde hat einmalig 1 Million Euro frei. Über Wohnungen, Räume und eigene Zuschüsse darf sie selbst entscheiden. Über Zuwanderungsrecht entscheidet der Bund, über Löhne entscheiden die Tarifparteien.\n\n1. **Entwirf zwei deutlich verschiedene Szenarien** für die Zeit in zwanzig Jahren. Lege selbst fest, welche unsicheren Größen entscheidend sind, triff Annahmen mit Zahlen und zeige, was daraus folgt.\n2. **Beurteile, wie plausibel** deine Szenarien sind.\n3. **Leite aus jedem plausiblen Szenario Handlungsmöglichkeiten ab** und beurteile, wie gut sie sich unter den Bedingungen *dieses* Szenarios umsetzen lassen.\n\nWenn du für eine Maßnahme Kosten oder andere Angaben brauchst, nimm sie selbst an und kennzeichne sie als Annahme. Stichpunkte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Szenarien (in 20 Jahren)**\n\nUnsicher und entscheidend sind für mich die Zahl der Pflegebedürftigen und die Zahl der neuen Pflegekräfte. Von den heutigen 50 bleiben nach der Rente 30. Ich nehme an, dass sonst niemand aufhört.\n\n| | A „Trend hält“ | B „Engpass“ |\n|---|---|---|\n| Pflegebedürftige | 280 (+4 pro Jahr wie bisher) | 320 (+6 pro Jahr) |\n| neue Kräfte in 20 Jahren | 25 | 10 |\n| Pflegekräfte | 30 + 25 = 55 | 30 + 10 = 40 |\n| Personen je Kraft | 280 / 55 ≈ 5,1 | 320 / 40 = 8 |\n| nötige Kräfte für 4 je Kraft | 70, es fehlen 15 | 80, es fehlen 40 |\n\n**2. Plausibilität**\n\n- **A** ist gut plausibel. Der Bedarf folgt dem bisherigen Trend. Bei den Kräften wäre der Trend +0,5 pro Jahr, also 60. Ich setze mit 55 etwas weniger an, weil jetzt viele in Rente gehen.\n- **B** ist möglich, aber weniger wahrscheinlich. Es braucht zusätzliche Gründe: Die Bevölkerung altert schneller, weniger junge Leute wählen den Pflegeberuf und es wandern kaum Kräfte zu.\n\nIch halte beide für plausibel genug, um sie zu prüfen.\n\n**3. Handlungsmöglichkeiten** (Kosten und Wirkungen sind meine Annahmen)\n\n- Wohnungen für Pflegekräfte: 125 000 € je Wohnung, jede bringt 1 zusätzliche Kraft.\n- Ausbildungszuschuss mit Bleibepflicht: 20 000 € je Person, nur jede zweite ist wirklich zusätzlich.\n- Räume für eine Tagespflege mit Ehrenamtlichen: 200 000 €, entlastet so, als gäbe es 20 Pflegebedürftige weniger. Der laufende Betrieb muss über Pflegebeiträge und Ehrenamt gedeckt sein.\n\n**Szenario A:** 4 Wohnungen (500 000 €) + 10 Zuschüsse (200 000 €) + Tagespflege (200 000 €) = 900 000 €, Rest 100 000 €.\nKräfte: 55 + 4 + 5 = 64. Rechnerisch zu versorgen: 280 − 20 = 260. Das sind 260 / 64 ≈ 4,1 je Kraft.\nUmsetzbarkeit: gut, weil die Gemeinde alles selbst entscheiden darf und das Geld reicht.\n\n**Szenario B:** Dasselbe Paket ergibt 40 + 9 = 49 Kräfte für 300 Personen, also etwa 6,1 je Kraft. Das reicht nicht.\nUmsetzbarkeit: schlechter. Wenn kaum jemand in die Pflege will, finden sich vielleicht gar nicht genug Azubis oder Mieter. Ich würde dann das Geld stärker in Räume für Nachbarschaftshilfe und Entlastung von Angehörigen stecken. Mehr Zuwanderung oder höhere Löhne könnte die Gemeinde nur fordern, aber nicht selbst beschließen.\n\n**Fazit:** Die Tagespflege würde ich sofort angehen, weil sie in beiden Fällen hilft. Wohnungen und Zuschüsse würde ich schrittweise vergeben und jedes Jahr prüfen, ob sich Talheim eher in Richtung A oder B entwickelt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Damit ist **„Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen“** aus meiner Sicht gemeistert, und das ist gespeichert. 🎉\n\n**Das war gut:**\n- Du hast selbst festgelegt, welche Größen unsicher und entscheidend sind, und daraus zwei stimmige Szenarien gerechnet.\n- Du hast die Plausibilität am Trend geprüft und begründet, warum B zusätzliche Ursachen braucht.\n- Du hast eigene Maßnahmen entwickelt und gezeigt, dass dasselbe Paket in A fast reicht (4,1 je Kraft), in B aber nicht (6,1).\n- Du hast erkannt, dass sich in B auch die Umsetzbarkeit ändert und nicht nur das Ergebnis.\n- Die Tagespflege als Schritt, der in beiden Fällen hilft, und das jährliche Nachprüfen sind eine kluge Strategie.\n\n**Zum Weiterschärfen:** In Szenario B bleibt offen, wie viel Nachbarschaftshilfe und Angehörigenentlastung tatsächlich auffangen. Eine grobe Zahl würde zeigen, wie groß die Lücke dann noch ist. Auch deine Annahme „jede Wohnung bringt eine zusätzliche Kraft“ ist optimistisch und wäre einen Vorbehalt wert.\n\nAls nächstes Thema steht **„Lösungsansätze für ein gesamtwirtschaftliches Problem erörtern“** an. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Szenarien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7727b988-e62c-5ebf-8e2f-0c719b13881c",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94fe52f5-c5f6-592b-87eb-9a983dc2d78f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösungsansätze für ein gesamtwirtschaftliches Problem erörtern\n\nBei den Szenarien ging es darum, was kommen kann. Jetzt geht es darum, wie man ein Problem löst, bei dem **mehrere Ursachen zusammenwirken**. Manchmal verpufft dann eine Maßnahme, die allein vernünftig klingt. Probier es direkt, oder sag Bescheid, wenn du erst eine Erklärung mit Beispiel möchtest.\n\n### Erst das E-Auto oder erst die Ladesäule?\n\nIn einem Modellland sollen die Treibhausgase sinken. Ein großer Teil kommt von Autos mit Verbrennungsmotor. Bisher fahren 100 000 E-Autos. Es gibt 5 000 öffentliche Ladesäulen. Neue Säulen lohnen sich für Betreiber erst, wenn auf jede vorhandene Säule 40 E-Autos kommen. In einer erfundenen Umfrage sagen sechs von zehn Autokäufern: „Ich nehme kein E-Auto, weil Ladesäulen fehlen.“\n\nDie Regierung hat 200 Millionen Euro. Sie prüft zwei Ansätze:\n\n- **„Kauf“:** 4 000 Euro Zuschuss für jedes neue E-Auto\n- **„Säule“:** 20 000 Euro Zuschuss für jede neue Ladesäule\n\n**a)** Berechne, wie viele E-Autos heute auf eine Säule kommen. Erkläre, wie sich die beiden Ursachen gegenseitig verstärken.\n\n**b)** Berechne, wie viele Autos oder Säulen jeder Ansatz bezuschussen kann. Entwickle dann einen eigenen dritten Ansatz und sag, an welcher Stelle er den Kreis durchbricht.\n\n**c)** Jetzt rückwärts: Die Regierung wählt „Kauf“. Nach zwei Jahren fahren 150 000 E-Autos. Trotzdem gibt es immer noch nur 5 000 Säulen. Erkläre mit einer Rechnung, warum. Wie viele E-Autos müssten es sein, damit sich neue Säulen lohnen?\n\n**d)** Erörtere „Kauf“ und „Säule“. Nenne für jeden Ansatz eine erwartete Folge und eine Annahme, von der sie abhängt. Entscheide dann und begründe, welcher Grund den Ausschlag gibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 122
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 100 000 / 5 000 = **20 E-Autos je Säule**. Das ist nur die Hälfte der nötigen 40.\n\nDer Kreis: Weil Säulen fehlen, kaufen viele kein E-Auto. Weil es wenige E-Autos gibt, lohnen sich für Betreiber keine neuen Säulen. Jede Ursache hält die andere fest.\n\n**b)**\n- „Kauf“: 200 Mio. / 4 000 = **50 000 E-Autos**\n- „Säule“: 200 Mio. / 20 000 = **10 000 Säulen**\n\n**Mein dritter Ansatz, eine „Auslastungsgarantie“:** Wer eine neue Säule baut, bekommt bis zu vier Jahre lang höchstens 5 000 € pro Jahr, solange sie zu wenig genutzt wird (Zahlen sind meine Annahme). Das sind höchstens 20 000 € je Säule, also reicht das Geld für mindestens 10 000 Säulen. Er durchbricht den Kreis an der Stelle „zu wenige Autos, also lohnt sich keine Säule“: Der Staat trägt das Risiko, bis die Autos da sind.\n\n**c)** 150 000 / 5 000 = **30 je Säule**, also weiter unter 40. Nötig wären 5 000 · 40 = **200 000 E-Autos**. Es fehlen noch 50 000. Das wären nochmal 200 Mio. €, selbst wenn jeder Zuschuss ein zusätzliches Auto bringt.\n\n**d)**\n- **„Kauf“:** Erwartet werden bis zu 50 000 E-Autos mehr. Das hängt an der Annahme, dass die Leute ohne den Zuschuss keins gekauft hätten. Sonst sind es Mitnahmeeffekte. Außerdem lösen 4 000 € das Problem der fehlenden Säulen nicht.\n- **„Säule“:** Erwartet werden 10 000 neue Säulen, also 15 000 insgesamt, und dadurch mehr Käufe. Das hängt an der Annahme, dass die Befragten wirklich kaufen, wenn es genug Säulen gibt. Außerdem müssen die Betreiber die Säulen trotz anfangs nur etwa 6,7 Autos je Säule (100 000 / 15 000) betreiben.\n\n**Entscheidung: „Säule“.** Den Ausschlag gibt, dass der Markt von allein erst ab 200 000 E-Autos neue Säulen baut und „Kauf“ mit diesem Budget nicht dorthin kommt. Die fehlenden Säulen sind außerdem für 6 von 10 der Kaufhinderungsgrund. Unsicher bleibt, ob eine Umfrageantwort dem echten Verhalten entspricht. Den Treibhausgasen hilft es auch nur, wenn die E-Autos Verbrenner ersetzen und der Strom möglichst sauber ist.",
+   "coach": [
+    "Das sitzt: Alle Rechnungen stimmen.\n\n- **Kreis:** Du hast erklärt, wie beide Ursachen einander festhalten.\n- **Eigener Ansatz:** Die Auslastungsgarantie setzt genau beim Risiko der Betreiber an, das ist originell.\n- **Erörterung:** Mitnahmeeffekte, die Grenze der Umfrage und der Blick auf den Strom sind starke Einwände.\n\nEin Zusatz zu „Säule“: Bei 15 000 Säulen würden sich weitere private Säulen erst ab 600 000 E-Autos lohnen. Der Zuschuss überbrückt die Schwelle also nicht, er verschiebt sie zunächst nach oben.\n\nBisher hast du die Ansätze einzeln beurteilt. Mir fehlt noch, **wie sie zusammen wirken**.\n\n### Strom für den Süden\n\nAlle Zahlen sind erfunden und gelten in Terawattstunden (TWh) pro Jahr. Im Süden eines Modelllandes fehlt günstiger Strom. Die Windparks im Norden können 60 TWh für den Süden erzeugen, die Leitungen dorthin können aber nur 50 TWh transportieren.\n\n| Ansatz | Wirkung | einmalige Kosten |\n|---|---|---|\n| „Wind“ | neue Windparks im Norden erzeugen 30 TWh zusätzlich | 4 Mrd. € |\n| „Leitung“ | die Leitungen transportieren 30 TWh zusätzlich | 5 Mrd. € |\n| „Dach“ | Solardächer im Süden liefern 10 TWh zusätzlich, direkt vor Ort | 4 Mrd. € |\n\nDer Staat hat 9 Milliarden Euro und kann also zwei Ansätze verbinden.\n\n1. Berechne für jede bezahlbare Zweierkombination, wie viel Strom zusätzlich im Süden ankommt. Vergleiche das jeweils mit der Summe der Einzelwirkungen und erkläre die Unterschiede.\n2. Wähle eine Kombination und nenne eine Annahme, von der deine Wahl abhängt. Woran würdest du später merken, dass diese Annahme falsch war?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bezahlbare Kombinationen**\n\nHeute kommen 50 TWh im Süden an, weil die Leitung begrenzt (60 erzeugt, 50 transportierbar). Bei Strom aus dem Norden zählt immer der kleinere Wert aus Erzeugung und Leitung. Dachstrom kommt direkt dazu.\n\nEinzeln:\n- Wind: min(90, 50) = 50, also **+0**\n- Leitung: min(60, 80) = 60, also **+10**\n- Dach: **+10**\n\n| Kombination | Kosten | Rechnung | zusammen | Summe einzeln |\n|---|---|---|---|---|\n| Wind + Leitung | 9 Mrd. € | min(90, 80) = 80 | **+30** | +10 |\n| Wind + Dach | 8 Mrd. € | 50 + 10 = 60 | **+10** | +10 |\n| Leitung + Dach | 9 Mrd. € | 60 + 10 = 70 | **+20** | +20 |\n\n- **Wind + Leitung** bringt mehr als die Summe, weil beide den Engpass des anderen lösen: Der neue Windstrom braucht die Leitung, und die größere Leitung braucht mehr Windstrom, um ausgelastet zu sein.\n- **Wind + Dach:** Der zusätzliche Wind bleibt im Norden hängen, nur das Dach wirkt.\n- **Leitung + Dach:** Die beiden beeinflussen sich nicht, deshalb addieren sie sich einfach. Von der Leitung werden aber nur 10 der 30 TWh genutzt.\n\n**2. Meine Wahl: Wind + Leitung**\n\nSie bringt mit +30 TWh am meisten, nämlich 0,3 Mrd. € je TWh (bei Leitung + Dach sind es 0,45).\n\n**Annahme:** Die Leitung wird etwa gleichzeitig mit den Windparks fertig, obwohl es Genehmigungen und vielleicht Proteste gibt.\n\n**Woran ich den Fehler merken würde:** Die neuen Windräder stehen, müssen aber oft abgeregelt werden, und im Süden kommen weiter nur etwa 50 TWh an. Früher sähe man es schon daran, dass Genehmigungen und Bau der Leitung hinter dem Zeitplan liegen.\n\nWenn sich die Leitung um viele Jahre verzögert, wäre Dach die sicherere Ergänzung, weil es auch ohne Leitung wirkt. Wind allein brächte dann nichts.",
+   "coach": [
+    "Damit ist **„Lösungsansätze für ein gesamtwirtschaftliches Problem erörtern“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\n- **Zusammenwirken:** Du hast die drei Muster sauber unterschieden: Wind und Leitung verstärken sich, bei Wind und Dach wirkt nur eines, Leitung und Dach addieren sich.\n- **Entscheidung:** Du hast sie mit den Kosten je TWh begründet und an eine klare Annahme geknüpft.\n- **Prüfzeichen:** Abgeregelte Windräder und Verzug beim Leitungsbau zeigen früh, ob die Annahme hält. Auch den Ausweichplan mit dem Dach hast du mitgedacht.\n\nAls Nächstes steht die Prüfung **„Arbeit im Jahr 2045“** an, der Abschluss von „Die Wirtschaft von morgen“. Dabei arbeitest du allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94fe52f5-c5f6-592b-87eb-9a983dc2d78f",
+      "savedMastery": 1,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4d444690-7139-5fc8-8271-6faa6da6fbcb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arbeit im Jahr 2045\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile A–D allein und gib sie **gemeinsam in einer Abgabe** ab. Hinweise oder Zwischenkontrollen gibt es vorher nicht.\n\n---\n\nModellland ist ein erfundenes Mitglied der Europäischen Union. Alle Betriebe und Zahlen sind erfunden. Geldwerte sind in Preisen von 2025 angegeben, die Inflation ist also herausgerechnet.\n\n## Material 1: Ein Beschluss über Beförderungen im Lager (Dezember 2026)\n\nIm Versandlager Moorkamp schlägt bisher jede Teamleitung selbst vor, wer befördert wird. Viele Beschäftigte klagen, dass Sympathie entscheide. Jetzt beschließt die Geschäftsführung, erstmals 2028 ein KI-Programm einzusetzen. Das Programm nutzt ein Modell, das aus früheren Daten gelernt hat. Es soll anhand der Zahl der pro Stunde gepackten Pakete Personen für eine Beförderung vorschlagen. Wer neue Leute einarbeitet, packt in dieser Zeit weniger. Das Einarbeiten erfasst das Programm nicht. Nach dem Plan muss eine Teamleiterin jeden Vorschlag bestätigen. Sie darf keinen Vorschlag ändern oder ablehnen.\n\nDie Geschäftsführung sagt: „Das Programm kennt keine Lieblinge, und am Ende bestätigt ein Mensch. Also sind die Beschäftigten gut geschützt.“\n\n**Gesetzesauszug aus der KI-Verordnung der EU.** Die Pflichten gelten für solche Programme ab dem 2. Dezember 2027 (Stand Ende 2026).\n\n- Artikel 6 Absatz 2: „[…] gelten die in Anhang III genannten KI-Systeme als hochriskant.“ Dazu gehört grundsätzlich KI, die Beförderungen beeinflusst (vereinfacht).\n- Artikel 14 Absatz 4: Die Aufsicht soll in der Lage sein (vereinfacht), „in einer bestimmten Situation zu beschließen, […] die Ausgabe des Hochrisiko-KI-Systems außer Acht zu lassen, außer Kraft zu setzen oder rückgängig zu machen“.\n- Artikel 26 Absatz 2: „Die Betreiber übertragen natürlichen Personen, die über die erforderliche Kompetenz, Ausbildung und Befugnis verfügen, die menschliche Aufsicht […].“\n\nBetreiber ist hier der Betrieb. Natürliche Personen sind Menschen. Die Ausgabe ist das Ergebnis des Programms.\n\n## Material 2: Zwei Szenarien für 2045\n\nIn Modellland gehen viele Ältere in Rente, und weniger Junge kommen nach. Bisher bringen vor allem Junge neues digitales Wissen in die Betriebe. Jeder Erwerbstätige arbeitet 1 500 Stunden im Jahr, im Jahr 2025 und in beiden Szenarien. Produktivität heißt hier: Wert der Produktion je Arbeitsstunde. Im Jahr 2005 lag sie bei 32 Euro.\n\n| | 2025 | „Rückenwind“ 2045 | „Flaute“ 2045 |\n|---|---|---|---|\n| Erwerbstätige | 10 Millionen | 8 Millionen | 8 Millionen |\n| Produktivität | 40 Euro | 60 Euro | 44 Euro |\n\nDas Szenario „Rückenwind“ nennt drei Annahmen für jedes Jahr bis 2045:\n\n- Die Betriebe kaufen doppelt so viel neue Technik wie 2025.\n- Der Preis dieser Technik bleibt so hoch wie 2025.\n- Für neue Technik wird insgesamt so viel Geld ausgegeben wie 2025.\n\nIm Szenario „Flaute“ kaufen die Betriebe halb so viel neue Technik wie 2025 und geben dafür halb so viel Geld aus.\n\nEin Berater sagt: „Die Produktion im Szenario ‚Rückenwind‘ ist richtig ausgerechnet. Also ist das Szenario plausibel.“\n\n## Material 3: Modellversuch\n\nVier ähnliche Regionen haben vier Jahre lang zwei Hilfen getestet. Bei der Technikhilfe bezahlt der Staat einen Teil neuer digitaler Geräte. In den Kursen lernen Beschäftigte, mit solchen Geräten zu arbeiten.\n\n| Region | Technikhilfe | Kurse | Zuwachs der Produktivität in vier Jahren |\n|---|---|---|---|\n| Ahorn | nein | nein | 4 % |\n| Birke | ja | nein | 5 % |\n| Eiche | nein | ja | 5 % |\n| Linde | ja | ja | 12 % |\n\n## Material 4: Rahmenbedingungen\n\n- Die Regierung kann höchstens 3 Milliarden Euro im Jahr ausgeben.\n- Technikhilfe im ganzen Land kostet 2 Milliarden Euro im Jahr. Sie kann sofort beginnen.\n- Kurse im ganzen Land kosten 2 Milliarden Euro im Jahr. Lehrkräfte gibt es zurzeit nur für die Hälfte der Kurse. Weitere auszubilden dauert drei Jahre. Die Ausbildung ist auch im Preis der halben Kursvariante enthalten.\n- Beide Hilfen gibt es auch in halbem Umfang zum halben Preis.\n- Ein späterer Rentenbeginn brächte bis 2045 zusätzlich 0,5 Millionen Erwerbstätige und kostet den Staat nichts. Im Parlament fehlt dafür zurzeit die Mehrheit.\n\n---\n\n## Aufgaben\n\n**A.** Erkläre, wie das Programm die Auswahl für Beförderungen verändern soll. Beurteile die Behauptung der Geschäftsführung anhand einer nachteiligen Folge für eine Gruppe von Beschäftigten und des Gesetzesauszugs. Welche Änderung am Plan verlangt das bereits beschlossene Recht für den Einsatz 2028? Nenne außerdem einen möglichen Vorteil des Programms für die Beschäftigten oder den Betrieb.\n\n**B.** Berechne für „Rückenwind“ den Wert der Produktion im Jahr 2045. Beurteile die Behauptung des Beraters. Prüfe bei beiden Szenarien, ob Menge, Preis und Ausgaben für neue Technik zusammenpassen. Vergleiche den jeweiligen Produktivitätszuwachs mit dem von 2005 bis 2025 und erkläre, ob die Annahmen zur Technik den Verlauf plausibel machen. Entwirf eine eigene Variante für 2045 mit stimmigen Angaben zu Menge, Preis und Ausgaben im Vergleich zu 2025. Begründe die angenommene Produktivität.\n\n**C.** Berechne für Birke, Eiche und Linde, um wie viele Prozentpunkte der Zuwachs höher ist als in Ahorn. Schließe daraus auf eine mögliche Ursache: Erkläre, was in Birke und was in Eiche gefehlt haben dürfte und warum Linde so gut abschneidet. Erkläre danach mit Material 2, wie die Alterung die Wirkung einer Politik verändern kann, die nur Technik bezahlt.\n\n**D.** Nutze die Annahmen, unter denen „Flaute“ und deine eigene Variante nach der Prüfung in B plausibel sind. Leite daraus für jedes Szenario eine Handlungsmöglichkeit für die nächsten fünf Jahre ab. Prüfe für beide mit Material 4 die jährlichen Kosten und den möglichen Beginn. Wenn du einen späteren Rentenbeginn vorschlägst, beachte die fehlende Mehrheit im Parlament. Ist ein Start nur unter einer Bedingung möglich, sag, was bis dahin umsetzbar ist. Wäge je einen Grund für die beiden Möglichkeiten ab und begründe deine Wahl. Nenne für deine Wahl eine Erfolgsannahme und eine Beobachtung, die gegen sie sprechen würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beförderungen im Lager**\n\n**Veränderung:** Bisher schlägt die Teamleitung nach eigenem Eindruck vor. Künftig schlägt ein Programm, das aus früheren Daten gelernt hat, anhand der Pakete pro Stunde vor. Die Teamleiterin bestätigt nur noch.\n\n**Beurteilung der Behauptung:** Sie trägt nicht.\n- Nachteil: Wer neue Leute einarbeitet, packt weniger und wird seltener vorgeschlagen, obwohl diese Arbeit für den Betrieb wichtig ist. „Keine Lieblinge“ heißt also noch nicht fair. Weil das Modell aus früheren Daten lernt, könnte es auch alte Bevorzugungen übernehmen.\n- Mensch am Ende: Wer nicht ändern oder ablehnen darf, führt keine wirkliche Aufsicht.\n\n**Recht:** Das Programm beeinflusst Beförderungen und ist damit grundsätzlich hochriskant (Art. 6 Abs. 2). Die Pflichten gelten ab dem 2. Dezember 2027, also beim Einsatz 2028. Der Plan muss geändert werden: Die Teamleiterin muss Vorschläge außer Acht lassen oder aufheben können (Art. 14 Abs. 4) und dafür Kompetenz, Ausbildung und Befugnis haben (Art. 26 Abs. 2).\n\n**Möglicher Vorteil:** Für alle gilt derselbe nachprüfbare Maßstab, Sympathie zählt weniger.\n\n**B. Szenarien**\n\n**Rückenwind:** 8 Mio. · 1 500 h · 60 € = **720 Mrd. €** (2025: 10 Mio. · 1 500 · 40 € = 600 Mrd. €; Flaute: 528 Mrd. €)\n\n**Berater:** Richtig gerechnet heißt nicht plausibel. Die Rechnung prüft nicht, ob die Annahmen stimmen können.\n\n**Menge · Preis = Ausgaben (im Vergleich zu 2025):**\n- Rückenwind: 2 · 1 = 2, angegeben ist aber 1. Das passt **nicht** zusammen.\n- Flaute: 0,5 · Preis = 0,5, also Preis 1. Das passt.\n\n**Produktivität:**\n- 2005 bis 2025: 32 → 40 € = +25 %\n- Rückenwind: 40 → 60 € = +50 %, doppelt so viel\n- Flaute: 40 → 44 € = +10 %, deutlich weniger\n\nRückenwind ist so nicht plausibel, weil die doppelte Technik bei gleichem Preis und gleichen Ausgaben nicht gekauft werden kann. Selbst mit doppelten Ausgaben wären +50 % ehrgeizig, weil weniger Junge digitales Wissen mitbringen. Flaute ist plausibel: Halb so viel neue Technik und weniger neues Wissen passen zu schwachem Wachstum.\n\n**Eigene Variante „Mittelweg“:** Menge 1,5-fach, Preis gleich, Ausgaben 1,5-fach (1,5 · 1 = 1,5). Produktivität **50 €**, also +25 % wie von 2005 bis 2025. Begründung (Annahme): Mehr Technik gleicht aus, dass weniger Wissen durch Junge nachkommt, sofern die Beschäftigten damit umgehen lernen. Produktion: 8 Mio. · 1 500 · 50 € = 600 Mrd. €, so viel wie 2025 trotz weniger Erwerbstätiger.\n\n**C. Modellversuch**\n\nGegenüber Ahorn (4 %): Birke **+1**, Eiche **+1**, Linde **+8** Prozentpunkte.\n\n- Birke: Die Geräte waren da, aber vermutlich fehlte das Können, sie zu nutzen.\n- Eiche: Das Wissen war da, aber vermutlich fehlten die Geräte, um es anzuwenden.\n- Linde: Beides ergänzt sich. 8 ist viel mehr als 1 + 1 = 2.\n\nDas ist nur eine mögliche Ursache, denn es sind nur vier Regionen, die sich auch sonst unterscheiden können.\n\n**Alterung:** Bisher bringen vor allem Junge digitales Wissen in die Betriebe. Kommen weniger nach, kann eine reine Technikhilfe schwächer wirken, weil die Geräte da sind, aber seltener richtig genutzt werden. Das liegt am fehlenden Weg für neues Wissen. Ältere können es in Kursen lernen.\n\n**D. Handlungsmöglichkeiten für fünf Jahre**\n\n**Flaute** (wenig neue Technik, wenig neues Wissen): **„Technik zuerst“**, volle Technikhilfe (2 Mrd.) und halbe Kurse (1 Mrd.).\n- Kosten: 3 Mrd. € pro Jahr, gerade im Rahmen\n- Beginn: sofort, weil die Lehrkräfte für die halben Kurse da sind\n\n**Mittelweg** (Betriebe kaufen schon mehr Technik, Wissen wird zum Engpass): **„Kurse zuerst“**, halbe Technikhilfe (1 Mrd.) und Kurse, erst halb (1 Mrd.), ab Jahr 4 voll (2 Mrd.).\n- Kosten: Jahr 1 bis 3 je 2 Mrd. €, Jahr 4 und 5 je 3 Mrd. €\n- Beginn: sofort mit den halben Kursen. Die vollen Kurse gibt es erst, wenn nach drei Jahren die Lehrkräfte ausgebildet sind.\n\nEinen späteren Rentenbeginn schlage ich nicht vor, weil die Mehrheit fehlt.\n\n**Abwägung:**\n- Für „Technik zuerst“ spricht, dass es sofort die fehlenden Investitionen anschiebt.\n- Für „Kurse zuerst“ spricht, dass es den Engpass angeht, der durch die Alterung wächst.\n\n**Wahl: „Kurse zuerst“.** Den Ausschlag gibt, dass Geräte schnell gekauft werden können, Lehrkräfte aber drei Jahre brauchen. Wer spät anfängt, hat lange zu wenig Können. Außerdem ist auch Technikhilfe dabei, und beides zusammen wirkte im Versuch am stärksten. Der Nachteil: Tritt Flaute ein, könnte die halbe Technikhilfe zu wenig sein. Dann müsste man sie aufstocken, was ab Jahr 4 nur mit einem Budget über 3 Mrd. ginge, also nicht zusätzlich zu den vollen Kursen.\n\n**Erfolgsannahme:** Die Beschäftigten nehmen an den Kursen teil und können das Gelernte an neuen Geräten im Betrieb anwenden.\n\n**Gegenbeobachtung:** Nach vier Jahren wächst die Produktivität in Betrieben mit Kursteilnehmern nicht stärker als in vergleichbaren Betrieben ohne. Ein frühes Warnzeichen wären viele leere Kursplätze.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nDie Prüfung **„Arbeit im Jahr 2045“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Benachteiligung der Einarbeitenden, bloßes Bestätigen ist keine Aufsicht, die nötige Änderung mit Art. 14 und 26, ein Vorteil |\n| **B** | 3 / 3 | 720 Mrd. €, „richtig gerechnet ≠ plausibel“, Widerspruch bei „Rückenwind“ (2 · 1 ≠ 1), „Flaute“ geprüft, stimmige eigene Variante |\n| **C** | 3 / 3 | +1, +1 und +8 Prozentpunkte, gegenseitige Verstärkung, vorsichtig als *mögliche* Ursache formuliert, Wirkung der Alterung |\n| **D** | 3 / 3 | Zwei Wege mit Kosten, Beginn und Lehrkräften, begründete Wahl, Erfolgsannahme und Gegenbeobachtung |\n\n**Vergleich mit der Musterlösung**\n- **Variante in B:** Dort bleibt die Technikmenge wie 2025, du nimmst das 1,5-Fache an. Beides geht, weil Menge, Preis und Ausgaben zusammenpassen.\n- **Wahl in D:** Dort fällt sie auf volle Technikhilfe mit halben Kursen und später volle Kurse mit halber Technikhilfe. Du wählst „Kurse zuerst“, was ebenfalls begründet ist.\n\n**Ein Punkt zum Schärfen, ohne Abzug:** Dein ausschlaggebender Grund in D war die dreijährige Ausbildung der Lehrkräfte. Beide deiner Wege beginnen aber sofort mit halben Kursen, und deren Preis enthält die Ausbildung. Auch „Technik zuerst“ könnte also ab Jahr 4 auf volle Kurse mit halber Technikhilfe umstellen. Der eigentliche Unterschied ist, ob du in den ersten Jahren 1 Milliarde Euro zusätzlich für Geräte ausgibst oder sparst.\n\nDamit hast du in deinem aktuellen Lernbereich **alle 50 Ziele** geschafft. Möchtest du jetzt den nächsten Lernbereich aussuchen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+      "expectedStateVersion": 124,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d444690-7139-5fc8-8271-6faa6da6fbcb",
+      "savedMastery": 1,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 27
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Den Punkt zu D sehe ich ein: Die Ausbildungszeit unterscheidet meine beiden Wege nicht, weil beide sofort mit halben Kursen beginnen. Der eigentliche Unterschied ist die zusätzliche Milliarde für Geräte in den ersten Jahren.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Welche Lernbereiche stehen zur Wahl, und welchen empfiehlst du als nächsten?",
+   "coach": [
+    "Gern. Es gibt zwei sinnvolle Möglichkeiten:\n\n1. **Halbjahr Q3** (meine Empfehlung): Du bleibst in dem Halbjahr, zu dem auch „Die Wirtschaft von morgen“ gehört, und hast dort noch offene Themen und Prüfungen.\n2. **Sekundarstufe II** (gesamtes Fach Wirtschaftswissenschaften): Das ist der weiteste Bereich, falls du dich nicht auf ein Halbjahr festlegen möchtest.\n\n**Ich empfehle Q3**, weil du damit an das anschließt, was du gerade gelernt hast, und erst ein Halbjahr abrundest, bevor es breiter wird.\n\nSoll ich **Halbjahr Q3** einstellen, oder möchtest du lieber die gesamte Sekundarstufe II?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung: **Halbjahr Q3**. Dann lass uns dort weitermachen.",
+   "coach": [
+    "Ich habe **Halbjahr Q3** eingestellt. Wir starten mit dem ersten vorgeschlagenen Thema.\n\nDein aktives Lernziel: Globalisierung mit Daten beschreiben und Ursachen zuordnen\n\nDie Leitfrage: Eine Schlagzeile behauptet „Die Globalisierung ist vorbei“. Wie prüft man so etwas mit Zahlen, und wie findet man heraus, was hinter den Veränderungen steckt? Probier es direkt an der Aufgabe, oder sag Bescheid, wenn du erst eine Erklärung möchtest.\n\n### Was Halmar im Ausland kauft und baut\n\nDie Tabelle zeigt Modelldaten für das Modellland Halmar in **Milliarden Euro**. Abflüsse von Direktinvestitionen sind hier Geld, mit dem Betriebe aus Halmar im Ausland Werke bauen oder kaufen.\n\n| Jahr | BIP | Warenimporte | Dienstleistungsimporte | Abflüsse von Direktinvestitionen |\n|---|---|---|---|---|\n| 2008 | 200 | 40 | 10 | 6 |\n| 2016 | 250 | 75 | 10 | 5 |\n| 2024 | 400 | 100 | 24 | 20 |\n\nZwei Meldungen:\n\n- **2010:** Halmar und seine Nachbarländer schaffen untereinander alle Zölle auf Waren ab.\n- **2017:** Betriebe in Halmar können Rechenleistung über das Netz im Ausland mieten. Eigene Großrechner brauchen sie nicht mehr.\n\n**a)** Berechne für alle drei Ströme und alle drei Jahre den Anteil am BIP. Beschreibe, um wie viele Prozentpunkte sich der Anteil der Warenimporte von 2008 bis 2016 und von 2016 bis 2024 verändert hat.\n\n**b)** Ordne jeder Meldung den Strom und den Zeitraum zu, zu denen sie passt. Nenne die Art der Ursache und erkläre die mögliche Wirkung Schritt für Schritt.\n\n**c)** Tarek sagt: „Der Anteil der Warenimporte ist von 2016 bis 2024 gesunken. Also hat Halmar 2024 weniger Geld für Waren aus dem Ausland ausgegeben als 2016.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zum Anstieg der Direktinvestitionen von 2016 bis 2024 gibt es keine Meldung. Erfinde eine wirtschaftliche Ursache, die nach Zeitpunkt, Strom und Richtung passt. Erkläre, wie sie wirkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-lk:structure:economics-q3"
+      ],
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 126
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1582ec45-1655-5f7c-a2bd-a3fc00e583fa"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2
+   }
+  }
+ ]
+}

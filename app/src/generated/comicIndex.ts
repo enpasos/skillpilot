@@ -2514,6 +2514,762 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "9460c3ff-e72d-4107-bc73-087d217200aa",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Skalarprodukt gleich null? Warum Pythagoras den rechten Winkel verrät",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/skalarprodukt-rechter-winkel",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.de.thumb.webp"
+      },
+      "en": {
+        "title": "Dot Product Equals Zero? Why Pythagoras Reveals Right Angles in 3D",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/skalarprodukt-rechter-winkel/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "18be713b-7d90-4f01-b60a-5582ac4df0e8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Pfeile um $120^\\circ$, aber Bahnen um $60^\\circ$? Schnittwinkel zweier Geraden",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-zweier-geraden",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.de.thumb.webp"
+      },
+      "en": {
+        "title": "Vectors at $120^\\circ$, Yet Tracks at $60^\\circ$? Intersection Angle of Two Lines",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-zweier-geraden/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f613634b-39fb-5021-9970-790ef34c9932",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Trotz $s, t \\le 1$ neben dem Segel? Dreieck und Parallelogramm im Raum",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-parallelogramm-dreieck",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.de.thumb.webp"
+      },
+      "en": {
+        "title": "Outside the Sail Despite $s, t \\le 1$? Triangles vs. Parallelograms in 3D",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-parallelogramm-dreieck/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9cc650e0-100d-5ae1-a83b-2b854ab7c5c8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Lot statt zweier Spannpfeile? Von der Normalen zur Koordinatenform",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/normalenvektor-koordinatenform",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Normal Instead of Two Spanning Vectors? Coordinate Form of a Plane",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/normalenvektor-koordinatenform/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Passt der vierte Messpunkt aufs Dach? Ebene aus drei Punkten",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-aus-drei-messpunkten",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Does the Fourth Point Fit the Roof? Building a Plane from Three Points",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-aus-drei-messpunkten/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum Sinus bei Gerade–Ebene? Der $90^\\circ$-Trick mit der Normalen",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-gerade-und-ebene",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Sine for Line–Plane Angles? The $90^\\circ$ Complement with the Normal",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-gerade-und-ebene/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum ausgerechnet $e \\approx 2{,}718$? Wo Höhe gleich Steigung ist",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/e-funktion-steigung-wert",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Base $e \\approx 2.718$? Where Height Equals Slope Everywhere",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/e-funktion-steigung-wert/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "$+25\\,\\%$ pro Stunde ist nicht $e^{0{,}25t}$! Basiswechsel mit $\\ln(a)$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/basiswechsel-e-schreibweise",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.de.thumb.webp"
+      },
+      "en": {
+        "title": "$+25\\%$ per Hour Is Not $e^{0.25t}$! Switching Bases with $\\ln(a)$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/basiswechsel-e-schreibweise/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wie warm ist das Zimmer? Grenztemperatur aus Messdaten knacken",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/begrenztes-wachstum-grenzwert",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.de.thumb.webp"
+      },
+      "en": {
+        "title": "How Warm Is the Room? Finding the Limit Temperature from Data",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/begrenztes-wachstum-grenzwert/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum dreimal so steil? Die innere Steigung bei $e^{kx}$ und $a^x$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/ableitung-innere-steigung",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Three Times as Steep? Inner Slope for $e^{kx}$ and $a^x$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/ableitung-innere-steigung/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "49f9059a-876c-5051-8146-d008b5cc691c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst hinten, dann uneinholbar: Warum $e^x$ jede Potenz $x^n$ schlägt",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/exponential-schlaegt-potenz",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Behind Early, Unstoppable Later: Why $e^x$ Beats Every Power $x^n$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/exponential-schlaegt-potenz/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst Schub, dann Bremse: Produktregel bei gedämpften Signalen",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/produktregel-daempfung",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Push First, Brake Later: Product Rule for Damped Signals",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/produktregel-daempfung/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im Schnitt 2 m/s, auf der Anzeige 3 m/s: Sekante gegen Tangente",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/sekante-und-tangente",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.de.thumb.webp"
+      },
+      "en": {
+        "title": "2 m/s on Average, 3 m/s Right Now: Secant vs. Tangent",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/sekante-und-tangente/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zurück am Nullpunkt, aber 14 m gerollt: Fläche im t-v-Diagramm",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/ort-und-strecke-nach-umkehr",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.de.thumb.webp"
+      },
+      "en": {
+        "title": "At Position 0 m After Rolling 14 m: Signed Area on a t-v Graph",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/ort-und-strecke-nach-umkehr/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Temposchritte, wachsende Wege: 1 m, 3 m, 5 m bei konstantem a",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/gleichmaessige-beschleunigung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Equal Speed Steps, Growing Distances: 1 m, 3 m, 5 m at Constant a",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/gleichmaessige-beschleunigung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fährt nach rechts, aber Kraft nach links? $\\sum F_{\\mathrm{ext}} = m \\cdot a$ statt Tempo-Mythos",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/kraeftebilanz-und-beschleunigung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Moving Right While Net Force Points Left? $\\sum F_{\\mathrm{ext}} = m \\cdot a$ vs. the Speed Myth",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/kraeftebilanz-und-beschleunigung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e918b31f-6f39-5dee-ade6-3617080fb24f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Konstantes Tempo, trotzdem beschleunigt: Warum $F_{\\mathrm{z}} = m v^2 / r$ nach innen zieht",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/zentripetalkraft-kreisbahn",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.de.thumb.webp"
+      },
+      "en": {
+        "title": "Constant Speed, Still Accelerating: Why $F_{\\mathrm{c}} = m v^2 / r$ Pulls Inward",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/zentripetalkraft-kreisbahn/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleichzeitig am Boden! Warum Vorwärtstempo die Fallzeit nicht verlängert",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/waagerechter-wurf-ueberlagerung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Landing Instant! Why Forward Speed Never Adds Flight Time",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/waagerechter-wurf-ueberlagerung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Doppeltes Tempo, vierfache Energie! Warum $E_{\\mathrm{kin}} = \\frac{1}{2} m v^2$ mit $v^2$ wächst",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kinetische-energie-quadrat",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.de.thumb.webp"
+      },
+      "en": {
+        "title": "Double Speed, Fourfold Energy! Why $E_{\\mathrm{kin}} = \\frac{1}{2} m v^2$ Scales with $v^2$",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kinetische-energie-quadrat/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schwerer Wagen, gleicher Gipfel! Energieerhaltung $E_{\\mathrm{pot}} + E_{\\mathrm{kin}}$ auf der Bahn",
+        "path": "/comics/physik/e2-energie-impuls-waerme/energieerhaltung-achterbahn",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.de.thumb.webp"
+      },
+      "en": {
+        "title": "Heavier Cart, Same Peak! Energy Conservation $E_{\\mathrm{pot}} + E_{\\mathrm{kin}}$ on the Coaster",
+        "path": "/comics/physik/e2-energie-impuls-waerme/energieerhaltung-achterbahn/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schub minus Bremse: Kraftstoß $J = \\Delta p$ als Fläche im $t$-$F$-Diagramm",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kraftstoss-kraft-zeit-flaeche",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.de.thumb.webp"
+      },
+      "en": {
+        "title": "Push Minus Brake: Impulse $J = \\Delta p$ as Signed Area on a $t$-$F$ Graph",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kraftstoss-kraft-zeit-flaeche/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dreimal gleicher Gesamtimpuls! Wie $E_{\\mathrm{kin}}$ elastische und unelastische Stöße trennt",
+        "path": "/comics/physik/e2-energie-impuls-waerme/elastische-unelastische-stoesse",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Momentum Three Ways! How $E_{\\mathrm{kin}}$ Separates Elastic and Inelastic Collisions",
+        "path": "/comics/physik/e2-energie-impuls-waerme/elastische-unelastische-stoesse/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "In Höhe $R_E$ ohne Erdanziehung? Warum $F_G = G \\frac{M m}{r^2}$ ab dem Erdmittelpunkt zählt",
+        "path": "/comics/physik/e2-energie-impuls-waerme/gravitationsgesetz-und-abstand",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Gravity at Altitude $R_E$? Why $F_G = G \\frac{M m}{r^2}$ Counts from Earth's Center",
+        "path": "/comics/physik/e2-energie-impuls-waerme/gravitationsgesetz-und-abstand/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warm trotz Wärmeabgabe! Der erste Hauptsatz $\\Delta U = Q + W$ an der Luftpumpe",
+        "path": "/comics/physik/e2-energie-impuls-waerme/erster-hauptsatz-innere-energie",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Warming Up While Losing Heat! The First Law $\\Delta U = Q + W$ in an Air Pump",
+        "path": "/comics/physik/e2-energie-impuls-waerme/erster-hauptsatz-innere-energie/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drinnen null, außen gebündelt! Feldlinien, Faraday-Käfig und Spitzenwirkung",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/feldlinien-und-faraday",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Inside, Focused at Tips! Field Lines, Faraday Cage, and Sharp Points",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/feldlinien-und-faraday/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schräger Umweg, gleiche Energie! Spannung $U$ und $|U| = E \\cdot d$ im Plattenfeld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/arbeit-und-spannung",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Diagonal Detour, Same Energy! Voltage $U$ and $|U| = E \\cdot d$ Between Parallel Plates",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/arbeit-und-spannung/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum der Faktor $\\frac{1}{2}$? Feldenergie $E_{\\mathrm{el}} = \\frac{1}{2} C U^2$ im Kondensator",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/energie-im-kondensator",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why the Factor $\\frac{1}{2}$? Field Energy $E_{\\mathrm{el}} = \\frac{1}{2} C U^2$ in a Capacitor",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/energie-im-kondensator/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kleiner Strom, fast voller Kondensator! Laden, Entladen und $\\tau = R \\cdot C$",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kondensator-rc-kreis",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Tiny Current, Nearly Full Capacitor! RC Charging, Discharging, and $\\tau = R \\cdot C$",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kondensator-rc-kreis/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gegen das Feld auf Parabelbahn! Geladene Teilchen im homogenen E-Feld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/teilchen-im-querfeld",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Against the Field Along a Parabola! Charged Particles in a Uniform E-Field",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/teilchen-im-querfeld/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kreisbahn ohne Tempoverlust! Teilchenspuren und Lorentzkraft im Magnetfeld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kreisbahn-magnetfeld",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Circular Track, Constant Speed! Charged-Particle Orbits in a Magnetic Field",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kreisbahn-magnetfeld/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Starkes Feld, trotzdem 0 Volt? Induktionsgesetz und Lenz’sche Regel",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/induktion-und-lenz",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Strong Field, Yet Zero Volts? Faraday's Law and Lenz's Law",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/induktion-und-lenz/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Halber Weg, erst ein Viertel Spannenergie! Energiebilanz bei Schwingungen",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/energie-in-schwingungen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Halfway Out, Only One-Quarter Spring Energy! Energy in Oscillations",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/energie-in-schwingungen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spannung null, Strom auf Maximum! Energiewechsel im LC-Schwingkreis",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/lc-schwingkreis",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Voltage, Peak Current! Field Energy Exchange in an LC Circuit",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/lc-schwingkreis/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Der Berg reist, das Bändchen bleibt! Wellenlänge, Frequenz und $v = \\lambda \\cdot f$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/laufende-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.de.thumb.webp"
+      },
+      "en": {
+        "title": "The Crest Travels, the Ribbon Stays! Wavelength, Frequency, and $v = \\lambda \\cdot f$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/laufende-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d716a35e-e422-5aba-b39a-f2e22f1e1e74",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spiegeln, Knicken, Auffächern! Reflexion, Brechung und Beugung nach Huygens",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/huygens-und-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Mirror, Bend, Fan Out! Reflection, Refraction, and Diffraction via Huygens",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/huygens-und-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d5772db3-120c-5c37-ab46-2336d02236b0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Knotenabstand ist nur $\\frac{1}{2}\\,\\lambda$! Stehende Wellen und Wellenlängenmessung",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/stehende-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Node Spacing Is Half a Wavelength! Standing Waves and Measuring $\\lambda$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/stehende-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mitte weiß, innen violett? Interferenz am Doppelspalt",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/doppelspalt-interferenz",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "White Center, Violet Inside? Double-Slit Interference",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/doppelspalt-interferenz/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ohne Masse trotzdem Impuls! Energie und Impuls von Photonen",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/photonen-energie-impuls",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.de.thumb.webp"
+      },
+      "en": {
+        "title": "Momentum Without Mass! Photon Energy and Momentum",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/photonen-energie-impuls/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Flutlicht rot: null Elektronen! Fotoeffekt und Einstein-Deutung",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/fotoeffekt-einstein",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.de.thumb.webp"
+      },
+      "en": {
+        "title": "Blazing Red, Zero Electrons! Photoelectric Effect and Einstein",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/fotoeffekt-einstein/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elektronen bilden Beugungsringe! De-Broglie-Wellen",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/de-broglie-wellen",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Electrons Form Diffraction Rings! De Broglie Waves",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/de-broglie-wellen/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Weg gespeichert, Streifen weg! Komplementarität am Doppelspalt",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/komplementaritaet-weg",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.de.thumb.webp"
+      },
+      "en": {
+        "title": "Path Stored, Fringes Gone! Complementarity at the Double Slit",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/komplementaritaet-weg/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im zweiten Niveau schon geviertelt! Energieniveaus des Wasserstoffatoms",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/wasserstoff-niveaus",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.de.thumb.webp"
+      },
+      "en": {
+        "title": "Quartered Already on Level Two! Hydrogen Energy Levels",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/wasserstoff-niveaus/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2824,6 +3580,104 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/mathematik",
       "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "79188019-dd56-5801-a3df-4b9c9cde34d9",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q2-richtungen-ebenen",
+      "en": "/comics/mathematik/q2-richtungen-ebenen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "d224db2c-5016-52ba-b6ab-5d367b1ed90b",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q1-wachstum-daempfung",
+      "en": "/comics/mathematik/q1-wachstum-daempfung/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "physics-e1",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/e1-bewegung-und-kraefte",
+      "en": "/comics/physik/e1-bewegung-und-kraefte/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-e2",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/e2-energie-impuls-waerme",
+      "en": "/comics/physik/e2-energie-impuls-waerme/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q1",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q1-elektrische-und-magnetfelder",
+      "en": "/comics/physik/q1-elektrische-und-magnetfelder/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q2",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q2-induktion-schwingung-wellen",
+      "en": "/comics/physik/q2-induktion-schwingung-wellen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q3",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q3-quanten-und-atomphysik",
+      "en": "/comics/physik/q3-quanten-und-atomphysik/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
     }
   }
 ]

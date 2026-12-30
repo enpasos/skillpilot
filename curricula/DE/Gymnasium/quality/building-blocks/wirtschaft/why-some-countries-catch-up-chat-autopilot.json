@@ -1,0 +1,651 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2d2aaafb-0eda-5b28-9175-3ad57d2fe7a9",
+ "label": "why-some-countries-catch-up",
+ "title": "Warum manche Länder aufholen",
+ "taskId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+ "contentSha256": "sha256:a2a29987d730e6d4f82c470b4e9356d0f380bba2d16c9d2ecc91d97e577e2ba0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 137,
+   "firstGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "chosenBy": "backend",
+   "startedInTurn": 136
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+     "completed": true,
+     "turn": 141,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 139,
+   "conversation": 29,
+   "stoppedAtGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 140,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf73ddcd1a7aed433d4fe9f23ab17d209a7a053a5e02fc48cfec5029e7ef7f1a",
+    "rubricRevision": "sha256:1d68b4f6df287099f88e4297650f6d594a926b49f88275dbb7ddb6dbac50b87b",
+    "fingerprint": "sha256:495257c77b509fbe740bc2276261c7551e81271a248b25022c0d9a03569bb6e6",
+    "passedAt": "2026-12-28T23:04:46.098728Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 142,
+   "taskCoverage": 1,
+   "handedInTurn": 143,
+   "evaluatedInTurn": 143,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 143,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 143,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf73ddcd1a7aed433d4fe9f23ab17d209a7a053a5e02fc48cfec5029e7ef7f1a",
+    "rubricRevision": "sha256:1d68b4f6df287099f88e4297650f6d594a926b49f88275dbb7ddb6dbac50b87b",
+    "fingerprint": "sha256:495257c77b509fbe740bc2276261c7551e81271a248b25022c0d9a03569bb6e6",
+    "passedAt": "2026-12-28T23:04:46.098728Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "toTitle": "Folgen der Abwanderung von Fachkräften analysieren",
+   "to": {
+    "block": "when-skilled-workers-emigrate",
+    "unitId": "55279dca-6c1b-52f5-b695-1543f278c12e"
+   },
+   "turn": 143,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 136,
+   "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 143,
+   "goalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:03:00.494Z",
+   "endedAt": "2026-12-28T23:03:28.278Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:03:29.239Z",
+   "endedAt": "2026-12-28T23:04:53.224Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850": "Bedingungen für das Aufholen eines Landes begründen",
+  "3eae4fcf-828f-5d6e-ae8a-07521715560d": "Ondava und Tirsan: zwanzig Jahre im Vergleich",
+  "6de44afa-7f91-5fa4-9292-ec06e86e97a4": "Folgen der Abwanderung von Fachkräften analysieren",
+  "67a73ba8-261a-5a8d-a630-c662bef92ab0": "Lumit aus Toruna"
+ },
+ "cost": {
+  "coachUsd": 0.4559,
+  "learnerUsd": 0.0983,
+  "totalUsd": 0.5542
+ },
+ "startedAt": "2026-12-28T23:03:00.494Z",
+ "finishedAt": "2026-12-28T23:04:53.224Z",
+ "transcript": [
+  {
+   "index": 136,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mittel und Wirkung**\n\n*1. Bericht mit Fotos und Kampagne (Öffentlichkeit, Konsumenten):* Das wirkt zuerst auf die Kunden in den Käuferländern. Sie fragen bei den Herstellern nach der Herkunft. Die Hersteller fürchten um Ruf und Absatz und wollen selbst eine klare Regel. Regierungen merken, dass das Thema Wähler und Unternehmen beschäftigt, und haben so einen Grund zuzustimmen.\n\n*2. Beratung kleiner Staaten (Expertise):* Sie wirkt zuerst auf die Regierungen und Behörden dieser Staaten. Sie lernen, wie man Gruben prüft. Dadurch sinken für sie die Kosten und die Unsicherheit, ein Abkommen umzusetzen, und sie können eher zustimmen.\n\n*Beurteilung:* Ein Beitrag ist plausibel, aber nicht bewiesen. Dafür spricht die zeitliche Abfolge (Bericht, Kampagne, Klage, Beratung, Abkommen), und Tausende haben mitgemacht. Die Abfolge allein zeigt aber keine Ursache. Das Material sagt nicht, warum die zwölf Regierungen zugestimmt haben, oder ob Hersteller Druck gemacht haben.\n*Andere Ursache:* Toruna wollte den Handel ohnehin stärker kontrollieren, weil durch Schmuggel Steuern entgehen.\n\n**B. Zahlen aus Toruna**\n\nJahr 3: 8 000 + 4 000 = 12 000\nJahr 6: 3 000 + 6 000 = 9 000\nVeränderung: −3 000, also −25 %. (Lumit −5 000, Kupfer +2 000; Probe: −5 000 + 2 000 = −3 000)\n\n*Behauptung:* Sie stimmt so nicht. Die 5 000 sind nur der Rückgang bei Lumit. Ein Teil kann in die Kupfergruben in denselben Tälern gewechselt sein. Außerdem sind es zwei Stichtagszahlen und keine verfolgten Personen. Man weiß nicht, wer die Ausbeutung verlassen hat und wer neu dazugekommen ist. Netto sind es 3 000 weniger, aber auch das ist nicht automatisch die Zahl der durch das Zertifikat Befreiten. Es könnten mehr oder weniger Menschen entkommen sein, und andere Ursachen (z. B. sinkende Nachfrage, strengere Kontrollen gegen Schmuggel) sind möglich.\n\n*Kupfer:* Das Abkommen gilt nur für Lumit. Betreiber, die Menschen ausbeuten, können auf Kupfer ausweichen, weil man dort kein Zertifikat braucht. Auch Arbeiter aus geschlossenen oder kontrollierten Lumitgruben könnten aus Not dorthin gegangen sein (Verlagerung). Das ist möglich, aber durch die Zahlen nicht belegt.\n\n*Fehlende Angabe:* Wohin sind die früher in Lumitgruben Ausgebeuteten gegangen (Verfolgung der Personen)? Auch hilfreich wäre die Entwicklung in einem vergleichbaren Lumitgebiet ohne Abkommen.\n\n**C. Belmar**\n\n160 t ausgeführt − 100 t gefördert − 0 t gemeldete Einfuhr = 60 t\n\nMindestens 60 t können nicht aus Belmars Gruben stammen. Sie müssen ohne Meldung eingeführt (geschmuggelt) und dann mit einem Zertifikat aus Belmar als eigenes Lumit ausgeführt worden sein. Die Zertifikate dafür sind also falsch. „Mindestens“, weil auch ein Teil der 100 t im Land geblieben sein könnte; dann wäre noch mehr fremdes Lumit ausgeführt worden. Ob das fremde Lumit aus Gruben mit Ausbeutung kommt, sagen die Daten nicht.\n\n*Warum die NGO das nicht selbst beenden kann:* Sie hat keine staatliche Macht. Sie darf weder Zertifikate entziehen noch Grenzen kontrollieren oder strafen. Das können nur die Behörden und Gerichte.\n*Beitrag:* Mit einem Bericht kann sie die Lücke von 60 t öffentlich machen. Dann geraten die Behörde in Belmar, die anderen Vertragsstaaten und die Käufer unter Druck, nachzuprüfen.\n\n**D. Legitimität**\n\n*Schluss des Verbands:* Er ist nicht gültig. Er setzt voraus, dass nur Gewählte Einfluss nehmen dürfen. Das stimmt nicht: Auch Verbände (wie der Bergbauverband selbst), Bürger oder Medien dürfen Einfluss nehmen. Stollenlicht hat das Abkommen auch nicht selbst beschlossen, das haben die Regierungen getan.\n\n*Dafür:* Eine Universität hat die Angaben im Bericht geprüft und bestätigt. Der Einfluss beruht also auf richtigen Informationen über ein schweres Unrecht.\n*Dagegen:* Die Grubenarbeiter in Toruna, die direkt betroffen sind, wurden nicht gefragt, und ihr Wunsch nach Hilfe bei Grubenschließungen fehlt.\n\n*Abwägung:* Ich halte den Einfluss für überwiegend gerechtfertigt. Die geprüften Fakten wiegen schwerer, weil Kinder- und Zwangsarbeit Grundrechte verletzen und die Entscheidung am Ende bei Regierungen lag, die die Arbeiter selbst hätten anhören können. Die fehlende Beteiligung ist aber ein echter Mangel. Die späte Offenlegung der Geldquelle (30 % von einer Firma für Lampen ohne Lumit, möglicher Interessenkonflikt) schwächt das Vertrauen zusätzlich.\n\n*Änderung:* Die Gewerkschaft und andere Betroffene sollten vor Forderungen verbindlich angehört werden, zum Beispiel mit Sitzen in einem Beirat mit Mitspracherecht. (Außerdem sollten Geldgeber sofort offengelegt werden.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Prüfung ist bestanden.** „Lumit aus Toruna“ ist als beherrscht gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Mittel und Wirkung | 3/3 | Für zwei Mittel hast du erklärt, wen sie erreichen und warum Regierungen deshalb zustimmen könnten. Du hast Abfolge und Ursache sauber getrennt und Torunas eigenes Interesse wegen des Schmuggels genannt. |\n| **B** Zahlen aus Toruna | 3/3 | Der Rückgang um 3 000 stimmt. Du hast begründet, warum er nicht die Zahl der Befreiten ist, die Verlagerung zum Kupfer erklärt und eine passende fehlende Angabe genannt. |\n| **C** Belmar | 3/3 | Du hast aus den mindestens 60 t auf falsche Zertifikate geschlossen. Außerdem hast du die Grenzen der NGO und ihren möglichen Beitrag gezeigt. |\n| **D** Legitimität | 3/3 | Du hast den Schluss des Verbands zurückgewiesen, beide Seiten gewichtet und eine konkrete Änderung vorgeschlagen. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Bericht und Kampagne hast du als *ein* Mittel zusammengefasst. Mit der Beratung hattest du trotzdem zwei. In einer Klausur trennst du sie besser, also Missstand öffentlich machen (wirkt auf Wähler) und Kampagne (wirkt über Kunden auf Hersteller).\n- **B:** Die Musterlösung schätzt die Wirkung über ein ähnliches Land ohne Abkommen: Man vergleicht, wie sich die Zahl dort und in Toruna verändert hat. Du hattest diese Idee ebenfalls genannt.\n- **D:** Auch das Gegenurteil wäre mit guter Begründung voll gewertet worden, etwa weil die fehlende Anhörung der Gewerkschaft schwerer wiegt.\n\nAls Nächstes käme **„Bedingungen für das Aufholen eines Landes begründen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen\n\nDie Leitfrage lautet: **Warum holen manche Länder auf und andere nicht?** Am Ende kannst du das nachrechnen und mit Daten begründen.\n\nZum Einstieg drei Länder (Modelldaten). Palura ist ein Schwellenland, Lorun ein Entwicklungsland, und beide wollen zum reichen Arvia aufschließen.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | Arvia | Palura | Lorun |\n|---|---|---|---|\n| 2005 | 40 000 | 8 000 | 2 000 |\n| 2015 | 44 000 | 13 200 | 2 200 |\n| 2025 | 50 000 | 20 000 | 2 500 |\n\n„Real“ heißt, dass Preisänderungen herausgerechnet sind. Internationale Dollar gleichen Preisunterschiede zwischen den Ländern aus.\n\n**Deine erste Einschätzung:** Jemand sagt: „Lorun ist von 2 000 auf 2 500 Dollar reicher geworden, also holt es auf.“ Stimmt das? Und wie sieht es bei Palura aus? Begründe mit einer Rechnung, so wie du es für sinnvoll hältst.\n\nWenn dir das neu ist, sag es einfach, dann erkläre ich es dir zuerst am Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, Lorun holt nicht auf: Es wächst von 2005 bis 2025 um 25 % (2 500 / 2 000 = 1,25), Arvia aber auch (50 000 / 40 000 = 1,25), also bleibt Lorun bei 5 % von Arvias Einkommen, und der Abstand wächst sogar von 38 000 auf 47 500 Dollar.\n\nPalura holt dagegen auf, weil sein Anteil an Arvias Einkommen von 20 % (8 000 / 40 000) auf 40 % (20 000 / 50 000) steigt und der Abstand von 32 000 auf 30 000 Dollar sinkt.",
+   "coach": [
+    "Richtig, beides. Du hast auch gesehen, dass Lorun trotz Wachstum bei 5 % bleibt. Entscheidend ist der **Anteil**: Bei Palura zeigt er das Aufholen. Dass auch der Dollarabstand etwas sinkt, ist dafür nicht nötig. Ein Land kann aufholen, während der Abstand in Dollar noch wächst.\n\nJetzt geht es um das *Warum*, an einem neuen Fall. Verglichen wird das Entwicklungsland Sova mit dem Schwellenland Maruna, das diesmal das reichere Land ist. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an. Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt. Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen? Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler.\n\nEine Wirkungskette ist eine Folge von Schritten nach dem Muster „A führt zu B, deshalb C“. Wenn du dazu erst ein Beispiel an Palura sehen möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen**\n\nEs geht um die Frage, warum manche Länder aufholen und andere nicht. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?\n\nHier ist eine neue Aufgabe dazu. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel.\n\n### Sova und Maruna: erst näher, dann weiter weg?\n\nVerglichen wird das Entwicklungsland **Sova** mit dem reicheren Schwellenland **Maruna**. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner (internationale Dollar) | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an.\n- Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt.\n- Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen?\n- Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler.\n\nDu kannst alles auf einmal schicken oder mit a) anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- 2005: 1 500 / 6 000 = 25 %\n- 2015: 2 800 / 8 000 = 35 %\n- 2025: 3 600 / 12 000 = 30 %\n\nSova holte von 2005 bis 2015 auf. Von 2015 bis 2025 fiel es relativ wieder zurück, obwohl sein Einkommen weiter stieg.\n\n**b)**\n- Wirtschaftlich: Die Investitionsquote stieg von 15 % auf 24 %. → Es gibt mehr Maschinen, Gebäude und Infrastruktur. → Jede Arbeitskraft kann pro Stunde mehr herstellen. → Das Einkommen je Einwohner steigt.\n- Sozial: Die Schuljahre stiegen von 4 auf 6. → Die Menschen können besser lesen und rechnen und neue Technik eher bedienen. → Die Produktivität steigt. → Das Einkommen je Einwohner steigt. Das wirkt wahrscheinlich erst mit Verzögerung, wenn die Schulabgänger arbeiten.\n\n**c)**\n- Kette: Mehr Betriebe müssen Bestechungsgeld zahlen (15 % → 40 %). → Investieren wird teurer und unsicherer. → Die Investitionsquote sinkt von 24 % auf 16 %. → Der Kapitalstock und die Produktivität wachsen langsamer. → Das Einkommen wächst nur um 800 / 2 800 ≈ 29 %, in Maruna um 50 %.\n- Exporte: Der Anteil bleibt bei 22 %. Ein Rückgang der Exportquote kann die Schwäche also nicht erklären. Offen bleibt, was exportiert wird und zu welchen Preisen, und ob die Exporte Maruna gegenüber an Bedeutung verloren haben. Weil das BIP gewachsen ist, sind die Exporte auch absolut gestiegen, wenn man beides real betrachtet.\n- Kein Beweis: Die Dinge passieren nur gleichzeitig. Es könnte auch umgekehrt sein, oder etwas Drittes wie eine politische Krise oder ein Preisverfall bei Exportgütern hat Investitionen und Einkommen gedrückt.\n\n**d)** Die Zeitung schaut nur auf den absoluten Abstand. Sova wuchs um 1 300 / 1 500 ≈ 87 %, Maruna nur um 2 000 / 6 000 ≈ 33 %. Der Anteil stieg von 25 % auf 35 %, also hat Sova aufgeholt. Der Dollarabstand kann trotzdem größer werden, weil Maruna von einem viel höheren Niveau aus wächst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Bedingungen für das Aufholen eines Landes begründen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle drei Anteile stimmen. Du hast auch richtig erkannt, dass Sova ab 2015 zurückfiel, obwohl sein Einkommen weiter stieg.\n- **b)** Beide Wirkungsketten sind vollständig bis zum Einkommen je Einwohner. Stark ist der Hinweis, dass Bildung erst mit Verzögerung wirkt.\n- **c)** Deine Kette von der Bestechung bis zum langsameren Wachstum ist schlüssig, und der Vergleich von 29 % mit 50 % belegt das Zurückfallen. Auch die Grenzen hast du gut benannt: Gleichzeitigkeit, umgekehrte Richtung und eine dritte Ursache.\n- **d)** Du hast den Denkfehler genau getroffen: Entscheidend ist der Anteil, nicht der Abstand in Dollar.\n\n**Eine Ergänzung zu c):** Die gleichbleibende Exportquote schließt die Exporte nicht ganz als Erklärung aus. Von 2005 bis 2015 stieg sie von 10 % auf 22 %, danach nicht mehr. Ein möglicher zusätzlicher Schub aus dem Export könnte also ausgeblieben sein. Ob das so war, zeigt die Quote allein nicht.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ondava und Tirsan: zwanzig Jahre im Vergleich“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ondava und Tirsan: zwanzig Jahre im Vergleich**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile einmal vollständig ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nOndava ist ein Entwicklungsland, Tirsan ein Schwellenland und Helmark ein reiches Land. Alle Angaben sind erfundene Modelldaten.\n\n**Tabelle 1: Reales Einkommen je Einwohner in internationalen Dollar**\n\n| Land | 2004 | 2014 | 2024 |\n|---|---|---|---|\n| Ondava | 2 000 | 3 000 | 6 000 |\n| Tirsan | 10 000 | 20 000 | 24 000 |\n| Helmark | 40 000 | 50 000 | 60 000 |\n\n**Tabelle 2: Bedingungen in Ondava und Tirsan**\n\n| Angabe | Ondava 2004 | Ondava 2014 | Ondava 2024 | Tirsan 2004 | Tirsan 2014 | Tirsan 2024 |\n|---|---|---|---|---|---|---|\n| Investitionen, Anteil am BIP | 14 % | 15 % | 26 % | 28 % | 32 % | 22 % |\n| Exporte, Anteil am BIP | 8 % | 9 % | 22 % | 25 % | 40 % | 41 % |\n| Schuljahre der Erwachsenen im Durchschnitt | 3 | 6 | 7 | 7 | 9 | 10 |\n| Betriebe, die bei Streit um Verträge den Gerichten vertrauen (Umfrage) | 20 % | 20 % | 55 % | 60 % | 62 % | 35 % |\n\n**Was in den Ländern geschah**\n\n- Ondava darf seine Waren seit 2015 zollfrei nach Helmark verkaufen, also ohne Abgabe an der Grenze. Seit 2016 gibt es neue Gerichte für Streit zwischen Betrieben.\n- Tirsan darf seine Waren schon seit 2003 zollfrei nach Helmark verkaufen. Seit 2017 ändert die Regierung die Regeln für Betriebe oft und ohne Ankündigung.\n\n**Zwei Vorschläge für Tirsan**\n\nTirsans Regierung will, dass das Land in den nächsten zehn Jahren näher an Helmark heranrückt. Beide Vorschläge kosten gleich viel. Das Geld reicht nur für einen.\n\n- **Vorschlag Zuschuss:** Betriebe bekommen fünf Jahre lang Geld für neue Maschinen. Die ersten Maschinen laufen nach etwa einem Jahr. An den Gerichten und Regeln ändert sich nichts.\n- **Vorschlag Regeln:** Der Staat stellt mehr Richterinnen und Richter ein. Neue Regeln für Betriebe muss er zwei Jahre vorher ankündigen. Fachleute erwarten, dass das Vertrauen der Betriebe erst nach etwa vier Jahren wieder wächst.\n\n---\n\n### Aufgaben\n\n**A.** Berechne für Ondava und für Tirsan, wie viel Prozent von Helmarks Einkommen sie 2004, 2014 und 2024 erreichten.\n\nEine Zeitung schreibt: „Von 2014 bis 2024 stieg das Einkommen je Einwohner in Tirsan um 4 000 Dollar, in Ondava nur um 3 000 Dollar. Also hat Tirsan in dieser Zeit stärker zu Helmark aufgeholt.“ Beurteile diesen Schluss mit deinen Ergebnissen.\n\nBerechne außerdem, wie viel Prozent von Tirsans Einkommen Ondava 2004 und 2014 erreichte, und gib an, ob Ondava in dieser Zeit gegenüber Tirsan aufholte oder zurückfiel.\n\n**B.** Gib an, um wie viele Jahre die Schuljahre in Ondava in jedem der beiden Jahrzehnte stiegen. Vergleiche das mit dem Jahrzehnt, in dem Ondava stärker zu Helmark aufholte.\n\nSchließe dann von der Wirkung auf mögliche Ursachen: Erkläre mit einer wirtschaftlichen und einer politischen Angabe aus Tabelle 2, welche Bedingungen sich in diesem Jahrzehnt deutlich verbesserten und wie sie das Aufholen begünstigt haben können. Erkläre dabei auch, wie sie mit der Bildung zusammenwirken können.\n\n**C.** Ein Verband schreibt: „Seit 2015 verkauft Ondava zollfrei nach Helmark, und seitdem ist sein Einkommen je Einwohner gewachsen. Das beweist: Der freie Zugang zum Markt hat das Wachstum verursacht. Jedes ärmere Land, das zollfrei in ein reiches Land verkaufen darf, holt in jedem Jahrzehnt auf.“\n\nErkläre, wie der Zugang zum Markt das Wachstum in Ondava begünstigt haben kann. Beurteile, ob die Angaben die Ursache beweisen. Zeige dazu, wie eine andere Veränderung in Ondava auch ohne den Zollabbau zum Wachstum beigetragen haben könnte.\n\nPrüfe zum Schluss den letzten Satz des Verbands an Tirsan. Berechne dazu, um wie viel Prozent das reale Einkommen je Einwohner in Tirsan und in Helmark von 2014 bis 2024 jeweils wuchs.\n\n**D.** Nenne für die Zeit von 2014 bis 2024 eine Veränderung aus Tabelle 2 mit beiden Werten, die zu Tirsans Entwicklung gegenüber Helmark passt. Entscheide, welchen Vorschlag Tirsan für sein Zehnjahresziel wählen soll. Erkläre für jeden Vorschlag, wie er das reale Einkommen je Einwohner erhöhen könnte. Wäge je einen Grund aus dem Material für den Zuschuss und für die neuen Regeln gegeneinander ab. Begründe dabei, wie der gewählte Vorschlag Tirsan helfen könnte, beim Einkommen je Einwohner über die zehn Jahre prozentual schneller zu wachsen als Helmark."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteile an Helmarks Einkommen**\n\n| | 2004 | 2014 | 2024 |\n|---|---|---|---|\n| Ondava | 2 000 / 40 000 = 5 % | 3 000 / 50 000 = 6 % | 6 000 / 60 000 = 10 % |\n| Tirsan | 10 000 / 40 000 = 25 % | 20 000 / 50 000 = 40 % | 24 000 / 60 000 = 40 % |\n\nDer Schluss der Zeitung ist falsch. Sie vergleicht nur die Zuwächse in Dollar, ohne das Ausgangsniveau und Helmarks Wachstum zu beachten. Von 2014 bis 2024 stieg Ondavas Anteil von 6 % auf 10 %, es holte also auf. Tirsan blieb bei 40 % und holte trotz der 4 000 Dollar nicht auf.\n\nOndava im Vergleich zu Tirsan: 2004 waren es 2 000 / 10 000 = 20 %, 2014 noch 3 000 / 20 000 = 15 %. Ondava fiel also gegenüber Tirsan zurück.\n\n**B. Ondava**\n\nDie Schuljahre stiegen 2004–2014 um 3 Jahre (3 → 6) und 2014–2024 nur um 1 Jahr (6 → 7). Stärker aufgeholt hat Ondava aber im zweiten Jahrzehnt (+4 Prozentpunkte statt +1). Bildung und Aufholen liefen also nicht gleichzeitig.\n\n- Wirtschaftlich: Die Investitionsquote stieg von 15 % auf 26 % → mehr Maschinen und Infrastruktur → höhere Produktivität je Arbeitskraft → höheres Einkommen je Einwohner.\n- Politisch: Das Vertrauen in die Gerichte stieg von 20 % auf 55 % → Verträge lassen sich eher durchsetzen → weniger Risiko → Betriebe investieren mehr und handeln auch mit neuen Partnern → Produktivität und Einkommen steigen.\n- Zusammenwirken: Die Schulbildung aus dem ersten Jahrzehnt kann verzögert wirken. Besser gebildete Menschen können die neuen Maschinen bedienen. Umgekehrt braucht Bildung auch Arbeitsplätze mit Kapital, damit sie sich im Einkommen zeigt.\n\n**C. Marktzugang**\n\nMöglicher Weg: Ohne Zoll werden Ondavas Waren in Helmark billiger → mehr Nachfrage → die Exportquote steigt von 9 % auf 22 % → Betriebe investieren, produzieren in größeren Mengen und lernen neue Technik kennen → Produktivität und Einkommen steigen.\n\nEin Beweis ist das nicht. Es ist nur eine zeitliche Abfolge, und gleichzeitig änderte sich anderes. Seit 2016 gibt es neue Gerichte. Sie können das Vertrauen erhöht haben, sodass Betriebe auch für den heimischen Markt mehr investiert hätten, selbst ohne Zollabbau. Auch die bessere Bildung kann beigetragen haben. Wie Ondava sich ohne den Zollabbau entwickelt hätte, wissen wir nicht.\n\nLetzter Satz des Verbands:\n- Tirsan: (24 000 − 20 000) / 20 000 = 20 %\n- Helmark: (60 000 − 50 000) / 50 000 = 20 %\n\nTirsan hatte in diesem ganzen Jahrzehnt zollfreien Zugang und wuchs nur genauso schnell wie Helmark. Es holte also nicht auf. Die Behauptung „jedes Land in jedem Jahrzehnt“ ist damit widerlegt. Der Marktzugang kann helfen, garantiert das Aufholen aber nicht.\n\n**D. Tirsan**\n\nPassende Veränderung: Das Vertrauen in die Gerichte sank von 62 % auf 35 % (die Investitionsquote außerdem von 32 % auf 22 %).\n\n- Zuschuss: Geld für Maschinen → Investitionen werden billiger → mehr Kapital je Arbeitskraft → höhere Produktivität → höheres Einkommen.\n- Regeln: Mehr Richter und angekündigte Änderungen → Streit wird schneller entschieden und die Zukunft planbarer → Vertrauen wächst → Betriebe investieren wieder von sich aus → Kapital, Produktivität und Einkommen steigen.\n\nAbwägung: Für den Zuschuss spricht, dass er schnell wirkt, weil die ersten Maschinen nach etwa einem Jahr laufen. Für die Regeln spricht, dass sie an der Veränderung ansetzen, die zu Tirsans Stillstand passt: dem gesunkenen Vertrauen bei häufigen, unangekündigten Änderungen.\n\n**Ich wähle den Vorschlag Regeln.** Der Zuschuss läuft nach fünf Jahren aus, und die Unsicherheit bleibt. Betriebe könnten dann wieder wenig investieren oder nur Käufe vorziehen, die sie ohnehin geplant hatten. Die Regeln wirken zwar erst nach etwa vier Jahren, dann bleiben aber noch rund sechs Jahre des Zeitraums. Steigen die Investitionen wieder in Richtung der früheren 32 %, kann Tirsan in diesen Jahren so viel schneller wachsen, dass es über das ganze Jahrzehnt mehr als Helmark schafft (bei Helmark wären das etwa 20 %, falls es so weiterwächst wie zuletzt). Sicher ist das nicht: Die vier Jahre sind nur eine Erwartung von Fachleuten, und der Rückgang der Investitionen kann auch andere Ursachen haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Ondava und Tirsan: zwanzig Jahre im Vergleich“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle Anteile stimmen. Du widerlegst die Zeitung mit den Anteilen und erkennst, dass Ondava gegenüber Tirsan zurückfiel. |\n| **B** | 3 / 3 | Du erklärst Investitionen und Gerichtsvertrauen jeweils mit einer Wirkungskette, verbindest beide mit der Bildung und vergleichst die 3 und 1 Schuljahre richtig. |\n| **C** | 3 / 3 | Du nennst einen Wirkungsweg und eine Alternative ohne Zollabbau. Mit je 20 % Wachstum widerlegst du die Behauptung an Tirsan. |\n| **D** | 3 / 3 | Du erklärst beide Vorschläge, wägst schnelle Wirkung gegen die Ursache des Problems ab und benennst die Unsicherheit. |\n\n**Zum Vergleich mit der Musterlösung** (zwei Feinheiten, ohne Punktabzug):\n- **C:** Ohne Zoll werden die Waren in Helmark nur dann billiger, wenn die Anbieter die Ersparnis weitergeben. Außerdem zeigen die Werte von 2014 und 2024 nicht, wann genau in diesem Zeitraum das Einkommen stieg. Das ist ein weiterer Grund gegen den Beweis des Verbands.\n- **D:** Auch die Wahl des Zuschusses wäre bei guter Begründung richtig gewesen, etwa wenn man den früheren Beginn stärker gewichtet.\n\nAls nächstes Thema steht **„Folgen der Abwanderung von Fachkräften analysieren“** an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3eae4fcf-828f-5d6e-ae8a-07521715560d",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de44afa-7f91-5fa4-9292-ec06e86e97a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 15.9
+   }
+  }
+ ]
+}

@@ -6,14 +6,18 @@ the same as the application. `read(path)` returns the parsed JSON file as it is 
 """
 from datetime import timedelta
 import math
+import json
+from pathlib import Path
+
+from canonical_school_course import with_shared_blocks
 
 STATUS = "docs/qa-ci/status/"
 SUBJECTS = STATUS + "curriculum-quality-status.json"  # the level of every Gymnasium subject and of its courses
 SCHOOL = STATUS + "school-building-block-quality-status.json"  # what their courses and blocks lack for M8 and M9
 COURSE = STATUS + "learning-unit-quality-status.json"  # M7 and M8 of a course of its own
 COURSE_BLOCKS = STATUS + "building-block-quality-status.json"  # M9 of its blocks and of the course
-COURSE_CATALOG = "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json"
-COURSE_KEY = "lineare-algebra"
+UNIT_COURSES = json.loads((Path(__file__).parent / "config/unit-courses.json").read_text())
+COURSE_BY_ID = {course["landscapeId"]: course for course in UNIT_COURSES}
 CRITERIA = ("path", "closing", "level", "chat", "acceptance")
 CONDITIONS = ("complete", "buildingBlocks", "folders", "order", "readable", "whole")  # of M8, as in the reports
 PIECES = {"lesson", "exercise", "closingTask"}
@@ -33,14 +37,16 @@ def state(awarded, met, missing):
 
 
 def block(row, question, part, course, met, missing):
-    return dict(id=row["unitId"], name=row["title"], question=question, part=part, course=course,
+    return dict(id=row["unitId"], owner=row.get("from"), name=row["title"], question=question, part=part, course=course,
                 state=state(row["awardedM9"], met, missing), open=[c for c in CRITERIA if c not in met],
                 missing=sorted(missing))
 
 
 def school_blocks(row, read):
     """The blocks of one school course in course order. The course file adds the question of each block."""
-    course = {b["id"]: b for b in read(f"scripts/config/canonical-course-{row['subject']}.json")["blocks"]}
+    def file(subject):
+        return read(f"scripts/config/canonical-course-{subject}.json")
+    course = {b["id"]: b for b in with_shared_blocks(file(row["subject"]), file)["blocks"]}
     if set(course) != {b["unitId"] for b in row["buildingBlocks"]}:
         raise ValueError(f"Der M9-Bericht passt nicht zum Kurs {row['subject']}.")
     by_id = {b["unitId"]: b for b in row["buildingBlocks"]}
@@ -64,19 +70,19 @@ def school_courses(row, subject, blocks):
             for c in row["wholeCourses"]]
 
 
-def own_course(read):
-    """Linear Algebra stands beside the school subjects. M8 and M9 need the award of the central reports."""
-    catalog = read(COURSE_CATALOG)
+def own_course(read, definition):
+    """Standalone unit courses stand beside the school subjects. M8 and M9 need the award of the central reports."""
+    catalog = read(f"{definition['directory']}/{definition['catalog']}")
     chart, learning = (next(row for row in read(path)["courses"] if row["landscapeId"] == catalog["landscapeId"])
                        for path in (COURSE, COURSE_BLOCKS))
     titles = {goal["id"]: goal["title"] for goal in catalog["goals"]}
     name = catalog["title"].split(" · ")[0]
     level = ("M9" if chart["awardedM8"] and learning["awardedM9"] else "M8" if chart["awardedM8"]
-             else "M7" if chart["verifiedGoals"] == chart["expectedGoals"] else None)
+             else "M7" if chart["expectedGoals"] > 0 and chart["verifiedGoals"] == chart["expectedGoals"] else None)
     blocks = []
     for row in learning["buildingBlocks"]:
-        part = titles[row["partId"]]
-        blocks.append(block(row, row["promise"], "Auffrischung" if part == name else part, None,
+        part = titles.get(row["partId"], name)
+        blocks.append(block(row, row["promise"], "Auffrischung" if definition["key"] == "lineare-algebra" and part == name else part, None,
                             [c for c in CRITERIA if row["criteria"][c]["met"]], []))
     done = sum(b["state"] == M9 for b in blocks)
     course = dict(name="Ganzer Kurs", short="Kurs", level=level, blocks=len(blocks), done=done, folders=chart["folders"], walks=2,
@@ -88,10 +94,11 @@ def own_course(read):
 
 
 def awarded(read):
-    """How many blocks of each course have M9; none before its report existed."""
+    """How many own blocks of each course have M9; none before its report existed. A shared block counts where it is built."""
     school, own = (read(path) or {"courses": []} for path in (SCHOOL, COURSE_BLOCKS))
-    return {**{row["subject"]: row["awardedBlocks"] for row in school["courses"]},
-            COURSE_KEY: sum(row["awardedBlocks"] for row in own["courses"])}
+    return {**{row["subject"]: row["awardedBlocks"] - sum(b["awardedM9"] and "from" in b for b in row["buildingBlocks"])
+               for row in school["courses"]},
+            **{COURSE_BY_ID[row["landscapeId"]]["key"]: row["awardedBlocks"] for row in own["courses"]}}
 
 
 def outlook(done, before, total, today):
@@ -110,12 +117,17 @@ def report(read, earlier, today):
     for row in read(SCHOOL)["courses"]:
         subject, blocks = levels.pop(row["landscapeId"]), school_blocks(row, read)
         courses.append((row["subject"], subject["subject"], subject["level"], blocks, school_courses(row, subject, blocks)))
-    courses.append((COURSE_KEY, *own_course(read)))
+    standalone = set()
+    for row in read(COURSE)["courses"]:
+        definition = COURSE_BY_ID[row["landscapeId"]]
+        key = definition["key"]
+        standalone.add(key)
+        courses.append((key, *own_course(read, definition)))
     result = []
     for key, name, level, blocks, whole in courses:
-        done = sum(b["state"] == M9 for b in blocks)
-        result.append(dict(key=key, name=name, level=level, school=key != COURSE_KEY, blocks=blocks, courses=whole,
-                           **outlook(done, before.get(key, 0), len(blocks), today)))
+        own = [b["state"] == M9 for b in blocks if not b["owner"]]
+        result.append(dict(key=key, name=name, level=level, school=key not in standalone, blocks=blocks, courses=whole,
+                           **outlook(sum(own), before.get(key, 0), len(own), today)))
     others = sorted(levels.values(), key=lambda row: (-int(row["maturity"][1:]), row["subject"].casefold()))
     return result + [dict(key=row["subject"].casefold().replace(" ", "-"), name=row["subject"], level=row["maturity"],
                           school=True, blocks=[], courses=[]) for row in others]

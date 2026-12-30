@@ -1,0 +1,1175 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6f5dc8c8-5c8d-590f-bccb-c6d07f81a19f",
+ "label": "borrowing-and-debt",
+ "title": "Kredit und Schulden",
+ "taskId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+ "contentSha256": "sha256:57be049a5e55f5154a0ebedb778dc25628fb4a9530a64e63d3bed1f64bb10828",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 80
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+     "completed": true,
+     "turn": 83,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+     "completed": true,
+     "turn": 89,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+     "completed": true,
+     "turn": 92,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 15,
+   "stoppedAtGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a32c9898e349dd89b6029198f68fe3f5fd5d2d993defc2c9a5ebc7a571655cf",
+    "rubricRevision": "sha256:94c902f17279a5de00e9cecea9fe7e4fc904f8d7f12e57b5b9473d7a5b16a6aa",
+    "fingerprint": "sha256:999721af83bacf07da8c46f85952f5dd9d37c0681cf4c30f057e1a3e8107e091",
+    "passedAt": "2026-12-28T21:36:06.321909Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 93,
+   "taskCoverage": 1,
+   "handedInTurn": 94,
+   "evaluatedInTurn": 94,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 94,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 94,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a32c9898e349dd89b6029198f68fe3f5fd5d2d993defc2c9a5ebc7a571655cf",
+    "rubricRevision": "sha256:94c902f17279a5de00e9cecea9fe7e4fc904f8d7f12e57b5b9473d7a5b16a6aa",
+    "fingerprint": "sha256:999721af83bacf07da8c46f85952f5dd9d37c0681cf4c30f057e1a3e8107e091",
+    "passedAt": "2026-12-28T21:36:06.321909Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+   "toTitle": "Werbung und Empfehlungen in sozialen Medien untersuchen",
+   "to": {
+    "block": "who-to-trust-when-shopping",
+    "unitId": "d32a5638-577b-541e-a115-136a44f328bc"
+   },
+   "turn": 95,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 80,
+   "goalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 90,
+   "goalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 95,
+   "goalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:32:58.618Z",
+   "endedAt": "2026-12-28T21:33:55.357Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:33:55.936Z",
+   "endedAt": "2026-12-28T21:36:23.110Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1153a5a3-89b7-567b-8b8f-0128a91cde41": "Kreditarten und Kreditsicherheiten vergleichen",
+  "0f7412bd-4c39-5d84-b5d4-484ef613d623": "Kreditangebote vergleichen",
+  "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c": "Überschuldungsrisiken beurteilen",
+  "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26": "Mateo und der Elektroroller",
+  "e673342c-693a-562f-a71d-2f44be1b0eb3": "Werbung und Empfehlungen in sozialen Medien untersuchen",
+  "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f": "Lernkarten - Haushalt, Geldanlage und Beruf",
+  "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5": "Vertragsschluss und Vertragsfolgen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6633,
+  "learnerUsd": 0.1403,
+  "totalUsd": 0.8036
+ },
+ "startedAt": "2026-12-28T21:32:58.618Z",
+ "finishedAt": "2026-12-28T21:36:23.110Z",
+ "transcript": [
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreditarten und Kreditsicherheiten vergleichen\n\nDamit beginnt der Abschnitt **„Kredit und Schulden“**. Nach dem Absichern von Risiken geht es jetzt darum: Wer trägt das Risiko, wenn man sich Geld leiht und nicht zurückzahlen kann?\n\n**Ein Fall zum Einstieg:**\nTarik (24) hat eine neue Arbeitsstelle, zu der kein Bus fährt. Er will ein gebrauchtes Auto für **6 000 Euro** kaufen und muss sich das Geld leihen. Eine Bank will oft eine **Sicherheit**, also etwas, worauf sie zugreifen darf, wenn er nicht zahlt. Drei Wege kommen in Frage:\n\n1. **Dispokredit:** Er überzieht sein Konto.\n2. **Ratenkredit mit Bürgschaft:** Seine Tante Vera bürgt für ihn.\n3. **Ratenkredit mit dem Auto als Sicherheit.**\n\n**Was ist deine erste Vermutung: Bei welchem Weg riskiert wer was?** Wenn dir Begriffe wie Bürgschaft oder Sicherheit noch neu sind, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f7412bd-4c39-5d84-b5d4-484ef613d623"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kreditarten und Kreditsicherheiten vergleichen\n\nDu vergleichst, **wie ein Haushalt sich Geld leihen kann und wer dabei welches Risiko trägt**.\n\n**Der Fall:** Tarik (24) will für 6.000 € ein gebrauchtes Auto kaufen, weil zu seiner neuen Arbeitsstelle kein Bus fährt. Dafür braucht er einen Kredit. Die Bank fragt sich: *Was passiert, wenn er nicht zahlt?* Deshalb verlangt sie oft eine **Sicherheit**, auf die sie dann zugreifen darf.\n\nDrei Wege stehen zur Wahl:\n\n1. **Dispokredit:** Tarik überzieht sein Konto.\n2. **Ratenkredit mit Bürgschaft:** Seine Tante Vera verspricht, für die Schuld einzustehen.\n3. **Ratenkredit mit dem Auto als Sicherheit:** Tarik darf das Auto fahren, es gehört aber bis zur letzten Rate der Bank (Sicherungsübereignung).\n\n**Deine erste Einschätzung:** Angenommen, Tarik verliert nach einem Jahr seine Stelle und kann nicht mehr zahlen. **Wer kann bei Weg 2 und bei Weg 3 jeweils was verlieren?**\n\nRate ruhig, auch wenn du unsicher bist. Wenn dir die drei Wege noch neu sind, erkläre ich sie dir zuerst genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f7412bd-4c39-5d84-b5d4-484ef613d623"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, bei Weg 2 muss Tante Vera den Rest zahlen und verliert also ihr eigenes Geld, während Tarik trotzdem weiter in der Schuld steht (dann bei ihr). Bei Weg 3 kann die Bank das Auto holen und verkaufen, dann verliert Tarik das Auto und kommt vielleicht schlechter zu einem neuen Job, und wenn der Erlös nicht reicht, muss er vermutlich den Rest noch zahlen.",
+   "coach": [
+    "**Das stimmt, und zwar in beiden Fällen.**\n\n- **Weg 2:** Vera muss für die offene Schuld zahlen. Tarik ist damit nicht frei, denn sie kann das Geld von ihm zurückverlangen. Endgültig verliert sie es, wenn er es ihr nicht erstatten kann. Ob die Bank es zuerst bei Tarik versuchen muss, hängt vom Vertrag und den gesetzlichen Regeln ab.\n- **Weg 3:** Auch richtig, einschließlich des Rests. Das „vermutlich“ kannst du streichen: Deckt der Erlös die Schuld nicht, bleibt Tarik den Rest schuldig. Und dass ohne Auto auch sein Arbeitsweg wegfällt, ist gut mitgedacht.\n\nJetzt wendest du das selbst auf einen neuen Fall an.\n\n### Eine Küche auf Kredit\n\nJette und Karim ziehen in eine Wohnung ohne Küche. Eine neue Küche kostet 5.000 €. Beide haben regelmäßigen Lohn, und ihnen gehört ein Auto. Sie überlegen drei Wege:\n\n- **Weg 1:** Sie überziehen ihr Konto mit dem Dispokredit.\n- **Weg 2:** Sie nehmen einen Ratenkredit, und Karims Bruder Sami bürgt.\n- **Weg 3:** Sie nehmen einen Ratenkredit, und ihr Auto dient als Sicherheit.\n\n**a)** Gib für jeden Weg an, welche Sicherheit nötig ist und wer sie gibt.\n\n**b)** Nach einem Jahr können Jette und Karim nicht mehr zahlen. Die restlichen 3.600 € sind fällig, müssen also jetzt gezahlt werden. Laut Vertrag darf die Bank die jeweilige Sicherheit nutzen, ohne erst zu versuchen, das Geld von Jette und Karim zu bekommen. Das Auto lässt sich für 2.900 € verkaufen. Vergleiche Weg 2 und Weg 3: Wer muss zahlen, und wer kann Geld oder das Auto verlieren? Berechne, wie viel Schuld nach dem Verkauf des Autos bleibt.\n\n**c)** Jette sagt: „Weg 1 ist der sicherste. Niemand bürgt, und das Auto bleibt bei uns.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: In einem anderen Fall verlangt die Bank Geld von einem Mann, der den Kredit gar nicht selbst aufgenommen hat. Erkläre, wie eine Kreditsicherheit dazu geführt haben kann. Nenne eine Frage, die er sich vor der Unterschrift hätte stellen sollen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Weg 1 (Dispo):** Jette und Karim stellen keine besondere Sicherheit. Die Bank verlässt sich auf ihren regelmäßigen Lohn und ihre Zahlungsfähigkeit.\n- **Weg 2:** Die Sicherheit ist eine Bürgschaft. Sami gibt sie, also eine dritte Person.\n- **Weg 3:** Die Sicherheit ist die Sicherungsübereignung des Autos. Jette und Karim geben sie selbst. Sie dürfen das Auto weiter fahren, aber es gehört bis zur Abzahlung der Bank.\n\n**b)**\n- **Weg 2:** Die Bank darf direkt von Sami die 3.600 € verlangen. Er verliert eigenes Geld. Jette und Karim sind nicht frei, sondern schulden es dann ihm. Können sie nicht zahlen, bleibt er darauf sitzen. Das Auto ist hier nicht als Sicherheit betroffen.\n- **Weg 3:** Die Bank verkauft das Auto. Rechnung: 3.600 € − 2.900 € = **700 € Restschuld** (Probe: 2.900 + 700 = 3.600). Jette und Karim verlieren das Auto und müssen die 700 € noch zahlen. Sami ist nicht beteiligt. Verkaufskosten habe ich nicht berücksichtigt, weil keine genannt sind.\n\n**c)** Jette verwechselt „keine Sicherheit hinterlegt“ mit „kein Risiko“. Ohne Bürge und ohne Auto haften sie trotzdem für die ganze Schuld. Zahlen sie nicht, kann die Bank das Geld einfordern und am Ende auch pfänden lassen, eventuell auch das Auto oder den Lohn. Außerdem sind die Zinsen beim Dispo meist deutlich höher als beim Ratenkredit, und es gibt keinen festen Tilgungsplan, sodass die Schulden lange stehen bleiben können.\n\n**d)** Der Mann hat wahrscheinlich für jemand anderen gebürgt, zum Beispiel für einen Freund oder Verwandten. Dieser konnte nicht mehr zahlen, deshalb hält sich die Bank an den Bürgen. Vor der Unterschrift hätte er sich fragen sollen: „Könnte und wollte ich die ganze Summe selbst bezahlen, wenn der andere ausfällt und ich das Geld nie zurückbekomme?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Kreditarten und Kreditsicherheiten vergleichen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **a)** Du hast jedem Weg die Sicherheit und den Sicherungsgeber richtig zugeordnet.\n- **b)** Die 700 € Restschuld stimmen. Gut auch, dass du Samis Zahlung von seinem endgültigen Verlust unterschieden hast.\n- **c)** Du hast den Kern getroffen: Keine besondere Sicherheit heißt nicht kein Risiko. Eine Ergänzung: Pfänden lassen kann die Bank erst über ein rechtliches Verfahren, und ein Teil des Lohns bleibt dabei geschützt.\n- **d)** Die Bürgschaft ist richtig erklärt, und deine Frage prüft genau das Risiko, auf das es ankommt.\n\nVon dieser Einheit ist noch **1 Lernkarte fällig**. Danach käme **„Kreditangebote vergleichen“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zu den Sicherheiten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1153a5a3-89b7-567b-8b8f-0128a91cde41",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f7412bd-4c39-5d84-b5d4-484ef613d623"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie im Kartenfenster; sag danach einfach „weiter“, dann geht es mit **„Kreditangebote vergleichen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 54,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreditangebote vergleichen\n\nVorhin ging es darum, wer bei einem Kredit welches Risiko trägt. Jetzt geht es darum, **welches Angebot günstiger ist und ob man es sich leisten kann**.\n\n**Der Fall:** Juna (19) macht eine Ausbildung und braucht für die Berufsschule einen neuen Laptop. Dafür will sie sich 1.000 € leihen. Sie zahlt nur die Monatsraten.\n\n| | Angebot A | Angebot B |\n|---|---|---|\n| Rate im Monat | 87 € | 45 € |\n| Laufzeit | 12 Monate | 24 Monate |\n| effektiver Jahreszins | ca. 8,3 % | ca. 7,8 % |\n\nDer **effektive Jahreszins** ist eine jährliche Vergleichszahl, in der Zinsen, Pflichtkosten und die Zahlungstermine stecken.\n\nJuna hat im Monat **1.100 € Einnahmen und 1.035 € Ausgaben**.\n\n**Deine erste Idee:** B hat die kleinere Rate *und* den niedrigeren Zins. Ist B damit auch der günstigere Kredit? Und welches Angebot würdest du Juna empfehlen?\n\nRechne gern schon los. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f7412bd-4c39-5d84-b5d4-484ef613d623"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e673342c-693a-562f-a71d-2f44be1b0eb3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Kreditarten und Kreditsicherheiten vergleichen“ ist gespeichert. Wenn du wiederkommst, starte auf skillpilot.com mit „Lernen starten“. Bis dann! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kreditangebote vergleichen\n\nEin Kredit kann mit kleiner Monatsrate bequem aussehen und trotzdem mehr kosten. Hier lernst du, Angebote so zu vergleichen, dass du beides siehst: was der Kredit kostet und ob du die Rate bezahlen kannst.\n\n**Der Fall:** Juna (19) macht eine Ausbildung und braucht für die Berufsschule einen neuen Laptop. Dafür will sie sich 1.000 Euro leihen. Sie zahlt nur die Monatsraten, jeweils am Monatsende.\n\n| | Angebot A | Angebot B |\n|---|---|---|\n| Rate im Monat | 87 Euro | 45 Euro |\n| Laufzeit | 12 Monate | 24 Monate |\n| effektiver Jahreszins | ca. 8,3 % | ca. 7,8 % |\n\nJuna hat im Monat 1.100 Euro Einnahmen und 1.035 Euro Ausgaben.\n\n**Deine erste Einschätzung:** Welches Angebot würdest du Juna empfehlen, und warum? Rechne dabei, was du für nötig hältst.\n\nWenn dir Begriffe wie „effektiver Jahreszins“ noch neu sind, erkläre ich sie dir zuerst. Falls du an diesem Thema schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e673342c-693a-562f-a71d-2f44be1b0eb3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde B nehmen: Juna hat nur 1.100 − 1.035 = 65 Euro im Monat übrig, also passt die Rate von 87 Euro nicht, die von 45 Euro schon (20 Euro bleiben). Allerdings ist B trotz des niedrigeren Zinssatzes teurer, nämlich 24 · 45 = 1.080 Euro (80 Euro Kosten) gegenüber 12 · 87 = 1.044 Euro (44 Euro Kosten), wohl weil sie länger Zinsen zahlt.",
+   "coach": [
+    "Das ist richtig gerechnet und gut begründet. Du hast Budget und Gesamtkosten getrennt geprüft: A ist billiger, aber für Juna nicht bezahlbar. Deine Vermutung stimmt auch. Bei B zahlt sie den Kredit langsamer zurück, schuldet also länger Geld und zahlt länger Zinsen. Das wiegt hier schwerer als der etwas niedrigere Zinssatz.\n\nJetzt ein neuer Fall, in dem du das allein anwendest:\n\n**Drei Angebote für ein Lastenrad:** Noor und Till wollen sich 2.000 Euro leihen. Sie zahlen nur die Monatsraten, jeweils am Monatsende.\n\n| Angebot | Rate im Monat | Laufzeit | effektiver Jahreszins |\n|---|---|---|---|\n| X | 172 Euro | 12 Monate | ca. 6,0 % |\n| Y | 89 Euro | 24 Monate | ca. 6,6 % |\n| Z | 92 Euro | 24 Monate | ca. 10,1 % |\n\nNach ihren bisherigen Ausgaben haben sie 160 Euro Spielraum im Monat. **Ab Monat 13 steigen ihre Ausgaben um 60 Euro im Monat.**\n\n1. Welches Angebot empfiehlst du? Prüfe dafür bei allen drei die Raten und die Gesamtkosten.\n2. Till sagt: „Z kostet im Monat nur 3 Euro mehr als Y. Der Unterschied ist egal.“ Was meinst du dazu?\n3. Warum kann man Y und Z schon am effektiven Jahreszins vergleichen, X und Y aber nicht allein daran?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Empfehlung: Y**\n\nSpielraum: Monat 1 bis 12 sind es 160 €, ab Monat 13 nur noch 160 − 60 = 100 €.\n\n| Angebot | Gesamtzahlung | Kosten | Rest Monat 1–12 | Rest ab Monat 13 |\n|---|---|---|---|---|\n| X | 12 · 172 = 2.064 € | 64 € | 160 − 172 = −12 € | schon abbezahlt |\n| Y | 24 · 89 = 2.136 € | 136 € | 71 € | 100 − 89 = 11 € |\n| Z | 24 · 92 = 2.208 € | 208 € | 68 € | 100 − 92 = 8 € |\n\nX ist am billigsten, aber die Rate passt nicht ins Budget. Y und Z sind beide bezahlbar, und Y ist 72 € günstiger. Ab Monat 13 wird es bei Y aber knapp: Mit nur 11 € Puffer kann schon eine kleine unerwartete Ausgabe zum Problem werden.\n\n**2. Zu Till**\n\nDie 3 € fallen 24-mal an: 24 · 3 = 72 € (Probe: 208 − 136 = 72). Dafür bekommen sie nichts zusätzlich, denn Kreditbetrag und Laufzeit sind gleich. Außerdem sinkt der knappe Puffer ab Monat 13 von 11 € auf 8 €. Egal ist das also nicht.\n\n**3. Effektiver Jahreszins**\n\nY und Z haben denselben Betrag, dieselbe Laufzeit und Raten jeweils am Monatsende. Deshalb bedeutet der höhere Zins (10,1 % statt 6,6 %) auch höhere Kosten.\n\nX und Y laufen verschieden lang. Der Zins ist ein Prozentsatz pro Jahr auf die jeweils noch offene Schuld. Er sagt allein nicht, wie viele Euro insgesamt anfallen, weil es auch darauf ankommt, wie lange man wie viel schuldet. Er sagt auch nicht, ob die Rate bezahlbar ist. Hier hat X den niedrigeren Zins und die niedrigeren Kosten, passt aber trotzdem nicht. Im Laptop-Fall hatte B sogar den niedrigeren Zins und war trotzdem teurer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst: Deine Zahlen stimmen alle. **„Kreditangebote vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **Empfehlung:** Du hast die Rate über die ganze Laufzeit geprüft, also auch die höheren Ausgaben ab Monat 13. X hast du ausgeschlossen, obwohl es am billigsten ist. Dass 11 € Puffer knapp sind, ist ein wichtiger Zusatz.\n- **Till:** Aus 3 € im Monat werden über die Laufzeit 72 € ohne Gegenleistung.\n- **Zinssatz:** Du hast richtig unterschieden, wann er zum Vergleichen reicht (gleicher Betrag, gleiche Laufzeit, gleiche Zahlungstermine) und was er nicht verrät, nämlich die Kosten in Euro und ob die Rate bezahlbar ist.\n\nAls Nächstes käme **„Überschuldungsrisiken beurteilen“**: Wie können Kredite dazu führen, dass ein Haushalt seine Schulden auf Dauer nicht mehr bezahlen kann?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Kreditangeboten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f7412bd-4c39-5d84-b5d4-484ef613d623",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Überschuldungsrisiken beurteilen\n\nEben ging es darum, welcher Kredit der bessere ist. Jetzt fragst du einen Schritt früher: Verträgt der Haushalt den Kauf überhaupt, auch wenn etwas schiefgeht?\n\n**Der Fall:** Hanna und Emil haben im Monat 2.300 Euro Einnahmen. Für Miete, Essen und anderes Nötige brauchen sie 2.090 Euro. Außerdem zahlen sie schon Raten: 60 Euro für ein Handy und 90 Euro für ein Sofa.\n\nNun wollen sie einen Fernseher für 600 Euro kaufen, in 12 Raten zu je 50 Euro bei **0 % Zinsen**.\n\n**Deine erste Idee:**\n1. Würdest du ihnen zum Kauf raten? Warum?\n2. Stell dir vor, kurz danach fällt Emils Nebenjob weg und es fehlen dauerhaft 190 Euro im Monat. Was könnte dann nach und nach passieren?\n\n**Überschuldung** heißt, dass ein Haushalt seine Schulden auf Dauer nicht mehr bezahlen kann. Schulden allein sind also noch keine Überschuldung. Wenn du erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e673342c-693a-562f-a71d-2f44be1b0eb3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde abraten: Von 2.300 − 2.090 = 210 € bleiben nach den alten Raten (60 + 90 = 150 €) nur 60 € und mit dem Fernseher nur noch 10 €, auch bei 0 % Zinsen. Fallen dann 190 € weg, fehlen jeden Monat 180 €, sodass sie vielleicht erst das Konto überziehen, dann Raten oder sogar die Miete nicht mehr zahlen und durch Mahngebühren, Zinsen und neue Kredite immer tiefer in die Schulden rutschen.",
+   "coach": [
+    "Dein Urteil trägt: Du hast den Spielraum vor und nach dem Kauf berechnet und gesehen, dass auch eine zinsfreie Rate ihn verkleinert. Auch die Kette stimmt: Lücke, Konto überziehen, unbezahlte Raten, zusätzliche Kosten, neue Schulden. Entscheidend ist dabei das Wort „dauerhaft“. Fehlt das Geld nur kurz und lässt sich die Schuld danach abbauen, ist es ein Engpass und noch keine Überschuldung.\n\nWende das jetzt auf einen neuen Fall an.\n\n**Waschmaschine und Spielkonsole:** Herr Lindner lebt mit seiner Tochter zusammen. Nach allen nötigen Ausgaben bleiben ihm 70 Euro im Monat. Die Waschmaschine ist kaputt, eine neue kostet 480 Euro. Solange er keine hat, zahlt er von den 70 Euro jeden Monat 30 Euro für den Waschsalon. Strom und Wasser lassen wir weg.\n\n- **Weg Kredit:** Er kauft sofort und zahlt 12 Raten zu je 42 Euro. Den Waschsalon braucht er dann nicht mehr.\n- **Weg Sparen:** Er beginnt ohne Ersparnisse und spart jeden Monat alles, was nach dem Waschsalon übrig bleibt.\n\n**a)** Berechne für beide Wege die Mehrkosten gegenüber dem Kaufpreis. Welcher Weg passt finanziell besser?\n\n**b)** Er nimmt den Kredit und kauft im selben Monat noch eine Spielkonsole: 12 Raten zu je 45 Euro bei 0 % Zinsen. Sein Konto steht am Anfang auf null, Dispozinsen lässt du hier weg. Wie groß ist das Minus nach 12 Monaten? Danach enden beide Raten. Ist er dann überschuldet?\n\n**c)** Neue Situation, zwei Jahre später: Alle Raten sind bezahlt, aber das Konto ist zu Monatsbeginn 1.500 Euro im Minus. Der Dispokredit kostet in diesem Monat 1 % Zinsen darauf. Am Monatsende setzt Herr Lindner alles, was nach den nötigen Ausgaben übrig ist, zum Ausgleich ein. Trotzdem ist das Minus nicht kleiner. Wie viel ist ihm höchstens geblieben? Nenne eine mögliche Ursache."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mehrkosten**\n\n- **Kredit:** 12 · 42 = 504 €, also 504 − 480 = **24 € Mehrkosten**. Die Rate passt, denn 70 − 42 = 28 € bleiben übrig.\n- **Sparen:** Er kann 70 − 30 = 40 € im Monat sparen und braucht 480 : 40 = 12 Monate. So lange zahlt er den Waschsalon: 12 · 30 = **360 € Mehrkosten**.\n\nDer Kredit passt finanziell besser, er ist 360 − 24 = 336 € günstiger.\n\n**b) Mit Spielkonsole**\n\n70 − 42 − 45 = −17 € im Monat. Nach 12 Monaten sind das 12 · 17 = **204 € Minus**.\n\nÜberschuldet ist er deshalb nicht. Nach dem Ende der Raten hat er wieder 70 € frei und kann die 204 € in etwa 3 Monaten ausgleichen (3 · 70 = 210 €). Das gilt, solange nichts Weiteres dazukommt.\n\n**c) Dispo**\n\nDie Zinsen sind 1 % von 1.500 € = 15 €. Weil das Minus trotz Einzahlung nicht kleiner geworden ist, ist ihm **höchstens 15 €** geblieben. Bei genau 15 € bleibt es gleich, bei weniger wächst es.\n\nEine mögliche Ursache ist, dass seine nötigen Ausgaben gestiegen sind, zum Beispiel durch eine höhere Miete. Dann wären von den früheren 70 € nur noch höchstens 15 € übrig. Bleibt das dauerhaft so, kann er die Schulden nicht mehr abbauen und es droht Überschuldung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **„Überschuldungsrisiken beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Kredit oder Sparen:** Du hast die versteckten Kosten des Wartens mitgerechnet. 360 € Waschsalon sind viel teurer als 24 € Kreditkosten. Sparen ist also nicht automatisch günstiger.\n- **Spielkonsole:** Auch bei 0 % entsteht ein Minus von 204 €. Du hast das zu Recht als vorübergehenden Engpass eingeordnet, weil er es nach dem Ende der Raten abbauen kann.\n- **Dispo:** Höchstens 15 € ist richtig. Solange nur die Zinsen gedeckt sind, wird die Schuld nicht kleiner.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Mateo und der Elektroroller“** zu Kreditangeboten, Sicherheiten und Überschuldung.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt zur Aufgabe gehen oder vorher noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9c4ec6b-9a54-579d-818f-87a7d39d4e3c",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mateo und der Elektroroller\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Bis dahin gibt es von mir weder Hinweise noch Rückmeldung.\n\n---\n\n*Alle Angaben sind erfunden.*\n\nMateo (20) macht eine Ausbildung. Er möchte einen Elektroroller für 1.800 Euro kaufen. Er hat 600 Euro gespart, sonst nichts. Mit dem Bus ist er an jedem Arbeitstag insgesamt 60 Minuten länger unterwegs als mit dem Roller.\n\n**Budget.** Mateo hat im Monat 1.050 Euro Einnahmen und 930 Euro Ausgaben. Darin ist seine Fahrkarte enthalten. Er braucht sie auch mit dem Roller weiter, um zur Berufsschule zu fahren. Ab Monat 7 steigt seine Miete um 40 Euro im Monat. Sobald er den Roller hat, kommen im Monat 15 Euro für Strom und Versicherung dazu. An seinen Ausgaben kann er nichts kürzen.\n\n**Sofort auf Raten kaufen.** Mateo zahlt seine 600 Euro an und leiht sich 1.200 Euro. Er hat den Roller ab Monat 1 und zahlt in Monat 1 die erste Rate. Außer den Monatsraten verlangt keiner der Kreditgeber weitere Zahlungen.\n\n| Angebot | Rate im Monat | Laufzeit | effektiver Jahreszins |\n|---|---|---|---|\n| Händler | 100 Euro | 12 Monate | 0 % |\n| Bank | 55 Euro | 24 Monate | ca. 9,7 % |\n\nDer Händler verlangt keine Sicherheit. Die Bank verlangt eine von zwei Sicherheiten: Entweder bürgt Mateos Cousine Lida, oder Lidas E-Bike gehört bis zur letzten Rate der Bank. Lida dürfte es in dieser Zeit weiter fahren.\n\n**Erst sparen.** Mateo kauft den Roller erst nach 12 Monaten. Der Preis bleibt gleich. Bis dahin legt er jeden Monat alles zurück, was nach seinen Ausgaben übrig bleibt. Dafür bekommt er keine Zinsen. Nur die 600 Euro legt er für diese Zeit an. Drei Anlagen stehen zur Wahl:\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 2 % für das ganze Modelljahr | jeden Tag | hoch |\n| Festgeld | 3 % pro Jahr | erst nach 24 Monaten | hoch |\n| Aktienfonds | schwankt | fast jeden Werktag | Verlust möglich |\n\n### Aufgaben\n\n**A.** Der Händler sagt: „Mein Angebot hat den niedrigeren effektiven Jahreszins. Also ist es günstiger, und es passt auch auf jeden Fall besser in Ihr Budget.“ Prüfe beide Folgerungen. Berechne dazu für beide Angebote die Gesamtkosten des Kredits und prüfe, ob die Rate in jedem Monat der Laufzeit in Mateos Budget passt. Erkläre, was der effektive Jahreszins bei unterschiedlichen Laufzeiten über die Gesamtkosten und über das Monatsbudget aussagt.\n\n**B.** Stell dir vor: Mateo hat den Kredit der Bank genommen und kann nach neun Raten nicht mehr zahlen. Die Bank darf jetzt die restlichen 776 Euro auf einmal verlangen. Laut Vertrag darf sie die vereinbarte Sicherheit sofort nutzen. Lidas E-Bike lässt sich für 520 Euro verkaufen. Lida hatte vorher gesagt: „Als Bürgin bestätige ich der Bank nur, dass Mateo zuverlässig ist. Und wenn sie stattdessen mein E-Bike als Sicherheit nimmt, kann ich auch nichts verlieren, denn es ist ja sein Kredit.“ Beurteile beide Sätze. Erkläre für die Bürgschaft, wie viel die Bank jetzt von Lida verlangen kann, was Lida von Mateo zurückverlangen kann und wovon ihr endgültiger Verlust abhängt. Erkläre für das E-Bike, was die Bank tun darf und was Lida dabei verliert. Berechne die Restschuld nach dem Verkauf und gib an, wer sie der Bank schuldet.\n\n**C.** Jetzt ein anderer Verlauf, von hinten gelesen: Mateo hat den Kredit der Bank genommen und behält den Roller. Eine hohe Rechnung hat seine Reserven aufgebraucht. Zu Beginn von Monat 9 steht sein Konto auf null und seine Einnahmen sinken dauerhaft. Alle anderen Monatsbeträge bleiben wie geplant. Von Monat 9 bis zur letzten Rate fehlen ihm jeden Monat 60 Euro, noch ohne Dispozinsen. Mateo zahlt trotzdem jede Rate pünktlich und überzieht dafür sein Konto. Der Dispokredit kostet 1 % Zinsen im Monat. Nach Monat 24 ist die letzte Rate bezahlt. Trotzdem ist Mateo überschuldet. Erschließe, um wie viel Euro seine Einnahmen im Monat gesunken sind. Erkläre dann in drei Schritten, wie es zur Überschuldung kommt. Dabei soll klar werden, warum das Ende der Raten sein Problem nicht löst.\n\n**D.** Wähle für den Sparweg die passende Anlage für die 600 Euro und berechne, wie viel Geld Mateo nach 12 Monaten insgesamt hat. Entscheide dann: Soll er sofort auf Raten kaufen oder erst sparen? Nenne für jeden der beiden Wege einen Grund, der sich auf das Material stützt. Begründe, welcher Grund für dich schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e673342c-693a-562f-a71d-2f44be1b0eb3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage des Händlers**\n\nGesamtkosten:\n- Händler: 12 · 100 = 1.200 €, also **0 € Kreditkosten**\n- Bank: 24 · 55 = 1.320 €, also **120 € Kreditkosten**\n\nBudget: Mit Roller bleiben vor der Rate in Monat 1–6: 1.050 − 930 − 15 = **105 €**, ab Monat 7: 105 − 40 = **65 €**.\n\n| | Monat 1–6 | ab Monat 7 |\n|---|---|---|\n| Händler (100 €) | +5 € | **−35 €** (Monat 7–12) |\n| Bank (55 €) | +50 € | +10 € (Monat 7–24) |\n\nDie erste Folgerung stimmt: Der Händler ist um 120 € günstiger. Die zweite stimmt nicht: Ab Monat 7 passt seine Rate nicht ins Budget. Nach 12 Monaten wäre Mateo 6 · 5 − 6 · 35 = **180 € im Minus**, ohne Dispozinsen, und Reserven hat er nach der Anzahlung keine. Die Bankrate passt in jedem Monat, aber ab Monat 7 nur knapp.\n\nDer effektive Jahreszins gibt die Kosten pro Jahr in Prozent der jeweils offenen Schuld an. Bei verschiedenen Laufzeiten sagt er allein nicht, wie viele Euro insgesamt anfallen. Über die Höhe der Monatsrate und das Budget sagt er nichts.\n\n**B. Sicherheiten**\n\n*Bürgschaft:* Lidas erster Satz ist falsch. Eine Bürgin bestätigt nicht nur Zuverlässigkeit, sondern verspricht, selbst zu zahlen, wenn Mateo nicht zahlt.\n- Die Bank kann jetzt bis zu **776 €** von ihr verlangen (laut Vertrag sofort).\n- Zahlt Lida, kann sie die 776 € von Mateo zurückverlangen.\n- Ihr endgültiger Verlust hängt davon ab, wie viel Mateo ihr tatsächlich zurückzahlen kann. Zahlt er nichts, verliert sie 776 €.\n\n*E-Bike:* Der zweite Satz ist auch falsch. Das E-Bike gehört bis zur letzten Rate der Bank, auch wenn Lida es fährt. Die Bank darf es jetzt an sich nehmen und verkaufen. Lida verliert damit ihr Rad und die Möglichkeit, es zu nutzen, obwohl es nicht ihr Kredit ist. Sie kann zwar von Mateo Ersatz fordern, ob sie ihn bekommt, ist aber unsicher.\n\nRestschuld: 776 − 520 = **256 €**. Diese schuldet **Mateo** der Bank. Lida haftet in diesem Fall nur mit dem E-Bike, weil sie nicht zusätzlich bürgt.\n\n**C. Überschuldung**\n\nGeplant waren ab Monat 9 noch +10 € im Monat (65 − 55). Jetzt fehlen 60 €. Also sind die Einnahmen um 10 + 60 = **70 €** gesunken, von 1.050 auf 980 €.\n\n1. Von Monat 9 bis 24 (16 Monate) fehlen jeden Monat 60 €. Er überzieht das Konto, das sind ohne Zinsen schon 16 · 60 = 960 €.\n2. Dazu kommen 1 % Dispozinsen im Monat, auch Zinsen auf frühere Zinsen. Das Minus wächst so auf gut 1.000 € (ungefähr 1.035 €).\n3. Nach Monat 24 fällt die Rate von 55 € weg, aber die Ausgaben sind 930 + 15 + 40 = 985 € bei 980 € Einnahmen. Es fehlen weiter **5 € im Monat**, plus rund 10 € Zinsen.\n\nDas Ende der Raten löst das Problem also nicht: Er kann nichts zurückzahlen, und die Schuld wächst weiter. Kürzen kann er nichts, deshalb ist er auf Dauer zahlungsunfähig.\n\n**D. Sparen oder Raten**\n\nAnlage: **Tagesgeld**. Das Festgeld ist erst nach 24 Monaten verfügbar, beim Aktienfonds kann gerade beim Kauf ein Verlust entstanden sein.\n- 600 · 1,02 = 612 €\n- Monat 1–6: 6 · 120 = 720 €\n- Monat 7–12: 6 · 80 = 480 €\n- zusammen: **1.812 €**. Das reicht für den Roller, 12 € bleiben übrig.\n\nGrund für den Ratenkauf (Bank): Er hat den Roller sofort und spart an jedem Arbeitstag 60 Minuten. Bei angenommen etwa 20 Arbeitstagen im Monat sind das rund 240 Stunden in einem Jahr.\n\nGrund für das Sparen: Er macht keine Schulden, zahlt keine 120 € Kreditkosten und braucht weder Lidas Bürgschaft noch ihr E-Bike.\n\n**Meine Entscheidung: erst sparen.** Am schwersten wiegt für mich das Risiko. Beim Bankkredit bleiben ab Monat 7 nur 10 € Puffer, zwei Jahre lang, und Lida hängt mit drin. Sinken die Einnahmen, läuft die Rate trotzdem weiter. Die gewonnene Zeit ist viel wert, aber bis dahin kommt er mit dem Bus auch ans Ziel.\n\nEin Nachteil bleibt: Direkt nach dem Kauf hat er beim Sparen nur 12 € Reserve. Danach bleiben ihm aber 65 € im Monat statt 10 €, sodass er wieder etwas aufbauen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden, und „Mateo und der Elektroroller“ ist als gemeistert gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Händler | 3 / 3 | Du hast beide Folgerungen getrennt geprüft: 0 € gegen 120 € Kreditkosten, aber die Händlerrate passt ab Monat 7 nicht mehr. Du hast auch erklärt, was der Jahreszins bei verschiedenen Laufzeiten nicht zeigt. |\n| **B** Sicherheiten | 3 / 3 | Beide Irrtümer sind widerlegt: Die Bürgin zahlt, die Sicherungsgeberin verliert ihr Rad. Auch richtig: Die restlichen 256 € schuldet Mateo. |\n| **C** Überschuldung | 3 / 3 | 70 € Einkommensverlust korrekt rückwärts erschlossen. Die Kette ist vollständig: Auch ohne Rate fehlt Geld, und das Minus wächst weiter. |\n| **D** Entscheidung | 3 / 3 | Tagesgeld und 1.812 € stimmen. Du hast Zeitgewinn gegen Risiko abgewogen und auch den Nachteil deines Weges genannt. |\n\n**Vergleich mit der Musterlösung:** Sie kommt zu denselben Zahlen und als mögliches Urteil ebenfalls zum Sparen. Sie lässt aber auch den sofortigen Kauf mit dem Bankkredit gelten, wenn man den Zeitgewinn höher gewichtet und Lida das Risiko kennt, tragen kann und will. Entscheidend ist die begründete Abwägung. Ein zusätzliches Argument fürs Sparen nennt sie noch: In einem schlechten Monat kann Mateo aussetzen, eine Rate muss er zahlen.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Werbung und Empfehlungen in sozialen Medien untersuchen“**.\n\nMöchtest du mit der Karte weitermachen, direkt zum nächsten Thema gehen oder noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "expectedStateVersion": 60,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e673342c-693a-562f-a71d-2f44be1b0eb3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 24.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Werbung und Empfehlungen in sozialen Medien untersuchen\n\nNach den Krediten geht es jetzt darum, wem man beim Einkaufen glauben kann. Du lernst zu durchschauen, wer dich zum Kaufen bringen will, wie er das macht und was davon belegt ist.\n\n**Der Fall:** Tarek (14) sieht an der Haltestelle ein Plakat für die Trinkflasche „Kühlkauz“: *„Hält Wasser 24 Stunden kalt!“*\n\nAbends sagt die Läuferin Juna, der er im Netz folgt, in einem Video: *„Ohne meinen Kühlkauz laufe ich nie los. 9 von 10 Leuten sind begeistert!“* Über dem Video steht „Werbung“. Der Hersteller hat Juna dafür bezahlt.\n\nNach dem Video zeigt ihm die App immer mehr Beiträge über Trinkflaschen.\n\n**Deine ersten Ideen:**\n1. Was macht Junas Video wirkungsvoller oder anders als das Plakat?\n2. Warum könnte Tarek nach einigen Tagen denken: „Die Flasche hat jetzt jeder, ich brauche sie auch“?\n3. Was müsstest du wissen, um „9 von 10 sind begeistert“ zu glauben?\n\nAntworte ruhig in Stichpunkten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

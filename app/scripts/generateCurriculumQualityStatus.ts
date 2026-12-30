@@ -2,6 +2,9 @@ import { mathCourseTasks } from './lib/mathCourseTasks'
 import { applyMappingReplacements } from './lib/goalMappingReplacement'
 import { admittedNationalGoalIds, isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import type { CoursePaper } from './lib/courseBlockTasks'
+import { withSharedBlocks, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { lendingSubjectGoalIds, wholeBlockCourseSubjects } from './lib/lendingSubjects'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
 import { wholeCourseLevel, type WholeCourseKey } from './lib/schoolCourseQuality'
@@ -921,6 +924,9 @@ export interface RouteProfile {
   terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
   /** Lower-stage closing tasks scheduled by the course without a Land. A Land view owes one once it places it. */
   courseTaskGoalIds?: ReadonlySet<string>
+  /** Goals and closing tasks of the blocks that this course takes whole from another subject. The views of this course
+   * decide who learns them, not the course tags and Länder of their own subject. */
+  sharedGoalIds?: ReadonlySet<string>
 }
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -1040,13 +1046,10 @@ const CANONICAL_GYM_ECONOMICS_PRACTICE_CLUSTER_IDS = [
 ]
 const CANONICAL_GYM_POLITICS_ECONOMICS_LANDSCAPE_ID = '51b60137-46e8-5498-973e-ea38bb32f327'
 const CANONICAL_GYM_POLITICS_ECONOMICS_MOTIVATION_GOAL_ID = 'b76a024a-55a6-5c77-85cd-b37ef10e5197'
+// The two clusters of the Abitur papers. The older exercises rest since the course has closing tasks of its own.
 const CANONICAL_GYM_POLITICS_ECONOMICS_PRACTICE_CLUSTER_IDS = [
-  '550f7c15-340e-57a9-9558-a928a0225041',
-  '9d8df353-53dd-53c2-a5b0-4a4086ac6da8',
-  'c12243ad-1477-53e9-b6f9-99d38b0c7868',
-  '0940abb4-7c9a-5419-926f-9bda8b8b580a',
-  '535895ed-659e-5dd2-90c2-8a34e8b96afe',
-  '54c26dc0-54d2-5067-a7c5-06b6fc5f43d5',
+  'cadc3bb3-e98d-5cda-893b-8b61811ba166',
+  '858335d7-3336-5958-adf0-24c772091cf0',
 ]
 const CANONICAL_GYM_INFORMATICS_LANDSCAPE_ID = '7d51b38c-a149-5407-bddc-d2ce7878b020'
 const CANONICAL_GYM_INFORMATICS_MOTIVATION_GOAL_ID = 'd848ceb9-cd73-5a13-9407-f3364764c223'
@@ -1427,9 +1430,12 @@ export const routeProfileDefinitions: RouteProfile[] = [
     profileId: 'canonical-politics-economics-crossstage',
     landscapeId: CANONICAL_GYM_POLITICS_ECONOMICS_LANDSCAPE_ID,
     label: 'Sekundarstufe I/II',
-    motivationAnchorGoalIds: [CANONICAL_GYM_POLITICS_ECONOMICS_MOTIVATION_GOAL_ID],
+    // The blocks it takes from Economics start from the opening of that subject.
+    motivationAnchorGoalIds: [CANONICAL_GYM_POLITICS_ECONOMICS_MOTIVATION_GOAL_ID, CANONICAL_GYM_ECONOMICS_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_POLITICS_ECONOMICS_PRACTICE_CLUSTER_IDS,
     compositionViewStage: 'CrossStage',
+    compositionViewApplicabilityMode: 'compiled-jurisdiction',
+    compositionViewRoutePathMode: 'visible-atomic',
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymPoliticsEconomicsGoal(goal)
       && !isMemoryGoal(goal)
@@ -1549,10 +1555,19 @@ export function createRouteProfiles(
   const lowerMathIds = new Set(mathBlocks.flatMap(block => [block.taskId, ...block.practiceIds ?? []]))
   const lowerMathTasks = mathCourseTasks.map(task => task.goalId).filter(id => lowerMathIds.has(id))
   const lowerMathGoals = new Set(mathBlocks.flatMap(block => block.goalIds))
-  // So it does for the closing tasks of upper secondary Biology.
-  const upperBiologyTasks = (JSON.parse(inputs.readText(resolve(repositoryRoot, 'scripts/config/canonical-course-biologie.json'))) as {
-    blocks: { level: string; taskId: string }[]
-  }).blocks.filter(block => block.level !== 'I').map(block => block.taskId)
+  // So it does for the closing tasks of upper secondary Biology and of all grades in Economics and in Politics.
+  const course = (subject: string): SchoolCourse => withSharedBlocks(JSON.parse(inputs.readText(
+    resolve(repositoryRoot, `scripts/config/canonical-course-${subject}.json`))) as SchoolCourse, course)
+  const closingTasks = (blocks: SchoolCourse['blocks']) => blocks.flatMap(block => block.taskId ? [block.taskId] : [])
+  const upperBiologyTasks = closingTasks(course('biologie').blocks.filter(block => block.level !== 'I'))
+  const economicsTasks = closingTasks(course('wirtschaft').blocks)
+  const politicsCourse = course('politik-und-wirtschaft') as SchoolCourse & { papers?: CoursePaper[] }
+  const politics = politicsCourse.blocks
+  const politicsTasks = closingTasks(politics)
+  // As in every subject, the complete papers stand in the courses without a Land.
+  const politicsPapers = (politicsCourse.papers ?? []).flatMap(paper => paper.parts.flatMap(part => part.taskIds))
+  const sharedPolitics = politics.filter(block => block.from)
+  const sharedPoliticsGoals = new Set(sharedPolitics.flatMap(block => block.goalIds))
   return routeProfileDefinitions.map(profile => {
     if (profile.profileId === 'canonical-math-sek1') return { ...profile,
       terminalAutonomyGoalIds: [...profile.terminalAutonomyGoalIds ?? [], ...lowerMathTasks],
@@ -1561,6 +1576,14 @@ export function createRouteProfiles(
     if (profile.profileId === 'canonical-biology-sek2') return { ...profile,
       terminalAutonomyGoalIds: upperBiologyTasks,
       courseTaskGoalIds: new Set(upperBiologyTasks) }
+    if (profile.profileId === 'canonical-economics-crossstage') return { ...profile,
+      terminalAutonomyGoalIds: economicsTasks,
+      courseTaskGoalIds: new Set(economicsTasks) }
+    if (profile.profileId === 'canonical-politics-economics-crossstage') return { ...profile,
+      terminalAutonomyGoalIds: politicsTasks,
+      courseTaskGoalIds: new Set([...politicsTasks, ...politicsPapers]),
+      sharedGoalIds: new Set([...sharedPoliticsGoals, ...closingTasks(sharedPolitics)]),
+      goalSelector: (goal: LearningGoal) => profile.goalSelector(goal) || sharedPoliticsGoals.has(goal.id) }
     if (profile.landscapeId !== CANONICAL_GYM_PHYSICS_LANDSCAPE_ID) return profile
     const stage = profile.profileId === 'canonical-physics-sek1' ? 'SekI' : 'SekII'
     const explicitTargets = placements.explicitTargetIdsByStage.get(stage)!
@@ -1799,6 +1822,8 @@ function isCanonicalGymBiologySek2Goal(goal: LearningGoal): boolean {
 }
 
 function isCanonicalGymEconomicsGoal(goal: LearningGoal): boolean {
+  // A resting goal keeps its identity, but it stands in no course, so no route has to reach it.
+  if (goal.extendedData?.applicabilityProjection === 'excluded') return false
   if (goal.id === CANONICAL_GYM_ECONOMICS_MOTIVATION_GOAL_ID) return true
   if (goal.dimensionTags?.framework === 'canonical-gymnasium-economics') return true
   if (goal.tags?.includes('subject:economics')) return true
@@ -1808,6 +1833,7 @@ function isCanonicalGymEconomicsGoal(goal: LearningGoal): boolean {
 }
 
 function isCanonicalGymPoliticsEconomicsGoal(goal: LearningGoal): boolean {
+  if (goal.extendedData?.applicabilityProjection === 'excluded') return false
   if (goal.id === CANONICAL_GYM_POLITICS_ECONOMICS_MOTIVATION_GOAL_ID) return true
   if (goal.dimensionTags?.framework === 'canonical-gymnasium-politics-economics') return true
   if (goal.dimensionTags?.framework === 'hessen-kc-2024-politik-wirtschaft') return true
@@ -2168,11 +2194,17 @@ function evaluateRouteEndpointCompositionVisibility(
       new Set(goal.compiledApplicability.jurisdiction ?? []),
     ]),
   )
+  const wholeBlockCourse = wholeBlockCourseSubjects.has(profile.landscapeId)
+  const goalIdsWithLandInTheirOwnSubject = new Set(
+    [...compiledJurisdictionsByGoalId].filter(([, laender]) => laender.size > 0).map(([goalId]) => goalId),
+  )
+  // Another course took the block for its own Länder. Here count the Länder whose curriculum of this subject demands it.
+  applicabilityCompilation.reports.find(report => report.landscapeId === profile.landscapeId)?.sharedGoals
+    ?.forEach(goal => compiledJurisdictionsByGoalId.set(goal.goalId, new Set(goal.compiledApplicability.jurisdiction ?? [])))
   const useCompiledJurisdiction = profile.compositionViewApplicabilityMode === 'compiled-jurisdiction'
   const enforceProjectionLocalRoutes = profile.compositionViewRoutePathMode === 'visible-atomic'
   const enforceProjectionLocalAssessmentRequires = (
-    profile.landscapeId === CANONICAL_GYM_PHYSICS_LANDSCAPE_ID
-    || profile.landscapeId === CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID
+    profile.landscapeId === CANONICAL_GYM_PHYSICS_LANDSCAPE_ID || wholeBlockCourse
   )
   const mathSek1CurricularAtomicGoalIds = profile.profileId === 'canonical-math-sek1'
     ? new Set(loadJson<{ decisions: Array<{
@@ -2213,9 +2245,12 @@ function evaluateRouteEndpointCompositionVisibility(
   const uniqueGoalsMissingDirectTerminalRoute = new Set<string>()
   const uniqueTerminalPrerequisitesMissingFromProjection = new Set<string>()
   const uniqueProjectedRouteTargetsExcludedByProfileSelector = new Set<string>()
+  // A Land that only needs one goal of a shared block as a preparation gets no closing task. The task keeps its Länder in
+  // its own subject and stands in the course without a Land.
   const terminalGoalsMissingCompiledApplicability = useCompiledJurisdiction
     ? terminalAutonomyGoals
-      .filter((goal) => (compiledJurisdictionsByGoalId.get(goal.id)?.size ?? 0) === 0)
+      .filter((goal) => (compiledJurisdictionsByGoalId.get(goal.id)?.size ?? 0) === 0
+        && !goalIdsWithLandInTheirOwnSubject.has(goal.id))
       .map((goal) => goal.id)
     : []
   let evaluatedProjectionScopes = 0
@@ -2249,11 +2284,14 @@ function evaluateRouteEndpointCompositionVisibility(
   const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik'
     : profile.profileId === 'canonical-physics-sek1' ? 'physik'
       : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie'
-        : profile.profileId === 'canonical-biology-sek2' ? 'biologie' : null
+        : profile.profileId === 'canonical-biology-sek2' ? 'biologie'
+          : wholeBlockCourseSubjects.get(profile.landscapeId) ?? null
   const nationalTargets = new Map<string, Map<string, string>>()
   if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
     !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
-    const plan = loadJson<NationalCourse>(resolve(repoRoot, `scripts/config/canonical-course-${nationalSubject}.json`))
+    const course = (subject: string): SchoolCourse => withSharedBlocks(
+      loadJson<SchoolCourse>(resolve(repoRoot, `scripts/config/canonical-course-${subject}.json`)), course)
+    const plan = course(nationalSubject) as unknown as NationalCourse
     const profiles = nationalCourseViewIds(nationalSubject)
     for (const [viewId, key] of profiles) {
       nationalTargets.set(viewId, nationalCourseTargets(nationalSubject, plan, key, ownGoalIds))
@@ -2269,7 +2307,7 @@ function evaluateRouteEndpointCompositionVisibility(
       const { file, view } = matches[0]
       const filters = typeof view.scope.courseProfile === 'string' ? [view.scope.courseProfile] : []
       const rendered = collectRenderedAtomicGoalIdsFromCompositionView(
-        landscape, file, filters, false, 'CrossStage', [], canonicalCatalog,
+        landscape, file, filters, false, 'CrossStage', [], canonicalCatalog, profile.sharedGoalIds,
       )
       invalidNationalExposureFamilyScopes.push(...nationalCoursePlacementIssues(
         view, key, plan, nationalTargets.get(viewId)!, rendered, scheduled,
@@ -2321,6 +2359,7 @@ function evaluateRouteEndpointCompositionVisibility(
         'CrossStage',
         profile.motivationAnchorGoalIds,
         canonicalCatalog,
+        profile.sharedGoalIds,
       )
       const visibleAtomicGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
         landscape,
@@ -2330,6 +2369,7 @@ function evaluateRouteEndpointCompositionVisibility(
         'CrossStage',
         profile.motivationAnchorGoalIds,
         canonicalCatalog,
+        profile.sharedGoalIds,
       )
       if (useCompiledJurisdiction && jurisdiction) {
         removeGoalsOutsideCompiledProjection(visibleTargetAtomicGoalIds)
@@ -2349,11 +2389,11 @@ function evaluateRouteEndpointCompositionVisibility(
           // tree. Its required learning places may cross the displayed stage.
           const targetGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
             landscape, authorityFile, authorityScopeFilters, false, 'CrossStage',
-            profile.motivationAnchorGoalIds, canonicalCatalog,
+            profile.motivationAnchorGoalIds, canonicalCatalog, profile.sharedGoalIds,
           )
           const visibleGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
             landscape, authorityFile, authorityScopeFilters, true, 'CrossStage',
-            profile.motivationAnchorGoalIds, canonicalCatalog,
+            profile.motivationAnchorGoalIds, canonicalCatalog, profile.sharedGoalIds,
           )
           removeGoalsOutsideCompiledProjection(targetGoalIds)
           removeGoalsOutsideCompiledProjection(visibleGoalIds)
@@ -2415,6 +2455,7 @@ function evaluateRouteEndpointCompositionVisibility(
             profile.compositionViewStage,
             profile.motivationAnchorGoalIds,
             canonicalCatalog,
+            profile.sharedGoalIds,
           )
           const visibleGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
             landscape,
@@ -2424,6 +2465,7 @@ function evaluateRouteEndpointCompositionVisibility(
             profile.compositionViewStage,
             profile.motivationAnchorGoalIds,
             canonicalCatalog,
+            profile.sharedGoalIds,
           )
           removeGoalsOutsideCompiledProjection(targetGoalIds)
           removeGoalsOutsideCompiledProjection(visibleGoalIds)
@@ -2470,10 +2512,10 @@ function evaluateRouteEndpointCompositionVisibility(
                 const sourceFilters = [source.scope.courseProfile, source.scope.durationModel ?? scope.durationModel]
                   .filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
                 const targetGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
-                  landscape, sourceFile, sourceFilters, false, 'CrossStage', profile.motivationAnchorGoalIds, canonicalCatalog,
+                  landscape, sourceFile, sourceFilters, false, 'CrossStage', profile.motivationAnchorGoalIds, canonicalCatalog, profile.sharedGoalIds,
                 )
                 const visibleGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
-                  landscape, sourceFile, sourceFilters, true, 'CrossStage', profile.motivationAnchorGoalIds, canonicalCatalog,
+                  landscape, sourceFile, sourceFilters, true, 'CrossStage', profile.motivationAnchorGoalIds, canonicalCatalog, profile.sharedGoalIds,
                 )
                 // The Länder keep the older tasks that left the course without a Land. They still close the
                 // goals both sides teach, so this row reads them as exposed wherever the Land stage holds them.
@@ -2624,8 +2666,8 @@ function evaluateRouteEndpointCompositionVisibility(
             .every((ref) => authoritativeSupportGoalIds.has(ref.goalId))
         })
         .filter((goal) => {
-          if (profile.landscapeId !== CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID) return true
-          // An Economics endpoint must assess an actual target in this projection.
+          if (!wholeBlockCourse) return true
+          // An endpoint of such a course must assess an actual target in this projection.
           // A whole assessment may also assess prerequisite-only competencies;
           // those still need the separate, complete visible prerequisite checks.
           // Use the assessed contract, not requires: a prerequisite need not
@@ -2659,7 +2701,7 @@ function evaluateRouteEndpointCompositionVisibility(
           .filter((terminalId) => {
             const extendedData = goalById.get(terminalId)?.extendedData as Record<string, unknown> | undefined
             const overrides = extendedData?.applicabilityOverrides as Record<string, unknown> | undefined
-            return profile.landscapeId === CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID
+            return wholeBlockCourse
               || explicitTerminalGoalIds.has(terminalId)
               || Array.isArray(overrides?.jurisdiction)
               || (
@@ -2685,7 +2727,7 @@ function evaluateRouteEndpointCompositionVisibility(
         visibleAtomicGoalIds,
       )
       const terminalMaterialCoverageBindingIssues = enforceProjectionLocalRoutes
-        && profile.landscapeId === CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID
+        && wholeBlockCourse
         ? actualTerminalGoalIds.flatMap((terminalId) => (
           goalById.get(terminalId)?.examData?.coveredGoalIds ?? []
         ).flatMap((rawRef) => {
@@ -2699,7 +2741,7 @@ function evaluateRouteEndpointCompositionVisibility(
         }))
         : []
       const wholeMaterialPrerequisiteClosureIssues = enforceProjectionLocalRoutes
-        && profile.landscapeId === CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID
+        && wholeBlockCourse
         ? actualTerminalGoalIds.flatMap((terminalId) => {
           let closure = wholeMaterialPrerequisiteClosureByTerminalId.get(terminalId)
           if (!closure) {
@@ -3006,7 +3048,7 @@ export function evaluateRouteProfile(
 ): ScopeStatus {
   // Preserve the subject's selection predicates while resolving its real
   // prerequisites across the current catalog. This never authors a view role.
-  const ownGoalIds = new Set(landscape.goals.map(goal => goal.id))
+  const ownGoalIds = new Set([...landscape.goals.map(goal => goal.id), ...(profile.sharedGoalIds ?? [])])
   const sourceCatalog = canonicalCatalog ?? [landscape]
   if (canonicalCatalog) landscape = buildRouteCatalogContext(landscape, canonicalCatalog).landscape
   const goalById = new Map(landscape.goals.map((goal) => [goal.id, goal]))
@@ -3429,6 +3471,7 @@ function collectCompositionViewVisibleGoalIds(
 ): { visibleGoalIds: Set<string>; errors: string[] } {
   const errors: string[] = []
   const visibleGoalIds = new Set<string>()
+  let lentGoalIds: ReadonlySet<string> = new Set()
   const absoluteViewPath = resolve(repoRoot, viewPath)
   if (!existsSync(absoluteViewPath)) {
     return {
@@ -3471,7 +3514,7 @@ function collectCompositionViewVisibleGoalIds(
       if (typeof row.goalId === 'string' && row.goalId.trim()) {
         if (goalById.has(row.goalId)) {
           visibleGoalIds.add(row.goalId)
-        } else {
+        } else if (!lentGoalIds.has(row.goalId)) {
           errors.push(`${viewPath}: goalEntry references missing goal ${row.goalId}`)
         }
       } else {
@@ -3490,6 +3533,7 @@ function collectCompositionViewVisibleGoalIds(
       errors.push(`${viewPath}: rootNodes must be an array`)
       return { visibleGoalIds, errors }
     }
+    lentGoalIds = lendingSubjectGoalIds(repoRoot, parsed.landscapeId)
     parsed.rootNodes.forEach(visitNode)
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(parsed.rootNodes, goalById)
     // Match the reviewed learner scope used by the standalone Memory check.
@@ -4426,7 +4470,7 @@ function createCoverageEvidenceChecker(
   return createReviewedRequiresClosureCoverageChecker({
     landscapeId: report.landscapeId,
     jurisdiction,
-    goals: report.goals,
+    goals: taughtGoalReports(report),
     canonicalGoalById,
     surrogateEntriesByKey,
     isEligibleCanonicalGoal: isCurriculumSourceCoverageGoal,
@@ -4447,11 +4491,20 @@ const compositionViewDirectoryByLandscapeId = new Map<string, string>([
   [CANONICAL_GYM_LATIN_LANDSCAPE_ID, 'latein'],
 ])
 
+let canonicalGoalByIdCache: Map<string, LearningGoal> | null = null
+/** The catalog of the report, with the goals of other subjects that its course teaches in whole blocks. */
 function readLandscapeForReport(report: CoverageReport): SkillLandscape | null {
   const absolutePath = resolve(repoRoot, report.file)
   if (!existsSync(absolutePath)) return null
-  return loadJson<SkillLandscape>(absolutePath)
+  const landscape = loadJson<SkillLandscape>(absolutePath)
+  if (!report.sharedGoals?.length) return landscape
+  canonicalGoalByIdCache ??= new Map(collectFiles(canonicalRoot, (fileName) => /\.json$/i.test(fileName) && !/_deck/i.test(fileName))
+    .flatMap((file) => loadJson<SkillLandscape>(file).goals.map((goal) => [goal.id, goal] as const)))
+  return { ...landscape, goals: [...landscape.goals, ...report.sharedGoals.map(({ goalId }) => canonicalGoalByIdCache!.get(goalId)!)] }
 }
+
+/** Every goal the course of the report teaches, its own and those of blocks shared with another subject. */
+const taughtGoalReports = (report: CoverageReport): CoverageGoalReport[] => [...report.goals, ...(report.sharedGoals ?? [])]
 
 function readCompositionViewFilesForLandscapeId(landscapeId: string): string[] {
   const directoryName = compositionViewDirectoryByLandscapeId.get(landscapeId)
@@ -4500,6 +4553,8 @@ export function collectRenderedAtomicGoalIdsFromCompositionView(
   compositionStage?: CompositionRouteStage,
   additionalVisibleGoalIds: string[] = [],
   canonicalCatalog: readonly SkillLandscape[] = [landscape],
+  /** Goals of blocks shared with another subject. The view decides who learns them, not the course tags of that subject. */
+  sharedGoalIds: ReadonlySet<string> = new Set(),
 ): Set<string> {
   const entries = canonicalCatalog.map(source => ({
     meta: source,
@@ -4511,7 +4566,10 @@ export function collectRenderedAtomicGoalIdsFromCompositionView(
     .find(entry => entry.meta.landscapeId === landscape.landscapeId)
   if (!projectedEntry) return new Set<string>()
 
-  const goalById = new Map(projectedEntry.goals.map((goal) => [goal.id, goal]))
+  // The projected entry holds only the goals of its own catalog; its sections also name those of shared blocks.
+  const lentGoals = entries.filter((entry) => entry.meta.landscapeId !== landscape.landscapeId)
+    .flatMap((entry) => entry.goals.filter((goal) => sharedGoalIds.has(goal.id)))
+  const goalById = new Map([...lentGoals, ...projectedEntry.goals].map((goal) => [goal.id, goal]))
   const directChildrenByParent = buildDirectChildrenMap(goalById)
   if (scopeFilters.length > 0) {
     directChildrenByParent.forEach((childIds, parentId) => {
@@ -4519,7 +4577,7 @@ export function collectRenderedAtomicGoalIdsFromCompositionView(
         parentId,
         childIds.filter((childId) => {
           const child = goalById.get(childId)
-          return !!child && goalMatchesFilters(child, scopeFilters)
+          return !!child && (sharedGoalIds.has(childId) || goalMatchesFilters(child, scopeFilters))
         }),
       )
     })
@@ -4594,7 +4652,7 @@ export function collectRenderedAtomicGoalIdsFromCompositionView(
         goal
         && (goal.contains?.length ?? 0) === 0
         && resolvedSupportGoalIds.has(goalId)
-        && (scopeFilters.length === 0 || goalMatchesFilters(goal, scopeFilters))
+        && (scopeFilters.length === 0 || sharedGoalIds.has(goalId) || goalMatchesFilters(goal, scopeFilters))
       ) {
         atomicGoalIds.add(goalId)
       }
@@ -4720,6 +4778,7 @@ export function readCompositionViewAtomicGoalIds(report: CoverageReport, composi
   const root = landscape.goals.find(goal => goal.tags?.includes('root'))
   const roots = root ? new Map([[landscape.landscapeId, root.id]]) : new Map<string, string>()
   const matchesScope = sourceCoverageAtomicScopeMatcher(landscape)
+  const sharedGoalIds = new Set((report.sharedGoals ?? []).map(({ goalId }) => goalId))
 
   const addViewAtoms = (target: Set<string>, file: string) => {
     const view = normalizeCompositionView(loadJson<unknown>(file))
@@ -4728,7 +4787,8 @@ export function readCompositionViewAtomicGoalIds(report: CoverageReport, composi
     const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById, roots)
     for (const id of roles.targetGoalIds) {
       const goal = goalById.get(id)
-      if (goal && isAtomicGoal(goal) && matchesScope(goal, view.scope)) target.add(id)
+      // The server takes a shared goal wherever the view names it as a target.
+      if (goal && isAtomicGoal(goal) && (sharedGoalIds.has(id) || matchesScope(goal, view.scope))) target.add(id)
     }
   }
 
@@ -5108,10 +5168,28 @@ function formatCourseLevelSet(levels: Set<CourseLevelTag>): string {
   return Array.from(levels).sort().join('+') || '-'
 }
 
+/** The tags of a goal say in which course its own subject teaches it. For a goal of a shared block the views of the
+ * course that takes the block say it: each GK or LK view that names the goal as a target. */
+function readSharedGoalCourseLevels(report: CoverageReport | undefined): Map<string, Set<CourseLevelTag>> {
+  const levels = new Map((report?.sharedGoals ?? []).map(({ goalId }) => [goalId, new Set<CourseLevelTag>()]))
+  const landscape = levels.size > 0 && report ? readLandscapeForReport(report) : null
+  if (!landscape || !report) return levels
+  const goalById = new Map(landscape.goals.map((goal) => [goal.id, goal]))
+  readCompositionViewFilesForReport(report).forEach((file) => {
+    const view = normalizeCompositionView(loadJson<unknown>(file))
+    const level = view.scope.courseProfile
+    if (level !== 'GK' && level !== 'LK') return
+    collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById, new Map()).targetGoalIds
+      .forEach((goalId) => levels.get(goalId)?.add(level))
+  })
+  return levels
+}
+
 export function evaluateCourseLevelMappingConsistency(
   landscape: SkillLandscape,
   mappingFiles: Array<GoalMappingFile & { file: string }> = readAllGoalMappingFiles(),
   sourceExtractionsByPath?: ReadonlyMap<string, SourceExtractionDocument>,
+  sharedGoalCourseLevels: ReadonlyMap<string, ReadonlySet<CourseLevelTag>> = new Map(),
 ): RuleResult {
   const goalById = new Map(landscape.goals.map((goal) => [goal.id, goal]))
   const configuredMappingFiles = mappingFiles
@@ -5236,7 +5314,8 @@ export function evaluateCourseLevelMappingConsistency(
       if (!expected) return
 
       const targetGoal = goalById.get(mapping.canonicalGoalId)
-      if (!targetGoal) {
+      const sharedLevels = sharedGoalCourseLevels.get(mapping.canonicalGoalId)
+      if (!targetGoal && !sharedLevels) {
         missingTargetGoals += 1
         if (details.length < 20) details.push(`${mappingFile.file}: canonical goal ${mapping.canonicalGoalId} is missing`)
         return
@@ -5246,11 +5325,11 @@ export function evaluateCourseLevelMappingConsistency(
       if (expected.defaultedFromUnspecified) defaultedUnspecifiedMappingEdges += 1
       if (expected.reviewedException) reviewedCourseLevelExceptions += 1
 
-      const targetLevels = readEffectiveCanonicalGoalCourseLevels(targetGoal)
+      const targetLevels = targetGoal ? readEffectiveCanonicalGoalCourseLevels(targetGoal) : new Set(sharedLevels)
       const compatible = Array.from(expected.levels).every((level) => targetLevels.has(level))
       if (!compatible) {
         if (expected.reviewedException) return
-        const message = `${sourceGoal.id} (${sourceGoal.courseLevel ?? 'unspecified'} -> ${formatCourseLevelSet(expected.levels)}) maps to ${formatGoal(targetGoal, targetGoal.id)} with tags ${formatCourseLevelSet(targetLevels)}`
+        const message = `${sourceGoal.id} (${sourceGoal.courseLevel ?? 'unspecified'} -> ${formatCourseLevelSet(expected.levels)}) maps to ${formatGoal(targetGoal, mapping.canonicalGoalId)} with tags ${formatCourseLevelSet(targetLevels)}`
         mismatches.push(message)
         if (details.length < 20) details.push(message)
       }
@@ -5866,7 +5945,7 @@ function readReverseSourceCoverageByJurisdiction(
     const viewAtomicGoalIds = explicitViewAtomicGoalIds !== undefined
       ? explicitViewAtomicGoalIds
       : new Set(
-        report.goals
+        taughtGoalReports(report)
           .filter((goal) =>
             goal.goalType === 'atomic'
             && (goal.compiledApplicability.jurisdiction ?? []).includes(jurisdiction)
@@ -5970,6 +6049,8 @@ export function readJurisdictionCoverageByLandscapeId(
 
   applicabilityCompilation.reports.forEach((report) => {
     const rawAtomicGoals = report.goals.filter((goal) => goal.goalType === 'atomic')
+    const taughtGoals = taughtGoalReports(report)
+    const taughtAtomicGoals = taughtGoals.filter((goal) => goal.goalType === 'atomic')
     const landscape = readLandscapeForReport(report)
     const canonicalGoalById = new Map((landscape?.goals ?? []).map((goal) => [goal.id, goal]))
     const {
@@ -5983,7 +6064,7 @@ export function readJurisdictionCoverageByLandscapeId(
     )
     const canonicalAtomicGoalIds = canonicalViewPresent
       ? canonicalViewAtomicGoalIds
-      : new Set(rawAtomicGoals.map((goal) => goal.goalId))
+      : new Set(taughtAtomicGoals.map((goal) => goal.goalId))
     const sourceCoverageAtomicGoalIds = new Set(
       Array.from(canonicalAtomicGoalIds).filter((goalId) =>
         isCurriculumSourceCoverageGoal(canonicalGoalById.get(goalId))),
@@ -5996,15 +6077,15 @@ export function readJurisdictionCoverageByLandscapeId(
         finding.severity === 'diagnostic' && finding.code === 'APV-202').length
       const blockingWarnings = projectionFindings.filter((finding) =>
         finding.severity === 'warning').length
-      const visibleGoals = report.goals.filter((goal) =>
+      const visibleGoals = taughtGoals.filter((goal) =>
         (goal.compiledApplicability.jurisdiction ?? []).includes(projection.value))
       const viewAtomicGoalIds = viewAtomicGoalIdsByJurisdiction.get(projection.value)
       const visibleAtomicGoalReports = (viewAtomicGoalIds !== undefined
-        ? rawAtomicGoals.filter((goal) => viewAtomicGoalIds.has(goal.goalId))
+        ? taughtAtomicGoals.filter((goal) => viewAtomicGoalIds.has(goal.goalId))
         : visibleGoals.filter((goal) => goal.goalType === 'atomic' && canonicalAtomicGoalIds.has(goal.goalId)))
         .filter((goal) => sourceCoverageAtomicGoalIds.has(goal.goalId))
       const visibleAtomicGoals = visibleAtomicGoalReports.length
-      const visibleClusterGoals = Math.max(0, projection.visibleGoals - visibleAtomicGoals)
+      const visibleClusterGoals = Math.max(0, visibleGoals.length - visibleAtomicGoals)
       const coverageEvidence = createCoverageEvidenceChecker(
         report,
         projection.value,
@@ -6063,7 +6144,7 @@ export function readJurisdictionCoverageByLandscapeId(
         jurisdiction: projection.value,
         labelDe: labels.de,
         labelEn: labels.en,
-        visibleGoals: projection.visibleGoals,
+        visibleGoals: visibleGoals.length,
         visibleAtomicGoals,
         visibleClusterGoals,
         viewAtomicGoals: visibleAtomicGoals,
@@ -6740,6 +6821,8 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-physik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-chemie.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-biologie.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-wirtschaft.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-politik-und-wirtschaft.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))
@@ -6781,7 +6864,8 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
         evaluateTypeConsistency(landscape),
         evaluateSourceSnapshotIngestion(jurisdictionCoverage, mappingPipeline),
         evaluateJurisdictionCoverage(jurisdictionCoverage),
-        evaluateCourseLevelMappingConsistency(landscape),
+        evaluateCourseLevelMappingConsistency(landscape, undefined, undefined, readSharedGoalCourseLevels(
+          applicabilityCompilation.reports.find(report => report.landscapeId === landscape.landscapeId))),
         evaluateSourceGoalCountPlausibility(mappingPipeline),
         evaluateSemanticAtomicity(landscape, semanticConfigsByLandscapeId.get(landscape.landscapeId) ?? []),
       ]

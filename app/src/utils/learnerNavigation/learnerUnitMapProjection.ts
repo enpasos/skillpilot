@@ -108,6 +108,15 @@ export interface LearnerUnitMapFixture extends LearningMapFixture {
 const UNIT_ID_PREFIX = '__unit__:'
 
 /**
+ * The subject whose course teaches the goal in this section. A course can teach whole blocks of another subject; there
+ * the goal belongs to the course. A preparation from another subject keeps its own.
+ */
+const teachingSubject = (goal: UiGoal, section: UiGoal | undefined) => {
+  const shared = section?.extendedData?.compositionSharedGoalIds
+  return Array.isArray(shared) && shared.includes(goal.id) ? section!.landscapeId : goal.landscapeId
+}
+
+/**
  * The learner's graph cleaned of every cluster that is not a unit (concept
  * §3.4): units and atomic goals remain, and each unit contains exactly its
  * children. Arrows connect only the children of one unit. Nothing is stored;
@@ -217,24 +226,36 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   let preparationTitle: string | undefined
   const aliasOwner = new Map<string, string>()
   const displacedSources = new Set<string>()
+  // Whole blocks that two courses teach: the goal stands on a board of each. `parentOf` keeps its first place.
+  const furtherPlaces = new Map<string, { boardId: string; subject: string }[]>()
+  const courseIds = new Set<string>()
   const placeLeaf = (id: string, parentId: string, treeParentId?: string) => {
-    const sources = treeParentId ? goalIndexAll.get(treeParentId)?.childNavigationSources?.get(id) ?? [] : []
+    const section = treeParentId ? goalIndexAll.get(treeParentId) : undefined
+    const sources = section?.childNavigationSources?.get(id) ?? []
+    const goal = goalIndexAll.get(id)!
+    const subject = teachingSubject(goal, section)
+    if (subject && (!section || section.landscapeId === subject)) courseIds.add(subject)
     const existing = parentOf.get(id)
     if (existing !== undefined) {
-      if (existing !== parentId) {
+      const known = entries[id].subjects!
+      if (existing !== parentId && subject && !known.includes(subject)) {
+        known.push(subject)
+        furtherPlaces.set(id, [...furtherPlaces.get(id) ?? [], { boardId: parentId, subject }])
+        childSet.get(parentId)!.add(id)
+        entries[parentId].children!.push(id)
+      } else if (existing !== parentId && !furtherPlaces.get(id)?.some(place => place.boardId === parentId)) {
         for (const source of sources) displacedSources.add(source.id)
         report({ kind: 'goalInTwoPlaces', goalIds: [id],
           message: `Goal ${id} lies under two units; it stays in its first place.` }, `goal:${id}`)
       }
       return
     }
-    const goal = goalIndexAll.get(id)!
     const sourceSections = goal.preparationSource && goal.preparationSource.id !== treeParentId
       ? [goal.preparationSource, ...sources] : sources
     entries[id] = { id, title: audienceTitle(goal, treeParentId), description: goal.description,
       sourceSections: sourceSections.length ? sourceSections : undefined,
       kind: learnerMapEntryKind(goal, canonicalGoalIndexAll.get(id), 0), children: [], requires: [],
-      position: { x: 0, y: 0 }, subjects: goal.landscapeId ? [goal.landscapeId] : [] }
+      position: { x: 0, y: 0 }, subjects: subject ? [subject] : [] }
     treeParentOf.set(id, treeParentId)
     addChild(parentId, id)
   }
@@ -654,11 +675,14 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     childSet.set(parent.id, new Set(parent.children))
   }
 
+  for (const [id, further] of furtherPlaces) {
+    entries[id].places = [{ boardId: parentOf.get(id)!, subject: entries[id].subjects![0] }, ...further]
+  }
   const entryPaths: Record<string, string[]> = Object.create(null)
   entryPaths[rootId] = [rootId]
   const order = [rootId]
   for (const parentId of order) for (const id of entries[parentId].children ?? []) {
-    if (entryPaths[id]) continue
+    if (entryPaths[id] || (furtherPlaces.has(id) && parentOf.get(id) !== parentId)) continue
     entryPaths[id] = [...entryPaths[parentId], id]
     order.push(id)
   }
@@ -685,13 +709,18 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   }
 
   // Subjects come from the goals' landscapes, never from titles.
-  const subjectsOf = (id: string): string[] => {
+  const subjectsOf = (id: string, boardId?: string): string[] => {
     const entry = entries[id]
-    if (!entry.children?.length) return entry.subjects ?? []
-    entry.subjects = [...new Set(entry.children.flatMap(subjectsOf))]
+    if (!entry.children?.length) return entry.places?.flatMap(place => place.boardId === boardId ? [place.subject] : []) ?? entry.subjects ?? []
+    entry.subjects = [...new Set(entry.children.flatMap(child => subjectsOf(child, id)))]
     return entry.subjects
   }
   const subjectIds = subjectsOf(rootId)
+  /** Every place of a goal, and the place of a source that belongs to the course of its target. */
+  const placesOf = (id: string) => entries[id].places?.map(({ boardId, subject }) => ({ path: [...entryPaths[boardId], id], subject }))
+    ?? [{ path: entryPaths[id], subject: entries[id].subjects?.[0] }]
+  const sourcePathIn = (subject: string | undefined, id: string): string[] | undefined => entries[id]?.places
+    ? (placesOf(id).find(place => place.subject === subject) ?? placesOf(id)[0]).path : entryPaths[id]
 
   const scopeRelations: NonNullable<LearningMapFixture['scopeRelations']> = Object.create(null)
   const scopeContext: NonNullable<LearningMapFixture['scopeContext']> = Object.create(null)
@@ -720,13 +749,12 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     if (target.kind === 'unit' || !resolver.canonicalGoal(targetId)) continue
     const isCluster = resolver.isCanonicalCluster(targetId)
     const opaqueAtoms = isCluster ? new Set(resolver.atoms(targetId)) : null
-    const targetPath = entryPaths[targetId]
-    for (const dependentGoalId of leafDependents(targetId)) for (const provenance of resolver.directRequirementContext(dependentGoalId)) {
+    for (const { path: targetPath, subject } of placesOf(targetId)) for (const dependentGoalId of leafDependents(targetId)) for (const provenance of resolver.directRequirementContext(dependentGoalId)) {
       const sourceAtoms = provenance.sourceGoalIds
       target.requires.push(provenance.requiredGoalId)
       const projected = new Map<string, { scopeId: string; source: string; target: string; sourceGoalIds: string[] }>()
       for (const sourceAtom of sourceAtoms) {
-        const sourcePath = entryPaths[sourceAtom]
+        const sourcePath = sourcePathIn(subject, sourceAtom)
         if (!sourcePath) continue // Hidden atoms remain context.
         let common = 0
         while (common < sourcePath.length && common < targetPath.length && sourcePath[common] === targetPath[common]) common++
@@ -767,7 +795,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
         const scopeId = targetPath[depth - 1]
         const outside = sourceAtoms.filter(id => {
           if (opaqueAtoms?.has(id)) return false
-          const sourcePath = entryPaths[id]
+          const sourcePath = sourcePathIn(subject, id)
           return !sourcePath || sourcePath[depth - 1] !== scopeId
         })
         if (outside.length || !sourceAtoms.length || provenance.unresolved) addContext(scopeId, targetPath[depth],
@@ -837,7 +865,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const top = entries[rootId].children ?? []
   const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
   return { cycleBoardIds, fixture: promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext,
-    contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
+    contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds, courseIds: [...courseIds],
     unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) }) }
 }
 
@@ -878,7 +906,9 @@ function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture): LearnerUnitMap
     delete entries[group]
     const goal = entries[goalId]
     // Children are visited first, so prepending reconstructs the source path.
-    entries[goalId] = { ...goal, sourceSections: [{ id: group, title: source.title }, ...(goal.sourceSections ?? [])] }
+    entries[goalId] = { ...goal, sourceSections: [{ id: group, title: source.title }, ...(goal.sourceSections ?? [])],
+      ...(goal.places ? { places: goal.places.map(place => place.boardId === group
+        ? { ...place, boardId: fixture.entryPaths![group].at(-2)! } : place) } : {}) }
   }
   for (const entry of Object.values(entries)) {
     if (entry.children?.some(id => representative.has(id))) entries[entry.id] = { ...entry, children: entry.children.map(shown) }
@@ -935,7 +965,8 @@ export function orderDecksByCardOrigins<T extends LearningMapFixture & { unitOpe
     const onBoard = new Set(fixture.entries[boardId].children)
     const holders = new Map<string, string[]>()
     for (const goalId of origins) {
-      const goalPath = fixture.entryPaths?.[goalId] ?? []
+      const goalPath = [fixture.entryPaths?.[goalId] ?? [], ...fixture.entries[goalId]?.places?.map(place =>
+        [...fixture.entryPaths?.[place.boardId] ?? [], goalId]) ?? []].find(path => path.includes(boardId)) ?? []
       const index = goalPath.indexOf(boardId)
       const node = index >= 0 ? goalPath[index + 1] : undefined
       if (node !== undefined && onBoard.has(node) && node !== deckId && node !== opening) holders.set(node, [...holders.get(node) ?? [], goalId])
@@ -980,28 +1011,37 @@ export function filterLearnerUnitMapToSubjects(fixture: LearnerUnitMapFixture, s
   const kept = new Set<string>()
   const removed = new Set<string>()
   const visiting = new Set<string>()
-  const keep = (id: string): boolean => {
+  /** A goal that two courses teach stays on the board of a shown course and leaves the board of a hidden one. */
+  const keptOn = (boardId: string | undefined, id: string) => {
+    const places = fixture.entries[id]?.places
+    return places ? places.some(place => place.boardId === boardId && subjects.has(place.subject)) : kept.has(id)
+  }
+  const keep = (id: string, boardId?: string): boolean => {
     const entry = fixture.entries[id]
-    // The entries form a tree by construction; a reader still visits each entry once.
-    if (!entry || visiting.has(id)) return kept.has(id)
+    // Every entry but such a goal has one place; a reader still visits each entry once.
+    if (!entry || visiting.has(id)) return !!entry && keptOn(boardId, id)
     visiting.add(id)
     const keepEntry = entry.children?.length
-      ? entry.children.map(keep).some(Boolean) || id === fixture.rootId
+      ? entry.children.map(child => keep(child, id)).some(Boolean) || id === fixture.rootId
       : id === fixture.rootId || (entry.subjects ?? []).some(subject => subjects.has(subject))
     if (keepEntry) kept.add(id)
     else removed.add(id)
-    return keepEntry
+    return entry.places ? keptOn(boardId, id) : keepEntry
   }
   keep(fixture.rootId)
   const entries: Record<string, LearningMapEntry> = Object.create(null)
   for (const id of kept) {
     const entry = fixture.entries[id]
-    entries[id] = { ...entry, children: entry.children?.filter(child => kept.has(child)),
-      subjects: entry.subjects?.filter(subject => subjects.has(subject)) }
+    const places = entry.places?.filter(place => subjects.has(place.subject))
+    entries[id] = { ...entry, children: entry.children?.filter(child => keptOn(id, child)),
+      subjects: entry.subjects?.filter(subject => subjects.has(subject)), ...(places ? { places: places.length > 1 ? places : undefined } : {}) }
   }
   const entryPaths: Record<string, string[]> = Object.create(null)
   for (const [id, path] of Object.entries(fixture.entryPaths ?? {})) {
-    if (kept.has(id) || (!fixture.entries[id] && path.every(step => step === id || kept.has(step)))) entryPaths[id] = path
+    const places = fixture.entries[id]?.places
+    const place = places && kept.has(id) ? places.find(({ subject }) => subjects.has(subject)) : undefined
+    if (place) entryPaths[id] = [...fixture.entryPaths![place.boardId], id]
+    else if (kept.has(id) || (!fixture.entries[id] && path.every(step => step === id || kept.has(step)))) entryPaths[id] = path
   }
   const scopeContext: NonNullable<LearningMapFixture['scopeContext']> = Object.create(null)
   const addContext = (scopeId: string, target: string, provenance: LearningMapRequirement) => {
@@ -1011,7 +1051,7 @@ export function filterLearnerUnitMapToSubjects(fixture: LearnerUnitMapFixture, s
   for (const [scopeId, board] of Object.entries(fixture.scopeContext ?? {})) {
     if (!kept.has(scopeId)) continue
     for (const [target, requirements] of Object.entries(board)) {
-      if (!kept.has(target)) continue
+      if (!keptOn(scopeId, target)) continue
       for (const requirement of requirements) if (!removed.has(requirement.dependentGoalId)) addContext(scopeId, target, requirement)
     }
   }
@@ -1019,8 +1059,8 @@ export function filterLearnerUnitMapToSubjects(fixture: LearnerUnitMapFixture, s
   for (const [scopeId, relations] of Object.entries(fixture.scopeRelations ?? {})) {
     if (!kept.has(scopeId)) continue
     for (const relation of relations) {
-      if (!kept.has(relation.target)) continue
-      const sourceKept = kept.has(relation.source)
+      if (!keptOn(scopeId, relation.target)) continue
+      const sourceKept = keptOn(scopeId, relation.source)
       const provenance: LearningMapRequirement[] = []
       for (const requirement of relation.provenance) {
         if (removed.has(requirement.dependentGoalId)) continue

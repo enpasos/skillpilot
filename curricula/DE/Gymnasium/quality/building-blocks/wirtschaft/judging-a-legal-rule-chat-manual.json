@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0260bbb5-6029-5174-bbb8-d793592f4335",
+ "label": "judging-a-legal-rule",
+ "title": "Eine Regel im Rechtsstaat beurteilen",
+ "taskId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+ "contentSha256": "sha256:a605533cd630b176db62aa92fac7429deeb09da87ecdb67c97c91d1b57982866",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3530a6ddda804ca9ca35be9a21607e61e3e601595521917d1ce479c84f03a76c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 39,
+  "sequence": [
+   "making-a-legal-claim",
+   "what-each-party-owes",
+   "what-makes-an-act-a-criminal-offence",
+   "choosing-a-sentence",
+   "merchants-trading-names-and-the-commercial-register",
+   "when-a-business-cannot-pay-its-bills",
+   "strategic-decisions",
+   "decisions-under-risk",
+   "sorting-money-in-the-mind",
+   "other-influences-on-demand",
+   "demand-for-one-firm-s-product",
+   "setting-prices-with-market-power",
+   "sharing-out-working-hours",
+   "workforce-planning-and-development",
+   "organising-production",
+   "developing-new-products",
+   "spreading-investment-risk",
+   "hedging-and-speculation",
+   "economics-in-stories",
+   "making-a-recommendation",
+   "the-rise-and-fall-of-a-trading-centre",
+   "how-goods-acquire-new-meanings",
+   "when-a-sale-goes-wrong",
+   "judging-a-legal-rule",
+   "business-strategy",
+   "leadership-and-organisational-culture",
+   "responsible-purchasing",
+   "economic-leverage",
+   "alternative-economic-systems",
+   "how-rules-shape-behaviour",
+   "inflation-and-unemployment",
+   "nudges",
+   "making-production-leaner",
+   "sustainable-investing",
+   "supervising-digital-financial-services",
+   "resource-wealth-and-low-incomes",
+   "small-loans",
+   "who-benefits-from-a-development-strategy",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 436,
+  "conversations": 78,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-frei/manual/walk-manual-transcript-436.json",
+   "finalSha256": "sha256:5bd0bfc2162dc5b8dd3e12fcd72d73e61a8885638203ef165cc867bbf69f3b84",
+   "sha256": "sha256:0f97f42ad10147c8045a18573803cac31c050aab6d552b7fab392caab2e072c5",
+   "bytes": 1871719,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 112,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 262,
+   "firstGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 261
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+     "completed": true,
+     "turn": 263,
+     "conversation": 47,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+     "completed": true,
+     "turn": 268,
+     "conversation": 48,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 265,
+   "conversation": 47,
+   "stoppedAtGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 48,
+   "turn": 266,
+   "newLearningSession": true,
+   "resumedAtGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0557a2d10558688212b3b8a9cf98257e0ebe8293679249b56e141b98e9d2eda",
+    "rubricRevision": "sha256:45daa0c8142367cb9c0937c137c174b8c01757249f9a673845b4d81039cfe445",
+    "fingerprint": "sha256:5c1fb79a49073ebf6d2b9a536a4ac5240c440d5a8f71e3166bc9aa00a605f902",
+    "passedAt": "2026-12-28T23:56:58.919181Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 269,
+   "taskCoverage": 1,
+   "handedInTurn": 270,
+   "evaluatedInTurn": 270,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 270,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 270,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0557a2d10558688212b3b8a9cf98257e0ebe8293679249b56e141b98e9d2eda",
+    "rubricRevision": "sha256:45daa0c8142367cb9c0937c137c174b8c01757249f9a673845b4d81039cfe445",
+    "fingerprint": "sha256:5c1fb79a49073ebf6d2b9a536a4ac5240c440d5a8f71e3166bc9aa00a605f902",
+    "passedAt": "2026-12-28T23:56:58.919181Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "da43dd2a-693b-5327-811f-c4c19ee064cd",
+   "toTitle": "Unternehmen mit Analyseinstrumenten untersuchen",
+   "to": {
+    "block": "business-strategy",
+    "unitId": "a4217c5a-fef5-5a5a-8c59-06386aeb7da8"
+   },
+   "turn": 271,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 261,
+   "goalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 264,
+   "goalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 269,
+   "goalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 271,
+   "goalId": "da43dd2a-693b-5327-811f-c4c19ee064cd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 47,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:54:14.412Z",
+   "endedAt": "2026-12-28T23:55:12.796Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 48,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:55:13.540Z",
+   "endedAt": "2026-12-28T23:57:19.174Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3ed27350-0257-5690-89d9-5acefeffcf68": "Gerechten Interessenausgleich in Rechtsfällen diskutieren",
+  "682facbf-3c9d-5485-88a3-20f2394ed77f": "Eine Regelung auf Verhältnismäßigkeit prüfen",
+  "0920465a-4705-5fb0-ab77-f5fc0da0de7a": "Ferienwohnungen in zwei Städten",
+  "da43dd2a-693b-5327-811f-c4c19ee064cd": "Unternehmen mit Analyseinstrumenten untersuchen",
+  "335dd31a-2393-5b9d-86a9-92583fd52865": "Unternehmensstrategien benennen und die Rolle des Managements erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6823,
+  "learnerUsd": 0.1296,
+  "totalUsd": 0.8119
+ },
+ "startedAt": "2026-12-28T23:54:14.412Z",
+ "finishedAt": "2026-12-28T23:57:19.174Z",
+ "transcript": [
+  {
+   "index": 261,
+   "conversation": 46,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gerechten Interessenausgleich in Rechtsfällen diskutieren\n\nBisher hast du geprüft, **was gilt**. Jetzt kommt die Frage dazu: **Ist das auch gerecht?**\n\n**Fall zum Einstieg:** Herr Osei (74) wohnt seit 19 Jahren in einer Wohnung, die Frau Wendt gehört. Nun kündigt sie ihm, weil ihr Sohn in der Stadt seine erste Stelle beginnt und die Wohnung braucht. Herr Osei will bleiben.\n\nStark vereinfacht gilt:\n- Der Vermieter braucht für die Kündigung in der Regel einen berechtigten Grund, zum Beispiel Eigenbedarf für die Familie (§ 573 BGB).\n- Nach mehr als 8 Jahren Mietdauer beträgt seine Kündigungsfrist 9 Monate (§ 573c BGB).\n- Der Mieter kann widersprechen, wenn der Auszug eine Härte wäre, die auch das Interesse des Vermieters nicht rechtfertigt (§ 574 BGB).\n\n**Was meinst du: Worum geht es beiden Seiten eigentlich, und gleicht diese Regelung das gerecht aus?**\n\nEin erster Eindruck mit einem Grund reicht. Wenn du erst sehen möchtest, wie man so ein Urteil aufbaut, erkläre ich dir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+      "expectedStateVersion": 152,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 153
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 262,
+   "conversation": 47,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gerechten Interessenausgleich in Rechtsfällen diskutieren\n\nEs geht um die Frage, ob ein Gesetz in einem Streit beide Seiten fair behandelt. Wichtig ist dabei der Unterschied zwischen **Forderung** (was jemand verlangt) und **Interesse** (wozu er das braucht). Außerdem ist „erlaubt“ noch nicht dasselbe wie „gerecht“. Das Urteil musst du selbst begründen.\n\n### Die Lampe passt nicht ins Zimmer\n\nFrau Ilic bestellt für ihr Wohnzimmer im Onlineshop von Herrn Fuchs eine Lampe für 90 Euro. Die Lampe hat keinen Mangel. Nach 10 Tagen schreibt Frau Ilic: „Im Zimmer wirkt sie anders als auf dem Foto. Nehmen Sie die Lampe zurück!“ Herr Fuchs antwortet: „Die Lampe ist in Ordnung. Behalten Sie sie!“ Der Versand an Frau Ilic hat ihn 5 Euro gekostet. Prüfen und neu verpacken kostet ihn weitere 8 Euro. Der Rückversand kostet 6 Euro.\n\nKaufen Verbraucher im Internet bei einem gewerblichen Händler, gilt nach dem BGB (vereinfacht):\n\n- **Regel Widerruf:** Kunden können den Kauf bis 14 Tage nach Erhalt der Ware ohne Begründung widerrufen, also rückgängig machen. Der Händler erstattet den Kaufpreis und gegebenenfalls die berechneten Kosten des Standardversands.\n- **Regel Maßanfertigung:** Das gilt nicht für Waren, die nach persönlichen Angaben des Kunden hergestellt werden.\n- **Regel Rückversand:** Der Kunde zahlt den Rückversand, wenn der Händler ihn vorher darüber informiert hat.\n- **Regel Wertverlust:** Hat der Kunde die Ware mehr benutzt, als zum Prüfen nötig ist, muss er den Wertverlust ersetzen.\n\nHerr Fuchs hat über alles richtig informiert. Die 10 Tage zählen ab der Lieferung.\n\n**a)** Nenne für beide Seiten die Forderung und das Interesse dahinter.\n\n**b)** Herr Fuchs sagt: „Dieses Gesetz schützt nur die Kunden.“ Prüfe das. Gib für jede der vier Regeln an, wessen Interesse sie schützt.\n\n**c)** Jetzt rückwärts: Das Gesetz nimmt Maßanfertigungen aus. Schließe daraus, welches Interesse hier schwerer wiegen soll als bei der Lampe, und erkläre den Grund.\n\n**d)** Beurteile, ob die vier Regeln die Interessen gerecht ausgleichen. Nenne einen Grund dafür und einen dagegen und begründe, welcher schwerer wiegt.\n\nSchreib deine Antworten in eigenen Worten, gern auch in Stichpunkten. Wenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir zuerst an einem anderen Fall."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 263,
+   "conversation": 47,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Forderung und Interesse**\n- **Frau Ilic:** Sie fordert, dass Herr Fuchs die Lampe zurücknimmt (und ihr das Geld erstattet). Ihr Interesse ist, nicht 90 Euro für etwas auszugeben, das nicht in ihr Zimmer passt. Online konnte sie die Lampe vorher nicht richtig ansehen.\n- **Herr Fuchs:** Er fordert, dass sie die Lampe behält. Sein Interesse ist, den Umsatz zu behalten und keine Kosten und Arbeit zu haben, obwohl er mangelfrei geliefert hat.\n\nRechtlich kann sie widerrufen, weil 10 Tage weniger als 14 sind. Herr Fuchs erstattet 90 + 5 = 95 Euro und hat noch 8 Euro fürs Prüfen und Verpacken. Ihm bleiben also 5 + 8 = 13 Euro Kosten. Frau Ilic zahlt 6 Euro Rückversand, weil er sie informiert hat.\n\n**b) „Das Gesetz schützt nur die Kunden“**\n- **Widerruf:** schützt vor allem die Kundin, weil sie die Ware erst zu Hause prüfen kann. Die Frist von 14 Tagen hilft aber auch dem Händler, weil er danach Sicherheit hat.\n- **Maßanfertigung:** schützt den Händler, weil er die Ware kaum noch an jemand anderen verkaufen kann.\n- **Rückversand:** schützt den Händler vor diesen Kosten. Die Kundin ist dadurch geschützt, dass sie vorher informiert sein muss.\n- **Wertverlust:** schützt den Händler davor, dass jemand die Ware benutzt und dann beschädigt oder abgenutzt zurückschickt.\n\nDie Aussage stimmt also nicht. Der Schwerpunkt liegt beim Kunden, aber drei Regeln begrenzen das zugunsten des Händlers.\n\n**c) Maßanfertigung**\nHier soll das Interesse des Händlers, nicht auf der Ware sitzen zu bleiben, schwerer wiegen als das Interesse des Kunden, sich umzuentscheiden. Eine normale Lampe kann Herr Fuchs nach dem Prüfen wieder verkaufen, er verliert nur etwa die 13 Euro. Eine Lampe z. B. mit eingraviertem Namen will sonst niemand, dann wäre fast der ganze Wert weg. Außerdem hat der Kunde die Angaben selbst gemacht und weiß, was er bestellt.\n\n**d) Urteil**\n- **Dafür:** Der Kunde kann online nicht prüfen wie im Laden, das gleicht der Widerruf aus. Die Lasten werden trotzdem teilweise geteilt (Rückversand, Wertverlust).\n- **Dagegen:** Herr Fuchs hat nichts falsch gemacht und bleibt trotzdem auf 13 Euro sitzen. Bei kleinen Händlern und vielen Rücksendungen kann das viel werden.\n\nIch finde die Regeln insgesamt gerecht, der Grund dafür wiegt schwerer. Der Händler hat sich den Onlineverkauf selbst ausgesucht, kann die Rücksendungen vorher in seine Preise einrechnen und die Kosten so auf viele Verkäufe verteilen. Die Kundin hätte bei einem Fehlkauf den Verlust allein. Weniger gerecht fände ich es, wenn sehr viele Leute absichtlich bestellen und zurückschicken, weil dann über die Preise auch die anderen Kunden mitzahlen.",
+   "coach": [
+    "Sehr gut gelöst. **„Gerechten Interessenausgleich in Rechtsfällen diskutieren“ hast du gemeistert, und das ist gespeichert.**\n\n- **a)** Du trennst bei beiden Seiten sauber zwischen Forderung und Interesse.\n- **b)** Du ordnest alle vier Regeln richtig zu und siehst auch, dass die Frist dem Händler Sicherheit gibt.\n- **c)** Dein Rückschluss stimmt: Die Maßanfertigung lässt sich kaum weiterverkaufen, deshalb wiegt hier das Interesse des Händlers schwerer.\n- **d)** Du wägst beide Seiten ab und begründest dein Urteil damit, wer den Nachteil besser auffangen kann. Du nennst auch, wann du anders urteilen würdest.\n\nEine kleine Präzisierung: Die 95 Euro gelten nur, wenn Herr Fuchs die 5 Euro Versand auch berechnet hat. Das steht nicht im Fall. An seinen Kosten von 13 Euro ändert das nichts.\n\nAls Nächstes würde **„Eine Regelung auf Verhältnismäßigkeit prüfen“** folgen. Dabei geht es darum, ob eine Regel ihren Zweck erreichen kann, ob es ein milderes Mittel gäbe und ob die Belastung gerechtfertigt ist.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Lampenfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ed27350-0257-5690-89d9-5acefeffcf68",
+      "savedMastery": 1,
+      "stateVersion": 154,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "682facbf-3c9d-5485-88a3-20f2394ed77f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 264,
+   "conversation": 47,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Regelung auf Verhältnismäßigkeit prüfen\n\nBeim Lampenfall ging es um den Ausgleich zwischen zwei Privaten. Jetzt greift der Staat ein. Schränkt eine Regel ein Grundrecht ein, muss sie verhältnismäßig sein. Das prüfst du in vier Schritten:\n\n1. **Legitimer Zweck:** Verfolgt die Regel ein erlaubtes Ziel?\n2. **Geeignet:** Fördert sie dieses Ziel? Ein Beitrag genügt.\n3. **Erforderlich:** Gibt es ein milderes Mittel, das also weniger belastet und mindestens genauso gut wirkt?\n4. **Angemessen:** Rechtfertigt der Beitrag zum Ziel die Belastung der Betroffenen?\n\nScheitert die Regel an einem Schritt, ist sie unverhältnismäßig, und die Prüfung endet.\n\n### Ruhe in der Altstadt\n\nIn der Altstadt von Modellstadt wecken Lieferwagen nachts die Anwohner. § 1 der Modellregel lautet: „Lieferungen in der Nacht sind verboten.“ Alle Angaben sind Modelldaten.\n\n| Maßnahme | gestörte Nächte im Monat | Kosten je Betrieb im Monat |\n|---|---|---|\n| bisher | 20 | 0 Euro |\n| Verbot der Lieferungen in der Nacht | 4 | 500 Euro |\n| Pflicht zu leisen Wagen und leisen Rollen | 4 | 150 Euro |\n| Bitte an die Fahrer, leise zu sein | 18 | 0 Euro |\n\n**a)** Nenne den Zweck des Verbots. Welche Entscheidung nimmt § 1 den Betrieben, und welches Grundrecht berührt das? Prüfe dann, ob das Verbot geeignet ist.\n\n**b)** Prüfe, ob die Pflicht zu leisen Wagen und Rollen ein milderes Mittel ist. Vergleiche dafür Kosten und Wahl der Lieferzeit. Zeige, was das Verbot gegenüber der bisherigen Lage bringt und was es gegenüber der Pflicht zusätzlich bringt. Was folgt für die Verhältnismäßigkeit?\n\n**c)** Eine Händlerin sagt: „Die Bitte an die Fahrer kostet uns nichts. Schon deshalb ist das Verbot nicht erforderlich.“ Erkläre ihren Denkfehler.\n\n**d)** Jetzt rückwärts: Ändere genau eine Zahl bei den gestörten Nächten so, dass unter den untersuchten Alternativen kein milderes Mittel mindestens ebenso gut wirkt wie das Verbot. Begründe deine Änderung. Wäge mit den geänderten Angaben je einen Grund für und gegen die Angemessenheit ab. Begründe, welcher Grund schwerer wiegt und ob das Verbot insgesamt verhältnismäßig ist.\n\nWenn du die vier Schritte erst an einem Beispiel sehen möchtest, sag Bescheid. Dann erkläre ich sie dir am Fall eines Rauchverbots in einer Kneipe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+      "expectedStateVersion": 154,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 155
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 155,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 265,
+   "conversation": 47,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 266,
+   "conversation": 48,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Regelung auf Verhältnismäßigkeit prüfen\n\n**Der Fall:** Frau Kaya führt eine Kneipe mit nur einem Raum, und viele ihrer Gäste rauchen. Wir nehmen an, ihr Bundesland verbietet das Rauchen in allen Gaststätten. **Geht der Staat damit zu weit?**\n\nDas Verbot greift in ihre Berufsfreiheit ein (Art. 12 GG), denn die schützt auch, wie sie ihren Betrieb führt. Der Staat darf das, aber nur **verhältnismäßig**. Das prüfst du in vier Schritten. Scheitert einer, endet die Prüfung.\n\n1. **Legitimer Zweck:** Verfolgt die Regel ein erlaubtes Ziel?\n2. **Geeignet:** Fördert sie diesen Zweck zumindest ein Stück weit?\n3. **Erforderlich:** Gibt es kein milderes Mittel, das mindestens ebenso gut wirkt?\n4. **Angemessen:** Rechtfertigt der Beitrag zum Zweck die Belastung?\n\n**Modelldaten:**\n\n| Maßnahme | Schadstoffe in der Luft (Vergleichszahl) | Umsatz im Monat |\n|---|---|---|\n| bisher | 100 | 10 000 € |\n| Verbot | 5 | 9 000 € |\n| starke Lüftung | 60 | 9 800 € |\n| Verbot mit Ausnahme für kleine Kneipen | 100 | 10 000 € |\n\nDie ersten beiden Schritte sind hier schnell geprüft. Der Zweck ist der Gesundheitsschutz von Personal und Gästen, und der ist legitim. Geeignet ist das Verbot auch, weil die Schadstoffe von 100 auf 5 sinken.\n\n**Jetzt du, mit Schritt 3:** Ist das Verbot erforderlich, oder wäre eine der beiden Alternativen ein milderes Mittel, das genügt? Begründe mit den Zahlen.\n\nEin erster Versuch reicht. Wenn du lieber erst eine Erklärung zu „milderes Mittel“ möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 155,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 267,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, das Verbot ist **erforderlich**. Ein milderes Mittel zählt ja nur, wenn es mindestens genauso gut wirkt.\n\n- **Verbot:** Schadstoffe von 100 auf 5, also 95 % weniger. Umsatz minus 1 000 € (10 %).\n- **Starke Lüftung:** von 100 auf 60, also nur 40 % weniger. Sie ist milder (nur minus 200 €, also 2 %), wirkt aber viel schlechter, weil 60 das Zwölffache von 5 ist.\n- **Ausnahme für kleine Kneipen:** bleibt bei 100. Für Frau Kaya ist das am mildesten (0 € Verlust), aber in ihrer Einraumkneipe bringt es für den Gesundheitsschutz gar nichts.\n\nKeine der beiden Alternativen ist also gleich wirksam, deshalb besteht das Verbot Schritt 3. Ob die 1 000 € weniger Umsatz zu viel verlangt sind, würde ich erst bei der Angemessenheit prüfen.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast „milder“ und „gleich wirksam“ getrennt geprüft und die Belastung für Schritt 4 aufgehoben. Eine kleine Präzisierung: Das Ergebnis gilt **für die untersuchten Alternativen**. Ein anderes, ebenso wirksames und milderes Mittel würde es ändern.\n\nJetzt prüfst du an einem neuen Fall selbst.\n\n### Ruhe in der Altstadt\n\nIn der Altstadt von Modellstadt wecken Lieferwagen nachts die Anwohner. § 1 der Modellregel lautet: „Lieferungen in der Nacht sind verboten.“ Alle Angaben sind Modelldaten.\n\n| Maßnahme | gestörte Nächte im Monat | Kosten je Betrieb im Monat |\n|---|---|---|\n| bisher | 20 | 0 € |\n| Verbot der Lieferungen in der Nacht | 4 | 500 € |\n| Pflicht zu leisen Wagen und leisen Rollen | 4 | 150 € |\n| Bitte an die Fahrer, leise zu sein | 18 | 0 € |\n\n**a)** Nenne den Zweck des Verbots. Welche Entscheidung nimmt § 1 den Betrieben, und welches Grundrecht berührt das? Prüfe dann, ob das Verbot geeignet ist.\n\n**b)** Prüfe, ob die Pflicht zu leisen Wagen und Rollen ein milderes Mittel ist. Vergleiche dafür Kosten und Wahl der Lieferzeit. Zeige, was das Verbot gegenüber der bisherigen Lage bringt und was es gegenüber der Pflicht zusätzlich bringt. Was folgt für die Verhältnismäßigkeit?\n\n**c)** Eine Händlerin sagt: „Die Bitte an die Fahrer kostet uns nichts. Schon deshalb ist das Verbot nicht erforderlich.“ Erkläre ihren Denkfehler.\n\n**d)** Jetzt rückwärts: Ändere genau eine Zahl bei den gestörten Nächten so, dass unter den untersuchten Alternativen kein milderes Mittel mindestens ebenso gut wirkt wie das Verbot. Begründe deine Änderung. Wäge mit den geänderten Angaben je einen Grund für und gegen die Angemessenheit ab. Begründe, welcher Grund schwerer wiegt und ob das Verbot insgesamt verhältnismäßig ist.\n\nDu kannst alles auf einmal beantworten oder Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 268,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Zweck ist der Schutz der Nachtruhe und damit der Gesundheit der Anwohner, das ist legitim. § 1 nimmt den Betrieben die Entscheidung, **wann** sie beliefert werden bzw. liefern. Das berührt die Berufsfreiheit (Art. 12 GG), hier die Berufsausübung. Geeignet ist das Verbot, weil die gestörten Nächte von 20 auf 4 sinken (16 weniger, also 80 % weniger).\n\n**b)**\n- **Wirkung:** Pflicht und Verbot führen beide zu 4 gestörten Nächten, die Pflicht wirkt also genauso gut.\n- **Belastung:** Die Pflicht kostet 150 € statt 500 € (350 € weniger je Betrieb und Monat), und die Betriebe können die Lieferzeit weiter selbst wählen. Sie ist also milder.\n- **Nutzen des Verbots:** gegenüber bisher 20 − 4 = 16 gestörte Nächte weniger, gegenüber der Pflicht aber 4 − 4 = **0** zusätzlich.\n\nDamit ist das Verbot nicht erforderlich und deshalb nicht verhältnismäßig. Die Angemessenheit muss ich dann nicht mehr prüfen.\n\n**c)** Die Händlerin schaut nur auf die Kosten. Ein milderes Mittel muss aber auch mindestens genauso gut wirken. Mit der Bitte bleiben 18 gestörte Nächte statt 4, sie bringt gegenüber bisher nur 2 Nächte weniger. Allein wegen der Bitte ist das Verbot also nicht unnötig (wegen der leisen Wagen aber schon).\n\n**d)** Ich ändere bei der Pflicht zu leisen Wagen die gestörten Nächte von **4 auf 10**. Dann wirkt sie schlechter als das Verbot (10 > 4), und die Bitte (18) ebenfalls. Das Verbot ist damit unter den untersuchten Alternativen erforderlich.\n\n- **Für die Angemessenheit:** Das Verbot erspart gegenüber bisher 16 gestörte Nächte, auch gegenüber der Pflicht noch 6 im Monat. Es geht um Schlaf und Gesundheit.\n- **Dagegen:** Jeder Betrieb zahlt 500 € im Monat und darf nachts gar nicht mehr liefern lassen.\n\nIch halte den Schutz des Schlafs für schwerer. Bisher sind 20 Nächte im Monat gestört, das sind etwa zwei von drei. Die Betriebe können weiterhin tagsüber liefern, ihr Beruf wird also nur in der Art der Ausübung eingeschränkt. Deshalb wäre das Verbot angemessen und insgesamt verhältnismäßig. Das gilt unter der Annahme, dass die 500 € für die Betriebe tragbar sind. Würden kleine Läden dadurch aufgeben müssen, könnte ich anders urteilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Eine Regelung auf Verhältnismäßigkeit prüfen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a)** Zweck, betroffene Entscheidung, Art. 12 GG und Eignung stimmen.\n- **b)** Du hast gleiche Wirkung und geringere Belastung getrennt gezeigt. Entscheidend ist, dass das Verbot gegenüber der Pflicht **0** zusätzlich bringt.\n- **c)** Der Denkfehler ist genau benannt: Kosten allein machen ein Mittel noch nicht zum milderen, gleich wirksamen Mittel.\n- **d)** Deine Änderung von 4 auf 10 funktioniert. Du hast abgewogen, ein Urteil gefällt und gesagt, wann es kippen könnte.\n\n**Ein Tipp für die Prüfung:** Setze in der Abwägung den Zusatznutzen direkt neben die Zusatzlast. Gegenüber der Pflicht sind das hier **6 gestörte Nächte weniger für 350 € mehr** je Betrieb und Monat. Beide Zahlen hattest du schon, nebeneinander wird dein Argument noch schärfer.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ferienwohnungen in zwei Städten“**, mit der diese Einheit abschließt. Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Verhältnismäßigkeit?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+      "expectedStateVersion": 155,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "682facbf-3c9d-5485-88a3-20f2394ed77f",
+      "savedMastery": 1,
+      "stateVersion": 156,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0920465a-4705-5fb0-ab77-f5fc0da0de7a"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 269,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ferienwohnungen in zwei Städten\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile (A–D) einmal vollständig ab. Vor der Abgabe prüfe und kommentiere ich nichts.\n\n---\n\n**Die Regel in Modellstadt**\n\nDer erfundenen Großstadt Modellstadt fehlen Wohnungen für Menschen, die dauerhaft dort leben. Dort gilt:\n\n- § 1: Wohnungen dürfen nicht tage- oder wochenweise an Reisende vermietet werden.\n- § 2: Wer selbst dauerhaft in einer Wohnung lebt, darf sie trotzdem an Reisende vermieten, solange er verreist ist, höchstens 60 Tage im Jahr.\n- § 3: Wer beim Start der Regel schon eine Ferienwohnung vermietet, darf das noch 12 Monate lang tun.\n\nFrau Lindner lebt in ihrer eigenen Wohnung. Eine weitere Wohnung hat sie als Einkommensquelle fürs Alter gekauft. Sie vermietet diese das ganze Jahr tageweise an Reisende. Nach allen Kosten bleiben ihr 1 500 Euro im Monat. Bei dauerhafter Vermietung wären es 900 Euro. Sie sagt: „Die Regel muss weg.“\n\nHerr Brandt sagt: „Das Verbot muss bleiben. Ich arbeite hier, finde seit 9 Monaten keine Wohnung und fahre jeden Tag 3 Stunden.“\n\n**Die Regel in Berlin (vereinfacht, Stand 28. Dezember 2026)**\n\nWer Wohnraum wiederholt tage- oder wochenweise als Ferienwohnung vermieten will, braucht grundsätzlich vorher eine Genehmigung des Bezirksamts. Das Amt kann sie verweigern. Während einer Reise kann es die Vermietung der ganzen Hauptwohnung erlauben, wenn die Person dort weiterhin ihren Lebensmittelpunkt hat. Die Regel soll Wohnraum für dauerhaftes Wohnen erhalten.\n\n**Modellvergleich für einen Berliner Bezirk**\n\nEine Alternative ändert nur den letzten Fall: Wer die ganze Hauptwohnung während einer Reise vermieten möchte, meldet vorher die Reisedaten und weist den Lebensmittelpunkt nach. Dann darf die Person vermieten, ohne auf eine Genehmigung zu warten. Alle anderen Fälle bleiben gleich geregelt. Wirkung und Belastung in der Tabelle sind erfundene Modellannahmen.\n\n| Regel | Nach 2 Jahren für dauerhaftes Wohnen erhaltene Wohnungen, zusätzlich zum Zustand ohne Regel | Folge für Reisende, die ihre ganze Hauptwohnung vermieten möchten |\n|---|---|---|\n| geltende Berliner Regel | 120 Wohnungen | Sie müssen die Entscheidung abwarten. Im Modell verpasst ein Teil deshalb die Gelegenheit zur Vermietung. |\n| Alternative | 120 Wohnungen | Nach Meldung und Nachweis können sie die Vermietung fest vereinbaren. |\n\n**Ein neuer Vorschlag für Modellstadt**\n\nFür die Zeit nach der Übergangsfrist erwägt der Rat eine Ausnahme von § 1. Wer neben der selbst bewohnten Wohnung genau eine weitere Wohnung besitzt, dürfte diese ganzjährig an Reisende vermieten.\n\nFür 24 bisherige Ferienwohnungen, die unter die Ausnahme fallen würden, liegen Anfragen zur Dauermiete vor. Pro Wohnung bleiben im Modell nach den laufenden Kosten monatlich 1 200 Euro bei Ferienvermietung oder 800 Euro bei Dauermiete. Kreditraten sind dabei noch nicht abgezogen. Bei 10 dieser Wohnungen ist der Kredit am Ende der Übergangsfrist noch nicht abbezahlt. Die Eigentümer zahlen danach noch ein Jahr lang monatlich 1 000 Euro je Wohnung.\n\n**Artikel 14 Grundgesetz (Auszug)**\n\n„(1) Das Eigentum und das Erbrecht werden gewährleistet. Inhalt und Schranken werden durch die Gesetze bestimmt.\n(2) Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.“\n\n---\n\n### Aufgaben\n\n**A.** Nenne für Frau Lindner und für Herrn Brandt das Interesse, das hinter der Forderung steht. Untersuche dann § 1, § 2 und § 3 von Modellstadt. Erkläre für jede Vorschrift, ob sie Frau Lindner bei ihrer bisherigen Ferienwohnung oder Herrn Brandt bei seiner Suche helfen kann oder ob sie hier keinem hilft. Berechne außerdem, wie viel Euro im Monat Frau Lindner bei dauerhafter Vermietung weniger bleiben und wie viel Prozent das sind.\n\n**B.** Ein erfundener Verband von Eigentümern schreibt: „Eine Genehmigung baut keine einzige Wohnung, und der Mangel bleibt. Die Berliner Regel ist also ungeeignet.“ Begründe, warum die Regel einen legitimen Zweck verfolgt. Prüfe den Schluss des Verbands am Maßstab der Eignung. Erkläre dazu in zwei Schritten, wie die Genehmigungspflicht zum Zweck beitragen kann. Gib an, wann die Genehmigung vorliegen muss.\n\n**C.** Eine Gutachterin hält die Berliner Regel unter den Modellannahmen für unverhältnismäßig. Sie beendet ihre Prüfung, bevor sie Beitrag und Belastung gegeneinander abwägt. Erschließe aus dem Vergleich mit der Alternative, an welchem Prüfschritt die Regel scheitert und warum. Erkläre außerdem, weshalb die zusätzliche Freiheit während einer Reise im Modell keine dauerhaft bewohnte Wohnung kosten muss.\n\n**D.** Soll Modellstadt das Verbot für Eigentümer mit genau einer weiteren Wohnung nach der Übergangsfrist beibehalten oder die neue Ausnahme einführen? Entwickle zwei gegenläufige Wirkungen des Verbots gegenüber der Ausnahme. Verknüpfe für jede Wirkung mindestens zwei Materialangaben zu einer Kette aus Ursache, Zwischenschritt und Folge. Wäge die Wirkungen mit einer Stelle aus Artikel 14 ab, begründe deine Entscheidung und nenne den Absatz. Gib eine Bedingung an, unter der du anders entscheiden würdest, und erkläre, warum sie dein Urteil ändert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+      "expectedStateVersion": 156,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 157
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 157,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 270,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Interessen und Vorschriften**\n\n- **Frau Lindner** will ihr Einkommen fürs Alter sichern und selbst entscheiden, wie sie ihre Wohnung nutzt.\n- **Herr Brandt** will eine dauerhafte Wohnung in der Nähe seiner Arbeit, um nicht mehr 3 Stunden am Tag zu fahren.\n\n**§ 1** verbietet die tageweise Vermietung. Frau Lindner hilft das nicht, es trifft ihre Ferienwohnung. Herrn Brandt kann es helfen, weil solche Wohnungen dann eher dauerhaft angeboten werden. Sicher bekommt er aber keine.\n\n**§ 2** hilft hier keinem. Frau Lindner lebt nicht dauerhaft in der zweiten Wohnung, also gilt die Ausnahme dafür nicht (höchstens für ihre eigene Wohnung während einer Reise). Für Herrn Brandt entsteht dadurch keine zusätzliche Wohnung.\n\n**§ 3** hilft Frau Lindner, weil sie noch 12 Monate weiter an Reisende vermieten darf. Herrn Brandt hilft die Vorschrift nicht, für ihn verzögert sie die mögliche Wirkung.\n\n**Rechnung:** 1 500 € − 900 € = **600 € weniger im Monat**. 600 / 1 500 = **40 %**. Probe: 60 % von 1 500 € sind 900 €.\n\n**B. Zweck und Eignung in Berlin**\n\nDer Zweck ist, Wohnraum für dauerhaftes Wohnen zu erhalten. Er ist legitim, weil Wohnen ein Grundbedürfnis ist und die Versorgung damit dem Gemeinwohl dient.\n\nDer Schluss des Verbands ist falsch. Geeignet ist eine Regel schon, wenn sie den Zweck ein Stück weit fördert. Sie muss weder Wohnungen bauen noch den Mangel beseitigen.\n\n1. Die Vermietung als Ferienwohnung braucht eine Genehmigung, und das Amt kann sie verweigern. Dann darf die Wohnung nicht so genutzt werden.\n2. Dadurch bleibt sie eher für dauerhaftes Wohnen erhalten oder wird dauerhaft vermietet.\n\nIm Modell sind das nach 2 Jahren 120 Wohnungen mehr als ohne Regel. Die Genehmigung muss **vorher** vorliegen, also vor Beginn der Vermietung.\n\n**C. Gutachterin**\n\nDie Regel scheitert an der **Erforderlichkeit**. Die Alternative erhält genauso viele Wohnungen (120 = 120) und belastet weniger: Wer verreist, muss nicht auf die Entscheidung warten und kann die Vermietung fest vereinbaren. Alle anderen Fälle bleiben gleich. Es gibt also ein milderes, gleich wirksames Mittel, und die Angemessenheit wird nicht mehr geprüft.\n\nDie Freiheit kostet keine Dauerwohnung, weil die Person weiter ihren Lebensmittelpunkt in der Wohnung hat und nach der Reise zurückkommt. Während der Reise könnte dort sowieso niemand dauerhaft einziehen. Meldung und Nachweis sollen sicherstellen, dass es wirklich die Hauptwohnung ist.\n\n**D. Modellstadt: Verbot oder Ausnahme?**\n\n**Wirkung 1, für das Verbot (Wohnungssuchende):**\nMit der Ausnahme brächte die Ferienvermietung 400 € mehr als die Dauermiete (1 200 € statt 800 €). Das Verbot nimmt diese Möglichkeit → für die 24 Wohnungen, für die schon Anfragen zur Dauermiete vorliegen, lohnt sich die Dauervermietung als erlaubte Einnahme → Menschen wie Herr Brandt können eine Wohnung bekommen. Es sind höchstens 24, sicher ist das nicht.\n\n**Wirkung 2, gegen das Verbot (Eigentümer):**\nDas Verbot senkt den Betrag pro Wohnung von 1 200 € auf 800 € → bei 10 Wohnungen läuft noch ein Kredit mit 1 000 € im Monat → statt 200 € Überschuss fehlen monatlich 200 €, die die Eigentümer anders aufbringen müssen.\n\n- Im Jahr sind das 12 × 200 € = 2 400 € Lücke je Wohnung. Gegenüber der Ausnahme fehlen 12 × 400 € = 4 800 €.\n- Bei den anderen 14 Wohnungen gibt es laut Material keine solche Kreditrate. Sie bringen weiter 800 €, aber 400 € weniger als mit Ausnahme.\n\n**Entscheidung: Das Verbot beibehalten.**\nNach Art. 14 **Abs. 1** ist das Eigentum geschützt, Inhalt und Schranken bestimmen aber die Gesetze. Nach **Abs. 2** verpflichtet Eigentum, und sein Gebrauch soll zugleich dem Wohl der Allgemeinheit dienen. Bei Wohnungsmangel wiegt für mich schwerer, dass bis zu 24 Wohnungen zum dauerhaften Wohnen genutzt werden können. Die Eigentümer behalten ihre Wohnung und können mit ihr weiter Einnahmen erzielen. Die Lücke ist spürbar, betrifft aber nur 10 Wohnungen und ist auf ein Jahr nach der Übergangsfrist begrenzt, außerdem gab es vorher 12 Monate Zeit zur Anpassung.\n\n**Bedingung für ein anderes Urteil:** Wenn sich zeigt, dass die Eigentümer die Wohnungen trotz Verbot nicht dauerhaft vermieten, sondern zum Beispiel selbst nur gelegentlich nutzen oder leer stehen lassen, würde ich die Ausnahme einführen. Dann fiele der Nutzen für Wohnungssuchende weg, die Belastung der Eigentümer bliebe aber, und Abs. 2 könnte sie nicht mehr rechtfertigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Ferienwohnungen in zwei Städten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Die Interessen stehen hinter den Forderungen und wiederholen sie nicht. §§ 1–3 sind richtig zugeordnet, auch dass § 2 hier keinem hilft. 600 € und 40 % stimmen. |\n| **B** | 3 / 3 | Der Zweck ist begründet. Du hast gezeigt, dass für die Eignung ein Beitrag genügt, die zwei Schritte erklärt und „vorher“ genannt. |\n| **C** | 3 / 3 | Die Regel scheitert an der Erforderlichkeit, belegt mit gleicher Wirkung **und** geringerer Belastung. Auch die Rückkehr in die Hauptwohnung ist erklärt. |\n| **D** | 3 / 3 | Zwei gegenläufige Wirkungsketten, Abwägung mit Art. 14 Abs. 2 und eine Bedingung, deren Folge für dein Urteil du erklärt hast. |\n\n**Vergleich mit der Musterlösung:** Du liegst inhaltlich auf derselben Linie, auch beim Urteil in D. Die Ausnahme wäre mit guten Gründen ebenso vertretbar gewesen.\n\n**Ein Punkt zum Schärfen, ohne Abzug:** In deiner Abwägung begrenzt du vor allem die **Finanzierungslücke** (10 Wohnungen, ein Jahr). Der **Einkommensnachteil** von 400 € im Monat bleibt aber dauerhaft und trifft alle 24 Wohnungen, sofern sie dauerhaft vermietet werden. Das ist das stärkste Gegenargument, und dein Urteil wird überzeugender, wenn du es ausdrücklich mitabwägst.\n\nAls Nächstes schlägt SkillPilot **„Unternehmen mit Analyseinstrumenten untersuchen“** vor. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+      "expectedStateVersion": 157,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0920465a-4705-5fb0-ab77-f5fc0da0de7a",
+      "savedMastery": 1,
+      "stateVersion": 158,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "da43dd2a-693b-5327-811f-c4c19ee064cd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 271,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unternehmen mit Analyseinstrumenten untersuchen\n\n**Der Fall:** Der erfundene Betrieb Kiebitz näht Schulrucksäcke und hat dieses Jahr 9 900 Stück verkauft, nach 9 000 im Vorjahr. Die Leiterin Frau Demir sagt: **„Wir werden stärker.“** Stimmt das?\n\nDafür brauchst du zwei Instrumente.\n\n**1. Stärken-Schwächen-Profil (Blick auf den Betrieb):** Es vergleicht den Betrieb mit dem stärksten Konkurrenten bei Merkmalen, die beim Kauf zählen. Erst der Vergleich macht aus einer Eigenschaft eine Stärke oder Schwäche.\n\n| Merkmal | Kiebitz | Marktführer |\n|---|---|---|\n| Rucksäcke mit gerissener Naht innerhalb von 2 Jahren | 1 von 100 | 4 von 100 |\n| Dauer einer Reparatur | 5 Tage | kein Angebot |\n| Preis | 120 € | 80 € |\n| Eltern, die die Marke kennen | 20 von 100 | 70 von 100 |\n\n**2. Marktanteilsanalyse (Blick auf die Stellung im Markt):**\n\n| Verkaufte Rucksäcke | letztes Jahr | dieses Jahr |\n|---|---|---|\n| alle Anbieter | 60 000 | 82 500 |\n| Marktführer | 18 000 | 33 000 |\n| Kiebitz | 9 000 | 9 900 |\n\n- **Marktanteil** = eigene Verkäufe ÷ alle Verkäufe\n- **Relativer Marktanteil** = eigene Verkäufe ÷ Verkäufe des stärksten Konkurrenten\n\n**Dein erster Versuch:** Hat Frau Demir recht? Rechne nach und überlege, welche Stärke oder Schwäche aus dem Profil die Entwicklung miterklären könnte.\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da43dd2a-693b-5327-811f-c4c19ee064cd",
+      "expectedStateVersion": 158,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 159
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 159,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da43dd2a-693b-5327-811f-c4c19ee064cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "335dd31a-2393-5b9d-86a9-92583fd52865"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da43dd2a-693b-5327-811f-c4c19ee064cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

@@ -402,12 +402,14 @@ try {
   // A real current Economics V2 record previously crashed the exporter at
   // profile.facets.map. Check complete bilingual material, solution/rubric and
   // diagnosis text survives rather than accepting an empty V1-shaped fallback.
-  const economicsConfig = JSON.parse(await readFile(new URL(
-    './config/goal-books/de-gym-economics-current-canonical.json', import.meta.url,
-  ), 'utf8')) as { evidenceReviewPaths: string[] }
-  const evidenceText = await readFile(new URL(
-    `../../${economicsConfig.evidenceReviewPaths[0]}`, import.meta.url,
-  ), 'utf8')
+  const readRepositoryFile = (path: string) => readFile(new URL(`../../${path}`, import.meta.url), 'utf8')
+  const register = JSON.parse(await readRepositoryFile(
+    'curricula/DE/Gymnasium/quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json',
+  )) as { subjects: Array<{ subject: string; positiveEvidenceConfigPaths: string[] }> }
+  const economicsEvidenceConfig = JSON.parse(await readRepositoryFile(
+    register.subjects.find(({ subject }) => subject === 'wirtschaftswissenschaften')!.positiveEvidenceConfigPaths[0],
+  )) as { reviewPath: string }
+  const evidenceText = await readRepositoryFile(economicsEvidenceConfig.reviewPath)
   const positive = parseGoalBookEvidenceReviewRecord(JSON.parse(
     evidenceText.split(/\r?\n/u).find((line) => line.trim() !== '')!,
   ), 'current Economics review-markdown regression')

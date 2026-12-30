@@ -1,0 +1,915 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "21d65c3b-9a51-5f88-8d2a-15b3218285e1",
+ "label": "free-trade-or-protection",
+ "title": "Freihandel oder Schutz",
+ "taskId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+ "contentSha256": "sha256:52f3b0ec13aa6ef95004c1a89d598e7ee65e5c9dfaafe539fd00758db521a784",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "54049ed4-9364-5564-a55a-3959193d9018",
+     "completed": true,
+     "turn": 66,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+     "completed": true,
+     "turn": 71,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:31d029b14eba63131e7c0afb7e496fa2a04b74bc141333b5feccaf5facf049d5",
+    "rubricRevision": "sha256:dfbab00a9cf55ca5a9f9b5dca4fab32ddad131eeec1c84a948f42394dbc01c56",
+    "fingerprint": "sha256:b00f84d8f7278867e252320783603a68369c5fb92f3c144583c413a6799e23f3",
+    "passedAt": "2026-12-28T22:35:42.489806Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:31d029b14eba63131e7c0afb7e496fa2a04b74bc141333b5feccaf5facf049d5",
+    "rubricRevision": "sha256:dfbab00a9cf55ca5a9f9b5dca4fab32ddad131eeec1c84a948f42394dbc01c56",
+    "fingerprint": "sha256:b00f84d8f7278867e252320783603a68369c5fb92f3c144583c413a6799e23f3",
+    "passedAt": "2026-12-28T22:35:42.489806Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+   "toTitle": "Die Teilbilanzen der Zahlungsbilanz lesen",
+   "to": {
+    "block": "the-balance-of-payments",
+    "unitId": "7bb251b5-ce1b-5681-a027-2dc633c713b6"
+   },
+   "turn": 74,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "54049ed4-9364-5564-a55a-3959193d9018",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:33:21.312Z",
+   "endedAt": "2026-12-28T22:34:09.393Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:34:10.013Z",
+   "endedAt": "2026-12-28T22:36:08.445Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "54049ed4-9364-5564-a55a-3959193d9018": "Einen Handelskonflikt analysieren",
+  "604cde3e-4095-50c3-b712-e6bd7cea4717": "Zoll- und Handelspolitik bewerten",
+  "20470954-f91e-5d19-ad2e-73c2d9fda93c": "Solarmodule aus Tarsia: Wie soll es weitergehen?",
+  "a3ff6626-19b6-57f5-82f2-d3aa1848efad": "Die Teilbilanzen der Zahlungsbilanz lesen",
+  "7cbcca15-e93b-57ce-8f14-ffd1a557e288": "Internationale wirtschaftliche Verflechtung Deutschlands beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6214,
+  "learnerUsd": 0.1159,
+  "totalUsd": 0.7373
+ },
+ "startedAt": "2026-12-28T22:33:21.312Z",
+ "finishedAt": "2026-12-28T22:36:08.445Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Handelskonflikt analysieren**\n\nBisher ging es darum, was ein Zoll oder ein Abkommen bewirkt. Jetzt kommt die Frage dazu, was passiert, **wenn das andere Land zurückschlägt**.\n\n**Der Fall** (beide Länder sind erfunden): Arland erhebt einen Zoll auf Fahrräder aus Belmor. Kurz darauf erhebt Belmor einen Zoll auf Käse aus Arland. Beide Regierungen sagen, dass sie Handel wollen, und trotzdem stecken sie im Streit.\n\nVorteil (+) oder Schaden (−) im Vergleich zum freien Handel, in Millionen Euro im Jahr (Modellzahlen):\n\n| Zölle | Arland | Belmor |\n|---|---|---|\n| keine | 0 | 0 |\n| nur Arland | +20 | −50 |\n| nur Belmor | −50 | +20 |\n| beide | −30 | −30 |\n\n**Was meinst du?**\n\n1. Warum antwortet Belmor mit einem Gegenzoll, obwohl beide am Ende verlieren?\n2. Warum schafft Arland seinen Zoll danach nicht einfach ab?\n\nEin erster Gedanke reicht. Wenn du lieber erst eine Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "54049ed4-9364-5564-a55a-3959193d9018",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Handelskonflikt analysieren**\n\nEs geht darum, warum ein Handelsstreit sich hochschaukeln kann, obwohl beide Seiten eigentlich handeln wollen, und was eine Einigung möglich macht.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst? Wenn nicht, starte direkt mit diesem Fall.\n\n### Tomaten gegen Landmaschinen\n\nKesta und Lurin sind erfundene Länder. Gemüsebauern in Kesta klagen über billige Tomaten aus Lurin. Im März erhebt Kesta einen Zoll auf diese Tomaten. Im Mai erhebt Lurin einen Zoll auf Landmaschinen aus Kesta. Kesta verkauft viele Landmaschinen nach Lurin, aber fast kein Gemüse.\n\nDie Modellzahlen zeigen Vorteil oder Schaden im Vergleich zu freiem Handel, in Millionen Euro im Jahr.\n\n| Zölle | Kesta | Lurin |\n|---|---|---|\n| keine | 0 | 0 |\n| nur Kesta | +10 | −40 |\n| nur Lurin | −35 | +15 |\n| beide | −25 | −20 |\n\n**a)** Nenne Maßnahme und Gegenmaßnahme. Beschreibe das Interesse der Gemüsebauern, der Tomatenkäufer und der Maschinenbauer in Kesta.\n\n**b)** Erkläre mit der Tabelle, warum Lurin im Mai antwortet und warum Kesta seinen Zoll danach nicht allein abschafft.\n\n**c)** Ein Kommentar lautet: „Lurin hätte Gemüse aus Kesta mit einem Zoll belegen müssen. Um Gemüse geht es doch.“ Finde den Denkfehler. Erschließe, was Lurin mit dem Zoll auf Landmaschinen erreichen will.\n\n**d)** Ein Vermittler schlägt vor: „Kesta schafft seinen Zoll sofort ab. Lurin entscheidet in einem Jahr, ob es folgt.“ Erkläre, warum Kesta das wohl ablehnt. Ändere den Vorschlag so, dass beide zustimmen können, und begründe deine Änderung.\n\nAntworte in deinen eigenen Worten, gern in Stichpunkten. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Maßnahme: Kesta erhebt im März einen Zoll auf Tomaten aus Lurin. Gegenmaßnahme: Lurin erhebt im Mai einen Zoll auf Landmaschinen aus Kesta.\n- Gemüsebauern in Kesta wollen den Zoll, weil die Konkurrenz teurer wird und sie mehr oder teurer verkaufen können.\n- Tomatenkäufer wollen keinen Zoll, weil Tomaten dadurch teurer werden.\n- Maschinenbauer wollen, dass Lurins Zoll verschwindet, weil sie sonst weniger nach Lurin verkaufen. Deshalb sind sie wohl auch gegen den Tomatenzoll, der den Gegenzoll ausgelöst hat.\n\n**b)**\n- Im Mai gilt nur Kestas Zoll, Lurin steht bei −40. Mit eigenem Zoll sind es −20, also 20 Mio. besser. Deshalb antwortet Lurin.\n- Jetzt gelten beide Zölle, Kesta steht bei −25. Schafft Kesta seinen allein ab, gilt nur noch Lurins Zoll, also −35. Das wäre 10 Mio. schlechter.\n- Wenn beide abschaffen, kommen beide auf 0. Kesta gewinnt dann 25 und Lurin 20. Allein will aber keiner den ersten Schritt machen.\n\n**c)**\nDer Denkfehler ist, dass die Antwort dieselbe Ware treffen müsste. Kesta verkauft fast kein Gemüse nach Lurin, ein Zoll darauf würde Kesta also kaum wehtun. Landmaschinen verkauft Kesta viel dorthin. Lurin will damit Druck machen: Die Maschinenbauer in Kesta sollen sich bei ihrer Regierung beschweren, damit diese den Tomatenzoll wieder abschafft.\n\n**d)**\nKesta lehnt wohl ab, weil es ein Jahr lang nur Lurins Zoll gäbe (−35 statt jetzt −25). Außerdem hat Lurin nichts versprochen. Es könnte den Zoll einfach behalten, weil es damit bei +15 steht, was für Lurin besser ist als 0.\n\nMein Vorschlag: Beide schaffen ihre Zölle am selben Tag ab, und das wird in einem Vertrag festgelegt. Wenn eine Seite den Zoll wieder einführt, darf die andere das auch. So muss keiner in Vorleistung gehen, beide sind besser als jetzt (0 statt −25 bzw. −20), und Schummeln lohnt sich weniger, weil man wieder bei „beide Zölle“ landen würde. Die Gemüsebauern wären allerdings dagegen. Vielleicht müsste Kesta ihnen eine Übergangshilfe geben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen. **Das Lernziel „Einen Handelskonflikt analysieren“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Maßnahme, Gegenmaßnahme und Interessen sind richtig zugeordnet. Stark ist dein Schluss, dass die Maschinenbauer wohl auch gegen den Tomatenzoll sind.\n- **b)** Du hast jeweils die richtigen Tabellenzeilen verglichen: Lurin verbessert sich durch die Antwort um 20 Mio., Kesta würde sich durch einen Alleingang um 10 Mio. verschlechtern.\n- **c)** Genau: Der Gegenzoll soll dort treffen, wo er Druck erzeugt, nicht bei derselben Ware.\n- **d)** Dein Vorschlag vermeidet die einseitige Vorleistung und enthält eine Absicherung gegen Wortbruch. Dass die Gemüsebauern trotzdem verlieren, zeigt, dass ein Vorteil für das ganze Land nicht jeder Gruppe nützt.\n\nAls Nächstes würde **„Zoll- und Handelspolitik bewerten“** passen: Dort wägst du Freihandel, Zoll und Förderung heimischer Betriebe gegeneinander ab und begründest ein Urteil.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Handelskonflikt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54049ed4-9364-5564-a55a-3959193d9018",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "604cde3e-4095-50c3-b712-e6bd7cea4717"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zoll- und Handelspolitik bewerten**\n\nBeim Handelskonflikt ging es darum, warum ein Zoll Gegenwehr auslöst. Jetzt fällst du selbst ein Urteil: Freihandel, Zoll oder Förderung heimischer Betriebe? Dafür vergleichst du drei Kriterien: **Kosten** (auch, wer sie trägt), **Versorgungssicherheit** und **Reaktion der Handelspartner**.\n\n### Dünger aus Land R\n\nModellland braucht im Jahr 200.000 Tonnen Dünger. Alle Einfuhren kommen aus Land R. Die Höfe kaufen in allen drei Fällen gleich viel. Der Zoll beträgt 50 Euro je eingeführter Tonne. Die Förderung beträgt 50 Euro je Tonne aus eigenen Werken.\n\n| im Jahr | Freihandel | Zoll | Förderung |\n|---|---|---|---|\n| Preis je Tonne in Euro | 400 | 450 | 400 |\n| aus eigenen Werken in Tonnen | 40.000 | 80.000 | 80.000 |\n| aus Land R in Tonnen | 160.000 | 120.000 | 120.000 |\n| Reaktion von Land R | keine | droht mit einem Zoll auf Milchpulver aus Modellland | keine angekündigt |\n\n**a)** Berechne, wie viel die Höfe beim Zoll insgesamt mehr zahlen als beim Freihandel und wie viel Zoll der Staat einnimmt. Berechne auch, was die Förderung den Staat kostet. Sag jeweils, wer die Last trägt.\n\n**b)** Eine Landwirtin sagt: „Ob Zoll oder Förderung, danach kann uns ein Lieferstopp aus Land R egal sein.“ Prüfe das mit Prozentangaben für alle drei Wege. Nenne einen Schutz, der auch beim Freihandel hilft.\n\n**c)** Jetzt rückwärts: Ein Berater kennt alle Zahlen und empfiehlt trotzdem den Zoll statt der Förderung. Erschließe, welcher Grund für ihn schwer wiegt und wie er über die Drohung von Land R denken könnte.\n\n**d)** Entscheide dich für einen Weg. Vergleiche dafür alle drei Wege nach Kosten, Versorgungssicherheit und Reaktion von Land R. Begründe, welches Kriterium am schwersten wiegt. Nenne eine Bedingung, bei der du anders entscheiden würdest.\n\nWenn du lieber erst ein durchgerechnetes Beispiel möchtest, sag Bescheid. Sonst leg einfach los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Einen Handelskonflikt analysieren“ ist als beherrscht gespeichert. „Zoll- und Handelspolitik bewerten“ ist als aktives Lernziel ausgewählt, aber noch offen.\n\nWenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zoll- und Handelspolitik bewerten\n\nEs geht um eine Frage wie diese: Ein Land bezieht ein wichtiges Gut, etwa Batterien, größtenteils aus einem einzigen anderen Land. Soll es beim **Freihandel** bleiben, einen **Zoll** erheben oder **eigene Betriebe fördern**? Du lernst, das nach Kosten, Versorgungssicherheit und Reaktion der Handelspartner abzuwägen und dein Urteil zu begründen.\n\nWas du früher dazu bearbeitet hast, kann ich hier nicht sehen. **Hast du schon etwas dazu gelöst, und wenn ja, was?**\n\nFalls du neu einsteigst, sag mir einfach, welchen der drei Wege du spontan wählen würdest und warum. Ich kann dir das Thema auch zuerst an einem Beispiel erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dazu noch nichts gelöst und steige neu ein. Spontan würde ich eigene Betriebe fördern, weil man dann weniger von dem einen Land abhängig ist, ohne wie beim Zoll die Batterien für alle teurer zu machen und vielleicht Gegenzölle zu riskieren.",
+   "coach": [
+    "Das ist ein guter erster Ansatz: Du nennst ein Ziel (weniger Abhängigkeit) und vergleichst zwei Wege nach Preis und Gegenzöllen. Drei Punkte fehlen noch:\n\n- **Förderung ist nicht kostenlos.** Der Preis bleibt niedrig, aber der Staat braucht Geld dafür, und das kommt von den Steuerzahlern.\n- **Auch Förderung kann Ärger auslösen.** Das andere Land verkauft dadurch weniger und kann trotzdem mit einem Zoll antworten.\n- **Weniger abhängig heißt nicht unabhängig.** Wie viel trotzdem noch aus dem anderen Land kommt, muss man nachrechnen.\n\nAußerdem gehört der Freihandel mit in den Vergleich. Probier das jetzt an einem neuen Fall aus.\n\n### Dünger aus Land R\n\nModellland braucht im Jahr 200 000 Tonnen Dünger. Alle Einfuhren kommen aus Land R. Die Höfe kaufen in allen drei Fällen gleich viel. Der Zoll beträgt 50 Euro je eingeführter Tonne. Die Förderung beträgt 50 Euro je Tonne aus eigenen Werken.\n\n| im Jahr | Freihandel | Zoll | Förderung |\n|---|---|---|---|\n| Preis je Tonne in Euro | 400 | 450 | 400 |\n| aus eigenen Werken in Tonnen | 40 000 | 80 000 | 80 000 |\n| aus Land R in Tonnen | 160 000 | 120 000 | 120 000 |\n| Reaktion von Land R | keine | droht mit einem Zoll auf Milchpulver aus Modellland | keine angekündigt |\n\n**a)** Berechne, wie viel die Höfe beim Zoll insgesamt mehr zahlen als beim Freihandel und wie viel Zoll der Staat einnimmt. Berechne auch, was die Förderung den Staat kostet. Sag jeweils, wer die Last trägt.\n\n**b)** Eine Landwirtin sagt: „Ob Zoll oder Förderung, danach kann uns ein Lieferstopp aus Land R egal sein.“ Prüfe das mit Prozentangaben für alle drei Wege. Nenne einen Schutz, der auch beim Freihandel hilft.\n\n**c)** Jetzt rückwärts: Ein Berater kennt alle Zahlen und empfiehlt trotzdem den Zoll statt der Förderung. Erschließe, welcher Grund für ihn schwer wiegt und wie er über die Drohung von Land R denken könnte.\n\n**d)** Entscheide dich für einen Weg. Vergleiche dafür alle drei Wege nach Kosten, Versorgungssicherheit und Reaktion von Land R. Begründe, welches Kriterium am schwersten wiegt. Nenne eine Bedingung, bei der du anders entscheiden würdest.\n\nDu kannst alles auf einmal schicken oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kosten und wer sie trägt**\n- Höfe beim Zoll: (450 − 400) € · 200 000 t = **10 Mio. € mehr**. Sie zahlen auch für den Dünger aus eigenen Werken den höheren Preis.\n- Zolleinnahmen: 50 € · 120 000 t = **6 Mio. €** für den Staat.\n- Die restlichen 4 Mio. € (50 € · 80 000 t) gehen an die eigenen Werke. Probe: 6 + 4 = 10.\n- Förderung: 50 € · 80 000 t = **4 Mio. €**, das zahlen die Steuerzahler.\n\nBeim Zoll tragen die Höfe die Last. Vielleicht geben sie einen Teil über teurere Lebensmittel weiter.\n\n**b) Lieferstopp**\nAnteil aus Land R:\n- Freihandel: 160 000 / 200 000 = **80 %**\n- Zoll: 120 000 / 200 000 = **60 %**\n- Förderung: 120 000 / 200 000 = **60 %**\n\nDie Landwirtin hat nicht recht. Auch mit Zoll oder Förderung würde bei einem Stopp mehr als die Hälfte fehlen. Auch beim Freihandel helfen ein Vorratslager oder Lieferverträge mit weiteren Ländern.\n\n**c) Berater**\nFür ihn wiegt wohl die Staatskasse schwer: Beim Zoll nimmt der Staat 6 Mio. € ein, bei der Förderung muss er 4 Mio. € ausgeben. Das sind 10 Mio. € Unterschied für den Haushalt. Versorgung kann nicht sein Grund sein, weil beide Wege bei 60 % landen. Die Drohung hält er vermutlich für nicht ernst gemeint oder den Schaden beim Milchpulver für klein.\n\n**d) Mein Urteil: Förderung**\n- Kosten: Freihandel kostet nichts extra. Die Förderung kostet 4 Mio. €. Beim Zoll zahlen die Höfe 10 Mio. € mehr, wovon 6 Mio. € an den Staat gehen.\n- Versorgung: Beim Freihandel kommen 80 % aus R, bei den anderen beiden Wegen 60 %.\n- Reaktion: Nur beim Zoll gibt es eine Drohung. Bei der Förderung ist keine angekündigt, sie kann aber noch kommen.\n\nAm schwersten wiegt für mich die Versorgungssicherheit, weil ohne Dünger die Ernte und damit das Essen knapper wird. Deshalb kein reiner Freihandel. Zwischen Förderung und Zoll nehme ich die Förderung, weil sie genauso viel Sicherheit bringt, die Höfe nicht belastet und weniger Streit riskiert.\n\nAnders würde ich entscheiden, wenn es verlässliche Lieferanten in mehreren anderen Ländern zum gleichen Preis gäbe. Dann würde ich beim Freihandel bleiben und dort mitkaufen, weil man sich die 4 Mio. € sparen kann.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Zoll- und Handelspolitik bewerten“ ist damit gemeistert und gespeichert.**\n\n- **Kosten:** Alle Beträge stimmen. Du hast auch gesehen, dass die Höfe beim Zoll für *jede* Tonne mehr zahlen, und die 10 Mio. € richtig auf Staat und eigene Werke aufgeteilt.\n- **Versorgung:** 80 % gegenüber 60 % widerlegt die Aussage der Landwirtin klar.\n- **Berater:** Du hast aus seiner Empfehlung auf die Staatskasse geschlossen und die Versorgung als Grund zu Recht ausgeschlossen.\n- **Urteil:** Du hast alle drei Wege verglichen, gewichtet und eine klare Bedingung genannt. Stark ist auch, dass du bei der Förderung eine spätere Reaktion nicht ausschließt.\n\nAls Nächstes ist die Prüfungsaufgabe **„Solarmodule aus Tarsia: Wie soll es weitergehen?“** vorgeschlagen. Sie passt direkt dazu, du bearbeitest sie aber wie eine Klausur allein und ohne Hilfen.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu Zoll und Förderung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "604cde3e-4095-50c3-b712-e6bd7cea4717",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "20470954-f91e-5d19-ad2e-73c2d9fda93c"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Solarmodule aus Tarsia: Wie soll es weitergehen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n*Alle Länder, Betriebe und Zahlen sind erfunden.*\n\n## Material 1: Der Streit\n\nDie Modellunion ist ein Zusammenschluss von Ländern mit gemeinsamen Zöllen. Sie kauft die meisten Solarmodule im Land Tarsia. Im ersten Jahr gibt es keine Zölle. Im zweiten Jahr geschieht Folgendes:\n\n- **Januar:** Die Modellunion erhebt einen Zoll von 30 Euro auf jedes Solarmodul aus Tarsia.\n- **März:** Tarsia erhebt einen Zoll auf Wein aus der Modellunion.\n- **Juni:** Die Modellunion kündigt einen Zoll auf Batterien aus Tarsia an. Darauf kündigt Tarsia einen Zoll auf Maschinen aus der Modellunion an.\n- **Juli:** Beide Regierungen sagen: „Wir wollen eine Lösung. Aber wir machen nicht allein den ersten Schritt.“\n- **Dezember:** Beide Regierungen unterschreiben eine Einigung.\n\nIm dritten Jahr gibt es deshalb keinen dieser Zölle mehr. Trotzdem kostet jedes Solarmodul in der Modellunion weiter 120 Euro. Eigene Werke und Anbieter aus Tarsia verkaufen dort jeweils so viele Module wie im zweiten Jahr. Nachfrage und Produktionsbedingungen bleiben in den drei Jahren gleich. Die Anbieter aus Tarsia verkaufen wie im zweiten Jahr direkt an die Käufer und erhalten etwaige Einfuhrrechte kostenlos. Kein Betrieb erhält Geld vom Staat. Für die Einfuhr fallen keine Abgaben oder Gebühren an.\n\n**Drei Stimmen aus der Modellunion im zweiten Jahr:**\n- **Solarwerk Hellbach:** „Gegen die billigen Module aus Tarsia kamen wir nicht an. Jetzt stellen wir wieder Leute ein.“\n- **Handwerksbetrieb Quist**, der Solaranlagen auf Dächer baut: „Module sind teurer geworden. Wir bekommen weniger Aufträge.“\n- **Weingut Morell:** „Tarsia war unser bester Markt. Jetzt ist unser Wein dort zu teuer.“\n\n## Material 2: Drei Wege für die Zeit danach\n\nDie Einigung endet mit dem dritten Jahr. Die Modellunion prüft drei Wege. Die Spalte „Freihandel“ beschreibt auch das erste Jahr, die Spalte „Zoll“ auch das zweite Jahr. Die Spalte „Förderung“ ist eine Schätzung der Regierung. Sie rechnet vereinfacht damit, dass der Preis bei 100 Euro bleibt.\n\n| im Jahr | Freihandel | Zoll | Förderung |\n|---|---|---|---|\n| Preis je Modul | 100 Euro | 120 Euro | 100 Euro |\n| verkaufte Module | 5 Millionen | 4 Millionen | 5 Millionen |\n| davon aus eigenen Werken | 0,5 Millionen | 1 Million | 1,5 Millionen |\n| davon aus Tarsia | 4,5 Millionen | 3 Millionen | 3,5 Millionen |\n| Zoll oder Zuschuss | nichts | 30 Euro Zoll je Modul aus Tarsia | 40 Euro Zuschuss je Modul aus eigenen Werken |\n| Reaktion von Tarsia | keine | Zoll auf Wein, Weingüter verkaufen für 100 Millionen Euro weniger | offen, Tarsia nennt die Hilfe unfair, droht aber bisher nicht |\n\nDen Zuschuss bezahlt die Modellunion aus Steuern. Ob ihre Werke später ohne ihn bestehen können, ist offen. Vorräte an Modulen gibt es nicht. Andere Länder liefern zurzeit keine Module, und eigene Werke können nicht schnell mehr herstellen.\n\n## Aufgaben\n\n**A.** Nenne die erste Maßnahme und die erste Gegenmaßnahme im Streit. Erkläre mit den drei Stimmen, welche Interessen in der Modellunion gegeneinander stehen. Wie konnte Tarsia mit dem Zoll auf Wein Druck auf die Regierung der Modellunion ausüben? Erkläre, wie beide Seiten den Streit im Juni ausweiteten, um mehr Druck zu machen. Welchen Nachteil hätte es im Juli für jede Seite gehabt, ihren Zoll allein abzuschaffen?\n\n**B.** Ein Mitglied der Regierung der Modellunion sagt über das zweite Jahr: „Der Zoll auf Solarmodule hat 90 Millionen Euro eingebracht. Dieses Geld hat allein Tarsia bezahlt. Und weil unsere Werke doppelt so viele Module herstellen wie vorher, sind wir gegen einen Lieferstopp aus Tarsia abgesichert.“ Beurteile die Behauptung über die Zahler und die Behauptung über den Lieferstopp. Berechne dafür, wer welchen Betrag von den 90 Millionen Euro trägt. Berechne auch, wie viel Prozent der im zweiten Jahr verkauften Module bei einem vollständigen Lieferstopp gefehlt hätten.\n\n**C.** Erschließe aus den Angaben zum dritten Jahr eine mögliche Vereinbarung, die erklärt, warum der Modulpreis und die Einfuhrmenge aus Tarsia gleich blieben. Berechne, wie viel Euro einem Anbieter aus Tarsia je verkauftem Modul im zweiten Jahr nach Abzug des Zolls und wie viel ihm im dritten Jahr bleibt. Erkläre dann, warum beide Regierungen zustimmen konnten. Nenne dazu für jede Seite einen Vorteil gegenüber dem zweiten Jahr. Nenne außerdem eine Gruppe in der Modellunion, für die sich beim Preis der Module durch die Einigung nichts verbessert.\n\n**D.** Eine Abgeordnete sagt: „Wenn Tarsia nicht mehr liefert, stehen wir mit dem Zoll besser da als mit der Förderung. Denn beim Zoll kommen weniger Module aus Tarsia.“ Prüfe das: Vergleiche für alle drei Wege, wie viele Module in einem Jahr ohne Lieferungen aus Tarsia verfügbar wären. Rechne dabei mit unveränderten heimischen Mengen. Entscheide dann, welchen der drei Wege die Modellunion nach dem dritten Jahr wählen soll. Vergleiche die Wege dafür auch nach ihren Kosten und nach der Reaktion von Tarsia und stütze dich auf das Material. Begründe, ob für dich Versorgungssicherheit, Kosten oder Reaktion am schwersten wiegt. Sag dabei, wen dein Weg belastet. Nenne zum Schluss eine Bedingung, bei der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Streit**\n- **Erste Maßnahme:** Im Januar erhebt die Modellunion 30 € Zoll je Solarmodul aus Tarsia. **Erste Gegenmaßnahme:** Im März erhebt Tarsia einen Zoll auf Wein aus der Modellunion.\n- **Interessen:** Das Solarwerk Hellbach gewinnt durch den Zoll, weil die Konkurrenz teurer wird und es wieder einstellen kann. Der Handwerksbetrieb Quist verliert, weil teurere Module weniger Aufträge bringen. Das Weingut Morell verliert durch den Gegenzoll, obwohl es mit Solarmodulen nichts zu tun hat. Es steht also der Schutz der eigenen Werke gegen die Interessen von Nutzern und Exporteuren.\n- **Druck durch den Weinzoll:** Tarsia war der beste Markt der Weingüter. Sie verlieren Umsatz und drängen deshalb ihre eigene Regierung, den Streit zu beenden.\n- **Ausweitung im Juni:** Die Union nimmt Batterien dazu, Tarsia Maschinen. So treffen die Zölle weitere Branchen, und auf der anderen Seite beschweren sich mehr Betroffene.\n- **Alleiniger erster Schritt:** Schafft die Union ihren Zoll allein ab, verlieren ihre Werke den Schutz, der Weinzoll bleibt vielleicht, und sie hat kein Druckmittel mehr. Schafft Tarsia den Weinzoll allein ab, bleibt der Solarzoll vielleicht bestehen, und Tarsia hat sein Druckmittel verschenkt.\n\n**B. Die Behauptung des Regierungsmitglieds**\n\nZoll: 30 € · 3 Mio. = 90 Mio. €.\n- Der Preis steigt von 100 auf 120 €. Die Käufer tragen also 20 € je Modul: 20 € · 3 Mio. = **60 Mio. €**.\n- Die Anbieter aus Tarsia erhalten nur noch 120 − 30 = 90 €, also 10 € weniger: 10 € · 3 Mio. = **30 Mio. €**.\n- Probe: 60 + 30 = 90.\n\nDass allein Tarsia bezahlt hat, ist also **falsch**. Den größeren Teil tragen die Käufer in der Union. Sie zahlen außerdem auch für die 1 Mio. heimischen Module 20 € mehr, das geht aber an die Werke.\n\nLieferstopp: Es fehlen 3 von 4 Mio. Modulen, also **75 %**. Die eigenen Werke stellen zwar doppelt so viel her (1 statt 0,5 Mio.), decken aber nur 25 %. Abgesichert ist die Union **nicht**.\n\n**C. Die Einigung**\n\n**Mögliche Vereinbarung:** Tarsia begrenzt seine Lieferungen freiwillig auf 3 Mio. Module im Jahr, und die Einfuhrrechte gehen kostenlos an die Anbieter aus Tarsia. Weil das Angebot so knapp bleibt wie mit Zoll, bleibt der Preis bei 120 €.\n\nJe Modul bleiben dem Anbieter:\n- im zweiten Jahr 120 − 30 = **90 €** (zusammen 270 Mio. €)\n- im dritten Jahr **120 €** (zusammen 360 Mio. €)\n\n**Warum beide zustimmen konnten:**\n- **Modellunion:** Der Weinzoll fällt weg, die Weingüter können wieder verkaufen. Die eigenen Werke bleiben trotzdem geschützt. Dafür verzichtet der Staat auf 90 Mio. € Zolleinnahmen.\n- **Tarsia:** Seine Anbieter erhalten 30 € mehr je Modul, zusammen 90 Mio. € mehr. Auch der angekündigte Batteriezoll kommt nicht.\n\n**Keine Verbesserung** beim Preis gibt es für die Käufer der Module, etwa den Handwerksbetrieb Quist und seine Kundschaft. Sie zahlen weiter 120 €.\n\n**D. Die drei Wege**\n\nOhne Lieferungen aus Tarsia verfügbar:\n\n| Weg | verfügbar | es fehlen |\n|---|---|---|\n| Freihandel | 0,5 von 5 Mio. | 90 % |\n| Zoll | 1 von 4 Mio. | 75 % |\n| Förderung | 1,5 von 5 Mio. | 70 % |\n\nDie Abgeordnete hat **nicht recht**. Beim Zoll kommt zwar weniger aus Tarsia, aber es zählt, was ohne Tarsia noch da ist. Das sind bei der Förderung 1,5 Mio. und beim Zoll nur 1 Mio.\n\n**Kosten:**\n- Freihandel: keine zusätzlichen.\n- Zoll: Die Käufer zahlen 20 € · 4 Mio. = 80 Mio. € mehr, und es wird 1 Mio. Module weniger verkauft. Der Staat nimmt 90 Mio. € ein.\n- Förderung: 40 € · 1,5 Mio. = **60 Mio. €** aus Steuern.\n\n**Reaktion:** Beim Freihandel gibt es keine. Beim Zoll kommt der Weinzoll mit 100 Mio. € weniger Verkäufen. Bei der Förderung ist sie offen: Tarsia nennt die Hilfe unfair, droht aber bisher nicht.\n\n**Mein Urteil: Förderung.** Am schwersten wiegt für mich die **Versorgungssicherheit**, weil es keine Vorräte und keine anderen Lieferländer gibt und die Werke nicht schnell mehr herstellen können. Man muss also vorher vorsorgen. Gegenüber dem Zoll ist die Förderung sicherer, hält den Preis bei 100 € und hat bisher keine Drohung ausgelöst. Gegenüber dem Freihandel kostet sie 60 Mio. € und bringt 1 Mio. heimische Module mehr. 70 % würden aber immer noch fehlen.\n\n**Belastet** werden die Steuerzahler. Ein Risiko bleibt auch für die Weingüter, falls Tarsia doch reagiert. Außerdem ist die Spalte nur eine Schätzung, und ob die Werke später ohne Zuschuss bestehen, ist offen.\n\n**Anders entscheiden** würde ich, wenn andere Länder verlässlich Module für etwa 100 € liefern könnten. Dann würde ich Freihandel wählen, dort mitkaufen und die 60 Mio. € sparen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Solarmodule aus Tarsia“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Streit | 3 / 3 | Du hast die drei Interessen und den Druck über die Weingüter erklärt. Du hast auch die Ausweitung im Juni vom Abwarten im Juli unterschieden: mehr Betroffene dort, Verlust des Druckmittels hier. |\n| **B** Behauptungen | 3 / 3 | Beide Behauptungen sind widerlegt, mit 60 Mio. € für die Käufer, 30 Mio. € für die Anbieter aus Tarsia und 75 % fehlenden Modulen. |\n| **C** Einigung | 3 / 3 | Die freiwillige Lieferbegrenzung erklärt Preis und Menge. Du hast für beide Seiten einen Vorteil genannt und die Käufer als die Gruppe ohne Preisvorteil. |\n| **D** Entscheidung | 3 / 3 | Du hast mit den verfügbaren Mengen statt mit den Einfuhren argumentiert, gewichtet, die Belasteten genannt und eine Bedingung angegeben. |\n\n**Vergleich mit der Musterlösung**\n- **Zu C:** Dort wird zusätzlich zur Höchstmenge ein Mindestpreis von 120 € vereinbart. Deine Lösung reicht auch: Bei nur 3 Mio. Modulen aus Tarsia und 1 Mio. aus eigenen Werken passt die Nachfrage von 4 Mio. genau zum Preis von 120 €.\n- **Zu D:** Die Musterlösung wählt wie du die Förderung. Umentscheiden würde sie, wenn Tarsia mit hohen Zöllen antwortet. Deine Bedingung, verlässliche andere Lieferanten, ist genauso gut.\n\nAls Nächstes ist **„Die Teilbilanzen der Zahlungsbilanz lesen“** vorgeschlagen.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a3ff6626-19b6-57f5-82f2-d3aa1848efad"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Teilbilanzen der Zahlungsbilanz lesen\n\nDie Zahlungsbilanz hält fest, welche Geschäfte ein Land in einem Jahr mit dem Ausland gemacht hat.\n\n## Das Wichtigste\n\n**Drei Teilbilanzen:**\n\n| Teilbilanz | Was dort steht |\n|---|---|\n| Leistungsbilanz | Waren, Dienstleistungen, Einkommen (Löhne, Zinsen, Gewinne), laufende Übertragungen (z. B. Geld für Lebensmittel) |\n| Vermögensänderungsbilanz | einmalige Übertragungen für Vermögen, z. B. Zuschüsse für Bauten oder Maschinen |\n| Kapitalbilanz | Guthaben, Kredite, Aktien |\n\n**Immer zweimal buchen.** Beispiel: Ein Betrieb verkauft Windräder für 50 Mio. € ins Ausland und erhält das Geld auf ein ausländisches Konto.\n- Buchung: Leistungsbilanz **+50** (Export)\n- Gegenbuchung: Kapitalbilanz **+50** (mehr Guthaben, also mehr Forderungen an das Ausland)\n\n**Vorzeichen:** Exporte und Geld aus dem Ausland ohne Rückzahlung (Einkommen, Übertragungen) zählen plus, Importe und entsprechende Zahlungen ans Ausland minus. In der Kapitalbilanz steht ein Plus, wenn die **Nettoforderungen** (Forderungen minus Schulden gegenüber dem Ausland) steigen, und ein Minus, wenn sie sinken.\n\n**Deshalb geht die Rechnung auf:** Saldo Leistungsbilanz + Saldo Vermögensänderungsbilanz = Saldo Kapitalbilanz\n\n## Jetzt du: Ein Jahr in Sandrien\n\nIm Modellland Sandrien gab es in einem Jahr nur diese fünf Vorgänge mit dem Ausland. Wenn nichts anderes dabeisteht, wird über Guthaben bezahlt, die Sandrien bei ausländischen Banken hat.\n\n| Nr. | Vorgang | Mio. € |\n|---|---|---|\n| 1 | Gäste aus dem Ausland bezahlen Hotels in Sandrien. | 40 |\n| 2 | Sandrien importiert Medikamente. Es muss sie erst im nächsten Jahr bezahlen. | 55 |\n| 3 | Sandrien zahlt Zinsen an ausländische Banken. | 8 |\n| 4 | Ein ausländischer Fonds gibt einen Zuschuss für den Bau eines Hafens. | 10 |\n| 5 | Sandrien zahlt einen alten Kredit an eine ausländische Bank zurück. | 15 |\n\n**a)** Gib zu jedem Vorgang Buchung und Gegenbuchung an, jeweils mit Teilbilanz, Vorzeichen und Betrag.\n\n**b)** Berechne die drei Salden und prüfe, ob die Rechnung aufgeht. Deute den Saldo der Kapitalbilanz in einem Satz.\n\n**c)** Alma sagt: „Die Rückzahlung des Kredits ist eine Ausgabe. Also macht sie den Saldo der Leistungsbilanz um 15 Millionen Euro kleiner.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Im nächsten Jahr hat die Leistungsbilanz den Saldo −12 Mio. € und die Kapitalbilanz den Saldo +3 Mio. €. Berechne den Saldo der Vermögensänderungsbilanz und nenne einen Vorgang, der dazu passt.\n\nSchick mir deine Lösung, gern auch zuerst nur **a)**. Fragen zur Erklärung kannst du jederzeit stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7cbcca15-e93b-57ce-8f14-ffd1a557e288"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

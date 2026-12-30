@@ -1,0 +1,1114 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "bf9eff23-de75-50c1-9a86-dbcee055717d",
+ "label": "who-a-business-answers-to",
+ "title": "Wem ein Unternehmen verpflichtet ist",
+ "taskId": "c593f0c8-b605-5217-b3ad-079132248897",
+ "contentSha256": "sha256:e1806968c98db310d06728fd3764c954b9470b2fb023ae874a4627067eded25e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+     "completed": true,
+     "turn": 63,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+     "completed": true,
+     "turn": 70,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 66,
+   "conversation": 11,
+   "stoppedAtGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 67,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c593f0c8-b605-5217-b3ad-079132248897",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:567b81c7995ec9edeeb80e8bd13a88402a2f84140e50f4484199604ecee92844",
+    "rubricRevision": "sha256:475198a7d48bac4c36351fdbf161f6a484eb488a178142b9dcc506503b4632fc",
+    "fingerprint": "sha256:4681346dda9c68b4051c5d62b3d2ef5029ba1d08f2b0dd9f6edb9566b8799b18",
+    "passedAt": "2026-12-28T21:31:55.941952Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:567b81c7995ec9edeeb80e8bd13a88402a2f84140e50f4484199604ecee92844",
+    "rubricRevision": "sha256:475198a7d48bac4c36351fdbf161f6a484eb488a178142b9dcc506503b4632fc",
+    "fingerprint": "sha256:4681346dda9c68b4051c5d62b3d2ef5029ba1d08f2b0dd9f6edb9566b8799b18",
+    "passedAt": "2026-12-28T21:31:55.941952Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "toTitle": "Die Wirkung einer Unternehmenspräsentation erklären",
+   "to": {
+    "block": "how-a-business-presents-itself",
+    "unitId": "857b5d4a-0f1d-555b-8e44-cc0867ee4646"
+   },
+   "turn": 74,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:29:11.586Z",
+   "endedAt": "2026-12-28T21:30:06.821Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:30:07.338Z",
+   "endedAt": "2026-12-28T21:32:12.159Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a": "Ziele von Unternehmen unterscheiden",
+  "e90586d8-8e0a-5355-87d0-4ecd90dbe021": "Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten",
+  "c593f0c8-b605-5217-b3ad-079132248897": "Die Wäscherei Weißwind will nachts arbeiten",
+  "860ead33-2b4c-5513-8a38-b291dc387f3a": "Die Wirkung einer Unternehmenspräsentation erklären",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "82612f0e-cbff-5f77-a39f-92719fdfaa09": "Standorte für einen Betrieb vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6751,
+  "learnerUsd": 0.1287,
+  "totalUsd": 0.8038
+ },
+ "startedAt": "2026-12-28T21:29:11.586Z",
+ "finishedAt": "2026-12-28T21:32:12.159Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ziele von Unternehmen unterscheiden\n\nIn der erfundenen Bäckerei Morgenrot bleibt abends viel Brot übrig. Außerdem muss das Team schon um drei Uhr nachts anfangen. Die Chefin, Frau Selmani, will beides ändern: Es soll **weniger Brot im Müll landen**, und das Team soll **erst um fünf Uhr beginnen**.\n\nUnternehmen können nämlich *wirtschaftliche*, *soziale* und *ökologische* Ziele verfolgen, nicht nur Gewinn.\n\n**Was meinst du: Welche Ziele verfolgt Frau Selmani mit den beiden Änderungen, und was könnte das für den Gewinn bedeuten?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ziele von Unternehmen unterscheiden\n\nEs gehört zum Abschnitt „Wem ein Unternehmen verpflichtet ist“. Nimm als Beispiel die erfundene Bäckerei Morgenrot: Abends bleibt viel Brot übrig, und das Team muss schon um drei Uhr nachts anfangen. Die Chefin, Frau Selmani, will beides ändern.\n\n**Geht es ihr dabei nur um den Gewinn? Was meinst du, und welche Ziele könnten noch dahinterstecken?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an der Bäckerei."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es geht ihr nicht nur um den Gewinn: Weniger übrig gebliebenes Brot spart zwar Geld, ist aber auch gut für die Umwelt (weniger Verschwendung), und ein späterer Arbeitsbeginn wäre vor allem für das Team angenehmer. Also könnten auch ökologische und soziale Ziele dahinterstecken, vielleicht auch, dass gute Leute bleiben.",
+   "coach": [
+    "Ja, gut gesehen. Du hast **ökologische Ziele** (weniger Verschwendung) und **soziale Ziele** (angenehmere Arbeitszeiten) erkannt. Der Gewinn, um den es auch geht, ist ein **wirtschaftliches Ziel**. Dass gute Leute bleiben, ist ein kluger Gedanke: Das hilft auch dem Betrieb.\n\nBeim Brot hast du schon gezeigt, dass zwei Ziele zusammenpassen können. Jetzt prüf an einem neuen Fall, wann sie sich fördern und wann sie sich behindern.\n\n**Neue Lampen und ein Jugendtag in der Kletterhalle**\n\nDie erfundene Kletterhalle Greifzu hat vier Ziele aufgeschrieben:\n\n- Ziel 1: „Am Jahresende soll Gewinn übrig bleiben.“\n- Ziel 2: „Wir wollen weniger Strom verbrauchen, um das Klima zu schonen.“\n- Ziel 3: „Auch Jugendliche mit wenig Geld sollen hier klettern können.“\n- Ziel 4: „Niemand im Team soll mehr als zwei Wochenenden im Monat arbeiten.“\n\nZwei Maßnahmen sind geplant:\n\n- **Neue Lampen:** Sie kosten einmal 4 800 Euro. Für dasselbe Licht brauchen sie weniger Strom. Dadurch sinken die Stromkosten von 900 auf 500 Euro im Monat.\n- **Jugendtag:** Am Mittwoch zahlen Jugendliche nur noch 4 statt 9 Euro. Bisher kommen mittwochs 30 Jugendliche, danach sind es 45. Alle übrigen Einnahmen und alle Kosten bleiben gleich.\n\n**a)** Ordne jedes Ziel zu: wirtschaftlich, sozial oder ökologisch. Begründe kurz.\n\n**b)** Berechne, nach wie vielen vollen Monaten die Ersparnis den Kaufpreis der Lampen deckt und nach wie vielen sie ihn erstmals übersteigt. Erkläre dann, wie die Lampen auf Dauer helfen können, zwei Ziele der Halle zu erreichen.\n\n**c)** Der Betreiber sagt: „Am Jugendtag kommen mehr Leute. Also steigt auch der Gewinn.“ Finde den Denkfehler mit einer Rechnung. Nenne die beiden Ziele, die sich hier behindern.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Ziel 1 (Gewinn): wirtschaftlich, weil es um Geld geht, das übrig bleibt.\n- Ziel 2 (weniger Strom): ökologisch, weil es um Klimaschutz geht.\n- Ziel 3 (Klettern mit wenig Geld): sozial, weil alle Jugendlichen mitmachen können sollen.\n- Ziel 4 (höchstens zwei Wochenenden): sozial, weil es um die Arbeitsbedingungen im Team geht.\n\n**b) Lampen**\n- Ersparnis pro Monat: 900 € − 500 € = 400 €\n- 4 800 € : 400 € = 12, also ist der Kaufpreis nach 12 Monaten genau gedeckt.\n- Nach 13 Monaten sind es 13 · 400 € = 5 200 €, also erstmals mehr als der Preis (400 € darüber).\n\nAuf Dauer helfen die Lampen bei Ziel 2, weil weniger Strom verbraucht wird. Sie helfen auch bei Ziel 1, weil nach den 12 Monaten die Kosten jeden Monat 400 € niedriger sind und so eher Gewinn übrig bleibt. Das gilt, wenn die Lampen länger als ein Jahr halten.\n\n**c) Jugendtag**\n- Vorher: 30 · 9 € = 270 €\n- Nachher: 45 · 4 € = 180 €\n- Unterschied: 90 € weniger pro Mittwoch\n\nDer Denkfehler ist, dass mehr Leute nicht automatisch mehr Geld bedeuten, weil jeder viel weniger zahlt. Da alle übrigen Einnahmen und Kosten gleich bleiben, sinkt der Gewinn um 90 € pro Mittwoch. Hier behindern sich Ziel 3 (günstiges Klettern für Jugendliche) und Ziel 1 (Gewinn).",
+   "coach": [
+    "Alles richtig. Du hast das Lernziel **„Ziele von Unternehmen unterscheiden“** gemeistert, und das ist gespeichert.\n\n- **Zuordnung:** Alle vier Ziele stimmen, und du hast jeweils damit begründet, was erreicht werden soll.\n- **Lampen:** Du hast sauber zwischen „gedeckt“ (12 Monate) und „erstmals übersteigt“ (13 Monate) unterschieden und erkannt, dass sich Ziel 1 und Ziel 2 hier fördern. Gut war auch die Bedingung, dass die Lampen lange genug halten müssen.\n- **Jugendtag:** Deine Rechnung (270 € gegen 180 €) widerlegt den Betreiber, und der Konflikt zwischen Ziel 3 und Ziel 1 ist richtig benannt.\n\nEine kleine Präzisierung zu b): Die Stromkosten sind schon ab dem ersten Monat um 400 € niedriger. Nach 12 Monaten ist damit der Kaufpreis wieder hereingeholt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach wäre „Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten“ an der Reihe.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Unternehmenszielen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "653bedc0-0d93-518c-b5c0-1d5ae1a0ec7a",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e90586d8-8e0a-5355-87d0-4ecd90dbe021"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist jetzt in der Kartenansicht bereit. Decke sie dort auf und bewerte, wie gut du sie wusstest.\n\nSchreib mir „fertig“, wenn du durch bist. Dann geht es mit „Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten“ weiter. Falls dir keine Karte angezeigt wird, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Deine Lernkarte ist damit für jetzt erledigt.\n\nDein aktives Lernziel: Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten\n\nBisher ging es darum, welche Ziele ein Unternehmen hat. Jetzt geht es darum, wen eine Entscheidung trifft und wie man sie fair beurteilt.\n\nZur Bäckerei Morgenrot gehört ein zweiter Laden im Dorf Auental. Er macht jeden Monat 600 Euro Verlust, und Frau Selmani will ihn schließen.\n\n**Wen trifft diese Entscheidung, und was wäre diesen Menschen jeweils wichtig?**\n\nNenne einfach, wer dir einfällt. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e90586d8-8e0a-5355-87d0-4ecd90dbe021"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten**\n\nEs geht darum, wem ein Unternehmen verpflichtet ist: nur seinen Eigentümern oder auch anderen? Am Ende kannst du eine Entscheidung aus mehreren Blickwinkeln prüfen und dein Urteil begründen. Dabei hilft dir, dass du schon Unternehmensziele unterscheiden kannst.\n\n**Ein Fall zum Einstieg:**\nDie Bäckerei Morgenrot hat einen zweiten Laden im Dorf Auental. Dort sind die Kosten jeden Monat um 600 Euro höher als die Einnahmen. Die Chefin, Frau Selmani, will den Laden schließen.\n\n**Was meinst du: Wen betrifft diese Entscheidung, und was ist diesen Personen oder Gruppen jeweils wichtig?**\n\nEine erste Idee reicht, sie muss nicht vollständig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Betroffen sind Frau Selmani als Eigentümerin (sie will keine 600 Euro Verlust im Monat, das sind 7.200 Euro im Jahr), die Angestellten im Laden (sie wollen ihren Arbeitsplatz behalten) und die Leute in Auental, vor allem Ältere ohne Auto (ihnen ist wichtig, dass sie im Dorf noch Brot kaufen können). Vielleicht betrifft es auch Lieferanten oder die Gemeinde, da bin ich mir aber nicht so sicher.",
+   "coach": [
+    "Das ist ein guter Start. Du hast drei Gruppen genannt und zu jeder gesagt, was ihr wichtig ist. Auch die 7.200 Euro im Jahr stimmen.\n\n**Bei Lieferanten und Gemeinde liegst du richtig.** Solche Personen und Gruppen heißen **Stakeholder**: Eine Entscheidung betrifft sie, oder sie können sie beeinflussen. Zum Beispiel:\n\n- **Lieferanten:** Die Bäckerei kauft ihre Eier beim Hof nebenan. Braucht sie ohne den Dorfladen weniger Eier, verdient auch der Hof weniger.\n- **Gemeinde und Dorf:** Der Laden ist ein Treffpunkt. Außerdem zahlt die Bäckerei Steuern, mit denen der Staat zum Beispiel Schulen bezahlt.\n\nEin Unternehmen ist also nicht nur für seine Eigentümerin da: Es versorgt Menschen, gibt Arbeit und Einkommen und trägt zum Gemeinwesen bei.\n\n**Jetzt kommt die Verantwortung dazu.** Angenommen, Frau Selmani schließt den Laden, macht aber zwei Angebote:\n\n1. Die beiden Beschäftigten bekommen Stellen im Laden in der Stadt. Ihr Arbeitsweg wird dadurch 40 Minuten länger.\n2. Zweimal in der Woche fährt ein Verkaufswagen nach Auental.\n\n**Wem helfen diese Angebote, was bleibt trotzdem offen, und würdest du den Laden schließen?** Nenne für dein Urteil einen Grund dafür und einen dagegen und sag, welcher für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Angebote helfen vor allem zwei Gruppen:\n- **Beschäftigte:** Sie behalten ihre Arbeit und ihr Einkommen.\n- **Leute in Auental:** Sie können weiterhin Brot kaufen, auch ohne Auto.\n\nFrau Selmani hat auch etwas davon, weil sie den Verlust von 600 Euro im Monat los ist. Der Verkaufswagen kostet aber auch Geld, deshalb spart sie vielleicht nicht die ganzen 600 Euro.\n\nOffen bleibt:\n- Die Angestellten brauchen 40 Minuten länger zur Arbeit. Wenn jemand zum Beispiel Kinder hat, klappt das vielleicht gar nicht.\n- Der Wagen kommt nur zweimal in der Woche, also gibt es nicht jeden Tag frisches Brot.\n- Der Treffpunkt im Dorf fällt weg.\n- Der Eierhof verkauft vielleicht trotzdem weniger.\n\n**Mein Urteil:** Ich würde den Laden schließen, aber nur mit beiden Angeboten.\n- **Dafür:** 7.200 Euro Verlust im Jahr kann eine Bäckerei nicht ewig tragen. Im schlimmsten Fall gerät das ganze Unternehmen in Gefahr, und dann wären auch die anderen Arbeitsplätze weg.\n- **Dagegen:** Das Dorf verliert seinen Treffpunkt und die tägliche Versorgung, was besonders ältere Leute trifft.\n\nFür mich wiegt der Grund dafür schwerer, weil die Angebote einen Teil der Nachteile auffangen. Ich weiß aber nicht, wie viel Gewinn die Bäckerei insgesamt macht. Wenn der Laden in der Stadt sehr gut läuft und die 600 Euro leicht ausgleicht, würde ich vielleicht anders entscheiden.",
+   "coach": [
+    "Das ist ein überzeugendes Urteil. Du zeigst, wem die Angebote helfen und was offen bleibt, und du wägst beide Seiten ab. Besonders gut ist, dass du sagst, wovon deine Entscheidung abhängt: ob der Laden in der Stadt den Verlust tragen kann. Auch dein Gedanke zu den Kosten des Verkaufswagens stimmt, die Ersparnis kann dadurch kleiner als 600 Euro sein.\n\nJetzt probierst du das an einem neuen Fall selbst aus. Dabei kommen auch der Beitrag eines Unternehmens zu Wirtschaft und Gesellschaft und die Folgen für die Umwelt dran.\n\n### Rücksenden kostet jetzt Geld\n\nDer erfundene Online-Laden Schuhfloh verkauft Turnschuhe. Rücksenden war für die Kundschaft bisher kostenlos. Bald soll jede Rücksendung 3 Euro kosten.\n\n- Bisher kommen im Monat 2.000 Pakete zurück. Jedes kostet Schuhfloh 6 Euro für Transport und Prüfung. Nach der Änderung rechnet der Laden mit 1.200 Paketen.\n- Einige Leute kaufen dann woanders. Dadurch verliert Schuhfloh im Monat 3.000 Euro Gewinn. Sonst ändert sich nichts.\n- In der Abteilung für Rücksendungen arbeiten 8 Menschen. Für 3 von ihnen gibt es dort keine Arbeit mehr. Schuhfloh bietet ihnen Stellen im Lager und eine Schulung an.\n- Viele bestellen zwei Größen, weil Schuhe verschieden groß ausfallen. Eine Hilfe zur richtigen Größe gibt es im Online-Laden nicht.\n- Schuhfloh kauft seine Kartons bei einer Fabrik im Ort und bildet Jugendliche aus.\n\n**a)** Nenne zwei Beiträge, die Schuhfloh für Wirtschaft und Gesellschaft leistet. Berechne dann, wie sich der Gewinn im Monat durch die Änderung insgesamt entwickelt.\n\n**b)** Bewerte die Entscheidung aus Sicht der Eigentümer, der Beschäftigten in der Abteilung für Rücksendungen und der Kundschaft. Nenne jeweils, was der Gruppe wichtig ist und was sich für sie ändert.\n\n**c)** Ein Kunde sagt: „Für mich wird es teurer. Also ist die Entscheidung für alle schlecht.“ Erkläre den Denkfehler. Nenne dabei eine Folge für die Umwelt.\n\n**d)** Prüfe, welche Folge für Menschen Schuhfloh mildert und welche offen bleibt. Entscheide dann, ob du die Änderung richtig findest. Wäge zwei Gründe ab, die in verschiedene Richtungen weisen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beiträge und Gewinn**\n\nZwei Beiträge: Schuhfloh **bildet Jugendliche aus** und **gibt Menschen Arbeit und Einkommen**. Außerdem kauft der Laden Kartons bei der Fabrik im Ort und versorgt die Kundschaft mit Schuhen.\n\nRechnung pro Monat (ich nehme an, dass die 3 Euro an Schuhfloh gehen):\n- Kosten für Rücksendungen vorher: 2.000 · 6 € = 12.000 €\n- Kosten nachher: 1.200 · 6 € = 7.200 €, also 4.800 € gespart\n- Neue Einnahmen durch die Gebühr: 1.200 · 3 € = 3.600 €\n- Verlorener Gewinn: 3.000 €\n- Insgesamt: 4.800 € + 3.600 € − 3.000 € = **5.400 € mehr Gewinn im Monat**\n\nProbe: Vorher kosten die Rücksendungen 12.000 €. Nachher sind es netto 1.200 · 3 € = 3.600 €, dazu die 3.000 € Verlust, zusammen 6.600 €. 12.000 € − 6.600 € = 5.400 €.\n\n**b) Drei Sichtweisen**\n\n- **Eigentümer:** Ihnen ist der Gewinn wichtig und dass Kunden bleiben. Der Gewinn steigt um 5.400 € im Monat, aber einige Leute kaufen woanders.\n- **Beschäftigte in der Abteilung:** Ihnen sind ein sicherer Arbeitsplatz, ihr Einkommen und passende Arbeit wichtig. Für 3 von 8 fällt die Arbeit dort weg. Sie können ins Lager wechseln und bekommen eine Schulung.\n- **Kundschaft:** Ihr sind niedrige Kosten und passende Schuhe wichtig. Wer zurücksendet, zahlt jetzt 3 € pro Paket. Wer zwei Größen bestellt, trifft das besonders.\n\n**c) Denkfehler**\n\nDer Kunde schließt von sich auf alle. Dass es für ihn teurer wird, heißt nicht, dass es für andere auch schlecht ist. Die Eigentümer haben mehr Gewinn, und wer nichts zurückschickt, zahlt gar nichts extra.\nFolge für die Umwelt: Es kommen 800 Pakete weniger im Monat zurück. Das bedeutet weniger Transporte, also weniger Abgase, und wahrscheinlich auch weniger Verpackungsmüll. Die Kartonfabrik verkauft dann aber vielleicht weniger.\n\n**d) Gemildert, offen und mein Urteil**\n\nGemildert wird, dass die 3 Beschäftigten ihre Arbeit verlieren könnten: Sie bekommen Stellen im Lager und eine Schulung.\nOffen bleibt, ob die Stellen zu ihnen passen (z. B. körperlich schwerere Arbeit, andere Zeiten oder weniger Lohn, das steht nicht da). Offen bleibt auch das Größenproblem: Die Kundschaft muss zahlen, obwohl es im Online-Laden keine Hilfe zur richtigen Größe gibt.\n\n**Urteil:** Ich finde die Änderung richtig.\n- **Dafür:** Es gibt weniger Rücksendungen, das hilft der Umwelt, und der Gewinn steigt, was auch Arbeitsplätze sichern kann.\n- **Dagegen:** Die Kundschaft zahlt auch dann, wenn sie nichts dafür kann, dass die Schuhe verschieden groß ausfallen.\n\nFür mich wiegt das Dafür schwerer, weil 3 € nicht sehr viel sind und die Beschäftigten ein Angebot bekommen. Schuhfloh sollte aber eine Größenhilfe einbauen, am besten von den 5.400 € bezahlt. Wenn die Lagerstellen deutlich schlechter wären, würde ich kritischer urteilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst: **Das Lernziel „Unternehmensentscheidungen aus verschiedenen Sichtweisen bewerten“ hast du nach meiner Einschätzung gemeistert, und es ist gespeichert.**\n\n- **Rechnung:** Die 5.400 Euro stimmen, und deine Probe bestätigt sie. Deine Annahme, dass die Gebühr an Schuhfloh geht, war sinnvoll.\n- **Sichtweisen:** Bei allen drei Gruppen hast du das Anliegen mit einer Folge aus dem Fall verbunden.\n- **Denkfehler und Umwelt:** Du hast erklärt, warum die Sicht eines Kunden nicht für alle gilt, und eine passende Folge für die Umwelt genannt.\n- **Urteil:** Du hast abgewogen und gesagt, wann du anders urteilen würdest. Die Größenhilfe ist ein guter Vorschlag, weil sie am Grund vieler Rücksendungen ansetzt.\n\nEin kleiner Hinweis: Die 5.400 Euro sind ein zusätzlicher Gewinn **pro Monat**. Eine Größenhilfe müsste man also nicht unbedingt aus einem einzigen Monat bezahlen. Ihre Kosten kennen wir aber nicht.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Die Wäscherei Weißwind will nachts arbeiten“**.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu Schuhfloh?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e90586d8-8e0a-5355-87d0-4ecd90dbe021",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c593f0c8-b605-5217-b3ad-079132248897"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster. Wenn du fertig bist, schreib wieder **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Wäscherei Weißwind will nachts arbeiten**\n\nDas ist eine Abschlussaufgabe mit höchstens **12 Punkten**. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher gibt es keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Betriebe und Zahlen sind erfunden.\n\n**Der Betrieb.** Die Wäscherei Weißwind wäscht Bettwäsche für Krankenhäuser und Hotels. Sie hat 30 Beschäftigte und bildet Jugendliche aus. Waschmittel kauft sie bei einem Betrieb in der Region. Weißwind erhitzt das Waschwasser mit Erdgas. Für zusätzliche Wäsche muss es mehr davon verbrennen. Dabei gelangt mehr Kohlendioxid in die Luft. Diesen Ausstoß nennt man Emissionen. Bisher laufen die Maschinen nur am Tag.\n\n**Das Leitbild.** In einem Leitbild schreibt ein Unternehmen seine Ziele auf.\n\n| Satz | Wortlaut |\n|---|---|\n| 1 | „Wir wollen jedes Jahr Gewinn machen, damit wir neue Maschinen bezahlen können.“ |\n| 2 | „Unsere Beschäftigten sollen gesund bleiben.“ |\n| 3 | „Wir wollen möglichst wenig Erdgas verbrennen, um das Klima zu schonen.“ |\n| 4 | „Von unserem Lohn sollen alle im Betrieb gut leben können.“ |\n\n**Der Plan.** Die Maschinen sollen auch nachts laufen. Dann kann Weißwind zusätzlich ein Krankenhaus beliefern, das sonst keine Wäscherei in der Nähe findet. Andere Beträge als diese ändern sich nicht:\n\n| Posten | Änderung im Monat |\n|---|---|\n| Einnahmen | 30.000 Euro mehr |\n| Löhne | 15.000 Euro mehr |\n| Erdgas, Strom, Wasser, Waschmittel | 8.000 Euro mehr |\n| Miete für eine Lärmschutzwand | 1.000 Euro mehr |\n\nWeißwind stellt 8 Menschen neu ein. Außerdem sollen 10 der bisherigen Beschäftigten abwechselnd nachts arbeiten. Jeder von ihnen bekommt dafür 200 Euro mehr Lohn im Monat. Dieses Geld ist in der Tabelle schon enthalten. Einige von ihnen haben früher schon nachts gearbeitet und konnten danach am Tag schlecht schlafen.\n\nNeben der Wäscherei wohnen 60 Menschen. Die Wand hält den Lärm der Maschinen ab. Den Lärm der Lieferwagen, die dann jede Nacht fahren, hält sie nicht ab.\n\n**Eine andere Wäscherei.** Der Betrieb Schaumkrone arbeitet seit einem Jahr auch nachts. Zu Beginn teilte der Betrieb 12 Beschäftigte fest für die Nachtschicht ein. In den ersten Monaten war der Monatsgewinn höher als vor der Nachtarbeit. Im letzten Monat des Jahres war er niedriger als vor der Nachtarbeit. Die monatlichen Einnahmen und die monatlichen Kosten für Energie, Wasser und Waschmittel blieben seit Beginn der Nachtarbeit gleich. Im Lauf des Jahres haben 7 der 12 Beschäftigten aus der Nachtschicht gekündigt.\n\n---\n\n### Aufgaben\n\n**A.** Ordne jeden der vier Sätze aus dem Leitbild einer Art von Ziel zu: wirtschaftlich, sozial oder ökologisch. In Satz 1 und in Satz 4 geht es um Geld. Erkläre, ob beide Sätze deshalb zur selben Art von Ziel gehören. Berechne außerdem, um wie viel Euro sich der Gewinn von Weißwind im Monat ändert, wenn der Plan so eintritt. Gib an, ob er steigt oder sinkt.\n\n**B.** Erkläre, wie die Nachtarbeit bei Weißwind in den ersten Monaten auf den Gewinn und auf die Gesundheit der Beschäftigten wirken kann. Sag, ob sich diese beiden Ziele dabei fördern oder behindern. Vergleiche bei Schaumkrone den Monatsgewinn im letzten Monat mit dem Monatsgewinn in den ersten Monaten der Nachtarbeit. Leite aus dem Rückgang ab, welche Kosten zusammen gestiegen sein müssen. Nutze die Kündigungen als Hinweis für eine mögliche Erklärung. Zeige, wie eine geringere Belastung der Beschäftigten auf Dauer auch dem Gewinn helfen könnte. Gib außerdem an, wie viele der ursprünglich für die Nachtschicht eingeteilten Beschäftigten im Lauf des Jahres nicht gekündigt haben.\n\n**C.** Bewerte den Plan von Weißwind aus drei Sichtweisen: aus Sicht der Eigentümerin, aus Sicht einer Person, die zu den 10 bisherigen Beschäftigten für die Nachtarbeit gehört, und aus Sicht eines Nachbarn. Nenne jeweils, was der Person wichtig ist, was sich für sie ändert und zu welchem Urteil sie deshalb kommen kann. Nenne bei der beschäftigten Person einen Vorteil und einen Nachteil. Die Eigentümerin behauptet: „Wer gegen den Plan ist, hat die Zahlen nicht verstanden. Sonst kämen alle zum selben Urteil.“ Prüfe diese Behauptung und begründe dein Ergebnis.\n\n**D.** Weißwind schreibt: „Mit der Lärmschutzwand übernehmen wir Verantwortung für Menschen und Umwelt.“ Prüfe die Aussage: Was ändert die Wand am Lärm der Maschinen und der Lieferwagen? Was ändert sie an den Emissionen aus der Wassererwärmung? Entscheide dann selbst, ob Weißwind den Plan so umsetzen soll, wie er oben steht. Stelle dazu zwei Gründe einander gegenüber. Der eine zeigt, was Weißwind mit dem Plan für Wirtschaft oder Gesellschaft leistet. Der andere nennt eine schädliche Folge für Menschen oder Umwelt. Stütze beide auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Änderung am Plan, die einer benachteiligten Gruppe zusätzlich helfen würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c593f0c8-b605-5217-b3ad-079132248897"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c593f0c8-b605-5217-b3ad-079132248897",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c593f0c8-b605-5217-b3ad-079132248897",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ziele und Gewinn**\n\n- Satz 1 ist ein **wirtschaftliches** Ziel (Gewinn machen, um Maschinen zu bezahlen).\n- Satz 2 ist ein **soziales** Ziel (Gesundheit der Beschäftigten).\n- Satz 3 ist ein **ökologisches** Ziel (Klima schonen).\n- Satz 4 ist ein **soziales** Ziel.\n\nSatz 1 und 4 gehören nicht zur selben Art, obwohl es beide Male um Geld geht. Entscheidend ist, wozu das Geld dient: Bei Satz 1 geht es um den Erfolg des Betriebs, bei Satz 4 darum, dass die Menschen im Betrieb gut leben können.\n\nRechnung pro Monat: 30.000 € − 15.000 € − 8.000 € − 1.000 € = 6.000 €.\n**Der Gewinn steigt um 6.000 € im Monat.** Probe: Die zusätzlichen Kosten sind 24.000 €, und 24.000 € + 6.000 € = 30.000 €. Die 200 € Zuschlag (zusammen 2.000 €) sind schon in den Löhnen enthalten.\n\n**B. Erste Monate und Schaumkrone**\n\nBei Weißwind kann der Gewinn in den ersten Monaten steigen (laut Plan um 6.000 €). Gleichzeitig kann die Gesundheit leiden, weil manche nach der Nachtarbeit schlecht schlafen. Die beiden Ziele **behindern** sich dann.\n\nBei Schaumkrone war der Gewinn im letzten Monat niedriger als in den ersten Monaten, denn zuerst lag er über dem Stand vor der Nachtarbeit und am Ende darunter. Die Einnahmen und die Kosten für Energie, Wasser und Waschmittel blieben gleich. Also müssen **die übrigen Kosten zusammen gestiegen sein**.\n\nEine mögliche Erklärung: 7 Beschäftigte haben gekündigt. Neue Leute zu suchen und einzuarbeiten kostet Geld, vielleicht auch Überstunden oder Aushilfen. Sicher ist das aber nicht, das Material nennt weder diese Kosten noch die Gründe für die Kündigungen.\n\nWeniger Belastung (z. B. seltener Nachtschichten, genug freie Tage danach) könnte dazu führen, dass weniger Leute krank werden oder kündigen. Dann fallen weniger Kosten für Ersatz und Einarbeitung an, und das hilft auf Dauer dem Gewinn.\n\nVon den 12 haben 12 − 7 = **5** nicht gekündigt.\n\n**C. Drei Sichtweisen**\n\n- **Eigentümerin:** Ihr sind Gewinn und neue Maschinen wichtig. Der Gewinn steigt um 6.000 € im Monat, und sie gewinnt ein Krankenhaus als Kunden. Sie ist wahrscheinlich **für** den Plan.\n- **Beschäftigte Person aus den 10:** Ihr sind Einkommen und Gesundheit wichtig. Vorteil: 200 € mehr Lohn im Monat. Nachteil: Sie muss abwechselnd nachts arbeiten und schläft danach vielleicht schlecht. Wenn sie schon früher schlecht schlafen konnte, ist sie eher **dagegen**. Wer das Geld dringend braucht und Nachtarbeit gut verträgt, kann auch dafür sein.\n- **Nachbar:** Ihm ist ruhiger Schlaf wichtig. Die Wand hält den Maschinenlärm ab, aber jede Nacht fahren Lieferwagen. Er ist wahrscheinlich **dagegen**.\n\nDie Behauptung der Eigentümerin stimmt nicht. Alle können die Zahlen verstehen und trotzdem verschieden urteilen, weil ihnen Verschiedenes wichtig ist und der Plan sie verschieden trifft. Der Nachbar hat zum Beispiel nichts von den 6.000 €, aber er hat den Lärm.\n\n**D. Lärmschutzwand und Urteil**\n\nDie Wand hält den Lärm der **Maschinen** ab. Am Lärm der **Lieferwagen** ändert sie nichts, und an den **Emissionen** auch nicht: Für mehr Wäsche wird mehr Erdgas verbrannt. Die Aussage stimmt also nur zum Teil. Für die Nachbarn tut Weißwind etwas, aber nicht genug, und für das Klima tut die Wand nichts.\n\n**Mein Urteil:** Ich würde den Plan **nicht genau so** umsetzen.\n- **Dafür:** Ein Krankenhaus, das sonst keine Wäscherei in der Nähe findet, wird versorgt. Außerdem entstehen 8 neue Stellen.\n- **Dagegen:** Durch die Lieferwagen kann der Schlaf von 60 Menschen jede Nacht gestört werden, und die Wand hilft dagegen nicht.\n\nFür mich wiegt im Moment der Grund dagegen schwerer, weil es jede Nacht um die Gesundheit von vielen Menschen geht und man das wahrscheinlich ändern kann, ohne auf das Krankenhaus zu verzichten. Das Krankenhaus ist mir aber wichtig, deshalb bin ich nicht gegen die Nachtarbeit insgesamt.\n\n**Änderung:** Die Lieferwagen sollen nur tagsüber fahren, die Wäsche kann nachts gewaschen und am Morgen ausgeliefert werden. Das hilft den Nachbarn. Ob das mit dem Zeitplan des Krankenhauses klappt, müsste Weißwind prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Abschlussaufgabe ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Ziele und Gewinn | 3 / 3 | Alle vier Sätze richtig zugeordnet. Du hast erklärt, dass beim Geld der Zweck zählt, und den Anstieg um 6.000 Euro richtig berechnet. |\n| **B** Nachtarbeit und Schaumkrone | 3 / 3 | Du hast den Zielkonflikt erkannt und richtig geschlossen, dass die übrigen Kosten gestiegen sind. Die Kündigungen nutzt du als mögliche Erklärung, nicht als Beweis. Auch die 5 stimmt. |\n| **C** Drei Sichtweisen | 3 / 3 | Jede Person hat ein Anliegen, eine Folge und ein passendes Urteil, die beschäftigte Person auch Vor- und Nachteil. Die Behauptung der Eigentümerin hast du widerlegt. |\n| **D** Verantwortung und Urteil | 3 / 3 | Du hast genau getrennt, was die Wand ändert und was nicht, zwei Gründe abgewogen und eine passende Änderung genannt. |\n\n**Vergleich mit der Musterlösung:**\n- **Urteil:** Sie zeigt beide Richtungen als möglich. Wer für den Plan ist, kann sagen: Die Versorgung des Krankenhauses wiegt schwerer, weil Kranke saubere Wäsche brauchen und die Beschäftigten sich nachts abwechseln. Dein Urteil dagegen ist genauso gut begründet.\n- **Zusatz zu C:** Die Tabelle mit dem Plan zeigt nur Geldbeträge. Schlaf und Ruhe kommen darin nicht vor. Dieses Argument hätte deine Widerlegung noch verstärkt.\n- **Andere Änderungen:** Möglich wäre auch, dass nur Freiwillige nachts arbeiten oder dass leise Lieferwagen fahren. Die erste Idee würde den Beschäftigten helfen, die du in B und C mit schlechtem Schlaf beschrieben hast.\n\nAls Nächstes käme **„Die Wirkung einer Unternehmenspräsentation erklären“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Abschlussaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "expectedStateVersion": 48,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "860ead33-2b4c-5513-8a38-b291dc387f3a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 17.4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären**\n\nHier geht es darum, wie sich ein Unternehmen zeigt: Für wen ist eine Präsentation gemacht, was soll sie dort erreichen, und passt sie dazu? Dein Wissen über Werbung in sozialen Medien hilft dir dabei.\n\n**Ein Fall zum Einstieg:**\nElif Brandt leitet die Bäckerei Krümelwerk. Am Montag stellt sie ihren Betrieb in einer 9. Klasse vor, weil sie Auszubildende sucht. Am Donnerstag bittet sie eine Bank um einen Kredit von 24.000 Euro für einen neuen Ofen.\n\n**Warum sollte sie nicht beide Male dieselbe Präsentation zeigen? Was würdest du jeweils hineinnehmen?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2
+   }
+  }
+ ]
+}

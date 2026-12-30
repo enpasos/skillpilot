@@ -122,19 +122,19 @@ const datedUrl = `/assets/goal-visualizations/physik/${datedGoalId}/${datedGoalI
 const datedBytes = 'fixture image bytes'
 const datedHash = `sha256:${createHash('sha256').update(datedBytes).digest('hex')}`
 
-function datedFixture({ url = datedUrl, qaUrl = url, qaSubject = 'physik', qaState = 'available',
+function datedFixture({ goalId = datedGoalId, url = datedUrl, qaUrl = url, qaSubject = 'physik', qaState = 'available',
   hash = datedHash } = {}) {
   const relativePath = url.slice('/assets/goal-visualizations/'.length)
   const gymnasiumFiles = {
     'curricula/DE/Gymnasium/canonical/PHYSIK.json': JSON.stringify({
       subject: 'Physik',
-      goals: [{ id: datedGoalId, resourceLinks: [link(datedGoalId, url)] }],
+      goals: [{ id: goalId, resourceLinks: [link(goalId, url)] }],
     }),
     'curricula/DE/Gymnasium/quality/goal-visualization-qa/physik.qa.json': JSON.stringify({
       schemaVersion: 1,
       subject: 'physik',
       records: [{
-        subject: qaSubject, goalId: datedGoalId, imageUrl: qaUrl,
+        subject: qaSubject, goalId, imageUrl: qaUrl,
         visualizationState: qaState, assetSha256: hash,
       }],
     }),
@@ -150,6 +150,12 @@ test('a dated Gymnasium image can use its active subject QA binding', () => {
     const result = check(datedFixture({ url }))
     assert.equal(result.status, 0, result.output)
   }
+})
+
+test('an older goal ID with five characters in its third group keeps its dated image', () => {
+  const goalId = '237feda9-e701-56ae0-c47d-e814a35ac70e'
+  const result = check(datedFixture({ goalId, url: datedUrl.replaceAll(datedGoalId, goalId) }))
+  assert.equal(result.status, 0, result.output)
 })
 
 test('identical dated image copies must still match the active QA digest', () => {

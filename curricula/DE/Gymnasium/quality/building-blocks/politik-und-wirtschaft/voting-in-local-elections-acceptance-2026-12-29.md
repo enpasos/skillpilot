@@ -1,0 +1,10 @@
+Verdict: confirmed
+Edition: sha256:23deda97d67f53893b17d99923ca67ea694fdd94fc4bdc897207a6c921071481
+Closing task: The election in Gleisfeld and the old station hall (d8993c76-e2b0-5a88-af8c-969e027bde4f)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:39c3d2113548364492b62c7c977ff90d6b3dc35ce38f5c053fdea13de8b45873, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: Both added captions agree with the ballot illustration, which shows Pia third with $3$ crosses and Nils first with $2$ crosses and one empty box. The picture illustrates the lesson’s personal votes and supplies no answer to the exercise or closing task. In both languages, the revised D prompt, core and indispensable performance now require the learner to explain how council support could change and why the hall decision remains open. The request for one missing fact matches the new detail point, and the recounted totals confirm that all $6$ votes on the last ballot go to Rampe under either plan.
+The ceiling is $9$ for each of A, B, C and D when that performance is omitted entirely and the other three earn full credit. A learner who shows all four cores and gives none of the details earns $4\times2.5=10$, exactly the pass mark. Treating equal seat totals as proof that the same candidates win, or treating the hall decision as settled by the election, gives $0$ for D and caps the script at $9$. The revised D question expressly asks for the missing information that earns the $0.5$ detail. The German and English instructions and rubrics ask for the same evidence, and both accept other correct approaches and evidence given elsewhere.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Part B, D core in German and English: The shortened wording relies on the surrounding context to distinguish the $6$ votes on the last ballot from Rampe’s overall vote total.

@@ -26,6 +26,10 @@ assert.equal(isOrdinaryAtomicGoalForVisualization({ ...ordinaryLeaf, tags: ['ori
 assert.equal(isOrdinaryAtomicGoalForVisualization({ ...ordinaryLeaf, tags: ['Practice'] }), false)
 assert.equal(isOrdinaryAtomicGoalForVisualization({ ...ordinaryLeaf, tags: ['Assessment'] }), false)
 assert.equal(isOrdinaryAtomicGoalForVisualization(null), false)
+const restingLeaf = { ...ordinaryLeaf, extendedData: { applicabilityProjection: 'excluded' } }
+assert.equal(isOrdinaryAtomicGoalForVisualization(restingLeaf), false)
+assert.equal(isOrdinaryAtomicGoalForVisualization({ ...restingLeaf, resourceLinks: [{
+  type: 'goal-visualization', role: 'primary', url: '/assets/goal-visualizations/mathematik/ordinary/ordinary.jpg' }] }), true)
 
 const activeClusterOverview = {
   id: 'overview',
@@ -51,4 +55,4 @@ assert.equal(normalizeGoalVisualizationSubject('  Mathematik '), 'mathematik')
 assert.equal(normalizeGoalVisualizationSubject('Politik und Wirtschaft'), 'politik-und-wirtschaft')
 assert.equal(normalizeGoalVisualizationSubject('Französisch'), 'franzoesisch')
 
-console.log('Goal-visualization scope self-test passed: 23 scope guarantees.')
+console.log('Goal-visualization scope self-test passed: 25 scope guarantees.')

@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "db18e5d9-9ec1-527d-9a2d-369384970c7d",
+ "label": "measuring-inflation",
+ "title": "Inflation messen",
+ "taskId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+ "contentSha256": "sha256:d8e53a39186980d806713c442b0ca17fa6053277af85486247d88716b84419d9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 94,
+   "firstGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 93
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+     "completed": true,
+     "turn": 99,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 17,
+   "stoppedAtGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca309464af68fefb86342775b397171f9f58cbb810bab5594b1b0dceb34c512",
+    "rubricRevision": "sha256:d1b4e9acf647f7bd21ccebc4f2c4ced0319c56dbf9cb6d4812bd05e404bdeaec",
+    "fingerprint": "sha256:fe4709b2fd26811e04c1f82829a3c1873883aa07d92ca503b72f8183d4abd028",
+    "passedAt": "2026-12-28T22:19:34.400436Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 101,
+   "taskCoverage": 0.952,
+   "handedInTurn": 102,
+   "evaluatedInTurn": 102,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 102,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 102,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca309464af68fefb86342775b397171f9f58cbb810bab5594b1b0dceb34c512",
+    "rubricRevision": "sha256:d1b4e9acf647f7bd21ccebc4f2c4ced0319c56dbf9cb6d4812bd05e404bdeaec",
+    "fingerprint": "sha256:fe4709b2fd26811e04c1f82829a3c1873883aa07d92ca503b72f8183d4abd028",
+    "passedAt": "2026-12-28T22:19:34.400436Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+   "toTitle": "Ursachen von Inflation und Deflation erklären",
+   "to": {
+    "block": "why-prices-rise-or-fall",
+    "unitId": "141dec0f-abb9-575f-bf2e-ad426fd9cab4"
+   },
+   "turn": 103,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 93,
+   "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:17:46.559Z",
+   "endedAt": "2026-12-28T22:18:09.812Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:18:10.461Z",
+   "endedAt": "2026-12-28T22:19:50.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8": "Die Inflationsrate mit dem Verbraucherpreisindex bestimmen",
+  "73aeb26d-72f9-558c-a825-814c43d6fbe9": "Preisbericht aus einem Modellland",
+  "8ebbbe19-43dd-53ff-a6d0-9d94a5973616": "Ursachen von Inflation und Deflation erklären",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "9f190f81-e103-5afd-8ab3-d29c73f51a13": "Mandat und Unabhängigkeit der Europäischen Zentralbank erklären"
+ },
+ "cost": {
+  "coachUsd": 0.4954,
+  "learnerUsd": 0.0803,
+  "totalUsd": 0.5757
+ },
+ "startedAt": "2026-12-28T22:17:46.559Z",
+ "finishedAt": "2026-12-28T22:19:50.038Z",
+ "transcript": [
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Inflationsrate mit dem Verbraucherpreisindex bestimmen\n\nDie Nachrichten melden 4 % Inflation, aber jemand sagt: „Bei mir ist alles viel stärker teurer geworden.“ Beide können recht haben, und warum, klärst du an diesem Fall.\n\n### Die Monatskarte wird billiger\n\nEin Modellland senkt den Preis für den Nahverkehr. Das Statistikamt rechnet mit drei Gütergruppen. Je ein Gut steht für die ganze Gruppe.\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen: Miete je Quadratmeter | 40 % | 8,00 Euro | 8,40 Euro |\n| Verkehr: eine Monatskarte | 10 % | 50,00 Euro | 40,00 Euro |\n| Übriges: ein Essen im Restaurant | 50 % | 20,00 Euro | 20,80 Euro |\n\n**a)** Berechne den Preisindex ein Jahr nach dem Basisjahr und die Inflationsrate. Deute den Index in einem Satz.\n\n**b)** Noch ein Jahr später steht der Index bei 107,1. Eine Zeitung schreibt: „Die Inflationsrate beträgt jetzt 7,1 %.“ Finde den Denkfehler und berechne die richtige Rate.\n\n**c)** Frau Ott arbeitet zu Hause und nutzt keine Verkehrsmittel. Im Basisjahr gibt sie je 50 % für Wohnen und für Übriges aus. Berechne ihren persönlichen Index ein Jahr nach dem Basisjahr. Erkläre, warum er vom Index aus a) abweicht, obwohl sie dieselben Preise zahlt.\n\n**d)** Jetzt rückwärts: In einem anderen Modellland gibt es nur zwei Gruppen. Energie hat das Gewicht 20 %, alles andere hat 80 %. Der Index steigt gegenüber dem Basisjahr von 100 auf 103. Die Preise für alles andere sind gleich geblieben. Berechne, um wie viel Prozent Energie teurer geworden ist.\n\nSchreib deine Rechenwege mit auf. Wenn dir der Preisindex noch neu ist, erkläre ich ihn dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inflationsrate mit dem Verbraucherpreisindex bestimmen\n\nIn einem Modellland melden die Nachrichten: **„Die Inflation beträgt 4 %.“** Herr Novak widerspricht: **„Bei mir sind es 7 %.“** Kann es sein, dass beide recht haben?\n\nDas Statistikamt rechnet mit diesem vereinfachten Warenkorb. Das Gewicht ist der Anteil an den Ausgaben eines Durchschnittshaushalts im Basisjahr:\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen: Miete je m² | 30 % | 10,00 € | 11,00 € |\n| Nahrungsmittel: 1 kg Brot | 20 % | 4,00 € | 4,20 € |\n| Übriges: eine Kinokarte | 50 % | 12,00 € | 12,00 € |\n\n**Deine erste Idee:** Wie würdest du aus diesen Angaben *eine* Zahl für die gesamte Teuerung berechnen? Und woran könnte es liegen, dass Herr Novak etwas anderes erlebt?\n\nRaten ist erlaubt. Wenn dir das Thema neu ist, sag einfach „erklär’s mir“, dann rechnen wir es Schritt für Schritt durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die prozentualen Preisänderungen mit den Gewichten multiplizieren und addieren: 0,3 · 10 % + 0,2 · 5 % + 0,5 · 0 % = 4 %. Herr Novak gibt vermutlich einen größeren Anteil für Miete und Brot aus als der Durchschnittshaushalt, deshalb kann seine persönliche Teuerung höher sein, und beide hätten recht.",
+   "coach": [
+    "**Stimmt, deine 4 % sind richtig.** Du hast die Preisänderungen nach den Ausgabenanteilen gewichtet. Auch deine Erklärung zu Herrn Novak trifft den Kern: Bei gleichen Preisen kann ein anderes Ausgabenmuster zu einer anderen persönlichen Teuerung führen.\n\nJetzt ein neuer Fall, den du allein löst.\n\n**Die Monatskarte wird billiger**\n\nEin Modellland senkt den Preis für den Nahverkehr. Je ein Gut steht für die ganze Gütergruppe.\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen: Miete je m² | 40 % | 8,00 € | 8,40 € |\n| Verkehr: eine Monatskarte | 10 % | 50,00 € | 40,00 € |\n| Übriges: ein Essen im Restaurant | 50 % | 20,00 € | 20,80 € |\n\n**a)** Berechne den **Preisindex** ein Jahr nach dem Basisjahr und die Inflationsrate. Deute den Index in einem Satz.\n\n**b)** Noch ein Jahr später steht der Index bei 107,1. Eine Zeitung schreibt: „Die Inflationsrate beträgt jetzt 7,1 %.“ Finde den Denkfehler und berechne die richtige Rate.\n\n**c)** Frau Ott arbeitet zu Hause und nutzt keine Verkehrsmittel. Im Basisjahr gibt sie je 50 % für Wohnen und für Übriges aus. Berechne ihren persönlichen Index ein Jahr nach dem Basisjahr. Erkläre, warum er vom Index aus a) abweicht, obwohl sie dieselben Preise zahlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Aufgabe mit der Monatskarte läuft dir nicht weg. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inflationsrate mit dem Verbraucherpreisindex bestimmen\n\nStarten wir mit einem Streit: In einem Modellland melden die Nachrichten „Die Inflation beträgt 4 %“. Herr Novak widerspricht: „Bei mir sind es 7 %.“\n\nDas Statistikamt rechnet mit diesem Warenkorb eines durchschnittlichen Haushalts. Das Basisjahr ist das Vergleichsjahr, und das Gewicht ist der Anteil an den Ausgaben in diesem Jahr.\n\n| Gruppe (Beispielgut) | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen (Miete je m²) | 30 % | 10,00 € | 11,00 € |\n| Nahrungsmittel (1 kg Brot) | 20 % | 4,00 € | 4,20 € |\n| Übriges (Kinokarte) | 50 % | 12,00 € | 12,00 € |\n\n**Deine erste Idee:** Wie würdest du aus diesen drei Preisänderungen *eine* Zahl für die Teuerung machen? Und wie könnten die Nachrichten und Herr Novak beide recht haben?\n\nEine Vermutung reicht völlig. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst Schritt für Schritt. Wenn du es schon gut kannst, bekommst du direkt eine Übungsaufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die prozentualen Änderungen (Miete 10 %, Brot 5 %, Kino 0 %) mit den Gewichten verrechnen, also 0,3 · 10 % + 0,2 · 5 % + 0,5 · 0 % = 4 %. Herr Novak könnte trotzdem recht haben, wenn er viel mehr seines Geldes für Miete und Essen ausgibt als der Durchschnittshaushalt, dann zählen bei ihm die teurer gewordenen Sachen stärker.",
+   "coach": [
+    "**Genau richtig.** Du hast jede Preisänderung mit ihrem Ausgabenanteil gewichtet und kommst auf 4 %. Auch deine Erklärung zu Herrn Novak stimmt: Er zahlt dieselben Preise, aber seine Gewichte sind andere.\n\nErgänzend dazu: Das Statistikamt drückt das als **Preisindex** aus. Im Basisjahr steht er auf 100, bei 4 % Teuerung ein Jahr später also auf 104.\n\nJetzt du allein mit einem neuen Fall:\n\n### Die Monatskarte wird billiger\n\nEin Modellland senkt den Preis für den Nahverkehr. Das Statistikamt rechnet mit drei Gütergruppen. Je ein Gut steht für die ganze Gruppe.\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen: Miete je Quadratmeter | 40 % | 8,00 € | 8,40 € |\n| Verkehr: eine Monatskarte | 10 % | 50,00 € | 40,00 € |\n| Übriges: ein Essen im Restaurant | 50 % | 20,00 € | 20,80 € |\n\n**a)** Berechne den Preisindex ein Jahr nach dem Basisjahr und die Inflationsrate. Deute den Index in einem Satz.\n\n**b)** Noch ein Jahr später steht der Index bei 107,1. Eine Zeitung schreibt: „Die Inflationsrate beträgt jetzt 7,1 %.“ Finde den Denkfehler und berechne die richtige Rate.\n\n**c)** Frau Ott arbeitet zu Hause und nutzt keine Verkehrsmittel. Im Basisjahr gibt sie je 50 % für Wohnen und für Übriges aus. Berechne ihren persönlichen Index ein Jahr nach dem Basisjahr. Erkläre, warum er vom Index aus a) abweicht, obwohl sie dieselben Preise zahlt.\n\n**d)** Jetzt rückwärts: In einem anderen Modellland gibt es nur zwei Gruppen. Energie hat das Gewicht 20 %, alles andere hat 80 %. Der Index steigt gegenüber dem Basisjahr von 100 auf 103. Die Preise für alles andere sind gleich geblieben. Berechne, um wie viel Prozent Energie teurer geworden ist.\n\nSchreib deine Rechenwege kurz mit dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Preisänderungen:\n- Miete: 8,40 / 8,00 = 1,05, also +5 %\n- Monatskarte: 40 / 50 = 0,80, also −20 %\n- Essen: 20,80 / 20 = 1,04, also +4 %\n\nIndex = 0,4 · 105 + 0,1 · 80 + 0,5 · 104 = 42 + 8 + 52 = **102**. Die Inflationsrate ist **2 %**.\nDeutung: Der Warenkorb des Durchschnittshaushalts kostet ein Jahr nach dem Basisjahr 2 % mehr als im Basisjahr.\n\n**b)** Die 7,1 % sind der Anstieg gegenüber dem Basisjahr, also über zwei Jahre. Die Inflationsrate vergleicht aber mit dem Vorjahr, und da stand der Index bei 102.\n107,1 / 102 = 1,05, also **5 %**. Probe: 102 · 1,05 = 107,1.\n\n**c)** Frau Otts Index = 0,5 · 105 + 0,5 · 104 = **104,5**.\nEr liegt höher als 102, weil bei ihr die billigere Monatskarte nicht vorkommt. Beim Durchschnittshaushalt dämpft die Preissenkung den Index. Außerdem hat bei ihr die Miete, die am stärksten gestiegen ist, ein höheres Gewicht (50 % statt 40 %). Die Preise sind gleich, nur die Gewichte sind anders.\n\n**d)** x ist der Index für Energie:\n0,2 · x + 0,8 · 100 = 103\n0,2 · x = 23\nx = 115\nEnergie ist also um **15 %** teurer geworden. Probe: 0,2 · 15 % = 3 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Die Inflationsrate mit dem Verbraucherpreisindex bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Index 102, Inflationsrate 2 % und eine passende Deutung.\n- **b)** Du hast den Denkfehler erkannt und mit dem Vorjahresindex gerechnet: 5 %.\n- **c)** 104,5, und du hast die Abweichung mit beiden Ursachen erklärt: Die billigere Monatskarte fehlt bei ihr, und die Miete wiegt schwerer.\n- **d)** Sauber rückwärts gerechnet: Energie wurde 15 % teurer, und deine Probe bestätigt das.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Ich schlage vor, sie zuerst zu machen. Danach folgt die Prüfungsaufgabe **„Preisbericht aus einem Modellland“**, die die Einheit abschließt.\n\nIst es okay, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zur Inflationsrechnung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "73aeb26d-72f9-558c-a825-814c43d6fbe9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Beantworte sie im Kartenfenster, decke dann die Lösung auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es zur Prüfungsaufgabe **„Preisbericht aus einem Modellland“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 59,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Preisbericht aus einem Modellland\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D zusammen in einer Nachricht** ab, mit deinen Rechenwegen und Begründungen. Bis zur Abgabe gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Preise und Gewichte\n\nDas Statistikamt eines Modelllandes rechnet mit drei Gütergruppen. Je ein Gut steht für die ganze Gruppe. Das Basisjahr liegt mehrere Jahre zurück und hat den Index 100.\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis im Vorjahr | Preis in diesem Jahr |\n|---|---|---|---|---|\n| Nahrungsmittel: 1 kg Reis | 20 % | 2,00 € | 2,40 € | 3,00 € |\n| Energie: 10 kWh Strom | 20 % | 2,50 € | 4,50 € | 4,05 € |\n| Übriges: ein Haarschnitt | 60 % | 25,00 € | 25,00 € | 25,50 € |\n\nDie Gewichte sind die Ausgabenanteile eines durchschnittlichen Haushalts im Basisjahr.\n\n### Zwei Haushalte\n\nHerr Brandt und Frau Castell leben jeweils allein und zahlen die Preise aus der Tabelle. Ihre Anteile gelten ebenfalls für das Basisjahr. Für den Kostenvergleich bleiben die Mengen in jedem Warenkorb über die Jahre gleich.\n\n- **Herr Brandt** gibt 20 % für Nahrungsmittel aus. Seine beiden anderen Anteile sind nicht bekannt. Sein persönlicher Index beträgt im Vorjahr 134,4 und in diesem Jahr wieder 134,4.\n- **Frau Castell** gibt 40 % für Nahrungsmittel, 15 % für Energie und 45 % für Übriges aus. Ihr Lohn ist ihr einziges Einkommen.\n\n### Aufgaben\n\n**A.** Berechne den Preisindex des Modelllandes für das Vorjahr und für dieses Jahr. Berechne daraus die Inflationsrate in diesem Jahr. Erkläre in einem Satz, was der Index dieses Jahres über die Preise seit dem Basisjahr aussagt.\n\n**B.** Ein Blogger schreibt: „Gegenüber dem Vorjahr änderten sich die Preise so: Nahrungsmittel plus 25 %, Energie minus 10 %, Übriges plus 2 %. Ich addiere und teile durch drei. Die Inflationsrate beträgt also rund 5,7 %.“\nRechne nach, ob seine drei Preisänderungen stimmen. Erkläre, wie der Blogger die Gruppen gewichtet und wie das Statistikamt sie bei der Indexrechnung in Teil A gewichtet. Zeige mit dem Ergebnis aus Teil A, ob die Rate des Bloggers zu hoch oder zu niedrig ist.\n\n**C.** Erschließe, für welche Gütergruppe Herr Brandt einen größeren Anteil ausgibt als der durchschnittliche Haushalt. Begründe deinen Schluss mit den Preisen, mit seinem Anteil für Nahrungsmittel und mit seinem persönlichen Index. Seine genauen Anteile musst du nicht berechnen.\nHerr Brandt sagt außerdem: „Meine Teuerung ist null. Also kostet mein Einkauf wieder so viel wie im Basisjahr.“ Erkläre, auf welches Jahr sich die Nullrate bezieht. Stelle den Vergleich mit dem Basisjahr mit einer Zahl richtig.\n\n**D.** Der Betrieb von Frau Castell erhöht in diesem Jahr alle Löhne genau um die Inflationsrate aus Teil A. Die Geschäftsführerin sagt: „Damit können sich alle bei uns genauso viel von ihrem bisherigen Warenkorb leisten wie im Vorjahr.“ Frau Castell antwortet: „Bei mir reicht das nicht. Also hat das Statistikamt die Inflationsrate falsch berechnet.“\nBerechne, um wie viel Prozent der persönliche Index von Frau Castell gegenüber dem Vorjahr steigt. Beurteile danach beide Aussagen und begründe jedes Urteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73aeb26d-72f9-558c-a825-814c43d6fbe9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich rechne jeden Preis als Index (Basisjahr = 100):\n\n| Gruppe | Vorjahr | dieses Jahr |\n|---|---|---|\n| Reis | 2,40 / 2,00 → 120 | 3,00 / 2,00 → 150 |\n| Strom | 4,50 / 2,50 → 180 | 4,05 / 2,50 → 162 |\n| Haarschnitt | 25,00 / 25,00 → 100 | 25,50 / 25,00 → 102 |\n\n- Index Vorjahr: 0,2 · 120 + 0,2 · 180 + 0,6 · 100 = 24 + 36 + 60 = **120**\n- Index dieses Jahr: 0,2 · 150 + 0,2 · 162 + 0,6 · 102 = 30 + 32,4 + 61,2 = **123,6**\n- Inflationsrate: 123,6 / 120 = 1,03, also **3 %**\n\nDer Index 123,6 heißt: Der Warenkorb des Durchschnittshaushalts kostet in diesem Jahr 23,6 % mehr als im Basisjahr.\n\n**B.** Die Preisänderungen stimmen:\n- Reis: 3,00 / 2,40 = 1,25, also +25 %\n- Strom: 4,05 / 4,50 = 0,90, also −10 %\n- Haarschnitt: 25,50 / 25,00 = 1,02, also +2 %\n\nDer Blogger gibt jeder Gruppe das gleiche Gewicht, nämlich ein Drittel: (25 − 10 + 2) / 3 = 5,7 %.\n\nDas Statistikamt gewichtet in Teil A die Preisindizes gegenüber dem Basisjahr mit 20 %, 20 % und 60 %. Will man direkt die Änderungen zum Vorjahr gewichten, muss man die Anteile nehmen, die die Gruppen am Index des Vorjahres haben: 24/120 = 20 %, 36/120 = 30 % und 60/120 = 50 %. Probe: 0,2 · 25 % + 0,3 · (−10 %) + 0,5 · 2 % = 5 − 3 + 1 = 3 %.\n\nDie Rate des Bloggers ist mit 5,7 % statt 3 % **zu hoch**, um rund 2,7 Prozentpunkte. Vor allem zählt bei ihm der Reis zu stark und der Haarschnitt zu schwach.\n\n**C.** Herr Brandt gibt **für Energie** mehr aus als der Durchschnitt (mehr als 20 %).\n\nBegründung: Sein Anteil für Nahrungsmittel ist mit 20 % derselbe wie beim Durchschnitt. Die übrigen 80 % verteilen sich also auf Energie und Übriges. Im Vorjahr liegt sein Index mit 134,4 über dem Durchschnitt von 120. Energie stand da bei 180, Übriges nur bei 100. Ein höherer Index kann also nur durch mehr Gewicht auf Energie entstehen.\n\nSeine Nullrate bezieht sich nur auf den Vergleich mit dem **Vorjahr** (134,4 → 134,4). Gegenüber dem Basisjahr kostet sein Einkauf **34,4 % mehr**.\n\n**D.** Index von Frau Castell:\n- Vorjahr: 0,4 · 120 + 0,15 · 180 + 0,45 · 100 = 48 + 27 + 45 = 120\n- Dieses Jahr: 0,4 · 150 + 0,15 · 162 + 0,45 · 102 = 60 + 24,3 + 45,9 = 130,2\n- Anstieg: 130,2 / 120 = 1,085, also **8,5 %**\n\n*Geschäftsführerin:* Ihre Aussage ist **falsch**, weil sie „alle“ sagt. 3 % mehr Lohn gleichen nur eine persönliche Teuerung von höchstens 3 % aus. Das passt für einen Haushalt mit den Durchschnittsgewichten, und Herr Brandt mit 0 % könnte sich sogar mehr leisten. Frau Castell kann sich aber weniger leisten: 1,03 / 1,085 ≈ 0,949, also rund 5,1 % weniger von ihrem bisherigen Warenkorb.\n\n*Frau Castell:* Dass der Lohn bei ihr nicht reicht, **stimmt**. Ihr Schluss, das Amt habe falsch gerechnet, ist aber **falsch**. Die 3 % gelten für den Warenkorb des Durchschnittshaushalts. Sie gibt 40 % statt 20 % für Nahrungsmittel aus, und gerade diese sind um 25 % teurer geworden. Dass Strom billiger wurde, hilft ihr wegen ihres kleineren Anteils (15 %) auch weniger. Die Preise sind dieselben, nur ihre Gewichte sind andere.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\n**Die Prüfung „Preisbericht aus einem Modellland“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Indizes 120 und 123,6, Inflationsrate 3 % gegenüber dem Vorjahr und eine richtige Deutung des Index. |\n| **B** | 3 / 3 | Alle drei Preisänderungen nachgerechnet, Gleichgewichtung beim Blogger gegen Ausgabenanteile beim Amt gestellt und „zu hoch“ mit den 3 % belegt. |\n| **C** | 3 / 3 | Höheren Energieanteil schlüssig hergeleitet, Nullrate richtig auf das Vorjahr bezogen und den Abstand zum Basisjahr mit 34,4 % beziffert. |\n| **D** | 3 / 3 | Persönliche Teuerung von 8,5 % berechnet und beide Aussagen begründet beurteilt. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Du bist weiter gegangen als verlangt. Mit den Anteilen am Vorjahresindex (20 %, 30 %, 50 %) lassen sich die Änderungen zum Vorjahr direkt gewichten, und du kommst wieder auf 3 %. Die Gewichte des Basisjahres darf man dafür nicht einfach übernehmen.\n- **C:** Du hast über das Vorjahr argumentiert (134,4 gegenüber 120). Die Musterlösung nennt zusätzlich einen zweiten Weg: Brandts Index bleibt gleich, obwohl Nahrungsmittel und Übriges teurer wurden. Ausgleichen kann das nur die billigere Energie, und dafür braucht er einen größeren Energieanteil.\n- **D:** Deine Zusatzrechnung, dass sie sich rund 5,1 % weniger leisten kann, war nicht gefragt, ist aber richtig.\n\nAls Nächstes käme das Thema **„Ursachen von Inflation und Deflation erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73aeb26d-72f9-558c-a825-814c43d6fbe9",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen von Inflation und Deflation erklären\n\nBisher hast du Inflation *gemessen*. Jetzt geht es darum, *wie sie entsteht*.\n\nEin Fall zum Einstieg: In einem Modellland wird **Energie plötzlich doppelt so teuer**. Frau Okafor führt dort eine Bäckerei. Ein Brot kostet bei ihr 5,00 €, davon sind 0,50 € Energiekosten. Ein Jahr später ist nicht nur ihr Brot teurer, sondern fast alles.\n\n**Deine erste Idee:**\n1. Was bedeutet der Energieschock für ihren Brotpreis, wenn sie je Brot so viel verdienen will wie vorher?\n2. Wie könnte daraus ein Preisanstieg werden, der auch in den Jahren danach weitergeht?\n\nVermuten ist völlig in Ordnung. Wenn du lieber erst eine Erklärung hören möchtest, gehe ich die Wirkungskette mit dir durch, auch für fallende Preise. Und wenn du das Thema schon sicher kannst, bekommst du direkt eine Übungsaufgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f190f81-e103-5afd-8ab3-d29c73f51a13"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ebbbe19-43dd-53ff-a6d0-9d94a5973616",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.7
+   }
+  }
+ ]
+}

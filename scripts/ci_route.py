@@ -4,7 +4,11 @@ import json
 import re
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
+
+UNIT_COURSE_REGISTRY = "scripts/config/unit-courses.json"
+UNIT_COURSE_DIRS = tuple(course["directory"] + "/" for course in
+                         json.loads((Path(__file__).resolve().parents[1] / UNIT_COURSE_REGISTRY).read_text()))
 
 BOOK = {"goal-book-publication", "goal-book-contracts"}
 CURRICULUM = BOOK | {
@@ -34,6 +38,8 @@ BLOCK_STATUS = "docs/qa-ci/status/building-block-quality-status.json"
 SCHOOL_BLOCK_STATUS = "docs/qa-ci/status/school-building-block-quality-status.json"
 SCHOOL_BLOCK_EVIDENCE = "curricula/DE/Gymnasium/quality/building-blocks/"
 AWARD_REPORTS = (AWARD_STATUS, BLOCK_STATUS)
+# The list of all comic manifests. A course report names only the manifests of its course, so a new entry shows here.
+COMIC_SETS = "scripts/config/comic-sets.json"
 AWARD_PROOF = "curriculum-assessment-proofs"
 AWARD_MARKER = "learning-unit-award-input"
 AWARD_CONSUMERS = {
@@ -72,7 +78,7 @@ def jobs_for(path):
         return {AWARD_PROOF}
     if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path):
         return set()
-    if path.startswith("curricula/US/MIT_OCW/18.06-aligned/"):
+    if path.startswith(UNIT_COURSE_DIRS):
         return set()
     lower = path.lower()
     if path.startswith("curricula/"):
@@ -120,7 +126,7 @@ def select(paths, award_inputs=()):
         if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
             return ALL | {"legacy-ci", "*"}
         selected.update(jobs_for(path))
-        if path in AWARD_REPORTS or path in award_inputs or path in AWARD_CONSUMERS:
+        if path in AWARD_REPORTS or path == COMIC_SETS or path in award_inputs or path in AWARD_CONSUMERS:
             selected.update((AWARD_PROOF, AWARD_MARKER))
         if legacy_ci(path):
             selected.add("legacy-ci")
@@ -137,6 +143,11 @@ def registered_award_inputs(merge):
     # The route checkout is sparse. Read the registers from the actual tested merge.
     # A branch predating a register has no inputs in it; a deletion still changes the report itself.
     paths = set()
+    registry = UNIT_COURSE_REGISTRY
+    if git("ls-tree", "-z", merge, "--", registry):
+        # A first catalog with an authored profile must trigger the report before it appears in its inputs.
+        courses = json.loads(git("show", merge + ":" + registry))
+        paths.update(f"{course['directory']}/{course['catalog']}" for course in courses)
     for report in AWARD_REPORTS:
         if not git("ls-tree", "-z", merge, "--", report):
             continue

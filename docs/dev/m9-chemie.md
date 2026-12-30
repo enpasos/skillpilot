@@ -139,3 +139,4 @@ Für die Klassen 8 bis 10 gibt es keine Abituraufgaben. Dort vergleichen die Les
 ## 5. Befunde im Bestand
 
 - **Acht Abiturvorschläge** hingen an Zielen, die sie nicht prüfen. Seit dem 25. Dezember 2026 nennen sie nur noch die geprüften. Im Kurs ohne Land stehen in Q4 seit dem 27. Dezember 2026 nur noch die Aufgaben der vollständigen Arbeiten. Zwei weitere Vorschläge für den Grundkurs, zur Titrationskurve und zum Puffer, stehen nur in Ländern, die diese Themen dort verlangen.
+- **Lernkarten in den Ländern.** Ein Stapel zeigt in jedem Land alle seine Karten, auch zu Lernzielen, die dort niemand lernt. In Mathematik, Physik und Wirtschaftswissenschaften beschränkt der Server die Karten auf das, was das gewählte Land unterrichtet (`DECKS_WITHIN_CURRICULUM` in `LearnerService.java`). Das fehlt hier noch.

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Central M9 report for the building blocks of the courses built with units: today the standalone Linear Algebra
- * course. `--write` updates docs/qa-ci/status/building-block-quality-status.json, `--check` compares it with the
+ * Central M9 report for the building blocks of the courses built with units. `--write` updates docs/qa-ci/status/building-block-quality-status.json, `--check` compares it with the
  * current course, its named indispensable performances and its recorded evidence. A block that loses M9 stops nothing;
  * only an outdated report does.
  */
@@ -17,14 +16,16 @@ import {
 } from './lib/buildingBlockQuality'
 import { buildingBlockComics } from './lib/buildingBlockResources'
 
+import { reportingCourses, type UnitCourse } from './lib/unitCourses'
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const buildingBlockStatusFile = 'docs/qa-ci/status/building-block-quality-status.json'
 const unitStatusFile = 'docs/qa-ci/status/learning-unit-quality-status.json'
-export const courses = [{ directory: 'curricula/US/MIT_OCW/18.06-aligned', catalog: 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json' }]
 /** Where a course names the indispensable performances of its closing tasks, and where it records the other criteria. */
 export const performancesFile = 'indispensable-performances.json'
 export const evidenceDirectory = 'reviews/building-blocks'
 const ruleSources = [
+  'app/scripts/lib/unitCourses.ts', 'scripts/config/unit-courses.json',
   'app/scripts/generateBuildingBlockQualityStatus.ts', 'app/scripts/lib/buildingBlockQuality.ts', 'app/scripts/lib/buildingBlockResources.ts',
   'app/scripts/lib/courseMap.ts', 'app/scripts/lib/knowledgeContext.ts', 'app/scripts/lib/learningUnitContracts.ts',
   'app/src/utils/catalogLearningUnits.ts', 'app/src/utils/resourceLinkLanguage.ts',
@@ -33,9 +34,11 @@ const ruleSources = [
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
 const readJson = <T>(path: string): T | null => existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) as T : null
 
-function courseRow(directory: string, catalog: string) {
+/** A selected course can prepare review evidence before it declares a quality profile. */
+export function reviewCourseBuildingBlocks({ directory, catalog, landscapeId }: UnitCourse) {
   const course = readJson<SkillLandscape>(directory + '/' + catalog)
   assert(course, 'Missing course ' + catalog)
+  assert.equal(course.landscapeId, landscapeId, 'Unexpected landscape in ' + catalog)
   const decks: Deck[] = readdirSync(join(root, directory, 'json')).filter(name => /_deck\..*\.json$/.test(name)).sort()
     .map(name => ({ file: 'json/' + name, cards: readJson<{ cards: Deck['cards'] }>(directory + '/json/' + name)!.cards }))
   const performances = readJson<IndispensablePerformances>(directory + '/' + performancesFile)
@@ -48,14 +51,16 @@ function courseRow(directory: string, catalog: string) {
     evidence.add(path)
     return readFileSync(join(root, path))
   } })
-  const unitStatus = readJson<{ courses: { landscapeId: string; awardedM8: boolean }[] }>(unitStatusFile)
-  const awardedM8 = unitStatus?.courses.find(row => row.landscapeId === course.landscapeId)?.awardedM8 === true
+  const unitStatus = readJson<{ courses: { landscapeId: string; awardedM8: boolean; evidenceSha256: string }[] }>(unitStatusFile)
+  const map = unitStatus?.courses.find(row => row.landscapeId === course.landscapeId)
+  const awardedM8 = map?.awardedM8 === true
   const inputs = [directory + '/' + catalog, ...decks.map(deck => directory + '/' + deck.file),
     ...[performancesFile, evidenceDirectory + '/review.json'].map(name => directory + '/' + name)
       .filter(path => existsSync(join(root, path))),
-    ...evidence, ...comicInputs.keys(), unitStatusFile, ...ruleSources].sort()
+    ...evidence, ...comicInputs.keys(), ...ruleSources].sort()
   return {
-    landscapeId: result.landscapeId, awardedM8,
+    // The proof of this course's own M8. The other rows of that report belong to other courses and subjects.
+    landscapeId: result.landscapeId, awardedM8, mapEvidenceSha256: map?.evidenceSha256 ?? null,
     awardedM9: awardedM8 && result.blocks > 0 && result.awardedBlocks === result.blocks && result.walk.met,
     blocks: result.blocks, awardedBlocks: result.awardedBlocks, metPerCriterion: result.metPerCriterion,
     courseSha256: result.courseSha256, walk: result.walk, buildingBlocks: result.buildingBlocks,
@@ -65,7 +70,7 @@ function courseRow(directory: string, catalog: string) {
 
 export function generateBuildingBlockQualityStatus() {
   return { schemaVersion: 1, rulesVersion: buildingBlockRulesVersion,
-    courses: courses.map(course => courseRow(course.directory, course.catalog)) }
+    courses: reportingCourses(root).map(reviewCourseBuildingBlocks) }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

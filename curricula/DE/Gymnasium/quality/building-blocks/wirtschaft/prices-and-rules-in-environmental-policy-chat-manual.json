@@ -1,0 +1,952 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d8022e70-71f5-55e3-a6a0-cdade4c3c6a5",
+ "label": "prices-and-rules-in-environmental-policy",
+ "title": "Umweltpolitik mit Preis oder Verbot",
+ "taskId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+ "contentSha256": "sha256:1c1ccd50baeec5dd68188a1987efdac606ec202a766d466fc1e8ac5476e43e1a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 150,
+   "firstGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 149
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+     "completed": true,
+     "turn": 153,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+     "completed": true,
+     "turn": 158,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 155,
+   "conversation": 26,
+   "stoppedAtGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 27,
+   "turn": 156,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a9b427e5c5573848d2c6f2d548e56c4d299b66ea4e92a037089a8ab9408628ce",
+    "rubricRevision": "sha256:0ae122cf92f2b2957284e6631ed73910c19e47d40e676860fcfbb4fdbd7d8881",
+    "fingerprint": "sha256:4ab7b6ba7afda80816bd340900f40329c7a52969223ae6441e9a68ee8cf5b838",
+    "passedAt": "2026-12-28T22:09:33.932385Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 159,
+   "taskCoverage": 1,
+   "handedInTurn": 160,
+   "evaluatedInTurn": 160,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 160,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 160,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a9b427e5c5573848d2c6f2d548e56c4d299b66ea4e92a037089a8ab9408628ce",
+    "rubricRevision": "sha256:0ae122cf92f2b2957284e6631ed73910c19e47d40e676860fcfbb4fdbd7d8881",
+    "fingerprint": "sha256:4ab7b6ba7afda80816bd340900f40329c7a52969223ae6441e9a68ee8cf5b838",
+    "passedAt": "2026-12-28T22:09:33.932385Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+   "toTitle": "Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären",
+   "to": {
+    "block": "disagreements-over-environmental-policy",
+    "unitId": "5e7f83f3-c83b-5d5d-af70-54f0bb1afe85"
+   },
+   "turn": 161,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 149,
+   "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 159,
+   "goalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 161,
+   "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 26,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:06:41.930Z",
+   "endedAt": "2026-12-28T22:07:56.616Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 27,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:07:57.182Z",
+   "endedAt": "2026-12-28T22:09:53.597Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "625b61ec-8561-5179-b59e-d3742b19c0e2": "Umweltpolitische Instrumente vergleichen",
+  "c3cb822e-f219-5a66-9714-db73b50d0487": "Zuständigkeiten in der Umweltpolitik unterscheiden",
+  "642812a1-9b7b-5cf6-97bc-532feac029c7": "Zwei Zementwerke, viel Kohlendioxid und feiner Staub",
+  "f5d76508-c5bb-5782-8b39-2ba21d7fe539": "Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.5826,
+  "learnerUsd": 0.1393,
+  "totalUsd": 0.7219
+ },
+ "startedAt": "2026-12-28T22:06:41.930Z",
+ "finishedAt": "2026-12-28T22:09:53.597Z",
+ "transcript": [
+  {
+   "index": 149,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umweltpolitische Instrumente vergleichen\n\nVorhin ging es darum, ein Ziel prüfbar zu machen und eine passende Maßnahme zuzuordnen. Jetzt vergleichst du die Instrumente selbst.\n\n**Der Fall (erfundene Zahlen):** In Modellland stoßen eine Glashütte und eine Papierfabrik je 1 000 Tonnen CO₂ im Jahr aus. Künftig sollen es zusammen nur noch 1 200 Tonnen sein. Eine Tonne zu vermeiden kostet die Glashütte 100 Euro und die Papierfabrik 30 Euro. Jede kann höchstens 800 Tonnen vermeiden.\n\nDer Staat überlegt: **Jeder Betrieb darf nur noch 600 Tonnen ausstoßen.**\n\n**Deine erste Idee:** Erreicht diese Vorschrift das Ziel günstig? Und wie ginge es vielleicht billiger?\n\nEine grobe Rechnung oder ein paar Stichworte reichen. Wenn dir Steuern, Subventionen oder Emissionszertifikate noch neu sind, erkläre ich sie dir zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Umweltpolitische Instrumente vergleichen**\n\nDie Leitfrage lautet: Wie bringt der Staat Betriebe dazu, weniger Schadstoffe auszustoßen, und welcher Weg ist in welchem Fall der beste?\n\n**Ein Fall zum Einstieg** (alle Zahlen erfunden):\nIn Modellland stoßen eine Glashütte und eine Papierfabrik je 1.000 Tonnen CO₂ im Jahr aus. Künftig sollen es zusammen nur noch 1.200 Tonnen sein, also 800 weniger.\n\n| Betrieb | Kosten je vermiedener Tonne | kann höchstens vermeiden |\n|---|---|---|\n| Glashütte | 100 € | 800 Tonnen |\n| Papierfabrik | 30 € | 800 Tonnen |\n\nDer Umweltminister schlägt vor: „Jeder Betrieb darf nur noch 600 Tonnen ausstoßen. Das ist gerecht und sicher.“\n\n**Was meinst du:** Erreicht er damit sein Ziel, und geht es auch billiger? Rechne kurz und nenne eine Idee, wie der Staat es anders machen könnte. Ein erster Versuch reicht völlig.\n\nWenn du lieber erst eine Erklärung zu Verbot, Steuer, Subvention und Emissionszertifikaten möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erster Versuch: Mit je 600 Tonnen dürfen beide zusammen 1.200 ausstoßen, also wird das Ziel erreicht. Jeder muss 400 Tonnen vermeiden, das kostet 400 · 100 € = 40.000 € bei der Glashütte und 400 · 30 € = 12.000 € bei der Papierfabrik, zusammen 52.000 €.\n\nBilliger wäre es, wenn die Papierfabrik alle 800 Tonnen vermeidet: 800 · 30 € = 24.000 €, also 28.000 € weniger, und es bleiben trotzdem 200 + 1.000 = 1.200 Tonnen.\n\nDer Staat könnte dafür Zertifikate über 1.200 Tonnen ausgeben, die die Betriebe untereinander handeln dürfen. Dann könnte die Glashütte der Papierfabrik Rechte abkaufen.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast die Kosten beider Wege richtig berechnet und gezeigt, dass das Ziel auch beim günstigeren eingehalten wird.\n\nEine Ergänzung zum Handel: Er lohnt sich für beide, wenn der Preis je Zertifikat **zwischen 30 und 100 €** liegt. Die Papierfabrik verdient dann mehr, als das Vermeiden sie kostet, und die Glashütte zahlt weniger als für eigenes Vermeiden. Der Kaufpreis wandert nur von einem Betrieb zum anderen und erhöht die Vermeidungskosten nicht.\n\nJetzt kommen Steuer und Subvention dazu.\n\n### Saubere Luft im Modellhafen\n\nIm Modellhafen stoßen ein Kühlhaus und eine Werft je 500 Tonnen CO₂ im Jahr aus, zusammen 1.000 Tonnen. Künftig sollen es höchstens 600 Tonnen sein. Alle Zahlen sind erfunden.\n\n| Betrieb | kann höchstens vermeiden | Kosten je vermiedener Tonne |\n|---|---|---|\n| Kühlhaus | 400 Tonnen | 25 € |\n| Werft | 400 Tonnen | 80 € |\n\nJeder Betrieb wählt für sich die günstigste Möglichkeit.\n\n**a)** Der Staat verlangt 60 € Steuer je Tonne. Bestimme, wer vermeidet, wie hoch der Ausstoß danach ist und was die Vermeidung kostet.\n\n**b)** Der Staat senkt die Steuer auf 25 € je Tonne. Kann das Kühlhaus jetzt alle 400 Tonnen vermeiden? Kommt auch gar keine Vermeidung infrage? Begründe. Erkläre dann, warum das Ziel sicherer erreicht wird, wenn der Staat stattdessen 600 handelbare Zertifikate ausgibt.\n\n**c)** Die Hafenleiterin sagt: „Eine Subvention von 60 € je vermiedener Tonne wirkt hier genauso wie die Steuer von 60 €. Sie ist beliebter und kostet niemanden etwas. Also ist sie besser.“ Sag, was daran stimmt, und finde den Fehler. Rechne dazu.\n\n**d)** Jetzt rückwärts: Aus der Werft kommen auch giftige Dämpfe. Sie schaden nur den Menschen in der Nähe. Der Stadtrat urteilt: „Für CO₂ finden wir handelbare Rechte gut. Für die Dämpfe lehnen wir sie ab und wollen ein Verbot.“ Erschließe das Argument, das dieses Urteil begründet.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jeder vergleicht seine Vermeidungskosten mit der Steuer.\n- Kühlhaus: 25 € < 60 €, also vermeidet es alle 400 t.\n- Werft: 80 € > 60 €, also zahlt sie lieber und vermeidet nichts.\n\nDer Ausstoß ist 100 + 500 = **600 t**, das Ziel ist genau erreicht. Die Vermeidung kostet 400 · 25 € = **10.000 €**. Dazu kommt die Steuer von 600 · 60 € = 36.000 €, die an den Staat geht.\n\n**b)** Bei 25 € Steuer kostet eine Tonne vermeiden genauso viel wie Steuer zahlen. Dem Kühlhaus ist es also egal. Es kann alle 400 t vermeiden, gar nichts oder irgendetwas dazwischen. Die Werft vermeidet nichts. Der Ausstoß liegt damit irgendwo zwischen 600 und 1.000 t, das Ziel ist nicht sicher.\n\nBei 600 Zertifikaten ist die Höchstmenge direkt festgelegt, mehr als 600 t darf niemand ausstoßen. Es müssen also 400 t vermieden werden, und durch den Handel übernimmt das wahrscheinlich das Kühlhaus, weil es billiger ist. Bei der Steuer legt der Staat nur den Preis fest, bei Zertifikaten die Menge.\n\n**c)** Es stimmt, dass bei 60 € Subvention dasselbe passiert: Das Kühlhaus vermeidet 400 t (60 € > 25 €), die Werft nichts (60 € < 80 €). Der Ausstoß ist 600 t, die Vermeidungskosten sind 10.000 €.\n\nFalsch ist, dass sie niemanden etwas kostet. Der Staat zahlt 400 · 60 € = **24.000 €**, das muss aus Steuergeld oder durch Kürzungen woanders kommen. Bei der Steuer nimmt er dagegen 36.000 € ein. Das Kühlhaus macht sogar 24.000 − 10.000 = 14.000 € Gewinn. Außerdem könnten auf Dauer Betriebe, die viel ausstoßen, wegen des Geldes bleiben oder neu dazukommen.\n\n**d)** Bei CO₂ ist es für das Klima egal, wo die Tonne ausgestoßen wird, es zählt nur die Gesamtmenge. Deshalb kann man handeln und dort vermeiden, wo es am billigsten ist.\n\nDie giftigen Dämpfe wirken aber am Ort. Wenn die Werft Rechte dazukaufen darf, kann sie weiter viel oder sogar mehr ausstoßen, und die Menschen in der Nähe werden krank, auch wenn insgesamt die Menge eingehalten wird. Ein Verbot begrenzt den Ausstoß genau an dieser Stelle. Dahinter steht die Wertung, dass der Gesundheitsschutz der Anwohner wichtiger ist als die billigste Lösung.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** Besonders gut: In b) hast du den Gleichstand erkannt und sauber zwischen festem Preis und fester Menge unterschieden. In d) benennst du auch die Wertung hinter dem Urteil.\n\nEines fehlt noch: die **Akzeptanz**, also ob die Betroffenen eine Maßnahme mittragen, und dein eigenes Urteil zu einem Fall.\n\n### Heizen in Modelldorf\n\nModelldorf will den CO₂-Ausstoß seiner Ölheizungen in zehn Jahren deutlich senken. Viele Häuser gehören Rentnerinnen und Rentnern mit wenig Einkommen. Die Gemeindekasse ist knapp. Angenommen, die Gemeinde dürfte jede dieser Maßnahmen beschließen:\n\n1. ein Verbot von Ölheizungen ab einem festen Jahr\n2. eine Abgabe auf jede Tonne CO₂ aus dem Heizen\n3. einen Zuschuss für alle, die ihre Heizung austauschen\n\n**Deine Aufgabe:**\n- Vergleiche, wie viel **Akzeptanz** die drei Maßnahmen vermutlich finden. Wer wäre eher dafür, wer dagegen, und warum?\n- **Empfiehl** eine Maßnahme oder eine Kombination. Wäge dabei Zielgenauigkeit, Kosten und Akzeptanz ab und sag, was für dich am schwersten wiegt.\n- Nenne einen Nachteil, den deine Empfehlung trotzdem hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Akzeptanz**\n- **Verbot:** Vermutlich am wenigsten beliebt. Rentnerinnen und Rentner mit wenig Einkommen müssten bis zu einem festen Jahr viel Geld für eine neue Heizung aufbringen, ob sie können oder nicht. Wer schon umgestellt hat oder dem Klimaschutz sehr wichtig ist, wäre eher dafür.\n- **Abgabe:** Auch eher unbeliebt, weil man jedes Jahr mehr zahlt. Wer wenig Geld hat und nicht umrüsten kann, wird besonders belastet. Die Gemeindekasse profitiert, und Leute mit sparsamen Häusern hätten weniger dagegen.\n- **Zuschuss:** Am beliebtesten, weil niemand gezwungen wird und man Geld bekommt. Dagegen wären vielleicht Leute, die die knappe Kasse sehen, denn anderswo muss gekürzt werden. Und wer den Rest nicht selbst zahlen kann, hat trotzdem nichts davon.\n\n**Meine Empfehlung: Abgabe und Zuschuss kombiniert**\nDie Gemeinde erhebt eine Abgabe, die langsam und angekündigt steigt. Mit den Einnahmen bezahlt sie einen Zuschuss, der für Haushalte mit wenig Einkommen höher ist.\n\n- **Zielgenauigkeit:** Die Abgabe macht Öl teurer, so lohnt sich Umstellen und auch Sparen. Die Menge ist aber nicht fest vorgegeben.\n- **Kosten:** Zuerst stellt um, für wen es am billigsten ist. Die Kasse wird geschont, weil die Abgabe den Zuschuss finanziert.\n- **Akzeptanz:** Die Leute sehen, dass das Geld zurückkommt und Ärmere Hilfe bekommen.\n\nAm schwersten wiegt für mich die Akzeptanz zusammen mit der Fairness. Zehn Jahre sind lang, und wenn viele dagegen sind, kippt der nächste Gemeinderat die Maßnahme vielleicht wieder. Ein Verbot wäre zielsicherer, aber für mich ist es wichtiger, dass niemand mit wenig Geld überfordert wird.\n\n**Nachteil:** Das Ziel ist nicht sicher erreicht, weil man vorher nicht weiß, wie viele wirklich umstellen. Außerdem zahlen Haushalte, die auch mit Zuschuss nicht umrüsten können (z. B. eine Rentnerin, die keinen Kredit mehr bekommt), die Abgabe trotzdem weiter. Man müsste also nach ein paar Jahren prüfen, ob der Ausstoß genug sinkt, und dann nachsteuern.",
+   "coach": [
+    "**Starke Antwort.** Du vergleichst die Akzeptanz nach den jeweils Betroffenen, begründest deine Gewichtung offen und nennst ehrlich die Schwäche deiner Empfehlung.\n\nEin Punkt zum Weiterdenken: Wenn viele umstellen, **sinken die Einnahmen aus der Abgabe**, während zugleich viele Zuschüsse fällig werden können. Bei knapper Kasse sollte die Gemeinde den Zuschuss deshalb begrenzen oder zeitlich staffeln.\n\n**Das Lernziel „Umweltpolitische Instrumente vergleichen“ ist aus meiner Sicht erreicht und gespeichert.** Du hast Verbot, Steuer, Subvention und Zertifikate nach Zielgenauigkeit, Kosten und Akzeptanz verglichen und auf neue Fälle angewendet.\n\nAls Nächstes ist **„Zuständigkeiten in der Umweltpolitik unterscheiden“** vorgeschlagen: Wer darf was regeln, von der Gemeinde bis zur EU?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Instrumenten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zuständigkeiten in der Umweltpolitik unterscheiden**\n\nBisher ging es darum, *welches* Instrument gut wirkt. Jetzt geht es darum, *wer* es überhaupt beschließen darf: Gemeinde, Land, Bund oder EU.\n\n### Ein Fall zum Einstieg\nIn der erfundenen Stadt Auental steht ein großes Gaskraftwerk. Es nimmt am Emissionshandel der EU teil, den in Deutschland ein Bundesgesetz umsetzt, das Treibhausgas-Emissionshandelsgesetz (TEHG). Der Stadtrat will nun eigene Zertifikate ausgeben:\n\n> „Das Kraftwerk steht bei uns, also entscheiden wir.“\n\nDazu Artikel 28 Absatz 2 des Grundgesetzes:\n\n> „Den Gemeinden muß das Recht gewährleistet sein, alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung zu regeln.“\n\n**Was meinst du:** Darf der Stadtrat das? Begründe mit dem Wortlaut. Welche Bedingungen nennt der Artikel, und sind sie hier erfüllt?\n\nEin erster Versuch reicht. Wenn du lieber zuerst einen Überblick über die vier Ebenen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 26,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du **„Umweltpolitische Instrumente vergleichen“** abgeschlossen, das ist gespeichert. Die Zuständigkeiten in der Umweltpolitik sind noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zuständigkeiten in der Umweltpolitik unterscheiden\n\nEs geht darum, **wer in der Umweltpolitik was regeln darf**: Gemeinde, Land, Bund oder EU. Dazu kommt, an welche höheren Vorgaben, auch aus internationalen Abkommen, sich die jeweilige Ebene halten muss.\n\nEin erfundener Fall zum Einstieg:\n\n> In der Stadt Auental steht ein großes Gaskraftwerk, das am Emissionshandel der EU teilnimmt. Der Stadtrat will nun eigene Zertifikate ausgeben: „Das Kraftwerk steht bei uns, also entscheiden wir.“\n\nZum Prüfen hilft dir Artikel 28 Absatz 2 des Grundgesetzes: Die Gemeinden dürfen „alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung“ regeln.\n\n**Hat der Stadtrat recht? Was ist deine erste Vermutung, und warum?**\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst die vier Ebenen. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Frühere Unterhaltungen sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Stadtrat hat nicht recht: Der Emissionshandel ist eine EU-Regelung und gilt für alle Länder gleich, deshalb darf die Stadt keine eigenen Zertifikate ausgeben. Art. 28 passt hier nicht, weil Klimaschutz keine rein örtliche Angelegenheit ist und die Stadt nur „im Rahmen der Gesetze“ handeln darf.",
+   "coach": [
+    "Ja, der Stadtrat darf keine eigenen Zertifikate ausgeben. Du hast beide Merkmale aus Art. 28 richtig geprüft: Es ist keine rein örtliche Sache, und die Stadt darf nur im Rahmen der Gesetze handeln. Ergänzen kann man: Die EU gibt die Regeln vor, und der Bund hat sie in einem eigenen Gesetz umgesetzt, dem Treibhausgas-Emissionshandelsgesetz (TEHG).\n\nJetzt wendest du das auf einen neuen Fall an, bei dem auch Land, Bund und Abkommen eine Rolle spielen.\n\n### Wer regelt das Pfand auf Becher?\n\nIn Deutschland sollen weniger Einwegbecher im Müll landen. Die Regeln sind erfunden, nur das Grundgesetz ist echt.\n\n- **Artikel 28 Absatz 2 Grundgesetz:** „Den Gemeinden muß das Recht gewährleistet sein, alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung zu regeln.“\n- **Artikel 74 Absatz 1 Nummer 24 Grundgesetz:** „Die konkurrierende Gesetzgebung erstreckt sich auf folgende Gebiete: […] die Abfallwirtschaft, die Luftreinhaltung und die Lärmbekämpfung […]“\n- **Becherrichtlinie der EU (erfunden):** „Die Mitgliedstaaten sorgen dafür, dass mindestens 80 % aller Einwegbecher eingesammelt werden. Wie sie das erreichen, entscheiden sie selbst.“\n- **Bechergesetz des Bundes (erfunden):** „Auf jeden Einwegbecher wird ein Pfand von 25 Cent erhoben. Dieses Gesetz regelt das Becherpfand abschließend.“\n- **Meeresabkommen (erfunden):** „Jeder Vertragsstaat legt ein eigenes Ziel fest, wie er den Müll im Meer verringert, und berichtet darüber.“\n\n**a)** Die Stadt Lindenau will auf ihrem eigenen Stadtfest Getränke nur noch in Mehrwegbechern verkaufen. Prüfe mit Artikel 28, ob sie das selbst entscheiden darf. Kein Gesetz spricht dagegen.\n\n**b)** Ein Bundesland will ein Pfand von 50 Cent beschließen. Der Minister sagt: „Abfallwirtschaft steht in Artikel 74. Also dürfen die Länder das immer auch selbst regeln.“ Finde den Denkfehler.\n\n**c)** Erkläre, welche Ebene die Höhe des Pfands festlegt. Nenne je eine Vorgabe aus der Richtlinie und aus dem Abkommen. Sag auch, was beide offenlassen.\n\n**d)** Jetzt rückwärts: Ein Jahr später darf das Land sein Pfand von 50 Cent beschließen. Das Grundgesetz hat sich nicht geändert. Erschließe, was geschehen sein kann.\n\nBearbeite die Teile in deinen eigenen Worten. Stichpunkte mit Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ja, Lindenau darf das selbst entscheiden. Es ist das eigene Stadtfest, also eine Angelegenheit der örtlichen Gemeinschaft, und kein Gesetz spricht dagegen. Das Bundesgesetz regelt nur das Pfand auf Einwegbecher und nicht, ob die Stadt auf ihrem Fest Mehrweg vorschreibt.\n\n**b)** Der Denkfehler ist das „immer auch“. Artikel 74 ist die *konkurrierende* Gesetzgebung: Die Länder dürfen nur regeln, solange und soweit der Bund es nicht selbst getan hat (das steht, glaube ich, in Art. 72 GG). Hier hat der Bund das Becherpfand „abschließend“ geregelt, also darf das Land keine 50 Cent beschließen.\n\n**c)** Die Höhe legt der Bund fest (25 Cent im Bechergesetz).\n- Die EU-Richtlinie gibt vor, dass mindestens 80 % der Einwegbecher eingesammelt werden. Offen lässt sie, wie man das erreicht, also ob mit Pfand und wie hoch.\n- Das Abkommen verlangt, dass jeder Staat ein eigenes Ziel gegen Müll im Meer festlegt und darüber berichtet. Offen lässt es, wie hoch das Ziel ist und mit welchen Mitteln man es erreicht. Von Bechern oder Pfand steht da nichts.\n\n**d)** Da das Grundgesetz gleich geblieben ist, muss sich das Bundesgesetz geändert haben. Entweder wurde es aufgehoben, oder der Satz „abschließend“ wurde gestrichen bzw. durch eine Öffnung ersetzt, z. B. „Die Länder dürfen ein höheres Pfand festlegen“. Die 80 % aus der EU-Richtlinie müssen trotzdem weiter erreicht werden.",
+   "coach": [
+    "Alle vier Teile stimmen. **Das Lernziel „Zuständigkeiten in der Umweltpolitik unterscheiden“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast beide Voraussetzungen geprüft, den örtlichen Bezug und dass kein Gesetz entgegensteht. Richtig ist auch, dass das Pfandgesetz die Mehrwegfrage nicht regelt.\n- **b)** Du hast den Denkfehler genau getroffen, und deine Vermutung stimmt: Es steht in Art. 72 Abs. 1 GG.\n- **c)** Du hast sauber getrennt, was Richtlinie und Abkommen vorschreiben und was sie offenlassen.\n- **d)** Deine Erklärung passt: Das Bundesgesetz wurde aufgehoben oder für die Länder geöffnet. Die 80 % aus der Richtlinie gelten trotzdem weiter.\n\nAls Nächstes steht die Abschlussaufgabe der Einheit an, die Prüfung **„Zwei Zementwerke, viel Kohlendioxid und feiner Staub“**. Du vergleichst die Kosten zweier Instrumente, schließt auf einen Steuersatz, prüfst eine Zuständigkeit und wägst eine Pflicht gegen eine Förderung ab. Du bearbeitest sie allein und gibst alles auf einmal ab, Hilfen gibt es währenddessen nicht.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Zuständigkeiten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3cb822e-f219-5a66-9714-db73b50d0487",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Zementwerke, viel Kohlendioxid und feiner Staub\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite A bis D allein und gib alles zusammen in einer Abgabe ab.\n\n---\n\nDie Werke, die Orte und alle Zahlen sind erfunden. Echt ist nur das Grundgesetz.\n\n## Material 1: Kohlendioxid\n\nDie Zementwerke Ahlberg und Bruchtal stoßen je 50 000 Tonnen Kohlendioxid im Jahr aus, zusammen 100 000 Tonnen. Jedes Werk kann zwei Maßnahmen umsetzen, einzeln oder beide. Jede Maßnahme geht nur ganz oder gar nicht und vermeidet 10 000 Tonnen im Jahr.\n\n| Werk | Maßnahme | Kosten je vermiedener Tonne |\n|---|---|---|\n| Ahlberg | Abwärme nutzen | 20 Euro |\n| Ahlberg | Brennstoff wechseln | 50 Euro |\n| Bruchtal | Ofen umbauen | 70 Euro |\n| Bruchtal | Kohlendioxid abscheiden | 110 Euro |\n\nDer gemeinsame Ausstoß soll auf 80 000 Tonnen im Jahr sinken. Zwei Instrumente stehen zur Wahl:\n\n- **Auflage:** Jedes Werk darf höchstens 40 000 Tonnen ausstoßen.\n- **Zertifikate:** Jedes Werk bekommt kostenlos 40 000 Zertifikate für je eine Tonne. Die Werke dürfen miteinander handeln. Wenn beide dadurch Geld sparen, einigen sie sich.\n\nJedes Werk wählt immer den Weg, der für das Werk selbst am billigsten ist. Sind zwei Wege gleich teuer, kann es frei wählen. Vermeidungskosten sind nur die Kosten der Maßnahmen.\n\n## Material 2: Regeln\n\nEin Grenzwert ist der höchste erlaubte Wert. Beim Staub begrenzt er hier die Staubkonzentration im Abgas. Sie wird in Milligramm je Kubikmeter Abgas gemessen, kurz mg/m³.\n\n- **Artikel 28 Absatz 2 Grundgesetz:** „Den Gemeinden muß das Recht gewährleistet sein, alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung zu regeln.“\n- **Artikel 72 Absatz 1 Grundgesetz, vereinfacht:** Bei der konkurrierenden Gesetzgebung dürfen die Länder Gesetze erlassen, solange und soweit der Bund das nicht selbst durch Gesetz getan hat.\n- **Artikel 74 Absatz 1 Nummer 24 Grundgesetz:** „Die konkurrierende Gesetzgebung erstreckt sich auf folgende Gebiete: […] die Abfallwirtschaft, die Luftreinhaltung und die Lärmbekämpfung […]“\n- **Staubrichtlinie der EU (erfunden):** „Die Mitgliedstaaten legen für Zementwerke einen Grenzwert für Staub fest. Er darf 20 mg/m³ nicht übersteigen. Strengere Grenzwerte sind erlaubt.“\n- **Staubgesetz des Bundes (erfunden):** „Für Staub aus Zementwerken gilt ein Grenzwert von 10 mg/m³. Dieses Gesetz regelt den Grenzwert abschließend.“\n- **Luftabkommen (erfunden, Deutschland ist Vertragsstaat):** „Jeder Vertragsstaat legt ein eigenes Ziel fest, wie stark er seinen Ausstoß von Staub senkt, ergreift Maßnahmen und berichtet alle zwei Jahre.“\n\n## Material 3: Staub\n\nDas Werk Bruchtal liegt neben einem Wohngebiet. Es hält den geltenden Grenzwert für Staub ein. Auch kleine Mengen feiner Staub können aber den Atemwegen schaden. Ein neuer Filter würde die Staubkonzentration im Abgas des Werks auf 4 mg/m³ senken. Er kostet einmalig 3 Millionen Euro. Im letzten Jahr machte das Werk 4 Millionen Euro Gewinn. Das Werk Ahlberg hat einen solchen Filter schon und hat ihn ganz selbst bezahlt.\n\n| | Pflicht | Förderung |\n|---|---|---|\n| Inhalt | Jedes Zementwerk muss den Filter in zwei Jahren haben. Das wird kontrolliert. | Der Staat zahlt die Hälfte, wenn ein Werk den Filter neu einbaut. Jedes Werk entscheidet selbst. |\n| Kosten für das Werk Bruchtal | 3 Millionen Euro | 1,5 Millionen Euro beim Einbau |\n| Kosten für die Steuerzahler | 0 Euro | 1,5 Millionen Euro beim Einbau |\n| Zustimmung in einer Umfrage in Bruchtal | 44 % | 78 % |\n\nDas Werk Bruchtal hat nicht gesagt, ob es die Förderung nutzen würde. Über beide Wege würde ein gewähltes Parlament entscheiden, das dafür zuständig ist. Beide wären mit dem Grundgesetz und dem EU-Recht vereinbar.\n\n## Aufgaben\n\n**A.** Berechne für die Auflage und für die Zertifikate, wie hoch die Vermeidungskosten beider Werke zusammen in einem Jahr sind. Erkläre in zwei Schritten, warum sie sich unterscheiden, obwohl gleich viel vermieden wird. Gib außerdem an, welches Werk wie viele Zertifikate verkauft.\n\n**B.** Stell dir vor, es gäbe weder Auflage noch Zertifikate. Stattdessen verlangt der Staat eine Steuer auf jede ausgestoßene Tonne. Danach stoßen beide Werke zusammen 90 000 Tonnen im Jahr aus. Welche Steuersätze passen zu dieser Beobachtung? Begründe beide Grenzen und erkläre, ob die Grenzwerte selbst möglich sind. Erkläre, was der Staat über die Maßnahmen wissen muss, um abzuschätzen, ob ein Steuersatz die Obergrenze von 80 000 Tonnen sichert. Warum kann er die Obergrenze mit Zertifikaten auch ohne dieses Wissen durchsetzen? Gib außerdem an, bei welchen Steuersätzen genau 80 000 Tonnen auch bei freier Wahl im Gleichstand sicher erreicht werden.\n\n**C.** Der Stadtrat von Bruchtal will für das Zementwerk einen eigenen Grenzwert für Staub von 5 mg/m³ beschließen. Er sagt: „Der Staub fällt auf unsere Stadt. Also ist das eine örtliche Angelegenheit, und wir dürfen den Grenzwert selbst festlegen.“ Beurteile diesen Schluss mit den Texten aus Material 2. Erkläre dann, welche Ebene den Grenzwert für deutsche Zementwerke festlegt. Nenne den Höchstwert aus der Richtlinie und eine Pflicht Deutschlands aus dem Abkommen. Gib außerdem mit Begründung an, ob stattdessen das Land den Grenzwert von 5 mg/m³ beschließen dürfte.\n\n**D.** Eine Anwohnerin sagt: „Nur die Förderung hat in der Umfrage eine Mehrheit. Also wäre die Pflicht nicht legitim.“ Beurteile diesen Schluss. Entscheide dann selbst, welcher der beiden Wege gewählt werden soll. Stelle dazu einen Grund für die Pflicht und einen Grund für die Förderung einander gegenüber. Die beiden Gründe sollen zu zwei verschiedenen dieser Kriterien gehören: Zielgenauigkeit, Kosten und wer sie trägt, Akzeptanz. Stütze beide auf Material 3 und begründe, welcher schwerer wiegt. Nenne zum Schluss einen Umstand, unter dem du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Auflage und Zertifikate**\n\n*Auflage:* Jedes Werk muss von 50 000 auf 40 000 t, also 10 000 t vermeiden, und nimmt dafür seine billigste Maßnahme.\n- Ahlberg (Abwärme): 10 000 · 20 € = 200 000 €\n- Bruchtal (Ofen): 10 000 · 70 € = 700 000 €\n- **Zusammen: 900 000 € im Jahr**\n\n*Zertifikate:* Die nötigen 20 000 t werden dort vermieden, wo es am billigsten ist, also mit beiden Maßnahmen in Ahlberg.\n- 10 000 · 20 € + 10 000 · 50 € = **700 000 € im Jahr**\n- Ahlberg stößt dann 30 000 t aus und **verkauft 10 000 Zertifikate** an Bruchtal. Bruchtal vermeidet nichts und hat mit 50 000 Zertifikaten genug.\n- Beide sparen bei einem Preis zwischen 50 und 70 € je Zertifikat.\n\n*Warum der Unterschied (200 000 €):*\n1. Die Vermeidung kostet in den Werken verschieden viel. Die Auflage zwingt trotzdem beide zu je 10 000 t, also nutzt Bruchtal die 70-€-Maßnahme, obwohl in Ahlberg noch eine für 50 € frei ist.\n2. Beim Handel kann Bruchtal Zertifikate kaufen, statt selbst umzubauen. So wandert die Vermeidung zum billigeren Werk, und die Gesamtmenge bleibt 80 000 t.\n\n**B. Steuer**\n\nEin Werk setzt eine Maßnahme um, wenn sie je Tonne weniger kostet als die Steuer. 90 000 t heißt, dass genau eine Maßnahme umgesetzt wurde, nämlich die billigste (Abwärme, 20 €).\n\n**Passend: 20 € ≤ Steuer ≤ 50 € je Tonne.**\n- Untergrenze: Unter 20 € lohnt sich nichts (100 000 t).\n- Obergrenze: Über 50 € lohnt sich auch der Brennstoffwechsel (höchstens 80 000 t).\n- Die Grenzwerte sind möglich: Bei 20 € ist Ahlberg bei der Abwärme gleichgestellt und kann sie nutzen. Bei 50 € ist es beim Brennstoffwechsel gleichgestellt und kann ihn weglassen. Beide Male können also 90 000 t herauskommen, sicher ist das aber nicht.\n\n*Nötiges Wissen:* Der Staat muss für beide Werke wissen, welche Maßnahmen es gibt, was sie je Tonne kosten und wie viel sie vermeiden. Sonst weiß er nicht, wie die Werke auf einen Steuersatz reagieren.\n\n*Zertifikate:* Hier legt der Staat direkt die Menge fest. Es gibt nur 80 000 Zertifikate, und für jede Tonne braucht man eines. Wer vermeidet, ergibt sich durch den Handel. Vorausgesetzt ist, dass der Ausstoß kontrolliert wird.\n\n*Sicher genau 80 000 t:* **50 € < Steuer < 70 €.** Dann nutzt Ahlberg sicher beide Maßnahmen und Bruchtal sicher keine. Bei genau 50 € könnten es 90 000 t sein, bei genau 70 € auch 70 000 t.\n\n**C. Zuständigkeit**\n\nDer Schluss des Stadtrats ist falsch. Dass der Staub auf die Stadt fällt, reicht nicht. Die Gemeinde darf nach Art. 28 nur „im Rahmen der Gesetze“ handeln, und das Staubgesetz des Bundes regelt den Grenzwert mit 10 mg/m³ abschließend. Außerdem ist die Luftreinhaltung nicht nur eine örtliche Sache, weil Staub auch weiterzieht und die Regeln für alle Zementwerke gelten.\n\nDen Grenzwert für deutsche Zementwerke legt also **der Bund** fest. Die EU-Richtlinie erlaubt **höchstens 20 mg/m³**, strengere Werte sind zulässig, deshalb sind die 10 mg/m³ in Ordnung. Aus dem Abkommen muss Deutschland z. B. alle zwei Jahre berichten (außerdem ein eigenes Ziel festlegen und Maßnahmen ergreifen).\n\n**Auch das Land darf die 5 mg/m³ nicht beschließen.** Luftreinhaltung gehört zur konkurrierenden Gesetzgebung (Art. 74 Nr. 24), und dort dürfen die Länder nach Art. 72 Abs. 1 nur, solange und soweit der Bund nicht geregelt hat. Er hat es abschließend getan. Dass die EU strengere Werte erlaubt, ändert nichts daran, wer in Deutschland zuständig ist.\n\n**D. Pflicht oder Förderung**\n\nDer Schluss der Anwohnerin stimmt nicht. Eine Umfrage misst die Zustimmung, sie entscheidet nicht über die Legitimität. Wenn ein gewähltes, zuständiges Parlament die Pflicht beschließt und sie mit Grundgesetz und EU-Recht vereinbar ist, ist sie legitim, auch mit nur 44 %. Die niedrige Zustimmung kann aber die Akzeptanz erschweren.\n\n*Meine Entscheidung: die Pflicht.*\n- **Für die Pflicht (Zielgenauigkeit):** Das Werk Bruchtal muss den Filter in zwei Jahren haben, und das wird kontrolliert. Bei der Förderung ist offen, ob es ihn überhaupt einbaut.\n- **Für die Förderung (Akzeptanz):** 78 % Zustimmung gegenüber 44 %.\n\nDie Zielgenauigkeit wiegt für mich schwerer. Auch kleine Mengen feiner Staub können den Atemwegen schaden, und das Werk liegt neben einem Wohngebiet. Eine beliebte Förderung hilft den Anwohnern nichts, wenn das Werk sie nicht nutzt. Zumutbar erscheint mir die Pflicht auch, weil 3 Mio. € weniger als ein Jahresgewinn von 4 Mio. € sind und Ahlberg seinen Filter selbst bezahlt hat.\n\n*Anders entscheiden würde ich,* wenn das Werk Bruchtal verbindlich zusagt, den Filter mit Förderung mindestens genauso schnell einzubauen. Dann wäre das Ziel auch so erreicht, und die höhere Zustimmung würde für die Förderung sprechen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Zwei Zementwerke, viel Kohlendioxid und feiner Staub“ ist damit aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 900 000 € gegenüber 700 000 €, den Unterschied über die verschieden hohen Kosten und den Handel erklärt, Ahlberg verkauft 10 000 Zertifikate. |\n| **B** | 3 / 3 | 20 bis 50 € einschließlich der Grenzen mit Gleichstand begründet, das nötige Wissen und die Wirkung der Zertifikate erklärt, „über 50 und unter 70 €“ richtig angegeben. |\n| **C** | 3 / 3 | Den Schluss des Stadtrats widerlegt, den Bund als zuständig benannt, Höchstwert und Pflicht aus dem Abkommen genannt und das Land richtig ausgeschlossen. |\n| **D** | 3 / 3 | Akzeptanz und Legitimität getrennt, zwei Kriterien mit Material gegeneinander abgewogen und einen Umstand für die andere Entscheidung genannt. |\n\n**Vergleich mit der Musterlösung:** Deine Rechnungen und Ergebnisse stimmen mit ihr überein. Bei D sind zwei Anregungen möglich, ohne dass dir dafür etwas fehlt:\n\n- Als Grund für die Legitimität der Pflicht kannst du auch den **Schutz Dritter** nennen, hier die Gesundheit der Menschen im Wohngebiet.\n- Auch die Förderung lässt sich gut vertreten: Die 3 Millionen Euro sind drei Viertel des Vorjahresgewinns, das Werk hält den Grenzwert schon ein, und der bessere Schutz nützt der Allgemeinheit.\n\nAls Nächstes ist **„Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären“** vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+      "expectedStateVersion": 91,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "642812a1-9b7b-5cf6-97bc-532feac029c7",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 22.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären\n\n**Wirtschaftswachstum** heißt hier, dass das reale BIP steigt. Die Frage ist, ob eine staatliche Umweltschutzmaßnahme dieses Ziel und eine **lebenswerte Umwelt** gemeinsam voranbringt (Zielharmonie) oder ob eines auf Kosten des anderen geht (Zielkonflikt).\n\nProbier es direkt an einem Fall. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\n### Warme Häuser, weniger Straßen\n\nModellland zahlt eine Subvention, wenn Eigentümer ihr altes Haus dämmen. Dämmen heißt: Wände und Dach so verkleiden, dass weniger Wärme verloren geht. Das Geld dafür nimmt der Staat aus dem Straßenbau. Alle Zahlen sind Modelldaten.\n\n- Durch die Subvention werden 20 000 Häuser zusätzlich gedämmt. Jedes stößt danach im Jahr 3 Tonnen Kohlendioxid aus. Ohne Subvention wären es 5 Tonnen.\n- Im Vergleich zu einem Modellland ohne Subvention ändert sich das reale BIP im Jahr so: Handwerk +40 Millionen Euro, Handel mit Heizöl −15 Millionen Euro, Straßenbau −20 Millionen Euro.\n\n**a)** Berechne, wie viel Kohlendioxid die Maßnahme im Jahr einspart und wie sich das reale BIP insgesamt ändert.\n\n**b)** Wähle einen Bereich, dessen Beitrag zum realen BIP mit Subvention höher ist als ohne, und einen, dessen Beitrag niedriger ist. Erkläre beide Unterschiede mit je einer Wirkungskette.\n\n**c)** Jetzt rückwärts: Zehn Jahre später ist die Wirtschaft gewachsen. Alle Wohnhäuser zusammen stoßen nun mehr Kohlendioxid aus als vor der Maßnahme. Die gedämmten Häuser stoßen aber weiter nur je 3 Tonnen aus. Schließe auf eine mögliche Ursache und erkläre, welche beiden Ziele hier in Konflikt geraten.\n\n**d)** Eine Zeitung schreibt: „Das BIP ist durch die Subvention nur wenig höher. Also hat sie sich nicht gelohnt.“ Finde den Denkfehler."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,818 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f230e82e-41b0-5cff-8276-ab4d038ba54d",
+ "label": "the-law-online",
+ "title": "Auch im Netz gilt Recht",
+ "taskId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+ "contentSha256": "sha256:30196ad827c5ab6d5c1d1112877fa54953e77539fa791d647c5f1cf6e396d732",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 150,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/autopilot/walk-autopilot-transcript-150.json",
+   "finalSha256": "sha256:6cb129e0ecac30f023d6b30cac564a1d41b7a654e62bd6497b4c3187a7d2c529",
+   "sha256": "sha256:b4350bf83a087700babbe987eb95f14f8ced1b003c21b83161932eabf5ed523b",
+   "bytes": 524795,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+   "chosenBy": "backend",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+     "completed": true,
+     "turn": 137,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+     "completed": true,
+     "turn": 142,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 138,
+   "conversation": 27,
+   "stoppedAtGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 139,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f5c3e2d5b77c6fb283a93e376096ee8631284f8c13152ac3c288f004d7b55d2",
+    "rubricRevision": "sha256:b158a434db6f263fafbded6bb155e4b6ea08f57fd81905cc7cf8d13dea9211ae",
+    "fingerprint": "sha256:457b8d0f907e36b8f6b7621376378828f8b4d1aece2667e6a225a253fdda5d20",
+    "passedAt": "2026-12-28T21:48:23.491961Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 1,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f5c3e2d5b77c6fb283a93e376096ee8631284f8c13152ac3c288f004d7b55d2",
+    "rubricRevision": "sha256:b158a434db6f263fafbded6bb155e4b6ea08f57fd81905cc7cf8d13dea9211ae",
+    "fingerprint": "sha256:457b8d0f907e36b8f6b7621376378828f8b4d1aece2667e6a225a253fdda5d20",
+    "passedAt": "2026-12-28T21:48:23.491961Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d3c11bfa-103c-5b58-8183-561e0b076251",
+   "toTitle": "Angebote auf virtuellen Marktplätzen prüfen",
+   "to": {
+    "block": "buying-online",
+    "unitId": "841b91f4-6a9e-561f-916c-9dd58d22463e"
+   },
+   "turn": 144,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 137,
+   "goalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "d3c11bfa-103c-5b58-8183-561e0b076251",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:46:20.587Z",
+   "endedAt": "2026-12-28T21:47:03.427Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:47:04.112Z",
+   "endedAt": "2026-12-28T21:48:29.181Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f6a445cb-50d9-5d22-80af-e669509758b0": "Urheberrecht und Persönlichkeitsrecht beachten",
+  "3a6568d2-9f94-5574-8996-9ebac0bc0b3e": "Vor dem Teilen im Netz die Rechte klären",
+  "897cf21d-4786-51ef-a40b-cae7b2d027b4": "Plakat und Festseite für das Schulfest",
+  "d3c11bfa-103c-5b58-8183-561e0b076251": "Angebote auf virtuellen Marktplätzen prüfen",
+  "e18fafff-2a0c-5fa6-9eab-eebad51ad531": "Reklamationen im Laden Freiluft",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.4922,
+  "learnerUsd": 0.1098,
+  "totalUsd": 0.602
+ },
+ "startedAt": "2026-12-28T21:46:20.587Z",
+ "finishedAt": "2026-12-28T21:48:29.181Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Enno und Greta**\n\n**Enno:** Das Zelt hat einen **Mangel**. Im Vertrag steht „Zelt mit 12 Heringen“, in der verschlossenen Packung waren aber nur 8. Nach § 434 Abs. 2 Nr. 3 fehlt damit vereinbartes Zubehör. Enno kann deshalb **Nacherfüllung** verlangen. Der Laden muss nicht das ganze Zelt ersetzen, er kann einfach die 4 fehlenden Heringe nachliefern und so den Mangel beseitigen.\n\n**Greta:** Die Jacke hat **keinen Mangel**. Nach § 434 Abs. 3 Nr. 2 kommt es darauf an, was man erwarten darf, auch wegen des Etiketts. Dort steht „Hält Wind und leichten Regen ab. Nicht für starken Regen.“ Erwarten darf man also Schutz vor Wind und leichtem Regen, aber nicht vor einem Gewitter. Bei leichtem Regen blieb Greta trocken, die Jacke eignet sich also auch für die gewöhnliche Verwendung (Nr. 1). Sie kann **keine Nacherfüllung** und damit keine neue Jacke verlangen.\n\n**B. Pavel**\n\nDie Begründung des Ladens ist **falsch**. Das Schild kann für den Umtausch einwandfreier Ware gelten, zum Beispiel wenn jemandem die reduzierte Matratze nur nicht mehr gefällt. Pavels Matratze hat aber einen Mangel: Die Naht war schon beim Verkauf undicht. Die Rechte bei Mängeln kann der Händler nach der Regel zu § 476 nicht im Voraus ausschließen. Dass Pavel nur 40 statt 60 Euro bezahlt hat und vorher niemand von der undichten Naht wusste, ändert daran nichts.\n\nSchon vor der Ablehnung hatte Pavel das Recht auf **Nacherfüllung** (§ 437 Nr. 1, § 439 Abs. 1), also nach seiner Wahl Reparatur oder eine mangelfreie Matratze. Den Gutschein über 10 Euro **muss er nicht annehmen**. Weil der Laden alles verweigert, kommen jetzt auch Rücktritt oder Minderung infrage.\n\n**C. Jules Nachricht**\n\n„Guten Tag,\nam 2. Juni habe ich bei Ihnen eine Stirnlampe für 45 Euro gekauft. Sie geht immer nach etwa 5 Minuten aus. Ich habe das am 6. Juni gemeldet und die Lampe zur Reparatur abgegeben. Am 14. Juni habe ich sie zurückbekommen, aber am 15. Juni ging sie wieder nach etwa 5 Minuten aus. Da die Reparatur misslungen ist, trete ich vom Kaufvertrag zurück (§ 437 Nr. 2 BGB). Bitte erstatten Sie mir bis zum 30. Juni die 45 Euro. Die Lampe gebe ich Ihnen dafür zurück.\nMit freundlichen Grüßen, Jule“\n\nDas Gähnen, die Nudeln und den „Saftladen“ habe ich weggelassen. Der Rücktritt ist auch nicht ausgeschlossen, weil der Mangel nicht unerheblich ist: Eine Lampe, die nach 5 Minuten ausgeht, ist kaum brauchbar.\n\n**D. Rafael**\n\n**Warum der Laden den neuen Stuhl verweigern darf:** Es fehlt nur eine Schraube. Die Reparatur kostet bloß eine Schraube und ein paar Minuten Arbeit, also sehr wenig. Ein neuer Stuhl hat ohne Mangel einen Wert von etwa 70 Euro (der Kaufpreis), dazu käme der Aufwand für den Austausch. Genaue Kosten nennt der Fall nicht, aber der neue Stuhl ist deutlich teurer und bringt Rafael nicht mehr als die Reparatur. Außerdem ist der Mangel klein und leicht zu beheben. Deshalb wäre die Lieferung unverhältnismäßig teuer (§ 439 Abs. 4).\n\n**Was die Reparatur leisten muss:** Die Armlehne muss danach fest und sicher sein, sodass der Stuhl wie ein mangelfreier benutzbar ist. Sie darf für Rafael auch keinen erheblichen Nachteil bringen, etwa eine sehr lange Wartezeit.\n\n**Rafaels Antwort:**\n„Guten Tag, ich bin damit einverstanden, dass Sie den Stuhl reparieren, statt ihn zu ersetzen. Bitte setzen Sie innerhalb von 14 Tagen ab heute die fehlende Schraube ein, sodass die Armlehne fest ist. Die Kosten dafür tragen nach § 439 Abs. 2 BGB Sie. Mit freundlichen Grüßen, Rafael“\n\n**Kosten:** Der **Laden** trägt alle nötigen Kosten, also Material, Arbeit und auch Transport oder Wege.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**„Reklamationen im Laden Freiluft“ ist in meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Enno und Greta | 3 / 3 | Fehlendes Zubehör bei Enno, kein Mangel bei Greta, jeweils mit der passenden Stelle. Die 4 Heringe zum Nachliefern sind genannt. |\n| **B** Pavel | 3 / 3 | Du trennst den Umtausch einwandfreier Ware klar von den Rechten bei Mängeln. Pavel darf den Gutschein ablehnen. |\n| **C** Jule | 3 / 3 | Sachlich, mit Kauf, Mangel, gescheiterter Reparatur, Rücktritt, 45 Euro, Rückgabe und Datum. |\n| **D** Rafael | 3 / 3 | Du vergleichst Kosten und Nutzen, verlangst die Reparatur und weist dem Laden die Kosten zu. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Bei D setzt sie zusätzlich darauf, dass der Laden die Schraube vielleicht gleich einsetzen kann. Dann könnte Rafael den Stuhl sofort wieder benutzen, was zeigt, dass ihm die Reparatur keinen Nachteil bringt. Deine Frist von 14 Tagen ist genauso in Ordnung. Ein festes Datum wäre in einer echten Nachricht noch etwas eindeutiger als „ab heute“.\n\nAls Nächstes käme **„Urheberrecht und Persönlichkeitsrecht beachten“**: Was darf man von fremden Texten und Bildern in eigenen Arbeiten verwenden?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Abschlussaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "expectedStateVersion": 60,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 16
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Urheberrecht und Persönlichkeitsrecht beachten**\n\nDie Frage dahinter: Darfst du einen fremden Text oder ein fremdes Bild in deiner eigenen Arbeit verwenden?\n\n**Das Beispiel:** Tarek (14) schreibt für die Schülerzeitung, die im Netz steht, über Wölfe. Er findet ein Porträt der Försterin Jule Brandt, aufgenommen vom Fotografen Emil Sommer, und dazu einen Text von Sommer.\n\n**Zwei Rechte, zwei Personen**\n\n| | Urheberrecht | Persönlichkeitsrecht |\n|---|---|---|\n| Geschützt ist | das Werk (Foto, Text, Musik) | der Mensch (z. B. sein Bild, seine privaten Worte) |\n| Beim Porträt bestimmt | Emil Sommer, weil er es gemacht hat | Jule Brandt, weil man sie erkennt |\n\nDas Ja der einen Person ersetzt also nicht das Ja der anderen.\n\n**Drei Wege, ein fremdes Werk zu nutzen**\n1. **Der Schutz ist abgelaufen.** Er endet 70 Jahre nach Ablauf des Todesjahres des Urhebers. Bei einem Tod im Mai 1950 rechnest du 1950 + 70 = 2020, frei ist das Werk ab dem 1. Januar 2021.\n2. **Du hast eine Erlaubnis.** Du fragst, oder es gibt eine Lizenz. Deren Bedingungen (z. B. „Name nennen“) musst du einhalten.\n3. **Du zitierst** (§ 51 UrhG). Du brauchst die Stelle für einen eigenen Gedanken, nimmst nur so viel wie dafür nötig und nennst die Quelle.\n\n**Für Tarek heißt das:** Zwei Sätze aus Sommers Text darf er übernehmen, wenn er die Quelle nennt und erklärt, warum er ihnen widerspricht. Das Porträt soll nur die Seite schmücken und ist deshalb kein Zitat. Dafür muss er Sommer **und** Brandt fragen.\n\n**Typischer Denkfehler:** „Ich nenne die Quelle, also darf ich das Bild nehmen.“ Die Quelle zeigt nur, woher etwas stammt. Sie ist keine Erlaubnis.\n\n**Jetzt du:** Lea fotografiert selbst ihren Mitschüler Ben beim Sport und will das Bild auf die Schulwebsite stellen. Sie sagt: „Ist mein Foto, also darf ich das.“ Stimmt das? Begründe mit den beiden Rechten.\n\nWenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3c11bfa-103c-5b58-8183-561e0b076251"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das stimmt nicht ganz. Lea hat das Foto selbst gemacht, also hat sie das Urheberrecht daran. Ben ist aber darauf zu erkennen, und deshalb bestimmt er durch sein Persönlichkeitsrecht (Recht am eigenen Bild) mit, ob es veröffentlicht wird.\n\nSie muss ihn also vorher fragen. Weil er noch Schüler und wahrscheinlich minderjährig ist, müssen vermutlich auch seine Eltern zustimmen.",
+   "coach": [
+    "**Genau richtig.** Du hast beide Rechte sauber getrennt: Lea ist Urheberin des Fotos, und Ben entscheidet über sein Bild mit. Auch dein Zusatz passt: Bei Minderjährigen braucht sie in der Regel das Ja der Eltern, bei Jugendlichen meist zusätzlich deren eigenes.\n\nJetzt geht es darum, ob man ein **fremdes** Werk verwenden darf. Versuch es ohne Hilfe.\n\n**Ein Heft über den Fluss**\n\nDie Geschichts-AG einer Schule macht ein Heft über den Fluss ihrer Stadt. Es soll im Frühjahr 2027 erscheinen und in der Stadt verkauft werden. Mats (13) hat im Netz ein Gedicht und einen Artikel gefunden. Bisher hat er niemanden um Erlaubnis gefragt.\n\n> **§ 51 UrhG:** „Zulässig ist die Vervielfältigung, Verbreitung und öffentliche Wiedergabe eines veröffentlichten Werkes zum Zweck des Zitats, sofern die Nutzung in ihrem Umfang durch den besonderen Zweck gerechtfertigt ist.“ (Vervielfältigung heißt: Man stellt Kopien her.)\n\n**a) Gedicht:** Es handelt vom Fluss, und der Dichter starb im Oktober 1948. Prüfe mit einer Rechnung, ob das ganze Gedicht ohne Erlaubnis im Heft stehen darf.\n\n**b) Artikel:** Der Journalist Jon Okafor hat vor einem Jahr in einer Zeitung über das letzte Hochwasser geschrieben. Mats will den ganzen Artikel abdrucken und sagt: „Ich schreibe Jon Okafor und die Zeitung darunter. Dann ist es ein Zitat.“ Finde den Denkfehler. Beschreibe dann, wie er einen Teil des Artikels ohne Erlaubnis verwenden darf.\n\n**c) Zeichnung:** Auf der letzten Seite ist die Zeichnung eines Reihers abgedruckt, nur als Schmuck. Die Zeichnerin lebt noch, und niemand aus der AG hat Kontakt mit ihr aufgenommen. Trotzdem ist der Abdruck erlaubt. Welcher der drei Wege erklärt das, und worauf musste die AG achten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gedicht**\n1948 + 70 = 2018. Der Schutz läuft bis zum 31. Dezember 2018, ab dem 1. Januar 2019 ist das Gedicht frei. Der Monat Oktober spielt keine Rolle, weil erst ab Ende des Todesjahres gezählt wird. Das Heft erscheint 2027, also darf das ganze Gedicht ohne Erlaubnis hinein, auch wenn das Heft verkauft wird.\n\n**b) Artikel**\nDer Denkfehler: Mats glaubt, dass die Namen aus dem Abdruck ein Zitat machen. Die Quelle zeigt aber nur, woher der Text stammt, und ist keine Erlaubnis. Den ganzen Artikel einfach abzudrucken hat keinen Zitatzweck. Der Artikel ist erst ein Jahr alt und noch geschützt.\n\nOhne Erlaubnis geht es so: Mats schreibt einen eigenen Text über das Hochwasser und übernimmt nur eine kurze Stelle, die er dafür braucht, zum Beispiel um sie zu erklären oder ihr zu widersprechen. Er nimmt nur so viel wie nötig, setzt die Stelle in Anführungszeichen, ändert nichts daran und nennt Jon Okafor und die Zeitung.\n\n**c) Zeichnung**\nEin Zitat ist es nicht, weil die Zeichnung nur schmückt, und abgelaufen ist der Schutz nicht, weil die Zeichnerin noch lebt. Also bleibt der Weg über die Erlaubnis, und zwar durch eine **Lizenz**: Die Zeichnerin hat vorab allen erlaubt, die Zeichnung unter bestimmten Bedingungen zu nutzen (zum Beispiel eine CC-Lizenz im Netz). Deshalb musste niemand sie anschreiben.\n\nDie AG musste die Bedingungen einhalten, also zum Beispiel ihren Namen und die Lizenz nennen. Weil das Heft verkauft wird, darf die Lizenz außerdem die kommerzielle Nutzung nicht ausschließen (kein „NC“).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und zwar ohne Hilfe.** Das Lernziel „Urheberrecht und Persönlichkeitsrecht beachten“ ist damit gemeistert und gespeichert.\n\n- **Gedicht:** Deine Rechnung stimmt: Ab dem 1. Januar 2019 ist es frei. Du hast auch erkannt, dass der Sterbemonat keine Rolle spielt.\n- **Artikel:** Du hast den Denkfehler getroffen und Zweck, Umfang und Quelle als Bedingungen des Zitats genannt.\n- **Zeichnung:** Du hast erst Zitat und Ablauf ausgeschlossen und dann auf die Lizenz geschlossen. Dein Hinweis zu „NC“ ist ein guter Zusatz, denn das Heft wird verkauft.\n\nJetzt ist noch **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit „Vor dem Teilen im Netz die Rechte klären“ weiter.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein gemeistertes Lernziel ist gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3c11bfa-103c-5b58-8183-561e0b076251"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vor dem Teilen im Netz die Rechte klären\n\nNele (14) hat ihre Freundin Aylin (14) am See fotografiert. Aylin ist groß im Bild und lacht. Sie sagt: „Schönes Foto!“ Nele will das Bild auf ihrem Profil posten, das alle sehen können.\n\nDazu ein Auszug aus dem Kunsturhebergesetz (§ 22 KunstUrhG):\n\n> „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“\n\n**Was meinst du: Darf Nele das Foto posten? Falls nicht, wessen Erlaubnis braucht sie?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3c11bfa-103c-5b58-8183-561e0b076251"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Nele darf das Foto noch nicht öffentlich posten. „Schönes Foto!“ ist ja nur ein Kompliment und noch keine Einwilligung zum Posten. Sie braucht Aylins Erlaubnis, und weil Aylin erst 14 ist, wahrscheinlich auch die der Eltern.",
+   "coach": [
+    "Ja, genau richtig. „Schönes Foto!“ lobt nur das Bild. Eine Einwilligung ist ein Ja **vorher**, und zwar zu genau dieser Verwendung. Weil Aylin die Folgen schon versteht, kommt es auf ihr eigenes Ja an. Da sie unter 18 ist, müssen in der Regel zusätzlich die Sorgeberechtigten zustimmen.\n\nJetzt ein neuer Fall, den du allein löst.\n\n### Zurück von der Klassenfahrt\n\nSamir (14) war mit seiner Klasse in den Bergen. Nun will er vier Dinge teilen. Gefragt hat er noch niemanden.\n\n| Was? | Beschreibung | Wo? |\n|---|---|---|\n| Gipfelfoto | Samir hat einen Berg fotografiert. Unten am Rand geht klein eine Wanderin. Man kann sie gerade noch erkennen. | öffentliches Profil |\n| Busfoto | Samir hat seinen Freund Ole (13) fotografiert. Ole schläft mit offenem Mund und ist groß im Bild. | Klassengruppe |\n| Seefoto | Die Begleiterin Carla (20) hat einen See ohne Menschen fotografiert und Samir das Bild geschickt. | öffentliches Profil |\n| Nachricht | Ole hat nur an Samir geschrieben: „Ich hatte jede Nacht Heimweh.“ | Klassengruppe |\n\n**Gesetzesauszug (KunstUrhG)**\n\n- § 22: „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“\n- § 23 Absatz 1: „Ohne die nach § 22 erforderliche Einwilligung dürfen verbreitet und zur Schau gestellt werden: […] Bilder, auf denen die Personen nur als Beiwerk neben einer Landschaft oder sonstigen Örtlichkeit erscheinen“\n- § 23 Absatz 2: „Die Befugnis erstreckt sich jedoch nicht auf eine Verbreitung und Schaustellung, durch die ein berechtigtes Interesse des Abgebildeten […] verletzt wird.“\n\n*Befugnis* heißt Erlaubnis. *Beiwerk* heißt Nebensache.\n\n**a)** Entscheide mit dem Gesetzesauszug für das Gipfelfoto und das Busfoto, ob Samir sie ohne Einwilligung teilen darf.\n\n**b)** Gib für das Seefoto und für die Nachricht an, wen Samir fragen muss. Begründe jeweils, welches Recht diese Person schützt.\n\n**c)** Samir sagt: „In der Klassengruppe ist das Busfoto nicht öffentlich. Also gilt § 22 dort nicht.“ Finde den Denkfehler im Wortlaut von § 22.\n\n**d)** Ole findet das Busfoto lustig. Er versteht, welche Folgen das Teilen haben kann, und erlaubt Samir, es in der Klassengruppe zu teilen. Erst einen Tag später darf Samir das Foto teilen. Gehe vom Regelfall aus, den wir eben besprochen haben. Erschließe, wessen Zustimmung noch gefehlt hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gipfelfoto und Busfoto**\n\n- **Gipfelfoto: Ja, Samir darf es ohne Einwilligung teilen.** Das Motiv ist der Berg, und die Wanderin ist klein am Rand, also nur „Beiwerk“ (§ 23 Abs. 1). Ich sehe auch nichts, was ihr berechtigtes Interesse verletzt (Abs. 2), auch wenn man sie gerade noch erkennt.\n- **Busfoto: Nein.** Ole ist groß im Bild und das Hauptmotiv, also kein Beiwerk. Deshalb gilt § 22 und Samir braucht eine Einwilligung. Schlafend mit offenem Mund ist außerdem ziemlich peinlich.\n\n**b) Wen muss Samir fragen?**\n\n- **Seefoto: Carla.** Sie hat das Foto gemacht, deshalb schützt sie das **Urheberrecht**. Sie darf entscheiden, ob ihr Bild veröffentlicht wird. Dass sie es Samir geschickt hat, heißt noch nicht, dass er es posten darf. Das Recht am eigenen Bild spielt hier keine Rolle, weil keine Menschen drauf sind.\n- **Nachricht: Ole.** Hier geht es um sein **Persönlichkeitsrecht**, genauer um seine Privatsphäre. Das Heimweh ist etwas sehr Persönliches, und er hat es nur Samir geschrieben.\n\n**c) Denkfehler**\n\nIn § 22 steht „verbreitet **oder** öffentlich zur Schau gestellt“. Das sind zwei verschiedene Fälle, und „öffentlich“ gehört nur zum Zurschaustellen. Wenn Samir das Foto in die Klassengruppe schickt, verbreitet er es, auch wenn die Gruppe nicht öffentlich ist. Also gilt § 22 dort auch.\n\n**d) Wessen Zustimmung hat gefehlt?**\n\nDie von **Oles Sorgeberechtigten**, also meistens seinen Eltern. Ole versteht zwar die Folgen und hat selbst Ja gesagt, aber er ist erst 13 und damit minderjährig. Im Regelfall müssen beide zustimmen, er und die Eltern. Das Ja der Eltern kam dann wohl erst einen Tag später.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr starke Lösung, alle vier Teile stimmen. **Meiner Einschätzung nach beherrschst du „Vor dem Teilen im Netz die Rechte klären“, und das ist gespeichert.**\n\n- **a)** Du hast „erkennbar“ und „Beiwerk“ sauber getrennt: Die Wanderin kann man erkennen, sie ist aber trotzdem nur Nebensache.\n- **b)** Du hast die beiden Rechte richtig zugeordnet: bei Carla das Urheberrecht, bei Ole das Persönlichkeitsrecht.\n- **c)** Genau am „oder“ scheitert Samirs Argument. „Verbreitet“ braucht keine Öffentlichkeit.\n- **d)** Richtig: Ole versteht die Folgen, deshalb zählt sein Ja. Als 13-Jähriger braucht er aber zusätzlich die Zustimmung der Sorgeberechtigten.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Plakat und Festseite für das Schulfest“**. Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Teilen im Netz bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a6568d2-9f94-5574-8996-9ebac0bc0b3e",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Plakat und Festseite für das Schulfest\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab. Du kannst schreiben oder sprechen.\n\n---\n\nDas Schulfest findet am 12. Juni 2027 statt. Tilda, Kian und Noor gestalten dafür ein Plakat und eine Festseite im Netz. Das Plakat soll bis zum Festtag in der ganzen Stadt hängen. Die Festseite kann jeder sehen. Alle Personen sind erfunden.\n\n**Jongleurfoto.** Im Netz findet das Team ein Foto der Fotografin Ida Falk. Es zeigt groß den Jongleur Ben Arslan (30 Jahre) in seinem Garten. Unter dem Foto steht: „Ihr dürft dieses Foto auf öffentlich ausgehängte Plakate drucken. Nennt meinen Namen und verändert das Foto nicht. Ida Falk“. Mehr steht dort nicht. Das Team will das Foto auf das Plakat drucken, den Himmel darauf rot färben und Ida Falks Namen daruntersetzen. Tilda sagt: „Das Foto ist freigegeben. Wir müssen niemanden mehr fragen.“\n\n**Gedicht.** Noor will das ganze Gedicht „Sommerabend“ auf das Plakat drucken, damit es schöner aussieht. Es stammt aus einem Buch von Martha Rehm. Sie starb am 3. März 1957. Die Rechte an dem Gedicht haben heute ihre Erben. Niemand hat sie gefragt. Noor sagt: „Am Festtag ist Martha Rehm schon mehr als 70 Jahre tot, also ist das Gedicht frei. Außerdem ist es ein Zitat, denn wir schreiben ihren Namen darunter.“\n\n**Schulhoffoto.** Kian hat vom Dach aus den geschmückten Schulhof fotografiert. Das ganze Foto zeigt Bäume, Fahnen und Stände. Unten am Rand stehen klein Lotte (14 Jahre) und Bo (13 Jahre). Wer genau hinsieht, kann sie erkennen. Beide verstehen, welche Folgen es haben kann, wenn ein Bild im Netz steht. Aus diesem Foto hat Kian einen Ausschnitt gemacht. Darauf füllen die Gesichter von Lotte und Bo fast das ganze Bild. Der Fall nennt keine berechtigten Interessen von Lotte oder Bo, die der Veröffentlichung entgegenstehen. Kian will das ganze Foto und den Ausschnitt auf die Festseite stellen. Gefragt hat er niemanden. Er sagt: „Ich habe beide Bilder selbst gemacht. Also entscheide nur ich.“\n\n**Nachricht.** Ria (19 Jahre) war früher an der Schule. Sie schreibt an Tilda: „Früher saß ich in jeder Pause allein. Auf eurem Fest habe ich Freunde gefunden. Du darfst diese Nachricht an Kian und Noor weiterleiten.“\n\n- Am Montag leitet Tilda die Nachricht an Kian und Noor weiter. Das ist erlaubt.\n- Am Mittwoch stellt Tilda die Nachricht mit Rias Namen auf die Festseite. Das ist nicht erlaubt.\n- Am Freitag darf die Nachricht mit Rias Namen auf der Festseite stehen.\n\n### Regeln\n\n- **§ 22 KunstUrhG:** „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“\n- **§ 23 Absatz 1 KunstUrhG:** „Ohne die nach § 22 erforderliche Einwilligung dürfen verbreitet und zur Schau gestellt werden: […] Bilder, auf denen die Personen nur als Beiwerk neben einer Landschaft oder sonstigen Örtlichkeit erscheinen“\n- **§ 23 Absatz 2 KunstUrhG (vereinfacht):** Diese Ausnahme gilt nicht, wenn das Bild ein berechtigtes Interesse der Person verletzt, sie etwa bloßstellt.\n- **Schutzfrist (§§ 64 und 69 UrhG, vereinfacht):** Die allgemeine Schutzfrist beträgt 70 Jahre. Sie beginnt mit Ablauf des Todesjahres.\n- **§ 51 UrhG:** „Zulässig ist die Vervielfältigung, Verbreitung und öffentliche Wiedergabe eines veröffentlichten Werkes zum Zweck des Zitats, sofern die Nutzung in ihrem Umfang durch den besonderen Zweck gerechtfertigt ist.“\n- **Private Nachrichten (vereinfacht):** Das Persönlichkeitsrecht schützt auch private Worte.\n\n### Aufgaben\n\n**A.** Erkläre, welche Personen Rechte an dem Jongleurfoto haben und was das jeweilige Recht schützt. Beurteile damit Tildas Satz. Gib außerdem an, was das Team an seinem Plan ändern muss, damit es beide Bedingungen von Ida Falk einhält.\n\n**B.** Noor nennt zwei Gründe, warum das Gedicht auf das Plakat darf. Prüfe jeden Grund mit den Regeln und entscheide, ob das Team das Gedicht am Festtag ohne Erlaubnis verwenden darf. Gib außerdem den ersten Tag an, an dem das Gedicht frei ist.\n\n**C.** Entscheide für das ganze Schulhoffoto und für den Ausschnitt getrennt, ob Kian sie ohne Einwilligung auf die Festseite stellen darf. Begründe mit § 22 und § 23 KunstUrhG und gehe auf Kians Satz ein. Gib außerdem an, wer im Regelfall aus der Lektion zustimmen muss, falls eine Einwilligung nötig ist.\n\n**D.** Der Text von Rias Nachricht ist an allen drei Tagen derselbe. Erschließe, warum Tilda die Nachricht am Montag weitergeben durfte, am Mittwoch aber nicht veröffentlichen durfte. Erschließe dann, was bis Freitag geschehen sein muss. Gib außerdem an, was Ria am Mittwoch von Tilda verlangen konnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jongleurfoto**\n\n- **Ida Falk** hat das Foto gemacht und hat das **Urheberrecht**. Es schützt ihr Werk: Sie bestimmt, wie es genutzt und ob es verändert wird und dass sie genannt wird.\n- **Ben Arslan** ist abgebildet und hat das **Recht am eigenen Bild** (Persönlichkeitsrecht). Es schützt, dass er selbst entscheidet, ob sein Bildnis verbreitet oder gezeigt wird (§ 22).\n\n**Tildas Satz ist falsch.** Ida hat nur für ihr eigenes Recht Ja gesagt. Von Bens Einwilligung steht dort nichts. Er ist groß im Bild, also kein Beiwerk, auch wenn es sein Garten ist. Das Team muss ihn noch fragen. Er ist 30 und entscheidet allein.\n\n**Änderung am Plan:** Der Himmel darf **nicht rot gefärbt** werden. Idas Name muss dabeistehen, das ist schon geplant. Die Erlaubnis gilt auch nur für ausgehängte Plakate, für die Festseite also nicht.\n\n**B. Gedicht**\n\n- **Grund 1 (70 Jahre tot): falsch.** Die Frist beginnt erst mit Ablauf des Todesjahres, also nach dem 31.12.1957. 1957 + 70 = 2027, sie läuft also bis zum **31.12.2027**. Am 12.06.2027 ist das Gedicht noch geschützt.\n- **Grund 2 (Zitat): falsch.** § 51 verlangt einen Zitatzweck, und der Umfang muss dadurch gerechtfertigt sein. Ein Zitat braucht man zum Beispiel, um etwas zu erklären oder sich damit auseinanderzusetzen. Hier soll das ganze Gedicht nur schmücken. Der Name darunter macht daraus noch kein Zitat.\n\n**Ergebnis:** Am Festtag darf das Team das Gedicht nicht ohne Erlaubnis der Erben verwenden. **Frei ist es ab dem 1. Januar 2028.**\n\n**C. Schulhoffoto**\n\n- **Ganzes Foto: Ja, ohne Einwilligung.** Lotte und Bo sind klein am Rand und nur Beiwerk neben dem Schulhof (§ 23 Abs. 1), auch wenn man sie erkennen kann. Berechtigte Interessen, die dagegen sprechen, nennt der Fall nicht (Abs. 2).\n- **Ausschnitt: Nein.** Die Gesichter füllen fast das ganze Bild, sie sind also das Hauptmotiv und kein Beiwerk. Die Ausnahme greift nicht, es gilt § 22.\n\n**Zustimmen müssen** Lotte und Bo selbst, weil sie die Folgen verstehen, **und zusätzlich ihre Sorgeberechtigten**, weil beide minderjährig sind.\n\n**Zu Kians Satz:** Weil er fotografiert hat, hat er das Urheberrecht. Das Recht der Abgebildeten am eigenen Bild fällt dadurch aber nicht weg. Beim Ausschnitt entscheidet er also nicht allein.\n\n**D. Rias Nachricht**\n\n- **Montag:** Ria hat ausdrücklich erlaubt, die Nachricht an Kian und Noor weiterzuleiten.\n- **Mittwoch:** Diese Erlaubnis galt nur für die Weitergabe an die zwei und nicht für eine Seite, die jeder sehen kann. Die Nachricht enthält private Worte (dass sie früher allein war), und die schützt das Persönlichkeitsrecht, erst recht mit ihrem Namen.\n- **Bis Freitag** muss Ria zugestimmt haben, dass die Nachricht **mit ihrem Namen auf der Festseite** stehen darf. Da sie 19 ist, reicht ihr eigenes Ja.\n- **Am Mittwoch** konnte sie von Tilda verlangen, die Nachricht **sofort von der Seite zu nehmen** und sie nicht wieder ohne ihre Erlaubnis zu veröffentlichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Meiner Einschätzung nach beherrschst du „Plakat und Festseite für das Schulfest“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Jongleurfoto | 3 / 3 | Du hast Idas Urheberrecht und Bens Recht am eigenen Bild getrennt. Du hast erklärt, warum Idas Erlaubnis Bens Einwilligung nicht ersetzt, und das Rotfärben gestrichen. |\n| **B** Gedicht | 3 / 3 | Du hast beide Gründe widerlegt: Die Frist läuft bis Ende 2027, und bloßer Schmuck ist kein Zitatzweck. Der 1. Januar 2028 stimmt. |\n| **C** Schulhoffoto | 3 / 3 | Du hast Beiwerk und Hauptmotiv richtig unterschieden, Kians Satz entkräftet und alle genannt, die zustimmen müssen. |\n| **D** Nachricht | 3 / 3 | Du hast erkannt, dass Rias Ja nur für Kian und Noor galt, was bis Freitag nötig war und was sie verlangen konnte. |\n\n**Zur Musterlösung:** Deine Lösung deckt sich in allen Punkten mit ihr. Du hast sogar mehr gesehen: Idas Erlaubnis nennt nur ausgehängte Plakate. Für die Festseite gilt sie also nicht.\n\nAls Nächstes kommt das Thema **„Angebote auf virtuellen Marktplätzen prüfen“**.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "897cf21d-4786-51ef-a40b-cae7b2d027b4",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3c11bfa-103c-5b58-8183-561e0b076251",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3c11bfa-103c-5b58-8183-561e0b076251",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 12.6
+   }
+  }
+ ]
+}

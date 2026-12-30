@@ -43,7 +43,24 @@ ENTERED="$(npx --prefix app tsx scripts/goal_image_editions.mjs add "${LIST}")"
 echo "${ENTERED}"
 
 if [ -n "${MANIFEST}" ]; then
-  entry="$(python3 -B "${DRAWINGS}/replay.py" --manifest "${MANIFEST}")"
+  python3 -B "${DRAWINGS}/replay.py" --manifest "${MANIFEST}" > /dev/null
+  # That program notes CC-BY-4.0 for every drawing. The package wants the licence note which the catalog gives the image.
+  entry="$(python3 -B - "${DRAWINGS}/${MANIFEST}" <<'PYTHON'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+manifest = json.loads(path.read_bytes())
+catalog = json.loads(Path("curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json").read_bytes())
+links = {goal["id"]: goal.get("resourceLinks", []) for goal in catalog["goals"]}
+for row in manifest["records"]:
+    row["declaredLicense"] = links[row["ownerGoalId"]][int(row["resourceId"].split(":")[2])]["license"]
+path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f'"{path}": "sha256:{hashlib.sha256(path.read_bytes()).hexdigest()}",')
+PYTHON
+)"
   sed -i -e "\|^        \"${DRAWINGS}/${MANIFEST}\"|d" \
     -e "/^ENGLISH_MANIFESTS_BY_SUBJECT/,/^}/ s|^    \"mathematik\": {\$|&\n        ${entry}|" scripts/curriculum_image_renderer_provenance.py
 fi

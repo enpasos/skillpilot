@@ -1,0 +1,1036 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "095b8261-2b88-51a8-b3e8-5c0bbf7d7eb2",
+ "label": "what-sustains-long-term-growth",
+ "title": "Was Wachstum auf Dauer trägt",
+ "taskId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+ "contentSha256": "sha256:adde047e4bbe66f59eb651b726b67f2d2f9e345664beab4850d99e175b73fac1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+     "completed": true,
+     "turn": 62,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+     "completed": true,
+     "turn": 69,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 11,
+   "stoppedAtGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4c43321e272dcb313337fe7d7e900c724ede94d2d59175eb029d1d1c3feca4f3",
+    "rubricRevision": "sha256:104667360fec558ee2124b0d2d472607d24bf909e10716246e48077cb96220e1",
+    "fingerprint": "sha256:c09aaa43666d14a0ef4a6f93e2641520fc642a2b00fcb9742dc394220943372d",
+    "passedAt": "2026-12-28T22:12:19.845237Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 1,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4c43321e272dcb313337fe7d7e900c724ede94d2d59175eb029d1d1c3feca4f3",
+    "rubricRevision": "sha256:104667360fec558ee2124b0d2d472607d24bf909e10716246e48077cb96220e1",
+    "fingerprint": "sha256:c09aaa43666d14a0ef4a6f93e2641520fc642a2b00fcb9742dc394220943372d",
+    "passedAt": "2026-12-28T22:12:19.845237Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "toTitle": "Gezielte Branchenförderung beurteilen",
+   "to": {
+    "block": "targeted-support-for-industries",
+    "unitId": "6e08549a-6e40-55c1-90be-cc7036160dcc"
+   },
+   "turn": 72,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:09:47.283Z",
+   "endedAt": "2026-12-28T22:10:45.331Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:10:45.934Z",
+   "endedAt": "2026-12-28T22:12:37.114Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702": "Quellen des Wirtschaftswachstums erklären",
+  "b111cffd-3cde-598e-883d-e40bd80c6ed6": "Ziele und Mittel der Angebotspolitik erklären",
+  "bbd26fa0-3623-53e4-a054-2e2e6cd39b44": "Velmar: drei Jahrzehnte und ein Plan",
+  "a0b7eb01-1755-54ae-947d-c6ba21209d3a": "Gezielte Branchenförderung beurteilen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "764e9eca-3392-5eb1-8df6-603356a47fd9": "Wachstums- und Beschäftigungswirkungen mit Modellen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6142,
+  "learnerUsd": 0.1161,
+  "totalUsd": 0.7303
+ },
+ "startedAt": "2026-12-28T22:09:47.283Z",
+ "finishedAt": "2026-12-28T22:12:37.114Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen des Wirtschaftswachstums erklären\n\nNach den Schulden geht es jetzt darum, **was Wachstum auf Dauer trägt**.\n\n**Ein Rätsel zum Einstieg:** Ein Modellland wuchs ein Jahrzehnt lang real um 3 % pro Jahr, im nächsten nur noch um 1,5 %. Eine Zeitung vermutet: „Es fehlt an Maschinen.“\n\n**Was könnte außer fehlenden Maschinen dahinterstecken, und woran würdest du erkennen, ob die Zeitung recht hat?**\n\nEine erste Idee reicht, auch eine unsichere. Wenn dir das Thema neu ist, erkläre ich es dir gern wieder mit einem durchgerechneten Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quellen des Wirtschaftswachstums erklären\n\nEs geht darum, was Wachstum auf Dauer trägt. Dazu ein Fall:\n\n> Ein Modellland wuchs im ersten Jahrzehnt real um 3 % pro Jahr. Im zweiten waren es nur noch 1,5 %. Eine Zeitung vermutet: „Es fehlt an Maschinen.“\n\n**Was meinst du:** Woran könnte es außer fehlenden Maschinen noch liegen, dass das Wachstum nachlässt? Und welche Information bräuchtest du, um die Vermutung der Zeitung zu prüfen?\n\nEine erste Idee reicht. Wenn das Thema neu für dich ist, erkläre ich dir zuerst an Zahlen, woher Wachstum kommt. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Es könnte auch daran liegen, dass weniger Menschen arbeiten, etwa weil die Bevölkerung altert, oder dass Bildung und technischer Fortschritt langsamer vorankommen. Um die Vermutung zu prüfen, bräuchte ich Daten für beide Jahrzehnte, wie stark sich der Maschinenbestand (also die Investitionen), die Arbeitsstunden und die Produktion je Arbeitsstunde verändert haben.",
+   "coach": [
+    "Gute Ideen. Weniger Arbeitsstunden durch eine alternde Bevölkerung und langsamerer Fortschritt sind echte Alternativen zur Maschinen-These. Auch deine Daten passen. Genau genommen zählt aber der Maschinen- und Gebäudebestand: Investitionen, die nur Verschlissenes ersetzen, vergrößern ihn nicht.\n\n**Was noch fehlt, ist eine Rechenregel**, mit der sich die Quellen vergleichen lassen. In unserem Modell gilt:\n\n- **Beitrag der Arbeit** = 0,7 · Wachstum der Arbeitsstunden\n- **Beitrag des Kapitals** = 0,3 · Wachstum des Kapitals\n- **Technischer Fortschritt** = BIP-Wachstum minus diese beiden Beiträge (der „Rest“)\n\nBeispiel: Wächst das Kapital um 2 %, bringt das 0,3 · 2 = 0,6 Prozentpunkte Wachstum.\n\n**Jetzt du.** Zwei erfundene Modellländer wachsen gleich schnell. Die Wachstumsraten gelten für jedes Jahr eines Jahrzehnts.\n\n| | Alven | Borun |\n|---|---|---|\n| Wachstum des realen BIP | 2,9 % | 2,9 % |\n| Wachstum der Arbeitsstunden | 2 % | 0 % |\n| Wachstum des Kapitals | 4 % | 3 % |\n\nIn beiden Ländern hat Arbeit das Gewicht 0,7 und Kapital das Gewicht 0,3.\n\nIn Alven wurden 100 Betriebe gefragt, was ihre Produktion am stärksten bremst. 10 nannten fehlende Maschinen, 15 fehlendes Personal und 75 veraltete Verfahren.\n\n**a)** Berechne für beide Länder die Beiträge von Arbeit, Kapital und technischem Fortschritt. Nenne für jedes Land die Quelle mit dem größten Beitrag.\n\n**b)** Jetzt rückwärts: Im nächsten Jahrzehnt wächst Borun nur um 1,5 % pro Jahr. Das Kapital wächst weiter um 3 %, und der technische Fortschritt trägt weiter 2 Prozentpunkte bei. Bestimme, wie sich die Arbeitsstunden pro Jahr verändern.\n\n**c)** Jemand vermutet: „In Alven ist Kapital der Engpass.“ Prüfe das mit dem Vergleich der beiden Länder und mit der Umfrage.\n\n**d)** Jemand sagt: „Beide Länder wachsen gleich schnell. Also ist die Produktion je Arbeitsstunde in beiden Ländern um denselben Prozentsatz gestiegen.“ Finde den Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Beitrag = Gewicht · Wachstum, der Fortschritt ist der Rest.\n\n| | Alven | Borun |\n|---|---|---|\n| Arbeit | 0,7 · 2 = 1,4 | 0,7 · 0 = 0 |\n| Kapital | 0,3 · 4 = 1,2 | 0,3 · 3 = 0,9 |\n| Fortschritt | 2,9 − 1,4 − 1,2 = 0,3 | 2,9 − 0 − 0,9 = 2,0 |\n\n(alles in Prozentpunkten)\n\nIn Alven ist die Arbeit die größte Quelle, in Borun der technische Fortschritt.\n\n**b)** 1,5 = 0,7 · x + 0,3 · 3 + 2\n1,5 = 0,7x + 2,9\nx = −1,4 / 0,7 = −2\n\nDie Arbeitsstunden sinken um 2 % pro Jahr. Probe: −1,4 + 0,9 + 2 = 1,5.\n\n**c)** Die Vermutung wird nicht gestützt. Alvens Kapital wächst schneller als das von Borun (4 % statt 3 %), trotzdem wächst Alven nicht schneller. Der Unterschied liegt eher beim Fortschritt (0,3 gegenüber 2,0). Dazu passt die Umfrage: Nur 10 von 100 Betrieben nennen fehlende Maschinen, aber 75 veraltete Verfahren. Ein Beweis ist das aber nicht, denn die Umfrage gibt nur die Einschätzung der Betriebe wieder, und zwei Länder können sich auch sonst unterscheiden.\n\n**d)** Der Fehler ist, dass nur auf das BIP geschaut wird und nicht darauf, mit wie vielen Stunden es erzeugt wird. Die Produktion je Stunde wächst ungefähr mit BIP-Wachstum minus Stundenwachstum:\n\n- Alven: 2,9 − 2 = etwa 0,9 %\n- Borun: 2,9 − 0 = 2,9 %\n\nGenau gerechnet für Alven: 1,029 / 1,02 ≈ 1,0088, also 0,88 %. Die Produktivität steigt in Borun also viel stärker.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Richtig gelöst, alle vier Teile. **„Quellen des Wirtschaftswachstums erklären“ ist damit gemeistert und gespeichert.**\n\n- **a) und b):** Du hast die Beiträge korrekt berechnet und sauber auf −2 % Arbeitsstunden zurückgerechnet, mit Probe.\n- **c):** Du hast die Vermutung mit dem Ländervergleich und der Umfrage geprüft und auch die Grenzen beider Belege benannt.\n- **d):** Du unterscheidest klar zwischen dem Wachstum der gesamten Produktion und dem je Arbeitsstunde. Deine genaue Rechnung mit 0,88 % stimmt.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Ziele und Mittel der Angebotspolitik erklären“ dran.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen zum Wachstum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b111cffd-3cde-598e-883d-e40bd80c6ed6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist in der Kartenansicht bereit. Deck die Antwort erst auf, wenn du selbst eine überlegt hast, und bewerte dich dann ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Ziele und Mittel der Angebotspolitik erklären“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ziele und Mittel der Angebotspolitik erklären\n\nDu weißt jetzt, woher Wachstum kommt. Nun geht es darum, was die Politik daran ändern kann. Dazu ein Fall:\n\n> Frau Okoro stellt im Modellland Fenster her. Eine neue Maschine würde jedes Jahr 10 000 Euro zusätzlichen Gewinn bringen. Davon nimmt der Staat 30 % Steuer. Nach Steuern verlangt sie mindestens 7 500 Euro im Jahr, sonst ist ihr das Risiko zu groß. Deshalb kauft sie nicht.\n\n**Was meinst du:** Was könnte die Politik tun, damit sie doch investiert? Und warum könnte es trotzdem nicht klappen?\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung zur Angebotspolitik möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b111cffd-3cde-598e-883d-e40bd80c6ed6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Gute Arbeit heute!\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ziele und Mittel der Angebotspolitik erklären\n\nDu hast schon die Quellen des Wirtschaftswachstums erklärt. Jetzt geht es darum, wie Politik daran ansetzen kann. Dazu ein Fall:\n\n> Frau Okoro stellt im Modellland Fenster her. Eine neue Maschine würde ihr jedes Jahr **10 000 Euro** zusätzlichen Gewinn bringen. Davon nimmt der Staat **30 % Steuer**. Sie investiert aber nur, wenn ihr nach Steuern mindestens **7 500 Euro** im Jahr bleiben. Deshalb kauft sie die Maschine nicht.\n\n**Was könnte die Politik ändern, damit sie doch investiert? Und wie könnte daraus mehr Wachstum für die ganze Wirtschaft werden?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Politik könnte die Steuer senken, zum Beispiel auf 25 %, dann blieben ihr von den 10 000 Euro genau 7 500 Euro und sie würde die Maschine kaufen. Wenn viele Firmen so mehr investieren, können sie mehr produzieren und vielleicht Leute einstellen, also wächst die Wirtschaft.",
+   "coach": [
+    "**Richtig:** Bei 25 % Steuer bleiben Frau Okoro genau 7 500 Euro, und damit ist ihre Mindestgrenze erreicht. Auch deine Kette passt im Kern: weniger Steuern → mehr Investitionen → mehr Produktion und vielleicht neue Stellen.\n\nEine Politik, die so bei den Bedingungen der Betriebe ansetzt, heißt **Angebotspolitik**. Prüfe das jetzt an einem neuen Fall, diesmal geht es um Arbeit statt um eine Maschine:\n\n### Eine neue Stelle in der Fahrradwerkstatt\n\nIn einem Modellland zahlen Betriebe zu jedem Lohn eine Abgabe an die Krankenversicherung. Bisher sind es 25 % des Lohns. Die Regierung senkt die Abgabe auf 20 %.\n\nDie erfundene Fahrradwerkstatt Radhof überlegt, eine weitere Person einzustellen. Der Lohn beträgt 20 Euro je Stunde. Eine zusätzliche Arbeitsstunde bringt der Werkstatt 24,50 Euro ein. Das Material ist dabei schon abgezogen.\n\n**a)** Berechne, was eine Arbeitsstunde die Werkstatt vor und nach der Senkung kostet. Erkläre, warum sich die neue Stelle erst danach lohnt.\n\n**b)** Erkläre in einer Wirkungskette, wie die Senkung das reale BIP erhöhen soll. Nenne die Quelle des Wachstums, an der sie ansetzt. Wächst das reale BIP dann in jedem weiteren Jahr schneller? Begründe.\n\n**c)** Jemand sagt: „Die Regierung will nur, dass die Leute mehr Geld ausgeben. Das ist die Idee der Angebotspolitik.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr später hat im Modellland kaum ein Betrieb jemanden eingestellt, obwohl die Abgabe gesunken ist. Erschließe zwei mögliche Ursachen, eine bei den Kunden und eine bei den Arbeitskräften. Nenne dann einen Einwand, der auch bleibt, wenn viele Betriebe neue Leute einstellen.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorher kostet die Stunde 20 € + 25 % Abgabe (5 €) = **25 €**. Sie bringt nur 24,50 € ein, also 0,50 € Verlust pro Stunde.\nNachher kostet sie 20 € + 20 % (4 €) = **24 €**. Jetzt bleiben 0,50 € Gewinn pro Stunde, deshalb lohnt sich die Stelle erst dann.\n\n**b)** Abgabe sinkt → Arbeit wird für Betriebe billiger → mehr Stellen lohnen sich → es werden mehr Arbeitsstunden geleistet → es wird mehr produziert → das reale BIP steigt.\nDie Quelle ist der Faktor **Arbeit**. Ich glaube nicht, dass das BIP dann jedes Jahr schneller wächst. Wenn die zusätzlichen Leute einmal eingestellt sind, liegt die Produktion auf einem höheren Niveau, aber es kommt nicht jedes Jahr wieder so ein Schub dazu. Dafür müsste die Abgabe immer weiter sinken oder sich zum Beispiel die Produktivität schneller verbessern.\n\n**c)** Der Denkfehler ist, dass mehr Geld ausgeben die Nachfrageseite ist. Die Angebotspolitik will bei den Betrieben die Kosten und Bedingungen verbessern, damit es sich mehr lohnt zu produzieren, zu investieren und einzustellen. Dass neu Eingestellte dann auch mehr ausgeben, kann passieren, ist aber nicht der Ansatzpunkt.\n\n**d)** \n- Kunden: Sie kaufen nicht mehr, z. B. weil sie unsicher sind und sparen. Dann kann Radhof die zusätzliche Stunde nicht für 24,50 € verkaufen, und die Stelle lohnt sich trotz der Senkung nicht.\n- Arbeitskräfte: Es gibt keine passenden Bewerber, z. B. niemanden, der Fahrräder reparieren kann.\n\nEinwand, der auch bei vielen Einstellungen bleibt: Die Krankenversicherung bekommt pro Lohn weniger Geld. Auch wenn neue Stellen etwas zurückbringen, kann eine Lücke bleiben. Dann müssen Leistungen gekürzt werden oder andere zahlen, z. B. die Steuerzahler, und das kann man ungerecht finden.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Besonders stark ist b): Du unterscheidest zwischen einem höheren BIP-Niveau und dauerhaft schnellerem Wachstum. Auch in c) triffst du den Kern, nämlich Angebots- gegenüber Nachfrageseite. Und dein Einwand in d) bleibt wirklich bestehen, selbst wenn die Maßnahme Stellen schafft.\n\nZwei Dinge fehlen noch: die **Ziele** und die **Annahmen** hinter der Angebotspolitik.\n\n> Im Modellland kaufen die Kunden plötzlich deutlich weniger. Viele Betriebe drosseln die Produktion und bauen Stellen ab. Eine Beraterin der Regierung sagt trotzdem: „Wir brauchen kein Programm für mehr Nachfrage. Das pendelt sich ein. Wir sollten die Bedingungen für die Betriebe verbessern.“\n\n1. Welche Ziele verfolgt sie mit dieser Politik?\n2. Was muss sie über **Preise und Löhne** annehmen, damit sich die Lage von selbst wieder einpendeln kann? Beschreibe, wie das ablaufen soll.\n3. Wann würde diese Annahme nicht gut passen?\n\nFalls dir Punkt 2 neu ist, sag es einfach, dann erkläre ich ihn dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Ziele:** Sie will, dass es sich für Betriebe wieder mehr lohnt zu produzieren, zu investieren und einzustellen. So soll es mehr Beschäftigung und auf längere Sicht mehr Wachstum geben, weil die Wirtschaft dann mehr herstellen kann. Vermutlich geht es auch darum, im Vergleich mit dem Ausland wettbewerbsfähig zu bleiben.\n\n2. **Annahme:** Preise und Löhne müssen flexibel sein, also auch sinken können. Das stelle ich mir so vor:\nNachfrage sinkt → Betriebe verkaufen weniger und senken die Preise → gleichzeitig suchen mehr Leute Arbeit, deshalb sinken die Löhne → Arbeit wird billiger und Einstellen lohnt sich wieder → bei niedrigeren Preisen wird auch wieder mehr gekauft → Produktion und Beschäftigung erholen sich.\n\n3. **Passt nicht gut,** wenn Löhne und Preise starr sind, z. B. weil Löhne durch Tarifverträge für eine längere Zeit festgelegt sind. Dann dauert die Anpassung lange und die Leute bleiben arbeitslos. Und selbst wenn die Löhne sinken, haben die Beschäftigten weniger Geld und kaufen vielleicht noch weniger. Wenn alle mit weiter fallenden Preisen rechnen, verschieben sie außerdem ihre Käufe, und es wird eher schlimmer.",
+   "coach": [
+    "**Damit ist „Ziele und Mittel der Angebotspolitik erklären“ aus meiner Sicht geschafft und gespeichert.** 🎉\n\n- **Ziele:** Wachstum und Beschäftigung hast du klar genannt, Wettbewerbsfähigkeit ist eine sinnvolle Ergänzung.\n- **Annahme:** Deine Kette über flexible Preise und Löhne stimmt, ebenso der Einwand mit den Tarifverträgen.\n- **Einwände:** Sinkende Löhne können die Nachfrage schwächen, und erwartete Preissenkungen können Käufe verschieben. Beides geht über den einfachen Hinweis auf starre Löhne hinaus. Das Modell hält dagegen, dass bei sinkenden Preisen die Kaufkraft reichen soll. Genau darüber wird gestritten.\n\nAls Nächstes steht die Prüfungsaufgabe **„Velmar: drei Jahrzehnte und ein Plan“** an, die diese Einheit abschließt. Dort arbeitest du allein und gibst einmal alles zusammen ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Angebotspolitik klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b111cffd-3cde-598e-883d-e40bd80c6ed6",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bbd26fa0-3623-53e4-a054-2e2e6cd39b44"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Velmar: drei Jahrzehnte und ein Plan\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Hinweise oder Zwischenkontrollen gibt es vorher nicht.\n\n---\n\nVelmar ist ein erfundenes Modellland. Alle Angaben sind Modelldaten.\n\n### Material: Wachstum\n\nDie Werte sind Durchschnitte pro Jahr. Zwei Fragezeichen stehen für den Beitrag des technischen Fortschritts, eines für das Wachstum des BIP.\n\n| | Jahrzehnt 1 | Jahrzehnt 2 | Jahrzehnt 3 |\n|---|---|---|---|\n| Wachstum des realen BIP | 3,8 % | ? | 1,5 % |\n| Wachstum der Arbeitsstunden | 1 % | 0 % | 0 % |\n| Wachstum des Kapitals | 6 % | 6 % | 1 % |\n| Beitrag des technischen Fortschritts in Prozentpunkten | ? | 1,2 | ? |\n\nIn Velmar gilt für alle drei Jahrzehnte dieselbe Modellregel. Der Beitrag eines Faktors in Prozentpunkten ist seine Wachstumsrate in Prozent mal seinem Gewicht. Die Arbeitsstunden haben das Gewicht 0,7, das Kapital das Gewicht 0,3.\n\nAm Ende des dritten Jahrzehnts melden die Betriebe zwei Hinweise:\n- Die Maschinen laufen in 96 % der Zeit, in der sie laufen könnten.\n- Auf jede freie Stelle kommen 5 passende Bewerbungen.\n\n### Material: Zwei Prognosen\n\nZwei Institute berechnen, was geschieht, wenn die Kunden in Velmar plötzlich viel weniger kaufen. In beiden Rechnungen greift der Staat nicht ein. Auch die verfügbaren Arbeitskräfte, das vorhandene Kapital und die Technik bleiben gleich. Die Institute verwenden je eine der folgenden Annahmen:\n- Preise und Löhne bleiben in den nächsten drei Jahren weitgehend unverändert.\n- Preise und Löhne können sich innerhalb von drei Jahren weitgehend anpassen.\n\n| Reales BIP, verglichen mit der Zeit vor der Krise | nach 1 Jahr | nach 3 Jahren |\n|---|---|---|\n| Institut Nord | 3 % niedriger | gleich hoch |\n| Institut Süd | 3 % niedriger | 3 % niedriger |\n\n### Material: Der Plan\n\nBisher dauert es 4 Jahre, bis eine neue Produktionshalle genehmigt ist. Künftig soll es nur noch 1 Jahr dauern. Anwohner haben dann 2 statt 10 Wochen Zeit, um Bedenken zu äußern. Die Behörde soll Lärm und Grundwasser mit gleich viel Personal in kürzerer Zeit prüfen. Von 100 genehmigten Hallen wurden bisher im Durchschnitt 90 gebaut. Bei den übrigen 10 rechneten die Betriebe am Ende nicht mehr mit genug Aufträgen.\n\n---\n\n## Aufgaben\n\n**A.** Berechne für jedes Jahrzehnt die Beiträge von Arbeit, Kapital und technischem Fortschritt und für Jahrzehnt 2 das Wachstum des realen BIP. Ein Bericht sagt: „Kapital leistet in Jahrzehnt 2 den größten Beitrag. Also ist es dafür verantwortlich, dass das Wachstum von Jahrzehnt 1 zu Jahrzehnt 2 sank.“ Prüfe diesen Schluss, indem du die Beiträge beider Jahrzehnte vergleichst. Gib an, welche Quelle den größten Teil dieses Rückgangs erklärt und welche den Rückgang von Jahrzehnt 2 zu Jahrzehnt 3.\n\n**B.** Eine Zeitung schreibt: „Die Arbeitsstunden wachsen im dritten Jahrzehnt überhaupt nicht. Also sind fehlende Arbeitskräfte der Engpass.“ Vergleiche die Beiträge von Arbeit und Kapital in Jahrzehnt 2 und Jahrzehnt 3. Prüfe die Vermutung dann mit beiden Hinweisen der Betriebe. Begründe, welchen Engpass sie nahelegen oder warum die Frage offenbleibt. Nenne außerdem eine Meldung der Betriebe, die besser zur Vermutung der Zeitung passen würde.\n\n**C.** Schließe von den Prognosen auf die Annahmen: Ordne jedem Institut die passende Annahme über Preise und Löhne zu. Erkläre in einer Wirkungskette, wie Nord damit zu seinem Ergebnis nach 3 Jahren kommt. Folgere daraus, wo Politik nach der Sicht von Nord ansetzen muss, wenn Velmar auf Dauer mehr herstellen soll, und begründe das.\n\n**D.** Ein Wirtschaftsverband sagt: „Mit schnelleren Genehmigungen wächst das reale BIP automatisch auf Dauer jedes Jahr schneller. Einen ernsthaften Einwand gibt es nicht.“ Erkläre in mindestens drei begründeten Schritten, wie schnellere Genehmigungen das reale BIP erhöhen können. Prüfe, ob ein höheres reales BIP durch den Plan auch eine dauerhaft höhere jährliche Wachstumsrate bedeutet. Stelle einen Einwand mit einer Angabe zum Plan dar und beurteile die Aussage des Verbands. Nenne außerdem ein anderes Mittel der Angebotspolitik, das an einer anderen Quelle des Wachstums ansetzt, und nenne diese Quelle.\n\n---\n\nSchick mir deine Lösung, wenn du mit A bis D fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beiträge (Wachstumsrate × Gewicht)**\n\n| | Jahrzehnt 1 | Jahrzehnt 2 | Jahrzehnt 3 |\n|---|---|---|---|\n| Arbeit | 1 % × 0,7 = 0,7 | 0 × 0,7 = 0 | 0 × 0,7 = 0 |\n| Kapital | 6 % × 0,3 = 1,8 | 6 % × 0,3 = 1,8 | 1 % × 0,3 = 0,3 |\n| Technischer Fortschritt | 3,8 − 0,7 − 1,8 = **1,3** | 1,2 | 1,5 − 0 − 0,3 = **1,2** |\n| BIP-Wachstum | 3,8 % | 0 + 1,8 + 1,2 = **3,0 %** | 1,5 % |\n\nDer Schluss im Bericht ist falsch. Kapital hat in Jahrzehnt 2 zwar den größten Beitrag, aber er ist mit 1,8 Punkten genauso groß wie in Jahrzehnt 1. Er kann also den Rückgang um 0,8 Punkte nicht erklären. Den größten Teil erklärt die **Arbeit** (−0,7), den Rest der technische Fortschritt (−0,1).\nDen Rückgang von Jahrzehnt 2 zu 3 (−1,5 Punkte) erklärt ganz das **Kapital** (1,8 → 0,3).\n\n**B.** Der Beitrag der Arbeit ist in Jahrzehnt 2 und 3 gleich (0), der des Kapitals sinkt von 1,8 auf 0,3. Dass die Arbeitsstunden nicht wachsen, kann also nicht erklären, warum das Wachstum im dritten Jahrzehnt gesunken ist.\nDie Maschinen laufen zu 96 % der möglichen Zeit, sind also fast ausgelastet. Auf jede Stelle kommen 5 passende Bewerbungen, Arbeitskräfte gibt es also. Beides spricht dafür, dass eher das **Kapital** (Maschinen, Anlagen) der Engpass ist und nicht die Arbeit. Es sind aber nur zwei Hinweise vom Ende des Jahrzehnts, ein sicherer Beweis ist das nicht.\nZur Zeitung würde besser passen: „Viele Maschinen stehen still, weil wir für freie Stellen kaum passende Bewerbungen bekommen.“\n\n**C.** **Nord** nimmt an, dass sich Preise und Löhne anpassen können. **Süd** nimmt an, dass sie weitgehend unverändert bleiben.\nWirkungskette bei Nord: Kunden kaufen weniger → Betriebe verkaufen weniger, produzieren weniger (BIP −3 %) und brauchen weniger Leute → Preise und Löhne sinken → Güter werden billiger, die Kaufkraft des vorhandenen Geldes steigt und die Kosten der Betriebe sinken → es wird wieder mehr gekauft und eingestellt → nach 3 Jahren ist das BIP wieder so hoch wie vorher.\nFolgerung: Nach Nord kommt die Wirtschaft von selbst wieder auf das Niveau, das mit den vorhandenen Arbeitskräften, dem Kapital und der Technik möglich ist. Mehr Nachfrage ändert an diesen drei Dingen in der Rechnung nichts. Wenn Velmar auf Dauer mehr herstellen soll, muss die Politik deshalb auf der **Angebotsseite** ansetzen, also bei Arbeit, Kapital und technischem Fortschritt. Das gilt aber nur unter der Annahme von Nord. Bei Süd bleibt das BIP auch nach 3 Jahren niedriger.\n\n**D.** Wirkungskette: Genehmigung dauert 1 statt 4 Jahre → Betriebe können früher mit der Halle Geld verdienen und das Risiko, dass sich die Auftragslage bis dahin ändert, ist kleiner → mehr Investitionen lohnen sich → mehr Hallen und Maschinen, also mehr Kapital → es kann mehr produziert werden → das reale BIP steigt, wenn es auch Arbeitskräfte und Kunden dafür gibt.\n\nWachstumsrate: Ein höheres BIP heißt nicht automatisch, dass es jedes Jahr schneller wächst. Wenn Hallen einmalig früher oder zusätzlich gebaut werden, steigt das Niveau, und die Rate ist nur in der Übergangszeit höher. Dauerhaft höher wäre sie nur, wenn z. B. das Kapital auf Dauer schneller wächst oder der technische Fortschritt zunimmt. Das folgt aus dem Plan allein nicht.\n\nEinwand: Anwohner haben nur noch 2 statt 10 Wochen für Bedenken, und die Behörde muss Lärm und Grundwasser mit gleich viel Personal schneller prüfen. Dabei können Probleme übersehen werden, die später Gesundheit oder Trinkwasser schaden.\n\nUrteil: Die Aussage des Verbands ist so nicht haltbar. Der Plan kann das BIP erhöhen, aber nicht „automatisch“ und nicht sicher mit dauerhaft höherer Rate. Die 10 von 100 Hallen, die wegen fehlender Aufträge nicht gebaut wurden, zeigen, dass eine Genehmigung allein noch keine Investition ist. Und es gibt sehr wohl einen ernsthaften Einwand.\n\nAnderes Mittel: Forschung in Betrieben steuerlich fördern. Das setzt an der Quelle **technischer Fortschritt** an.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n**Damit ist „Velmar: drei Jahrzehnte und ein Plan“ nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Beiträge | 3 / 3 | Alle Werte stimmen, auch die 3,0 % in Jahrzehnt 2. Du zeigst, dass ein gleich gebliebener Beitrag keinen Rückgang erklären kann, und ordnest beide Rückgänge richtig zu (Arbeit, dann Kapital). |\n| **B** Engpass | 3 / 3 | Du nutzt den Vergleich und beide Hinweise, urteilst vorsichtig und nennst eine passende Gegenmeldung. |\n| **C** Prognosen | 3 / 3 | Beide Institute sind richtig zugeordnet, die Kette über Preise, Kaufkraft und Kosten trägt, und die Folgerung zur Angebotsseite ist begründet. |\n| **D** Plan | 3 / 3 | Vollständige Wirkungskette, Niveau und Wachstumsrate sauber getrennt, Einwand mit Angabe zum Plan, klares Urteil und ein anderes Mittel mit seiner Quelle. |\n\n**Im Vergleich mit der Musterlösung** liegst du inhaltlich gleichauf. Zwei Dinge könntest du noch schärfen:\n- **C:** Sag ausdrücklich, *warum* die Löhne sinken: Die Betriebe suchen zunächst weniger Arbeitskräfte.\n- **D:** Ein Zahlenbeispiel macht den Unterschied zwischen Niveau und Rate sehr anschaulich. Steigt das BIP von 100 auf 105 und bleibt dort, wächst es einmal um 5 % und danach um 0 %.\n\nAls Nächstes würde **„Gezielte Branchenförderung beurteilen“** folgen.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbd26fa0-3623-53e4-a054-2e2e6cd39b44",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gezielte Branchenförderung beurteilen\n\nBisher ging es um Angebotspolitik, etwa um Maßnahmen, die für alle Betriebe gelten. Jetzt ist die Frage: **Wann soll der Staat nur einer bestimmten Branche helfen?**\n\n> Modellland kauft fast alle Wirkstoffe für Antibiotika in einem einzigen anderen Land. Fällt die Lieferung aus, fehlen Medikamente. Die Regierung kann einmal **60 Millionen Euro** ausgeben. Zwei Pläne liegen vor (alle Zahlen erfunden):\n>\n> - **Gezielt:** Der Wirkstoffhersteller Morva bekommt 60 Millionen Euro für ein Werk, das 200 Millionen Euro kostet. Morva sagt, ohne Hilfe entstehe es nicht.\n> - **Für alle:** Jeder Betrieb bekommt 10 % des Preises neuer Maschinen erstattet.\n\n**Welchen Plan würdest du spontan wählen, und was spricht gegen ihn?** Denk dabei ans Ziel, an die Kosten und an den Wettbewerb.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, gehe ich den Fall mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "764e9eca-3392-5eb1-8df6-603356a47fd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0b7eb01-1755-54ae-947d-c6ba21209d3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  }
+ ]
+}

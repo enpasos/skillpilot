@@ -245,6 +245,7 @@ public class LearnerControllerIntegrationTest {
     private static final String CANONICAL_MUSIC_WHY_ID = "13716bad-4406-581e-8947-a685fb4f02a4";
     private static final String CANONICAL_MUSIC_NOTATION_ID = "a51650e4-40a6-572f-821e-839e8cff83c1";
     private static final String CANONICAL_MUSIC_RHYTHM_ID = "18479156-9314-5047-94fb-f112b846ccf1";
+    private static final String CANONICAL_ECONOMICS_WHY_ID = "6bf2d1cc-e745-50dd-a617-71c06a6c6945";
     private static final String CANONICAL_ECONOMICS_E1_CLUSTER_ID = "464e91ba-1aa4-56d1-bc00-818b5673a163";
     private static final String CANONICAL_ECONOMICS_E2_CLUSTER_ID = "f14dcf9f-66c5-5907-9e06-08f59a9a0e13";
     private static final String CANONICAL_ECONOMICS_ANALYZE_WORK_ID = "8768186a-a52c-50b3-a1d7-a56084aa31e0";
@@ -555,6 +556,11 @@ public class LearnerControllerIntegrationTest {
             for (String prerequisite : topology.directPrerequisites(pending.removeFirst())) {
                 if (!notOffered.contains(prerequisite) && expected.add(prerequisite)) pending.addLast(prerequisite);
             }
+        }
+        // The shared Economics blocks start with the opening of the selected course. The raw graph above
+        // still reaches the opening of their catalog, which is not an extra obligation here.
+        if (seeds.contains(CANONICAL_POLITICS_ECONOMICS_WHY_ID) && !seeds.contains(CANONICAL_ECONOMICS_WHY_ID)) {
+            expected.remove(CANONICAL_ECONOMICS_WHY_ID);
         }
         Set<String> derived = new LinkedHashSet<>(expected);
         derived.removeAll(seeds);
@@ -2221,12 +2227,13 @@ public class LearnerControllerIntegrationTest {
         attachReviewedPreparations(scopes, "/q2-q3-reviewed-preparations.json", 9, 4, 18);
         attachReviewedPreparations(scopes, "/grades-5-10-mathematics-reviewed-preparations.json", 7, 22, 35);
         attachReviewedPreparations(scopes, "/grades-5-10-physics-reviewed-preparations.json", 32, 20, 350);
-        // Lower-stage Chemistry and Biology: the file lists the targets that each Land's view and the catalog give there,
-        // derived without the backend. It replaces the earlier rows of the two subjects as a whole.
+        // For each subject below the file lists the lower-stage targets that each Land's view and the catalog
+        // give there, derived without the backend. It replaces the earlier rows of these subjects as a whole.
         try (var stream = getClass().getResourceAsStream("/science-seki-reviewed-seeds.json")) {
             assertThat(stream).isNotNull();
             JsonNode subjects = objectMapper.readTree(stream);
-            for (String subject : List.of(CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID)) {
+            for (String subject : List.of(CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID,
+                    CANONICAL_ECONOMICS_ID, CANONICAL_POLITICS_ECONOMICS_ID)) {
                 assertThat(subjects.path(subject).size()).as(subject).isEqualTo(16);
                 for (var land : subjects.path(subject).properties()) {
                     for (String duration : List.of("G8", "G9")) {
@@ -3003,40 +3010,22 @@ public class LearnerControllerIntegrationTest {
                 { "Latein", CANONICAL_LATIN_ID, "DE-SN", "28", "28" },
                 { "Latein", CANONICAL_LATIN_ID, "DE-ST", "28", "28" },
                 { "Latein", CANONICAL_LATIN_ID, "DE-TH", "28", "28" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-BB", "19", "19" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-BE", "19", "19" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-HB", "14", "14" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-HE", "30", "30" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-HH", "21", "21" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-MV", "17", "17" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-NW", "27", "27" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-RP", "18", "18" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-SH", "34", "34" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-SL", "18", "18" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-SN", "19", "19" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-ST", "19", "19" },
-                { "Politik und Wirtschaft", CANONICAL_POLITICS_ECONOMICS_ID, "DE-TH", "18", "18" },
-                // Reviewed source/stage boundaries retain two lower-stage Berlin
-                // project goals and limit new targets to source-supported Sek I.
-                // Native G8/G9 target/support ID sets are archived in the
-                // 2026-10-10 qualified sixteen-country projection dossier.
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-BB", "79", "79" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-BE", "59", "59" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-BY", "136", "136" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-HB", "41", "41" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-HH", "38", "38" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-MV", "26", "26" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-NI", "47", "47" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-NW", "47", "47" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-RP", "40", "40" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-SH", "46", "46" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-SL", "40", "40" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-SN", "37", "37" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-ST", "37", "37" },
-                { "Wirtschaftswissenschaften", CANONICAL_ECONOMICS_ID, "DE-TH", "78", "78" }
         };
+        List<String[]> rows = new ArrayList<>(List.of(scopes));
+        // For these two courses the fixture names every target of each Land, including shared blocks.
+        var reviewedSubjects = Map.of(CANONICAL_ECONOMICS_ID, "Wirtschaftswissenschaften",
+                CANONICAL_POLITICS_ECONOMICS_ID, "Politik und Wirtschaft");
+        JsonNode reviewedFixtures = reviewedSeedFixtureScopes();
+        for (var fixture : reviewedFixtures.properties()) {
+            String[] key = fixture.getKey().split("\\|");
+            if (!reviewedSubjects.containsKey(key[0]) || !"SekI".equals(key[2]) || !"G8".equals(key[3])) continue;
+            String count = String.valueOf(fixture.getValue().path("currentSeedAtomicGoalIds").size());
+            rows.add(new String[] { reviewedSubjects.get(key[0]), key[0], key[1], count, count });
+        }
+        assertThat(rows).hasSize(scopes.length + 16 * reviewedSubjects.size());
+        SoftAssertions softly = new SoftAssertions();
 
-        for (String[] scope : scopes) {
+        for (String[] scope : rows) {
             String subject = scope[0];
             String subjectLandscapeId = scope[1];
             String jurisdiction = scope[2];
@@ -3071,15 +3060,20 @@ public class LearnerControllerIntegrationTest {
 
             assertThat(jsonTextValues(g8State.path("activeFilters"))).contains(jurisdiction, "G8", "GK");
             assertThat(jsonTextValues(g9State.path("activeFilters"))).contains(jurisdiction, "G9", "GK");
-            assertThat(g8Projection.seedAtomicGoalIds()).as(subject + " " + jurisdiction + " G8 reviewed seeds")
+            softly.assertThat(g8Projection.seedAtomicGoalIds()).as(subject + " " + jurisdiction + " G8 reviewed seeds")
                     .hasSize(Integer.parseInt(scope[3]));
-            assertThat(g9Projection.seedAtomicGoalIds()).as(subject + " " + jurisdiction + " G9 reviewed seeds")
+            softly.assertThat(g9Projection.seedAtomicGoalIds()).as(subject + " " + jurisdiction + " G9 reviewed seeds")
                     .hasSize(Integer.parseInt(scope[4]));
-            assertThat(g8Total).as(subject + " " + jurisdiction + " G8 closed learning total")
+            if (reviewedSubjects.containsKey(subjectLandscapeId)) {
+                assertReviewedSeedFixture(softly, reviewedFixtures, subjectLandscapeId, jurisdiction, "SekI", "G8", "GK", g8Projection);
+                assertReviewedSeedFixture(softly, reviewedFixtures, subjectLandscapeId, jurisdiction, "SekI", "G9", "GK", g9Projection);
+            }
+            softly.assertThat(g8Total).as(subject + " " + jurisdiction + " G8 closed learning total")
                     .isEqualTo(g8Projection.expectedLearningGoalIds().size());
-            assertThat(g9Total).as(subject + " " + jurisdiction + " G9 closed learning total")
+            softly.assertThat(g9Total).as(subject + " " + jurisdiction + " G9 closed learning total")
                     .isEqualTo(g9Projection.expectedLearningGoalIds().size());
         }
+        softly.assertAll();
     }
 
     @Test

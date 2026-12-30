@@ -1,0 +1,1009 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "05abda30-d022-59d4-bd8e-7e66aed53769",
+ "label": "the-cost-of-a-choice",
+ "title": "Was eine Entscheidung kostet",
+ "taskId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+ "contentSha256": "sha256:b0b0876e2ec56687e9f54539e53d3d82c2d0c3e8cb08798b988674a4c74958a8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f1cb0bfa974295d98d139315b0ee108bfa9ba477544e533df6d34456e8bfa71a",
+    "rubricRevision": "sha256:3cac4e80e5d2264521cba01e01a7bd9236d23143b3f3ae3d8199c56bc6f2be5a",
+    "fingerprint": "sha256:098495b7c0cbde0bcf93d4ba537a89039559e5291a49a94db860b013795fc995",
+    "passedAt": "2026-12-28T21:20:51.623621Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f1cb0bfa974295d98d139315b0ee108bfa9ba477544e533df6d34456e8bfa71a",
+    "rubricRevision": "sha256:3cac4e80e5d2264521cba01e01a7bd9236d23143b3f3ae3d8199c56bc6f2be5a",
+    "fingerprint": "sha256:098495b7c0cbde0bcf93d4ba537a89039559e5291a49a94db860b013795fc995",
+    "passedAt": "2026-12-28T21:20:51.623621Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+   "toTitle": "Die Bedeutung stabiler Kaufkraft erklären",
+   "to": {
+    "block": "what-makes-something-money",
+    "unitId": "c1e91d5a-159a-59ae-8a32-a6ee5594d8e6"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:18:16.917Z",
+   "endedAt": "2026-12-28T21:19:14.881Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:19:15.465Z",
+   "endedAt": "2026-12-28T21:21:07.176Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb": "Opportunitätskosten bestimmen",
+  "8c3ebc36-22e6-5c9d-a921-e8b3e679261c": "Zeit im Haushalt planen",
+  "cf048f1d-1aa4-5974-a778-c0f0a40c22c9": "Training, Job und ein voller Donnerstag",
+  "40676995-14fc-55a9-89ae-440b2ee3ab33": "Die Bedeutung stabiler Kaufkraft erklären",
+  "1d50c57f-14f2-50f3-8fe7-d102ffcb1099": "Lernkarten - Grundbegriffe des Wirtschaftens",
+  "e2ac2cc2-894a-5e61-8acb-f5d88811739d": "Eine passende Zahlungsart auswählen"
+ },
+ "cost": {
+  "coachUsd": 0.5495,
+  "learnerUsd": 0.1179,
+  "totalUsd": 0.6674
+ },
+ "startedAt": "2026-12-28T21:18:16.917Z",
+ "finishedAt": "2026-12-28T21:21:07.176Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Opportunitätskosten bestimmen\n\nDamit beginnt die Einheit „Was eine Entscheidung kostet“. Manches kostet nämlich mehr als nur den Preis auf dem Schild.\n\n**Ein Beispiel:** Nuri (14) hat am Freitagnachmittag 3 Stunden Zeit. Jede der drei Möglichkeiten füllt den ganzen Nachmittag:\n\n- **Freibad** mit Freunden, Eintritt 4 €\n- **Gartenarbeit** bei einer Bekannten: Er bekommt 18 €, der Bus dorthin kostet 2 €.\n- **Film** zu Hause\n\nNuri spart auf ein Zelt, und das Geld dafür ist ihm wichtiger als die Entspannung beim Film. Er geht trotzdem ins Freibad.\n\n**Was meinst du: Was kostet ihn das Freibad wirklich?** Worauf verzichtet er, und warum gerade darauf?\n\nSag einfach deine erste Idee. Wenn dir der Begriff „Opportunitätskosten“ noch neu ist, erkläre ich ihn dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c3ebc36-22e6-5c9d-a921-e8b3e679261c"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Opportunitätskosten bestimmen\n\nEs geht darum, was eine Entscheidung dich **wirklich** kostet, nicht nur an Geld.\n\nEin Beispiel: Nuri hat am Freitagnachmittag 3 Stunden Zeit. Er kann nur **eines** davon machen:\n\n- **Freibad** mit Freunden, Eintritt 4 €\n- **Gartenarbeit** bei einer Bekannten: Er bekommt 18 € und zahlt 2 € für den Bus. Das Geld braucht er für ein Zelt, auf das er spart.\n- **Film** zu Hause schauen\n\nDas Zelt ist ihm wichtiger als die Entspannung beim Film. Er geht trotzdem ins Freibad.\n\n**Was meinst du: Worauf verzichtet Nuri dadurch, außer auf die 4 € Eintritt? Und warum?**\n\nSchreib einfach deine erste Idee. Wenn dir der Begriff „Opportunitätskosten“ noch neu ist, erkläre ich ihn dir auch gern zuerst. Falls du an diesem Thema schon einmal gearbeitet hast, sag mir kurz, was du dabei schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c3ebc36-22e6-5c9d-a921-e8b3e679261c"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Nuri verzichtet außer auf die 4 € vor allem auf die 16 € Verdienst aus der Gartenarbeit (18 € minus 2 € Bus), also auf Geld für sein Zelt. Die Gartenarbeit ist für ihn die beste Alternative, weil ihm das Zelt wichtiger ist als der Film, und man kann ja nur eines davon machen.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Du hast die beste Alternative bestimmt und den Bus abgezogen. Den Film hast du nicht dazugezählt, weil Nuri ohnehin nur eines von beiden geschafft hätte. Diesen entgangenen Nutzen nennt man **Opportunitätskosten**.\n\nJetzt probier es an einem neuen Fall, bei dem es etwas kniffliger wird:\n\n**Drei Pläne für einen Samstag**\n\nSelma (13) hat am Samstagnachmittag Zeit für genau eine Sache. Sie hat drei Möglichkeiten:\n\n- Sie geht zur Geburtstagsfeier ihres Cousins.\n- Sie verkauft auf dem Flohmarkt alte Spiele, die sie nicht mehr nutzt und nur an diesem Samstag verkaufen kann. Sie rechnet mit 25 € Einnahmen. Der Stand kostet 5 €.\n- Sie geht in die Kletterhalle. Dafür hat sie eine Freikarte, die nur an diesem Samstag gilt.\n\nSelmas Rangfolge: Am liebsten mag sie die Feier, danach den Flohmarkt, zuletzt das Klettern.\n\n**a)** Selma geht zur Feier. Bestimme ihre Opportunitätskosten. Begründe, welche Möglichkeit du dafür nimmst.\n\n**b)** Ihr Bruder sagt: „Geh doch klettern! Du hast eine Freikarte, also kostet es dich gar nichts.“ Finde den Denkfehler.\n\n**c)** Jetzt rückwärts: Selma sagt: „Meine Opportunitätskosten sind die entgangene Feier.“ Erschließe, wofür sie sich entschieden haben kann. Finde alle Möglichkeiten.\n\n**d)** Die Feier wird auf Sonntag verschoben, und da hat Selma Zeit. Am Samstag will sie jetzt auf den Flohmarkt. Bestimme die Opportunitätskosten des Flohmarkts neu. Erkläre, warum sie sich geändert haben, und nenne die Frage, die Selma sich vor der Entscheidung stellen sollte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Selmas Opportunitätskosten sind der **Flohmarkt**, also 25 € − 5 € = 20 € Gewinn (und die Gelegenheit, die alten Spiele loszuwerden). Ich nehme den Flohmarkt, weil er in ihrer Rangfolge direkt nach der Feier kommt und damit die beste Alternative ist, auf die sie verzichtet. Das Klettern zähle ich nicht dazu, weil sie nur eine Sache machen kann.\n\n**b)** Die Freikarte bedeutet nur, dass Klettern **kein Geld** kostet. Selma verzichtet dafür aber auf den Samstagnachmittag und damit auf die beste Alternative, die Feier. Klettern hat also Opportunitätskosten, nämlich die entgangene Feier.\n\n**c)** Sie kann sich für den **Flohmarkt** oder für das **Klettern** entschieden haben. In beiden Fällen ist die Feier die beste nicht gewählte Möglichkeit, weil sie ganz oben in der Rangfolge steht. Die Feier selbst kann sie nicht gewählt haben, denn dann hätte sie nicht auf sie verzichtet.\n\n**d)** Jetzt sind die Opportunitätskosten des Flohmarkts das **Klettern** mit der Freikarte, die nur am Samstag gilt. Sie haben sich geändert, weil die Feier am Samstag nicht mehr zur Wahl steht. Selma verliert sie durch den Flohmarkt nicht, sie kann ja am Sonntag hin. Damit ist das Klettern die beste (und einzige) andere Möglichkeit.\n\nFragen sollte sie sich: „Was ist das Beste, worauf ich verzichte, wenn ich auf den Flohmarkt gehe, und ist mir der Flohmarkt mehr wert als das?“ Nach ihrer Rangfolge ist das so, weil sie den Flohmarkt lieber mag als das Klettern.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n\n- **a)** Du hast die beste Alternative aus Selmas Rangfolge bestimmt und mit 20 € richtig gerechnet.\n- **b)** Du hast den Denkfehler erkannt: „Kostet kein Geld“ heißt nicht „kostet nichts“.\n- **c)** Du hast rückwärts geschlossen und beide Möglichkeiten gefunden.\n- **d)** Du hast gesehen, dass nur zählt, was wegen der Entscheidung wirklich ausfällt, und das in die Entscheidung einbezogen.\n\nDamit ist **„Opportunitätskosten bestimmen“** aus meiner Sicht gemeistert und gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre **„Zeit im Haushalt planen“** das nächste Thema.\n\n**Möchtest du weitermachen, zuerst mit der Lernkarte, oder hast du noch Fragen zu den Opportunitätskosten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8c3ebc36-22e6-5c9d-a921-e8b3e679261c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die Lernkarte: Ich habe die Übung gestartet, **1 Karte ist fällig**. Beantworte und bewerte sie direkt im Kartenfenster.\n\nSchreib mir danach einfach **„weiter“**, dann geht es mit **„Zeit im Haushalt planen“** los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1d50c57f-14f2-50f3-8fe7-d102ffcb1099",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zeit im Haushalt planen\n\nEben hast du gefragt, worauf man verzichtet. Genau das hilft dir auch, wenn die Zeit für mehrere Aufgaben nicht reicht.\n\nEdda und ihr Sohn Mattis (14) sind am Dienstag ab 17:00 Uhr zu Hause und wollen um 19:00 Uhr fertig sein.\n\n| Aufgabe | Minuten |\n|---|---|\n| Kochen | 40 |\n| Zusammen essen | 30 (für jeden von beiden) |\n| Mathe üben (nur Mattis, morgen ist die Arbeit) | 50 |\n| Nasse Wäsche aufhängen | 20 |\n| Fenster putzen | 90 |\n\n**Was meinst du: Reicht die Zeit für alles? Und wenn nicht, was würdest du verschieben, und warum?**\n\nRechne einfach mal drauflos. Wenn du lieber zuerst eine Erklärung möchtest, wie man so einen Plan aufstellt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c3ebc36-22e6-5c9d-a921-e8b3e679261c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40676995-14fc-55a9-89ae-440b2ee3ab33"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf.\n\n**„Opportunitätskosten bestimmen“** hast du heute gemeistert, und das ist gespeichert. **„Zeit im Haushalt planen“** haben wir erst angefangen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Zeit im Haushalt planen**\n\nDu kennst schon Knappheit. Hier geht es darum, dass auch Zeit knapp ist: Was schafft man, was muss warten, und wer macht was?\n\n**Ein Fall zum Einstieg:** Edda und ihr Sohn Mattis (14) sind am Dienstag ab 17:00 Uhr zu Hause und wollen um 19:00 Uhr fertig sein.\n\n| Aufgabe | Minuten | Hinweis |\n|---|---|---|\n| kochen | 40 | sonst bleiben beide hungrig |\n| zusammen essen | 30 | beide gleichzeitig |\n| Mathe üben | 50 | nur Mattis, morgen ist die Arbeit |\n| nasse Wäsche aufhängen | 20 | sonst riecht sie muffig |\n| Fenster putzen | 90 | hat keine Eile |\n\n**Was meinst du: Schaffen die beiden alles?** Wenn nicht, was würdest du verschieben und warum?\n\nEine erste Idee reicht, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40676995-14fc-55a9-89ae-440b2ee3ab33"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die beiden schaffen nicht alles: Zusammen sind es 40 + 30 + 50 + 20 + 90 = 230 Minuten hintereinander, und von 17 bis 19 Uhr sind es nur 120 Minuten, auch wenn zwei Personen manches gleichzeitig machen können. Ich würde das Fensterputzen verschieben, weil es keine Eile hat. Dann könnte Edda kochen und die Wäsche aufhängen, während Mattis Mathe übt, und danach essen beide zusammen.",
+   "coach": [
+    "**Gut entschieden:** Die Fenster zu verschieben ist richtig, und deine Begründung passt, denn es geht dabei nichts Wichtiges verloren. Auch die Aufteilung funktioniert, weil Edda arbeiten kann, während Mattis übt.\n\n**Beim Rechnen lohnt sich ein genauerer Blick:**\n- Die beiden haben nicht nur 120 Minuten, sondern **jede Person** hat 120, zusammen also 240.\n- Das Essen kostet **beide** je 30 Minuten und zählt deshalb doppelt. Insgesamt sind 260 Minuten nötig, mit Fenstern reicht die Zeit also nicht.\n- Ohne Fenster sind es 170 Minuten. Trotzdem muss man für jede Person einzeln prüfen, ob es passt.\n\nBei deinem Plan: Edda braucht 40 + 20 + 30 = 90 Minuten, Mattis 50 + 30 = 80 Minuten. Beide schaffen es also.\n\n**Jetzt du allein an einem neuen Fall: Besuch um halb zwölf**\n\nJella (13) wohnt mit ihrem Großvater Bruno zusammen. Am Samstag um 11:30 Uhr kommen Gäste zum Mittagessen. Jella hat ab 9:00 Uhr Zeit. Bruno ist erst ab 10:00 Uhr zu Hause. Die beiden haben sich fünf Aufgaben notiert:\n\n| Aufgabe | Minuten | Hinweis |\n|---|---|---|\n| Gemüse auf dem Markt kaufen | 40 | wird für die Suppe gebraucht |\n| Suppe kochen | 60 | kann nur Bruno |\n| Wohnzimmer aufräumen | 40 | Dort essen die Gäste. |\n| Vokabeln lernen | 30 | nur Jella, der Test ist am Montag, am Sonntag hat sie Zeit |\n| Fotos sortieren | 70 | kein Termin |\n\nJede Aufgabe macht eine Person allein und ohne Unterbrechung.\n\n**a)** Bestimme die drei Aufgaben, die am Samstag Vorrang haben. Begründe jede in einem Satz.\n\n**b)** Jella rechnet: „Wir haben zusammen 240 Minuten, und die Aufgaben dauern zusammen 240 Minuten. Also schaffen wir alles.“ Prüfe die Rechnung und finde den Denkfehler.\n\n**c)** Erstelle einen Plan mit Uhrzeiten für beide, der bis 11:30 Uhr passt. Begründe, was du verschiebst.\n\n**d)** Jetzt rückwärts: Am Samstagvormittag ändern die beiden ihren Plan. Statt der Suppe macht Bruno belegte Brote. Das dauert nur 20 Minuten. Erschließe eine Störung, die zu dieser Änderung geführt haben kann. Zeige mit Minuten, dass die Änderung dazu passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vorrang am Samstag**\n1. **Gemüse kaufen (40 min):** Ohne Gemüse gibt es keine Suppe, deshalb muss das vor dem Kochen passieren.\n2. **Suppe kochen (60 min):** Die Gäste kommen zum Mittagessen und brauchen etwas zu essen.\n3. **Wohnzimmer aufräumen (40 min):** Dort essen die Gäste, also muss es bis 11:30 Uhr fertig sein.\n\nDie Vokabeln haben keinen Vorrang, weil Jella auch am Sonntag Zeit hat, und die Fotos haben keinen Termin.\n\n**b) Jellas Rechnung**\n- Aufgaben: 40 + 60 + 40 + 30 + 70 = 240 Minuten\n- Zeit: Jella hat von 9:00 bis 11:30 Uhr 150 Minuten, Bruno von 10:00 bis 11:30 Uhr 90 Minuten, zusammen 240 Minuten.\n\nDie Zahlen stimmen, aber der Schluss nicht. Man kann die Minuten nicht beliebig verteilen, weil jede Aufgabe von einer Person am Stück gemacht wird. Bruno hat nach der Suppe nur noch 90 − 60 = 30 Minuten. Da passt weder das Aufräumen (40) noch das Sortieren (70), und die Vokabeln (30) kann nur Jella lernen. Diese 30 Minuten bleiben also für die Liste ungenutzt, und deshalb schaffen sie nicht alles.\n\n**c) Plan**\n\n| Jella | Bruno |\n|---|---|\n| 9:00–9:40 Gemüse kaufen | (noch nicht da) |\n| 9:40–10:20 Wohnzimmer aufräumen | 10:00–11:00 Suppe kochen |\n| 10:20–10:50 Vokabeln lernen | |\n| 10:50–11:30 frei (40 min) | 11:00–11:30 frei (30 min) |\n\nDas Gemüse ist um 9:40 Uhr da, also vor dem Kochen. Ich verschiebe die Fotos, weil sie keinen Termin haben und mit 70 Minuten auch nicht mehr in Jellas 40 freie Minuten passen. In der freien Zeit könnten die beiden den Tisch decken.\n\n**d) Mögliche Störung**\nBruno kommt erst um 11:00 statt um 10:00 Uhr nach Hause, z. B. weil sein Bus ausgefallen ist. Dann hat er nur noch 30 Minuten. Die Suppe (60 min) passt nicht mehr, sie wäre erst um 12:00 Uhr fertig. Die belegten Brote (20 min) gehen von 11:00 bis 11:20 Uhr und sind rechtzeitig fertig, mit 10 Minuten Puffer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Zeit im Haushalt planen“ ist damit gemeistert und gespeichert.**\n\n- **Vorrang:** Du hast die drei richtigen Aufgaben gewählt und mit dem begründet, was davon abhängt, auch die Reihenfolge von Einkaufen und Kochen.\n- **Denkfehler:** Den hast du genau getroffen: 240 Minuten auf dem Papier nützen nichts, wenn Brunos 30 Restminuten für keine passende Aufgabe verwendbar sind.\n- **Plan:** Alle Zeiten, Dauern und die Reihenfolge stimmen, und du hast begründet, warum die Fotos warten.\n- **Störung:** Die Ankunft um 11:00 Uhr passt zur Änderung: Die Suppe wäre zu spät fertig, die Brote sind um 11:20 Uhr bereit.\n\nAls Nächstes käme die Prüfungsaufgabe **„Training, Job und ein voller Donnerstag“**, die diesen Abschnitt abschließt. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\n**Wollen wir damit weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c3ebc36-22e6-5c9d-a921-e8b3e679261c",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cf048f1d-1aa4-5974-a778-c0f0a40c22c9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Training, Job und ein voller Donnerstag**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und bewerte nichts.\n\n---\n\n## Romys Mittwoch\n\nRomy (15) hat jeden Mittwoch von 15:00 bis 17:00 Uhr Zeit. Sie hat genau drei Möglichkeiten. Jede füllt mit dem Weg die ganzen 2 Stunden. Romy kann also nur eine wählen.\n\n| Möglichkeit | Romy bekommt | Romy zahlt dafür |\n|---|---|---|\n| Zusatztraining im Handballteam | Übung und Zeit mit dem Team | 3 Euro für die Halle |\n| Prospekte austragen | 18 Euro | 5 Euro für den Bus |\n| Nachhilfe geben | 16 Euro | nichts |\n\nDie beiden Jobs mag Romy gleich gern. Bei ihnen zählt für sie nur, wie viel Geld übrig bleibt. In 4 Wochen hat ihr Team ein wichtiges Turnier. Außerdem spart Romy auf eine gebrauchte Gitarre.\n\n## Der Donnerstag im Haushalt\n\nRomy wohnt mit ihrem Vater Thilo zusammen. Am Donnerstag hat Romy von 16:00 bis 19:00 Uhr Zeit. Thilo hat von 17:30 bis 19:00 Uhr Zeit. Sieben Aufgaben stehen auf ihrer Liste:\n\n| Aufgabe | Dauer in Minuten | Hinweis |\n|---|---|---|\n| Vortrag üben | 50 | nur Romy, sie hält ihn am Freitagmorgen |\n| Zutaten einkaufen | 40 | Ohne sie kann niemand kochen. |\n| Abendessen kochen | 40 | Etwas anderes zu essen gibt es nicht. |\n| zusammen essen | 30 je Person | beide gleichzeitig, nach dem Kochen |\n| Paket zur Post bringen | 20 | Heute ist der letzte Tag. Es muss bis 18:00 Uhr erledigt sein. |\n| Keller aufräumen | 60 | kein Termin |\n| Fahrradreifen flicken | 30 | Romy braucht das Rad erst am Sonntag. |\n\nDie Dauer haben die beiden bei früheren Malen gemessen. Alle Wege sind darin enthalten. Außer dem Essen macht jede Aufgabe eine Person allein und ohne Unterbrechung. Den Vortrag kann nur Romy üben. Die übrigen Einzelaufgaben kann jeder von beiden übernehmen.\n\n## Aufgaben\n\n**A.** Romy überlegt, ob sie am Mittwoch zum Zusatztraining geht. Bestimme die Opportunitätskosten des Trainings. Begründe dabei, welche Möglichkeit und welchen Betrag du nimmst. Berechne außerdem, wie viel Euro Romy nach dem Training weniger hat als nach der besten anderen Möglichkeit. Entscheide dann, ob sie zum Training gehen soll. Stelle dazu den Nutzen des Trainings dem gegenüber, worauf sie verzichtet.\n\n**B.** Ab der nächsten Woche gibt es für das Austragen der Prospekte 2 Euro mehr. Alles andere bleibt gleich, und Romy geht wieder zum Training. Ihre Freundin Kaya sagt: „Jetzt entgeht dir mehr. Die Opportunitätskosten deines Trainings sind um 2 Euro gestiegen.“ Beurteile Kayas Behauptung mit einer Rechnung und einer Begründung. Rechne dann rückwärts. Über welchem Betrag muss die Bezahlung für die Prospekte liegen, damit sich das Austragen für Romy mehr lohnt als die Nachhilfe?\n\n**C.** Romy und Thilo möchten am liebsten alle sieben Aufgaben am Donnerstag erledigen. Berechne, wie viele Minuten ihnen dafür zusammen fehlen oder übrig bleiben. Zähle das Essen für beide Personen. Erstelle dann einen Plan mit Uhrzeiten für Romy und für Thilo, der bis 19:00 Uhr passt. Verschiebe auf einen anderen Tag, was nicht passt. Begründe mit Dauer und Vorrang, was du verschiebst.\n\n**D.** Am Donnerstagmorgen erfährt Thilo, dass er am Abend schon um 18:40 Uhr losmuss. Vorher wollen die beiden wie geplant zusammen essen. Romy hat weiter bis 19:00 Uhr Zeit. Thilo schlägt vor: „Dann kürzen wir jede geplante Aufgabe um ein paar Minuten. Das ist fair, und sonst müssen wir nichts ändern.“ Gib an, wann das Essen spätestens beginnen muss, wenn es 30 Minuten dauert. Beurteile dann Thilos Vorschlag mit einem Grund zur Dauer und einem Grund zum Vorrang. Gib danach einen Plan mit Uhrzeiten für beide an, der ohne Kürzen passt. Begründe eine entscheidende Änderung gegenüber deinem Plan aus C oder zeige, dass dein Plan aus C noch passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40676995-14fc-55a9-89ae-440b2ee3ab33"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Opportunitätskosten des Trainings**\n\nZuerst vergleiche ich die beiden Jobs:\n- Prospekte: 18 − 5 = 13 Euro\n- Nachhilfe: 16 − 0 = 16 Euro\n\nDie Opportunitätskosten sind der Verzicht auf die **beste** andere Möglichkeit, also auf die Nachhilfe mit 16 Euro (nicht beide Jobs zusammen, weil Romy nur eine Möglichkeit wählen kann).\n\nGeldunterschied: Nach dem Training hat sie −3 Euro, nach der Nachhilfe +16 Euro. Sie hat also 16 + 3 = **19 Euro weniger**.\n\nEntscheidung: Ich würde zum Training gehen. Sie bekommt dort Übung und Zeit mit dem Team, und das ist vor dem wichtigen Turnier in 4 Wochen besonders wertvoll. Dafür verzichtet sie auf 16 Euro für die Gitarre und zahlt 3 Euro. Die Gitarre hat in der Aufgabe keinen Termin, das Turnier schon.\n\n**B. Kayas Behauptung**\n\nProspekte neu: 18 + 2 = 20 Euro, minus Bus 5 Euro = 15 Euro. Die Nachhilfe bringt mit 16 Euro immer noch mehr.\n\nKaya hat also nicht recht. Die beste Alternative bleibt die Nachhilfe, und die Opportunitätskosten bleiben bei 16 Euro. Die Erhöhung betrifft nur die zweitbeste Möglichkeit.\n\nRückwärts: Bezahlung − 5 > 16, also Bezahlung > **21 Euro**. Bei genau 21 Euro wären beide Jobs gleich.\n\n**C. Alle sieben Aufgaben?**\n\nNötig: 50 + 40 + 40 + 2 · 30 + 20 + 60 + 30 = 300 Minuten\nVorhanden: Romy 180 + Thilo 90 = 270 Minuten\nEs **fehlen 30 Minuten**.\n\n| Romy | Thilo |\n|---|---|\n| 16:00–16:40 einkaufen | (noch nicht da) |\n| 16:40–17:00 Paket zur Post | (noch nicht da) |\n| 17:00–17:50 Vortrag üben | 17:30–18:10 kochen |\n| 17:50–18:20 Reifen flicken | 18:10–18:20 frei |\n| 18:20–18:50 essen | 18:20–18:50 essen |\n| 18:50–19:00 frei | 18:50–19:00 frei |\n\nIch verschiebe nur den **Keller**. Er hat keinen Termin, und mit 60 Minuten passt er in keine Lücke. Vorrang haben der Vortrag (morgen früh), das Paket (letzter Tag) sowie Einkaufen, Kochen und Essen. Der Reifen eilt zwar auch nicht, passt aber noch hinein.\n\n**D. Thilo muss um 18:40 Uhr los**\n\nDas Essen muss spätestens um 18:40 − 30 min = **18:10 Uhr** beginnen.\n\nThilos Vorschlag halte ich für schlecht:\n- **Dauer:** Die Zeiten wurden früher gemessen, die Wege sind enthalten. Die Aufgaben werden nicht schneller, nur weil man weniger dafür einplant.\n- **Vorrang:** Nicht alle Aufgaben sind gleich wichtig. Gleichmäßiges Kürzen trifft auch den Vortrag, obwohl der morgen ist. Besser ist, etwas ohne Eile ganz zu verschieben.\n\nNeuer Plan:\n\n| Romy | Thilo |\n|---|---|\n| 16:00–16:40 einkaufen | (noch nicht da) |\n| 16:40–17:00 Paket zur Post | (noch nicht da) |\n| 17:00–17:50 Vortrag üben | 17:30–18:10 kochen |\n| 17:50–18:10 frei | |\n| 18:10–18:40 essen | 18:10–18:40 essen |\n| 18:40–19:00 frei | ab 18:40 weg |\n\n**Entscheidende Änderung:** Jetzt muss auch der **Reifen** verschoben werden, zum Beispiel auf Freitag oder Samstag, weil Romy das Rad erst am Sonntag braucht. Vor dem Essen hat Romy nur noch die Lücke von 17:50 bis 18:10 Uhr, also 20 Minuten, und nach dem Essen auch nur 20 Minuten. Der Reifen braucht aber 30 Minuten. Umverteilen hilft auch nicht: Vor 18:10 Uhr haben beide zusammen 130 + 40 = 170 Minuten. Einkaufen, Kochen, Vortrag, Paket und Reifen bräuchten 40 + 40 + 50 + 20 + 30 = 180 Minuten. Der Keller bleibt ebenfalls verschoben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe „Training, Job und ein voller Donnerstag“ ist damit gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** Opportunitätskosten | 3 / 3 | 16 Euro aus der Nachhilfe als beste Alternative, 19 Euro Unterschied und eine abgewogene Entscheidung mit Turnier und Gitarre |\n| **B** Kayas Behauptung | 3 / 3 | Mit 15 < 16 Euro widerlegt und richtig auf „über 21 Euro“ zurückgerechnet |\n| **C** Donnerstagsplan | 3 / 3 | 30 fehlende Minuten, ein stimmiger Plan mit Uhrzeiten und der Keller begründet verschoben |\n| **D** Thilos Vorschlag | 3 / 3 | Essen spätestens um 18:10 Uhr, je ein Grund zu Dauer und Vorrang, passender Plan und die Reifen-Änderung begründet |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Auch eine Entscheidung *gegen* das Training wäre richtig gewesen, etwa weil die Gitarre wichtiger ist. Es zählt die Abwägung.\n- **C:** Die Musterlösung verteilt die Aufgaben anders, zum Beispiel übernimmt dort Thilo das Paket. Dein Plan ist genauso gültig. Man hätte auch den Reifen verschieben und dafür den Keller aufräumen können.\n- **D:** In deinem Plan lag das Paket schon bei Romy, deshalb musste sich nur beim Reifen und beim Essen etwas ändern. Dein Nachweis, dass der Reifen auch durch Umverteilen nicht mehr passt (180 nötige gegenüber 170 verfügbaren Minuten), geht über die Musterlösung hinaus.\n\nAls Nächstes käme **„Die Bedeutung stabiler Kaufkraft erklären“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf048f1d-1aa4-5974-a778-c0f0a40c22c9",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "40676995-14fc-55a9-89ae-440b2ee3ab33"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 23.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Bedeutung stabiler Kaufkraft erklären**\n\nEben ging es darum, mit knapper Zeit auszukommen. Jetzt geht es um Geld: Warum ist es wichtig, dass man für einen Betrag auch später noch etwa gleich viel bekommt?\n\n**Ein Fall zum Einstieg:** Ella (14) hat 300 Euro gespart. Ein Fahrradhelm kostet 50 Euro. Stell dir vor, ein Jahr später sind alle Preise um 20 % gestiegen, und Ella hat ihre 300 Euro noch unberührt.\n\nElla sagt: **„Meine 300 Euro sind noch da. Also habe ich nichts verloren.“**\n\n**Was meinst du: Hat sie recht?** Begründe kurz, gern mit einer Rechnung.\n\nWenn du lieber zuerst erklärt haben möchtest, was Kaufkraft ist, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

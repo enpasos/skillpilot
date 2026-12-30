@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import unitCourses from './config/unit-courses.json'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -116,23 +118,40 @@ const HISTORY_DECK_FILES = [
 
 const POLITICS_ECONOMICS_DECK_FILES = [
   'de_gymnasium_politics_economics_flashcards_democracy_law.de.json',
+  'de_gymnasium_politics_economics_flashcards_democracy_law.en.json',
   'de_gymnasium_politics_economics_flashcards_participation_media.de.json',
+  'de_gymnasium_politics_economics_flashcards_participation_media.en.json',
   'de_gymnasium_politics_economics_flashcards_market_social_policy.de.json',
+  'de_gymnasium_politics_economics_flashcards_market_social_policy.en.json',
   'de_gymnasium_politics_economics_flashcards_global_security.de.json',
+  'de_gymnasium_politics_economics_flashcards_global_security.en.json',
   'de_gymnasium_politics_economics_flashcards_europe_integration.de.json',
+  'de_gymnasium_politics_economics_flashcards_europe_integration.en.json',
 ]
 
 const ECONOMICS_DECK_FILES = [
+  'de_gymnasium_economics_flashcards_household_work.de.json',
+  'de_gymnasium_economics_flashcards_household_work.en.json',
   'de_gymnasium_economics_flashcards_market_order_policy.de.json',
+  'de_gymnasium_economics_flashcards_market_order_policy.en.json',
   'de_gymnasium_economics_flashcards_accounting_business_finance.de.json',
+  'de_gymnasium_economics_flashcards_accounting_business_finance.en.json',
   'de_gymnasium_economics_flashcards_macro_money_policy.de.json',
+  'de_gymnasium_economics_flashcards_macro_money_policy.en.json',
   'de_gymnasium_economics_flashcards_international_development.de.json',
+  'de_gymnasium_economics_flashcards_international_development.en.json',
   'de_gymnasium_economics_flashcards_business_law.de.json',
+  'de_gymnasium_economics_flashcards_business_law.en.json',
   'de_gymnasium_economics_commercial_concepts_recall.de.json',
+  'de_gymnasium_economics_commercial_concepts_recall.en.json',
   'de_gymnasium_economics_elasticity_recall.de.json',
+  'de_gymnasium_economics_elasticity_recall.en.json',
   'de_gymnasium_economics_investigation_levels_recall.de.json',
+  'de_gymnasium_economics_investigation_levels_recall.en.json',
   'de_gymnasium_economics_product_development_recall.de.json',
+  'de_gymnasium_economics_product_development_recall.en.json',
   'de_gymnasium_economics_science_disciplines_recall.de.json',
+  'de_gymnasium_economics_science_disciplines_recall.en.json',
 ]
 
 const CURRICULUM_DECK_FILES = [
@@ -200,8 +219,17 @@ function deployDecks() {
   }
 
   let copied = 0
-  for (const fileName of CURRICULUM_DECK_FILES) {
-    const sourcePath = path.join(SOURCE_DIR, fileName)
+  const sources = CURRICULUM_DECK_FILES.map(name => path.join(SOURCE_DIR, name))
+  for (const course of unitCourses) {
+    const catalog = path.join(ROOT_DIR, course.directory, course.catalog)
+    if (!fs.existsSync(catalog)) continue
+    const directory = path.dirname(catalog)
+    for (const name of fs.readdirSync(directory).sort()) {
+      if (/_deck\.(de|en)\.json$/u.test(name)) sources.push(path.join(directory, name))
+    }
+  }
+  for (const sourcePath of sources) {
+    const fileName = path.basename(sourcePath)
 
     if (!fs.existsSync(sourcePath)) {
       console.error(`Missing source deck file: ${sourcePath}`)

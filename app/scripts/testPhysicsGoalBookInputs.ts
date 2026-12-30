@@ -2732,9 +2732,11 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
-  assert(registry.goalExercises)
+  assert(registry.goalExercises && registry.goalLessons, 'the registry names exercises and lessons')
   // Lessons and the exercises beside them grow with every block. They are teaching texts and touch no planning release.
-  assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:biologie|chemie|mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  assert.deepEqual(registry.goalLessons.filter(path =>
+    !/^DE\/Gymnasium\/materials\/(?:biologie|chemie|mathematik|physics|politik-und-wirtschaft|wirtschaft)\/lessons\/[a-z0-9-]+\.json$/u.test(path)), [],
+  'a lesson file outside the lesson folders of the subjects')
   const besideLessons = new Set(registry.goalLessons.map(path => path.replace('/lessons/', '/')))
   besideLessons.delete('DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   registry.goalExercises = registry.goalExercises.filter(path => !besideLessons.has(path))
@@ -3378,6 +3380,16 @@ CQR104_ROUTE_ASSESSMENT_EVIDENCE.forEach((evidenceByGoalId, assessmentId) => {
 // Actual transitive-reduction regression: the reviewed charge-conservation
 // competency remains preparation through the retained charge-separation goal.
 const reducedRouteAssessmentId = '119cb138-b0c4-559d-8f1a-a4ae42db0656'
+/** The Bavarian upper courses prepare nerve signals with these Chemistry goals. */
+const bavarianChemistryPreparations = [
+  'a9c22adc-b543-5b0c-a2d8-3189facdff08',
+  '13d4f336-ab16-54a7-9479-c920b458f385',
+  '416dfd33-8b43-5c49-903c-9847b95e4208',
+  'fcc73fb5-7413-557f-aea3-b9692a66ee75',
+  '326d45bf-9f77-57d5-a054-93e76b034dd5',
+  '988888bb-1f88-55f9-9a44-f3f60469a297',
+  '5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf',
+]
 const retainedChargeGoalId = '80dd0a2b-1422-5b00-89ff-ec4d0faa047e'
 const indirectChargeGoalId = 'dc7dd287-6eac-574d-818d-65cfb23a2d94'
 const chargePreparationSeeds = [...CQR104_ROUTE_ASSESSMENT_EVIDENCE.get(reducedRouteAssessmentId)!.keys()]
@@ -4789,7 +4801,8 @@ allPhysicsViewPaths.forEach((viewPath) => {
 
   const declaredForeignPrerequisiteRoots = collectAuthoredPrerequisiteRoots(view.rootNodes, false)
     .map((root) => ({ ...root, goalId: normalizeGoalRef(root.goalId) }))
-    .filter(({ goalId }) => !semanticGoalById.has(goalId))
+    // The Chemistry preparations of the Bavarian views are checked on their own below.
+    .filter(({ goalId }) => !semanticGoalById.has(goalId) && !chemistryGoalIds.has(goalId))
   const authoredForeignPrerequisiteRootById = new Map<string, AuthoredPrerequisiteRoot>()
   declaredForeignPrerequisiteRoots.forEach((root) => {
     const previous = authoredForeignPrerequisiteRootById.get(root.goalId)
@@ -4855,20 +4868,11 @@ allPhysicsViewPaths.forEach((viewPath) => {
     else if (node.kind === 'goalEntry' && chemistryGoalIds.has(node.goalId)) chemistryPreparationNodes.push(node)
   })
   collectChemistryPreparation(view.rootNodes)
-  const expectedChemistryPreparationIds = [
-    'a9c22adc-b543-5b0c-a2d8-3189facdff08',
-    '13d4f336-ab16-54a7-9479-c920b458f385',
-    '416dfd33-8b43-5c49-903c-9847b95e4208',
-    'fcc73fb5-7413-557f-aea3-b9692a66ee75',
-    '326d45bf-9f77-57d5-a054-93e76b034dd5',
-    '988888bb-1f88-55f9-9a44-f3f60469a297',
-    '5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf',
-  ]
   assert.deepEqual(chemistryPreparationNodes.map(({ goalId }) => goalId).sort(compareCodePoints),
-    view.scope.jurisdiction === 'DE-BY' && view.scope.stage !== 'SekI' ? expectedChemistryPreparationIds.sort(compareCodePoints) : [],
-    `${view.viewId}: the seven reviewed Chemistry preparations retain their actual target placements`)
+    view.scope.jurisdiction === 'DE-BY' && view.scope.stage !== 'SekI' ? [...bavarianChemistryPreparations].sort(compareCodePoints) : [],
+    `${view.viewId}: the seven reviewed Chemistry preparations retain their places`)
   chemistryPreparationNodes.forEach((node) => {
-    assert.equal(node.projectionRole, 'target', 'reviewedPreparation metadata must not rewrite the actual target role')
+    assert.equal(node.projectionRole, 'prerequisiteOnly', 'Physics prepares Chemistry goals here, their own subject teaches them')
     const evidence = node.placementEvidence as {
       role?: string; consumerGoalId?: string; requiredByPath?: string[]
     } | undefined
@@ -6364,6 +6368,11 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
     assert(roles.targetGoalIds.delete(id), `H1 regular goal missing: ${row.viewId} ${id}`)
     assert(!roles.prerequisiteOnlyGoalIds.has(id), `H1 preparation still present: ${row.viewId} ${id}`)
     roles.prerequisiteOnlyGoalIds.add(id)
+  }
+  // Bavaria prepares nerve signals with seven Chemistry goals. The frozen inventory still has them as targets.
+  for (const id of row.viewId.startsWith('de-by-') ? bavarianChemistryPreparations : []) {
+    assert(roles.prerequisiteOnlyGoalIds.delete(id), `Chemistry preparation missing: ${row.viewId} ${id}`)
+    roles.targetGoalIds.add(id)
   }
   // The lower secondary course gave these Länder further preparations of grades 5 to 10.
   for (const { viewIds, added } of lowerCourseChanges.supportViews.filter(({ viewIds }) => viewIds.includes(row.viewId))) {

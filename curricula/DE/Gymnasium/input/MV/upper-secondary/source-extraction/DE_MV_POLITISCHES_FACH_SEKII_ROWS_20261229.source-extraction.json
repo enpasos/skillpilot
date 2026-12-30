@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": 1,
+  "extractionId": "de-mv-politisches-fach-sekii-rows-20261229",
+  "title": "Politik und Wirtschaft Sekundarstufe II (Mecklenburg-Vorpommern, Zeilen des politischen Fachs)",
+  "sourceLandscapeId": "cbff1e1f-134f-50d6-b84c-1f0af7e68dea",
+  "targetLandscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+  "jurisdiction": "DE-MV",
+  "subject": "Politik und Wirtschaft",
+  "stage": "SekII",
+  "sourceDocument": {
+    "key": "MV-SOZIALKUNDE-GO-RAHMENPLAN-2019",
+    "title": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern",
+    "path": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+    "url": "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/unterricht/rahmenplaene/RP_SOZ_SEK2.pdf",
+    "official": true,
+    "available": true
+  },
+  "sourceDocuments": [
+    {
+      "key": "MV-SOZIALKUNDE-GO-RAHMENPLAN-2019",
+      "title": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern",
+      "path": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "url": "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/unterricht/rahmenplaene/RP_SOZ_SEK2.pdf",
+      "official": true,
+      "available": true
+    }
+  ],
+  "method": {
+    "passageExtraction": "Taken unchanged from DE_MV_SOZIALKUNDE_WIRTSCHAFT_SEKII_FULL.source-extraction.json: every passage of the political subject of this Land.",
+    "sourceGoalExtraction": "Every row of these passages keeps its ID and text. The rows of the separate economics subject of this Land belong to the course Wirtschaftswissenschaften and are mapped there."
+  },
+  "expectedTopicCodes": [
+    "MV-GO-KOMPETENZEN",
+    "MV-GO-POLITISCHE-SYSTEME",
+    "MV-GO-SOZIOLOGIE",
+    "MV-GO-RECHT",
+    "MV-GO-INTERNATIONALE-POLITIK",
+    "MV-GO-LK-POLITISCHE-SYSTEME",
+    "MV-GO-LK-SOZIOLOGIE-RECHT",
+    "MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+  ],
+  "qualityReview": {
+    "sourceGoalCountPeerBaseline": {
+      "accepted": true,
+      "details": "46 rows: every row of the political subject. The other 82 rows of the earlier extraction come from the curriculum of the separate economics subject."
+    }
+  },
+  "pipelineStatus": {
+    "version": 1,
+    "currentStep": "",
+    "steps": [
+      {
+        "id": "MAPPING-1",
+        "label": "Original-Lehrplanpassagen extrahiert",
+        "status": "complete",
+        "dependsOn": [],
+        "checks": [
+          {
+            "id": "official-source-extraction",
+            "label": "Der Auszug beruht auf dem amtlichen Text",
+            "passed": true,
+            "details": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern"
+          },
+          {
+            "id": "expected-topic-coverage",
+            "label": "Alle Themenfelder sind vorhanden",
+            "passed": true,
+            "details": "8/8 Themenfelder"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-2",
+        "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1"
+        ],
+        "checks": [
+          {
+            "id": "source-goals-created",
+            "label": "Je inhaltliche Zeile ein Source-Ziel",
+            "passed": true,
+            "details": "46 Source-Ziele"
+          },
+          {
+            "id": "source-goal-ids-unique",
+            "label": "Source-Ziel-IDs sind eindeutig",
+            "passed": true,
+            "details": "Doppelte IDs: -"
+          },
+          {
+            "id": "source-goals-reference-passages",
+            "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+            "passed": true,
+            "details": "Ohne Passage: -"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-3",
+        "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1",
+          "MAPPING-2"
+        ],
+        "checks": [
+          {
+            "id": "m3-review-file-present",
+            "label": "M3-Review-Datei ist vorhanden",
+            "passed": true,
+            "details": "curricula/DE/Gymnasium/mapping/DE-MV/upper-secondary/mv_sozialkunde_wirtschaft_upper_secondary_full_source_extraction_to_canonical_politics_economics.row-reading-20261229.review.json"
+          },
+          {
+            "id": "m3-all-source-goals-reviewed",
+            "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+            "passed": true,
+            "details": "46/46; davon 26 mit offener Anforderung"
+          }
+        ]
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "title": "Sozialkunde Qualifikationsphase: Abschlussbezogene Standards",
+      "text": "(1) Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.\n(2) Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.\n(3) Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.\n(4) Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.\n(5) Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.\n(6) Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.\nPolitische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.\nReflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.\nMethoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.\nProduktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.\nMediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g01-69ef9788",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g02-799bf419",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g03-e8e685a8",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g04-0ed250e7",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g05-bb6e0282",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g06-5d7eccee"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "title": "Politische Systeme",
+      "text": "(1) Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.\n(2) Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.\n(3) Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.\n(4) Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.\n(5) Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.\n(6) Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.\n(7) Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.\nFreiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.\nWahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.\nPopulismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.\nStatistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.\nPolitische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.\nPolitische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g01-c8fe88cd",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g02-8ae98331",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g03-1c926100",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g04-a3cf4ee4",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g05-1bb1c18c",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g06-876d10e5",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g07-23ec5431"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "title": "Soziologie",
+      "text": "(1) Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.\n(2) Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.\n(3) Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.\n(4) Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.\n(5) Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.\n(6) Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.\nSozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.\nPluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.\nDemografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.\nSozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.\nZukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g01-0b119468",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g02-bfbfd8eb",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g03-8ac2e9fa",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g04-f205dd26",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g05-ba051322",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g06-64037152"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "title": "Recht",
+      "text": "(1) Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.\n(2) Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.\n(3) Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.\n(4) Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.\n(5) Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.\nÖffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.\nRechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.\nNationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.\nLegalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g01-628ba4c9",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g02-39a49407",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g03-c74e987e",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g04-2659872d",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g05-c0742a78"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "title": "Internationale Politik",
+      "text": "(1) Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.\n(2) Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.\n(3) Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.\n(4) Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.\n(5) Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.\n(6) Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.\nDeutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.\nKonflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.\nKrieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.\nInternationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.\nKonferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g01-dee67c80",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g02-6061603a",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g03-e54515d3",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g04-6fd3aa3a",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g05-56cbac2e",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g06-257d5023"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "title": "Leistungskurs: politische Systeme",
+      "text": "(1) Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.\n(2) Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.\n(3) Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.\n(4) Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.\n(5) Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.\n(6) Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.\nPolitische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.\nPolitische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.\nFunktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.\nHybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.\nEntwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g01-454f1c6c",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g02-38e2f905",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g03-ffae387c",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g04-5d4b2eeb",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g05-86ec5e66",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g06-905d3766"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "title": "Leistungskurs: Soziologie und Recht",
+      "text": "(1) Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.\n(2) Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.\n(3) Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.\n(4) Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.\n(5) Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.\nSoziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.\nNeue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.\nLegalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.\nAusgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g01-02b20cb8",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g02-9ac17171",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g03-f43303eb",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g04-9fc38d57",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g05-b84bed42"
+      ]
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "title": "Leistungskurs: internationale Politik und Europa",
+      "text": "(1) Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.\n(2) Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.\n(3) Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.\n(4) Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.\n(5) Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "sourcePath": "curricula/DE/Gymnasium/input/MV/Rahmenplan_Sozialkunde_GOS_MV.pdf",
+      "rawText": "Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.\nEuropäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.\nAktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.\nTheorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.\nGlobale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "sourceGoalIds": [
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g01-10b7d14d",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g02-fd612a01",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g03-0e7fe9d4",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g04-78a925b6",
+        "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g05-943991fb"
+      ]
+    }
+  ],
+  "sourceGoals": [
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g01-69ef9788",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (1): Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.",
+      "sourceText": "Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (1)",
+      "parentBulletText": "Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (1)",
+      "rawParentBulletText": "Sachverhalte aus Politik, Wirtschaft, Gesellschaft und Recht strukturiert analysieren und in übergeordnete Zusammenhänge einordnen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g02-799bf419",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (2): Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.",
+      "sourceText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (2)",
+      "parentBulletText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (2)",
+      "rawParentBulletText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Problemlagen nach Politikdimensionen, Interessen und längerfristigen Bezügen untersuchen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g03-e8e685a8",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (3): Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.",
+      "sourceText": "Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (3)",
+      "parentBulletText": "Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (3)",
+      "rawParentBulletText": "Reflektierte Sach- und Werturteile unter Einbeziehung divergenter Perspektiven, Werthaltungen, Interessen und Konsequenzen bilden."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g04-0ed250e7",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (4): Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.",
+      "sourceText": "Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (4)",
+      "parentBulletText": "Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (4)",
+      "rawParentBulletText": "Methoden politischer Bildung wie Fachtextarbeit, Statistik, Interview, kleine Erhebung, Präsentation und Facharbeit sicher einsetzen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g05-bb6e0282",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (5): Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.",
+      "sourceText": "Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (5)",
+      "parentBulletText": "Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (5)",
+      "rawParentBulletText": "Produktive, simulative und reale politische Handlungskompetenz durch Beiträge, Visualisierungen, Pro-Contra-Diskussionen, Dialoge und Recherchen entwickeln."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-kompetenzen-g06-5d7eccee",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-kompetenzen",
+      "topicCode": "MV-GO-KOMPETENZEN",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-KOMPETENZEN (6): Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "description": "Source-Ziel aus Sozialkunde Qualifikationsphase: Abschlussbezogene Standards: Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "sourceText": "Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "sourceSpan": "MV-GO-KOMPETENZEN (6)",
+      "parentBulletText": "Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Sozialkunde Qualifikationsphase: Abschlussbezogene Standards.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen.",
+      "rawSourceSpan": "MV-GO-KOMPETENZEN (6)",
+      "rawParentBulletText": "Mediale Politikinszenierung, Agenda-Setting, Meinungsbildung und Skandalisierung entschlüsseln und beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g01-c8fe88cd",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (1): Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.",
+      "description": "Source-Ziel aus Politische Systeme: Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.",
+      "sourceText": "Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (1)",
+      "parentBulletText": "Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (1)",
+      "rawParentBulletText": "Legitimation von Herrschaftsformen, Demokratietheorien, direkte und indirekte Demokratie sowie Pluralismus vergleichen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g02-8ae98331",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (2): Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.",
+      "description": "Source-Ziel aus Politische Systeme: Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.",
+      "sourceText": "Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (2)",
+      "parentBulletText": "Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (2)",
+      "rawParentBulletText": "Freiheitlich-demokratische Grundordnung, wehrhafte Demokratie, Diskriminierungsverbote und Grenzen der Meinungsfreiheit beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g03-1c926100",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (3): Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.",
+      "description": "Source-Ziel aus Politische Systeme: Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.",
+      "sourceText": "Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (3)",
+      "parentBulletText": "Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (3)",
+      "rawParentBulletText": "Wahlen, Parteien, ehrenamtliches Engagement, Freiwilligendienste und weitere Teilhabeformen politischer Systeme analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g04-a3cf4ee4",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (4): Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.",
+      "description": "Source-Ziel aus Politische Systeme: Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.",
+      "sourceText": "Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (4)",
+      "parentBulletText": "Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (4)",
+      "rawParentBulletText": "Populismus, Extremismus, Staats- und Politikverdrossenheit als Herausforderungen an Demokratie untersuchen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g05-1bb1c18c",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (5): Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.",
+      "description": "Source-Ziel aus Politische Systeme: Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.",
+      "sourceText": "Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (5)",
+      "parentBulletText": "Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (5)",
+      "rawParentBulletText": "Statistiken und Umfragen zu politischer Beteiligung, Demokratiezufriedenheit oder Wahlbeteiligung auswerten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g06-876d10e5",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (6): Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.",
+      "description": "Source-Ziel aus Politische Systeme: Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.",
+      "sourceText": "Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (6)",
+      "parentBulletText": "Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (6)",
+      "rawParentBulletText": "Politische Entscheidungsprozesse im Hinblick auf Institutionen, Interessen, Macht und Legitimation beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-politische-systeme-g07-23ec5431",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-politische-systeme",
+      "topicCode": "MV-GO-POLITISCHE-SYSTEME",
+      "bulletIndex": 7,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-POLITISCHE-SYSTEME (7): Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "description": "Source-Ziel aus Politische Systeme: Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "sourceText": "Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "sourceSpan": "MV-GO-POLITISCHE-SYSTEME (7)",
+      "parentBulletText": "Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Politische Systeme.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren.",
+      "rawSourceSpan": "MV-GO-POLITISCHE-SYSTEME (7)",
+      "rawParentBulletText": "Politische Systeme und demokratische Zukunftsfragen in Szenarien oder Kontroversen reflektieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g01-0b119468",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (1): Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.",
+      "description": "Source-Ziel aus Soziologie: Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.",
+      "sourceText": "Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (1)",
+      "parentBulletText": "Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (1)",
+      "rawParentBulletText": "Sozialisationsinstanzen im Wandel, Rollenbilder, Familienbilder, Normen, Werte und konformes oder nichtkonformes Verhalten erklären."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g02-bfbfd8eb",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (2): Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.",
+      "description": "Source-Ziel aus Soziologie: Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.",
+      "sourceText": "Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (2)",
+      "parentBulletText": "Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (2)",
+      "rawParentBulletText": "Sozialstrukturmodelle, soziale Ungleichheit, Wandel der Sozialstruktur und ihre Folgen analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g03-8ac2e9fa",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (3): Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.",
+      "description": "Source-Ziel aus Soziologie: Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.",
+      "sourceText": "Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (3)",
+      "parentBulletText": "Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (3)",
+      "rawParentBulletText": "Pluralisierung von Lebensformen, gesellschaftliche Diversität, Wertewandel und soziale Integration beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g04-f205dd26",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (4): Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.",
+      "description": "Source-Ziel aus Soziologie: Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.",
+      "sourceText": "Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (4)",
+      "parentBulletText": "Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (4)",
+      "rawParentBulletText": "Demografischen Wandel, Sozialstaat, Bildung, soziale Herkunft, Einkommen und Geschlechterungleichheit mit Statistiken untersuchen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g05-ba051322",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (5): Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.",
+      "description": "Source-Ziel aus Soziologie: Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.",
+      "sourceText": "Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (5)",
+      "parentBulletText": "Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (5)",
+      "rawParentBulletText": "Sozialwissenschaftliche Modelle und Texte zur Sozialstruktur methodisch auswerten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-soziologie-g06-64037152",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-soziologie",
+      "topicCode": "MV-GO-SOZIOLOGIE",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-SOZIOLOGIE (6): Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "description": "Source-Ziel aus Soziologie: Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "sourceText": "Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "sourceSpan": "MV-GO-SOZIOLOGIE (6)",
+      "parentBulletText": "Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Soziologie.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-SOZIOLOGIE"
+      ],
+      "rawSourceText": "Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren.",
+      "rawSourceSpan": "MV-GO-SOZIOLOGIE (6)",
+      "rawParentBulletText": "Zukunftsfragen gesellschaftlichen Wandels, neuer Technologien und sozialer Teilhabe diskutieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g01-628ba4c9",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-RECHT (1): Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.",
+      "description": "Source-Ziel aus Recht: Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.",
+      "sourceText": "Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.",
+      "sourceSpan": "MV-GO-RECHT (1)",
+      "parentBulletText": "Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Recht.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-RECHT"
+      ],
+      "rawSourceText": "Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären.",
+      "rawSourceSpan": "MV-GO-RECHT (1)",
+      "rawParentBulletText": "Grundlagen und Funktionen des Rechts, Recht und Gerechtigkeit, Naturrecht, positives Recht und Rechtsstaatlichkeit erklären."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g02-39a49407",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-RECHT (2): Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.",
+      "description": "Source-Ziel aus Recht: Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.",
+      "sourceText": "Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.",
+      "sourceSpan": "MV-GO-RECHT (2)",
+      "parentBulletText": "Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Recht.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-RECHT"
+      ],
+      "rawSourceText": "Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden.",
+      "rawSourceSpan": "MV-GO-RECHT (2)",
+      "rawParentBulletText": "Öffentliches und privates Recht sowie Recht als Mittel zur Konfliktlösung anhand von Fällen unterscheiden."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g03-c74e987e",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-RECHT (3): Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.",
+      "description": "Source-Ziel aus Recht: Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.",
+      "sourceText": "Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.",
+      "sourceSpan": "MV-GO-RECHT (3)",
+      "parentBulletText": "Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Recht.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-RECHT"
+      ],
+      "rawSourceText": "Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen.",
+      "rawSourceSpan": "MV-GO-RECHT (3)",
+      "rawParentBulletText": "Rechtsnorm und Rechtswirklichkeit, Akzeptanz des Rechtsstaats, Digitalisierung und neue Technologien als Herausforderungen beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g04-2659872d",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-RECHT (4): Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.",
+      "description": "Source-Ziel aus Recht: Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.",
+      "sourceText": "Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.",
+      "sourceSpan": "MV-GO-RECHT (4)",
+      "parentBulletText": "Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Recht.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-RECHT"
+      ],
+      "rawSourceText": "Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen.",
+      "rawSourceSpan": "MV-GO-RECHT (4)",
+      "rawParentBulletText": "Nationales und internationales Recht in rechtlichen und politischen Konflikten einordnen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-recht-g05-c0742a78",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-recht",
+      "topicCode": "MV-GO-RECHT",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-RECHT (5): Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "description": "Source-Ziel aus Recht: Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "sourceText": "Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "sourceSpan": "MV-GO-RECHT (5)",
+      "parentBulletText": "Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Recht.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-RECHT"
+      ],
+      "rawSourceText": "Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten.",
+      "rawSourceSpan": "MV-GO-RECHT (5)",
+      "rawParentBulletText": "Legalität, Legitimität, allgemeine Rechtsgrundsätze, Wertewandel und rechtliche Gestaltungsmöglichkeiten anhand aktueller Fälle bewerten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g01-dee67c80",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (1): Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.",
+      "description": "Source-Ziel aus Internationale Politik: Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.",
+      "sourceText": "Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (1)",
+      "parentBulletText": "Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (1)",
+      "rawParentBulletText": "Theoretische und rechtliche Grundlagen internationaler Beziehungen sowie staatliche, nichtstaatliche und überstaatliche Akteure unterscheiden."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g02-6061603a",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (2): Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.",
+      "description": "Source-Ziel aus Internationale Politik: Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.",
+      "sourceText": "Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (2)",
+      "parentBulletText": "Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (2)",
+      "rawParentBulletText": "Deutschlands Rolle als internationaler Akteur in UNO, NATO, EU und weiteren Organisationen beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g03-e54515d3",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (3): Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.",
+      "description": "Source-Ziel aus Internationale Politik: Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.",
+      "sourceText": "Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (3)",
+      "parentBulletText": "Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (3)",
+      "rawParentBulletText": "Konflikte, Klimawandel, Terrorismus, Umweltprobleme, failing oder failed states, Ressourcen, Migration und nachhaltige Entwicklung als Friedensgefährdungen analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g04-6fd3aa3a",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (4): Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.",
+      "description": "Source-Ziel aus Internationale Politik: Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.",
+      "sourceText": "Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (4)",
+      "parentBulletText": "Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (4)",
+      "rawParentBulletText": "Krieg und Frieden, asymmetrische und hybride Kriege sowie internationale Sicherheitsrisiken fachsprachlich einordnen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g05-56cbac2e",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (5): Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.",
+      "description": "Source-Ziel aus Internationale Politik: Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.",
+      "sourceText": "Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (5)",
+      "parentBulletText": "Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (5)",
+      "rawParentBulletText": "Internationale Kooperation und Lösungsstrategien nach Akteuren, Interessen, Erfolgschancen und Nebenfolgen beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-internationale-politik-g06-257d5023",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-internationale-politik",
+      "topicCode": "MV-GO-INTERNATIONALE-POLITIK",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-INTERNATIONALE-POLITIK (6): Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "description": "Source-Ziel aus Internationale Politik: Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "sourceText": "Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "sourceSpan": "MV-GO-INTERNATIONALE-POLITIK (6)",
+      "parentBulletText": "Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Internationale Politik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-INTERNATIONALE-POLITIK"
+      ],
+      "rawSourceText": "Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten.",
+      "rawSourceSpan": "MV-GO-INTERNATIONALE-POLITIK (6)",
+      "rawParentBulletText": "Konferenzen, Szenarien oder Zukunftswerkstätten zu internationalen Konflikten und EU-Zukunftsfragen gestalten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g01-454f1c6c",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (1): Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.",
+      "sourceText": "Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (1)",
+      "parentBulletText": "Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (1)",
+      "rawParentBulletText": "Staatsphilosophie von Machiavelli, Hobbes, Locke, Rousseau, Montesquieu, Rawls oder Walzer im historischen und aktuellen Kontext interpretieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g02-38e2f905",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (2): Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.",
+      "sourceText": "Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (2)",
+      "parentBulletText": "Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (2)",
+      "rawParentBulletText": "Politische Entscheidungsprozesse auf landes-, bundes- und europapolitischer Ebene vertieft analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g03-ffae387c",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (3): Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.",
+      "sourceText": "Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (3)",
+      "parentBulletText": "Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (3)",
+      "rawParentBulletText": "Politische Partizipation, zivilgesellschaftliches Engagement und ziviler Ungehorsam hinsichtlich Legitimität und Wirksamkeit beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g04-5d4b2eeb",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (4): Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.",
+      "sourceText": "Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (4)",
+      "parentBulletText": "Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (4)",
+      "rawParentBulletText": "Funktionswandel von Medien, Lobbyismus und Infragestellung des staatlichen Gewaltmonopols als Herausforderungen der Demokratie untersuchen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g05-86ec5e66",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (5): Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.",
+      "sourceText": "Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (5)",
+      "parentBulletText": "Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (5)",
+      "rawParentBulletText": "Hybride Demokratie, Populismus und Demokratiezukunft mit Szenariotechnik oder Medienvergleich reflektieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-politische-systeme-g06-905d3766",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-politische-systeme",
+      "topicCode": "MV-GO-LK-POLITISCHE-SYSTEME",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-POLITISCHE-SYSTEME (6): Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "description": "Source-Ziel aus Leistungskurs: politische Systeme: Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "sourceText": "Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "sourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (6)",
+      "parentBulletText": "Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: politische Systeme.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-POLITISCHE-SYSTEME"
+      ],
+      "rawSourceText": "Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten.",
+      "rawSourceSpan": "MV-GO-LK-POLITISCHE-SYSTEME (6)",
+      "rawParentBulletText": "Entwicklung der Wahlbeteiligung und repräsentativer Erhebungen methodisch bewerten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g01-02b20cb8",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-SOZIOLOGIE-RECHT (1): Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.",
+      "description": "Source-Ziel aus Leistungskurs: Soziologie und Recht: Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.",
+      "sourceText": "Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.",
+      "sourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (1)",
+      "parentBulletText": "Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: Soziologie und Recht.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-SOZIOLOGIE-RECHT"
+      ],
+      "rawSourceText": "Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden.",
+      "rawSourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (1)",
+      "rawParentBulletText": "Sozialisationstheorien wie Freud, Parsons oder Mead vergleichen und auf gesellschaftliche Rollen anwenden."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g02-9ac17171",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-SOZIOLOGIE-RECHT (2): Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.",
+      "description": "Source-Ziel aus Leistungskurs: Soziologie und Recht: Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.",
+      "sourceText": "Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.",
+      "sourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (2)",
+      "parentBulletText": "Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: Soziologie und Recht.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-SOZIOLOGIE-RECHT"
+      ],
+      "rawSourceText": "Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen.",
+      "rawSourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (2)",
+      "rawParentBulletText": "Soziale Mobilität, soziale Integration, Bildung und soziale Herkunft anhand von Studien und Erhebungen beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g03-f43303eb",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-SOZIOLOGIE-RECHT (3): Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.",
+      "description": "Source-Ziel aus Leistungskurs: Soziologie und Recht: Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.",
+      "sourceText": "Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.",
+      "sourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (3)",
+      "parentBulletText": "Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: Soziologie und Recht.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-SOZIOLOGIE-RECHT"
+      ],
+      "rawSourceText": "Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren.",
+      "rawSourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (3)",
+      "rawParentBulletText": "Neue Technologien, demografischer Wandel und Sozialstaat als gesellschaftliche Zukunftsfragen vertieft analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g04-9fc38d57",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-SOZIOLOGIE-RECHT (4): Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.",
+      "description": "Source-Ziel aus Leistungskurs: Soziologie und Recht: Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.",
+      "sourceText": "Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.",
+      "sourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (4)",
+      "parentBulletText": "Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: Soziologie und Recht.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-SOZIOLOGIE-RECHT"
+      ],
+      "rawSourceText": "Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten.",
+      "rawSourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (4)",
+      "rawParentBulletText": "Legalität und Legitimität, allgemeine Rechtsgrundsätze und Wertewandel in aktuellen und historischen Rechtsfällen bewerten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-soziologie-recht-g05-b84bed42",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-soziologie-recht",
+      "topicCode": "MV-GO-LK-SOZIOLOGIE-RECHT",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-SOZIOLOGIE-RECHT (5): Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "description": "Source-Ziel aus Leistungskurs: Soziologie und Recht: Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "sourceText": "Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "sourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (5)",
+      "parentBulletText": "Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: Soziologie und Recht.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-SOZIOLOGIE-RECHT"
+      ],
+      "rawSourceText": "Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen.",
+      "rawSourceSpan": "MV-GO-LK-SOZIOLOGIE-RECHT (5)",
+      "rawParentBulletText": "Ausgewählte Rechtsgebiete anhand aktueller Fälle mit Gesetzestexten, Gerichtsurteilen und Dilemmamethode untersuchen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g01-10b7d14d",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-INTERNATIONALE-POLITIK-EU (1): Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.",
+      "description": "Source-Ziel aus Leistungskurs: internationale Politik und Europa: Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.",
+      "sourceText": "Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.",
+      "sourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (1)",
+      "parentBulletText": "Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: internationale Politik und Europa.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+      ],
+      "rawSourceText": "Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen.",
+      "rawSourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (1)",
+      "rawParentBulletText": "Möglichkeiten deutscher Politik im internationalen Rahmen anhand von Entwicklungspolitik, wirtschaftlicher Zusammenarbeit oder internationaler Sicherheit beurteilen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g02-fd612a01",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-INTERNATIONALE-POLITIK-EU (2): Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.",
+      "description": "Source-Ziel aus Leistungskurs: internationale Politik und Europa: Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.",
+      "sourceText": "Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.",
+      "sourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (2)",
+      "parentBulletText": "Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: internationale Politik und Europa.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+      ],
+      "rawSourceText": "Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten.",
+      "rawSourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (2)",
+      "rawParentBulletText": "Europäische Identität, Zukunft der Europäischen Union und Quo-vadis-Europa-Fragen mit Zukunftswerkstatt oder Szenariotechnik bearbeiten."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g03-0e7fe9d4",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-INTERNATIONALE-POLITIK-EU (3): Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.",
+      "description": "Source-Ziel aus Leistungskurs: internationale Politik und Europa: Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.",
+      "sourceText": "Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.",
+      "sourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (3)",
+      "parentBulletText": "Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: internationale Politik und Europa.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+      ],
+      "rawSourceText": "Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren.",
+      "rawSourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (3)",
+      "rawParentBulletText": "Aktuelle internationale Entwicklungen unter Berücksichtigung von Nachhaltigkeit, Demokratie-, Rechts- und Friedenserziehung vertieft analysieren."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g04-78a925b6",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-INTERNATIONALE-POLITIK-EU (4): Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.",
+      "description": "Source-Ziel aus Leistungskurs: internationale Politik und Europa: Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.",
+      "sourceText": "Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.",
+      "sourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (4)",
+      "parentBulletText": "Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: internationale Politik und Europa.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+      ],
+      "rawSourceText": "Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen.",
+      "rawSourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (4)",
+      "rawParentBulletText": "Theorien und rechtliche Grundlagen internationaler Beziehungen auf aktuelle Konflikte übertragen."
+    },
+    {
+      "id": "de-mv-sozialkunde-wirtschaft-sekii-full-mv-go-lk-internationale-politik-eu-g05-943991fb",
+      "passageId": "de-mv-sozialkunde-wirtschaft-sekii-full:mv-go-lk-internationale-politik-eu",
+      "topicCode": "MV-GO-LK-INTERNATIONALE-POLITIK-EU",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "MV MV-GO-LK-INTERNATIONALE-POLITIK-EU (5): Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "description": "Source-Ziel aus Leistungskurs: internationale Politik und Europa: Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "sourceText": "Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "sourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (5)",
+      "parentBulletText": "Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "sourceRef": "Rahmenplan Sozialkunde Qualifikationsphase Mecklenburg-Vorpommern, Leistungskurs: internationale Politik und Europa.",
+      "courseLevel": "LK",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-MV",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:MV-GO-LK-INTERNATIONALE-POLITIK-EU"
+      ],
+      "rawSourceText": "Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen.",
+      "rawSourceSpan": "MV-GO-LK-INTERNATIONALE-POLITIK-EU (5)",
+      "rawParentBulletText": "Globale Herausforderungen und Lösungsansätze mit digitalen Simulationen, Schemata, Mindmaps oder Präsentationen darstellen."
+    }
+  ]
+}

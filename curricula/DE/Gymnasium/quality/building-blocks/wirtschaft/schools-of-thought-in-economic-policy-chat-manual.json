@@ -1,0 +1,1128 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "2ef4fef0-c4fc-5724-8941-fc746fb9c604",
+ "label": "schools-of-thought-in-economic-policy",
+ "title": "Denkschulen der Wirtschaftspolitik",
+ "taskId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+ "contentSha256": "sha256:32caa32f331cff299b66965686f9cb5484aa31479ca1804cdb5a1473ec6f833c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/manual/walk-manual-transcript-89.json",
+   "finalSha256": "sha256:18d8a05ae48e9822946187c7c7c67ee236a732763e159ec86db1ac5f52e0351b",
+   "sha256": "sha256:14086147150e3cd7d98d906df3f8b3e0516a94fe4d5a71a066bb6d5cc21aa45f",
+   "bytes": 353160,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d83b553b2f2b69d08ae33089840961ea7b1c791bceb02e05c4419154ac254254",
+    "rubricRevision": "sha256:60267856bb936537b6341e62ab28980d81b25b7f814b9d988e1463fe2c28ed8c",
+    "fingerprint": "sha256:ef8c590f6275fbef732d601494df7570698a2a03437f6a01946919f9f3a94ded",
+    "passedAt": "2026-12-28T22:20:44.163281Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d83b553b2f2b69d08ae33089840961ea7b1c791bceb02e05c4419154ac254254",
+    "rubricRevision": "sha256:60267856bb936537b6341e62ab28980d81b25b7f814b9d988e1463fe2c28ed8c",
+    "fingerprint": "sha256:ef8c590f6275fbef732d601494df7570698a2a03437f6a01946919f9f3a94ded",
+    "passedAt": "2026-12-28T22:20:44.163281Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+   "toTitle": "Die Lastverteilung einer Steuer im Marktmodell bestimmen",
+   "to": {
+    "block": "who-bears-the-tax-burden",
+    "unitId": "d6be0024-504e-5cb3-8123-82d69278b7c5"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 12,
+   "goalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 15,
+   "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:17:22.223Z",
+   "endedAt": "2026-12-28T22:18:37.121Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:18:37.863Z",
+   "endedAt": "2026-12-28T22:21:10.376Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "120242ff-f251-54a5-ae30-fc3c22ab6f25": "Volkswirtschaftliche Denkschulen vergleichen",
+  "9ca0e3c9-005e-5c8d-8157-3642e11f245e": "Ordnungspolitische Konzepte kritisch beurteilen",
+  "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694": "Zwei Gutachten zu einer Rezession",
+  "ce64cec3-8a8b-521c-ad12-7ced6ce1da70": "Die Lastverteilung einer Steuer im Marktmodell bestimmen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht",
+  "6ac71ad7-5680-594d-bcf3-43a7c525b837": "Die Wettbewerbspolitik der Europäischen Union beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7324,
+  "learnerUsd": 0.1345,
+  "totalUsd": 0.8669
+ },
+ "startedAt": "2026-12-28T22:17:22.223Z",
+ "finishedAt": "2026-12-28T22:21:10.376Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **5 Lernkarten fällig**. Du kannst zuerst die Karten machen oder direkt mit dem Thema loslegen.\n\n**Dein aktives Lernziel: Volkswirtschaftliche Denkschulen vergleichen**\n\nIm erfundenen Modellland kaufen die Menschen weniger, und viele verlieren ihre Arbeit. Drei Beraterinnen sehen dieselbe Tabelle und raten Gegensätzliches.\n\n| | Jahr 1 | Jahr 2 |\n|---|---|---|\n| Geldmenge in Milliarden Euro | 500 | 475 |\n| Umlauf je Euro | 2 | 2 |\n| Ausgaben in Milliarden Euro | 1 000 | 950 |\n\nDer Umlauf gibt an, wie oft ein Euro im Jahr im Durchschnitt für neue Waren und Dienstleistungen ausgegeben wird. Es gilt: **Geldmenge × Umlauf = Ausgaben**.\n\n**Deine erste Vermutung:** Wie können drei Fachleute aus denselben Zahlen Verschiedenes folgern, ohne sich zu verrechnen? Was könnte den Rückgang ausgelöst haben?\n\nDu musst noch nichts über die Denkschulen wissen. Wenn du magst, erkläre ich dir zuerst Neoklassik, Keynesianismus und Monetarismus an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "120242ff-f251-54a5-ae30-fc3c22ab6f25"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Tabelle zeigt nur, dass Geldmenge mal Umlauf sinkt (500 · 2 = 1 000 und 475 · 2 = 950, also 5 % weniger), aber nicht, warum. Eine Beraterin könnte sagen, die Zentralbank hat das Geld verknappt, eine andere, die Leute geben aus Unsicherheit weniger aus, und eine dritte, dass Löhne und Preise sich nur anpassen müssen.\n\nErklär mir bitte zuerst die drei Denkschulen an diesem Beispiel.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Die Tabelle zeigt, **was** passiert ist, aber nicht, **warum**. Und sie sagt auch nicht, ob die 5 % weniger Ausgaben niedrigere Preise oder weniger Produktion bedeuten.\n\n**Neoklassik: „Die Preise können das auffangen.“**\n- **Preise:** Preise und Löhne sind beweglich, wenn nichts sie festhält. Sinken alle um 5 %, kauft man mit 950 Milliarden so viel wie vorher mit 1 000 Milliarden.\n- **Geld:** Es bestimmt auf Dauer nur das Preisniveau. Wie viel hergestellt wird, hängt von Arbeit, Maschinen und Technik ab.\n- **Staat:** Er soll abbauen, was Preise und Löhne festhält.\n\n**Keynesianismus: „Es fehlt Nachfrage.“**\n- **Preise:** Löhne und Preise ändern sich nur zögernd. Deshalb verkaufen die Betriebe weniger, produzieren weniger und entlassen Leute.\n- **Geld:** In unsicheren Zeiten wird Geld festgehalten, und mehr Geld allein hilft wenig.\n- **Staat:** Er soll die fehlende Nachfrage durch eigene Ausgaben ersetzen.\n\n**Monetarismus: „Das Geld ist knapp geworden.“**\n- **Preise:** Sie passen sich verzögert an. Zuerst sinkt vor allem die Produktion, auf Dauer zeigt sich der Rückgang vor allem in den Preisen.\n- **Geld:** Der Umlauf ist recht stabil, deshalb steuert die Geldmenge die Ausgaben.\n- **Staat und Zentralbank:** Die Zentralbank soll den Rückgang stoppen und die Geldmenge dann gleichmäßig wachsen lassen. Staatsprogramme kommen oft zu spät.\n\n**Ein Punkt zu deinem Unsicherheits-Argument:** In dieser Tabelle bleibt der Umlauf bei 2, gesunken ist die Geldmenge. Eine Keynesianerin kann das so erklären: Unsichere Betriebe leihen weniger und zahlen Kredite zurück. Dadurch verschwindet Geld. Die Monetaristin liest es umgekehrt: Erst sank die Geldmenge, *deshalb* sanken die Ausgaben.\n\n---\n\nWenn etwas unklar ist, frag nach. Sonst probier es an einem neuen Fall:\n\n**Mehr Geld für Inselland**\nIm erfundenen Inselland erhöht die Zentralbank die Geldmenge von 200 auf 220 Milliarden Euro. Bisher wurde jeder Euro im Durchschnitt 3-mal im Jahr für neu hergestellte Waren und erbrachte Dienstleistungen ausgegeben. Vorleistungen wie das Mehl im Brot sind nur im Endpreis erfasst. Die jährlichen Ausgaben betrugen also 600 Milliarden Euro. Drei Beraterinnen sagen voraus, was nun geschieht:\n\n- **Frau Adu:** „Die Menschen fürchten um ihre Arbeit und lassen das neue Geld auf dem Konto. Die Ausgaben bleiben bei 600 Milliarden Euro.“\n- **Frau Brandt:** „Der Umlauf bleibt gleich. Erst stellen die Betriebe mehr her. Nach ein bis zwei Jahren steigen vor allem die Preise.“\n- **Frau Celik:** „Preise und Löhne passen sich an. Mehr Geld baut keine Maschine. Alles wird teurer, aber hergestellt wird so viel wie ohne das neue Geld.“\n\n**a)** Berechne die Ausgaben mit der neuen Geldmenge, wenn der Umlauf bei 3 bleibt. Berechne dann den Umlauf, der zu Frau Adus Vorhersage gehört.\n\n**b)** Ordne jede Vorhersage einer Denkschule zu. Begründe mit einer Annahme über Preise oder Geld. Nenne dazu, was jede Schule dem Staat oder der Zentralbank raten würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nAusgaben bei Umlauf 3: 220 · 3 = 660 Milliarden Euro, also 60 Milliarden bzw. 10 % mehr als vorher.\nUmlauf bei Frau Adu: Geldmenge · Umlauf = Ausgaben, also Umlauf = 600 / 220 ≈ 2,73.\nProbe: 220 · 2,73 ≈ 600. Der Umlauf sinkt also gerade so stark, dass das neue Geld nichts bewirkt.\n\n**b)**\n- **Frau Adu: Keynesianismus.** Annahme zum Geld: In unsicheren Zeiten wird es festgehalten, der Umlauf sinkt. Rat: Mehr Geld allein reicht nicht, der Staat soll selbst mehr ausgeben, um die Nachfrage zu erhöhen.\n- **Frau Brandt: Monetarismus.** Annahme: Der Umlauf ist stabil und die Preise passen sich erst verzögert an. Deshalb steigt zuerst die Produktion, später vor allem das Preisniveau. Rat: Die Zentralbank soll nicht sprunghaft eingreifen, sondern die Geldmenge gleichmäßig wachsen lassen. Eine plötzliche Erhöhung um 10 % wäre wahrscheinlich zu viel und brächte Inflation. Von Staatsprogrammen hält diese Schule wenig.\n- **Frau Celik: Neoklassik.** Annahme: Preise und Löhne sind beweglich, und Geld bestimmt nur das Preisniveau, nicht die Produktion. Bei gleichem Umlauf wären die Preise dann etwa 10 % höher. Rat: Die Zentralbank soll die Geldmenge nicht zur Ankurbelung nutzen, und der Staat soll eher Hindernisse für bewegliche Preise und Löhne abbauen.",
+   "coach": [
+    "**Beides stimmt, und gut begründet.**\n\n- **a)** 660 Milliarden Euro und ein Umlauf von etwa 2,73 sind richtig. Du hast auch erkannt, was die Zahl bedeutet: Der sinkende Umlauf gleicht das neue Geld genau aus.\n- **b)** Alle drei Zuordnungen passen. Besonders gut ist, dass du Brandt und Celik unterschieden hast: Bei Brandt wirkt das Geld vorübergehend auch auf die Produktion, bei Celik nur auf die Preise.\n\nJetzt fehlt noch der umgekehrte Weg: von einem Rat zurück zu den Annahmen.\n\n**d)** Jemand rät, ein Gesetz solle der Zentralbank vorschreiben, die Geldmenge jedes Jahr um 3 % zu erhöhen, in guten wie in schlechten Zeiten.\n\n1. Zu welcher Denkschule passt dieser Rat?\n2. Was nimmt diese Person über den Umlauf an, und was über Eingriffe je nach Lage?\n3. Nenne eine Beobachtung, die gegen ihren Rat sprechen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)**\n\n1. **Monetarismus.** Eine feste Regel für das Wachstum der Geldmenge ist genau der Rat \"gleichmäßig wachsen lassen\".\n\n2. **Umlauf:** Die Person nimmt an, dass er recht stabil ist oder sich zumindest vorhersehbar ändert. Dann wachsen die Ausgaben mit der Geldmenge auch um etwa 3 % im Jahr.\n**Eingriffe je nach Lage:** Sie hält wenig davon, weil sie erst verzögert wirken. Bis die Maßnahme greift, kann sich die Lage schon gedreht haben, und dann verstärkt sie die Schwankung eher.\n\n3. **Gegenbeobachtung:** Der Umlauf schwankt stark und unvorhersehbar, zum Beispiel bricht er in einer Krise ein.\nRechnung mit den Modellland-Zahlen, angenommen der Umlauf fällt von 2 auf 1,8:\n- Geldmenge: 500 · 1,03 = 515 Milliarden Euro\n- Ausgaben: 515 · 1,8 = 927 Milliarden Euro\n- Vergleich mit vorher: 927 / 1 000 = 0,927, also etwa 7,3 % weniger\n\nTrotz eingehaltener Regel würden die Ausgaben also sinken. Dann müsste die Zentralbank die Geldmenge viel stärker erhöhen, was die Regel verbietet. Um die 1 000 zu halten, bräuchte sie 1 000 / 1,8 ≈ 556 Milliarden, also rund 11 % mehr Geld.",
+   "coach": [
+    "**d) ist vollständig richtig.** Du hast den Rat dem Monetarismus zugeordnet und die Annahmen dahinter offengelegt. Auch deine Rechnung stimmt: Fällt der Umlauf auf 1,8, sinken die Ausgaben trotz Regel um 7,3 %. Damit zeigst du genau, woran die Regel scheitern kann.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Volkswirtschaftliche Denkschulen vergleichen“**, und es ist gespeichert.\n\nEs sind **5 Lernkarten fällig**. Die kannst du zuerst machen. Danach käme als nächstes Thema **„Ordnungspolitische Konzepte kritisch beurteilen“**.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zu den Denkschulen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "120242ff-f251-54a5-ae30-fc3c22ab6f25",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9ca0e3c9-005e-5c8d-8157-3642e11f245e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ordnungspolitische Konzepte kritisch beurteilen**\n\nDu kennst schon die Annahmen der Denkschulen. Jetzt geht es darum, mit ihnen eine Regel oder Maßnahme zu **kritisieren**.\n\n**Der Fall:** Modellland steckt in einer Rezession, das Land stellt also weniger her als zuvor. Die Werft Ankerhof hat riskante Aufträge angenommen und Verluste gemacht. Sie bittet den Staat um Geld, sonst verlieren 3 000 Beschäftigte ihre Arbeit. Die Regierung lehnt ab: „Bei uns gilt eine Regel. Der Staat rettet kein einzelnes Unternehmen.“\n\n**Deine erste Idee:**\n1. Welchen Sinn könnte diese Regel haben?\n2. Was könnte jemand dagegen einwenden, der keynesianisch denkt?\n\nEine grobe Vermutung reicht. Wenn du lieber zuerst die Erklärung möchtest, zeige ich dir an diesem Fall die beiden Konzepte dahinter: das **ordoliberale Konzept** und die **Globalsteuerung**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. „Volkswirtschaftliche Denkschulen vergleichen“ ist als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ordnungspolitische Konzepte kritisch beurteilen\n\nIn dieser Einheit sind **5 Lernkarten fällig**. Du kannst zuerst diese Karten üben oder direkt mit dem Lernziel weitermachen.\n\n**Zum Lernziel:** Modellland steckt in einer Rezession. Die Werft Ankerhof hat riskante Aufträge angenommen, Verluste gemacht und bittet den Staat um Geld. Sonst verlieren 3.000 Beschäftigte ihre Arbeit. Die Regierung lehnt ab: „Bei uns gilt eine Regel. Der Staat rettet kein einzelnes Unternehmen.“\n\nEs geht darum, woher eine solche Regel kommt und wie man sie aus der Sicht eines anderen Konzepts kritisieren kann.\n\nWenn du direkt einsteigen willst: **Was spricht deiner Meinung nach für diese Regel?** Eine erste Vermutung reicht. Ich kann dir die beiden Konzepte, Ordoliberalismus und Globalsteuerung, auch zuerst erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Wenn der Staat einzelne Firmen rettet, gehen Unternehmen riskantere Geschäfte ein, weil sie darauf setzen, dass am Ende der Steuerzahler zahlt. Außerdem wäre das unfair gegenüber den Konkurrenten, die vorsichtig gewirtschaftet haben.",
+   "coach": [
+    "Das ist ein guter Start. Dein erstes Argument ist der Kern des **Haftungsprinzips** im Ordoliberalismus: Wer entscheidet und die Gewinne behält, soll auch die Verluste tragen. Sonst lohnt sich Risiko, weil ein Teil davon bei anderen landet.\n\nAuch dein Fairnessargument passt. Ordoliberal gedacht geht es dabei um den **Wettbewerb**: Wird die riskante Werft gerettet, hat die vorsichtige Konkurrenz das Nachsehen, und Arbeit und Kapital bleiben womöglich dort, wo sie schlechter eingesetzt sind.\n\nDahinter steht eine Grundidee: Der Staat setzt **verlässliche Regeln für alle** und greift nicht fallweise in das Marktergebnis ein, auch wenn eine Branche Druck macht.\n\nDie **Globalsteuerung** setzt woanders an. Sie ist keynesianisch begründet:\n\n- Preise und Löhne passen sich nur träge an.\n- Betriebe investieren und stellen ein, wenn sie mit Absatz rechnen.\n- Eine Rezession kann sich deshalb selbst verstärken, und der Staat soll die **gesamte Nachfrage** steuern.\n\n**Jetzt bist du dran.** Ein Verteidiger der Regel sagt: „Die 3.000 Entlassenen finden schon bald anderswo Arbeit.“\n\nKritisiere das aus Sicht der Globalsteuerung:\n\n1. Was setzt dieses Argument voraus?\n2. Trifft das in der Rezession zu?\n3. Was folgt daraus, auch für Leute, die mit der Werft nichts zu tun haben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Voraussetzung:** Das Argument setzt voraus, dass es anderswo genug offene Stellen gibt, die auch zu den Werftarbeitern passen. Außerdem müssten Löhne und Preise schnell reagieren, damit der Arbeitsmarkt die Entlassenen bald wieder aufnimmt.\n\n2. **In der Rezession:** Das trifft eher nicht zu. Die Nachfrage ist schwach, viele Betriebe rechnen mit wenig Absatz und stellen deshalb kaum ein oder entlassen selbst. Löhne und Preise passen sich nur träge an. Ein Schweißer von der Werft findet dann wahrscheinlich nicht so schnell etwas Neues.\n\n3. **Folgen:** Die Entlassenen haben weniger Einkommen und geben weniger aus, zum Beispiel beim Bäcker, im Handwerk oder im Restaurant. Auch Zulieferern der Werft fehlen Aufträge. Dadurch sinkt dort ebenfalls der Umsatz, es kann weitere Entlassungen geben, und die Nachfrage fällt noch mehr. So verstärkt sich die Rezession selbst und trifft auch Leute, die nie mit der Werft zu tun hatten.\n\nDaraus folgt für mich aber noch nicht, dass der Staat die Werft retten muss. Die Globalsteuerung will ja die gesamte Nachfrage stützen, also zum Beispiel durch öffentliche Investitionen oder Steuersenkungen. Dann bliebe die Haftung für die Werft bestehen, und die Entlassenen hätten trotzdem bessere Chancen auf eine neue Stelle. Stimmt das so?",
+   "coach": [
+    "**Ja, das stimmt.** Die Kritik trifft die Annahme, dass Entlassene bald Arbeit finden, sie verlangt aber keine Rettung der Werft. Stark ist auch, wie du die Kette bis zur sich selbst verstärkenden Rezession ziehst.\n\nZwei Einschränkungen: Mehr Gesamtnachfrage *kann* die Chancen verbessern, garantiert dem Schweißer aber keine passende Stelle. Und die Kritik trägt nur, solange tatsächlich Nachfrage fehlt.\n\nJetzt drehen wir die Richtung um: **Du kritisierst eine Maßnahme der Globalsteuerung aus ordoliberaler Sicht**, diesmal ohne Vorerklärung von mir.\n\n**Ein Gesetz gegen die nächste Krise**\n\nDas erfundene Bergland plant ein Konjunkturgesetz: „Steigt die Arbeitslosenquote über 7 %, vergibt der Staat zusätzliche Bauaufträge für 10 Milliarden Euro. Das Geld leiht er sich. Im nächsten Aufschwung zahlt er es zurück.“\n\nOhne Gesetz hat der Staat das schon zweimal versucht (Modelldaten):\n\n| | erster Abschwung | zweiter Abschwung |\n|---|---|---|\n| Dauer des Abschwungs in Monaten | 12 | 10 |\n| Monate vom Beginn des Abschwungs bis zum ersten Bauauftrag | 14 | 9 |\n| geliehen in Milliarden Euro | 10 | 10 |\n| im folgenden Aufschwung zurückgezahlt in Milliarden Euro | 2 | 3 |\n\n**a)** Kritisiere aus ordoliberaler Sicht die Annahme, dass die Aufträge rechtzeitig wirken. Nutze zwei Zeitangaben aus der Tabelle und erkläre die mögliche Folge für das neue Programm. Berechne außerdem die Summe der beiden Restbeträge, die am Ende des jeweiligen Aufschwungs offen waren.\n\n**b)** Jemand sagt: „Ordoliberale wollen, dass der Staat nichts tut. Deshalb lehnen sie das Gesetz ab.“ Finde den Denkfehler. Erkläre, was aus ordoliberaler Sicht gegen die Wahl der Baubranche spricht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kommen die Aufträge rechtzeitig?**\n\n- Im ersten Abschwung kam der erste Bauauftrag nach 14 Monaten, der Abschwung dauerte aber nur 12. Der Auftrag kam also 14 − 12 = 2 Monate nach dessen Ende.\n- Im zweiten Abschwung kam er nach 9 von 10 Monaten, also erst 1 Monat vor Schluss. Bis gebaut und bezahlt wird, ist der Abschwung wahrscheinlich vorbei.\n\nMögliche Folge für das neue Programm: Die Nachfrage kommt erst im Aufschwung an. Dann verstärkt sie ihn, statt die Rezession zu dämpfen, und kann die Preise treiben, vor allem am Bau. Das Gesetz könnte die Entscheidung zwar beschleunigen, weil die 7 % als Auslöser feststehen. Planung und Ausschreibung brauchen aber trotzdem Zeit, und die Arbeitslosenquote steigt meist erst verzögert.\n\nRestbeträge: (10 − 2) + (10 − 3) = 8 + 7 = **15 Milliarden Euro** (ohne Zinsen). Probe: 20 geliehen − 5 zurückgezahlt = 15. Das Versprechen, im Aufschwung zurückzuzahlen, wurde also beide Male nicht eingehalten.\n\n**b) Der Denkfehler**\n\nOrdoliberale wollen nicht, dass der Staat nichts tut. Er soll stark sein und den Ordnungsrahmen setzen und durchsetzen, zum Beispiel Haftung, Wettbewerbsrecht und stabiles Geld. Abgelehnt werden vor allem fallweise Eingriffe in den Wirtschaftsprozess. Der Denkfehler ist also, „keine Eingriffe in den Ablauf“ mit „gar kein Staat“ gleichzusetzen.\n\nGegen die Wahl der Baubranche spricht:\n- Eine Branche wird bevorzugt, obwohl auch andere unter der Rezession leiden. Das verzerrt Preise und Wettbewerb.\n- Baufirmen könnten sich auf die Staatsaufträge einstellen, Kapazitäten behalten, die der Markt sonst nicht braucht, und Druck für weitere Programme machen.\n- Arbeitslose aus anderen Berufen, etwa Verkäuferinnen, hilft es höchstens indirekt.\n\nEine Frage habe ich noch: Das Gesetz ist ja selbst eine feste Regel. Wäre es dann für Ordoliberale nicht eigentlich in Ordnung?",
+   "coach": [
+    "**Du hast das Lernziel erreicht, und es ist gespeichert.** Du hast in beide Richtungen kritisiert: beim Werftfall aus Sicht der Globalsteuerung, beim Bauprogramm aus ordoliberaler Sicht.\n\n- **Zu a):** Zeitvergleich und die 15 Milliarden stimmen, ebenso die Folge für das neue Programm. Nur eine Präzisierung: Die beiden früheren Versuche liefen ohne Gesetz. Die Daten zeigen, dass nur ein kleiner Teil zurückgezahlt wurde, aber nicht, dass damals ein Versprechen gebrochen wurde. Für das neue Gesetz wecken sie Zweifel.\n- **Zu b):** Die Unterscheidung zwischen Ordnung setzen und in den Ablauf eingreifen trifft den Kern.\n\n**Zu deiner Frage:** Eine feste Regel allein genügt nicht, es kommt auf ihren Inhalt an. Das Gesetz macht den Eingriff zwar berechenbar, was ordoliberal besser ist als eine Entscheidung nach Lobbydruck. Es schreibt aber weiterhin Nachfragesteuerung vor und begünstigt eine Branche. Anders wäre eher eine Regel zu beurteilen, die für alle gilt und ohne gezielte Auswahl wirkt, etwa eine Arbeitslosenversicherung, die im Abschwung von selbst Einkommen stützt. Wie weit Ordoliberale das mittragen, hängt auch von der Ausgestaltung ab.\n\nAls Nächstes sind **5 Lernkarten dieser Einheit fällig**. Danach folgt die Prüfungsaufgabe „Zwei Gutachten zu einer Rezession“.\n\n**Möchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ca0e3c9-005e-5c8d-8157-3642e11f245e",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Vor dem nächsten Schritt ist in dieser Einheit noch **1 Lernkarte fällig**.\n\nDanach kommt die Prüfungsaufgabe **„Zwei Gutachten zu einer Rezession“**. Die bearbeitest du allein und gibst sie einmal vollständig ab, ohne Hinweise von mir.\n\n**Erst die Lernkarte, oder direkt zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Gutachten zu einer Rezession\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie am Ende **zusammen in einer Abgabe** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Material: Modellland in der Rezession**\n\n| | Jahr 1 | Jahr 2 |\n|---|---|---|\n| Geldmenge in Milliarden Euro | 800 | 840 |\n| Ausgaben für neu hergestellte Waren und erbrachte Dienstleistungen in Milliarden Euro | 2 400 | 2 310 |\n| Arbeitslosenquote | 5 % | 8 % |\n\nVorleistungen sind nur im Endpreis erfasst. Die Preise sind im Durchschnitt gleich geblieben.\n\n**Gutachten Birke:** „Die Betriebe haben ihre Preislisten kaum geändert, und die Löhne stehen in Verträgen. Stattdessen haben sie Schichten gestrichen. Billigere Kredite allein helfen nicht, denn niemand erweitert eine Halle, die halb leer steht. Der Staat soll jetzt für 30 Milliarden Euro die Häfen sanieren. Dann haben Baufirmen wieder Arbeit, und ihre Beschäftigten kaufen wieder ein.“\n\n**Gutachten Linde:** „Viele Preise und Löhne sind per Gesetz auf dem Stand von Jahr 1 festgeschrieben. Könnten sie sich bewegen, fänden Angebot und Nachfrage wieder zusammen. Diese Gesetze soll der Staat streichen. Mit der Geldmenge hat der Rückgang nichts zu tun. Mehr Geld macht auf Dauer nur alles teurer. Außerdem soll der Staat für 30 Milliarden Euro die Häfen sanieren. Heute warten Schiffe dort zwei Tage. Geht es schneller, sinken die Kosten vieler Betriebe auf Dauer, und das Land kann mehr herstellen.“\n\n**Zeitungskommentar:** „Die Ausgaben sind gesunken. Also hat die Zentralbank zu wenig Geld bereitgestellt. Denn jeder Euro wird in jedem Jahr gleich oft ausgegeben.“\n\n**Entwurf für ein Ausgabengesetz:** „Der Staat legt die Gesamthöhe seiner jährlichen Ausgaben für zehn Jahre im Voraus fest. In dieser Zeit darf er sie nicht ändern, auch nicht in einer Rezession.“\n\nDazu ist bekannt:\n- In den letzten zehn Jahren hat der Staat seine Ausgabenpläne 14-mal geändert. Sechs Änderungen halfen einzelnen Branchen, die vorher laut Hilfe gefordert hatten.\n- In Jahr 2 wurden 200 Betriebe befragt, die eine Investition verschoben haben. Als Hauptgrund nannten 124 zu wenige Aufträge, 46 ständig neue Pläne des Staates und 30 etwas anderes.\n\n---\n\n### Aufgaben\n\n**A.** Welche Denkschule passt zu jedem Gutachten am besten: Neoklassik, Keynesianismus oder Monetarismus? Begründe jede Zuordnung mit zwei Annahmen, die du am Text belegst. Wähle sie aus den drei Bereichen Preise, Geld und Rolle des Staates. Stell dir dann vor: Die Rezession ist vorbei, alle Baufirmen sind voll ausgelastet, und die Häfen sind noch nicht saniert. Gib für jedes Gutachten an, ob sein Grund für die Sanierung dann noch gilt.\n\n**B.** Prüfe den Schluss des Zeitungskommentars. Berechne dazu den Umlauf in beiden Jahren und vergleiche die Annahme des Kommentars mit der des Monetarismus. Erkläre im monetaristischen Modell, wann eine steigende Geldmenge zu höheren Ausgaben führt. Erkläre auch, unter welchen Bedingungen dann zunächst vor allem die Produktion und auf Dauer vor allem die Preise reagieren. Leite daraus den monetaristischen Rat an die Zentralbank ab. Berechne außerdem, welche Geldmenge in Jahr 2 bei unverändertem Umlauf zu den beobachteten Ausgaben gepasst hätte.\n\n**C.** Begründe aus ordoliberaler Sicht, wie die geplante Bindung der Staatsausgaben ein Problem für die Betriebe oder den Wettbewerb mildern könnte. Leite dann aus den Annahmen der Globalsteuerung her, wie sich ein Mangel an Aufträgen in der Wirtschaft fortsetzen kann und welche dauernde Aufgabe der Staat deshalb bekommt. Gib außerdem an, warum die Entscheidung über das Ausgabengesetz zur Ordnungspolitik gehört und nicht zur Prozesspolitik.\n\n**D.** Eine Abgeordnete sagt: „Die Globalsteuerung lehnt das Ausgabengesetz ab. Damit ist es widerlegt.“ Erkläre, was dieser Kritik fehlt. Prüfe aus Sicht der Globalsteuerung, wann die feste Gesamthöhe der Ausgaben im Abschwung zum Problem werden kann. Bedenke, dass der Staat innerhalb der festen Summe Geld für andere Zwecke einsetzen darf. Stütze deine Kritik auf eine Angabe aus dem Material und erkläre die mögliche Folge. Nenne zum Schluss eine Angabe aus dem Material, mit der die ordoliberale Seite antworten kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung der Gutachten**\n\n**Birke: Keynesianismus**\n- *Preise:* Preise und Löhne sind träge (\"Preislisten kaum geändert\", \"Löhne stehen in Verträgen\"). Deshalb passen sich die Mengen an (\"Schichten gestrichen\").\n- *Rolle des Staates:* Er soll die fehlende Nachfrage selbst schaffen (Häfen für 30 Milliarden, die Bauleute \"kaufen wieder ein\"), weil billige Kredite bei halb leeren Hallen nicht reichen.\n\n**Linde: Neoklassik**\n- *Preise:* Bewegliche Preise und Löhne bringen Angebot und Nachfrage wieder zusammen. Das Hindernis ist die gesetzliche Festschreibung.\n- *Geld:* Die Geldmenge erklärt den Rückgang nicht, und mehr Geld erhöht auf Dauer nur die Preise. Dem Monetarismus ordne ich Linde deshalb nicht zu, denn dort wirkt Geld kurzfristig durchaus auf die Produktion.\n\n**Nach der Rezession**\n- *Birke:* Der Grund gilt nicht mehr. Es fehlt keine Nachfrage, und die Baufirmen sind ausgelastet. Zusätzliche Aufträge würden eher die Baupreise treiben oder andere Bauvorhaben verdrängen.\n- *Linde:* Der Grund gilt weiter. Schnellere Häfen senken die Kosten auf Dauer und erhöhen die Produktionsmöglichkeiten. Der Zeitpunkt wäre wegen der vollen Auslastung aber teuer.\n\n**B. Zeitungskommentar**\n\nUmlauf = Ausgaben / Geldmenge\n- Jahr 1: 2 400 / 800 = 3\n- Jahr 2: 2 310 / 840 = 2,75\n\nDer Schluss ist nicht haltbar. Er setzt voraus, dass der Umlauf jedes Jahr gleich ist, er ist aber gesunken. Die Geldmenge ist sogar um 5 % gestiegen, während die Ausgaben um 3,75 % gefallen sind. Der Monetarismus behauptet keinen in jedem Jahr gleichen Umlauf, sondern nur einen stabilen, auf längere Sicht vorhersehbaren.\n\n**Monetaristisches Modell** (Geldmenge × Umlauf = Preise × Produktion):\n- Bei stabilem Umlauf führt mehr Geld zu höheren Ausgaben.\n- Zunächst reagiert vor allem die Produktion, wenn Kapazitäten frei sind, Preise und Löhne noch träge sind und die Leute die Inflation noch nicht erwarten.\n- Auf Dauer passen sich Erwartungen, Löhne und Preise an. Die Produktion hängt dann von den Produktionsmöglichkeiten ab, also steigen vor allem die Preise.\n- *Rat:* Die Zentralbank soll die Geldmenge stetig wachsen lassen, ungefähr im Tempo der Produktionsmöglichkeiten, und nicht fallweise gegensteuern, weil Geld verzögert und schwer vorhersehbar wirkt.\n\n**Passende Geldmenge bei Umlauf 3:** 2 310 / 3 = **770 Milliarden Euro**. Probe: 770 × 3 = 2 310. Tatsächlich waren es 840, also 70 Milliarden mehr.\n\n**C. Ausgabengesetz**\n\n**Ordoliberal:** Die Bindung macht die Politik verlässlicher. 46 von 200 Betrieben (23 %) haben vor allem wegen ständig neuer Staatspläne nicht investiert. Außerdem wird es schwerer, für einzelne Branchen zusätzliches Geld zu fordern, weil die Summe feststeht. Das kann den Wettbewerb schützen. Ganz verhindert wird die Bevorzugung nicht, da innerhalb der Summe umgeschichtet werden kann.\n\n**Globalsteuerung:** Preise und Löhne reagieren träge. Fehlen Aufträge, streichen Betriebe Schichten und entlassen. Die Einkommen sinken, es wird weniger gekauft, und es fehlen noch mehr Aufträge. Weil auch weniger investiert wird, verstärkt sich das. Der Staat bekommt deshalb die dauernde Aufgabe, die gesamte Nachfrage zu steuern: im Abschwung stützen, im Boom bremsen.\n\n**Ordnungspolitik:** Das Gesetz legt für zehn Jahre eine Regel fest, an die sich auch der Staat halten muss. Es gestaltet den Rahmen und ist kein einzelner Eingriff in den laufenden Wirtschaftsprozess.\n\n**D. Die Kritik der Abgeordneten**\n\n**Was fehlt:** Dass ein anderes Konzept etwas ablehnt, widerlegt es noch nicht. Man muss die Gründe nennen, prüfen, ob die Annahmen in der Lage zutreffen, und sagen, nach welchem Ziel man urteilt (hier etwa Beschäftigung oder Verlässlichkeit).\n\n**Wann die feste Summe zum Problem wird:** Umschichten darf der Staat, etwa zu Zwecken, die stärker nachfragewirksam sind. Zum Problem wird die Grenze, wenn die private Nachfrage so stark fehlt, dass das nicht reicht und zusätzliche Ausgaben nötig wären. Was der Staat an einer Stelle mehr ausgibt, fehlt an anderer Stelle als Nachfrage.\n\n**Angabe aus dem Material:** 124 von 200 Betrieben (62 %) nennen zu wenige Aufträge als Hauptgrund, außerdem ist die Arbeitslosenquote von 5 % auf 8 % gestiegen. Kann der Staat dann die Gesamtausgaben nicht erhöhen, bleiben Aufträge aus, Investitionen werden weiter verschoben, und der Abschwung kann sich verlängern.\n\n**Antwort der ordoliberalen Seite:** 46 von 200 Betrieben nennen ständig neue Pläne des Staates. Auch die 6 von 14 Änderungen zugunsten einzelner Branchen sprechen für eine Bindung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nDie Prüfungsaufgabe **„Zwei Gutachten zu einer Rezession“** ist damit erfolgreich abgeschlossen und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Gutachten | 3 / 3 | Beide richtig zugeordnet und am Text belegt. Du hast auch begründet, warum Linde nicht monetaristisch ist und welcher Sanierungsgrund nach der Rezession noch gilt. |\n| **B** Umlauf | 3 / 3 | Umlauf 3 und 2,75, die 770 Milliarden und der Weg von der Geldmenge zu Produktion und Preisen stimmen. |\n| **C** Ausgabengesetz | 3 / 3 | Beide Staatsrollen sind aus Wirkungszusammenhängen hergeleitet, nicht nur als „wenig“ gegen „viel Staat“. |\n| **D** Kritik | 3 / 3 | Du zeigst, was der Abgeordneten fehlt, und belegst die mögliche Folge samt Gegenargument mit dem Material. |\n\n**Zwei Ergänzungen aus der Musterlösung**, ohne Einfluss auf die Punkte:\n\n- **Zu C:** Aus dem ordoliberalen Konzept folgt nicht zwingend, dass die Bindung genau zehn Jahre dauern und keine Ausnahme kennen muss. Das kannst du nutzen, wenn du das Gesetz beurteilen sollst: Verlässlichkeit zu befürworten heißt noch nicht, diesen Entwurf zu befürworten.\n- **Zu D:** Die Befragung zeigt, warum Betriebe *bisher* gewartet haben, nicht, wie sie unter dem Gesetz entscheiden würden. Du hast vorsichtig mit „kann“ formuliert, das war richtig.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Danach folgt das Thema „Die Lastverteilung einer Steuer im Marktmodell bestimmen“.\n\n**Möchtest du so weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3cd8ede9-ab61-5a4d-938b-74d9c7f3f694",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist im Kartenfenster geöffnet. Überlege dir erst selbst die Antwort, dann decke auf und bewerte.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Lastverteilung einer Steuer los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lastverteilung einer Steuer im Marktmodell bestimmen\n\n**Die Frage:** In Modellland verkaufen viele kleine Betriebe gleich gute Limonade an viele Kunden. Der Staat führt eine **Mengensteuer von 3 Euro je Kiste** ein, die die Verkäufer ans Finanzamt überweisen. Wer trägt sie wirklich?\n\nSo sieht der Markt an einem Tag ohne Steuer aus:\n\n| Preis in Euro je Kiste | nachgefragte Kisten | angebotene Kisten |\n|---|---|---|\n| 4 | 1 200 | 600 |\n| 6 | 1 000 | 1 000 |\n| 8 | 800 | 1 400 |\n\nDas Gleichgewicht liegt also bei 6 Euro und 1 000 Kisten.\n\n**Was vermutest du:** Was kostet die Kiste nach Einführung der Steuer für die Käufer: 9 Euro, weniger oder mehr? Und warum?\n\nEine erste Idee reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst am Diagramm."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ac71ad7-5680-594d-bcf3-43a7c525b837"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce64cec3-8a8b-521c-ad12-7ced6ce1da70",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

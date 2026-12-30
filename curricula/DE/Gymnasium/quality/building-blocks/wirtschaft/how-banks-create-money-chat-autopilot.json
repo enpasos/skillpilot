@@ -1,0 +1,854 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b303ac63-1c98-502a-823b-0355a08152f7",
+ "label": "how-banks-create-money",
+ "title": "Wie Geld entsteht",
+ "taskId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+ "contentSha256": "sha256:a7768fa362e77af25fca24e80041ce91953aa8c5a06c014f0bbba28088d66b4c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "chosenBy": "backend",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+     "completed": true,
+     "turn": 33,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 7,
+   "stoppedAtGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:07555cde54f3e15851c49817b8b6974600ab78974e049cbc888ff162dd6e0da0",
+    "rubricRevision": "sha256:5a63c650e8ee7249399241a1295bae9375b2646186f324981d99a3cd4fa93bc9",
+    "fingerprint": "sha256:78fbcb54398e9547cf3decb1e5a6c4eb424e53595af01a96b23dccec01605698",
+    "passedAt": "2026-12-28T22:26:44.956777Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 35,
+   "taskCoverage": 1,
+   "handedInTurn": 36,
+   "evaluatedInTurn": 36,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:07555cde54f3e15851c49817b8b6974600ab78974e049cbc888ff162dd6e0da0",
+    "rubricRevision": "sha256:5a63c650e8ee7249399241a1295bae9375b2646186f324981d99a3cd4fa93bc9",
+    "fingerprint": "sha256:78fbcb54398e9547cf3decb1e5a6c4eb424e53595af01a96b23dccec01605698",
+    "passedAt": "2026-12-28T22:26:44.956777Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "toTitle": "Inflationstheorien vergleichen",
+   "to": {
+    "block": "explanations-of-inflation",
+    "unitId": "8be0dbcc-7cc1-5360-8344-6a52f150ddac"
+   },
+   "turn": 36,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 36,
+   "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:24:25.087Z",
+   "endedAt": "2026-12-28T22:24:44.388Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:24:45.102Z",
+   "endedAt": "2026-12-28T22:26:51.116Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3": "Geldschöpfung in Bankbilanzen darstellen",
+  "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d": "Zwei Banken im Modellland",
+  "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5": "Inflationstheorien vergleichen",
+  "b7d0ac08-4ca6-509b-9816-d61815ba27df": "Schulen und Brücken sanieren im Abschwung",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.5724,
+  "learnerUsd": 0.131,
+  "totalUsd": 0.7034
+ },
+ "startedAt": "2026-12-28T22:24:25.087Z",
+ "finishedAt": "2026-12-28T22:26:51.116Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neue Stellen**\n\nZu den Aufträgen gehören 6 Mrd. € : 60 000 € = 100 000 Stellen, also 100 Tsd.\n\n- **Nachfrageorientiert:** Der Lohn bleibt bei 20 €. Aus 500 werden 600 Tsd Stellen, also **+100 Tsd**.\n- **Neoklassisch:** Die neue Nachfrage ist bei 20 € 600, bei 21 € 550 und bei 22 € 500 Tsd. Das Angebot ist 500, 550 und 600. Gleich groß sind beide bei **21 €** mit 550 Tsd Stellen, also **+50 Tsd**.\n\nDer Unterschied kommt von den Annahmen. Im nachfrageorientierten Modell ist der Lohn fest und es gibt genug freie Arbeitskräfte und Maschinen. Im neoklassischen Modell gibt es beim Ausgangslohn keine freien Arbeitskräfte, deshalb muss der Lohn steigen, damit mehr Menschen arbeiten wollen. Auf den übrigen Baustellen sinkt die Nachfrage bei 21 € von 500 auf 450 Tsd Stellen. Die staatlichen Aufträge verdrängen also 50 Tsd Stellen (Probe: 450 + 100 = 550).\n\n**B. Ostried**\n\n500 Stellen sind 25 %, erwartet waren also 2 000.\n\nDie güterwirtschaftliche Erklärung erwartet, dass die Betriebe nach dem Auftrag anfangen, freie Maschinen nutzen, Leute einstellen und so mehr bauen. Passiert ist das großteils nicht: 3 von 4 haben noch nicht angefangen.\n\nDie wahrscheinliche Ursache ist fehlende Finanzierung. Der Staat zahlt erst nach Fertigstellung, die Betriebe müssen Material und Löhne also vorstrecken. Die monetäre Erklärung ergänzt, dass sie dafür Kredit brauchen und die Banken nach ihren Verlusten die meisten Anträge ablehnen. Der Auftrag ist da, aber das Geld zum Anfangen fehlt.\n\nGegen die neoklassische Erklärung spricht, dass die Löhne und die Stellen auf anderen Baustellen gleich geblieben sind. Bei Verdrängung hätten die Löhne steigen und dort Stellen wegfallen müssen.\n\n**C. Behauptung des Ministeriums**\n\nDie Behauptung ist falsch. Richtig rechnen heißt nur, dass das Ergebnis aus den Annahmen folgt, nicht dass die Annahmen auf das Land zutreffen. Eine andere Zahl im zweiten Modell widerlegt es auch nicht, dafür braucht man Beobachtungen.\n\n- **Nachfrageorientiert, \"genug Menschen und Maschinen sind frei\":** Bei den Maschinen passt das (nur 65 % statt 90 % genutzt). Bei den Menschen passt es nur teilweise: 80 Tsd suchen, gebraucht würden 100 Tsd, und Brückenfachkräfte sind kaum darunter.\n- **Neoklassisch, \"der Lohn passt sich an und alle, die wollen, haben Arbeit\":** Das passt für den Bau insgesamt schlecht, denn 80 Tsd suchen zum jetzigen Lohn eine Stelle und die übrigen Löhne haben sich kaum verändert.\n\nBei den **Brücken** passt das neoklassische Modell besser, weil die Löhne der Fachkräfte dort kräftig gestiegen sind und kaum jemand frei ist. Zusätzliche Aufträge dürften dort vor allem die Löhne erhöhen und andere Arbeiten verdrängen.\n\n**D. Entscheidung: Plan verändert umsetzen**\n\nIch würde die Schulaufträge vergeben, mit Abschlagszahlungen schon während der Arbeit, und die Brückenaufträge kleiner machen oder über mehrere Jahre strecken.\n\n- **Grund 1:** Für die Schulen passt das nachfrageorientierte Modell gut. 75 % von 100 Tsd sind 75 Tsd Stellen, dafür gibt es 80 Tsd Suchende (falls sie zu den Arbeiten passen) und freie Maschinen. Bei den Brücken (25 Tsd) fehlen die Fachkräfte.\n- **Grund 2:** Ostried zeigt, dass Aufträge allein nicht reichen, wenn die Betriebe nicht vorfinanzieren können. Allerdings ist das nur ein Kreis, und ich weiß nicht, ob die Banken anderswo auch so vorsichtig sind.\n\n**Beobachtung:** Löhne und Stellen auf den übrigen Baustellen in den nächsten sechs Monaten. Das nachfrageorientierte Modell erwartet, dass beide etwa gleich bleiben und die Stellen am Bau insgesamt steigen. Das neoklassische erwartet steigende Löhne und weniger Stellen auf anderen Baustellen. Bleiben die Löhne gleich und entstehen zusätzliche Stellen, vertraue ich mehr dem nachfrageorientierten Modell. Steigen die Löhne und fallen anderswo Stellen weg, vertraue ich mehr dem neoklassischen, weil dann offenbar doch Arbeitskräfte knapp sind. Dazu müsste man prüfen, ob die Betriebe überhaupt angefangen haben, sonst sagt ein gleicher Lohn wenig.\n\n**Offene Frage:** Welche Schulen und Brücken müssen am dringendsten saniert werden, ist ihr Nutzen also die neuen Schulden wert, die später zurückgezahlt werden müssen?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist das Lernziel erreicht, und die Prüfung ist als gemeistert gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Modellrechnung | 3/3 | 100 Tsd gegenüber 50 Tsd Stellen, neuer Lohn 21 €, Lohnanstieg und Verdrängung erklärt, mit Probe |\n| **B** Ostried | 3/3 | Von der Vorfinanzierung über den Kreditbedarf zur Ablehnung durch die Banken geschlossen, mit Gegenbeleg zum neoklassischen Modell |\n| **C** Behauptung | 3/3 | Rechnung und Wirklichkeit getrennt, beide Modelle an Daten geprüft, Brücken richtig eingeordnet |\n| **D** Entscheidung | 3/3 | Zwei Gründe aus dem Material, eine Beobachtung, die die Modelle unterscheidet, und eine offene Frage |\n\n**Vergleich mit der Musterlösung**\n\nDu liegst inhaltlich nah an ihr, auch beim Vorschlag, früher zu zahlen und die Brückenaufträge zu strecken. Zwei Punkte zum Schärfen, ohne Abzug:\n\n- **Freie Maschinen:** Dass nur 65 % genutzt werden, spricht für freie Kapazität. Offen bleibt aber, ob es die Maschinen sind, die man für Schulen und Brücken braucht.\n- **Deine Beobachtung:** Mehr Stellen am Bau insgesamt erwarten beide Modelle. Unterscheiden kann man sie an den Löhnen und den Stellen auf den übrigen Baustellen, und genau darauf hast du dein Urteil gestützt. Auch dein Hinweis, erst den Baubeginn zu prüfen, ist wichtig.\n\nAls Nächstes folgt **„Geldschöpfung in Bankbilanzen darstellen“**: was bei Kredit, Überweisung und Tilgung in den Bilanzen passiert.\n\nIst es für dich in Ordnung weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7d0ac08-4ca6-509b-9816-d61815ba27df",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geldschöpfung in Bankbilanzen darstellen\n\nDie erfundene Druckerei Falk braucht 10 Millionen Euro für neue Maschinen. Die Ahornbank gibt ihr einen Kredit und schreibt ihn auf Falks Girokonto gut.\n\n**Ahornbank vor dem Kredit (in Millionen Euro)**\n\n| Aktiva | | Passiva | |\n|---|---|---|---|\n| Zentralbankguthaben | 20 | Einlagen (Guthaben der Kunden) | 184 |\n| Kredite | 180 | Eigenkapital | 16 |\n| **Summe** | **200** | **Summe** | **200** |\n\n**Was meinst du: Welche Posten ändern sich durch den Kredit, und fehlt dieses Geld jetzt irgendjemandem?**\n\nEine erste Vermutung reicht. Wenn dir Bankbilanzen noch neu sind, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast, schreib kurz, was du schon gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei der Ahornbank steigen die Kredite um 10 auf 190 und die Einlagen um 10 auf 194, die Bilanzsumme wird also 210 auf beiden Seiten. Das Geld fehlt niemandem, weil kein anderer Kunde etwas abgeben muss und die Bank das Guthaben beim Buchen neu schafft; das Zentralbankguthaben bleibt erst einmal bei 20.",
+   "coach": [
+    "Das stimmt vollständig. Kredite und Einlagen wachsen beide um 10, also wird die Bilanz länger. Falks Guthaben ist neu entstandenes Buchgeld. Reicher ist die Bank dadurch nicht, denn ihr Eigenkapital bleibt bei 16.\n\nJetzt wandert das Geld: **Falk überweist die 10 Millionen Euro an den Maschinenhersteller, der sein Konto bei der Birkenbank hat.**\n\n**Was ändert sich dadurch bei der Ahornbank, bei der Birkenbank und bei der Zentralbank?** Nenne jeweils die Posten und ob sie zur Aktiv- oder Passivseite gehören. Sag auch, was mit der Geldmenge auf den Girokonten insgesamt passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Ziel bleibt offen. Starte dann auf skillpilot.com wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geldschöpfung in Bankbilanzen darstellen\n\n**Die Frage dahinter:** Die Druckerei Falk braucht 10 Millionen Euro für Maschinen. Die erfundene Ahornbank gibt ihr einen Kredit und schreibt ihn auf Falks Girokonto gut. **Wem fehlt dieses Geld jetzt?**\n\nSo sieht die Bank vor dem Kredit aus (in Millionen Euro):\n\n| Aktiva | | Passiva | |\n|---|---|---|---|\n| Zentralbankguthaben | 20 | Einlagen | 184 |\n| Kredite | 180 | Eigenkapital | 16 |\n| **Summe** | **200** | **Summe** | **200** |\n\n- **Einlagen** sind die Guthaben der Kunden auf ihren Konten. Die Bank schuldet ihnen dieses Geld.\n- **Kredite** sind Forderungen der Bank, denn die Kunden müssen sie zurückzahlen.\n- **Zentralbankguthaben** ist das Geld auf dem Konto der Bank bei der Zentralbank.\n\n**Dein erster Versuch:** Welche Posten ändern sich durch den Kredit an Falk, und um wie viel? Und was heißt das für deine Antwort auf die Frage oben?\n\nEine Vermutung reicht völlig. Wenn dir Bilanzen noch nicht vertraut sind, erkläre ich dir die erste Buchung gern vor. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Niemandem fehlt das Geld, weil die Bank es beim Kredit neu schafft und nicht von den Konten anderer Kunden nimmt.\n\nIn der Bilanz steigen nach meiner Rechnung zwei Posten um je 10 Mio. €:\n- Aktiva, Kredite: 180 + 10 = 190 (die Forderung an Falk)\n- Passiva, Einlagen: 184 + 10 = 194 (Falks Guthaben auf dem Girokonto)\n\nZentralbankguthaben (20) und Eigenkapital (16) bleiben gleich. Kontrolle: Aktiva 20 + 190 = 210, Passiva 194 + 16 = 210, das passt.\n\nEine Frage habe ich aber: Was passiert, wenn Falk das Geld an den Maschinenhersteller bei einer anderen Bank überweist? Fehlt es der Ahornbank dann doch?",
+   "coach": [
+    "**Deine Vermutung stimmt, und deine Buchung auch.** Kredite und Einlagen wachsen beide um 10 Mio. €. Das Buchgeld ist neu entstanden, niemandem wurde etwas weggenommen.\n\n**Zur Überweisung:** Ja, jetzt gibt die Ahornbank etwas ab. Die andere Bank, nennen wir sie Birkenbank, will kein bloßes Versprechen der Ahornbank, sondern wird in **Zentralbankgeld** bezahlt. Das kann eine Geschäftsbank nicht selbst schaffen.\n\n| In Mio. € | Aktiva | Passiva |\n|---|---|---|\n| **Ahornbank** | Zentralbankguthaben 20 → 10 | Einlagen (Falk) 194 → 184 |\n| **Birkenbank** | Zentralbankguthaben +10 | Einlagen (Hersteller) +10 |\n| **Zentralbank** | unverändert | Guthaben Ahornbank −10, Guthaben Birkenbank +10 |\n\nDie Ahornbank ist dadurch nicht ärmer: Sie hat 10 Mio. € weniger Guthaben, schuldet Falk aber auch 10 Mio. € weniger. Ihr Eigenkapital bleibt bei 16. Das Buchgeld ist nicht verschwunden, sondern zur Birkenbank gewandert. Knapp werden kann für die Ahornbank aber das Zentralbankgeld.\n\n**Jetzt du, an einem neuen Fall** (erfundene Zahlen, in Mio. €). Die Lindenbank hat diese Bilanz:\n\n| Aktiva | | Passiva | |\n|---|---|---|---|\n| Zentralbankguthaben | 8 | Einlagen | 90 |\n| Kredite | 92 | Eigenkapital | 10 |\n| **Summe** | **100** | **Summe** | **100** |\n\nSie gibt einer Wohnungsgenossenschaft einen Kredit über 6 Mio. € und schreibt ihn auf deren bisher ausgeglichenem Girokonto gut. Danach überweist die Genossenschaft 4 Mio. € an eine Baufirma mit Konto bei der Ulmenbank.\n\n- **a)** Stelle die Bilanz der Lindenbank nach der Gutschrift und nach der Überweisung auf. Welche Posten ändern sich durch die Überweisung bei der Ulmenbank und bei der Zentralbank?\n- **b)** Angenommen, die Baufirma hat ihr Konto auch bei der Lindenbank. Was ändert sich dann durch die Überweisung an der Bilanz der Lindenbank, und warum?\n- **c)** Später hat die Genossenschaft genug Guthaben bei der Lindenbank und tilgt den ganzen Kredit. Jemand sagt: „Jetzt hat die Bank die 6 Mio. € zurück und kann genau dieses Geld weiterverleihen.“ Wo liegt der Denkfehler?\n- **d)** Gehe wieder von der Lage nach a) aus. Ein zuverlässiger Kunde möchte 30 Mio. € leihen. Zentralbankgeld könnte sich die Lindenbank leicht beschaffen, trotzdem darf sie den Kredit nicht geben. Im Modell muss das Eigenkapital mindestens 8 % der ausstehenden Kredite betragen. Welche Grenze wirkt hier, und wie hoch darf der neue Kredit höchstens sein?\n\nDu kannst alles auf einmal lösen oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Lindenbank (in Mio. €):\n\n| Posten | vorher | nach Gutschrift | nach Überweisung |\n|---|---|---|---|\n| Zentralbankguthaben | 8 | 8 | 8 − 4 = **4** |\n| Kredite | 92 | 92 + 6 = **98** | 98 |\n| **Summe Aktiva** | 100 | 106 | 102 |\n| Einlagen | 90 | 90 + 6 = **96** | 96 − 4 = **92** |\n| Eigenkapital | 10 | 10 | 10 |\n| **Summe Passiva** | 100 | 106 | 102 |\n\nBei der Ulmenbank steigen Zentralbankguthaben (Aktiva) und Einlagen der Baufirma (Passiva) um je 4. Bei der Zentralbank sinkt das Guthaben der Lindenbank um 4 und das der Ulmenbank steigt um 4. Ihre Summe bleibt gleich.\n\n**b)** An der Bilanzsumme und am Zentralbankguthaben ändert sich nichts (Stand nach der Gutschrift: 8, 98, 96, 10). Innerhalb der Einlagen werden nur 4 von der Genossenschaft zur Baufirma umgebucht. Die Bank braucht kein Zentralbankgeld, weil keine andere Bank bezahlt werden muss.\n\n**c)** Bei der Tilgung sinken die Kredite um 6 und die Einlagen der Genossenschaft auch um 6. Die Bank bekommt also keinen Geldhaufen, den sie weiterreichen könnte. Ihre Forderung und ihre Schuld erlöschen gleichzeitig, das Buchgeld wird vernichtet. Ein neuer Kredit würde wieder neues Buchgeld schaffen.\n\n**d)** Hier wirkt die Eigenkapitalvorschrift, nicht das Zentralbankgeld.\n\n- Bedingung: 10 ≥ 0,08 · Kredite, also Kredite ≤ 10 / 0,08 = 125\n- Schon ausstehend sind 98, also ist der neue Kredit höchstens 125 − 98 = **27 Mio. €**\n- Probe: Mit 30 wären es 128 Kredite und 0,08 · 128 = 10,24 > 10. Das ist nicht erlaubt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Besonders sauber ist der Unterschied zwischen a) und b): Zentralbankgeld fließt nur ab, wenn an eine andere Bank gezahlt wird. In c) hast du erkannt, dass Forderung und Buchgeld gleichzeitig verschwinden, und in d) stimmen Grenze, Rechnung und Probe.\n\nZum Abschluss fehlt noch ein Punkt. In d) war das Eigenkapital die wirksame Grenze, und Zentralbankgeld war leicht zu bekommen. Jetzt ein anderer Fall:\n\nDie erfundene Eschenbank hat **reichlich Eigenkapital**: Nach der 8-%-Regel dürfte sie noch viel mehr Kredite vergeben. Dann **erhöht die Zentralbank deutlich die Zinsen**, zu denen sich Banken bei ihr Geld leihen können.\n\n**Erkläre, warum bei der Eschenbank trotzdem weniger neues Buchgeld entstehen kann.** Gehe dabei auf zwei Dinge ein:\n1. Wozu braucht die Bank überhaupt Zentralbankgeld, wenn sie Buchgeld selbst schaffen kann?\n2. Wie wirkt die Zinserhöhung bis zu den neuen Krediten, und wovon hängt es außerdem ab, ob ein Kredit zustande kommt?\n\nEin paar Sätze genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Wozu Zentralbankgeld?** Buchgeld kann die Eschenbank selbst schaffen, Zentralbankgeld aber nicht. Das braucht sie, wenn Kunden an andere Banken überweisen (wie die 4 Mio. € bei der Lindenbank) oder Bargeld abheben. Außerdem gibt es, soweit ich aus der Schule weiß, eine Mindestreserve, die Banken bei der Zentralbank halten müssen. Nach einem neuen Kredit muss die Bank also damit rechnen, dass Zentralbankgeld abfließt und sie es ersetzen muss.\n\n**2. Wirkung der Zinserhöhung:**\n- Die Zentralbank verlangt höhere Zinsen, also wird es für die Eschenbank teurer, sich Zentralbankgeld zu beschaffen. Auch andere Quellen wie Kredite von anderen Banken oder Einlagen von Sparern werden dann in der Regel teurer.\n- Die Bank gibt die höheren Kosten weiter und verlangt höhere Kreditzinsen.\n- Dadurch lohnen sich für Unternehmen und Haushalte weniger Vorhaben, und sie fragen weniger Kredite nach.\n- Weniger neue Kredite heißt weniger neues Buchgeld.\n\nEin Kredit kommt außerdem nur zustande, wenn jemand ihn zu diesem Zins haben will und die Bank ihn auch vergeben möchte. Dafür muss der Kunde zahlungsfähig genug sein (Bonität, Sicherheiten) und das Geschäft sich für die Bank trotz Risiko lohnen. Reichlich Eigenkapital erlaubt also mehr Kredite, erzwingt sie aber nicht.",
+   "coach": [
+    "**Das Lernziel „Geldschöpfung in Bankbilanzen darstellen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\nDeine letzte Antwort hat die Lücke geschlossen:\n- **Zentralbankgeld:** Du hast richtig begründet, wozu die Bank es braucht: für Überweisungen an andere Banken, für Bargeld und für die Mindestreserve.\n- **Zinsen:** Deine Wirkungskette ist vollständig, von den höheren Refinanzierungskosten über höhere Kreditzinsen und weniger Nachfrage bis zu weniger neuem Buchgeld.\n- **Kreditentscheidung:** Dein Schlusssatz trifft es gut: Reichlich Eigenkapital erlaubt mehr Kredite, erzwingt sie aber nicht.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach könntest du die Prüfung **„Zwei Banken im Modellland“** angehen oder mit **„Zinssteuerung und Inflationsziel erklären“** weiterlernen, was direkt an deine letzte Antwort anknüpft.\n\n**Wollen wir mit der Karte weitermachen, oder hast du erst noch Fragen zur Geldschöpfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Karteikarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht: erst selbst antworten, dann umdrehen und dich bewerten.\n\nSag mir Bescheid, wenn du fertig bist, dann geht es mit dem nächsten Thema weiter. Falls bei dir keine Kartenansicht erscheint, schreib mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "b303ac63-1c98-502a-823b-0355a08152f7",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karte fertig, habe sie geübt und bewertet. Wir können mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen: eine Prüfung zur Geldschöpfung.\n\nDein aktives Lernziel: Zwei Banken im Modellland\n\nDas läuft wie eine Klausur: Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Es sind maximal **12 Punkte** erreichbar.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Im Modellland gibt es nur zwei Banken und eine Zentralbank. Eine Pflicht zur Mindestreserve gibt es dort nicht. Zinsen bleiben außer Betracht. Buchgeld sind hier alle Einlagen der Kunden bei beiden Banken zusammen.\n\n**Bilanzen am Montagmorgen, in Millionen Euro**\n\n| Bilanz | Aktiva | Passiva | Summe |\n|---|---|---|---|\n| Kranichbank | Zentralbankguthaben 12, Kredite 140 | Einlagen 138, Eigenkapital 14 | 152 |\n| Reiherbank | Zentralbankguthaben 18, Kredite 90 | Einlagen 96, Eigenkapital 12 | 108 |\n| Zentralbank | Wertpapiere 60 | Guthaben der Kranichbank 12, Guthaben der Reiherbank 18, Banknoten 30 | 60 |\n\n**Was am Montag geschieht**\n- Vorgang 1: Die Kranichbank gibt einem Solarunternehmen einen Kredit über 15 Millionen Euro und schreibt ihn auf dessen bisher ausgeglichenem Girokonto bei der Kranichbank gut.\n- Vorgang 2: Das Solarunternehmen überweist von diesem Konto 9 Millionen Euro an einen Kunden der Reiherbank und 4 Millionen Euro an einen anderen Kunden der Kranichbank.\n- Vorgang 3: Ein Hotel tilgt bei der Reiherbank einen Kredit über 5 Millionen Euro. Es zahlt von seinem Girokonto bei der Reiherbank.\n\nMehr geschieht am Montag nicht.\n\n**Änderungen am Dienstag, in Millionen Euro**\n\nJede Zeile gehört zu einem einzigen Geschäft: Jemand nimmt einen Kredit auf, zahlt auf das Girokonto eines anderen Kunden bei einer der beiden Geschäftsbanken oder zahlt einen eigenen Kredit zurück. Alle Posten, die nicht genannt sind, bleiben gleich.\n\n| Geschäft | Kranichbank | Reiherbank | Zentralbank |\n|---|---|---|---|\n| X | Zentralbankguthaben +8, Verbindlichkeiten gegenüber der Zentralbank +8 | keine Änderung | Kredite an Banken +8, Guthaben der Kranichbank +8 |\n| Y | Zentralbankguthaben −6, Einlagen −6 | Zentralbankguthaben +6, Kredite −6 | Guthaben der Kranichbank −6, Guthaben der Reiherbank +6 |\n\n**Lage ein Jahr später**\n\nEine neue Regel verlangt: Das Eigenkapital einer Bank muss mindestens 8 % ihrer ausstehenden Kredite betragen. Die Beträge stehen in Millionen Euro. Für die Prognose bleiben die genannten Unternehmen bei ihrer Bank. Weitere Kunden kommen nicht hinzu.\n\n| | Kranichbank | Reiherbank |\n|---|---|---|\n| Kredite | 174 | 80 |\n| Eigenkapital | 14 | 12 |\n| Zentralbankguthaben | 25 | 30 |\n| Kunden | Zuverlässige Unternehmen möchten zusammen 10 neu leihen. | Die Unternehmen wollen auch bei niedrigeren Zinsen nichts leihen, weil viele ihrer Maschinen stillstehen. |\n\n### Aufgaben\n\n**A.** Gib für jeden der drei Vorgänge am Montag an, welche Posten sich in welcher Bilanz um wie viel ändern. Stelle dann die drei Bilanzen am Montagabend auf. Gib für jede Bilanz Aktiva, Passiva und Bilanzsumme an. Gib außerdem an, um wie viel sich das gesamte Buchgeld am Montag verändert hat.\n\n**B.** Ein Kunde der Kranichbank sagt über Vorgang 1: „Die Bank hatte nur 12 Millionen Euro Zentralbankguthaben. Einen Kredit über 15 Millionen Euro konnte sie also nur gutschreiben, indem sie Geld der Sparer verliehen hat.“ Beurteile diese Aussage. Erkläre dazu, was bei der Gutschrift geschieht und wann das Zentralbankguthaben für die Bank doch wichtig wird. Ersetze für die folgende Rechnung beide Zahlungen in Vorgang 2 durch eine einzige Überweisung von 15 Millionen Euro an einen Kunden der Reiherbank. Berechne, wie viel Zentralbankguthaben der Kranichbank dafür fehlt.\n\n**C.** Erschließe aus den Änderungen am Dienstag, was bei Geschäft X und bei Geschäft Y geschehen ist. Sag jeweils, wer wem etwas leiht, zahlt oder zurückzahlt. Begründe es mit den geänderten Posten. Gib außerdem für jedes der beiden Geschäfte an, um wie viel sich das gesamte Buchgeld ändert.\n\n**D.** Ein Jahr später schlägt ein Kommentator vor: „Die Zentralbank soll das Zentralbankguthaben beider Banken um je 10 Millionen Euro erhöhen. Dann vergeben die Banken zusammen 20 Millionen Euro neue Kredite, und das Buchgeld wächst um 20 Millionen Euro.“ Die Zentralbank bucht die Erhöhung wie bei Geschäft X. Erkläre, was diese Buchung allein am Buchgeld ändert. Beurteile dann die Prognose. Erkläre für jede Bank, was ihre Kreditvergabe begrenzt und warum mehr Zentralbankguthaben daran nichts ändert. Berechne außerdem, wie viel die Kranichbank nach der neuen Regel höchstens noch zusätzlich verleihen darf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Montag (in Mio. €)**\n\n**Vorgang 1 (Kredit ans Solarunternehmen)**\n- Kranichbank: Kredite +15, Einlagen +15\n- Reiherbank und Zentralbank: keine Änderung\n\n**Vorgang 2 (Überweisungen)**\n- 9 an den Kunden der Reiherbank:\n  - Kranichbank: Einlagen −9, Zentralbankguthaben −9\n  - Reiherbank: Zentralbankguthaben +9, Einlagen +9\n  - Zentralbank: Guthaben Kranichbank −9, Guthaben Reiherbank +9\n- 4 an den Kunden der Kranichbank: Bei der Kranichbank wird nur innerhalb der Einlagen vom Solarunternehmen zum anderen Kunden umgebucht. Kein Posten ändert seine Höhe.\n\n**Vorgang 3 (Tilgung des Hotels)**\n- Reiherbank: Kredite −5, Einlagen −5\n- Kranichbank und Zentralbank: keine Änderung\n\n**Bilanzen am Montagabend**\n\n| Bilanz | Aktiva | Passiva | Summe |\n|---|---|---|---|\n| Kranichbank | Zentralbankguthaben 3, Kredite 155 | Einlagen 144, Eigenkapital 14 | 158 |\n| Reiherbank | Zentralbankguthaben 27, Kredite 85 | Einlagen 100, Eigenkapital 12 | 112 |\n| Zentralbank | Wertpapiere 60 | Guthaben Kranichbank 3, Guthaben Reiherbank 27, Banknoten 30 | 60 |\n\n**Buchgeld:** vorher 138 + 96 = 234, nachher 144 + 100 = 244, also **+10**. Probe: +15 Kredit − 5 Tilgung = +10.\n\n**B. Aussage des Kunden**\n\nDie Aussage ist falsch. Bei der Gutschrift entstehen gleichzeitig eine Forderung (Kredite +15) und eine neue Einlage (+15). Die Einlagen der Sparer bleiben unverändert, und Zentralbankguthaben wird dafür nicht gebraucht. Die Bank schafft das Buchgeld neu.\n\nWichtig wird das Zentralbankguthaben erst, wenn das Geld die Bank verlässt, also bei Überweisungen an eine andere Bank oder bei Barabhebungen. Bei einer Überweisung von 15 an die Reiherbank hat die Kranichbank nur 12, **es fehlen 3 Mio. €**. Diese müsste sie sich beschaffen, zum Beispiel als Kredit bei der Zentralbank oder bei der Reiherbank.\n\n**C. Dienstag**\n\n**Geschäft X:** Die Zentralbank leiht der Kranichbank 8 Mio. € Zentralbankgeld. Bei der Kranichbank steigen das Guthaben und die Verbindlichkeit gegenüber der Zentralbank, bei der Zentralbank die Kredite an Banken und das Guthaben der Kranichbank. Einlagen ändern sich nicht, also **Buchgeld ±0**.\n\n**Geschäft Y:** Ein Kunde der Kranichbank zahlt von seinem Girokonto einen eigenen Kredit über 6 Mio. € bei der Reiherbank zurück.\n- Die Einlagen der Kranichbank sinken um 6, der Zahler hat also dort sein Konto.\n- Zentralbankguthaben wandert von der Kranichbank zur Reiherbank.\n- Bei der Reiherbank steigen die Einlagen nicht, sondern die Kredite sinken um 6. Das Geld wird also keinem Kunden gutgeschrieben, sondern tilgt den Kredit.\n\n**Buchgeld −6.**\n\n**D. Ein Jahr später**\n\n**Die Buchung allein:** Bei jeder Bank steigen Zentralbankguthaben und Verbindlichkeiten gegenüber der Zentralbank um 10. Bei der Zentralbank steigen die Kredite an Banken um 20 und die Guthaben der Banken um 20. Einlagen ändern sich nicht, also ändert sich das **Buchgeld um 0**. Zentralbankguthaben zählt hier nicht zum Buchgeld.\n\n**Prognose:** Sie ist falsch. Zentralbankguthaben führt nicht automatisch zu Krediten, und beide Banken haben davon ohnehin schon reichlich (25 und 30).\n\n- **Kranichbank:** Hier begrenzt das Eigenkapital. 14 / 0,08 = 175 sind höchstens an Krediten erlaubt. Ausstehend sind 174, also darf sie **höchstens 1 Mio. € zusätzlich** verleihen, obwohl die Kunden 10 möchten. Mehr Zentralbankguthaben erhöht das Eigenkapital nicht, weil gleichzeitig eine gleich hohe Verbindlichkeit entsteht.\n- **Reiherbank:** Hier begrenzt die fehlende Nachfrage. Nach der Regel dürfte sie 12 / 0,08 = 150 an Krediten haben, also 70 mehr. Die Unternehmen wollen aber nichts leihen, weil Maschinen stillstehen. Mehr Zentralbankguthaben ändert daran nichts, denn es schafft für die Unternehmen keinen Grund zu investieren.\n\nStatt um 20 kann das Buchgeld durch neue Kredite also höchstens um **1 Mio. €** wachsen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Prüfung „Zwei Banken im Modellland“ ist bestanden.** Nach meiner Einschätzung ist sie sicher gelöst, und sie ist als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Montag und Abendbilanzen | 3 / 3 | Alle drei Vorgänge richtig gebucht, alle Bilanzen stimmen, Buchgeld +10. Die 4 Mio. € innerhalb der Kranichbank hast du richtig ohne Zentralbankgeld behandelt. |\n| **B** Aussage des Kunden | 3 / 3 | Aussage klar widerlegt, Forderung und neue Einlage erklärt, Bedarf an Zentralbankgeld begründet, 3 Mio. € Fehlbetrag. |\n| **C** Geschäfte X und Y | 3 / 3 | X ist der Zentralbankkredit (Buchgeld ±0), Y die Tilgung bei der anderen Bank (−6). |\n| **D** Prognose des Kommentators | 3 / 3 | Für jede Bank die richtige Grenze (Eigenkapital bzw. fehlende Nachfrage), höchstens 1 Mio. € zusätzlich. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Der Knackpunkt war Y: Zentralbankgeld kommt bei der Reiherbank an, aber keine Einlage steigt. Genau daran hast du die Tilgung erkannt. Bei einer Zahlung an einen Kunden dort hätte dessen Guthaben wachsen müssen.\n\nAls Nächstes käme **„Inflationstheorien vergleichen“**. Dort geht es darum, wann mehr Geld tatsächlich zu höheren Preisen führt und wann nicht.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed40f1d8-17b6-5a74-96b6-2896bfcdc66d",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 17.6
+   }
+  }
+ ]
+}

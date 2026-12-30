@@ -1,0 +1,869 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f2574cfd-a947-5cf6-bec8-c4beef7de4b9",
+ "label": "when-anyone-can-use-a-resource",
+ "title": "Wenn alle zugreifen dürfen",
+ "taskId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+ "contentSha256": "sha256:51c1997574e09c0a6ecd749ed3f9dc2cc43c01a6d6fdd9c18689de41f1d72eeb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "chosenBy": "backend",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+     "completed": true,
+     "turn": 80,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 76,
+   "conversation": 14,
+   "stoppedAtGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 15,
+   "turn": 77,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5d400add63a7c127741798bd105045866ee8e8cec74898aa0d53b68fbcfddd2",
+    "rubricRevision": "sha256:bb410c59c23be812a34c52a404609218a38a3ac28391038442a314a4a6b2a06a",
+    "fingerprint": "sha256:d760529ff9e3af844c4aa34e36603927b857a72a0230d3e7c34331a7791955b4",
+    "passedAt": "2026-12-28T21:52:34.972837Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5d400add63a7c127741798bd105045866ee8e8cec74898aa0d53b68fbcfddd2",
+    "rubricRevision": "sha256:bb410c59c23be812a34c52a404609218a38a3ac28391038442a314a4a6b2a06a",
+    "fingerprint": "sha256:d760529ff9e3af844c4aa34e36603927b857a72a0230d3e7c34331a7791955b4",
+    "passedAt": "2026-12-28T21:52:34.972837Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "toTitle": "Marktversagen durch Informationsasymmetrien erklären",
+   "to": {
+    "block": "when-one-side-knows-more",
+    "unitId": "ce088c18-8bbd-5aef-8f12-1dbccf65e897"
+   },
+   "turn": 83,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 83,
+   "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 14,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:50:37.296Z",
+   "endedAt": "2026-12-28T21:50:58.632Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 15,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:50:59.234Z",
+   "endedAt": "2026-12-28T21:52:41.357Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f6fe2616-0bc9-5887-8d20-45e06b74d0f6": "Die Übernutzung von Allmendegütern erklären",
+  "997f0293-0e43-5015-8402-eb472b0d83f2": "Zwei Dörfer und ihr Grundwasser",
+  "a2fa1186-df35-5954-a9a9-e311a55e218f": "Marktversagen durch Informationsasymmetrien erklären",
+  "a73ac1d9-cf85-5d40-8e6a-771a0fb83507": "Licht am Weg und ein Filmraum: Siedlung Lindenhang",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5273,
+  "learnerUsd": 0.0992,
+  "totalUsd": 0.6265
+ },
+ "startedAt": "2026-12-28T21:50:37.296Z",
+ "finishedAt": "2026-12-28T21:52:41.357Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Licht am Weg**\n- **Nicht-Rivalität:** Ja. Der Weg ist bei gleicher Lampenzahl für jede Person gleich hell, ob 5 oder 50 Menschen unterwegs sind.\n- **Nicht-Ausschließbarkeit:** Ja. Der Weg ist von allen Seiten offen, also kann man niemanden vom Licht fernhalten.\n- Damit ist das Licht ein **öffentliches Gut**.\n- **Lichtkarte:** Dadurch wird es **kein Clubgut**. Wer keine Karte kauft, kann trotzdem den Weg benutzen und hat das Licht. Ein Automat allein schließt niemanden aus.\n\n**B. Vorteil im letzten Jahr** (nur Lampe 1, Wert 24 €)\n- Mit Spende: 24 € − 30 € = **−6 €**\n- Ohne Spende: 24 € − 0 € = **24 €**\n\nWer nichts gibt, steht um 30 € besser da und hat dasselbe Licht. Deshalb liegt Trittbrettfahren nahe.\n\n**Fall mit 19 anderen Spenden:** Es sind 19 · 30 € = 570 € da, es fehlen genau 30 €.\n- Ich spende: Lampe 1 leuchtet, 24 € − 30 € = −6 €\n- Ich spende nicht: Lampe 1 bleibt aus, 0 € − 0 € = 0 €\n\nSelbst wenn es auf meine Spende ankommt, ist Nichtgeben besser (0 € > −6 €), weil mir die Lampe allein weniger wert ist als die 30 €.\n\n**C. Vermutung zum Filmraum**\n- Gegen das Licht im letzten Jahr: 40 € > 24 €. Hier **stimmt** die Vermutung.\n- Gegen die ersten 3 Lampen: 24 + 20 + 15 = 59 €, und 40 € < 59 €. Hier **stimmt sie nicht**.\n\nDie erklärende Eigenschaft ist die **Ausschließbarkeit**. Beim Filmraum kommt man ohne Karte nicht hinein: Mit Karte ist der Vorteil 40 € − 30 € = 10 €, ohne Karte 0 €. Also lohnt sich der Kauf. Beim Licht bekommt man auch ohne Zahlung alles, was die anderen finanzieren. Die eigenen 30 € entscheiden nicht darüber, ob man das Licht nutzen darf, deshalb behält man sie lieber.\n\n**D. Lohnen sich die weiteren Lampen?** (Kosten je 600 €)\n\n| Lampe | Wert für alle 60 Haushalte | Vergleich |\n|---|---|---|\n| zweite | 60 · 20 € = 1.200 € | > 600 €, lohnt sich |\n| dritte | 60 · 15 € = 900 € | > 600 €, lohnt sich |\n| vierte | 60 · 8 € = 480 € | < 600 €, lohnt sich nicht |\n\nDie erste lohnt sich auch (60 · 24 € = 1.440 €). Die Aussage des Nachbarn ist also **falsch**: Für alle zusammen lohnen sich **3 Lampen**. Die fehlenden Spenden zeigen nicht, dass den Leuten das Licht wenig wert ist. Sie können auch durch Trittbrettfahren entstehen, weil man das Licht ohne Zahlung bekommt.\n\n**Vorschlag:** Ich **befürworte** ihn.\n- Grund: Jeder Haushalt hat dann 59 € − 30 € = **29 € Vorteil**. Letztes Jahr waren es −6 € für Spender (35 € weniger) und 24 € für Nichtspender (5 € weniger). Also stellt sich jeder besser. Zusammen sind es 60 · 29 € = 1.740 €. Die Kosten sind gedeckt (60 · 30 € = 1.800 € = 3 · 600 €).\n- Einwand: Es ist ein **Zwang**. Die gleichen Werte sind nur eine Modellannahme. Wer den Weg kaum nutzt, dem ist das Licht vielleicht weniger als 30 € wert, und er muss trotzdem zahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfungsaufgabe „Licht am Weg und ein Filmraum“ ist damit aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Eigenschaften mit Fachbegriff und Angabe aus dem Material belegt. Auch richtig: Ein Automat allein macht kein Clubgut, weil er niemanden ausschließt. |\n| **B** | 3 / 3 | −6 € und 24 € stimmen. Du hast erklärt, dass man das bezahlte Licht ohne Spende mitnutzt und dass sich selbst die entscheidende Spende nicht lohnt. |\n| **C** | 3 / 3 | Beide Vergleiche (24 € und 59 €) richtig beurteilt und die Ausschließbarkeit als Erklärung erschlossen. |\n| **D** | 3 / 3 | Drei Lampen lohnen sich. Fehlende Spenden beweisen keinen fehlenden Wert. Urteil mit Zahlen begründet und Einwand genannt. |\n\n**Ein Tipp:** In C hätte noch ein Satz gutgetan: Auch wenn die eigene Spende eine weitere Lampe ermöglicht, ist diese dem Haushalt höchstens 24 € wert, also weniger als 30 €. Da du den Gedanken in B gezeigt hast, gibt es keinen Abzug.\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Beim Pflichtbeitrag wäre auch eine Ablehnung voll gewertet worden, zum Beispiel so: Bisherige Nichtspender gewinnen nur 5 € im Jahr (29 € statt 24 €), und dafür ist der Eingriff in die Freiheit zu groß.\n\nAls Nächstes käme **„Die Übernutzung von Allmendegütern erklären“**. Beim Deich und beim Licht geben die Einzelnen zu wenig, dort geht es darum, warum sie zu viel nehmen.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a73ac1d9-cf85-5d40-8e6a-771a0fb83507",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Übernutzung von Allmendegütern erklären\n\nDas gehört zum Abschnitt „Wenn alle zugreifen dürfen“. Die Finanzierung öffentlicher Güter und das Abwägen von zusätzlichem Nutzen und zusätzlichen Kosten hast du schon nachgewiesen, daran kannst du anknüpfen.\n\n**Ein Fall zum Einstieg** (alle Zahlen sind erfunden):\n\nAn einem frei zugänglichen See fischen 10 Familien. Alle wollen, dass der Fischbestand erhalten bleibt, trotzdem schrumpft er.\n\nFamilie Sommer überlegt, ein weiteres Netz auszuwerfen:\n- Das Netz bringt ihr **100 €** Überschuss.\n- Weil dadurch der Bestand schrumpft, entsteht ein Schaden von insgesamt **200 €**. Er verteilt sich gleich auf alle 10 Familien, also auch auf die Sommers.\n\n**Was meinst du:** Lohnt sich das Netz für Familie Sommer, und lohnt es sich für alle Familien zusammen? Warum kann daraus ein Problem entstehen?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Für Familie Sommer lohnt sich das Netz: Sie bekommt 100 € und trägt vom Schaden nur 200 € : 10 = 20 €, also bleiben ihr +80 €. Für alle zusammen lohnt es sich nicht (100 € − 200 € = −100 €). Weil jede Familie so rechnet, werfen vermutlich alle zu viele Netze aus und der Bestand schrumpft, obwohl alle ihn erhalten wollen.",
+   "coach": [
+    "Das ist richtig und gut begründet. Die Sommers bekommen den ganzen Überschuss, tragen aber nur ein Zehntel des Schadens. Deshalb kann sich für jede einzelne Familie lohnen, was allen zusammen schadet. Das ist der Kern der **Übernutzung**.\n\nJetzt fehlen noch die Güterarten und die Wirkung einer Regel. Dafür ein neuer Fall (alle Zahlen sind erfunden):\n\n**Acht Höfe nutzen gemeinsam eine Bergweide.** Sie hat keinen Zaun und ist von allen Seiten zugänglich. Das Gras, das eine Kuh frisst, fehlt den anderen Kühen. Eine zusätzliche Kuh bringt ihrem Hof im Jahr 240 € Überschuss. Sie verursacht aber an der Weide einen Schaden von 400 € im Jahr, der sich gleich auf alle acht Höfe verteilt. Für jeden Hof zählt nur der eigene Vorteil.\n\n**a) Güterarten:** Bestimme und begründe die Güterart für\n1. das Gras der Bergweide,\n2. einen Heuballen in einer verschlossenen Scheune,\n3. einen Wall, der alle Häuser des Dorfs vor Lawinen schützt.\n\n**b) Regel:** Die Höfe führen eine Abgabe an die Gemeinde für jede zusätzliche Kuh ein.\n- Wie hoch muss sie sein, damit der Verzicht für jeden Hof eindeutig günstiger ist? Begründe.\n- Nenne eine andere Regel, die dasselbe erreichen kann.\n- Warum brauchen beide Regeln Kontrolle?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal!\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Übernutzung von Allmendegütern erklären\n\nSteig mit diesem Fall ein (alle Zahlen sind erfunden):\n\nAn einem See fischen **10 Familien**. Der See ist von allen Seiten zugänglich. Alle wollen, dass genug Fische im See bleiben, **trotzdem schrumpft der Bestand**.\n\nFamilie Sommer überlegt, ein weiteres Netz auszuwerfen:\n\n- Das Netz bringt ihr **100 €** Überschuss.\n- Weil dadurch der Fischbestand schrumpft, entsteht später ein Schaden von **200 €**.\n- Dieser Schaden verteilt sich gleich auf alle 10 Familien, auch auf die Sommers.\n\n**Was meinst du: Lohnt sich das Netz für Familie Sommer? Lohnt es sich auch für alle 10 Familien zusammen?** Nimm an, dass jede Familie nur auf ihren eigenen Vorteil schaut.\n\nRechne oder vermute einfach drauflos. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Für Familie Sommer lohnt es sich, weil sie 100 € bekommt und vom Schaden nur 200 € : 10 = 20 € trägt, also bleiben +80 €. Für alle zusammen lohnt es sich nicht, denn 100 € − 200 € = −100 €.",
+   "coach": [
+    "Genau richtig. Du hast den Kern getroffen: Die Familie bekommt den Überschuss **ganz**, trägt vom Schaden aber nur **ein Zehntel**. Was sich für sie lohnt, schadet deshalb allen zusammen. Und weil jede Familie so rechnen kann, wird der See übernutzt.\n\nJetzt geht es darum, **was für ein Gut** hier eigentlich genutzt wird. Ein neuer Fall:\n\nAcht Höfe nutzen gemeinsam eine Bergweide ohne Zaun, die von allen Seiten zugänglich ist. Das Gras, das eine Kuh frisst, fehlt den anderen Kühen.\n\n**Welche Art von Gut ist jeweils**\n\n1. das Gras auf dieser Bergweide,\n2. ein Heuballen in einer verschlossenen Scheune,\n3. ein Wall, der alle Häuser im Dorf vor Lawinen schützt?\n\nBegründe jede Zuordnung kurz. Überlege dabei, ob die Nutzung durch einen den anderen etwas wegnimmt und ob man jemanden leicht ausschließen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Gras auf der Bergweide: Allmendegut.** Die Nutzung ist rival, denn was eine Kuh frisst, fehlt den anderen. Ausschließen kann man kaum jemanden, weil die Weide keinen Zaun hat und von allen Seiten zugänglich ist.\n2. **Heuballen in der verschlossenen Scheune: privates Gut.** Er ist rival, denn verfüttertes Heu ist weg. Der Ausschluss ist leicht, weil man die Scheune einfach abschließt.\n3. **Lawinenwall: öffentliches Gut.** Er ist nicht rival, denn wenn ein Haus geschützt wird, nimmt das den anderen Häusern nichts weg. Ausschließen kann man kaum, weil der Wall automatisch alle Häuser im Dorf schützt.",
+   "coach": [
+    "Alle drei stimmen, und du hast jedes Mal beide Eigenschaften begründet.\n\nZum Schluss fehlt noch, **wie eine Regel die Anreize verändert**. Wir bleiben auf der Bergweide:\n\n- Eine zusätzliche Kuh bringt ihrem Hof **240 €** im Jahr.\n- Sie verursacht an der Weide einen Schaden von **400 €** im Jahr, gleich verteilt auf alle 8 Höfe.\n\nDie Höfe wollen eine **Abgabe** pro zusätzlicher Kuh einführen, die an die Gemeinde geht.\n\n1. **Wie hoch muss die Abgabe sein, damit sich die zusätzliche Kuh für einen Hof nicht mehr lohnt?** Zeig deine Rechnung.\n2. **Funktioniert die Abgabe auch, wenn niemand kontrolliert, wie viele Kühe auf der Weide stehen?** Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 15,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Höhe der Abgabe**\n\n- Anteil eines Hofs am Schaden: 400 € : 8 = 50 €\n- Vorteil für den Hof ohne Abgabe: 240 € − 50 € = 190 €\n- Die Abgabe muss also **mehr als 190 €** pro zusätzlicher Kuh betragen. Bei genau 190 € wäre es dem Hof egal.\n\nProbe mit 200 €: 240 € − 50 € − 200 € = −10 €, die Kuh lohnt sich also nicht mehr. Das passt auch zur Gruppe, denn insgesamt bringt die Kuh 240 € − 400 € = −160 €.\n\n**2. Ohne Kontrolle**\n\nNein, wahrscheinlich nicht. Wenn niemand zählt, kann ein Hof seine Kuh einfach auf die Weide stellen, ohne sie zu melden und zu zahlen. Dann bleiben ihm wieder +190 €, und der Anreiz ist derselbe wie vorher. Es bräuchte also jemanden, der die Kühe zählt, und wohl auch eine Strafe für die, die schummeln. Funktionieren würde es nur, wenn alle freiwillig ehrlich sind, und darauf kann man sich nicht verlassen, wenn jeder auf seinen Vorteil schaut.",
+   "coach": [
+    "Richtig, beides sitzt:\n\n- **Abgabe:** Mehr als 190 € ist korrekt, und du hast sauber erkannt, dass es dem Hof bei genau 190 € egal wäre.\n- **Kontrolle:** Ohne Zählen und Strafen kann ein Hof die Abgabe umgehen, und der alte Anreiz von +190 € ist wieder da.\n\n**Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.** Du hast die Güterarten mit beiden Eigenschaften unterschieden, die Übernutzung aus den Anreizen der Einzelnen erklärt und gezeigt, wie eine Regel diese Anreize verändert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach wählen wir dein nächstes Lernziel. **Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Allmendegütern?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6fe2616-0bc9-5887-8d20-45e06b74d0f6",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie direkt in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich stelle dir jetzt die nächste Aufgabe bereit: eine Prüfung.\n\nDein aktives Lernziel: Zwei Dörfer und ihr Grundwasser\n\nBearbeite alle Teile (A–D) selbstständig und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Das Wasser.** Oberau und Niederau holen ihr Wasser aus demselben Grundwasser. So heißt das Wasser, das sich unter der Erde sammelt. Auf jedem Grundstück beider Dörfer kann man einen Brunnen bohren, und von außen fällt das kaum auf. Pumpt ein Dorf mehr, sinkt der Wasserspiegel auch in den Brunnen des anderen. Im Dorfladen gibt es außerdem Trinkwasser in Kanistern. Wer bezahlt, nimmt einen Kanister mit. Vor Hochwasser warnt eine Sirene, die man in jedem Haus hört.\n\n**Die Pumpen.** Jedes Dorf kann eine zusätzliche Pumpe für seine Felder einschalten.\n\n| | Oberau | Niederau |\n|---|---|---|\n| Überschuss durch die eigene zusätzliche Pumpe im Jahr, Schaden noch nicht abgezogen | 60 000 Euro | 50 000 Euro |\n\nJede zusätzliche Pumpe senkt den Wasserspiegel. Das Wasser muss dann aus größerer Tiefe kommen. Dadurch entsteht je zusätzlicher Pumpe in **jedem** der beiden Dörfer ein Schaden von 40 000 Euro im Jahr, egal wo die Pumpe steht. Laufen beide, hat jedes Dorf diesen Schaden zweimal.\n\n**Das Modell.** Der Vorteil eines Dorfs ist sein Überschuss minus sein eigener Schaden. Ist das Ergebnis negativ, hat das Dorf einen Nachteil. Läuft keine zusätzliche Pumpe, beträgt der Vorteil für beide 0 Euro. Jedes Dorf kennt alle Zahlen und achtet nur auf den eigenen Vorteil. Beide entscheiden gleichzeitig.\n\n**Der Versuch.** In einem Probejahr verlangte der Landkreis eine Abgabe für jede zusätzliche Pumpe. Sie war für beide Dörfer gleich hoch und vorher bekannt. Das Geld behielt der Landkreis. Alle anderen Angaben galten unverändert. In diesem Jahr lief nur in einem der beiden Dörfer die zusätzliche Pumpe. Danach endete der Versuch.\n\n**Zwei Regeln zur Wahl.** Die Kosten einer Regel fallen immer an, auch wenn keine zusätzliche Pumpe läuft.\n\n- **Regel Zähler:** An jeder Pumpe misst ein Zähler die Wassermenge. Beide Dörfer können alle Werte lesen. Zahlungen gibt es nicht. Die Regel kostet jedes Dorf 1 000 Euro im Jahr.\n- **Regel Ausgleich:** Es gibt dieselben Zähler. Wer seine zusätzliche Pumpe einschaltet, zahlt dem anderen Dorf dafür 40 000 Euro im Jahr. Ein Büro prüft die Zahlungen. Die Regel kostet jedes Dorf 6 000 Euro im Jahr.\n\n---\n\n### Aufgaben\n\n**A.** Ein Ratsmitglied sagt: „Vom Grundwasser können wir kaum jemanden fernhalten, von der Warnung der Sirene auch nicht. Also ist beides ein öffentliches Gut.“ Beurteile diese Aussage. Bestimme dazu die Güterart des Grundwassers und die der Warnung durch die Sirene. Begründe beide mit Rivalität und Ausschluss und stütze dich auf das Material. Gib außerdem die Güterart des Wassers im Kanister an und nenne auch dafür beide Eigenschaften.\n\n**B.** Betrachte den Zustand ohne Abgabe und ohne Regel. Stelle eine Tabelle oder Liste mit den vier möglichen Fällen auf: keine zusätzliche Pumpe, nur die in Oberau, nur die in Niederau, beide. Gib für jeden Fall den Vorteil oder Nachteil beider Dörfer in Euro an. Erkläre dann, wie sich jedes Dorf im Modell entscheidet. Berücksichtige dabei beide Möglichkeiten des anderen Dorfs. Begründe die Entscheidung damit, wer den Überschuss und wer den Schaden einer Pumpe hat, und vergleiche das Ergebnis mit dem Fall ohne zusätzliche Pumpe.\n\n**C.** Schließe aus dem Ergebnis des Probejahrs zurück: In welchem Dorf blieb die zusätzliche Pumpe aus? Erkläre mit einer Rechnung, warum die Abgabe die Entscheidung dieses Dorfs geändert hat, die des anderen aber nicht. Gib außerdem an, wie hoch die Abgabe mindestens und wie hoch sie höchstens gewesen sein kann.\n\n**D.** Eine Bürgerin sagt: „Die Regel Zähler genügt. Wenn jedes Dorf sieht, was das andere pumpt, lässt jedes seine zusätzliche Pumpe von allein aus.“ Beurteile zuerst, ob das im Modell stimmt. Berechne dazu für beide Regeln, welchen Vorteil oder Nachteil Oberau durch seine zusätzliche Pumpe hätte, wenn Niederau seine auslässt. Lass die Kosten der Regel in dieser Rechnung weg. Entscheide dann, welche der beiden Regeln die Dörfer wählen sollen. Begründe deine Entscheidung mit der Wirkung und mit einem weiteren Kriterium, zum Beispiel Kosten, Freiheit oder Gerechtigkeit. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage des Ratsmitglieds**\n\nDie Aussage stimmt nur für die Sirene. Dass man kaum jemanden ausschließen kann, reicht nicht, man muss auch die Rivalität prüfen.\n\n- **Grundwasser: Allmendegut.**\n  - Ausschluss kaum möglich: Man kann auf jedem Grundstück bohren, und von außen fällt das kaum auf.\n  - Rival: Pumpt ein Dorf mehr, sinkt der Wasserspiegel auch in den Brunnen des anderen.\n- **Warnung durch die Sirene: öffentliches Gut.**\n  - Ausschluss kaum möglich: Man hört sie in jedem Haus.\n  - Nicht rival: Wenn ein Haus die Warnung hört, hören die anderen nicht weniger davon.\n- **Wasser im Kanister: privates Gut.**\n  - Ausschluss leicht: Nur wer bezahlt, bekommt einen Kanister.\n  - Rival: Was einer mitnimmt und trinkt, kann kein anderer mehr trinken.\n\n**B. Ohne Abgabe und Regel** (in Euro pro Jahr)\n\n| Fall | Oberau | Niederau |\n|---|---|---|\n| keine Pumpe | 0 | 0 |\n| nur Oberau | 60 000 − 40 000 = **+20 000** | **−40 000** |\n| nur Niederau | **−40 000** | 50 000 − 40 000 = **+10 000** |\n| beide | 60 000 − 80 000 = **−20 000** | 50 000 − 80 000 = **−30 000** |\n\n- **Oberau:** Pumpt Niederau nicht, ist +20 000 besser als 0. Pumpt Niederau, ist −20 000 besser als −40 000. Oberau pumpt also in beiden Fällen.\n- **Niederau:** Pumpt Oberau nicht, ist +10 000 besser als 0. Pumpt Oberau, ist −30 000 besser als −40 000. Niederau pumpt also auch in beiden Fällen.\n\nErgebnis: Beide pumpen. Der Grund ist, dass ein Dorf den Überschuss seiner Pumpe ganz bekommt, vom Schaden aber nur die Hälfte trägt (40 000 von insgesamt 80 000). Die andere Hälfte trifft das Nachbardorf. Gegenüber dem Fall ohne Pumpen stehen beide schlechter da (−20 000 und −30 000 statt 0).\n\n**C. Probejahr**\n\nAusgeblieben ist die Pumpe in **Niederau**. Die eigene Pumpe verbessert die Lage, unabhängig vom anderen Dorf, um:\n\n- Oberau: 60 000 − 40 000 = 20 000\n- Niederau: 50 000 − 40 000 = 10 000\n\nEin Dorf lässt die Pumpe aus, wenn die Abgabe höher ist als dieser Betrag. Niederaus Vorteil ist kleiner, deshalb wird er zuerst aufgezehrt. Beispiel mit 15 000 Euro Abgabe:\n\n- Oberau: 20 000 − 15 000 = +5 000, es pumpt weiter.\n- Niederau: 10 000 − 15 000 = −5 000, es pumpt nicht.\n\nDie Abgabe lag also **mindestens bei 10 000 Euro und höchstens bei 20 000 Euro**. Genau an den Grenzen wäre das jeweilige Dorf gleichgültig. Damit das Ergebnis sicher eintritt, muss sie dazwischen liegen.\n\n**D. Regeln**\n\n*Stimmt die Aussage der Bürgerin?* Nein. Oberaus Vorteil durch die eigene Pumpe, wenn Niederau nicht pumpt (ohne Regelkosten):\n\n- Zähler: 60 000 − 40 000 = **+20 000**. Oberau pumpt trotzdem.\n- Ausgleich: 60 000 − 40 000 − 40 000 = **−20 000**. Oberau lässt die Pumpe aus.\n\nDer Zähler macht nur sichtbar, wer pumpt, ändert aber weder Überschuss noch Schaden. Beim Ausgleich lässt auch Niederau die Pumpe aus (50 000 − 40 000 − 40 000 = −30 000). Wenn das andere Dorf pumpt, ändert sich daran nichts.\n\n*Entscheidung:* Die Dörfer sollten die **Regel Ausgleich** wählen.\n\n- **Wirkung:** Keine zusätzliche Pumpe läuft. Jedes Dorf hat nur die Regelkosten, also −6 000. Mit dem Zähler pumpen beide, und es ergibt sich für Oberau −21 000 und für Niederau −31 000.\n- **Kosten:** Der Ausgleich ist zwar teurer (zusammen 12 000 statt 2 000), insgesamt stehen die Dörfer aber bei −12 000 statt bei −52 000. Beide gewinnen also gegenüber dem Zähler.\n- **Gerechtigkeit:** Wer trotzdem pumpt, muss dem Nachbarn genau den Schaden von 40 000 ersetzen, den er dort verursacht.\n\n*Einwand:* Die 6 000 Euro je Dorf fallen jedes Jahr an, auch wenn niemand pumpt und nie eine Zahlung fließt. Die Dörfer stehen damit schlechter da als in dem Fall, dass beide freiwillig verzichten (0 Euro). Darauf kann man sich im Modell aber nicht verlassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Güterarten** | 3/3 | Du hast die Aussage für das Grundwasser zurückgewiesen, Rivalität und Ausschluss bei allen drei Gütern geprüft und mit dem Material belegt. |\n| **B: vier Fälle** | 3/3 | Alle Werte stimmen. Du hast für beide Möglichkeiten des Nachbarn verglichen und die Übernutzung damit erklärt, dass ein Dorf nur einen Teil des Schadens selbst trägt. |\n| **C: Probejahr** | 3/3 | Niederau ist richtig, die Begründung über den kleineren Vorteil passt, und die Spanne von 10 000 bis 20 000 € hat beide Grenzen. |\n| **D: Regelvergleich** | 3/3 | Du hast gezeigt, dass Zähler allein nichts an der Rechnung ändern, deine Wahl mit Wirkung, Kosten und Gerechtigkeit begründet und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf demselben Weg zu denselben Zahlen. Bei D wäre auch die Wahl der Regel Zähler möglich gewesen, etwa weil Vertrauen und der Ruf beim Nachbarn eine Rolle spielen, was das Modell weglässt. Ein weiterer Einwand gegen den Ausgleich: Er kostet jedes Dorf jährlich 5 000 € mehr als der Zähler, auch wenn sich alle daran halten.\n\nAls Nächstes käme **„Marktversagen durch Informationsasymmetrien erklären“**: Was passiert, wenn eine Seite die Qualität besser kennt als die andere? **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "997f0293-0e43-5015-8402-eb472b0d83f2",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 17.3
+   }
+  }
+ ]
+}

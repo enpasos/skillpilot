@@ -59,6 +59,8 @@ class CanonicalRequiredLearningGateTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    private static final String POLITICS_OPENING = "b76a024a-55a6-5c77-85cd-b37ef10e5197";
+    private static final String ECONOMICS_OPENING = "6bf2d1cc-e745-50dd-a617-71c06a6c6945";
     // Subjects with GUI offerings; this list changes only with the offerings, never with goals.
     private static final List<String> SUBJECTS = List.of(
             MATHEMATICS, // Mathematik
@@ -396,6 +398,11 @@ class CanonicalRequiredLearningGateTest {
                 assertThat(notOffered).as("APV-102 a seed is offered by the course: %s", id).doesNotContain(id);
                 expected.add(id);
                 expected.addAll(prerequisitesOutside(id, notOffered));
+            }
+            // Shared Economics blocks use the opening of the selected course. The raw catalog still
+            // points at Economics even when only Politics and Economics was chosen.
+            if (seedTargets.contains(POLITICS_OPENING) && !seedTargets.contains(ECONOMICS_OPENING)) {
+                expected.remove(ECONOMICS_OPENING);
             }
             Set<String> targetIds = ReflectionTestUtils.invokeMethod(projection, "targetGoalIds");
             Map<String, LearningGoal> structural = ReflectionTestUtils.invokeMethod(projection, "structuralGoals");

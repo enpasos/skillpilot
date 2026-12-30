@@ -12,9 +12,10 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ExamData, SkillLandscape } from '../src/landscapeTypes'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
-import { courses as sources, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
-import { courseView, evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
-import { wholeCourseLevels, type SchoolCourseMap } from './lib/schoolCourseQuality'
+import { generateBuildingBlockQualityStatus, reviewCourseBuildingBlocks } from './generateBuildingBlockQualityStatus'
+import { unitCourse } from './lib/unitCourses'
+import { courseView, evaluateSchoolCourses, readSchoolCourse, schoolCourses } from './generateSchoolBuildingBlockStatus'
+import { wholeCourseLevels } from './lib/schoolCourseQuality'
 
 // The same three revisions as AssessmentMaterialRevision.of in the backend, including both languages.
 // The Linear Algebra course scores in quarters, which are exact in both serializers.
@@ -32,18 +33,19 @@ const read = <T>(path: string) => JSON.parse(readFileSync(resolve(root, path), '
 const readLandscape = (path: string) => read<SkillLandscape>(path)
 
 function schoolBlocks() {
+  const landscapes = new Map(schoolCourses.map(({ subject, catalog }) => [subject, readLandscape(`curricula/DE/Gymnasium/canonical/${catalog}`)]))
   return evaluateSchoolCourses().map((course, index) => {
-    const landscape = readLandscape(`curricula/DE/Gymnasium/canonical/${schoolCourses[index].catalog}`)
+    const { subject } = schoolCourses[index]
+    const landscape = landscapes.get(subject)!
     // A block that still lacks a goal or its closing task cannot be walked.
     const buildingBlocks = course.buildingBlocks.filter(block => block.taskId && !block.missing.includes('goal') && !block.missing.includes('closingTask')).map(block => {
-      const exam = landscape.goals.find(goal => goal.id === block.taskId)?.examData
+      const exam = landscapes.get(block.from ?? subject)!.goals.find(goal => goal.id === block.taskId)?.examData
       assert(exam, 'Missing exam for ' + block.unitId)
       return { unitId: block.unitId, title: block.title, titleEn: block.titleEn, partId: null, taskId: block.taskId, goalIds: block.goalIds,
         maxPoints: exam.scoring?.maxPoints, passingPoints: exam.scoring?.passingPoints, material: materialOf(exam),
         contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256 }
     })
-    const { subject } = schoolCourses[index]
-    const { blocks, papers = [] } = read<SchoolCourseMap>(`scripts/config/canonical-course-${subject}.json`)
+    const { blocks, papers = [] } = readSchoolCourse(subject)
     const examTask = (id: string) => {
       const goal = landscape.goals.find(entry => entry.id === id)
       assert(goal?.examData, 'Missing exam for ' + id)
@@ -58,20 +60,21 @@ function schoolBlocks() {
   })
 }
 
-const unitCourses = () => generateBuildingBlockQualityStatus().courses.map((course, index) => {
-  const { directory, catalog } = sources[index]
+const unitBlocks = (id?: string) => (id ? [reviewCourseBuildingBlocks(unitCourse(id))] : generateBuildingBlockQualityStatus().courses).map(course => {
+  const { directory, catalog } = unitCourse(course.landscapeId)
   const landscape = readLandscape(`${directory}/${catalog}`)
   assert.equal(landscape.landscapeId, course.landscapeId)
   const buildingBlocks = course.buildingBlocks.map(block => {
     const exam = landscape.goals.find(goal => goal.id === block.taskId)?.examData
-    assert(exam, 'Missing exam for ' + block.unitId)
     return {
       unitId: block.unitId, title: block.title, titleEn: block.titleEn, partId: block.partId, taskId: block.taskId,
-      goalIds: block.goalIds, maxPoints: block.maxPoints, passingPoints: block.passingPoints, material: materialOf(exam),
+      goalIds: block.goalIds, maxPoints: block.maxPoints, passingPoints: block.passingPoints, material: exam ? materialOf(exam) : null,
       contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256,
     }
   })
   return { landscapeId: course.landscapeId, courseSha256: course.courseSha256, buildingBlocks }
 })
-const courses = process.argv.includes('--school') ? schoolBlocks() : unitCourses()
+const at = process.argv.indexOf('--course')
+assert(at < 0 || process.argv[at + 1], '--course requires a key or landscape ID')
+const courses = process.argv.includes('--school') ? schoolBlocks() : unitBlocks(at < 0 ? undefined : unitCourse(process.argv[at + 1]).landscapeId)
 process.stdout.write(JSON.stringify({ courses }) + '\n')

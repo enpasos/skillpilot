@@ -1,0 +1,1035 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "c1e91d5a-159a-59ae-8a32-a6ee5594d8e6",
+ "label": "what-makes-something-money",
+ "title": "Was Geld zu Geld macht",
+ "taskId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+ "contentSha256": "sha256:f54f0ce40f4a8ce015ba4e5591013388c77884548e25897286993cc1222cd5cb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+     "completed": true,
+     "turn": 26,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "83779981-2279-5f96-8ea3-2293e801973f",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 5,
+   "stoppedAtGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1302d945252e5e43e1f466c6f59f1ef56abbc32e7689aa50e7a30c4ed147284e",
+    "rubricRevision": "sha256:8772b92372f214adb88d14f11bd557288c9b4efa7b5b3fe127ebdd950aa6b160",
+    "fingerprint": "sha256:6fc2f17fdcb7502c81d42abccbeedc9975b8e798b230372e73afc36283785cd4",
+    "passedAt": "2026-12-28T21:23:27.288842Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 34,
+   "taskCoverage": 1,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1302d945252e5e43e1f466c6f59f1ef56abbc32e7689aa50e7a30c4ed147284e",
+    "rubricRevision": "sha256:8772b92372f214adb88d14f11bd557288c9b4efa7b5b3fe127ebdd950aa6b160",
+    "fingerprint": "sha256:6fc2f17fdcb7502c81d42abccbeedc9975b8e798b230372e73afc36283785cd4",
+    "passedAt": "2026-12-28T21:23:27.288842Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "toTitle": "Eine passende Zahlungsart auswählen",
+   "to": {
+    "block": "paying-by-cash-card-or-phone",
+    "unitId": "48485725-c818-51b5-ba66-d853f0999a88"
+   },
+   "turn": 36,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "83779981-2279-5f96-8ea3-2293e801973f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 34,
+   "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 36,
+   "goalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:21:07.837Z",
+   "endedAt": "2026-12-28T21:22:06.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:22:07.125Z",
+   "endedAt": "2026-12-28T21:23:42.558Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "40676995-14fc-55a9-89ae-440b2ee3ab33": "Die Bedeutung stabiler Kaufkraft erklären",
+  "83779981-2279-5f96-8ea3-2293e801973f": "Den Wandel von Geldformen erklären",
+  "5797927f-77d1-51e2-9c71-ccf46dec6b97": "Kupferplatten in Schweden, Taler in Modellland",
+  "e2ac2cc2-894a-5e61-8acb-f5d88811739d": "Eine passende Zahlungsart auswählen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "e5b070d2-daa5-5b8e-8782-32bb8a6865d2": "Haushaltsbudget und Sparziele planen"
+ },
+ "cost": {
+  "coachUsd": 0.5606,
+  "learnerUsd": 0.0858,
+  "totalUsd": 0.6464
+ },
+ "startedAt": "2026-12-28T21:21:07.837Z",
+ "finishedAt": "2026-12-28T21:23:42.558Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Bedeutung stabiler Kaufkraft erklären**\n\nEben ging es darum, mit knapper Zeit auszukommen. Jetzt geht es um Geld: Warum ist es wichtig, dass man für einen Betrag auch später noch etwa gleich viel bekommt?\n\n**Ein Fall zum Einstieg:** Ella (14) hat 300 Euro gespart. Ein Fahrradhelm kostet 50 Euro. Stell dir vor, ein Jahr später sind alle Preise um 20 % gestiegen, und Ella hat ihre 300 Euro noch unberührt.\n\nElla sagt: **„Meine 300 Euro sind noch da. Also habe ich nichts verloren.“**\n\n**Was meinst du: Hat sie recht?** Begründe kurz, gern mit einer Rechnung.\n\nWenn du lieber zuerst erklärt haben möchtest, was Kaufkraft ist, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung stabiler Kaufkraft erklären\n\n**Kaufkraft** ist die Menge an Gütern, die du für einen Geldbetrag bekommst. Stabil ist sie, wenn du für denselben Betrag später etwa gleich viel kaufen kannst.\n\nEin Beispiel: Ella hat 300 € in ihrer Spardose, und ein Fahrradhelm kostet 50 €. Nach einem Jahr sind alle Preise um 20 % gestiegen. Ella sagt:\n\n> „Meine 300 € sind noch alle da. Also habe ich nichts verloren.“\n\n**Hat sie recht?** Begründe deine Meinung, gern mit einer kleinen Rechnung.\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn dir das Thema noch ganz neu ist, erkläre ich es dir auch erst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, sie hat nicht recht. Die 300 € sind zwar noch da, aber sie kann weniger dafür kaufen: Vorher reichte es für 300 : 50 = 6 Helme, nachher kostet ein Helm 50 · 1,2 = 60 €, also 300 : 60 = 5 Helme. Ihre Kaufkraft ist also gesunken.",
+   "coach": [
+    "Richtig, und gut gerechnet! Ella hat gleich viele Euro, bekommt dafür aber einen Helm weniger. Beim **Aufbewahren** von Geld zählt also, was man später dafür kaufen kann.\n\nHaushalte sind aber nicht die Einzigen, und Aufbewahren ist nicht das Einzige, was man mit Geld macht. Probier es an einer erfundenen Stadt, in der die Preise in einem Jahr im Durchschnitt um 25 % steigen, aber nicht alle am selben Tag:\n\n**a) Aylin** verkauft Nudeln aus einem Imbisswagen. Im Frühjahr schreibt sie auf, was Mehl bei zwei Händlern kostet. Im Herbst will sie mit dieser alten Liste den günstigeren Händler auswählen.\n\n**b) Die Stadt** will eine Schulküche kaufen, die heute 40 000 € kostet. Genau so viel legt sie zurück, kauft aber erst nach einem Jahr. Auch die Küche ist dann 25 % teurer.\n\nErkläre für **beide**, wie sie Geld hier nutzen (bezahlen, vergleichen oder aufbewahren) und welches Problem der Preisanstieg macht. Rechne bei der Stadt aus, wie viel Geld fehlt.\n\n**c) Bezahlen:** Stell dir vor, die Preise steigen nicht in einem Jahr, sondern jede Woche stark. Warum könnte ein Händler dann Geld nur noch ungern annehmen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Aylin** nutzt Geld zum **Vergleichen**: Die Preise in Euro zeigen ihr, welcher Händler günstiger ist. Das Problem ist, dass ihre Liste aus dem Frühjahr im Herbst veraltet ist. Weil nicht alle Preise am selben Tag steigen, kann der Händler, der damals billiger war, jetzt teurer sein. Sie müsste also neu nachfragen.\n\n**b) Die Stadt** nutzt Geld zum **Aufbewahren**. Die Küche kostet nach einem Jahr 40 000 € · 1,25 = 50 000 €. Zurückgelegt sind nur 40 000 €, also fehlen **10 000 €**. Probe: 10 000 € sind 25 % von 40 000 €. Das Geld ist noch da, hat aber weniger Kaufkraft.\n\n**c) Bezahlen:** Der Händler nimmt heute Geld an und kauft erst später damit neue Ware. Wenn die Preise bis dahin stark gestiegen sind, bekommt er dafür weniger, als er gerade verkauft hat. Deshalb würde er das Geld nur ungern nehmen, lieber sofort wieder ausgeben, höhere Preise verlangen oder vielleicht sogar tauschen wollen.",
+   "coach": [
+    "Alle drei Antworten stimmen:\n\n- **Vergleichen:** Du hast erkannt, dass Aylins Liste veraltet, weil die Preise nicht alle am selben Tag steigen. Dann kann inzwischen der andere Händler günstiger sein.\n- **Aufbewahren:** Deine Rechnung passt, der Stadt fehlen 10 000 €.\n- **Bezahlen:** Du hast gut begründet, warum ein Händler Geld bei schnell steigenden Preisen ungern annimmt: Er kann später weniger Ware dafür kaufen.\n\nDamit ist das Lernziel **„Die Bedeutung stabiler Kaufkraft erklären“** gemeistert und gespeichert. 🎉\n\nJetzt sind **2 Lernkarten** aus dieser Einheit fällig. Danach wäre als nächstes Thema **„Den Wandel von Geldformen erklären“** dran.\n\n**Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "40676995-14fc-55a9-89ae-440b2ee3ab33",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "83779981-2279-5f96-8ea3-2293e801973f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind jetzt in der Kartenansicht geöffnet. Beantworte sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit dem Wandel der Geldformen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel von Geldformen erklären\n\nUm 1800 kauft eine Frau auf einem Markt in Westafrika Obst und zahlt mit **Kauris**, den Gehäusen kleiner Meeresschnecken. Mehr als 2000 Jahre *früher* bezahlt ein Kaufmann aus Athen eine Schiffsladung mit **Silbermünzen**.\n\nVier Eigenschaften helfen, Geldformen zu vergleichen:\n\n- **Akzeptanz:** Andere nehmen das Geld an.\n- **Teilbarkeit:** Man kann auch kleine Beträge passend zahlen.\n- **Haltbarkeit:** Es bleibt lange brauchbar.\n- **Transportfähigkeit:** Viel Wert lässt sich leicht tragen.\n\n**Deine erste Idee:** Warum passten die Kauris gut zum Obstkauf, und warum die Silbermünzen gut zur Schiffsladung? Nutze dafür die Eigenschaften, die dir passend erscheinen.\n\nWenn du unsicher bist, erkläre ich es dir erst an einem Beispiel. Und falls du zwischendurch die eine noch fällige Lernkarte machen willst, sag einfach „Karte“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "83779981-2279-5f96-8ea3-2293e801973f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "83779981-2279-5f96-8ea3-2293e801973f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die stabile Kaufkraft hast du heute gemeistert und gespeichert, stark gemacht! 👍\n\nWenn du weitermachen willst und diese Lernsitzung schon abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) einfach neu mit **„Lernen starten“**.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig.\n\n1. **Erst die Lernkarte wiederholen**\n2. **Direkt weitermachen** mit deinem aktiven Lernziel „Den Wandel von Geldformen erklären“\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel von Geldformen erklären\n\nUm 1800 kauft eine Frau auf einem Markt in Westafrika etwas Obst. Sie zahlt mit **Kauris**, den Gehäusen kleiner Meeresschnecken. Mehr als zweitausend Jahre früher bezahlt ein Kaufmann aus Athen eine ganze Schiffsladung mit **großen Silbermünzen**.\n\nOb eine Geldform zu einem Kauf passt, kannst du an vier Eigenschaften prüfen:\n\n- **Akzeptanz:** Nehmen andere das Geld an?\n- **Teilbarkeit:** Kann man auch kleine Beträge zahlen?\n- **Haltbarkeit:** Bleibt es lange brauchbar?\n- **Transportfähigkeit:** Lässt sich viel Wert leicht tragen?\n\n**Deine erste Idee:** Warum passten Kauris gut zum Obstkauf und große Silbermünzen gut zur Schiffsladung? Und was wäre schwierig geworden, wenn die beiden ihr Geld getauscht hätten?\n\nDu musst noch nicht alles wissen. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Kauris sind klein und jede hat wenig Wert, deshalb kann man damit gut kleine Beträge wie für Obst zahlen, während große Silbermünzen viel Wert auf wenig Platz haben und sich für eine teure Schiffsladung leichter tragen lassen. Bei einem Tausch hätte der Kaufmann riesige Mengen Kauris schleppen und zählen müssen, und die Frau hätte mit einer Silbermünze viel zu viel bezahlt und kaum passendes Wechselgeld bekommen (falls die Münze dort überhaupt angenommen worden wäre).",
+   "coach": [
+    "Das passt genau. Du hast **Teilbarkeit** und **Transportfähigkeit** jeweils auf den Kauf bezogen, und dein Hinweis zur **Akzeptanz** ist wichtig: Die schönste Münze nützt nichts, wenn die Verkäuferin sie nicht annimmt.\n\nOffen sind noch die **Haltbarkeit** und die Frage, warum und wie sich Geldformen **wandeln**. Probier das an einem neuen Fall:\n\n### Mit Kakaobohnen bezahlen\n\nIm Gebiet des heutigen Mexiko zahlten Menschen schon mit Kakaobohnen, bevor die Spanier kamen. Aus den Bohnen machte man auch ein begehrtes Getränk. Eine einzelne Bohne war nur wenig wert. Lagen Bohnen lange herum, konnten sie brechen oder schimmeln.\n\nIm sechzehnten Jahrhundert eroberten Spanier das Land. Nun gab es dort auch Silbermünzen. Silber hält sehr lange. Eine Silbermünze war so viel wert wie viele Bohnen. Kleine Beträge zahlte man auf den Märkten aber noch lange mit Kakaobohnen.\n\n**a)** Vergleiche Kakaobohnen und Silbermünzen nach Teilbarkeit und Haltbarkeit. Begründe jeden Vorteil mit dem Text. Vergleiche für den Transport die Stückzahl: Wovon muss man für denselben Betrag mehr mitnehmen?\n\n**b)** Ein Mann will auf dem Markt drei Tomaten kaufen. Die Verkäuferin hat kein Wechselgeld. Erkläre, bei welchem Verhältnis von Preis und Münzwert Bohnen für ihn besonders praktisch sind. Eine Händlerin will ihre Einnahmen aus einem ganzen Jahr in eine ferne Stadt bringen. Was spricht bei ihrer Reise für Münzen?\n\n**c)** Tim sagt: „Silbermünzen waren das neuere Geld. Also mussten die Kakaobohnen sofort verschwinden.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Stell dir vor, in einem Ort zahlen bald fast alle auch kleine Beträge mit Münzen. Erschließe zwei mögliche Ursachen. Eine soll mit einer Eigenschaft der Münzen zu tun haben, die andere mit einer Entscheidung der Herrschenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Teilbarkeit:** Vorteil Bohnen. Eine Bohne ist nur wenig wert, also kann man auch sehr kleine Beträge genau zahlen. Eine Silbermünze ist so viel wert wie viele Bohnen.\n- **Haltbarkeit:** Vorteil Silbermünzen. Silber hält sehr lange, Bohnen können brechen oder schimmeln.\n- **Transport:** Für denselben Betrag muss man viel mehr Bohnen mitnehmen als Münzen, weil eine Münze viele Bohnen ersetzt.\n\n**b)** Bohnen sind besonders praktisch, wenn die drei Tomaten **weniger wert sind als eine Silbermünze**. Dann kann er den Preis passend in Bohnen abzählen. Mit der Münze müsste er ohne Wechselgeld zu viel zahlen oder mehr kaufen.\nDie Händlerin hat einen großen Betrag und eine lange Reise. Münzen sind weniger Stück, also leichter zu tragen und zu zählen, und sie verderben unterwegs nicht. Sie müssten aber am Zielort auch angenommen werden.\n\n**c)** Nur weil eine Geldform neu ist, ist sie nicht für jeden Kauf besser. Im Text wurden kleine Beträge noch lange mit Bohnen bezahlt, weil die Münzen dafür zu viel wert waren. Beide Geldformen konnten also nebeneinander benutzt werden.\n\n**d)**\n1. Eigenschaft der Münzen: Es gibt jetzt auch **kleine Münzen** mit geringem Wert. Damit sind Münzen gut teilbar und zusätzlich haltbarer als Bohnen.\n2. Entscheidung der Herrschenden: Sie lassen viele kleine Münzen prägen und schreiben vor, dass Steuern und Abgaben in Münzen bezahlt werden müssen oder dass Bohnen nicht mehr als Geld gelten. Dann brauchen und nehmen mehr Leute Münzen.\n\nDas sind aber nur mögliche Ursachen, aus dem Text allein weiß man nicht, was wirklich passiert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Richtig gelöst, das Lernziel ist erreicht und gespeichert.**\n\n- **a) und b):** Du hast jeden Vorteil am Text belegt und die Geldform passend zum Zweck gewählt. Gut ist auch dein Zusatz, dass die Münzen am Zielort angenommen werden müssen.\n- **c):** Du hast erkannt, dass „neuer“ nicht automatisch „überall besser“ heißt und beide Geldformen nebeneinander bestehen konnten.\n- **d):** Du hast eine Ursache aus den Eigenschaften und eine aus der Entscheidung der Herrschenden genannt. Richtig ist auch dein Vorbehalt, dass das nur mögliche Ursachen sind.\n\nIn dieser Einheit ist **1 Lernkarte** fällig. Möchtest du sie jetzt wiederholen und danach mit der Abschlussaufgabe „Kupferplatten in Schweden, Taler in Modellland“ weitermachen, oder hast du noch Fragen zum Geldwandel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83779981-2279-5f96-8ea3-2293e801973f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83779981-2279-5f96-8ea3-2293e801973f",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5797927f-77d1-51e2-9c71-ccf46dec6b97"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kupferplatten in Schweden, Taler in Modellland\n\nDas ist eine Abschlussaufgabe, die wie eine Klassenarbeit funktioniert. Bearbeite sie allein und gib **alle Teile A bis D auf einmal** ab. Du kannst höchstens **12 Punkte** erreichen. Vor deiner Abgabe gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n### Material: Schweden im siebzehnten Jahrhundert\n\nSchweden hatte viel Kupfer. Ab 1644 ließ der Staat daraus Platten herstellen, mit denen man bezahlen konnte. Die größten wogen fast \\(20\\) kg. Für kleine Einkäufe gab es Münzen mit geringerem Wert. Kupfer war auch als Metall begehrt, zum Beispiel für Kessel.\n\nAb 1661 gab eine Bank in Stockholm Banknoten aus, also Geldscheine aus Papier. Papier reißt und brennt leicht. Die Bank versprach: Wer einen Schein bringt, bekommt dafür jederzeit Metallgeld. Viele Kaufleute griffen gern zu den Scheinen. Die Bank gab immer mehr davon aus. Wenige Jahre später wollten viele Menschen ihre Scheine gleichzeitig eintauschen. So viel Metallgeld hatte die Bank nicht. Schließlich wurde sie geschlossen. Mit Kupferplatten zahlte man in Schweden noch bis ins achtzehnte Jahrhundert.\n\n### Material: Modellland (Modelldaten)\n\nIn Modellland heißt das Geld Taler. Von Januar bis Dezember sind alle Preise stark gestiegen. Eine Holzplatte kostete im Januar \\(40\\) Taler und im Dezember \\(100\\) Taler. Die Geschäfte erhöhen ihre Preise immer wieder, aber nicht alle am selben Tag. Im Dezember fällt dreierlei auf:\n\n| Beobachtung | Was geschieht? |\n|---|---|\n| \\(1\\) | Ein Hofladen gibt Kartoffeln am liebsten gegen Kaffee oder Brennholz ab. Taler will die Besitzerin dafür kaum noch haben. |\n| \\(2\\) | Frau Sand sieht am Montag einen Rucksack für \\(60\\) Taler. Am Freitag sieht sie den gleichen Rucksack in einem anderen Laden für \\(66\\) Taler. Sie weiß nicht, welcher Laden am Freitag günstiger ist. |\n| \\(3\\) | Die Stadt hat früher Geld für spätere Käufe zurückgelegt. Jetzt gibt sie es sofort aus und füllt ein Lager mit Schulpapier für drei Jahre. |\n\nAußerdem geht es um einen Auftrag. Im Januar lieferte die Tischlerei Span der Stadt neue Schultische. Beide vereinbarten, dass die Stadt dafür im Dezember \\(12\\,000\\) Taler zahlt. Von diesem Geld will die Tischlerei Holzplatten kaufen. Beide rechneten im Januar damit, dass die Preise gleich bleiben. Im Dezember zahlt die Stadt die \\(12\\,000\\) Taler. Ein Mitarbeiter der Stadt sagt: „Wir haben genau den vereinbarten Betrag gezahlt. Die Tischlerei steht also genauso gut da, wie sie es im Januar erwartet hat.“\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche Kupferplatten und Banknoten nach ihrer Haltbarkeit. Sag, welche Form im Vorteil war, und begründe es mit dem Material. Erkläre, warum Banknoten für Kaufleute auf Reisen praktisch waren. Gib dabei das Gewicht der größten Platten an. Erkläre, warum sich mit den großen Platten kleine Beträge schlecht zahlen ließen und wie Münzen dabei halfen.\n\n**B.** Jemand behauptet: „Banknoten waren die neuere Geldform. Deshalb mussten sie die Kupferplatten damals endgültig verdrängen. Geld wird nämlich mit jeder neuen Form besser.“ Beurteile diese Behauptung am Verlauf in Schweden. Erkläre dabei, wie es dazu kam, dass sich die Banknoten der Bank nicht hielten. Nenne außerdem einen Grund, warum man Kupferplatten auch nach dem Ende der Bank weiter annahm.\n\n**C.** Menschen, Unternehmen und Staat nutzen Geld auf drei Arten. Gib für jede der drei Beobachtungen an, welche Art hier schlechter funktioniert. Erkläre bei Beobachtung \\(1\\) und \\(3\\), warum sich die Besitzerin und die Stadt so verhalten. Sag bei Beobachtung \\(2\\), welche Angabe Frau Sand fehlt. Nimm dann an, der erste Laden hat den Rucksack bis Freitag teurer gemacht. Kann er trotzdem noch der günstigere Laden sein? Belege deine Antwort mit einem möglichen Preis. Wie könnte die Stadt ohne großes Lager für später vorsorgen, wenn die Kaufkraft stabil bleibt und sich auch der Papierpreis kaum ändert?\n\n**D.** Berechne, wie viele Holzplatten man für \\(12\\,000\\) Taler im Januar und im Dezember bekam. Beurteile damit die Aussage des Mitarbeiters: Was stimmt daran, und was stimmt nicht? Erkläre an diesem Fall, warum stabile Kaufkraft für ein Unternehmen wichtig ist, das erst später bezahlt wird."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kupferplatten und Banknoten**\n- **Haltbarkeit:** Im Vorteil waren die Kupferplatten. Sie sind aus Metall, die Banknoten aus Papier, und Papier reißt und brennt leicht.\n- **Reisen:** Die größten Platten wogen fast 20 kg. Ein Geldschein wiegt fast nichts, also konnte ein Kaufmann viel Wert leicht mitnehmen. Voraussetzung war, dass der Schein unterwegs auch angenommen wurde.\n- **Kleine Beträge:** Eine große Platte war viel wert und ließ sich beim Einkauf nicht einfach teilen. Wer nur etwas Billiges kaufen wollte, hätte zu viel bezahlt. Mit den Münzen von geringerem Wert konnte man kleine Preise passend zahlen oder Wechselgeld geben.\n\n**B. Die Behauptung**\nDie Behauptung stimmt nicht. Die Banknoten waren zwar neuer und leichter, und viele Kaufleute nahmen sie zuerst gern. Die Bank versprach, jeden Schein jederzeit in Metallgeld einzutauschen. Sie gab aber immer mehr Scheine aus, als sie mit ihrem Metallgeld einlösen konnte. Als viele Menschen gleichzeitig tauschen wollten, reichte es nicht, das Versprechen wurde gebrochen und die Bank schließlich geschlossen. Mit Kupferplatten zahlte man dagegen noch bis ins 18. Jahrhundert. Eine neue Form ist also nicht automatisch besser, sie braucht auch Vertrauen.\nEin Grund, warum man die Platten weiter annahm: Kupfer war auch als Metall begehrt, zum Beispiel für Kessel. Die Platte hatte also selbst einen Wert und hing nicht vom Versprechen einer Bank ab.\n\n**C. Die drei Arten**\n1. **Tauschmittel (Zahlungsmittel):** Die Preise steigen stark, deshalb kann die Besitzerin später für die Taler weniger kaufen. Kaffee oder Brennholz verlieren nicht so an Wert und sie kann sie selbst brauchen oder weitertauschen.\n2. **Recheneinheit (Wertmaßstab):** Die Preise ändern sich nicht gleichzeitig, deshalb sind sie schlecht vergleichbar. Frau Sand fehlt der **Preis im ersten Laden am Freitag**. Der erste Laden kann trotzdem günstiger sein: Hat er von 60 auf zum Beispiel 63 Taler erhöht, ist er immer noch billiger als der zweite mit 66 Talern.\n3. **Wertaufbewahrungsmittel:** Das zurückgelegte Geld verliert an Kaufkraft. Die Stadt kauft lieber jetzt Papier, bevor sie für dasselbe Geld weniger bekommt.\nBei stabiler Kaufkraft und fast gleichem Papierpreis könnte die Stadt einfach Geld zurücklegen und das Papier erst dann kaufen, wenn sie es braucht.\n\n**D. Der Auftrag**\n- Januar: 12 000 : 40 = **300 Holzplatten**\n- Dezember: 12 000 : 100 = **120 Holzplatten**\n- Probe: 300 · 40 = 12 000 und 120 · 100 = 12 000\n\nRichtig ist, dass die Stadt genau den vereinbarten Betrag gezahlt und damit die Abmachung über die Summe eingehalten hat. Falsch ist, dass die Tischlerei so gut dasteht wie erwartet. Sie hatte mit 300 Platten gerechnet und bekommt nur 120, also 180 weniger (das sind 60 % weniger).\n\nWenn ein Unternehmen erst später bezahlt wird, muss es sich darauf verlassen können, dass es mit dem Geld dann noch ungefähr so viel kaufen kann wie beim Vereinbaren des Preises. Sonst kann es schlecht planen: Die Tischlerei hat die Tische schon geliefert, kann sich dafür aber viel weniger Material für neue Aufträge kaufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Abschlussaufgabe ist bestanden und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Haltbarkeit am Material begründet, Vorteil auf Reisen und Teilbarkeit mit Münzen erklärt, Gewicht von fast 20 kg genannt. |\n| **B** | 3 / 3 | Die Behauptung am Verlauf widerlegt: nicht einlösbare Scheine, gebrochenes Versprechen, fehlendes Vertrauen. Dazu Kupfer als begehrtes Metall genannt. |\n| **C** | 3 / 3 | Alle drei Beobachtungen zugeordnet und erklärt, fehlenden Freitagspreis mit passendem Beispiel (63 Taler) benannt, Vorsorge durch Zurücklegen beschrieben. |\n| **D** | 3 / 3 | 300 und 120 Platten berechnet und klar zwischen vereinbartem Betrag und Kaufkraft unterschieden. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Zwei Stellen könntest du noch schärfer formulieren:\n- **B:** Ausdrücklich sagen, dass die Menschen die Scheine dann **nicht mehr annahmen**. Wer fürchtet, dass andere einen Schein ablehnen, nimmt ihn selbst auch nicht.\n- **C, Beobachtung 3:** Die Stadt rechnet damit, dass gerade **Papier noch teurer wird**.\n\nIn dieser Einheit ist **1 Lernkarte** fällig. Möchtest du sie jetzt wiederholen und danach mit „Eine passende Zahlungsart auswählen“ weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e2ac2cc2-894a-5e61-8acb-f5d88811739d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine passende Zahlungsart auswählen\n\n**Der Fall:** Nuria (18) kauft im Sportladen Fußballschuhe für 50 Euro. Der Laden nimmt Bargeld, Karte und Handy.\n\n- Im Portemonnaie hat sie 10 Euro, ihr übriges Geld liegt auf dem Konto.\n- Sie hat eine Bankkarte, die auch im Handy gespeichert ist. Ihre Bank verlangt für das Bezahlen damit nichts.\n- Der Geldautomat nebenan gehört einer fremden Bank und kostet 4 Euro Gebühr.\n\nBeim Vergleichen helfen dir vier Fragen:\n\n1. **Verfügbar:** Was kann sie nutzen, und was nimmt der Laden an?\n2. **Kosten:** Was gibt sie mit jeder Zahlungsart insgesamt aus?\n3. **Sicherheit:** Was passiert, wenn Geld, Karte oder Handy verloren gehen?\n4. **Praktisch:** Wie schnell geht es, und was braucht man dafür?\n\n**Deine erste Idee:** Wie sollte Nuria bezahlen, und warum? Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5b070d2-daa5-5b8e-8782-32bb8a6865d2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  }
+ ]
+}

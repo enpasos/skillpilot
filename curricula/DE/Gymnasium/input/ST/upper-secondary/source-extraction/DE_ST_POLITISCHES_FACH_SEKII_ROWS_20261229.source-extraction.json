@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "extractionId": "de-st-politisches-fach-sekii-rows-20261229",
+  "title": "Politik und Wirtschaft Sekundarstufe II (Sachsen-Anhalt, Zeilen des politischen Fachs)",
+  "sourceLandscapeId": "b34960c8-11be-5a9d-ad4f-550cdb6ea62e",
+  "targetLandscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+  "jurisdiction": "DE-ST",
+  "subject": "Politik und Wirtschaft",
+  "stage": "SekII",
+  "sourceDocument": {
+    "key": "ST-SOZIALKUNDE-GYMNASIUM-2022",
+    "title": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022",
+    "path": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+    "url": "https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Sozi_Gym_01082022_swd.pdf",
+    "official": true,
+    "available": true
+  },
+  "sourceDocuments": [
+    {
+      "key": "ST-SOZIALKUNDE-GYMNASIUM-2022",
+      "title": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022",
+      "path": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "url": "https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Sozi_Gym_01082022_swd.pdf",
+      "official": true,
+      "available": true
+    }
+  ],
+  "method": {
+    "passageExtraction": "Taken unchanged from DE_ST_SOZIALKUNDE_WIRTSCHAFTSLEHRE_SEKII_FULL.source-extraction.json: every passage of the political subject of this Land.",
+    "sourceGoalExtraction": "Every row of these passages keeps its ID and text. The rows of the separate economics subject of this Land belong to the course Wirtschaftswissenschaften and are mapped there."
+  },
+  "expectedTopicCodes": [
+    "ST-GO-KOMPETENZEN",
+    "ST-Q1-POLITISCHES-SYSTEM",
+    "ST-Q2-GESELLSCHAFT",
+    "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+    "ST-Q4-FRIEDEN-SICHERHEIT",
+    "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+  ],
+  "qualityReview": {
+    "sourceGoalCountPeerBaseline": {
+      "accepted": true,
+      "details": "35 rows: every row of the political subject. The other 94 rows of the earlier extraction come from the curriculum of the separate economics subject."
+    }
+  },
+  "pipelineStatus": {
+    "version": 1,
+    "currentStep": "",
+    "steps": [
+      {
+        "id": "MAPPING-1",
+        "label": "Original-Lehrplanpassagen extrahiert",
+        "status": "complete",
+        "dependsOn": [],
+        "checks": [
+          {
+            "id": "official-source-extraction",
+            "label": "Der Auszug beruht auf dem amtlichen Text",
+            "passed": true,
+            "details": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022"
+          },
+          {
+            "id": "expected-topic-coverage",
+            "label": "Alle Themenfelder sind vorhanden",
+            "passed": true,
+            "details": "6/6 Themenfelder"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-2",
+        "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1"
+        ],
+        "checks": [
+          {
+            "id": "source-goals-created",
+            "label": "Je inhaltliche Zeile ein Source-Ziel",
+            "passed": true,
+            "details": "35 Source-Ziele"
+          },
+          {
+            "id": "source-goal-ids-unique",
+            "label": "Source-Ziel-IDs sind eindeutig",
+            "passed": true,
+            "details": "Doppelte IDs: -"
+          },
+          {
+            "id": "source-goals-reference-passages",
+            "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+            "passed": true,
+            "details": "Ohne Passage: -"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-3",
+        "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1",
+          "MAPPING-2"
+        ],
+        "checks": [
+          {
+            "id": "m3-review-file-present",
+            "label": "M3-Review-Datei ist vorhanden",
+            "passed": true,
+            "details": "curricula/DE/Gymnasium/mapping/DE-ST/upper-secondary/st_sozialkunde_wirtschaftslehre_upper_secondary_full_source_extraction_to_canonical_politics_economics.row-reading-20261229.review.json"
+          },
+          {
+            "id": "m3-all-source-goals-reviewed",
+            "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+            "passed": true,
+            "details": "35/35; davon 24 mit offener Anforderung"
+          }
+        ]
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "title": "Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung",
+      "text": "(1) Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.\n(2) Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.\n(3) Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.\n(4) Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.\n(5) Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.\n(6) Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.\nGemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.\nEigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.\nMöglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.\nEigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.\nEigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g01-82aa5138",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g02-ca28139c",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g03-5e52cb0d",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g04-9de4fdc7",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g05-a108331e",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g06-1ddad976"
+      ]
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "title": "Qualifikationsphase Kurs 1: Politisches System",
+      "text": "(1) Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.\n(2) Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.\n(3) Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.\n(4) Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.\n(5) Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.\n(6) Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.\nParteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.\nKrisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.\nSozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.\nVorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.\nEigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g01-aa179134",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g02-d1c4cf5b",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g03-d53aca6e",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g04-cfa63a09",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g05-20287ac3",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g06-fe383440"
+      ]
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "title": "Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen",
+      "text": "(1) Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.\n(2) Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.\n(3) Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.\n(4) Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.\n(5) Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.\n(6) Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.\nUrsachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.\nDemografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.\nSozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.\nFolgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.\nEigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g01-a22b7867",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g02-f6690962",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g03-24e01272",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g04-4bfe0a7e",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g05-d259ed32",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g06-fe07dc62"
+      ]
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "title": "Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt",
+      "text": "(1) Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.\n(2) Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.\n(3) Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.\n(4) Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.\n(5) Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.\n(6) Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.\nInstitutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.\nWirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.\nKonzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.\nAußenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.\nKonzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g01-b01a4a4c",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g02-062248e5",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g03-63101bf7",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g04-32c7745e",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g05-e02e4c5f",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g06-87fbc610"
+      ]
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "title": "Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik",
+      "text": "(1) Definitionen von Frieden, Sicherheit und Krieg unterscheiden.\n(2) Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.\n(3) Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.\n(4) Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.\n(5) Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.\n(6) Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Definitionen von Frieden, Sicherheit und Krieg unterscheiden.\nBedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.\nGlobale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.\nFriedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.\nStrategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.\nModelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g01-594e0ae5",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g02-4a0964da",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g03-64fe1650",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g04-967ecb59",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g05-1e466279",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g06-efb55ec5"
+      ]
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "title": "Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte",
+      "text": "(1) Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.\n(2) Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.\n(3) Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.\n(4) Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.\n(5) Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "sourcePath": "curricula/DE/Gymnasium/input/ST/FLP_Sozialkunde_Gym_01082022_swd.pdf",
+      "rawText": "Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.\nWahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.\nWahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.\nAktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.\nEigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "sourceGoalIds": [
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g01-8fb58e04",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g02-cd202c7c",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g03-d8f3bf60",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g04-431ea2e6",
+        "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g05-4341f1ec"
+      ]
+    }
+  ],
+  "sourceGoals": [
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g01-82aa5138",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (1): Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.",
+      "sourceText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (1)",
+      "parentBulletText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (1)",
+      "rawParentBulletText": "Politische, gesellschaftliche, wirtschaftliche und rechtliche Fälle, Probleme und Konflikte mit sozialwissenschaftlichen Kategorien analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g02-ca28139c",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (2): Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.",
+      "sourceText": "Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (2)",
+      "parentBulletText": "Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (2)",
+      "rawParentBulletText": "Gemeinsame, widersprüchliche oder konkurrierende Interessen, Rechtslagen und Machtmittel in politischen Sachverhalten erklären."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g03-5e52cb0d",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (3): Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.",
+      "sourceText": "Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (3)",
+      "parentBulletText": "Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (3)",
+      "rawParentBulletText": "Eigene und fremde Sachurteile in Beziehung setzen und sachlich beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g04-9de4fdc7",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (4): Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.",
+      "sourceText": "Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (4)",
+      "parentBulletText": "Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (4)",
+      "rawParentBulletText": "Möglichkeiten und Grenzen des Handelns politischer Akteure mithilfe politischer Werte einschätzen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g05-a108331e",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (5): Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.",
+      "sourceText": "Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (5)",
+      "parentBulletText": "Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (5)",
+      "rawParentBulletText": "Eigene politische Werte und Werturteile mit theoretischen Erklärungsansätzen begründen und hinterfragen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-go-kompetenzen-g06-1ddad976",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-go-kompetenzen",
+      "topicCode": "ST-GO-KOMPETENZEN",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "ST ST-GO-KOMPETENZEN (6): Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "description": "Source-Ziel aus Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung: Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "sourceText": "Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "sourceSpan": "ST-GO-KOMPETENZEN (6)",
+      "parentBulletText": "Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Sozialkunde: Analyse, Urteil und Handlung.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-GO-KOMPETENZEN"
+      ],
+      "rawSourceText": "Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben.",
+      "rawSourceSpan": "ST-GO-KOMPETENZEN (6)",
+      "rawParentBulletText": "Eigene Positionen fachsprachlich angemessen vertreten und politische Mitwirkungsmöglichkeiten erproben."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g01-aa179134",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (1): Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.",
+      "sourceText": "Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (1)",
+      "parentBulletText": "Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (1)",
+      "rawParentBulletText": "Gewaltenteilung, Gewaltenverschränkung und Wirken von Institutionen und Akteuren im politischen System analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g02-d1c4cf5b",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (2): Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.",
+      "sourceText": "Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (2)",
+      "parentBulletText": "Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (2)",
+      "rawParentBulletText": "Parteien, Interessenverbände, Parlament, Regierung, Opposition, Medien und außerparlamentarische Bewegungen als Akteure einordnen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g03-d53aca6e",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (3): Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.",
+      "sourceText": "Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (3)",
+      "parentBulletText": "Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (3)",
+      "rawParentBulletText": "Krisenerscheinungen wie Wahlbeteiligung, Politikverdrossenheit, Lobbyismus, Populismus und Verschwörungstheorien beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g04-cfa63a09",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (4): Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.",
+      "sourceText": "Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (4)",
+      "parentBulletText": "Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (4)",
+      "rawParentBulletText": "Sozialwissenschaftliche Erklärungsansätze wie Demokratietheorien, politische Kultur, Wahlforschung oder Postdemokratie anwenden."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g05-20287ac3",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (5): Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.",
+      "sourceText": "Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (5)",
+      "parentBulletText": "Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (5)",
+      "rawParentBulletText": "Vorschläge zur Weiterentwicklung des politischen Systems wie direkte Demokratie, E-Demokratie oder Parteienreformen bewerten."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q1-politisches-system-g06-fe383440",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q1-politisches-system",
+      "topicCode": "ST-Q1-POLITISCHES-SYSTEM",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "ST ST-Q1-POLITISCHES-SYSTEM (6): Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 1: Politisches System: Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "sourceText": "Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "sourceSpan": "ST-Q1-POLITISCHES-SYSTEM (6)",
+      "parentBulletText": "Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 1: Politisches System.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q1-POLITISCHES-SYSTEM"
+      ],
+      "rawSourceText": "Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren.",
+      "rawSourceSpan": "ST-Q1-POLITISCHES-SYSTEM (6)",
+      "rawParentBulletText": "Eigene Stellung als Staatsbürgerin oder Staatsbürger im demokratischen Gesamtgefüge reflektieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g01-a22b7867",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (1): Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.",
+      "sourceText": "Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (1)",
+      "parentBulletText": "Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (1)",
+      "rawParentBulletText": "Merkmale und Entwicklungstendenzen moderner Gesellschaft wie Individualisierung, Pluralisierung, Wertewandel und Digitalisierung beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g02-f6690962",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (2): Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.",
+      "sourceText": "Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (2)",
+      "parentBulletText": "Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (2)",
+      "rawParentBulletText": "Ursachen gesellschaftlicher Entwicklungen durch Interessen von Parteien, Organisationen, Milieus, Schichten und Globalisierung analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g03-24e01272",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (3): Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.",
+      "sourceText": "Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (3)",
+      "parentBulletText": "Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (3)",
+      "rawParentBulletText": "Demografischen Wandel, Strukturwandel der Arbeitswelt, Migration, Integration, soziale Ungleichheit, Geschlechter- und Bildungsgerechtigkeit untersuchen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g04-4bfe0a7e",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (4): Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.",
+      "sourceText": "Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (4)",
+      "parentBulletText": "Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (4)",
+      "rawParentBulletText": "Sozialwissenschaftliche Erklärungsansätze wie Systemtheorie, Diskurs- und Machttheorie, Sozialraumtheorie oder Risikogesellschaft anwenden."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g05-d259ed32",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (5): Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.",
+      "sourceText": "Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (5)",
+      "parentBulletText": "Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (5)",
+      "rawParentBulletText": "Folgen gesellschaftlicher Entwicklungstendenzen für Einzelne und Gesellschaft bewerten."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q2-gesellschaft-g06-fe07dc62",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q2-gesellschaft",
+      "topicCode": "ST-Q2-GESELLSCHAFT",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "ST ST-Q2-GESELLSCHAFT (6): Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen: Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "sourceText": "Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "sourceSpan": "ST-Q2-GESELLSCHAFT (6)",
+      "parentBulletText": "Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 2: Gesellschaftliche Herausforderungen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q2-GESELLSCHAFT"
+      ],
+      "rawSourceText": "Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten.",
+      "rawSourceSpan": "ST-Q2-GESELLSCHAFT (6)",
+      "rawParentBulletText": "Eigene Positionen zu Zustand und Perspektiven der Gesellschaft fachsprachlich vertreten."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g01-b01a4a4c",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (1): Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.",
+      "sourceText": "Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (1)",
+      "parentBulletText": "Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (1)",
+      "rawParentBulletText": "Merkmale von Wirtschaftspolitik in globalisierter und digitaler Welt analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g02-062248e5",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (2): Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.",
+      "sourceText": "Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (2)",
+      "parentBulletText": "Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (2)",
+      "rawParentBulletText": "Institutionen und Akteure wie Regierungen, EU, Handelsorganisationen, Unternehmen, Banken und NGOs einordnen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g03-63101bf7",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (3): Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.",
+      "sourceText": "Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (3)",
+      "parentBulletText": "Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (3)",
+      "rawParentBulletText": "Wirtschaftspolitische Herausforderungen wie nachhaltige Entwicklung, faire Handelsordnung, Umweltschutz und Macht internationaler Konzerne beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g04-32c7745e",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (4): Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.",
+      "sourceText": "Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (4)",
+      "parentBulletText": "Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (4)",
+      "rawParentBulletText": "Konzepte wie Nachfrage- und Angebotsorientierung, Nachhaltigkeit und Global Economic Governance vergleichen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g05-e02e4c5f",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (5): Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.",
+      "sourceText": "Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (5)",
+      "parentBulletText": "Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (5)",
+      "rawParentBulletText": "Außenhandelstheorien, Protektionismus, Freihandel, Monetarismus, Neoliberalismus, Neoklassik und Keynesianismus als Erklärungsansätze anwenden."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q3-wirtschaftspolitik-global-g06-87fbc610",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q3-wirtschaftspolitik-global",
+      "topicCode": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "ST ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (6): Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt: Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "sourceText": "Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "sourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (6)",
+      "parentBulletText": "Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 3: Wirtschaftspolitik in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL"
+      ],
+      "rawSourceText": "Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten.",
+      "rawSourceSpan": "ST-Q3-WIRTSCHAFTSPOLITIK-GLOBAL (6)",
+      "rawParentBulletText": "Konzepte zur Weiterentwicklung der Wirtschaftspolitik in globaler Welt kontrovers vertreten."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g01-594e0ae5",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (1): Definitionen von Frieden, Sicherheit und Krieg unterscheiden.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Definitionen von Frieden, Sicherheit und Krieg unterscheiden.",
+      "sourceText": "Definitionen von Frieden, Sicherheit und Krieg unterscheiden.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (1)",
+      "parentBulletText": "Definitionen von Frieden, Sicherheit und Krieg unterscheiden.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Definitionen von Frieden, Sicherheit und Krieg unterscheiden.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (1)",
+      "rawParentBulletText": "Definitionen von Frieden, Sicherheit und Krieg unterscheiden."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g02-4a0964da",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (2): Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.",
+      "sourceText": "Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (2)",
+      "parentBulletText": "Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (2)",
+      "rawParentBulletText": "Bedrohungen internationaler Sicherheit wie Terrorismus, organisierte Kriminalität, Cyberkrieg, Massenvernichtungswaffen, regionale Konflikte und Klimawandel analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g03-64fe1650",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (3): Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.",
+      "sourceText": "Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (3)",
+      "parentBulletText": "Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (3)",
+      "rawParentBulletText": "Globale Herausforderungen wie Armut, Ungleichheit, Ressourcenknappheit, Energieabhängigkeit, Flucht und digitale Technologien sicherheitspolitisch einordnen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g04-967ecb59",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (4): Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.",
+      "sourceText": "Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (4)",
+      "parentBulletText": "Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (4)",
+      "rawParentBulletText": "Friedens- und sicherheitspolitische Akteure wie Staaten, internationale Organisationen, transnationale Unternehmen und NGOs vergleichen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g05-1e466279",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (5): Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.",
+      "sourceText": "Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (5)",
+      "parentBulletText": "Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (5)",
+      "rawParentBulletText": "Strategien wie Prävention, Intervention, Deeskalation, Konsolidierung, Isolation und Verfolgung beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q4-frieden-sicherheit-g06-efb55ec5",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q4-frieden-sicherheit",
+      "topicCode": "ST-Q4-FRIEDEN-SICHERHEIT",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "ST ST-Q4-FRIEDEN-SICHERHEIT (6): Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "description": "Source-Ziel aus Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik: Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "sourceText": "Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "sourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (6)",
+      "parentBulletText": "Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase Kurs 4: Internationale Friedens- und Sicherheitspolitik.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q4-FRIEDEN-SICHERHEIT"
+      ],
+      "rawSourceText": "Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden.",
+      "rawSourceSpan": "ST-Q4-FRIEDEN-SICHERHEIT (6)",
+      "rawParentBulletText": "Modelle internationaler Beziehungen, Global Governance, Institutionalismus, Realismus und Konstruktivismus auf Konflikte anwenden."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g01-8fb58e04",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "ST ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (1): Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.",
+      "description": "Source-Ziel aus Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte: Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.",
+      "sourceText": "Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.",
+      "sourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (1)",
+      "parentBulletText": "Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+      ],
+      "rawSourceText": "Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen.",
+      "rawSourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (1)",
+      "rawParentBulletText": "Wahlprogramme, Wahlaussagen und Wahlwerbung in digitalen Umgebungen recherchieren und interessengeleitet vergleichen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g02-cd202c7c",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "ST ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (2): Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.",
+      "description": "Source-Ziel aus Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte: Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.",
+      "sourceText": "Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.",
+      "sourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (2)",
+      "parentBulletText": "Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+      ],
+      "rawSourceText": "Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen.",
+      "rawSourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (2)",
+      "rawParentBulletText": "Wahlrechtsgrundsätze, Wahlsysteme, Wahlverfahren und Bedeutung von Wahlen in der Demokratie beurteilen."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g03-d8f3bf60",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "ST ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (3): Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.",
+      "description": "Source-Ziel aus Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte: Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.",
+      "sourceText": "Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.",
+      "sourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (3)",
+      "parentBulletText": "Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+      ],
+      "rawSourceText": "Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten.",
+      "rawSourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (3)",
+      "rawParentBulletText": "Wahlforschung, Motive von Nichtwählern und Modelle des Wahlverhaltens kritisch bewerten."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g04-431ea2e6",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "ST ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (4): Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.",
+      "description": "Source-Ziel aus Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte: Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.",
+      "sourceText": "Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.",
+      "sourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (4)",
+      "parentBulletText": "Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+      ],
+      "rawSourceText": "Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren.",
+      "rawSourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (4)",
+      "rawParentBulletText": "Aktuelle Konflikte oder Probleme nach Akteuren, Interessen, Verfahren und Lösungsvorschlägen analysieren."
+    },
+    {
+      "id": "de-st-sozialkunde-wirtschaftslehre-sekii-full-st-q-wahlen-aktuelle-konflikte-g05-4341f1ec",
+      "passageId": "de-st-sozialkunde-wirtschaftslehre-sekii-full:st-q-wahlen-aktuelle-konflikte",
+      "topicCode": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "ST ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (5): Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "description": "Source-Ziel aus Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte: Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "sourceText": "Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "sourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (5)",
+      "parentBulletText": "Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "sourceRef": "Fachlehrplan Sozialkunde Gymnasium Sachsen-Anhalt 2022, Qualifikationsphase ergänzend: Wahlen und aktuelle Konflikte.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-ST",
+        "subject:Politik und Wirtschaft",
+        "stage:SekII",
+        "topic:ST-Q-WAHLEN-AKTUELLE-KONFLIKTE"
+      ],
+      "rawSourceText": "Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren.",
+      "rawSourceSpan": "ST-Q-WAHLEN-AKTUELLE-KONFLIKTE (5)",
+      "rawParentBulletText": "Eigene oder fremde Lösungsvorschläge zu aktuellen Problemen vergleichend darstellen und diskutieren."
+    }
+  ]
+}

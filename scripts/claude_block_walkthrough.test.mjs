@@ -11,7 +11,7 @@ import {
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
-  DOCUMENTS_DIR, examSnippets, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
+  DOCUMENTS_DIR, blockTarget, examSnippets, findUnitCourse, forCourse, programEnvironment, researchNote, selectBlock, withForeignGoals, withSharedBlocks, wordGroups, wordShare,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -74,6 +74,13 @@ function autopilotRun() {
 test('the configuration of the walkthrough is valid and tells the learner model nothing about the product', () => {
   const config = validateWalkthroughConfig(JSON.parse(readFileSync(new URL(`../${WALKTHROUGH_CONFIG}`, import.meta.url), 'utf8')))
   assert.equal(config.course.evidenceDirectory, 'reviews/building-blocks')
+  const planck = forCourse(config, 'planck')
+  assert.equal(planck.course.directory, 'curricula/DE/SkillPilot/Strahlungsgesetz')
+  assert.equal(planck.course.viewId, undefined)
+  assert.equal(planck.course.shortKeyPrefix, 'planck-')
+  const suite = JSON.parse(readFileSync(new URL('../ai/claude/plugin-e2e/scenarios.json', import.meta.url), 'utf8'))
+  assert.equal(suite.learnerProfiles[planck.course.learnerProfile].curriculumId, planck.course.landscapeId)
+  assert.ok(planck.walk.persona.includes('Plancksche Strahlungsgesetz'))
   assert.throws(() => validateWalkthroughConfig({ ...config, persona: `${config.persona} Rufe set_skillpilot_mastery auf.` }), /persona/u)
   assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, persona: `${config.slip.persona} Sage SkillPilot nichts.` } }), /persona/u)
   assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, noteMarker: 'HINWEIS:' } }), /noteMarker/u)
@@ -1178,6 +1185,13 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 20))
   assert.ok(!scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 17))
   assert.ok(!scoreStated('Du hast 17 Punkte links berechnet.', 20, 17))
+  // Two gradings of 29 December 2026 correct the spread of a portfolio in the task, 33 instead of 13 percentage points.
+  for (const line of ['| **A** Gewichte | 3 / 3 | Du hast den Fehler in P gefunden (33 statt 13 Punkte) und Q bestätigt. |', '- **A (3/3):** You found the error in P (33 instead of 13 points).']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11, 13]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 13) && !scoreStated(line, 12, 12), line)
+  }
+  assert.ok(!scoreStated(`${grade}\nDu hast 10 statt 12 Punkte erreicht.`, 12, 11) && !scoreStated(`${grade}\nDu hast nicht 12, sondern 11 Punkte erreicht.`, 12, 12))
   // Three gradings of the same evening: a share of a mass, a word that ends in "punkte", a number with a space for the thousands.
   for (const line of ['**A2 (3/3):** Die mittlere Portion enthält nur 9 von 12 mg S.', '- **A1, Rolle von Styrol und Schutzpunkte (3/3):** Richtig.', '- **A2, Messergebnis (3/3):** Richtig.', '- **B (3/3):** Du schätzt 1875/12 500 = 15 %.']) {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
@@ -1290,17 +1304,19 @@ test('every school course of the configuration names a view, a catalog and learn
   const json = path => JSON.parse(readFileSync(url(path), 'utf8'))
   const config = json(WALKTHROUGH_CONFIG)
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
-  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['biologie', 'chemie', 'mathematik', 'physik'])
+  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['biologie', 'chemie', 'mathematik', 'physik', 'politik-und-wirtschaft', 'wirtschaft'])
   for (const [name, { levels = {} }] of Object.entries(config.schoolCourses)) for (const level of [null, ...Object.keys(levels)]) {
     const { course, persona } = forCourse(config, name, level)
     const views = `${course.directory}/composition-views/${name}`
     assert.ok(readdirSync(url(views)).some(file => file.endsWith('.json') && json(`${views}/${file}`).viewId === course.viewId), `${name} ${level}: ${course.viewId}`)
     assert.ok(readdirSync(url(`${course.directory}/canonical`)).includes(course.catalog.split('/').at(-1)), `${name} ${level}: ${course.catalog}`)
     const steps = learnerProfiles[course.learnerProfile].personalization
+    const subject = steps.find(step => step.landscapeLabel)
+    if (subject.landscapeId) assert.equal(subject.landscapeId, json(`${course.directory}/${course.catalog}`).landscapeId)
     // The lower stage has no course to choose, there the stage is the level.
     const chosen = steps.find(step => step.stageId === 'subjectProfile')?.filterId ?? steps.find(step => step.stageId === 'stage').scopeValue
     assert.equal(chosen, level ?? 'GK', `${name} ${level}: the learner chose another level`)
-    assert.ok(persona.includes(steps.find(step => step.landscapeLabel).landscapeLabel), `${name} ${level}: the learner speaks of another subject`)
+    assert.ok(persona.includes(subject.landscapeLabel), `${name} ${level}: the learner speaks of another subject`)
   }
 })
 
@@ -1415,6 +1431,36 @@ process.stdin.on('end', () => {
   } finally { rmSync(workspace, { recursive: true, force: true }); rmSync(join(folder, file), { force: true }) }
 })
 
+test('a shared block takes everything but its place from its owner and is walked there only', () => {
+  const place = { id: 'tax', from: 'wirtschaft', term: 'Q2', level: 'G' }
+  const home = { id: 'tax', term: 'E1', level: 'E', titleEn: 'Taxes', goalIds: ['rate'], taskId: 'task' }
+  const own = { id: 'law', titleEn: 'Law' }
+  const load = (reference, blocks) => withSharedBlocks({ blocks: [own, reference] }, subject => {
+    assert.equal(subject, 'wirtschaft')
+    return { blocks }
+  })
+  assert.deepEqual(load(place, [home]).blocks, [own, { ...home, ...place }])
+  assert.throws(() => load({ ...place, titleEn: 'Taxes' }, [home]), /tax: a shared block has only a place of its own/u)
+  for (const blocks of [[], [place]]) assert.throws(() => load(place, blocks), /tax: wirtschaft does not own this block/u)
+  const block = { ...home, ...place, unitId: 'tax', label: 'taxes' }
+  for (const name of ['tax', 'taxes']) assert.throws(() => selectBlock([block], name), /taxes is walked in wirtschaft/u)
+  assert.throws(() => writeBlockEvidence({ block }), /walked in wirtschaft/u)
+})
+
+test('one batch of Politics and Economics uses the learner and focus of each own block', () => {
+  const config = JSON.parse(readFileSync(new URL(`../${WALKTHROUGH_CONFIG}`, import.meta.url), 'utf8'))
+  const subject = 'politik-und-wirtschaft'
+  const base = forCourse(config, subject)
+  for (const [level, variant] of [['I', 'SekI'], ['G', null], ['L', 'LK'], ['X', 'LK']]) {
+    const own = { unitId: 'law', level, focusId: `composition:${base.course.viewId}:structure:law` }
+    const { block, walkthrough } = blockTarget(base, { blocks: [own, { from: 'wirtschaft' }] }, own)
+    const expected = forCourse(config, subject, variant)
+    assert.equal(walkthrough.course.learnerProfile, expected.course.learnerProfile)
+    assert.equal(block.focusId, `composition:${expected.course.viewId}:structure:law`)
+    for (const persona of [walkthrough.persona, walkthrough.walk.persona]) assert.match(persona, /politischen Überzeugung.*Religion.*Herkunft.*Familie.*erfundene Person/u)
+  }
+})
+
 test('prerequisites from another subject come from the catalogs beside the course', () => {
   const directory = mkdtempSync(join(tmpdir(), 'catalogs-'))
   try {
@@ -1424,6 +1470,10 @@ test('prerequisites from another subject come from the catalogs beside the cours
     const read = own => [...withForeignGoals(new Map(own.map(goal => [goal.id, goal])), join(directory, 'physics.json')).keys()]
     assert.deepEqual(read(goals), ['velocity', 'slope', 'ratio'])
     assert.deepEqual(read([{ id: 'mass', requires: [] }]), ['mass'], 'a course that needs no other subject reads none')
+    writeFileSync(join(directory, 'other.json'), JSON.stringify({ goals: [{ id: 'unused' }] }))
+    writeFileSync(join(directory, 'wirtschaft.json'), JSON.stringify({ goals: [{ id: 'tax', requires: ['ratio'] }, { id: 'task' }, { id: 'cards' }] }))
+    const shared = withForeignGoals(new Map(), join(directory, 'politics.json'), ['tax'])
+    assert.deepEqual([...shared.keys()].sort(), ['cards', 'ratio', 'slope', 'task', 'tax'], 'the shared block alone brings its catalog and earlier prerequisites')
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
@@ -1444,6 +1494,12 @@ test('a closing task of words counts as shown only with every paragraph, however
 test('a closing task of words needs a worked hand-in and stays free of its solution, as one with formulas does', () => {
   const solution = 'Kohlenstoffdioxid bildet mit dem gelösten Calciumhydroxid schwer lösliches Calciumcarbonat, das als feiner weißer Niederschlag sichtbar wird. Es entsteht beim Atmen und beim Verbrennen von Holz.'
   const course = { school: true, goals: new Map([['t', { id: 't', examData: { taskContent: WORD_TASK, solutionContent: solution } }]]) }
+  assert.deepEqual(examSnippets({ goals: course.goals }, 't', 'de'), examSnippets(course, 't', 'de'),
+    'a standalone conceptual task uses the same text-coverage and solution-leakage checks')
+  const formulas = [{ id: 't', examData: { taskContent: `${WORD_TASK}\n\nDie Energien sind $2\\varepsilon$ und $3\\varepsilon$.`, solutionContent: solution } }].map(goal => new Map([['t', goal]]))[0]
+  assert.equal(examSnippets({ goals: formulas, landscapeId: findUnitCourse('lineare-algebra').landscapeId }, 't', 'de').words, undefined)
+  const words = examSnippets({ goals: formulas, landscapeId: findUnitCourse('planck').landscapeId }, 't', 'de').words
+  assert.equal(wordShare(words.task, `${WORD_TASK}\n\nDie Energien sind 2ε und 3ε.`) >= 0.6, true, 'Unicode signs instead of TeX do not hide a task of sentences')
   const work = `Das ist meine vollständige Abgabe. ${'Das trübe Kalkwasser zeigt einen feinen Niederschlag, den dieses Gas gebildet hat. '.repeat(4)}`
   const judge = (learner, coach = [WORD_TASK], measure = examSnippets(course, 't', 'de')) => {
     const run = { ...manualRun(), taskSnippets: [], solutionSnippets: [], ...measure }

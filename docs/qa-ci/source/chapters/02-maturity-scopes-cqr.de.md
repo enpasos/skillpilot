@@ -26,7 +26,7 @@ Ein **Curriculum** im Dashboard ist eine kanonische `SkillLandscape`-Datei unter
 
 Für jedes deklarierte Bundesland prüft `CQR-003` **beide Richtungen** gegen die im Repository erfassten Source-Snapshots (Vollständigkeit der PDF-Extraktion selbst sichert der Snapshot-/Extract-Ledger):
 
-- **Sicht -> Quelle:** Jedes sichtbare Atom besitzt einen direkten (`provenance`, reviewtes `mapping`) oder explizit reviewten indirekten `requires-closure`-Ersatzbeleg für genau dieses Land (`override`, `child-union` und unreviewte `requires-closure` zählen nicht).
+- **Sicht -> Quelle:** Jedes sichtbare Atom besitzt einen direkten (`provenance`, reviewtes `mapping`) oder explizit reviewten indirekten `requires-closure`-Ersatzbeleg für genau dieses Land (`override`, `child-union`, `course-block` und unreviewte `requires-closure` zählen nicht).
 - **Quelle -> Sicht:** Jedes registrierte Originalziel des Bundeslands mappt über seine atomare Source-Closure vollständig auf sichtbare kanonische Atome, und alle aus vorhandenen Source-Snapshots gelesenen Atome sind im Membership-/Closure-Ledger registriert.
 
 Ein **QA-Scope** prüft einen expliziten learner-facing Teilbereich (nicht die Zahl didaktischer Einzelpfade; fehlende QA-Scopes begrenzen den Aggregator auf maximal `M2`):

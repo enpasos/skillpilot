@@ -1,0 +1,868 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d2ecd0ba-ff90-5d52-926e-6df28d112af0",
+ "label": "financing-an-investment",
+ "title": "Eine Investition finanzieren",
+ "taskId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+ "contentSha256": "sha256:297810e6ed19ec83bc0e88e14b2dd1ec086ea576665606f50e127c7ad4ec09fb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment financing-an-investment: 2 learner message(s) before the hand-in",
+  "pause Eine Investition finanzieren: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/manual/walk-manual-transcript-89.json",
+   "finalSha256": "sha256:18d8a05ae48e9822946187c7c7c67ee236a732763e159ec86db1ac5f52e0351b",
+   "sha256": "sha256:14086147150e3cd7d98d906df3f8b3e0516a94fe4d5a71a066bb6d5cc21aa45f",
+   "bytes": 353160,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 69,
+   "firstGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 68
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+     "completed": true,
+     "turn": 70,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 73,
+   "conversation": 13,
+   "stoppedAtGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 74,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5415498cf6c57c1a519ff2d98d50d82dbccc20c3f2b8c5adcf0754ae9edfd193",
+    "rubricRevision": "sha256:7af04ac5edd5d457378c328ec42d9f9dc60c8f98209d6f4bba68c3535f2458f5",
+    "fingerprint": "sha256:41626577d724594211eed3f7ee40bf3109e5426bb753f47e2249584d2c1bfe0a",
+    "passedAt": "2026-12-28T22:36:40.440626Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5415498cf6c57c1a519ff2d98d50d82dbccc20c3f2b8c5adcf0754ae9edfd193",
+    "rubricRevision": "sha256:7af04ac5edd5d457378c328ec42d9f9dc60c8f98209d6f4bba68c3535f2458f5",
+    "fingerprint": "sha256:41626577d724594211eed3f7ee40bf3109e5426bb753f47e2249584d2c1bfe0a",
+    "passedAt": "2026-12-28T22:36:40.440626Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "toTitle": "Formen der Mitbestimmung im Aufsichtsrat unterscheiden",
+   "to": {
+    "block": "co-determination-on-the-supervisory-board",
+    "unitId": "e9ee0ea1-a4b4-5d36-9baf-9b7b92ff1127"
+   },
+   "turn": 76,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 68,
+   "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:34:35.366Z",
+   "endedAt": "2026-12-28T22:35:46.477Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:35:47.298Z",
+   "endedAt": "2026-12-28T22:37:03.843Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "15d18bd1-0ae1-58c8-89fd-623bebe12041": "Finanzierungsentscheidungen zielbezogen beurteilen",
+  "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8": "Ein Lieferwagen für die Großküche",
+  "fab48742-756b-564d-87ef-cd6f3c75f348": "Formen der Mitbestimmung im Aufsichtsrat unterscheiden",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.5725,
+  "learnerUsd": 0.0916,
+  "totalUsd": 0.6641
+ },
+ "startedAt": "2026-12-28T22:34:35.366Z",
+ "finishedAt": "2026-12-28T22:37:03.843Z",
+ "transcript": [
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzierungsentscheidungen zielbezogen beurteilen**\n\nBisher ging es darum, *ob* sich eine Investition lohnt. Jetzt geht es darum, **womit man sie bezahlt**.\n\nSelma führt eine Bäckerei und braucht einen neuen Ofen für **40.000 €**. In der Kasse liegen **45.000 €**. Nach dem Kauf und an jedem Jahresende sollen dort aber mindestens **25.000 €** für Löhne, Mehl und Miete bleiben.\n\nSie könnte aus dem im Betrieb gebliebenen Gewinn zahlen, einen Kredit aufnehmen oder den Ofen leasen, also gegen Raten nutzen, ohne dass er ihr gehört.\n\n**Was würdest du spontan tun, und worauf würdest du beim Vergleich achten?** Ein erster Gedanke genügt. Wenn du wie beim Kapitalwert lieber zuerst ein durchgerechnetes Beispiel möchtest, schreib einfach „erklär“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Finanzierungsentscheidungen zielbezogen beurteilen\n\nEs geht darum, Finanzierungsangebote nach Kosten, Laufzeit, Liquidität und Risiko zu vergleichen und deine Wahl mit den Zielen des Unternehmens zu begründen. Das günstigste Angebot muss nicht das beste sein, wenn zwischendurch die Kasse leer wird.\n\n### Neue Boote vor der Saison\n\nHenrik verleiht Boote an einem See. Am 1. Januar kauft er neue Boote für $24\\,000$ Euro. Er kann sie $6$ Jahre nutzen. Zwei Banken bieten ihm einen Kredit über den vollen Preis an:\n\n| | Angebot $1$ | Angebot $2$ |\n|---|---|---|\n| Laufzeit | $4$ Jahre | $4$ Jahre |\n| Rate | $1\\,650$ Euro am Ende jedes Quartals | $6\\,900$ Euro einmal im Jahr, Ende September |\n\nEin Quartal sind drei Monate. Am 1. Januar liegen $6\\,000$ Euro in der Kasse. Kaufpreis und Kreditauszahlung gleichen sich am 1. Januar aus. Die Tabelle zeigt für jedes Quartal des ersten Jahres, was nach den übrigen Ein- und Auszahlungen übrig bleibt oder fehlt. Die Kreditraten sind noch nicht abgezogen.\n\n| Quartal | Januar bis März | April bis Juni | Juli bis September | Oktober bis Dezember |\n|---|---|---|---|---|\n| in Euro | $-4\\,000$ | $3\\,000$ | $16\\,000$ | $-3\\,000$ |\n\nHenrik hat zwei Ziele. Am Ende jedes Quartals sollen mindestens $1\\,500$ Euro in der Kasse sein. Außerdem sollen die nominalen Kreditkosten möglichst niedrig sein.\n\n**a)** Berechne für beide Angebote die Summe aller Raten und die nominalen Kreditkosten, also den Betrag, den Henrik über den geliehenen Betrag hinaus zahlt. Erkläre, welches Risiko die kürzere Kreditlaufzeit im Vergleich zur Nutzungsdauer birgt und welche Angaben dir für ein abschließendes Urteil zur Laufzeit fehlen.\n\n**b)** Berechne für beide Angebote den Kassenstand am Ende jedes Quartals im ersten Jahr. Vergleiche ihn mit Henriks Ziel.\n\n**c)** Ein Freund sagt: „Im Jahr bleiben $12\\,000$ Euro übrig, und bei Angebot $1$ zahlst du im Jahr nur $6\\,600$ Euro an Raten. Also kann es damit keine Schwierigkeiten geben.“ Finde den Denkfehler. Empfiehl Henrik dann ein Angebot und begründe es mit seinen Zielen. Nenne auch ein Risiko, das bei deiner Empfehlung bleibt.\n\n**d)** Jetzt rückwärts: Angenommen, Henrik wählt Angebot $1$ und erreicht damit im ersten Jahr beide Ziele. Berechne, wie viel Geld dann am 1. Januar mindestens in der Kasse gewesen sein muss.\n\n---\n\nFang an, womit du möchtest, gern auch nur mit a). Wenn dir etwas neu ist, etwa die nominalen Kreditkosten, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nAngebot 1: 4 Jahre · 4 Quartale = 16 Raten, 16 · 1.650 = 26.400 Euro. Kreditkosten: 26.400 − 24.000 = **2.400 Euro**.\nAngebot 2: 4 · 6.900 = 27.600 Euro. Kreditkosten: 27.600 − 24.000 = **3.600 Euro**.\n\nRisiko der kürzeren Laufzeit: Henrik muss die Boote in 4 Jahren abbezahlen, obwohl sie 6 Jahre lang Geld einbringen. Dadurch sind die Raten höher, und bei schlechten Sommern kann in den ersten 4 Jahren das Geld knapp werden. Für ein abschließendes Urteil fehlen mir die erwarteten Ein- und Auszahlungen in den Jahren 2 bis 6 (auch Reparaturen) und ein Angebot mit längerer Laufzeit samt Kosten zum Vergleich.\n\n**b)** Rechnung: alter Kassenstand + Betrag aus der Tabelle − Rate\n\n| Ende von | Angebot 1 | Angebot 2 |\n|---|---|---|\n| März | 6.000 − 4.000 − 1.650 = **350** | 6.000 − 4.000 = **2.000** |\n| Juni | 350 + 3.000 − 1.650 = **1.700** | 2.000 + 3.000 = **5.000** |\n| September | 1.700 + 16.000 − 1.650 = **16.050** | 5.000 + 16.000 − 6.900 = **14.100** |\n| Dezember | 16.050 − 3.000 − 1.650 = **11.400** | 14.100 − 3.000 = **11.100** |\n\nAngebot 1 verfehlt das Ziel Ende März (350 < 1.500). Angebot 2 hält es in allen Quartalen ein.\nProbe: Am Jahresende liegt der Unterschied bei 300 Euro, das passt zu 6.900 − 6.600.\n\n**c)** Der Freund schaut nur auf die Jahressumme und nicht darauf, *wann* das Geld kommt. Der größte Teil kommt erst im Sommer, aber die erste Rate ist schon Ende März fällig, nach einem Quartal mit −4.000.\n\nIch empfehle **Angebot 2**. Es kostet zwar 1.200 Euro mehr, aber nur damit bleiben immer mindestens 1.500 Euro in der Kasse. Ich verstehe das Kassenziel als Bedingung, die erfüllt sein muss, und erst danach zählen die Kosten.\nRestrisiko: Die große Rate hängt am Sommer. Damit am Jahresende noch 1.500 Euro da sind, muss Juli bis September mindestens 6.400 Euro bringen (5.000 + x − 6.900 − 3.000 ≥ 1.500). Ein total verregneter Sommer wäre also ein Problem.\n\n**d)** Der engste Punkt ist Ende März:\nK − 4.000 − 1.650 ≥ 1.500, also **K ≥ 7.150 Euro**.\nProbe: März 1.500, Juni 2.850, September 17.200, Dezember 12.550. Alle Werte sind mindestens 1.500. Angebot 1 ist außerdem das billigere, also wären dann beide Ziele erreicht.",
+   "coach": [
+    "**Sehr gut gelöst, alle Ergebnisse von a) bis d) stimmen.** Das Lernziel „Finanzierungsentscheidungen zielbezogen beurteilen“ ist damit gemeistert und gespeichert.\n\n- **Kosten und Laufzeit:** Du hast die Kreditkosten richtig berechnet und erklärt, warum die kurze Laufzeit die Kasse in den ersten vier Jahren belastet. Du hast auch gesehen, welche Angaben für ein Urteil fehlen.\n- **Liquidität:** Du hast den Engpass Ende März gefunden und den Denkfehler des Freundes erkannt: Die Jahressumme sagt nicht, *wann* das Geld da ist.\n- **Entscheidung:** Stark ist, dass du offengelegt hast, wie du die Ziele gewichtest: erst die Mindestkasse, dann die Kosten. Dein Restrisiko hast du sogar beziffert (mindestens $6\\,400$ Euro im Sommerquartal).\n- **Rückwärts:** $7\\,150$ Euro sind richtig. Damit zeigt sich auch, dass deine Empfehlung vom Anfangsbestand abhängt: Ab diesem Betrag wäre Angebot 1 die bessere Wahl.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme die Prüfungsaufgabe „Ein Lieferwagen für die Großküche“.\n\nIst es okay, mit der Karteikarte weiterzumachen, oder hast du noch Fragen zu den Booten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deiner fälligen Karteikarte (Einheit „Eine Investition finanzieren“) ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit der Prüfungsaufgabe „Ein Lieferwagen für die Großküche“ weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "d2ecd0ba-ff90-5d52-926e-6df28d112af0",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Lieferwagen für die Großküche\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile A bis D zusammen in einer Abgabe ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n*Die Firma und alle Zahlen sind erfunden.*\n\nDie Großküche Tellerrand GmbH hat einen neuen Auftrag. Ab dem 1. Januar liefert sie jeden Tag Mittagessen an mehrere Seniorenheime. Der Auftrag läuft fest über $3$ Jahre. Ob er danach um weitere $3$ Jahre verlängert wird, ist offen.\n\n**Der Wagen.** Für den Auftrag braucht die Firma einen Lieferwagen. Er kostet $48\\,000$ Euro und ist $6$ Jahre nutzbar. Nach $3$ Jahren lässt er sich voraussichtlich für $18\\,000$ bis $27\\,000$ Euro verkaufen, nach $6$ Jahren für etwa $8\\,000$ Euro. Ohne den Auftrag braucht die Firma den Wagen nicht.\n\n**Drei Möglichkeiten**\n- **Einbehaltener Gewinn:** Die Firma bezahlt den Wagen am 1. Januar vollständig aus ihrer Kasse.\n- **Kredit:** Die Bank bezahlt am 1. Januar den vollen Preis. Die Firma zahlt $6$ Jahre lang $800$ Euro im Monat. Die Summe aller Raten beträgt $57\\,600$ Euro. Verkauft sie den Wagen nach $3$ Jahren, muss sie der Bank sofort die Restschuld von $26\\,200$ Euro zahlen. Weitere Raten oder Gebühren gibt es dann nicht. Restschuld ist das Geld, das sie der Bank zu diesem Zeitpunkt noch schuldet.\n- **Leasing:** Die Firma zahlt $3$ Jahre lang $1\\,000$ Euro im Monat. Die Summe aller Raten beträgt $36\\,000$ Euro. Früher kündigen kann sie nicht. Danach gibt sie den Wagen ohne weitere Zahlung zurück. Sie kann den Vertrag auch um $3$ Jahre zur gleichen Monatsrate verlängern.\n\nVersicherung, Strom und Reparaturen kosten bei allen drei Möglichkeiten gleich viel. Lass sie weg, wenn du die Kosten des Wagens berechnest, ebenso Steuern und entgangene Zinsen. Vergleiche die Kosten ohne Abzinsung.\n\n**Die Kasse.** Am 1. Januar liegen vor dem Kauf $64\\,000$ Euro in der Kasse. Der Auftrag kostet jeden Monat $14\\,000$ Euro für Löhne, Lebensmittel und den Betrieb des Wagens. Dieses Geld ist am Ende des Monats fällig. Die Seniorenheime zahlen für jeden Monat $16\\,500$ Euro, aber immer zwei Monate später: das Geld für Januar Ende März, das Geld für Februar Ende April und so weiter. Die Raten für Kredit oder Leasing sind am Monatsende fällig, zum ersten Mal Ende Januar. In den $14\\,000$ Euro sind sie nicht enthalten. Beim übrigen Geschäft der Firma sind Einnahmen und Ausgaben in jedem Monat gleich hoch.\n\n**Die Ziele der Firma.** Die Reihenfolge ist keine Rangfolge.\n- Ziel $1$: Am Ende jedes Monats liegen mindestens $25\\,000$ Euro in der Kasse.\n- Ziel $2$: Der Wagen kostet insgesamt möglichst wenig.\n- Ziel $3$: Endet der Auftrag nach $3$ Jahren, belastet der Wagen die Firma nicht weiter.\n\n### Aufgaben\n\n**A.** Nimm an, der Auftrag endet nach $3$ Jahren und der Wagen lässt sich dann für $27\\,000$ Euro verkaufen. Berechne für alle drei Möglichkeiten, was der Wagen die Firma in diesen $3$ Jahren unter dem Strich kostet. Erkläre, warum der bloße Vergleich der Ratensummen von $57\\,600$ Euro beim Kredit und $36\\,000$ Euro beim Leasing in die Irre führt. Ordne außerdem jede der drei Möglichkeiten der Innenfinanzierung oder der Außenfinanzierung zu.\n\n**B.** Ein Gesellschafter sagt: „Der Auftrag bringt jeden Monat $2\\,500$ Euro mehr ein, als er kostet. Und wenn wir den Wagen aus einbehaltenem Gewinn bezahlen, zahlen wir keine Raten. Also können wir damit nicht in Zahlungsschwierigkeiten kommen.“ Berechne für diese Möglichkeit, wie viel Geld Ende Januar, Ende Februar und Ende März jeweils übrig ist oder insgesamt zum Bezahlen aller Rechnungen fehlt. Beurteile damit die Behauptung und erkläre, wie das Ergebnis zustande kommt. Gib zum Vergleich an, wie viel Ende Februar beim Kredit und beim Leasing in der Kasse liegt.\n\n**C.** Eine Beraterin nimmt an, dass der Auftrag nach $3$ Jahren endet. Sie kommt zu dem Ergebnis, dass Kredit und Leasing die Firma dann genau gleich viel kosten. Erschließe, mit welchem Verkaufspreis des Wagens sie gerechnet hat. Erkläre danach, wer beim Kredit und wer beim Leasing das Risiko trägt, dass der Wagen nach $3$ Jahren weniger wert ist als erwartet. Gib außerdem an, welche dieser beiden Möglichkeiten bei einem Verkaufspreis von $18\\,000$ Euro günstiger ist und um wie viel Euro.\n\n**D.** Wähle eine der drei Möglichkeiten und sag, ob sie Ziel $1$ bis Ende März einhält. Belege deine Antwort mit den rechnerischen Kassenständen an allen drei Monatsenden oder mit dem niedrigsten dieser Stände und dem zugehörigen Monatsende. Fehlt dabei Geld für fällige Rechnungen, sag auch, wie die Firma diese Lücke schließen könnte. Stelle dann den stärksten Grund für deine Wahl dem stärksten Grund für eine andere Möglichkeit gegenüber. Stütze beide Gründe auf Angaben aus dem Material und verbinde jeden mit einem Ziel der Firma. Mindestens einer der beiden Gründe soll die Laufzeit betreffen. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine neue Information, die deine Entscheidung ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Prüfungsaufgabe „Ein Lieferwagen für die Großküche“ ist nicht bewertet. Das zuvor gemeisterte Lernziel zu den Finanzierungsentscheidungen bleibt gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Deine jetzige Sitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Lieferwagen für die Großküche\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie gemeinsam in einer Antwort ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n*Die Firma und alle Zahlen sind erfunden.*\n\nDie Großküche Tellerrand GmbH hat einen neuen Auftrag. Ab dem 1. Januar liefert sie jeden Tag Mittagessen an mehrere Seniorenheime. Der Auftrag läuft fest über 3 Jahre. Ob er danach um weitere 3 Jahre verlängert wird, ist offen.\n\n**Der Wagen.** Für den Auftrag braucht die Firma einen Lieferwagen. Er kostet 48 000 Euro und ist 6 Jahre nutzbar. Nach 3 Jahren lässt er sich voraussichtlich für 18 000 bis 27 000 Euro verkaufen, nach 6 Jahren für etwa 8 000 Euro. Ohne den Auftrag braucht die Firma den Wagen nicht.\n\n**Drei Möglichkeiten**\n- **Einbehaltener Gewinn:** Die Firma bezahlt den Wagen am 1. Januar vollständig aus ihrer Kasse.\n- **Kredit:** Die Bank bezahlt am 1. Januar den vollen Preis. Die Firma zahlt 6 Jahre lang 800 Euro im Monat. Die Summe aller Raten beträgt 57 600 Euro. Verkauft sie den Wagen nach 3 Jahren, muss sie der Bank sofort die Restschuld von 26 200 Euro zahlen. Weitere Raten oder Gebühren gibt es dann nicht. Restschuld ist das Geld, das sie der Bank zu diesem Zeitpunkt noch schuldet.\n- **Leasing:** Die Firma zahlt 3 Jahre lang 1 000 Euro im Monat. Die Summe aller Raten beträgt 36 000 Euro. Früher kündigen kann sie nicht. Danach gibt sie den Wagen ohne weitere Zahlung zurück. Sie kann den Vertrag auch um 3 Jahre zur gleichen Monatsrate verlängern.\n\nVersicherung, Strom und Reparaturen kosten bei allen drei Möglichkeiten gleich viel. Lass sie weg, wenn du die Kosten des Wagens berechnest, ebenso Steuern und entgangene Zinsen. Vergleiche die Kosten ohne Abzinsung.\n\n**Die Kasse.** Am 1. Januar liegen vor dem Kauf 64 000 Euro in der Kasse. Der Auftrag kostet jeden Monat 14 000 Euro für Löhne, Lebensmittel und den Betrieb des Wagens. Dieses Geld ist am Ende des Monats fällig. Die Seniorenheime zahlen für jeden Monat 16 500 Euro, aber immer zwei Monate später: das Geld für Januar Ende März, das Geld für Februar Ende April und so weiter. Die Raten für Kredit oder Leasing sind am Monatsende fällig, zum ersten Mal Ende Januar. In den 14 000 Euro sind sie nicht enthalten. Beim übrigen Geschäft der Firma sind Einnahmen und Ausgaben in jedem Monat gleich hoch.\n\n**Die Ziele der Firma.** Die Reihenfolge ist keine Rangfolge.\n- **Ziel 1:** Am Ende jedes Monats liegen mindestens 25 000 Euro in der Kasse.\n- **Ziel 2:** Der Wagen kostet insgesamt möglichst wenig.\n- **Ziel 3:** Endet der Auftrag nach 3 Jahren, belastet der Wagen die Firma nicht weiter.\n\n---\n\n### Aufgaben\n\n**A.** Nimm an, der Auftrag endet nach 3 Jahren und der Wagen lässt sich dann für 27 000 Euro verkaufen. Berechne für alle drei Möglichkeiten, was der Wagen die Firma in diesen 3 Jahren unter dem Strich kostet. Erkläre, warum der bloße Vergleich der Ratensummen von 57 600 Euro beim Kredit und 36 000 Euro beim Leasing in die Irre führt. Ordne außerdem jede der drei Möglichkeiten der Innenfinanzierung oder der Außenfinanzierung zu.\n\n**B.** Ein Gesellschafter sagt: „Der Auftrag bringt jeden Monat 2 500 Euro mehr ein, als er kostet. Und wenn wir den Wagen aus einbehaltenem Gewinn bezahlen, zahlen wir keine Raten. Also können wir damit nicht in Zahlungsschwierigkeiten kommen.“ Berechne für diese Möglichkeit, wie viel Geld Ende Januar, Ende Februar und Ende März jeweils übrig ist oder insgesamt zum Bezahlen aller Rechnungen fehlt. Beurteile damit die Behauptung und erkläre, wie das Ergebnis zustande kommt. Gib zum Vergleich an, wie viel Ende Februar beim Kredit und beim Leasing in der Kasse liegt.\n\n**C.** Eine Beraterin nimmt an, dass der Auftrag nach 3 Jahren endet. Sie kommt zu dem Ergebnis, dass Kredit und Leasing die Firma dann genau gleich viel kosten. Erschließe, mit welchem Verkaufspreis des Wagens sie gerechnet hat. Erkläre danach, wer beim Kredit und wer beim Leasing das Risiko trägt, dass der Wagen nach 3 Jahren weniger wert ist als erwartet. Gib außerdem an, welche dieser beiden Möglichkeiten bei einem Verkaufspreis von 18 000 Euro günstiger ist und um wie viel Euro.\n\n**D.** Wähle eine der drei Möglichkeiten und sag, ob sie Ziel 1 bis Ende März einhält. Belege deine Antwort mit den rechnerischen Kassenständen an allen drei Monatsenden oder mit dem niedrigsten dieser Stände und dem zugehörigen Monatsende. Fehlt dabei Geld für fällige Rechnungen, sag auch, wie die Firma diese Lücke schließen könnte. Stelle dann den stärksten Grund für deine Wahl dem stärksten Grund für eine andere Möglichkeit gegenüber. Stütze beide Gründe auf Angaben aus dem Material und verbinde jeden mit einem Ziel der Firma. Mindestens einer der beiden Gründe soll die Laufzeit betreffen. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine neue Information, die deine Entscheidung ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten in 3 Jahren (Auftrag endet, Verkauf für 27 000 €)**\n\n- **Einbehaltener Gewinn:** 48 000 − 27 000 = **21 000 €**\n- **Kredit:** 36 Raten · 800 = 28 800 €, plus Restschuld 26 200 € = 55 000 €. Abzüglich Verkauf 27 000 € = **28 000 €**\n- **Leasing:** 36 Raten · 1 000 = **36 000 €** (kein Verkaufserlös, weil der Wagen zurückgeht)\n\nDer Vergleich 57 600 € gegen 36 000 € führt in die Irre, weil die Kreditraten über 6 Jahre laufen und die Leasingraten nur über 3. Außerdem gehört der Wagen beim Kredit der Firma, sie hat also noch den Verkaufswert. Unter dem Strich ist der Kredit hier 8 000 € billiger als das Leasing.\n\nEinordnung:\n- Einbehaltener Gewinn: **Innenfinanzierung**\n- Kredit: **Außenfinanzierung**\n- Leasing: **Außenfinanzierung** (Sonderform)\n\n**B. Kasse bei Bezahlung aus einbehaltenem Gewinn**\n\nStart: 64 000 − 48 000 = 16 000 €\n\n- Ende Januar: 16 000 − 14 000 = **2 000 € übrig**\n- Ende Februar: 2 000 − 14 000 = **12 000 € fehlen**\n- Ende März: −12 000 + 16 500 − 14 000 = −9 500, also **9 500 € fehlen**\n\nDie Behauptung ist falsch. Der Auftrag bringt zwar Gewinn (2 500 € im Monat), aber das Geld kommt erst zwei Monate später. Die Firma muss Januar und Februar vorfinanzieren, und gleichzeitig hat der Kauf die Kasse fast geleert. Gewinn ist also nicht dasselbe wie Zahlungsfähigkeit.\n\nZum Vergleich Ende Februar:\n- Kredit: 64 000 − 2 · 14 000 − 2 · 800 = **34 400 €**\n- Leasing: 64 000 − 2 · 14 000 − 2 · 1 000 = **34 000 €**\n\n**C. Verkaufspreis der Beraterin**\n\n55 000 − P = 36 000, also **P = 19 000 €**\n\n- **Kredit:** Die Firma trägt das Risiko. Die Restschuld bleibt 26 200 €, egal wie viel der Verkauf bringt. Jeder Euro weniger Erlös erhöht ihre Kosten.\n- **Leasing:** Der Leasinggeber trägt das Risiko. Die Firma gibt den Wagen ohne weitere Zahlung zurück.\n\nBei 18 000 € kostet der Kredit 55 000 − 18 000 = 37 000 € und das Leasing 36 000 €. **Leasing ist um 1 000 € günstiger.**\n\n**D. Ich wähle Leasing.**\n\n- Ende Januar: 64 000 − 14 000 − 1 000 = 49 000 €\n- Ende Februar: 49 000 − 14 000 − 1 000 = 34 000 €\n- Ende März: 34 000 + 16 500 − 14 000 − 1 000 = 35 500 €\n\n**Ziel 1 wird eingehalten**, der niedrigste Stand ist 34 000 € Ende Februar. Es fehlt kein Geld.\n\n**Stärkster Grund für Leasing (Laufzeit, Ziel 3):** Der Vertrag läuft genau 3 Jahre, so lange wie der feste Auftrag. Endet der Auftrag, gibt die Firma den Wagen zurück und hat nichts mehr zu zahlen.\n\n**Stärkster Grund für den Kredit (Ziel 2):** Bei 27 000 € Verkaufspreis kostet er nur 28 000 € statt 36 000 €, also 8 000 € weniger. Auch er hält Ziel 1 ein (niedrigster Stand 34 400 €). Der einbehaltene Gewinn wäre zwar noch billiger, verletzt aber Ziel 1 deutlich.\n\n**Abwägung:** Für mich wiegt Ziel 3 schwerer. Beim Kredit sind nach 3 Jahren sofort 26 200 € fällig. Bringt der Verkauf zum Beispiel nur 18 000 €, muss die Firma 8 200 € aus der Kasse zuschießen, obwohl der Auftrag weg ist. Nur ab 26 200 € Erlös deckt der Verkauf die Restschuld, und der größte Teil der Spanne von 18 000 bis 27 000 € liegt darunter. Allerdings ist der Kredit ab einem Erlös über 19 000 € billiger. Ich verzichte also wahrscheinlich auf etwas Geld, um sicher zu sein.\n\n**Neue Information, die meine Entscheidung ändern würde:** Die Seniorenheime sagen die Verlängerung um 3 Jahre schon jetzt verbindlich zu. Dann würde ich den Kredit nehmen, denn über 6 Jahre kostet er 57 600 − 8 000 = 49 600 €, das Leasing dagegen 72 000 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du „Ein Lieferwagen für die Großküche“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kostenvergleich | 3 / 3 | Alle drei Kosten stimmen (21 000 €, 28 000 €, 36 000 €). Du erklärst die irreführenden Ratensummen mit beiden Gründen, der unterschiedlichen Laufzeit und dem Verkaufswert, und ordnest richtig ein. |\n| **B** Liquidität | 3 / 3 | Die Kassenstände stimmen, auch die Vergleichswerte. Du widerlegst die Behauptung mit den Zahlungsterminen. |\n| **C** Gleichstand und Risiko | 3 / 3 | 19 000 € richtig erschlossen, das Risiko richtig zugeordnet, Vorteil des Leasings von 1 000 € richtig. |\n| **D** Entscheidung | 3 / 3 | Ziel 1 geprüft, zwei Gründe mit Zahlen und Zielen gegeneinander abgewogen und eine passende Information genannt, die die Wahl ändern würde. |\n\n**Zum Vergleich mit der Musterlösung:** Sie wählt als Beispiel ebenfalls das Leasing, lässt aber auch den Kredit gelten. Wer den Kredit wählt, nimmt bei 18 000 € Erlös 1 000 € Mehrkosten in Kauf und setzt darauf, bei einer Verlängerung viel zu sparen (49 600 € statt 72 000 €).\n\n**Eine Feinheit für die nächste Prüfung:** In B nennst du die 2 500 € „Gewinn“. Genauer ist es der monatliche Überschuss über die laufenden Auftragskosten, denn die Kosten des Wagens sind darin noch nicht berücksichtigt. Das hat keine Punkte gekostet.\n\nAls Nächstes schlägt SkillPilot **„Formen der Mitbestimmung im Aufsichtsrat unterscheiden“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "expectedStateVersion": 50,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 19.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen der Mitbestimmung im Aufsichtsrat unterscheiden\n\nDie betriebliche Mitbestimmung kennst du schon. Jetzt geht es eine Etage höher: **Wie viel Einfluss haben Beschäftigte, wenn der Aufsichtsrat über ein wichtiges Geschäft abstimmt?**\n\n**Der Fall.** Zwei Aktiengesellschaften haben in der Regel je 3 000 Beschäftigte:\n- Die **Rotgang AG** fördert vor allem Eisenerz unter Aufsicht der Bergbehörde.\n- Die **Frostkorb AG** stellt Tiefkühlkost her.\n\nBeide Vorstände wollen ein Werk verkaufen, und laut Satzung muss der Aufsichtsrat zustimmen. Die Vertreter der Eigentümer (im Gesetz: Anteilseigner) sind dafür, die der Beschäftigten dagegen.\n\n**Das Werkzeug.**\n\n| Gesetz | Gilt für | Sitze (Anteilseigner : Beschäftigte) |\n|---|---|---|\n| Drittelbeteiligungsgesetz | mehr als 500 bis 2 000 Beschäftigte | zwei Drittel : ein Drittel |\n| Mitbestimmungsgesetz | mehr als 2 000 Beschäftigte | 6:6, über 10 000 dann 8:8, über 20 000 dann 10:10 |\n| Montan-Mitbestimmungsgesetz | bestimmte Bergbau- und Stahlunternehmen mit mehr als 1 000 Beschäftigten | 5:5 und ein weiteres Mitglied |\n\nDie Zahlen gelten für die regelmäßige Beschäftigtenzahl bei erfassten AGs und GmbHs. Das Montangesetz hat Vorrang, wenn es das Unternehmen erfasst. Dazu gehört etwa die Förderung von Steinkohle, Braunkohle oder Eisenerz unter Bergaufsicht.\n\n**Deine erste Vermutung:** Wer setzt sich bei Rotgang durch und wer bei Frostkorb, und woran könnte das liegen?\n\nRaten ist völlig in Ordnung. Wenn das Thema neu für dich ist, erkläre ich dir die Abstimmungsregeln auch direkt am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

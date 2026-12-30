@@ -242,6 +242,31 @@ assert.deepEqual(multiRootEntries[0].goals.find((goal) => goal.id === secondRoot
   'Every independently displayed full-plan root keeps its actual target occurrences.')
 assert.equal(multiRootEntries[0].goals.filter((goal) => goal.personalCurriculumProjection?.presentationOnly).length, 0)
 
+// Politics and Economics teaches whole blocks of Economics. A learner of both subjects finds the block in both trees;
+// inside one subject a goal still has a single place, and the whole plan counts it once.
+{
+  const cluster = (id: string, contains: string[], tags: string[] = []): UiGoal => ({ ...root, id, title: id, contains, tags })
+  const owning = cluster('owning-subject', ['owning-block'], ['root'])
+  const borrowing = cluster('borrowing-subject', ['borrowing-block', 'borrowing-review'], ['root'])
+  const structure = [cluster('owning-block', [target, prerequisite]), cluster('borrowing-block', [orientation, target]),
+    cluster('borrowing-review', [target])]
+  const atoms = source.goals.filter((goal) => [target, orientation, prerequisite].includes(goal.id))
+  for (const overview of [[], [cluster('whole-plan', [owning.id, borrowing.id], ['root'])]]) {
+    const shown = applyPersonalCurriculumProjection([{ ...source, goals: (overview.length ? [...overview, ...[owning, borrowing]
+      .map((goal) => ({ ...goal }))] : [owning, borrowing]).concat(structure, atoms).map((goal) => ({ ...goal })) }], [source])[0].goals
+    const contains = (id: string) => shown.find((goal) => goal.id === id)?.contains
+    assert.deepEqual(contains('owning-block'), [target, prerequisite])
+    assert.deepEqual(contains('borrowing-block'), [orientation, target], 'The second subject shows the shared block as well.')
+    assert.deepEqual(contains('borrowing-review'), [], 'Within one subject a goal keeps its first place.')
+    assert.equal(shown.some((goal) => goal.personalCurriculumProjection?.presentationOnly), false)
+    if (!overview.length) continue
+    const index = new Map(shown.map((goal) => [goal.id, goal]))
+    const progress = buildTreeCompletionProgressMap(index, buildVisibleChildrenMap(index), () => 0)
+    assert.deepEqual(['whole-plan', owning.id, borrowing.id].map((id) => progress.get(id)?.totalCount), [3, 2, 2],
+      'Each subject counts the shared goal, the whole plan counts it once.')
+  }
+}
+
 const phaseScope = { ...root, id: 'existing-phase-focus', phase: 'E' as const, title: 'E-Phase', contains: [target],
   tags: ['synthetic:program-unit'], extendedData: { syntheticStructureKind: 'compositionView' } }
 const routeEntry: LandscapeEntry = { ...source, meta: { ...source.meta,

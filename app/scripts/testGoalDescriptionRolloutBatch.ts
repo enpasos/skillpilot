@@ -12,6 +12,7 @@ import {
 } from './goalBookModel'
 import {
   buildGoalDescriptionRolloutSubsetModel,
+  goalDescriptionSubjectKey,
   loadGoalDescriptionRolloutBatchConfig,
   loadGoalDescriptionRolloutInFlightLedger,
   selectGoalDescriptionRolloutCandidates,
@@ -29,6 +30,9 @@ const digest = (value: unknown) => (
   `sha256:${createHash('sha256').update(stableGoalBookJson(value)).digest('hex')}`
 )
 const fixedDigest = (character: string) => `sha256:${character.repeat(64)}`
+
+assert.equal(goalDescriptionSubjectKey('Mathematik'), 'mathematik')
+assert.equal(goalDescriptionSubjectKey('Politik und Wirtschaft'), 'politik-und-wirtschaft', 'A subject of several words has a hyphenated key.')
 
 const page = ({
   pageNumber,

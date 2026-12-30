@@ -1,0 +1,997 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8adff728-6d10-5951-a4ff-5352a6c058c5",
+ "label": "weighing-up-costs-and-benefits",
+ "title": "Nutzen und Kosten abwägen",
+ "taskId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+ "contentSha256": "sha256:5163487f5b985dc0f35c86903826d64473b2ebe528a1c138d6d36827158a7dc2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 36,
+   "firstGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+     "completed": true,
+     "turn": 42,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 5,
+   "stoppedAtGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dd0d0218e4643cfbf8ef4e3d3e4fe805b4971e7308ed05e1028516dc00de98d3",
+    "rubricRevision": "sha256:aa927d2c7220ed3b661d1d60adda4960d49ee5c4ec2489aee730c9a3ecfa5931",
+    "fingerprint": "sha256:f1f6777efc2436f8c3a9d281655407a2d8e4062023fa68b83d7bfd138c09059b",
+    "passedAt": "2026-12-28T21:43:55.422714Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dd0d0218e4643cfbf8ef4e3d3e4fe805b4971e7308ed05e1028516dc00de98d3",
+    "rubricRevision": "sha256:aa927d2c7220ed3b661d1d60adda4960d49ee5c4ec2489aee730c9a3ecfa5931",
+    "fingerprint": "sha256:f1f6777efc2436f8c3a9d281655407a2d8e4062023fa68b83d7bfd138c09059b",
+    "passedAt": "2026-12-28T21:43:55.422714Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+   "toTitle": "Begrenzte Rationalität in Entscheidungen erklären",
+   "to": {
+    "block": "when-choices-depart-from-the-model",
+    "unitId": "749d5d7c-9d89-5bb7-ba2d-27a6ea9e071d"
+   },
+   "turn": 48,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  },
+  {
+   "turn": 45,
+   "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 48,
+   "goalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:41:46.096Z",
+   "endedAt": "2026-12-28T21:42:11.953Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:42:12.661Z",
+   "endedAt": "2026-12-28T21:44:25.256Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc": "Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen",
+  "d7963d35-e878-5d08-88c9-bf43b1c8ddf3": "Soll der Imbiss länger öffnen?",
+  "13b6317a-d42a-5a13-8358-c85d883cb4c7": "Begrenzte Rationalität in Entscheidungen erklären",
+  "eef95305-c811-50a4-9157-bfd4e5780c24": "Entscheidungsfehler beim Konsum erkennen",
+  "8dcc6254-214c-5d3c-9d74-821b3e8091bd": "Lernkarten - Blickwinkel und Modelle der Wirtschaft",
+  "1d50c57f-14f2-50f3-8fe7-d102ffcb1099": "Lernkarten - Grundbegriffe des Wirtschaftens"
+ },
+ "cost": {
+  "coachUsd": 0.6286,
+  "learnerUsd": 0.0886,
+  "totalUsd": 0.7172
+ },
+ "startedAt": "2026-12-28T21:41:46.096Z",
+ "finishedAt": "2026-12-28T21:44:25.256Z",
+ "transcript": [
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen**\n\nOft geht es nicht um „ganz oder gar nicht“, sondern darum, ob sich **noch eins** lohnt. Dafür vergleichst du nur das, was durch diesen einen Schritt dazukommt:\n\n> Eine weitere Handlung lohnt sich, wenn ihr **zusätzlicher Nutzen** größer ist als ihre **zusätzlichen Kosten**.\n\n**Beispiel:** Samira isst Pizza, jedes Stück kostet 3 Euro.\n\n| Stück | zusätzlicher Nutzen | Gesamtnutzen | Durchschnitt je Stück |\n|---|---|---|---|\n| 1 | 6 Euro | 6 Euro | 6 Euro |\n| 2 | 4 Euro | 10 Euro | 5 Euro |\n| 3 | 2 Euro | 12 Euro | 4 Euro |\n\nDas zweite Stück lohnt sich (4 > 3), das dritte nicht (2 < 3). Der Durchschnitt von 4 Euro führt in die Irre, weil darin das besonders gute erste Stück steckt.\n\nZwei Dinge sind noch wichtig:\n- Zu den Kosten gehört auch das, worauf man wegen dieses Schritts **verzichtet**.\n- Was **ohnehin verloren** ist, etwa ein nicht erstatteter Eintritt, zählt nicht.\n\n### Jetzt du: Kerzen für den Markt\n\nJette gießt Kerzen und verkauft sie samstags auf einem Markt. Sie arbeitet in Durchgängen. In jedem Durchgang entsteht eine Ladung Kerzen. Die Standgebühr von 60 Euro hat sie schon bezahlt. Sie bekommt sie nicht zurück. Das Material kostet 20 Euro je Durchgang. Muss sie die Kerzen billiger anbieten, um alle zu verkaufen, ist das in den Einnahmen schon enthalten.\n\n| Durchgänge | Gesamteinnahmen in Euro | Gesamtkosten mit Standgebühr in Euro |\n|---|---|---|\n| 1 | 90 | 80 |\n| 2 | 160 | 100 |\n| 3 | 200 | 120 |\n| 4 | 215 | 140 |\n\nJettes Zeit bleibt in a) bis c) außer Betracht.\n\n**a)** Berechne für den dritten und den vierten Durchgang die zusätzlichen Einnahmen und die zusätzlichen Kosten. Entscheide, welcher der beiden sich lohnt.\n\n**b)** Ein Freund sagt: „Bei vier Durchgängen nimmst du im Durchschnitt 53,75 Euro je Durchgang ein. Im Durchschnitt kostet er nur 35 Euro. Also lohnt sich der vierte.“ Finde den Denkfehler.\n\n**c)** Für den nächsten Samstag ist Sturm angesagt. Auch dafür sind die 60 Euro Standgebühr schon bezahlt, das Material aber noch nicht. Jette könnte nur einen Durchgang verkaufen und damit 45 Euro einnehmen. Sie sagt: „Das deckt die Kosten von 80 Euro nicht. Ich bleibe zu Hause.“ Beurteile ihre Begründung, wenn sie die Gebühr in keinem Fall zurückbekommt. Entscheide dann neu für den Fall, dass sie bei einer Absage 40 Euro der Gebühr zurückbekommt.\n\n**d)** Jetzt rückwärts: An einem Samstag mit den Zahlen der Tabelle macht Jette nur zwei Durchgänge. Im Modell ist das richtig, weil sie nun auch ihre Zeit berücksichtigt. Erschließe, wie viel ihr die beste andere Verwendung der Zeit für den dritten Durchgang wert sein muss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eef95305-c811-50a4-9157-bfd4e5780c24"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen**\n\nDu hast zwei Möglichkeiten:\n\n1. **Lernkarten:** In dieser Einheit sind 6 Karten fällig. Schreib „Karten“, wenn du damit anfangen willst.\n2. **Direkt zum Lernziel:** Dann steig mit dieser Frage ein:\n\n> Lea ist im Freibad. Den Eintritt hat sie schon bezahlt und bekommt ihn nicht zurück. An der Riesenrutsche kostet jede Fahrt extra 3 €. Die erste Fahrt ist ihr 7 € wert, die zweite 5 €, die dritte 2 €.\n>\n> **Wie oft sollte sie rutschen, und warum?**\n\nDeine erste Idee reicht, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eef95305-c811-50a4-9157-bfd4e5780c24"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, Lea sollte zweimal rutschen, weil ihr die erste (7 €) und die zweite Fahrt (5 €) mehr wert sind als die 3 €, die dritte mit 2 € aber nicht mehr. Der Eintritt spielt dabei keine Rolle, weil sie ihn sowieso nicht zurückbekommt.",
+   "coach": [
+    "Richtig, und gut begründet: Du hast **jede Fahrt einzeln** mit ihren zusätzlichen Kosten verglichen und den bereits bezahlten Eintritt weggelassen.\n\nSchwieriger wird es, wenn nur Gesamtwerte gegeben sind und Durchschnitte in die Irre führen. Probier das an dieser Aufgabe aus.\n\n### Kerzen für den Markt\n\nJette gießt Kerzen und verkauft sie samstags auf einem Markt. Sie arbeitet in Durchgängen. In jedem Durchgang entsteht eine Ladung Kerzen. Die Standgebühr von 60 € hat sie schon bezahlt. Sie bekommt sie nicht zurück. Das Material kostet 20 € je Durchgang. Muss sie die Kerzen billiger anbieten, um alle zu verkaufen, ist das in den Einnahmen schon enthalten.\n\n| Durchgänge | Gesamteinnahmen in € | Gesamtkosten mit Standgebühr in € |\n|---|---|---|\n| 1 | 90 | 80 |\n| 2 | 160 | 100 |\n| 3 | 200 | 120 |\n| 4 | 215 | 140 |\n\nJettes Zeit bleibt in a) bis c) außer Betracht.\n\n**a)** Berechne für den dritten und den vierten Durchgang die zusätzlichen Einnahmen und die zusätzlichen Kosten. Entscheide, welcher der beiden sich lohnt.\n\n**b)** Ein Freund sagt: „Bei vier Durchgängen nimmst du im Durchschnitt 53,75 € je Durchgang ein. Im Durchschnitt kostet er nur 35 €. Also lohnt sich der vierte.“ Finde den Denkfehler.\n\n**c)** Für den nächsten Samstag ist Sturm angesagt. Auch dafür sind die 60 € Standgebühr schon bezahlt, das Material aber noch nicht. Jette könnte nur einen Durchgang verkaufen und damit 45 € einnehmen. Sie sagt: „Das deckt die Kosten von 80 € nicht. Ich bleibe zu Hause.“\n- Beurteile ihre Begründung, wenn sie die Gebühr in keinem Fall zurückbekommt.\n- Entscheide dann neu für den Fall, dass sie bei einer Absage 40 € der Gebühr zurückbekommt.\n\n**d)** Jetzt rückwärts: An einem Samstag mit den Zahlen der Tabelle macht Jette nur zwei Durchgänge. Im Modell ist das richtig, weil sie nun auch ihre Zeit berücksichtigt. Erschließe, wie viel ihr die beste andere Verwendung der Zeit für den dritten Durchgang wert sein muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine Überlegung zu Lea war richtig. Das Lernziel ist aber noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schön wäre, wenn du dann kurz dazuschreibst, ob du von den Kerzen-Aufgaben schon etwas gelöst hast. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen\n\nEs geht um eine Frage aus dem Alltag: Lohnt sich noch eins mehr, zum Beispiel ein weiteres Stück Pizza auf dem Straßenfest?\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** In dieser Einheit sind 6 Lernkarten fällig.\n2. **Mit dem Lernziel weitermachen:** Falls du daran schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Falls es neu für dich ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eef95305-c811-50a4-9157-bfd4e5780c24"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann machen wir mit dem Lernziel weiter. Die Kernidee zuerst an der Pizza:\n\nSamira ist auf einem Straßenfest, jedes Stück Pizza kostet 3 €. Wir messen den **Nutzen** eines Stücks daran, was sie höchstens dafür zahlen würde.\n\n| Stück | zusätzlicher Nutzen | Gesamtnutzen | Durchschnitt je Stück |\n|---|---|---|---|\n| 1. | 6 € | 6 € | 6 € |\n| 2. | 4 € | 10 € | 5 € |\n| 3. | 2 € | 12 € | 4 € |\n\n**Die Regel:** Ein weiteres Stück lohnt sich, wenn sein *zusätzlicher* Nutzen größer ist als seine *zusätzlichen* Kosten. Das zweite Stück bringt 4 € und kostet 3 €, also ja. Das dritte bringt nur 2 €, also nein, obwohl der Durchschnitt mit 4 € noch über dem Preis liegt.\n\n**Jetzt du:** Tom ist auf der Kirmes. Den Eintritt von 6 € hat er schon bezahlt und bekommt ihn nicht zurück. Jede Fahrt mit der Achterbahn kostet 4 €.\n\n| Fahrten | Gesamtnutzen |\n|---|---|\n| 1 | 9 € |\n| 2 | 15 € |\n| 3 | 18 € |\n\n1. Wie oft sollte Tom fahren? Begründe deine Antwort.\n2. Tom sagt: „Bei drei Fahrten bringt mir jede im Schnitt 6 €, das ist mehr als 4 €. Also lohnt sich die dritte.“ Was ist daran falsch?\n3. Spielt der Eintritt für deine Entscheidung eine Rolle? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Tom sollte **zweimal** fahren. Ich rechne aus, was jede Fahrt zusätzlich bringt, und vergleiche das mit den 4 € Kosten:\n   - 1. Fahrt: 9 € > 4 €, lohnt sich\n   - 2. Fahrt: 15 € − 9 € = 6 € > 4 €, lohnt sich\n   - 3. Fahrt: 18 € − 15 € = 3 € < 4 €, lohnt sich nicht\n\n   Probe (Gesamtnutzen minus Fahrtkosten): 1 Fahrt 9 − 4 = 5 €, 2 Fahrten 15 − 8 = 7 €, 3 Fahrten 18 − 12 = 6 €. Bei zwei Fahrten ist es am höchsten.\n\n2. Tom schaut auf den Durchschnitt (18 € : 3 = 6 €). Darin stecken aber die guten ersten beiden Fahrten mit drin. Für die Frage, ob er noch ein drittes Mal fahren soll, zählt nur, was diese eine Fahrt zusätzlich bringt. Das sind 3 €, und dafür müsste er 4 € zahlen. Er würde also 1 € Verlust machen.\n\n3. Nein, der Eintritt spielt keine Rolle. Die 6 € sind schon bezahlt und weg, egal ob er null-, zwei- oder dreimal fährt. Sie ändern sich durch eine weitere Fahrt nicht und gehören deshalb nicht zu den zusätzlichen Kosten.",
+   "coach": [
+    "Alle drei Antworten sind richtig und gut begründet. Du vergleichst bei jeder Fahrt das, was zusätzlich dazukommt, erkennst die Durchschnittsfalle und lässt den bezahlten Eintritt zu Recht weg. Deine Probe bestätigt das Ergebnis.\n\nOffen ist noch, was alles zu den zusätzlichen Kosten gehört. Dazu ein neuer Fall:\n\nLina hat für heute Abend eine Kletterkarte für 15 € gekauft. Das Klettern ist ihr 12 € wert. Wenn sie hingeht, zahlt sie außerdem 4 € für die Busfahrt und verpasst einen kostenlosen Spieleabend, der ihr 3 € wert ist.\n\n- **Fall A:** Die Karte wird nicht erstattet.\n- **Fall B:** Wenn Lina absagt, bekommt sie 10 € zurück.\n\nSoll Lina in Fall A und in Fall B jeweils hingehen? Rechne und begründe kurz, welche Beträge du berücksichtigst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Fall A (keine Erstattung): Lina sollte hingehen.**\nDie 15 € sind weg, egal was sie tut, also lasse ich sie weg.\n- Zusätzlicher Nutzen: 12 € (Klettern)\n- Zusätzliche Kosten: 4 € (Bus) + 3 € (verpasster Spieleabend) = 7 €\n\n12 € > 7 €, also lohnt es sich.\n\n**Fall B (10 € zurück bei Absage): Lina sollte absagen.**\nWenn sie hingeht, verzichtet sie auf die 10 € Rückerstattung. Deshalb zählen die jetzt auch zu den Kosten.\n- Zusätzlicher Nutzen: 12 €\n- Zusätzliche Kosten: 4 € + 3 € + 10 € = 17 €\n\n12 € < 17 €, also lohnt es sich nicht. Die restlichen 5 € der Karte bekommt sie nie zurück, die spielen keine Rolle.\n\n**Probe:**\n- A: Hingehen 12 − 4 = 8 €, zu Hause bleiben 3 € (Spieleabend)\n- B: Hingehen 8 €, absagen 10 + 3 = 13 €\n\nDas passt zu beiden Ergebnissen.",
+   "coach": [
+    "Richtig, in beiden Fällen: In Fall A sollte Lina hingehen, in Fall B absagen. Du hast die verlorenen 15 € bzw. 5 € weggelassen und sowohl die entgangenen 10 € als auch den Spieleabend als Kosten mitgezählt. Auch deine Probe geht auf.\n\n**Das Lernziel „Entscheidungen mit zusätzlichem Nutzen und zusätzlichen Kosten begründen“ ist damit geschafft und gespeichert.** 🎉\n\nAls Nächstes sind **6 Lernkarten** dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Soll der Imbiss länger öffnen?“** dran.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen zum gerade Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d7963d35-e878-5d08-88c9-bf43b1c8ddf3"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind geöffnet. Bearbeite sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "8dcc6254-214c-5d3c-9d74-821b3e8091bd",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch **4 Lernkarten** fällig, aus einem weiteren Stapel.\n\nMöchtest du zuerst diese Karten bearbeiten, oder direkt mit der Prüfungsaufgabe **„Soll der Imbiss länger öffnen?“** beginnen? Die läuft wie eine kleine Klausur: Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d7963d35-e878-5d08-88c9-bf43b1c8ddf3"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soll der Imbiss länger öffnen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Material**\n\nFrau Sander führt den Imbiss Kellenglück. Er öffnet bisher täglich von 11 Uhr bis 19 Uhr. Nun hat sie getestet, was eine zusätzliche Stunde bis 20 Uhr ändert. Die Tabelle zeigt je einen typischen Tag. Alle anderen Bedingungen waren gleich.\n\n| Euro pro Tag | bisher, 8 Stunden | Test, 9 Stunden |\n|---|---|---|\n| Einnahmen | 960 | 1 030 |\n| Miete | 96 | 96 |\n| Zutaten | 320 | 343 |\n| Löhne | 344 | 361 |\n| Strom | 40 | 45 |\n| Kosten zusammen | 800 | 845 |\n\n- **Kasse:** Am Testtag nahm der Imbiss zwischen 19 Uhr und 20 Uhr 90 Euro ein.\n- **Miete:** Sie ist bis zum Jahresende im Voraus bezahlt. Frau Sander bekommt davon in keinem Fall etwas zurück.\n- **Arbeit:** Am Abend arbeitet eine Aushilfe. Ihr Lohn ist in den Löhnen enthalten. Frau Sander selbst muss nicht da sein.\n- **Zweiter Test:** An einem weiteren Tag öffnete der Imbiss 10 Stunden, also bis 21 Uhr. Die Kosten waren um 30 Euro höher als am Tag mit 9 Stunden. Der Überschuss betrug 175 Euro. Überschuss heißt: Einnahmen des Tages minus Kosten des Tages.\n- **Angebot:** Ein Chor möchte den Raum täglich von 19 Uhr bis 20 Uhr nutzen und dafür 30 Euro pro Tag zahlen. Dafür hat der Imbiss keine zusätzlichen Ausgaben. Er würde dann wie bisher um 19 Uhr schließen.\n\nIm Modell will Frau Sander einen möglichst hohen Überschuss. Das Angebot des Chors spielt erst in Teil D eine Rolle.\n\n**Aufgaben**\n\n**A.** Berechne die zusätzlichen Einnahmen und die zusätzlichen Kosten pro Tag, wenn der Imbiss 9 statt 8 Stunden öffnet. Entscheide damit, ob sich diese zusätzliche Stunde im Modell lohnt. Erkläre, warum die 90 Euro aus der Kasse nicht die zusätzlichen Einnahmen sind. Berechne außerdem die durchschnittlichen Einnahmen je Öffnungsstunde am Tag mit 9 Stunden.\n\n**B.** Der Mitarbeiter Jaro sagt: „Wenn wir länger öffnen, sinkt die Miete je Öffnungsstunde. Dadurch sparen wir jeden Tag Miete. Schon deshalb lohnt sich die längere Öffnung.“ Berechne die Miete je Öffnungsstunde für den Tag mit 8 Stunden und für den Tag mit 9 Stunden. Beurteile dann Jaros Aussage in zwei Schritten: Erkläre, warum die Miete je Öffnungsstunde sinkt und ob der Imbiss dadurch Miete spart. Sag danach, ob die Miete ein Grund ist, länger zu öffnen, und begründe es.\n\n**C.** Die Mitarbeiterin Meret sagt: „Mit 10 Stunden ist der Überschuss höher als bisher mit 8 Stunden. Also lohnt sich auch die zweite zusätzliche Stunde von 20 Uhr bis 21 Uhr.“ Beurteile diesen Schluss mit den Überschüssen der passenden Tage. Schließe dann zurück: Berechne, wie viel zusätzliche Einnahmen die zweite zusätzliche Stunde gebracht hat.\n\n**D.** Zum Angebot des Chors sagt Jaro: „Die Miete ist schon bezahlt. Also kostet uns der Raum am Abend nichts, und das Angebot ändert nichts an unserer Entscheidung.“ Es geht nur um die Stunde von 19 Uhr bis 20 Uhr. Beurteile, was an Jaros Aussage stimmt und was nicht. Begründe mit Zahlen, ob der Imbiss im Modell selbst öffnen oder den Raum dem Chor geben soll. Nenne außerdem eine mögliche Folge, die in den Zahlen fehlt und für die andere Möglichkeit sprechen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13b6317a-d42a-5a13-8358-c85d883cb4c7"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Zusätzliche Einnahmen: 1 030 € − 960 € = **70 €**\n- Zusätzliche Kosten: 845 € − 800 € = **45 €** (Zutaten 23 € + Löhne 17 € + Strom 5 €, die Miete bleibt gleich)\n- 70 € > 45 €, die 9. Stunde **lohnt sich** im Modell, weil der Überschuss um 25 € steigt (von 160 € auf 185 €).\n\n**Warum nicht 90 €?** Die 90 € sind alles, was zwischen 19 und 20 Uhr eingenommen wurde. Die Tageseinnahmen sind aber nur um 70 € gestiegen. Also wurden vermutlich 20 € nur verschoben: Manche Gäste, die sonst vor 19 Uhr gekommen wären, kamen jetzt später.\n\n**Durchschnitt:** 1 030 € : 9 Stunden = **rund 114,44 € je Stunde**\n\n**B.**\n- 8 Stunden: 96 € : 8 = **12 € je Stunde**\n- 9 Stunden: 96 € : 9 = **rund 10,67 € je Stunde**\n\n1. Die Miete je Stunde sinkt, weil derselbe Betrag auf mehr Stunden verteilt wird.\n2. Gespart wird dadurch nichts: Frau Sander zahlt weiter 96 € pro Tag.\n\nDie Miete ist also **kein Grund**, länger zu öffnen. Sie ist im Voraus bezahlt, wird nicht erstattet und ändert sich durch die Entscheidung nicht. Jaro liegt falsch. Dass sich die 9. Stunde lohnt, liegt nur daran, dass 70 € mehr als 45 € sind.\n\n**C.**\n- Überschuss bei 8 Stunden: 960 € − 800 € = 160 €\n- Überschuss bei 9 Stunden: 1 030 € − 845 € = 185 €\n- Überschuss bei 10 Stunden: 175 €\n\nMerets Schluss ist **falsch**. Sie vergleicht 10 mit 8 Stunden und rechnet damit beide Zusatzstunden zusammen. Für die zweite Stunde muss man 10 mit 9 Stunden vergleichen: 175 € − 185 € = −10 €. Sie lohnt sich also nicht, nur die erste gleicht das im Vergleich mit 8 Stunden aus.\n\nZurückgerechnet:\n- Kosten bei 10 Stunden: 845 € + 30 € = 875 €\n- Einnahmen bei 10 Stunden: 875 € + 175 € = 1 050 €\n- Zusätzliche Einnahmen: 1 050 € − 1 030 € = **20 €**\n\nProbe: 20 € − 30 € = −10 € ✓\n\n**D.**\nRichtig ist, dass die bezahlte Miete nicht zu den zusätzlichen Kosten gehört. Falsch ist, dass der Raum am Abend nichts kostet. Wenn der Imbiss selbst öffnet, verzichtet er auf die 30 € vom Chor. Diese entgangenen 30 € sind Kosten der eigenen Öffnung.\n\n- Selbst öffnen: 70 € − 45 € − 30 € = −5 €\n- Vergleich der Tagesüberschüsse: selbst öffnen 185 €, Chor 160 € + 30 € = 190 €\n\nDer Imbiss sollte also **den Raum dem Chor geben**, das bringt 5 € mehr pro Tag. Das Angebot ändert damit die Entscheidung.\n\n**Was in den Zahlen fehlt:** Wenn der Imbiss um 19 Uhr schließt, könnten Abendgäste zur Konkurrenz gehen und auch tagsüber seltener kommen. Eine längere Öffnung könnte dagegen mit der Zeit neue Stammkunden bringen. Das spräche dafür, selbst zu öffnen, zumal der Vorteil des Chors mit 5 € klein ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden!** 🎉 Die Prüfungsaufgabe ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Die 9. Stunde | 3/3 | Du vergleichst 70 € zusätzliche Einnahmen mit 45 € zusätzlichen Kosten, erklärst die 90 € aus der Kasse und gibst den Durchschnitt richtig an. |\n| **B** Miete je Stunde | 3/3 | 12 € und rund 10,67 €. Du trennst Verteilen von Sparen und zeigst, dass die Miete kein Grund für die längere Öffnung ist. |\n| **C** Die 10. Stunde | 3/3 | Du vergleichst richtig mit dem 9-Stunden-Tag (185 € gegen 175 €) und erschließt die 20 € zusätzliche Einnahmen. |\n| **D** Angebot des Chors | 3/3 | Du lässt die Miete weg, rechnest die entgangenen 30 € als Kosten, entscheidest dich für den Chor und nennst eine fehlende Folge. |\n\n**Im Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung rechnet vor, dass vor 19 Uhr nur 940 € statt 960 € eingenommen wurden. Du kommst auf dieselben 20 €. Dass Gäste einfach später kamen, ist eine plausible Erklärung, die du richtig mit „vermutlich“ versehen hast. Das Material belegt sie nicht.\n- **D:** 45 € + 30 € = 75 € Kosten stehen 70 € Einnahmen gegenüber. Die entgangenen 30 € heißen **Opportunitätskosten**.\n\nIn dieser Einheit sind **4 Lernkarten** fällig. Danach käme **„Begrenzte Rationalität in Entscheidungen erklären“**.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7963d35-e878-5d08-88c9-bf43b1c8ddf3",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13b6317a-d42a-5a13-8358-c85d883cb4c7"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 12
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 4 Lernkarten sind geöffnet. Bearbeite sie in der Kartenansicht und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1d50c57f-14f2-50f3-8fe7-d102ffcb1099",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begrenzte Rationalität in Entscheidungen erklären\n\nDie Kernidee an einem Beispiel: Emre will Müsli mit wenig Zucker, das schmeckt, und er will seinen Bus bekommen. Im Regal stehen 40 Sorten. Er greift zur Packung auf Augenhöhe, die viel Zucker enthält. Ganz unten stand eine bessere.\n\n- **Strenges rationales Modell:** Emre kennt alle Sorten, vergleicht sie ohne Mühe und nimmt die passendste.\n- **Begrenzte Rationalität:** Zeit, Information und Aufmerksamkeit sind knapp. Deshalb nutzt er eine Faustregel wie „Nimm, was gleich ins Auge fällt“. Weil viele Kunden das so machen, weichen sie in dieselbe Richtung ab.\n- **War es ein Fehler?** Nicht automatisch. Es kommt darauf an, was er wollte, was er wissen konnte und ob sich weiteres Suchen für ihn gelohnt hätte.\n\n**Jetzt du: Das Zimmer ganz oben auf der Liste**\n\nMarek (24) sucht ein Zimmer für eine Nacht, weil er ein Konzert besucht. Er will höchstens 70 € zahlen und höchstens 15 Minuten zum Konzert laufen. Passen mehrere Zimmer, nimmt er am liebsten das billigste. Ein Portal zeigt 80 Zimmer in einer langen Liste ohne Filter. Marek hat nur eine kurze Pause. Er sieht sich die ersten drei Zimmer an und bucht Zimmer 1.\n\n| Zimmer in der Liste | Preis je Nacht | Fußweg |\n|---|---|---|\n| 1 | 68 € | 12 Minuten |\n| 2 | 75 € | 5 Minuten |\n| 3 | 60 € | 25 Minuten |\n| 41 | 62 € | 12 Minuten |\n\nDie übrigen Zimmer passen schlechter zu seinen Zielen. Klein am Rand steht: „Vermieter können für einen Platz weit oben bezahlen.“ Alle Angaben sind erfunden.\n\na) Prüfe, wie gut Zimmer 1 zu Mareks Zielen passt. Vergleiche es mit den anderen Zimmern, die er gesehen hat, und mit Zimmer 41.\n\nb) Die ersten Zimmer der Liste werden viel öfter gebucht als die mittleren. Erkläre das Schritt für Schritt mit begrenzter Zeit, Information oder Aufmerksamkeit. Zeige dabei, warum viele Menschen in dieselbe Richtung abweichen.\n\nc) Die ganze Liste zu lesen dauert 40 Minuten. Das zu vermeiden ist Marek 10 € wert. Nimm an, er kann gut abschätzen, wie viel er durch das Lesen spart. Entscheide, ob es sich für eine Nacht lohnt. Finde dann heraus, ab wie vielen Nächten es sich lohnen würde.\n\nd) Ole sagt: „Marek hat 77 Zimmer gar nicht angesehen. Seine Wahl war also ein Fehler.“ Erkläre Oles Denkfehler.\n\nWenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13b6317a-d42a-5a13-8358-c85d883cb4c7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eef95305-c811-50a4-9157-bfd4e5780c24"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b6317a-d42a-5a13-8358-c85d883cb4c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 2
+   }
+  }
+ ]
+}

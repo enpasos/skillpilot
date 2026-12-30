@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:bd381873d952132e03bcca3b473f6fe9dac1dfb8a6f266be0a1adf51683c90cb",
+  "reviewInputFingerprint": "sha256:1d4943ca81aebf940e8c6d6644df63a0b89b9e04ba3a28bd1e8b0124058610c8",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "wirtschaft-kurs-20261228-v57-a",
+      "roundId": "wirtschaft-kurs-20261228-v57-first-pass-a",
+      "independenceGroupId": "wirtschaft-kurs-20261228-v57-independent-a",
+      "runIds": [
+        "wirtschaft-kurs-20261228-v57-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "wirtschaft-kurs-20261228-v57-b",
+      "roundId": "wirtschaft-kurs-20261228-v57-first-pass-b",
+      "independenceGroupId": "wirtschaft-kurs-20261228-v57-independent-b",
+      "runIds": [
+        "wirtschaft-kurs-20261228-v57-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+      "firstRecordId": "wirtschaft-kurs-20261228-v57-first-pass-a.batch-001-codex-d36f51d7-de24-5498-952d-4fa4f053340d",
+      "secondRecordId": "wirtschaft-kurs-20261228-v57-first-pass-b.batch-001-codex-d36f51d7-de24-5498-952d-4fa4f053340d",
+      "firstRunId": "wirtschaft-kurs-20261228-v57-first-pass-a.batch-001-codex",
+      "secondRunId": "wirtschaft-kurs-20261228-v57-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+      "firstRecordId": "wirtschaft-kurs-20261228-v57-first-pass-a.batch-001-codex-fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+      "secondRecordId": "wirtschaft-kurs-20261228-v57-first-pass-b.batch-001-codex-fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+      "firstRunId": "wirtschaft-kurs-20261228-v57-first-pass-a.batch-001-codex",
+      "secondRunId": "wirtschaft-kurs-20261228-v57-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

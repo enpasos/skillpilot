@@ -18,6 +18,8 @@ const course = JSON.parse(await readFile(new URL(
   '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8')) as {
   landscapeId: string; goals: { id: string; title: string; type?: string; contains?: string[]; tags?: string[]; learningUnit?: { promise: string } }[] }
 assert.equal(course.landscapeId, courseId)
+/** The other course at university level, in another subject. */
+const planckCourse = 'Das Plancksche Strahlungsgesetz'
 const byId = new Map(course.goals.map(goal => [goal.id, goal]))
 const isUnit = (id: string) => Boolean(byId.get(id)?.learningUnit)
 const units = (id: string) => (byId.get(id)?.contains ?? []).filter(isUnit)
@@ -91,9 +93,12 @@ try {
     assert.deepEqual(new Set(await choice.locator('.lum-course').evaluateAll(boxes => boxes.map(entry => `${entry.tagName} ${entry.className} ${entry.children.length}`))).size, 1,
       'no course looks different from the others')
     assert.ok(await choice.evaluate(element => element.scrollWidth <= element.clientWidth), 'the choice fits the width of the screen')
-    await filter('subject', 'Physik').click()
-    assert.ok((await names()).length && (await names()).every(name => name.startsWith('Physik')), 'the subject filters the courses')
+    await filter('subject', 'Chemie').click()
+    assert.ok((await names()).length && (await names()).every(name => name.startsWith('Chemie')), 'the subject filters the courses')
     assert.equal(await filter('level', 'Hochschule').isDisabled(), true, 'a choice without a course is not offered')
+    await filter('subject', 'Physik').click()
+    await filter('level', 'Hochschule').click()
+    assert.deepEqual(await names(), [planckCourse], 'a standalone course stands under its own subject')
     await filter('level', 'Grundkurs').click()
     assert.deepEqual(await names(), ['Physik · Grundkurs'], 'both filters work together')
     await page.reload()
@@ -101,7 +106,7 @@ try {
     assert.deepEqual(await names(), ['Physik · Grundkurs'], 'the filters stay for this visit')
     await filter('subject', 'Alle').click()
     await filter('level', 'Hochschule').click()
-    assert.deepEqual(await names(), ['Lineare Algebra'])
+    assert.deepEqual(await names(), ['Lineare Algebra', planckCourse])
     await filter('level', 'Alle').click()
     assert.deepEqual(await names(), everyCourse)
 

@@ -303,6 +303,7 @@ try {
       ['Biologie', 'de-gym-biologie-bundesweit'],
       ['Wirtschaftswissenschaften', 'de-gym-wirtschaftswissenschaften-bundesweit'],
       ['Lineare Algebra', 'us-linear-algebra-mit-1806-aligned-de'],
+      ['Das Plancksche Strahlungsgesetz', 'planck-radiation-law-de'],
     ] as const
     const feedbackCards = feedback.getByTestId('curricula-feedback-subject')
     assert(await feedbackCards.count() === subjects.length, 'each subject has one feedback entry')

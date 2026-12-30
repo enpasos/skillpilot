@@ -29,13 +29,15 @@ line here only when nearly every task depends on it, and this file stays at abou
 
 ## Current work (since 28 December 2026)
 
-**Wirtschaftswissenschaften** and then **Politik und Wirtschaft** go to **M9 as whole courses**: grades 8 to 10, GK and
-LK, each without a Land. The Product Owner ordered it on 28 December 2026. Read the
-[working plan](docs/dev/m9-wirtschaft.md) first, and one of the four finished subjects as a pattern.
+**Politik und Wirtschaft** goes to **M9 as a whole course**: grades 8 to 10, GK and LK, each without a Land. The Product
+Owner ordered it on 28 December 2026. Read the [working plan](docs/dev/m9-politik-und-wirtschaft.md) first and take
+[Wirtschaftswissenschaften](docs/dev/m9-wirtschaft.md) as the pattern. The course is built. 145 of its 281 blocks are
+shared with Wirtschaftswissenschaften and have M9. The other 134 still need the second reading and the walk in the chat.
 
 **Finished with M8 and M9:** Chemistry, Biology (27 December 2026), Mathematics and Physics (28 December 2026), each with
-its order (GitHub issues #668 to #671) and its working plan: [Chemistry](docs/dev/m9-chemie.md),
-[Biology](docs/dev/m9-biologie.md), [Mathematics and Physics](docs/dev/m9-mathematik-physik.md). A change of a title,
+its order (GitHub issues #668 to #671), and Wirtschaftswissenschaften (29 December 2026). The working plans:
+[Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
+[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). A change of a title,
 question, place, order or prerequisite there takes M8 and M9 back. Renew both readings and the run through the
 course before the merge, as the working plan of the subject says.
 

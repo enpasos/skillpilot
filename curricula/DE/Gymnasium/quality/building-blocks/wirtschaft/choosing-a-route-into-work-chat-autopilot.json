@@ -1,0 +1,631 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "992fa66d-a79f-5a94-89c5-76f7c2ab468e",
+ "label": "choosing-a-route-into-work",
+ "title": "Den eigenen Weg planen",
+ "taskId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+ "contentSha256": "sha256:bc563bb167c752334765eb40cc933ec08ee174c67cda2fff964d96e32317fef0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Den eigenen Weg planen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6619939eecbad9286d2153f171f103b4d667afdddd28eb63aed0f07522592334"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-26cb648e",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "choosing-a-business-location",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-26cb648e/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:f2a327e2df0320617e7c44d1b81fe2e47a7624c3ec637fcf1d347b7cc1deba83",
+   "sha256": "sha256:4c53f26f5b4342caa2c9fb3fcf21c3827b373f56856baf7fce4e1654bddad3ac",
+   "bytes": 228451,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+   "chosenBy": "backend",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+     "completed": true,
+     "turn": 29,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 5,
+   "stoppedAtGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9d4952a5c16f508f64e9e97de092b914998cd5259b6797a5cb5ee88e94b2f220",
+    "rubricRevision": "sha256:02c26427e2a716db24064204f880b954dbfb00926edf0c7345bc1d39ef27503e",
+    "fingerprint": "sha256:21b7ea9eac70213fe31de7470dd8645a86adf76d3ff51a5941e06d2040ec7913",
+    "passedAt": "2026-12-29T01:01:18.790329Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9d4952a5c16f508f64e9e97de092b914998cd5259b6797a5cb5ee88e94b2f220",
+    "rubricRevision": "sha256:02c26427e2a716db24064204f880b954dbfb00926edf0c7345bc1d39ef27503e",
+    "fingerprint": "sha256:21b7ea9eac70213fe31de7470dd8645a86adf76d3ff51a5941e06d2040ec7913",
+    "passedAt": "2026-12-29T01:01:18.790329Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "toTitle": "Sich passend auf eine Stelle bewerben",
+   "to": {
+    "block": "applying-for-a-position",
+    "unitId": "a1dd6726-a9ec-5fa7-b3f1-90f737bc6784"
+   },
+   "turn": 32,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 32,
+   "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:59:46.180Z",
+   "endedAt": "2026-12-29T01:00:34.246Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:00:34.809Z",
+   "endedAt": "2026-12-29T01:01:26.258Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "848c1316-feb1-57e5-9f65-0d1e86643547": "Bildungs- und Ausbildungswege vergleichen",
+  "6077acbe-50d9-57bd-9c38-740dbe52fef7": "Licht, Ton, Bühne: Wege in die Veranstaltungstechnik",
+  "9ea1219f-e903-59ac-8475-d0f203b35f9c": "Sich passend auf eine Stelle bewerben",
+  "5185e6cc-6036-58c2-b055-2d87305f8651": "Werkstatt oder Behandlungsraum? Linus sucht einen Beruf",
+  "151a8446-74f1-5386-8b25-979523e8d693": "Steuern und Ausgaben des Staates ordnen"
+ },
+ "cost": {
+  "coachUsd": 0.4285,
+  "learnerUsd": 0.0931,
+  "totalUsd": 0.5216
+ },
+ "startedAt": "2026-12-29T00:59:46.180Z",
+ "finishedAt": "2026-12-29T01:01:26.258Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Profil und Berufe**\n\n| Bereich | Angabe von Linus | passt eher zu |\n|---|---|---|\n| Interesse | baut gern Modellflugzeuge | Orthopädietechnik (formen und schleifen) |\n| Fähigkeit | erklärt so, dass Kinder es schnell verstehen | Physiotherapie |\n| Wert | will sehen, dass er geholfen hat | beide, z. B. beim ersten Gehen mit Prothese oder wenn jemand wieder gehen kann |\n| Zukunft | will im Dorf wohnen und arbeiten | Physiotherapie |\n\nIch finde, die **Orthopädietechnik** passt besser. Am schwersten wiegt für mich das Bauen, weil es dort den größten Teil der Arbeit ausmacht. Dazu passt auch, dass beim Modell alle Teile sofort passten, denn man braucht sehr genaue Handarbeit. Außerdem ist er nach zwei Stunden mit der Gruppe müde, und in der Physiotherapie hat man fast ohne Pause Kontakt zu Menschen.\n\n**Lücke:** Die Werkstätten sind meist in größeren Städten, er will aber im Dorf wohnen und arbeiten.\n**Vorschlag:** Er kann nach Werkstätten in kleineren Orten in seiner Gegend suchen. Wenn es keine gibt, muss er überlegen, ob Wohnen im Dorf und Pendeln für ihn auch in Ordnung wäre.\n\n**B. Abitur**\n\nDie Behauptung stimmt nicht.\n- Herr Voss berichtet nur davon, was ein Chef vor 30 Jahren wollte. Das ist veraltet und gilt nur für diesen Betrieb.\n- Das Forum stützt sich auf Herrn Voss und hat kein Datum. Es ist also keine zweite, unabhängige Quelle. Das \"drei von vier\" zählt dieselbe Aussage doppelt.\n- Die Hochschule verlangt Abitur oder Fachhochschulreife, aber nur für das **Studium**.\n- Die Datenbank beschreibt die **Ausbildung** (3 Jahre, Betrieb und Berufsschule): Kein bestimmter Schulabschluss ist vorgeschrieben, die Betriebe wählen selbst aus.\n\nEs gibt also zwei Wege, und ohne Abitur geht die Ausbildung. Ein Betrieb kann trotzdem bestimmte Abschlüsse bevorzugen.\n\n**Anlaufstelle:** die Berufsberatung der Agentur für Arbeit (auch die Handwerkskammer wäre möglich).\n**Frage:** \"Welche Betriebe in der Nähe meines Wohnorts bilden im nächsten Jahr in der Orthopädietechnik aus, und worauf achten sie bei Bewerbungen?\"\n\n**C. Die Werkstätten**\n\nDie Notiz aus **Ahorn** sagt mehr aus:\n1. Er war eine ganze Woche dort und hat 5 Anpassungen gesehen, 4 davon mit mehrmaligem Ändern. In Birke waren es nur zwei Stunden und ein einziger Fall.\n2. Die Meisterin sagt, dass solche Änderungen regelmäßig vorkommen. Birke war dagegen ein Tag der offenen Tür, an dem der Betrieb für sich wirbt und eher zeigt, was gut klappt.\n\n**Linus' Schluss ist falsch.** Ein einziger passender Fall zeigt nicht, dass es in Birke selten Änderungen gibt. Man weiß auch nicht, ob die Prothese des Mannes vorher schon öfter geändert wurde.\n- **Für den Beruf:** Er hat sich richtig gefreut, als der Mann gehen konnte. Das passt dazu, dass er sehen will, dass er geholfen hat.\n- **Gegen den Beruf:** Beim Ändern wurde er ungeduldig.\n- **Offen:** Wie oft Änderungen in anderen Werkstätten vorkommen (4 von 5 aus einer Woche in einem Betrieb reicht dafür nicht) und ob seine Ungeduld bleibt, wenn er mehr Übung hat.\n\n**Nächster Schritt:** In Birke nachfragen, wie oft dort nachgeändert werden muss, am besten bei einem Praktikum von einer Woche. Dabei kann er auch beobachten, wie es ihm selbst beim Ändern geht.\n\n**D. Rückblick**\n\n- Großmutter: Familie (Erwartung und Wunsch)\n- Freund: Freundschaft\n- Serie: Medien\n- Nachbar: Rollenbild bzw. Vorurteil, was jemand vom Gymnasium tun \"soll\"\n\nWahrscheinlich war es der **Freund**. Geändert hat sich nur, dass er jetzt Gärtner werden will, und eine Woche später strich Linus den Beruf. Großmutter, Nachbar, Serie, Profil und sein Wissen über die Berufe waren gleich geblieben. Ganz sicher ist das aber nicht. Wirken kann es so: Linus wollte vielleicht mit seinem Freund zusammen sein, und ohne ihn kam ihm der Beruf weniger attraktiv vor.\n\nDer Vergleich mit dem Profil hilft, weil er dann danach fragt, was *ihm* wichtig ist und was *er* kann, und nicht danach, was der Freund macht oder andere sagen.\n**Beispiel dafür:** \"Für die Physiotherapie spricht, dass ich verständlich erklären kann, was man dort besonders braucht.\"\n(Dagegen könnte sprechen, dass er schnell Ruhe braucht und dort fast ohne Pause Kontakt hat.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfungsergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung ist damit **gemeistert und gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Profil und Berufe | 3 / 3 | Alle vier Bereiche mit beiden Berufen verglichen, klar entschieden und gewichtet, Lücke (Arbeitsort) mit Vorschlag genannt |\n| **B** Abitur | 3 / 3 | Das Forum als bloße Wiederholung von Herrn Voss erkannt, Ausbildung und Studium sauber getrennt, passende Anlaufstelle und Frage |\n| **C** Werkstätten | 3 / 3 | Ahorn mit zwei Angaben begründet, den voreiligen Schluss widerlegt, Dafür, Dagegen und Offenes getrennt, sinnvoller nächster Schritt |\n| **D** Rückblick | 3 / 3 | Alle Einflüsse zugeordnet, den Freund aus „Was änderte sich, was blieb gleich?“ erschlossen, unabhängigen Profilgrund formuliert |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort wiegt für die Orthopädietechnik die Müdigkeit nach zwei Stunden mit der Gruppe am schwersten. Du hast das Bauen gewählt und die Müdigkeit zusätzlich genannt. Beides ist gut begründet. Auch ein Urteil für die Physiotherapie wäre möglich gewesen, etwa wegen des Wunschs, im Dorf zu leben.\n- **C:** Die Musterlösung sagt ausdrücklich, dass **beide Notizen stimmen können**: Eine Prothese kann sofort passen, und trotzdem kann Ändern häufig sein. Bei dir steckt das schon drin. Als eigener Satz macht es die Antwort noch klarer.\n\nBesonders gut war in D dein „Ganz sicher ist das aber nicht“. Aus der zeitlichen Abfolge lässt sich der Einfluss des Freundes nur vermuten, nicht beweisen.\n\nAls Nächstes käme **„Bildungs- und Ausbildungswege vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bildungs- und Ausbildungswege vergleichen\n\nDie Leitfrage lautet: **Welcher Weg bringt dich zu deinem Berufsziel, und warum gerade dieser?**\n\nSamira (16) hat den mittleren Schulabschluss und möchte Apps programmieren. Die Zahlen sind erfunden.\n\n| Merkmal | Berufsfachschule | Betrieb | Hochschule |\n|---|---|---|---|\n| Zugang | mittlerer Abschluss | Vertrag mit einem Betrieb | Abitur oder Fachhochschulreife |\n| Dauer | 2 Jahre | 3 Jahre | 3 Jahre |\n| Euro im Monat bis zum Abschluss | 0 | 1.000 | 0 |\n| Euro im Monat danach | 2.200 | 2.500 | 3.300 |\n| Danach möglich | Stelle, Ausbildung | Stelle, Fortbildung, später Studium | Stelle, weiteres Studium |\n\nJemand sagt zu Samira: *„Nach dem Studium verdient man am meisten, also studier auf jeden Fall.“*\n\n**Was würdest du ihr raten, und was übersieht dieser Satz vielleicht?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht vollständig sein. Wenn du lieber erst eine Erklärung zu den drei Wegen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich würde ihr eher zur Ausbildung im Betrieb raten, weil sie mit ihrem Abschluss sofort anfangen kann und schon währenddessen Geld verdient. Der Satz übersieht, dass sie fürs Studium erst noch die Fachhochschulreife oder das Abitur bräuchte, dass es dadurch länger dauert und man in der Zeit nichts verdient, und dass sie auch nach der Ausbildung später noch studieren kann.",
+   "coach": [
+    "Das ist eine gute erste Idee. Du hast mit **Zugang, Dauer, Einkommen und Anschluss** begründet und gemerkt, dass der Satz nur auf den Verdienst am Ende schaut.\n\nZwei Dinge fehlen noch für ein volles Bild:\n- **Was spricht gegen deinen Rat?** Nach dem Studium wären es im Modell 3.300 statt 2.500 Euro im Monat. Ein guter Rat nennt auch diesen Nachteil.\n- **Die Berufsfachschule** gehört ebenfalls in den Vergleich, denn auch sie steht Samira mit ihrem Abschluss offen.\n\nProbier das jetzt selbst an einem neuen Fall.\n\n### Drei Wege ins Labor\n\nFinn (18) hat das Abitur und möchte in einem biologischen Labor arbeiten. Sein Ziel ist es, eigene Versuche zu planen. Eine Firma würde ihn ausbilden. Für die nächsten Jahre hat er genug Geld zum Leben. Alle Angaben sind Modelldaten. Nach dem Abschluss beginnt sofort die Arbeit, und die Beträge bleiben gleich.\n\n| Merkmal | Berufsfachschule | Betrieb | Hochschule |\n|---|---|---|---|\n| Zugang | mittlerer Schulabschluss oder höherer Schulabschluss | Vertrag mit einem Betrieb | Abitur oder Fachhochschulreife |\n| Dauer | 2 Jahre | 3,5 Jahre | 3 Jahre |\n| Einkommen bis zum Abschluss, im Monat | 0 Euro | 1.100 Euro | 0 Euro |\n| Einkommen danach, im Monat | 2.400 Euro | 2.900 Euro | 3.500 Euro |\n| Arbeit danach | Proben vorbereiten | Versuche durchführen | Versuche planen und auswerten |\n| Anschluss | Ausbildung oder Studium | Fortbildung zum Meister | weiteres Studium, Forschung |\n\n**a)** Berechne für jeden Weg, wie viel Finn in den ersten 5 Jahren ab heute insgesamt verdient.\n\n**b)** Begründe, welcher Weg zu Finns Ziel passt. Nutze zwei Merkmale und nenne einen Nachteil dieses Weges.\n\n**c)** Finns Freund Emil sagt: „Nach 5 Jahren liegt der Betrieb beim Geld vorn. Also ist er für alle der beste Weg.“ Erkläre zwei Fehler in diesem Schluss. Schau dabei auch auf die Zeit nach diesen 5 Jahren.\n\n**d)** Jetzt rückwärts: Ändere zwei Angaben über Finn so, dass der Betrieb besser zu ihm passt als die Hochschule. Begründe mit der Tabelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verdienst in den ersten 5 Jahren (= 60 Monate)**\n- Berufsfachschule: 2 Jahre ohne Einkommen, dann 36 Monate · 2.400 € = **86.400 €**\n- Betrieb: 42 Monate · 1.100 € = 46.200 €, dann 18 Monate · 2.900 € = 52.200 €, zusammen **98.400 €**\n- Hochschule: 3 Jahre ohne Einkommen, dann 24 Monate · 3.500 € = **84.000 €**\n\nKontrolle: Bei jedem Weg ergeben die Monate zusammen 60.\n\n**b) Passender Weg: Hochschule**\n- Arbeit danach: Nur hier steht „Versuche planen und auswerten“, und genau das ist Finns Ziel.\n- Zugang: Er hat das Abitur, der Weg steht ihm also offen. Weil er genug Geld zum Leben hat, kann er die 3 Jahre ohne Einkommen überbrücken.\n- Nachteil: Er verdient 3 Jahre lang nichts und hat nach 5 Jahren 14.400 € weniger als im Betrieb (98.400 € − 84.000 €).\n\n**c) Zwei Fehler von Emil**\n1. Er schaut nur auf die ersten 5 Jahre. Danach verdient man nach dem Studium 3.500 € statt 2.900 €, also 600 € mehr im Monat. 14.400 € : 600 € = 24 Monate. Nach insgesamt 7 Jahren sind beide gleichauf, danach liegt die Hochschule vorn.\n2. Er schließt vom Geld darauf, was für alle am besten ist. Menschen haben aber verschiedene Ziele und Voraussetzungen. Finn will Versuche planen, und im Betrieb führt man sie laut Tabelle nur durch.\n\n**d) Zwei geänderte Angaben**\n1. Finn möchte Versuche selbst durchführen, statt sie zu planen. Das passt zur Arbeit nach der Ausbildung im Betrieb.\n2. Finn hat nicht genug Geld zum Leben. Im Betrieb bekommt er von Anfang an 1.100 € im Monat, an der Hochschule 3 Jahre lang nichts. (Ob 1.100 € zum Leben reichen, steht allerdings nicht in der Tabelle.)\n\nDann passt der Betrieb besser. Über die Fortbildung zum Meister hätte er auch später noch eine Möglichkeit, weiterzukommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark gelöst: **Du beherrschst dieses Lernziel nach meiner Einschätzung, und das ist gespeichert.** 🎉\n\n- **a)** Alle drei Summen stimmen: 86.400 €, 98.400 € und 84.000 €. Du hast die Ausbildungsvergütung mitgezählt, für alle Wege denselben Zeitraum genommen und die Monate kontrolliert.\n- **b)** Du hast den Weg am Ziel ausgerichtet, nicht am höchsten Betrag nach 5 Jahren, und den Nachteil beziffert.\n- **c)** Beide Fehler sitzen. Dass Hochschule und Betrieb nach 7 Jahren gleichauf liegen, ging über die Aufgabe hinaus und ist richtig gerechnet.\n- **d)** Beide Änderungen passen. Gut, dass du offen lässt, ob 1.100 € zum Leben reichen.\n\nAls Nächstes käme eine **Prüfung**: „Licht, Ton, Bühne: Wege in die Veranstaltungstechnik“. Die bearbeitest du allein und gibst sie einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Bildungswegen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel „Bildungs- und Ausbildungswege vergleichen“ ist gespeichert, und die Prüfung hast du noch nicht begonnen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann und eine gute Zeit! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Licht, Ton, Bühne: Wege in die Veranstaltungstechnik\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts davon und gebe keine Hinweise.\n\n---\n\n## Licht, Ton, Bühne: Wege in die Veranstaltungstechnik\n\nIn der Veranstaltungstechnik baut man Licht und Ton auf und bedient sie, zum Beispiel bei Konzerten und im Theater. Die Tabelle zeigt Zugang und Dauer für zwei echte Wege in vereinfachter Form, Stand Ende 2026. Vorbild für den Weg Betrieb ist die Ausbildung zur Fachkraft für Veranstaltungstechnik. Vorbild für den Weg Hochschule ist der Bachelorstudiengang „Theater- und Veranstaltungstechnik und -management“ der Berliner Hochschule für Technik. Der Weg Schule, die Beispiele zum Lernort, alle Beträge und alle Personen sind erfunden.\n\n| Merkmal | Weg Schule | Weg Betrieb | Weg Hochschule |\n|---|---|---|---|\n| Lernort und Beispiel | Berufsfachschule, zum Beispiel im Unterricht eine Tonanlage einstellen | Betrieb und Berufsschule, zum Beispiel bei Konzerten Licht aufbauen | Hochschule, zum Beispiel berechnen, wie viel Gewicht eine Bühne trägt |\n| Zugang | mittlerer Schulabschluss | Ausbildungsvertrag mit einem Betrieb, kein Schulabschluss vorgeschrieben | Abitur oder Fachhochschulreife |\n| Dauer | 2 Jahre | 3 Jahre | 7 Semester (2 Semester dauern zusammen 1 Jahr) |\n| Einkommen bis zum Abschluss, im Monat | 0 Euro | 950 Euro | 0 Euro |\n| Einkommen danach, im Monat | 2 300 Euro | 2 700 Euro | 3 600 Euro |\n| Anschluss | Stelle als Assistenz; der Abschluss enthält die Fachhochschulreife | Stelle als Fachkraft; über die Meisterprüfung später Leitung von Teams möglich | Stelle mit technischer Leitung; weiteres Studium |\n\nDie Meisterprüfung ist eine höhere Prüfung im Beruf. Im Modell gilt: Zwischen zwei Abschnitten vergeht keine Zeit. Nach dem letzten Abschluss beginnt sofort die Arbeit. Die Beträge bleiben gleich.\n\n**Romy** ist 16 Jahre alt und hat ab diesem Sommer den mittleren Schulabschluss. Ein Betrieb hat ihr einen Ausbildungsvertrag angeboten. Die Fachhochschulreife könnte sie nur auf dem Weg Schule bekommen. Romy baut in der Schule die Tonanlage auf und lernt am liebsten beim Ausprobieren. Auch Mathematik und Physik fallen ihr leicht. Sie möchte bald eigenes Geld verdienen. Ihr Traum ist es, einmal die Technik eines ganzen Theaters zu leiten.\n\n**Ein Bekannter** rechnet für Romy 10 Jahre ab diesem Sommer: „Betrieb: Sie arbeitet 7 Jahre, das sind 7 · 12 · 2 700 = 226 800 Euro. Hochschule: Sie arbeitet 6,5 Jahre, das sind 6,5 · 12 · 3 600 = 280 800 Euro. Mit der Hochschule hat Romy nach 10 Jahren also mehr verdient.“\n\n**Malte** ist 16 Jahre alt und hat ab diesem Sommer ebenfalls den mittleren Schulabschluss. Auch er möchte in die Veranstaltungstechnik. Eine Beraterin empfiehlt ihm den Weg Schule. Mehr wissen wir über Malte nicht.\n\n---\n\n**A.** Vergleiche den Weg Betrieb und den Weg Hochschule für Romy nach Zugang, Dauer, Einkommen und Anschluss. Nenne bei jedem Merkmal den Unterschied. Gib bei der Dauer für beide Wege an, wie viele Jahre ab diesem Sommer bis zum Abschluss vergehen, und begründe das. Gib außerdem für die Berufsfachschule, die Ausbildung im Betrieb und das Studium an, ob Romy schon in diesem Sommer damit beginnen kann.\n\n**B.** Die Rechnung des Bekannten enthält zwei Fehler. Finde beide und erkläre, was er jeweils übersieht. Berechne dann richtig, wie viel Romy auf jedem der beiden Wege in den 10 Jahren insgesamt verdient. Beurteile, ob sein Schluss stimmt.\n\n**C.** Schließe von der Empfehlung auf die Gründe: Nenne zwei Angaben über Maltes Ziel oder seine Lage, die den Weg Schule zu einer guten Empfehlung machen würden. Die beiden Angaben sollen zu verschiedenen Merkmalen der Tabelle gehören. Erkläre zu jeder, warum dann der Weg Schule besser zu Malte passt als der Weg Betrieb. Nenne außerdem einen Nachteil gegenüber dem Weg Betrieb, den Malte in Kauf nimmt.\n\n**D.** Entscheide, ob Romy den Weg Betrieb oder den Weg Hochschule wählen soll. Nenne zwei Gründe. Jeder Grund verbindet eine Angabe aus der Tabelle mit einer Angabe über Romy. Nenne dann einen starken Grund für den anderen Weg und erkläre, warum er für Romy weniger wiegt. Gib zum Schluss eine neue Angabe an, die deine Entscheidung ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea1219f-e903-59ac-8475-d0f203b35f9c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich Betrieb und Hochschule für Romy**\n\n- **Zugang:** Für den Betrieb braucht man einen Ausbildungsvertrag, aber keinen bestimmten Schulabschluss. Den Vertrag hat Romy angeboten bekommen. Für die Hochschule braucht man Abitur oder Fachhochschulreife, und beides hat sie noch nicht.\n- **Dauer:** Über den Betrieb dauert es **3 Jahre** bis zum Abschluss, weil sie sofort anfangen kann. Bis zum Hochschulabschluss dauert es **5,5 Jahre**: Sie braucht zuerst 2 Jahre Berufsfachschule für die Fachhochschulreife, dann 7 Semester = 3,5 Jahre Studium.\n- **Einkommen:** Im Betrieb bekommt sie während der Ausbildung 950 € im Monat, beim Studium (und in der Schule davor) 0 €. Nach dem Abschluss sind es 2 700 € gegenüber 3 600 €, also 900 € mehr mit Hochschule.\n- **Anschluss:** Über den Betrieb wird sie Fachkraft und kann später über die Meisterprüfung Teams leiten. Mit Hochschule kann sie eine Stelle mit technischer Leitung bekommen oder weiter studieren.\n\n**Beginn in diesem Sommer:** Berufsfachschule: ja (mittlerer Abschluss reicht). Ausbildung im Betrieb: ja (Vertrag liegt als Angebot vor). Studium: nein (Fachhochschulreife fehlt).\n\n**B. Rechnung des Bekannten**\n\n1. Er übersieht, dass Romy vor dem Studium erst 2 Jahre zur Berufsfachschule muss. Sie arbeitet dann nicht 6,5, sondern nur 10 − 5,5 = 4,5 Jahre.\n2. Er übersieht die 950 € im Monat während der Ausbildung.\n\nBetrieb:\n- Ausbildung: 3 · 12 · 950 € = 34 200 €\n- Arbeit: 7 · 12 · 2 700 € = 226 800 €\n- zusammen: **261 000 €**\n\nHochschule (über die Schule):\n- 5,5 Jahre lang 0 €\n- Arbeit: 4,5 · 12 · 3 600 € = **194 400 €**\n\nSein Schluss stimmt nicht. Nach 10 Jahren hat Romy über den Betrieb 261 000 − 194 400 = **66 600 € mehr** verdient.\n\n**C. Gründe für den Weg Schule bei Malte**\n\n1. **Anschluss:** Malte will sich offenhalten, später zu studieren. Der Abschluss der Berufsfachschule enthält die Fachhochschulreife, beim Weg Betrieb steht das nicht dabei. So passt die Schule besser.\n2. **Zugang:** Malte hat keinen Betrieb gefunden, der ihm einen Ausbildungsvertrag gibt. Für die Schule reicht sein mittlerer Schulabschluss, den Weg Betrieb könnte er ohne Vertrag gar nicht beginnen.\n\n**Nachteil:** Er verdient 2 Jahre lang nichts statt 950 € im Monat. Als Assistenz bekommt er danach auch nur 2 300 € statt 2 700 €.\n\n**D. Entscheidung: Romy sollte den Weg Betrieb wählen**\n\n1. Im Betrieb baut man zum Beispiel bei Konzerten Licht auf (Lernort). Romy lernt am liebsten beim Ausprobieren und baut schon in der Schule die Tonanlage auf.\n2. Sie bekommt sofort 950 € im Monat (Einkommen). Das passt dazu, dass sie bald eigenes Geld verdienen möchte.\n\n**Starker Grund für die Hochschule:** Dort führt der Anschluss zur technischen Leitung, was genau zu Romys Traum passt. Mathe und Physik fallen ihr auch leicht, und sie würde später 900 € mehr im Monat verdienen.\n\nFür mich wiegt das weniger, weil sie auch über den Betrieb mit der Meisterprüfung in eine Leitung kommen kann und sich damit nicht alles verbaut. Dafür müsste sie nicht 5,5 Jahre ohne Einkommen lernen. Das höhere Gehalt holt den Rückstand von 66 600 € erst nach 66 600 : 900 = 74 Monaten auf, also gut 6 Jahre nach den 10 Jahren. Allerdings steht in der Tabelle bei der Meisterprüfung nur „Leitung von Teams“, ob das für ein ganzes Theater reicht, ist unsicher.\n\n**Neue Angabe, die meine Entscheidung ändern würde:** Wenn Theater für die Leitung der gesamten Technik ein abgeschlossenes Studium verlangen, würde ich Romy den Weg über die Berufsfachschule zur Hochschule empfehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Licht, Ton, Bühne“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Vergleich** | 3 / 3 | Alle vier Merkmale mit Unterschied, 3 gegenüber 5,5 Jahren richtig begründet, Beginn in diesem Sommer für alle drei Angebote richtig. |\n| **B. Rechnung** | 3 / 3 | Beide Fehler erklärt, beide Summen richtig (261 000 € und 194 400 €) und den Schluss des Bekannten widerlegt. |\n| **C. Malte** | 3 / 3 | Zwei Angaben aus verschiedenen Merkmalen (Anschluss und Zugang), jeweils mit Begründung, und ein passender Nachteil. |\n| **D. Entscheidung** | 3 / 3 | Zwei Gründe, die Tabelle und Romy verbinden, ein abgewogener Gegengrund und eine neue Angabe, die das Urteil ändern würde. |\n\n**Besonders stark in D:** Du hast ausgerechnet, dass die Hochschule den Rückstand erst nach 74 Monaten aufholt. Du hast auch gesehen, dass „Leitung von Teams“ vielleicht nicht für ein ganzes Theater reicht. Beides war nicht verlangt und macht dein Urteil ehrlicher.\n\n**Zum Vergleich mit der Musterlösung:**\n- Sie kommt in A und B auf dieselben Ergebnisse.\n- In C nennt sie als weitere Möglichkeit, dass Malte möglichst früh fertig sein will (2 statt 3 Jahre).\n- In D lässt sie beide Wege gelten. Für die Hochschule sprächen Romys Traum von der Theaterleitung und ihre Stärke in Mathe und Physik.\n\nAls nächstes Thema steht **„Sich passend auf eine Stelle bewerben“** an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.7
+   }
+  }
+ ]
+}

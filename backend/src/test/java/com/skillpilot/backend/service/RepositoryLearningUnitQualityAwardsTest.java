@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.SkillpilotApplication;
 import com.skillpilot.backend.api.BuildingBlockProgress;
@@ -106,15 +107,14 @@ class RepositoryLearningUnitQualityAwardsTest {
         return publicProfile().highestVerifiedLevel();
     }
 
-    /** The central M9 report of a course with {@code blocks} building blocks, computed from the published M8 status. */
+    /** The central M9 report of a course with {@code blocks} building blocks, computed from its own published M8. */
     private ObjectNode learningReport(String landscapeId, int blocks, int awarded) throws Exception {
         var report = mapper.createObjectNode().put("landscapeId", landscapeId).put("awardedM8", true)
                 .put("awardedM9", awarded == blocks).put("blocks", blocks).put("awardedBlocks", awarded);
         report.putObject("walk").put("met", true);
         var rows = report.putArray("buildingBlocks");
         for (int i = 0; i < blocks; i++) rows.addObject().put("unitId", "unit-" + i).put("awardedM9", i < awarded);
-        report.putObject("inputs").put("docs/qa-ci/status/learning-unit-quality-status.json",
-                "sha256:" + ChampionPracticeFingerprint.digest(Files.readString(publication)));
+        report.put("mapEvidenceSha256", row.path("evidenceSha256").textValue());
         return report;
     }
 
@@ -174,7 +174,8 @@ class RepositoryLearningUnitQualityAwardsTest {
 
         for (var mutation : List.<Consumer<ObjectNode>>of(
                 r -> r.put("awardedM9", false), r -> r.putObject("walk").put("met", false), r -> r.remove("walk"),
-                r -> r.putObject("inputs"), r -> r.put("awardedBlocks", 2), r -> r.put("blocks", 4),
+                r -> r.remove("mapEvidenceSha256"), r -> r.put("mapEvidenceSha256", "sha256:" + "3".repeat(64)),
+                r -> r.put("awardedBlocks", 2), r -> r.put("blocks", 4),
                 r -> ((ObjectNode) r.path("buildingBlocks").get(0)).put("awardedM9", false),
                 r -> r.putArray("buildingBlocks"), r -> r.put("landscapeId", "another"))) {
             var changed = learningReport("course", 3, 3);
@@ -183,8 +184,15 @@ class RepositoryLearningUnitQualityAwardsTest {
             assertThat(publicStage()).as("Modified report: %s", changed).isEqualTo("M8");
         }
 
-        // A report computed from another M8 publication, and M9 without M8, stay without effect.
+        // What the publication says about other courses and school subjects does not concern this course.
         publishLearning(courses, learningReport("course", 3, 3));
+        var shared = document(row);
+        shared.putArray("schoolControls").addObject().put("landscapeId", "subject");
+        ((ArrayNode) shared.path("courses")).insert(0, row.deepCopy().put("landscapeId", "another").put("offeringId", "another"));
+        mapper.writeValue(publication.toFile(), shared);
+        assertThat(publicStage()).isEqualTo("M9");
+
+        // A report computed from another M8 of the course, and M9 without M8, stay without effect.
         row.put("mapSha256", "sha256:" + "2".repeat(64));
         publish(row);
         assertThat(publicStage()).isEqualTo("M8");

@@ -49,11 +49,11 @@ def fixture():
             {"id": "p2", "term": "5", "level": "S", "question": "Warum?"}, {"id": "p1", "term": "E1", "level": "S", "question": "Wie?"},
             {"id": "p3", "term": "Q1", "level": "L", "question": "Wozu?"}, {"id": "p4", "term": "frei", "level": "G", "question": "Was?"}]},
         "scripts/config/canonical-course-chemie.json": {"blocks": [{"id": "c1", "term": "8", "level": "S", "question": "Wer?"}]},
-        progress.COURSE_CATALOG: {"landscapeId": "own", "title": course["title"], "goals": [
+        'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json': {"landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b", "title": course["title"], "goals": [
             {"id": "course", "title": "Eigener Kurs"}, {"id": "part", "title": "Teil I · Anfang"}]},
-        progress.COURSE: {"courses": [{"landscapeId": "own", "awardedM8": True, "verifiedGoals": 3, "expectedGoals": 3,
+        progress.COURSE: {"courses": [{"landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b", "awardedM8": True, "verifiedGoals": 3, "expectedGoals": 3,
                                        "openConditions": [], "folders": 1}]},
-        progress.COURSE_BLOCKS: {"courses": [{"landscapeId": "own", "awardedM9": True, "awardedBlocks": 2, "walk": {"met": True}, "buildingBlocks": [
+        progress.COURSE_BLOCKS: {"courses": [{"landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b", "awardedM9": True, "awardedBlocks": 2, "walk": {"met": True}, "buildingBlocks": [
             {"unitId": key, "title": key, "promise": "Wohin?", "partId": part, "awardedM9": True,
              "criteria": {c: {"met": True} for c in ALL}} for key, part in (("u0", "course"), ("u1", "part"))]}]},
     }
@@ -72,6 +72,20 @@ class Subjects(unittest.TestCase):
             ("deutsch", "Deutsch", "M6"), ("politik-und-wirtschaft", "Politik und Wirtschaft", "M6"), ("musik", "Musik", "M0")])
         self.assertEqual([len(s["blocks"]) for s in subjects.values()], [4, 1, 2, 0, 0, 0])
         self.assertEqual([key for key, s in subjects.items() if not s["school"]], ["lineare-algebra"])
+
+    def test_a_second_unit_course_keeps_its_own_awards_and_history(self):
+        files = fixture()
+        definition = progress.UNIT_COURSES[1]
+        course_id = definition["landscapeId"]
+        files[f"{definition['directory']}/{definition['catalog']}"] = {
+            "landscapeId": course_id, "title": "Planck", "goals": []}
+        files[progress.COURSE]["courses"].append(dict(files[progress.COURSE]["courses"][0], landscapeId=course_id))
+        files[progress.COURSE_BLOCKS]["courses"].append(dict(files[progress.COURSE_BLOCKS]["courses"][0],
+            landscapeId=course_id, awardedBlocks=0, awardedM9=False, buildingBlocks=[]))
+        subjects = report(files)
+        self.assertEqual((subjects["planck"]["school"], subjects["planck"]["level"]), (False, "M8"))
+        self.assertEqual(progress.awarded(files.get)["lineare-algebra"], 2)
+        self.assertEqual(progress.awarded(files.get)["planck"], 0)
 
     def test_the_course_file_may_have_a_shorter_name_than_the_subject(self):
         files = fixture()
@@ -153,6 +167,21 @@ class Outlook(unittest.TestCase):
                          {"physik": 1, "chemie": 1, "lineare-algebra": 2})
 
 
+    def test_a_shared_block_counts_where_it_is_built(self):
+        """Chemistry takes one block from Physics and builds five of its own. The shared one is no work of the last days there."""
+        files, earlier = fixture(), fixture()
+        chemistry = files[progress.SCHOOL]["courses"][1]
+        chemistry["buildingBlocks"] = [row("p1", ALL, awarded=True) | {"from": "physik"}, *(row(f"c{i}", ALL, awarded=i < 5) for i in range(6))]
+        chemistry["awardedBlocks"] = 6
+        files["scripts/config/canonical-course-chemie.json"]["blocks"] = [
+            {"id": "p1", "from": "physik", "term": "8", "level": "I"},
+            *({"id": f"c{i}", "term": "Q1", "level": "G", "question": "Wer?"} for i in range(6))]
+        earlier[progress.SCHOOL]["courses"][1]["awardedBlocks"] = 0
+        subject = report(files, earlier)["chemie"]
+        self.assertEqual([(b["owner"], b["part"], b["question"]) for b in subject["blocks"][:2]], [("physik", "Klasse 8", "Wie?"), (None, "Q1", "Wer?")])
+        self.assertEqual((subject["recent"], subject["eta"]), (5, "2026-12-28"))
+
+
 class CurrentReports(unittest.TestCase):
     """The reports of this checkout. Their numbers change with every delivery, so none is written down here."""
 
@@ -165,7 +194,7 @@ class CurrentReports(unittest.TestCase):
         levels = {s["name"]: s["level"] for s in subjects if s["school"]}
         self.assertEqual(levels, {c["subject"]: c.get("level", c["maturity"]) for c in read(progress.SUBJECTS)["curricula"] if c["atomicGoals"]})
         self.assertTrue(all(level in {f"M{i}" for i in range(10)} for level in [s["level"] for s in subjects]))
-        done = {s["key"]: sum(b["state"] == M9 for b in s["blocks"]) for s in subjects if s["blocks"]}
+        done = {s["key"]: sum(b["state"] == M9 and not b["owner"] for b in s["blocks"]) for s in subjects if s["blocks"]}
         self.assertEqual(done, progress.awarded(read))
         for subject in subjects:
             self.assertEqual(len(subject["courses"]), 0 if not subject["blocks"] else 3 if subject["school"] else 1)

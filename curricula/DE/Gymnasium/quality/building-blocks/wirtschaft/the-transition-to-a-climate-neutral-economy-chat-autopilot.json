@@ -1,0 +1,702 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "00a25db7-8109-5dae-9ef7-e30db81240d7",
+ "label": "the-transition-to-a-climate-neutral-economy",
+ "title": "Der ökologische Umbau der Wirtschaft",
+ "taskId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+ "contentSha256": "sha256:e785166ec35291db3a6c91cf6d47390e45565328a7c8d3986ba365672e3cbf9c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 164,
+   "firstGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "chosenBy": "backend",
+   "startedInTurn": 163
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+     "completed": true,
+     "turn": 168,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 166,
+   "conversation": 35,
+   "stoppedAtGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 167,
+   "newLearningSession": true,
+   "resumedAtGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7634dc0054b2c7ac80fd48f9d0f925339135a244714e4ee9f08dba87dfce62fb",
+    "rubricRevision": "sha256:4004405941a0c55217afde42def69d9dd91907ed6e0ca645ae92e90da3a00122",
+    "fingerprint": "sha256:9999cb95bf222beb6c68ce04a2dd1a1c6af346a705e2608daad59b438541651f",
+    "passedAt": "2026-12-28T23:12:20.726212Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 169,
+   "taskCoverage": 1,
+   "handedInTurn": 170,
+   "evaluatedInTurn": 170,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 170,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 170,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7634dc0054b2c7ac80fd48f9d0f925339135a244714e4ee9f08dba87dfce62fb",
+    "rubricRevision": "sha256:4004405941a0c55217afde42def69d9dd91907ed6e0ca645ae92e90da3a00122",
+    "fingerprint": "sha256:9999cb95bf222beb6c68ce04a2dd1a1c6af346a705e2608daad59b438541651f",
+    "passedAt": "2026-12-28T23:12:20.726212Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+   "toTitle": "Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten",
+   "to": {
+    "block": "tomorrow-s-economy",
+    "unitId": "a11891cf-2440-58cf-9185-20a44becef81"
+   },
+   "turn": 170,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 163,
+   "goalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 170,
+   "goalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:10:22.777Z",
+   "endedAt": "2026-12-28T23:10:46.723Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:10:47.545Z",
+   "endedAt": "2026-12-28T23:12:29.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "03465f03-89c1-501e-ad7c-88c1bccccb0e": "Wirtschaftliche Folgen der ökologischen Transformation beurteilen",
+  "8038a279-5b37-5f92-9a8f-e688bb7804eb": "Erzhafen und die Zukunft des Stahls",
+  "7d399b4d-d057-5284-8e2c-6778e023307d": "Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten",
+  "1584d9e3-f977-5405-86e6-31b00404eb40": "Kanäle am Miru: Was hat das Wasser gebracht?"
+ },
+ "cost": {
+  "coachUsd": 0.5269,
+  "learnerUsd": 0.1142,
+  "totalUsd": 0.6411
+ },
+ "startedAt": "2026-12-28T23:10:22.777Z",
+ "finishedAt": "2026-12-28T23:12:29.505Z",
+ "transcript": [
+  {
+   "index": 163,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rechnung im Bericht**\n\n- Oberlauf: 1 100 − 800 = +300. Unterlauf: 740 − 800 = −60. 300 − (−60) = 360. **Rechnerisch stimmt das.**\n- **Als Schätzung ist es nicht verlässlich.** Die Kanäle nehmen dem Miru in der Trockenzeit etwa ein Drittel des Wassers, und der Unterlauf nutzt dieses Flusswasser. Er ist also selbst vom Programm betroffen und zeigt nicht, was ohne Kanäle passiert wäre. Sein Minus wird dem Oberlauf sogar noch als Gewinn angerechnet.\n- **Talo ist besser geeignet:** Er ist nicht mit dem Miru verbunden und hat keine Kanäle. Böden und Anbau sind ähnlich, der Mehrregen trifft ihn auch, und die Einkommen entwickelten sich vorher gleich. Dass das Ausgangsniveau etwas anders ist (790 statt 800), stört nicht, weil ich Veränderungen vergleiche.\n- **Annahme, die bleibt:** Ohne Kanäle hätte sich der Oberlauf genauso entwickelt wie Talo. Beweisen kann man das nicht.\n- Talo: 950 − 790 = +160. **Wirkung am Oberlauf: 300 − 160 = +140 Euro je Haushalt und Jahr.**\n\n**B. Getrennt nach Landbesitz**\n\n- Mit Land: Oberlauf 1 450 − 1 000 = +450, Talo 1 190 − 990 = +200. **Wirkung +250 Euro.**\n- Ohne Land: Oberlauf 575 − 500 = +75, Talo 590 − 490 = +100. **Wirkung −25 Euro.**\n- Probe: 0,6 · 250 + 0,4 · (−25) = 150 − 10 = 140. Passt zu A.\n\nDeutung: Haushalte mit Land gewinnen deutlich. Haushalte ohne Land haben zwar mehr als vorher, aber 25 Euro weniger, als sie ohne Kanäle vermutlich hätten. Annahmen muss ich dabei, dass sich Haushalte mit bzw. ohne Land am Oberlauf ohne Kanäle wie dieselbe Art von Haushalten am Talo entwickelt hätten.\n\nMöglicher Grund: Haushalte ohne Land tragen oft gegen Lohn Wasser zu den Pflanzen. Die Kanäle machen diese Arbeit zum Teil überflüssig. Die Landbesitzer ernten dagegen mit mehr Wasser vermutlich mehr.\n\n**C. Rollen und Interessen**\n\n| Akteur | Rolle | mögliches Interesse (woran erkennbar) |\n|---|---|---|\n| Kalden | schenkt 4 Mio. Euro, verlangt Pumpen aus Kalden | Aufträge für eigene Firmen (Lieferbindung, obwohl es in Savira billigere gleichwertige Pumpen gibt) |\n| Weltbank | gibt 6 Mio. Euro Kredit, verlangt Abrechnung und Gebühr | sichere Rückzahlung (Gebühr und jährliche Prüfung) |\n| Grünkanal | plant und baut | Spenden und sichtbare Erfolge (Werbebrief „40 Kilometer Kanal!“, der nichts über die Einkommen sagt) |\n| Haushalte am Unterlauf | betroffen, nicht gefragt | genug Wasser und sicheres Einkommen |\n\nOhne Befragung tragen auch die Haushalte ohne Land am Oberlauf Folgen. Die Haushalte mit Land am Oberlauf wurden dagegen gefragt und halten die Kanäle sauber.\n\n**Konflikt:** Grünkanal will viele Kanäle vorzeigen, der Unterlauf braucht das Wasser. Dort sank das Einkommen von 800 auf 740 Euro. Verglichen mit Talo sind das −60 − 160 = −220 Euro. Das passt zur Wasserentnahme, wobei auch das eine Schätzung unter der Annahme ist, dass Talo vergleichbar ist.\n\n**D. Vorschläge**\n\nDas gemeinsame Ziel rechtfertigt Kaldens Alleinentscheidung **nicht**. Auch wenn alle weniger Armut wollen, haben sie daneben eigene Interessen (Kalden: Pumpen verkaufen), und man kann sich darüber streiten, *wessen* Armut zuerst sinken soll und auf wessen Kosten. Dass das Geld geschenkt ist, ändert daran nichts. Außerdem kommt ein großer Teil des Geldes als Kredit von der Weltbank, den Savira über Gebühren zurückzahlt.\n\n- **Für Vorschlag 1:** Der Bau beginnt in drei Monaten statt in einem Jahr. Haushalte mit Land, die neue Kanäle bekommen, könnten früher profitieren (am Oberlauf geschätzt +250 Euro im Jahr).\n- **Für Vorschlag 2:** Haushalte ohne Land und die Dörfer am Unterlauf sitzen mit am Tisch. Gerade für sie war die Wirkung schlecht (−25 bzw. −220 Euro). Kalden könnte bei alleiniger Entscheidung so planen, dass viele eigene Pumpen verkauft werden, auch wenn das viel Wasser entnimmt.\n\n**Entscheidung: Vorschlag 2.** Die Verzögerung kostet etwas, weil mögliche Gewinne später kommen. Schwerer wiegt aber, dass eine falsche Wasserentnahme Menschen dauerhaft schadet, die ohnehin wenig haben, und gebaute Kanäle schwer rückgängig zu machen sind. Allerdings müssen die Sitze so verteilt sein, dass der Oberlauf den Unterlauf nicht einfach überstimmen kann.\n\n**Daten vor dem Bau**\n\n- **Wo:** in den Dörfern, die neue Kanäle bekommen sollen, in Dörfern flussabwärts davon und in ähnlichen Vergleichsdörfern ohne Kanäle an einem nicht verbundenen Fluss wie dem Talo.\n- **Was:** Jahreseinkommen je Haushalt, getrennt nach mit und ohne Land, möglichst für mehrere Jahre, um zu sehen, ob sich die Gruppen vorher gleich entwickelt haben. Dazu Lohnarbeitstage (vor allem Wassertragen), Ernte und verfügbares Wasser in der Trockenzeit.\n- Nach dem Bau dieselben Haushalte wieder befragen und auch die gezahlten Wassergebühren erfassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**Die Prüfungsaufgabe „Kanäle am Miru“ ist aus meiner Sicht erfolgreich abgeschlossen und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Vergleichsgruppe | 3/3 | Du erklärst, warum der Unterlauf die Rechnung verzerrt und warum Talo besser passt. Die verbleibende Annahme ist benannt, und 360 und 140 Euro stimmen. |\n| **B** Mit und ohne Land | 3/3 | +250 und −25 Euro sind richtig gedeutet, mit passender Annahme und plausiblem Grund. Die Probe mit 140 Euro ist ein starker Zusatz. |\n| **C** Akteure | 3/3 | Rollen und Interessen sind getrennt und am Material belegt, der Konflikt ist mit Zahlen gestützt. |\n| **D** Entscheidung | 3/3 | Du prüfst Kaldens Anspruch, wägst beide Vorschläge ab, entscheidest begründet und planst die Datenerhebung vollständig. |\n\n### Vergleich mit der Musterlösung\n\nDeine Rechnungen und dein Urteil stimmen mit ihr überein. Zwei Punkte zum Schärfen, ohne Abzug:\n\n- **Konflikt in C:** Die Musterlösung wählt einen noch direkter belegbaren Konflikt. Kalden will Aufträge für die eigenen Firmen, die Werkstätten in Savira wollen ihre billigeren, gleichwertigen Pumpen selbst verkaufen.\n- **Begründung in D:** Dass die Schäden dauerhaft sind und Kanäle sich schwer zurückbauen lassen, belegt das Material nicht. Vorsichtiger wäre: „Der Nachteil kann sich Jahr für Jahr wiederholen.“ Auch das Urteil für Vorschlag 1 wäre bei guter Begründung möglich gewesen.\n\nAls Nächstes käme **„Wirtschaftliche Folgen der ökologischen Transformation beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "expectedStateVersion": 73,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Folgen der ökologischen Transformation beurteilen\n\nDie Leitfrage ist: **Was löst ein Umbau zum Klimaschutz in der Wirtschaft aus, und wer soll ihn bezahlen?** Dabei kannst du an die schöpferische Zerstörung und die Kreditfinanzierung des Staates anknüpfen.\n\n**Der Fall (Modelldaten):** Modellland erzeugt Strom aus Kohle, die es im Ausland kauft. In zehn Jahren sollen stattdessen Windparks den Strom liefern.\n\n- Windparks und neue Leitungen kosten 60 Milliarden Euro. Neue Kohlekraftwerke würden 20 Milliarden Euro kosten.\n- Nach dem Umbau spart das Land jährlich 5 Milliarden Euro für Kohle und zahlt 1 Milliarde Euro mehr für Wartung.\n- In der Kohleregion fallen 10 000 Stellen weg. 12 000 neue entstehen, die meisten an der Küste.\n\n**Deine erste Einschätzung:** Jemand sagt: „2 000 Stellen mehr und bald weniger Kosten für Kohle, also gewinnen alle.“ Was hältst du davon? Wer könnte trotzdem verlieren, und warum?\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d399b4d-d057-5284-8e2c-6778e023307d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nicht alle gewinnen automatisch. Die Kohlearbeiter können nicht einfach an die Küste wechseln, weil ihnen vielleicht die passende Ausbildung fehlt oder sie nicht umziehen wollen. Außerdem muss jemand die 40 Milliarden Euro Mehrkosten jetzt bezahlen (z. B. über Steuern, Strompreise oder Schulden), während die Ersparnis von netto 4 Milliarden pro Jahr erst später kommt.",
+   "coach": [
+    "Genau, der Saldo von 2 000 zusätzlichen Stellen sagt nichts darüber, ob dieselben Menschen sie bekommen. Ausbildung und Wohnort sind zwei gute Gründe dafür. Auch beim Geld triffst du den Kern: Die Mehrkosten fallen früh an, die Ersparnis kommt erst nach und nach. Und je nach Finanzierung trägt jemand anderes die Last.\n\nJetzt wendest du das auf einen neuen Fall an und nimmst den Außenhandel dazu.\n\n**Inselland tauscht seine Ölheizungen** (alle Angaben sind erfundene Modelldaten)\n\nIn Inselland stehen 500 000 Häuser mit alten Ölheizungen, die ersetzt werden müssen. Jede alte Heizung verbraucht eingeführtes Öl für 1 500 Euro im Jahr. Zur Wahl stehen eine neue Ölheizung oder eine Wärmepumpe. Eine Wärmepumpe holt mit Strom Wärme aus der Luft oder dem Boden. Beide halten 20 Jahre.\n\n| je Haus | Ölheizung | Wärmepumpe |\n|---|---|---|\n| Kauf und Einbau | 10 000 Euro | 22 000 Euro |\n| Heizkosten im Jahr | 2 000 Euro | 1 200 Euro |\n| davon fließen ins Ausland | 1 500 Euro im Jahr für Öl | nichts, der Strom kommt aus Inselland |\n| Teile aus dem Ausland | keine | 6 000 Euro, einmal beim Einbau |\n\nZehn Jahre lang sollen jeweils zu Jahresbeginn 50 000 Häuser eine Wärmepumpe bekommen.\n\n**a)** Berechne die Mehrkosten der Investition je Haus und für alle Häuser. Nach wie vielen Jahren sind sie je Haus ohne Zinsen gedeckt? Deute das Ergebnis.\n\n**b)** Nenne eine Branche, die gewinnt, und eine, die verliert, jeweils mit der Folge für die Arbeitsplätze. Zeige dann mit Zahlen, warum die Einfuhren für diese Heizungen im ersten Jahr des Umbaus höher und im ersten Jahr nach seinem Ende niedriger sind als vor dem Umbau.\n\nSchick mir deine Lösung zu a) und b). Danach geht es um die Finanzierung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel bleibt offen, und du kannst später mit dem Inselland-Fall weitermachen.\n\nWenn du zurückkommst, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“, falls die jetzige Sitzung abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Folgen der ökologischen Transformation beurteilen\n\nEs geht darum, was ein ökologischer Umbau für Investitionen, Branchen, Arbeitsplätze und Außenhandel bedeutet und wie man ihn bezahlen kann. Falls du daran schon gearbeitet hast, sag mir kurz, was du gelöst hast. Ich kann frühere Gespräche nicht sehen. Sonst steig direkt mit dieser Aufgabe ein.\n\n### Inselland tauscht seine Ölheizungen\n\nAlle Angaben sind erfundene Modelldaten. In Inselland stehen 500 000 Häuser mit alten Ölheizungen, die ersetzt werden müssen. Jede alte Heizung verbraucht eingeführtes Öl für 1 500 Euro im Jahr. Zur Wahl stehen eine neue Ölheizung oder eine Wärmepumpe. Eine Wärmepumpe holt mit Strom Wärme aus der Luft oder dem Boden. Beide halten 20 Jahre.\n\n| je Haus | Ölheizung | Wärmepumpe |\n|---|---|---|\n| Kauf und Einbau | 10 000 Euro | 22 000 Euro |\n| Heizkosten im Jahr | 2 000 Euro | 1 200 Euro |\n| davon fließen ins Ausland | 1 500 Euro im Jahr für Öl | nichts, der Strom kommt aus Inselland |\n| Teile aus dem Ausland | keine | 6 000 Euro, einmal beim Einbau |\n\nZehn Jahre lang sollen jeweils zu Jahresbeginn 50 000 Häuser eine Wärmepumpe bekommen.\n\n**a)** Berechne die Mehrkosten der Investition je Haus und für alle Häuser. Nach wie vielen Jahren sind sie je Haus ohne Zinsen gedeckt? Deute das Ergebnis.\n\n**b)** Nenne eine Branche, die gewinnt, und eine, die verliert, jeweils mit der Folge für die Arbeitsplätze. Zeige dann mit Zahlen, warum die Einfuhren für diese Heizungen im ersten Jahr des Umbaus höher und im ersten Jahr nach seinem Ende niedriger sind als vor dem Umbau.\n\n**c)** Der Staat könnte die gesamten Mehrkosten mit einem Kredit zu 3 % Zinsen im Jahr bezahlen. Jemand sagt: „Dann kostet der Umbau niemanden etwas.“ Finde den Denkfehler. Berechne die Zinsen für ein Jahr, in dem der Staat die ganze Kreditsumme schuldet.\n\n**d)** Jetzt rückwärts: Statt des Kredits kann der Staat auch einen CO₂-Preis auf Heizöl erheben und damit Wärmepumpen fördern. Ein Jahr nach der Entscheidung wird auch in Häusern mit alter Ölheizung weniger Öl verbraucht. Haushalte mit kleinem Einkommen klagen über die Heizkosten. Welcher der beiden Wege erklärt beide Beobachtungen unmittelbar, und warum? Nenne dann für jeden Weg den stärksten Grund und wäge sie ab.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d399b4d-d057-5284-8e2c-6778e023307d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d399b4d-d057-5284-8e2c-6778e023307d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mehrkosten je Haus: 22 000 − 10 000 = **12 000 Euro**. Für alle: 500 000 · 12 000 = **6 Mrd. Euro**.\nErsparnis im Jahr: 2 000 − 1 200 = 800 Euro, also 12 000 : 800 = **15 Jahre**.\nDeutung: Die Wärmepumpe hält 20 Jahre und lohnt sich damit ohne Zinsen. In den letzten 5 Jahren bleiben 5 · 800 = 4 000 Euro Gewinn je Haus. Mit Zinsen würde es aber länger dauern und knapper werden.\n\n**b)** Gewinner sind die Betriebe, die Wärmepumpen einbauen (auch die Stromerzeuger), dort entstehen Arbeitsplätze. Verlierer ist der Ölhandel samt Wartung von Ölheizungen, dort fallen Stellen weg.\n\nEinfuhren:\n- vorher: 500 000 · 1 500 = 750 Mio. Euro\n- 1. Jahr: Öl 450 000 · 1 500 = 675 Mio., Teile 50 000 · 6 000 = 300 Mio., zusammen **975 Mio.** (225 Mio. mehr)\n- 1. Jahr nach Ende (Jahr 11): alle 500 000 sind umgestellt, keine neuen Teile mehr, also **0 Euro** (750 Mio. weniger)\n\n**c)** Der Denkfehler: Ein Kredit verschiebt die Kosten nur. Er muss mit Zinsen zurückgezahlt werden, meistens aus Steuern, also auch von Leuten, die später leben oder gar keine Wärmepumpe bekommen haben.\nZinsen: 6 000 000 000 · 0,03 = **180 Mio. Euro** im Jahr.\n\n**d)** Der **CO₂-Preis**. Er macht Heizöl sofort teurer, deshalb sparen auch die Häuser mit alter Heizung Öl (z. B. weniger heizen), und die Rechnung steigt. Der Kredit ändert am Ölpreis nichts.\n\nStärkster Grund für den CO₂-Preis: Er wirkt sofort bei allen Ölheizungen und macht keine neuen Schulden.\nStärkster Grund für den Kredit: Er belastet ärmere Haushalte jetzt nicht, und die Kosten werden auf Jahre verteilt, in denen auch der Nutzen anfällt.\n\nAbwägung: Ich würde den CO₂-Preis nehmen, aber nur, wenn ein Teil des Geldes an Haushalte mit kleinem Einkommen zurückgeht, z. B. als fester Betrag. Dann bleibt der Anreiz zum Sparen erhalten. Der Haken ist, dass dann weniger Geld für die Förderung übrig bleibt. Ist der Rückfluss politisch nicht machbar, fände ich eine Mischung mit Kredit besser.",
+   "coach": [
+    "Das war stark. Nach meiner Einschätzung ist das Lernziel **„Wirtschaftliche Folgen der ökologischen Transformation beurteilen“** erreicht, und ich habe es gespeichert.\n\n- **Investition:** Du hast nur die Mehrkosten gegenüber der ohnehin nötigen Ölheizung gerechnet (12 000 Euro je Haus, 6 Mrd. Euro insgesamt, 15 Jahre) und das Ergebnis an der Lebensdauer gemessen.\n- **Branchen, Jobs und Außenhandel:** Du hast Gewinner und Verlierer benannt. Bei den Einfuhren hast du sauber zwischen Umbauzeit (975 Mio. Euro) und der Zeit danach (0 statt 750 Mio. Euro) unterschieden.\n- **Finanzierung:** Du hast erkannt, dass der Kredit die Kosten nur verschiebt (180 Mio. Euro Zinsen im Jahr). Du hast beide Wege abgewogen und dein Urteil an eine Bedingung geknüpft, nämlich den Rückfluss an Haushalte mit kleinem Einkommen.\n\nAls Nächstes steht die Prüfung **„Erzhafen und die Zukunft des Stahls“** an (12 Punkte). Du bearbeitest sie wie eine Klausur: allein, ohne Hinweise und mit einer einzigen Abgabe.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du erst noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erzhafen und die Zukunft des Stahls\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher bewerte und bespreche ich nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Das Werk.** In Erzhafen in Modellland steht ein Stahlwerk. Um Eisenerz zu Eisen zu machen, nutzt es Kohle. Dabei entsteht viel CO₂. Mit Wasserstoff geht es auch. Die alte Anlage ist verschlissen und muss jetzt ersetzt werden. Jede neue Anlage hält 20 Jahre und stellt 4 Millionen Tonnen Stahl im Jahr her.\n\n| | neue Kohleanlage | Wasserstoffanlage |\n|---|---|---|\n| Investition | 1,6 Milliarden Euro | 4,8 Milliarden Euro |\n| laufende Kosten je Tonne Stahl, ohne CO₂-Preis | 450 Euro | 570 Euro |\n| CO₂ je Tonne Stahl | 2 Tonnen | 0,4 Tonnen |\n| eingeführte Energie im Jahr | Kohle für 500 Millionen Euro | Wasserstoff für 300 Millionen Euro |\n\nDie Energie ist in den laufenden Kosten enthalten. Andere Einfuhren ändern sich nicht. Die Investition wird gleichmäßig und ohne Zinsen auf alle Tonnen verteilt, die die Anlage in 20 Jahren herstellt. Der CO₂-Preis beträgt heute 60 Euro je Tonne CO₂.\n\n**Der Handel.** Das Werk verkauft 3 Millionen Tonnen im Jahr in Modellland und 1 Million Tonnen im Ausland. Konkurrenten aus dem Ausland bieten Kohlestahl überall für 480 Euro je Tonne an. Auch bei ihnen entstehen 2 Tonnen CO₂ je Tonne Stahl, sie zahlen dafür aber keinen CO₂-Preis. Modellland erhebt einen Grenzausgleich: Wer Stahl nach Modellland einführt, zahlt für dessen CO₂ den Preis, der in Modellland gilt. Das Werk zahlt den CO₂-Preis für seinen gesamten Stahl.\n\n**Die Stellen.** Eine Modellrechnung vergleicht die Zeit vor dem Umstieg auf Wasserstoff mit dem dritten Jahr danach.\n\n| | vorher | drei Jahre danach |\n|---|---|---|\n| Stahlwerk in Erzhafen | 3 000 Stellen | 1 800 Stellen |\n| Kohlehafen in Erzhafen | 300 Stellen | 0 Stellen |\n| Windparks und Wasserstofffabriken an der Küste | 0 Stellen | 2 000 Stellen |\n\nDie Küste liegt 300 Kilometer von Erzhafen entfernt. Die Stellen dort entstehen nach und nach in den drei Jahren. Gesucht werden vor allem Fachkräfte für Elektrotechnik und Chemie. Die meisten Betroffenen in Erzhafen haben am Hochofen der alten Anlage oder an Kränen gearbeitet. Im dritten Jahr sind an der Küste 600 der 2 000 Stellen unbesetzt. Zugleich suchen in Erzhafen 900 Menschen Arbeit, die ihre Stelle durch den Umstieg verloren haben.\n\n**Die Finanzierung.** Für die Mehrkosten der Investition von 3,2 Milliarden Euro findet das Werk keine Geldgeber, weil der künftige CO₂-Preis unsicher ist. Der Staat will sie übernehmen, wenn das Werk sich zum Umstieg verpflichtet. Zwei Wege stehen zur Wahl.\n\n- **Weg Stahlabgabe:** Das Werk bekommt das Geld sofort aus einer Rücklage, die der Staat früher angespart hat. Zinsen fallen dafür nicht an. Um die Rücklage wieder aufzufüllen, wird acht Jahre lang auf jede Tonne Stahl, die in Modellland verkauft wird, eine Abgabe von 40 Euro fällig, auch auf eingeführten Stahl. Verkauft werden dort 10 Millionen Tonnen im Jahr. Die Käufer zahlen die Abgabe mit dem Stahlpreis. Zu ihnen gehört der Maschinenbau mit 90 000 Beschäftigten. Er verkauft die Hälfte seiner Maschinen im Ausland. Seine Konkurrenten dort zahlen keine solche Abgabe.\n- **Weg Kredit:** Der Staat leiht sich 3,2 Milliarden Euro zu 3 % Zinsen im Jahr. Er zahlt 20 Jahre lang Zinsen aus dem Haushalt und danach die ganze Summe zurück. Frei verfügbar sind im Haushalt 2 Milliarden Euro im Jahr.\n\n---\n\n### Aufgaben\n\nIn den Teilen A bis C bekommt das Werk noch keine Hilfe vom Staat.\n\n**A.** Berechne für beide Anlagen die gesamten Kosten je Tonne Stahl beim heutigen CO₂-Preis. Gib dabei den Anteil der Investition, die laufenden Kosten und die Kosten für CO₂ einzeln an und nenne die günstigere Anlage. Erkläre, warum ein höherer CO₂-Preis den Vergleich verändert. Bestimme dann den CO₂-Preis, bei dem beide Anlagen gleich viel kosten.\n\n**B.** Berechne, wie sich die Zahl der Stellen in Erzhafen und wie sie sich in Erzhafen und an der Küste zusammen ändert. Erschließe dann aus dem Material zwei Ursachen dafür, dass im dritten Jahr zugleich Stellen unbesetzt sind und Menschen Arbeit suchen. Schlage eine Maßnahme vor, die an einer dieser Ursachen ansetzt, und erkläre Schritt für Schritt, wie sie wirkt.\n\n**C.** Die Regierung plant, den CO₂-Preis auf 120 Euro je Tonne CO₂ zu erhöhen. Eine Beraterin schreibt: „Der Grenzausgleich nimmt dem Wasserstoffstahl dann jeden Nachteil gegenüber ausländischem Stahl. Kein Verkauf ist gefährdet.“ Prüfe diese Behauptung für den Markt in Modellland und für den Markt im Ausland. Vergleiche dazu jeweils die gesamten Kosten je Tonne Wasserstoffstahl mit dem Preis für ausländischen Stahl. Erkläre den Unterschied zwischen den Märkten und leite aus dem Vergleich eine mögliche Folge für das Werk ab. Berechne außerdem, wie sich bei gleicher Jahresproduktion die Ausgaben für eingeführte Energie ändern, wenn das Werk statt Kohle Wasserstoff nutzt.\n\n**D.** Beurteile, auf welchem der beiden Wege der Staat die 3,2 Milliarden Euro aufbringen soll. Berechne zuerst die jährlichen Zinsen beim Weg Kredit. Nenne dann für jeden Weg den stärksten Grund und stütze beide Gründe auf das Material. Mindestens ein Grund muss eine Folge für Branchen, Arbeitsplätze oder Außenhandel nennen. Entscheide dich und begründe, welcher Grund schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten je Tonne Stahl (CO₂-Preis 60 Euro)**\n\nIn 20 Jahren werden 20 · 4 Mio. = 80 Mio. Tonnen hergestellt.\n\n| je Tonne | Kohle | Wasserstoff |\n|---|---|---|\n| Investition | 1,6 Mrd. : 80 Mio. = 20 € | 4,8 Mrd. : 80 Mio. = 60 € |\n| laufende Kosten | 450 € | 570 € |\n| CO₂ | 2 · 60 = 120 € | 0,4 · 60 = 24 € |\n| **gesamt** | **590 €** | **654 €** |\n\nDie Kohleanlage ist um 64 Euro günstiger.\n\nEin höherer CO₂-Preis verteuert beide, aber die Kohleanlage fünfmal so stark, weil sie 2 statt 0,4 Tonnen ausstößt. Jeder Euro mehr verkleinert den Abstand um 1,60 Euro.\n\nGleichstand: 470 + 2p = 630 + 0,4p, also 1,6p = 160 und **p = 100 Euro je Tonne CO₂**.\nProbe: 470 + 200 = 670 und 630 + 40 = 670.\n\n**B. Stellen**\n\n- Erzhafen: vorher 3 300, danach 1 800, also **−1 500**.\n- Mit Küste: vorher 3 300, danach 1 800 + 2 000 = 3 800, also **+500** Stellen. Bei 600 unbesetzten sind davon im dritten Jahr aber erst 1 400 an der Küste besetzt.\n\nUrsachen:\n1. **Qualifikation:** Gesucht werden Fachkräfte für Elektrotechnik und Chemie, die Arbeitslosen haben aber am Hochofen oder an Kränen gearbeitet.\n2. **Ort:** Die neuen Stellen liegen 300 km entfernt. Das ist zum Pendeln zu weit, und umziehen wollen oder können viele nicht (Familie, Wohnung).\n\nMaßnahme gegen Ursache 1: eine bezahlte Umschulung für Elektro- und Chemieberufe, die möglichst schon vor dem Abbau der alten Stellen beginnt und mit den Betrieben an der Küste abgestimmt ist.\nWirkung: Die Menschen haben während der Ausbildung ein Einkommen → sie erwerben die gesuchten Abschlüsse → sie können sich auf die offenen Stellen bewerben → es sinken die unbesetzten Stellen und die Arbeitslosigkeit. Das klappt aber nur, wenn sie auch umziehen, denn das Ortsproblem löst die Umschulung nicht.\n\n**C. CO₂-Preis 120 Euro**\n\nWasserstoffstahl: 60 + 570 + 0,4 · 120 = **678 Euro**\n\n- **Modellland:** Ausländischer Stahl kostet 480 + 2 · 120 = **720 Euro**. Der Wasserstoffstahl ist 42 Euro günstiger.\n- **Ausland:** Ausländischer Stahl kostet **480 Euro**. Der Wasserstoffstahl ist 198 Euro teurer.\n\nDie Behauptung stimmt also nur für Modellland. Der Grenzausgleich belastet nur Stahl, der eingeführt wird. Auf Auslandsmärkten zahlt die Konkurrenz keinen CO₂-Preis, und das Werk bekommt ihn beim Export nicht zurück.\n\nMögliche Folge: Das Werk verliert den Auslandsabsatz von 1 Mio. Tonnen, also ein Viertel der Produktion, und baut deshalb Stellen ab. Außerdem verteilt sich die Investition dann auf weniger Tonnen: 4,8 Mrd. : 60 Mio. = 80 Euro, die Kosten wären 698 Euro. Das liegt in Modellland noch unter 720 Euro.\n\nEingeführte Energie: 500 − 300 = **200 Mio. Euro weniger im Jahr**.\n\n**D. Finanzierung**\n\nZinsen beim Kredit: 3,2 Mrd. · 0,03 = **96 Mio. Euro im Jahr**, in 20 Jahren 1,92 Mrd. Euro. Das sind 4,8 % der frei verfügbaren 2 Mrd. Euro.\n\n**Stärkster Grund für die Stahlabgabe:** Sie kostet keine Zinsen und belastet den Haushalt nicht. In 8 Jahren kommen 10 Mio. · 40 · 8 = 3,2 Mrd. Euro zusammen, die Rücklage ist also genau wieder voll. Gegenüber dem Kredit spart das 1,92 Mrd. Euro, und es zahlen die, die Stahl kaufen.\n\n**Stärkster Grund für den Kredit:** Er schützt den Maschinenbau. Die Abgabe verteuert dessen Stahl um 40 Euro je Tonne, die Konkurrenten im Ausland zahlen das nicht. Weil er die Hälfte seiner Maschinen im Ausland verkauft, drohen weniger Exporte und damit Stellenverluste bei 90 000 Beschäftigten.\n\n**Entscheidung: Kredit.** Die Zinsen sind eine bekannte und tragbare Belastung. Die Abgabe trifft dagegen eine Branche mit 90 000 Beschäftigten, also weit mehr, als das Stahlwerk mit 3 000 Stellen hat, und das ausgerechnet im Export. Ich gewichte dieses Risiko höher als die gesparten Zinsen.\n\nEinschränkungen: Die Rückzahlung von 3,2 Mrd. Euro ist mehr als der freie Betrag eines Jahres. Der Staat sollte deshalb jährlich 160 Mio. Euro zurücklegen. Zusammen mit den Zinsen sind das 256 Mio. Euro oder 12,8 % des freien Betrags, die für anderes fehlen. Wie stark die Abgabe den Maschinenbau wirklich trifft, hängt außerdem vom Anteil des Stahls an seinen Kosten ab, und den kenne ich nicht. Wäre er sehr klein, spräche mehr für die Abgabe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung ist **„Erzhafen und die Zukunft des Stahls“** gemeistert, und ich habe das Ergebnis gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Kosten** | 3 / 3 | Alle Kostenanteile stimmen (590 € gegen 654 €), die stärkere Wirkung des CO₂-Preises auf Kohle ist erklärt, der Gleichstand liegt bei 100 €. |\n| **B. Stellen** | 3 / 3 | −1 500 in Erzhafen und +500 insgesamt, zwei Ursachen aus dem Material (Qualifikation, Entfernung) und eine Umschulung mit nachvollziehbarer Wirkungskette. |\n| **C. Handel** | 3 / 3 | Beide Märkte geprüft (678 € gegen 720 € und gegen 480 €), die Behauptung richtig eingeschränkt, eine Folge abgeleitet, 200 Mio. € weniger Energieeinfuhr. |\n| **D. Finanzierung** | 3 / 3 | 96 Mio. € Zinsen, je ein belegter Grund, klare Gewichtung. |\n\n**Im Vergleich mit der Musterlösung**\n- **B:** Sie nennt als weitere Maßnahme, eine Wasserstofffabrik nach Erzhafen zu holen. Das setzt am Ortsproblem an, das deine Umschulung offen lässt, wie du selbst gesagt hast.\n- **D:** Sie hält beide Entscheidungen für vertretbar. Für die Abgabe führt sie zusätzlich an, dass sich dadurch das Stahlsparen lohnt. Gegen deine Wahl ließe sich auch sagen, dass Stahl nur einen Teil der Kosten einer Maschine ausmacht. Diese Unsicherheit hattest du selbst erkannt.\n\nBesonders gut waren deine Zusatzüberlegungen: die höheren Stückkosten bei wegfallendem Export (698 €) und die Rücklage für die Rückzahlung des Kredits.\n\nAls Nächstes käme das Lernziel **„Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+      "expectedStateVersion": 75,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8038a279-5b37-5f92-9a8f-e688bb7804eb",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d399b4d-d057-5284-8e2c-6778e023307d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 19.7
+   }
+  }
+ ]
+}

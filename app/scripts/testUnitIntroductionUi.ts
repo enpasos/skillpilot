@@ -34,7 +34,11 @@ const server = await createServer({ root, cacheDir, configFile: false, logLevel:
       void server.transformIndexHtml(request.url, html).then(body => response.end(body))
     })
   },
-}], optimizeDeps: { entries: [], include: ['react', 'react-dom/client', 'react/jsx-dev-runtime'] }, server: { host: '127.0.0.1', port: 0, hmr: false } })
+}],
+  // Every package the fixture needs is named here, KaTeX included. A package that Vite finds only while the page
+  // loads makes it repack all of them. Without hot reload a slow browser then asks for a replaced file, gets
+  // "504 Outdated Optimize Dep" and stays empty until the test times out.
+  optimizeDeps: { entries: [], include: ['react', 'react-dom/client', 'react/jsx-dev-runtime', 'katex'] }, server: { host: '127.0.0.1', port: 0, hmr: false } })
 await server.listen()
 const address = server.httpServer!.address()
 assert(address && typeof address !== 'string')

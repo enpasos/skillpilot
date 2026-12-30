@@ -15,6 +15,7 @@ import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerU
 import type { LearningEntryProgress, LearningMapFixture } from './types'
 import { goalMapPicture } from '../../utils/goalMapPicture'
 import { opensCourseChoice, publicMapStart } from '../../utils/publicLearningMap'
+import { subjectDisplayName } from '../../utils/subjectDisplayName'
 import { CourseChoice } from './CourseChoice'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { GoalPathChip } from '../goalPath/GoalPathChip'
@@ -66,14 +67,14 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   const coveredKey = useMemo(() => learnerUnitMapSubjectIds(props.canonicalGoalSources, goalIndexAll).sort().join('\u0000'),
     [props.canonicalGoalSources, goalIndexAll])
   const courseTitles = useMemo(() => new Map((props.canonicalGoalSources ?? []).flatMap(({ meta }) =>
-    meta?.landscapeId && meta.title ? [[meta.landscapeId, meta.title] as const] : [])), [props.canonicalGoalSources])
+    meta?.landscapeId && meta.title ? [[meta.landscapeId, subjectDisplayName(meta.title)] as const] : [])), [props.canonicalGoalSources])
   const mapSubjects = useMemo(() => {
     const covered = new Set(coveredKey.split('\u0000'))
     return baseFixture.subjectIds.filter(id => covered.has(id))
   }, [baseFixture, coveredKey])
   const { shown: shownSubjects, preparation, locked } = useMemo(
-    () => learnerMapSubjectFilter(mapSubjects, hiddenSubjects, props.canonicalGoalSources),
-    [mapSubjects, hiddenSubjects, props.canonicalGoalSources])
+    () => learnerMapSubjectFilter(mapSubjects, hiddenSubjects, props.canonicalGoalSources, baseFixture.courseIds),
+    [mapSubjects, hiddenSubjects, props.canonicalGoalSources, baseFixture.courseIds])
   const progressFixture = useMemo(() => filterLearnerUnitMapToSubjects(baseFixture, new Set(shownSubjects)), [baseFixture, shownSubjects])
   const language = props.language ?? 'de'
   const canPracticeFlashcards = Boolean(onPracticeFlashcards)

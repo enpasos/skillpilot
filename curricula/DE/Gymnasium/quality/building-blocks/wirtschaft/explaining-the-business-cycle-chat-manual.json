@@ -1,0 +1,897 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "e516c136-18d5-5657-a5f0-7531370ad89a",
+ "label": "explaining-the-business-cycle",
+ "title": "Erklärungen der Konjunktur",
+ "taskId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+ "contentSha256": "sha256:614811ef66b3f9c01e344e88652160acde55e1779a5f8016e3364fb0771c0a2e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:fc48d96ed869052608dea745b168a25d23ca18f08eaccbe6fd2748e5a98208de",
+   "sha256": "sha256:28c45e62e7394514b139950c6d5debb2eb0546b043b2a839e6a1075cb1017949",
+   "bytes": 419414,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f58ea892728bd1dcd3fb84cd252b732f1f4ed8119695be72177a04bb98a2cf5",
+    "rubricRevision": "sha256:11ed694923f2ca9bbe2cf7b022a5e007219e36c0c0aa68b049b585f00857411f",
+    "fingerprint": "sha256:b0611ea7d372a1249badccdca2e18a8b5f589fab5fad86d45f3b73a9b3ae2d74",
+    "passedAt": "2026-12-28T22:20:05.517690Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f58ea892728bd1dcd3fb84cd252b732f1f4ed8119695be72177a04bb98a2cf5",
+    "rubricRevision": "sha256:11ed694923f2ca9bbe2cf7b022a5e007219e36c0c0aa68b049b585f00857411f",
+    "fingerprint": "sha256:b0611ea7d372a1249badccdca2e18a8b5f589fab5fad86d45f3b73a9b3ae2d74",
+    "passedAt": "2026-12-28T22:20:05.517690Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "toTitle": "Den Arbeitsmarkt in zwei Modellen erklären",
+   "to": {
+    "block": "modelling-the-labour-market",
+    "unitId": "62a003a5-f4a3-54c3-9ee7-50573eae1871"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:17:32.995Z",
+   "endedAt": "2026-12-28T22:18:04.874Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:18:05.607Z",
+   "endedAt": "2026-12-28T22:20:24.278Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440": "Güterwirtschaftliche und monetäre Konjunkturerklärungen vergleichen",
+  "a524b5f6-58e5-5305-9129-e1ff74c73146": "Zwei Krisen in den USA",
+  "a8105cbe-09f4-556d-b3c4-19a307e342d9": "Den Arbeitsmarkt in zwei Modellen erklären",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3": "Geldschöpfung in Bankbilanzen darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.5591,
+  "learnerUsd": 0.1042,
+  "totalUsd": 0.6633
+ },
+ "startedAt": "2026-12-28T22:17:32.995Z",
+ "finishedAt": "2026-12-28T22:20:24.278Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Güterwirtschaftliche und monetäre Konjunkturerklärungen vergleichen\n\nVorab: In dieser Einheit sind **5 Lernkarten fällig**.\n\n1. **Erst die Lernkarten** wiederholen\n2. **Direkt ins Thema** einsteigen, mit der Frage, warum ein Maschinenbauer weniger Aufträge bekommen kann, obwohl sein Kunde nicht weniger verkauft\n\nWomit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8105cbe-09f4-556d-b3c4-19a307e342d9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir ins Thema ein, die Karten bleiben für später.\n\n**Der Fall:** Eine Weberei braucht für je 1 000 Decken im Jahr eine Maschine. Zu Beginn hat sie 100 Maschinen. Jedes Jahr verschleißen 10 davon und werden ersetzt. Zusätzliche Maschinen bestellt sie nur, wenn ihr Bestand nicht reicht, und jede bestellte Maschine läuft noch im selben Jahr.\n\n| Jahr | verkaufte Decken |\n|---|---|\n| 1 | 100 000 |\n| 2 | 110 000 |\n| 3 | 110 000 |\n\n**Deine erste Idee:** Wie viele Maschinen bestellt die Weberei in jedem der drei Jahre? Und was bedeutet das im dritten Jahr für den Maschinenbauer und seine Beschäftigten?\n\nDu darfst einfach probieren. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Im Jahr 1 bestellt sie 10 Maschinen (nur Ersatz), im Jahr 2 sind es 20 (10 Ersatz + 10 zusätzliche, weil 110 000 Decken 110 Maschinen brauchen), im Jahr 3 wieder nur 10 (110 Maschinen reichen, nur Ersatz).\n\nFür den Maschinenbauer halbieren sich im dritten Jahr die Aufträge, obwohl die Weberei genauso viel verkauft wie vorher, also braucht er vielleicht Kurzarbeit oder muss Leute entlassen, weil seine Kapazitäten nicht ausgelastet sind.",
+   "coach": [
+    "Genau richtig, alle drei Bestellungen stimmen: **10, 20, 10**. Du hast auch den Kern erkannt: Die Bestellungen sinken, obwohl der Absatz nicht sinkt. Für die 20 Maschinen hätte der Absatz **weiter wachsen** müssen. Investitionen können deshalb viel stärker schwanken als der Verkauf.\n\nEin Schritt fehlt noch bis zum Abschwung der ganzen Wirtschaft: Verdienen die Leute beim Maschinenbauer durch Kurzarbeit weniger, kaufen sie weniger. Dann setzen auch andere Betriebe weniger ab und bestellen selbst weniger Maschinen. Weil diese Erklärung bei Güternachfrage, Produktion und Investitionen ansetzt, heißt sie **güterwirtschaftlich**.\n\n**Jetzt die andere Seite:** Die **monetäre** Erklärung setzt bei Geld und Kredit an. Stell dir vor, die Banken haben im Aufschwung großzügig Kredite vergeben, und nun können einige Betriebe nicht mehr zurückzahlen.\n\nWie kann daraus ein Abschwung werden, auch für Betriebe, die selbst gut gewirtschaftet haben? Beschreib die Kette Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die aktuelle Lernsitzung gilt nur 24 Stunden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Güterwirtschaftliche und monetäre Konjunkturerklärungen vergleichen\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** 5 Lernkarten dieser Einheit sind fällig.\n2. **Direkt zum Lernziel:** Wir starten mit einem Rätsel. Eine Weberei verkauft dauerhaft mehr Decken als früher, und trotzdem bricht beim Maschinenbauer später das Geschäft ein. Wie kann das sein?\n\nAntworte mit „Karten“ oder „Lernziel“. Wenn du schon eine Idee zum Rätsel hast, kannst du sie auch gleich schreiben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8105cbe-09f4-556d-b3c4-19a307e342d9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Lernziel. Meine Vermutung zum Rätsel: Die Weberei hat wegen der höheren Nachfrage einmal neue Webstühle dazugekauft, aber wenn der Absatz dann nur hoch bleibt und nicht weiter wächst, braucht sie bloß noch Ersatz, und die Bestellungen beim Maschinenbauer brechen ein.",
+   "coach": [
+    "Genau, das ist der Kern. Die Bestellungen hängen am **Zuwachs** des Absatzes, nicht nur an seiner Höhe. Ein Beispiel: Die Weberei hat 100 Maschinen und ersetzt jedes Jahr 10. Steigt der Absatz einmal um 10 %, bestellt sie in diesem Jahr 20 Maschinen und danach wieder nur 10. Beim Maschinenbauer halbiert sich also das Geschäft, obwohl die Weberei so viel verkauft wie nie.\n\nVon dort kann sich der Abschwung ausbreiten: Beim Maschinenbauer sinken die Einkommen, seine Beschäftigten kaufen weniger, und andere Betriebe spüren das. Das ist die **güterwirtschaftliche** Erklärung.\n\nOffen bleibt, warum der Absatz überhaupt aufhört zu wachsen. Hier kann die **monetäre** Erklärung ansetzen, also bei Geld und Kredit.\n\n**Dein nächster Schritt:** Nach einigen guten Jahren haben sich viele Haushalte und Betriebe stark verschuldet. Nun fallen die ersten Kredite aus.\n\n1. Wie kann daraus ein Abschwung entstehen? Beschreibe die Kette Schritt für Schritt.\n2. Was erklärt diese Sichtweise, was dein Webstuhl-Argument allein nicht erklärt?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Kette stelle ich mir so vor:\n\n1. Einige Haushalte und Betriebe können ihre Raten nicht mehr zahlen, die Kredite fallen aus.\n2. Die Banken machen Verluste, ihr Eigenkapital schrumpft und sie werden vorsichtiger.\n3. Sie vergeben weniger neue Kredite oder verlangen höhere Zinsen und mehr Sicherheiten.\n4. Gleichzeitig sparen die Verschuldeten, um ihre Schulden abzubauen.\n5. Dadurch sinken Konsum und Investitionen, also auch der Absatz und die Einkommen, und es fallen noch mehr Kredite aus. Das schaukelt sich auf.\n\nIm Vergleich zum Webstuhl-Argument erklärt das, **warum** der Absatz überhaupt aufhören kann zu wachsen oder sogar sinkt. Es zeigt auch, dass selbst Betriebe mit guter Auftragslage Probleme bekommen können, weil sie keinen Kredit mehr erhalten. Beide Erklärungen können sich ergänzen: Der Kreditmangel bremst den Absatz, und der Webstuhl-Effekt verstärkt das dann beim Maschinenbauer.",
+   "coach": [
+    "Das ist eine saubere, vollständige Kette. Besonders gut ist die **Rückkopplung** in Schritt 5: Sinkende Einkommen lassen weitere Kredite ausfallen. Auch dein Vergleich trifft: Die eine Erklärung zeigt, wo die Nachfragebremse herkommen kann, die andere, wie sie sich über die Investitionen verstärkt.\n\nJetzt prüfst du das an einem echten Fall.\n\n**USA von 1980 bis 1983.** Die Verbraucherpreise lagen 1980 im Jahresdurchschnitt mehr als 10 % höher als 1979. Die Zentralbank verteuerte deshalb das Leihen von Geld. Der Zinssatz, zu dem sich Banken untereinander über Nacht Geld liehen, lag 1981 zeitweise über 15 %. Es wurden weniger Häuser gebaut und weniger Autos gekauft. Das reale Bruttoinlandsprodukt (die Produktion ohne den Einfluss von Preisänderungen) war 1982 niedriger als 1981. Ab Sommer 1982 sanken die Zinsen deutlich. Im Jahr 1983 wuchs die Produktion wieder.\n\na) Erkläre den Abschwung als monetäre Wirkungskette. Gib danach an, was die güterwirtschaftliche Erklärung zusätzlich verständlich macht.\n\nb) Jemand sagt: „In diesem Fall passt die monetäre Erklärung. Damit ist die güterwirtschaftliche widerlegt.“ Finde den Denkfehler. Nenne eine Angabe, die du noch bräuchtest, um die güterwirtschaftliche Erklärung an diesem Fall zu prüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Monetäre Wirkungskette**\n\n1. 1980 ist die Inflation mit über 10 % sehr hoch.\n2. Die Zentralbank verteuert deshalb das Geld, und der Zins zwischen den Banken steigt 1981 zeitweise auf über 15 %.\n3. Die Banken geben das an ihre Kunden weiter, Kredite werden also teurer.\n4. Haushalte bauen weniger Häuser und kaufen weniger Autos, weil man das meistens auf Kredit finanziert. Auch für Betriebe lohnen sich viele Investitionen nicht mehr.\n5. Die Nachfrage sinkt, die Betriebe produzieren weniger, Einkommen und Beschäftigung gehen zurück, und das drückt die Nachfrage nochmal. 1982 liegt das reale BIP unter dem von 1981.\n\nUmgekehrt passt auch die Erholung dazu: Ab Sommer 1982 sinken die Zinsen, Kredite werden billiger, und 1983 wächst die Produktion wieder, vermutlich mit etwas Verzögerung.\n\nDie güterwirtschaftliche Erklärung macht zusätzlich verständlich, warum sich der Einbruch verstärken kann: Wenn Bauwirtschaft und Autohersteller weniger absetzen, brauchen sie kaum neue Maschinen, oft nicht einmal den vollen Ersatz. Bei ihren Zulieferern und im Maschinenbau bricht das Geschäft dann stärker ein als der Absatz selbst.\n\n**b) Denkfehler**\n\nDass eine Erklärung passt, schließt die andere nicht aus. Die beiden können zusammenwirken: Der hohe Zins löst den Rückgang aus, und der Webstuhl-Effekt verstärkt ihn.\n\nZum Prüfen bräuchte ich die Entwicklung der Ausrüstungsinvestitionen (Maschinen usw.) im Vergleich zum Absatz, am besten vierteljährlich von 1979 bis 1983. Wenn die Investitionen schon zurückgehen, sobald der Absatz nur langsamer wächst, und viel stärker schwanken als er, spricht das für die güterwirtschaftliche Erklärung. Allein beweist das aber noch nichts, weil auch die hohen Zinsen die Investitionen drücken.",
+   "coach": [
+    "**Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Geldseite:** Du hast die Kette vom hohen Zins über teure Kredite bis zum Produktionsrückgang lückenlos aufgebaut und auch die Erholung einbezogen.\n- **Güterseite:** Du hast den Webstuhl-Effekt richtig auf Bau, Autohersteller und ihre Zulieferer übertragen.\n- **Urteil:** Du hast erkannt, dass beide Erklärungen zusammenwirken können. Und du hast selbst gesehen, dass sinkende Investitionen allein wenig beweisen, weil auch die hohen Zinsen sie drücken.\n\nAls Nächstes sind **5 Lernkarten** dieser Einheit fällig. Danach folgt die Prüfung **„Zwei Krisen in den USA“**.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f30a44d-f95a-56bf-8b39-f9a2a2d8d440",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a524b5f6-58e5-5305-9129-e1ff74c73146"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 5 Lernkarten sind bereit. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nSchreib mir **„fertig“**, wenn du durch bist. Dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Krisen in den USA\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle vier Aufgaben (A–D) selbstständig und gib sie **einmal vollständig** ab. Vorher gebe ich weder Hinweise noch Rückmeldung zu einzelnen Teilen.\n\n---\n\n### Material: Die Krise ab 2007\n\nIn den USA wurden bis 2006 sehr viele Häuser gebaut. Banken finanzierten Hauskäufe auch mit riskanten Krediten, bei denen die Rückzahlung unsicher war. Dann fanden sich für viele neue Häuser keine Käufer mehr. Im Sommer 2007 fielen immer mehr riskante Kredite aus. Banken hatten solche Kredite gebündelt und weltweit weiterverkauft. Deshalb machten auch Banken in Europa Verluste. Ab Herbst 2007 senkte die US-Zentralbank die Leitzinsen. Am 15. September 2008 meldete die US-Bank Lehman Brothers Insolvenz an.\n\n| Größe in den USA | Stand vor dem Rückgang | Rückgang ab | späterer Stand |\n|---|---|---|---|\n| Investitionen | 2 827 (zweites Quartal 2007) | drittes Quartal 2007 (erneut) | 1 947 (drittes Quartal 2009) |\n| Industrieproduktion | 101,2 (Dezember 2007) | Januar 2008 | 83,8 (Juni 2009) |\n| Kreditbestand einschließlich Leasingforderungen | 6 992 (Oktober 2008) | November 2008 | 6 453 (Dezember 2009) |\n\n- Ein Quartal sind drei Monate.\n- **Investitionen:** reale private Bruttoinlandsinvestitionen in Milliarden Dollar. Dazu zählen auch Ersatzkäufe und neue Wohnhäuser. Der Quartalswert ist auf ein ganzes Jahr hochgerechnet. Zum ersten Mal sanken die Investitionen schon im zweiten Quartal 2006 und erholten sich dann kurz.\n- **Industrieproduktion:** real, als Index. Der Durchschnitt des Jahres 2022 ist dabei gleich 100 gesetzt.\n- **Kreditbestand:** ausstehende Kredite und Leasingforderungen der Geschäftsbanken in Milliarden Dollar zu jeweiligen Preisen. Leasingforderungen sind noch ausstehende Zahlungen für die Nutzung etwa von Fahrzeugen oder Maschinen. Im Dezember 2007 lag der gesamte Bestand bei 6 468 Milliarden Dollar.\n- **Geldmenge M2,** vor allem Bargeld und Bankeinlagen: Sie stieg von 7 483 Milliarden Dollar im Dezember 2007 auf 8 511 Milliarden Dollar im Dezember 2009, nicht real.\n\n### Material: Die Krise ab 1929\n\nDie Industrieproduktion der USA sank von Juli 1929 bis Juli 1932 real um rund 54 %. Die Geldmenge schrumpfte von 1929 bis 1933 um rund ein Drittel. Viele Banken brachen zusammen.\n\n### Material: Zwei Modellländer\n\nAlle Zahlen sind erfundene Modelldaten. In beiden Ländern hat gerade ein Abschwung begonnen. Betriebe beantragen Kredite, um neue Maschinen zu kaufen. Alle beantragten Kredite sind gleich hoch und in jedem Land vorher und jetzt ähnlich riskant. Die Auslastung sagt, wie viel Prozent der möglichen Menge die Betriebe wirklich herstellen.\n\n| | Nordland vorher | Nordland jetzt | Südland vorher | Südland jetzt |\n|---|---|---|---|---|\n| Kreditanträge im Monat | 1 000 | 600 | 1 000 | 980 |\n| davon bewilligt | 800 | 480 | 800 | 490 |\n| Auslastung | 90 % | 65 % | 90 % | 88 % |\n\n---\n\n### Aufgaben\n\n**A.** Erkläre den Abschwung in den USA ab 2007 einmal güterwirtschaftlich und einmal monetär. Beginne jede Wirkungskette mit einer Angabe aus dem Material. Zeige in der güterwirtschaftlichen Kette, wie schwächere Güternachfrage die Investitionen bremst. Zeige in der monetären Kette, wie Geld und Kredit zu einem Rückgang von Nachfrage, Investitionen oder Produktion führen können. Begründe jeden Schritt. Berechne außerdem, um wie viel Prozent die Investitionen vom zweiten Quartal 2007 bis zum dritten Quartal 2009 sanken.\n\n**B.** In einem Blog steht: „Die Investitionen sanken ab dem dritten Quartal 2007 erneut, der Kreditbestand erst ab November 2008. Was zuerst sinkt, ist die Ursache. Damit ist bewiesen: Der Abschwung kam allein von der Güterseite.“ Beurteile diesen Schluss. Erkläre dazu, was die Reihenfolge der beiden Rückgänge zeigt und was sie nicht beweist. Nenne eine Angabe aus dem Material, die gegen das Wort „allein“ spricht, und begründe das. Berechne außerdem, um wie viel Prozent der Kreditbestand von Dezember 2007 bis Oktober 2008 noch wuchs.\n\n**C.** In Nordland und in Südland vergeben die Banken jetzt viel weniger Kredite als vorher. Berechne für beide Länder, welcher Anteil der Anträge vorher und jetzt bewilligt wird. Schließe dann von den Daten zurück: Welche der beiden Erklärungen stützen sie für Nordland stärker, welche für Südland? Begründe beides mit der Tabelle. Wo dürften niedrigere Zinsen bei gleich gutem Kreditzugang weniger zusätzliche Maschinenkäufe auslösen? Begründe mit der Auslastung.\n\n**D.** In einer Zeitung steht: „Ab 1929 schrumpfte die Geldmenge, und die Industrieproduktion brach um rund 54 % ein. Ab 2007 wuchs die Geldmenge, und die Industrieproduktion sank nur um rund 17 %. Also bestimmt allein die Geldmenge, wie tief ein Abschwung wird.“ Beurteile diesen Schluss. Nenne für jede der beiden Erklärungen einen Vorgang, den sie an der Krise ab 2007 verständlich macht, und eine Frage, die sie offenlässt. Stütze dich dabei auf das Material. Entscheide dann, ob eine Erklärung für die Krise ab 2007 mehr Gewicht verdient oder beide gleich zu gewichten sind. Wäge dazu je einen Grund für die beiden Erklärungen gegeneinander ab und nenne einen Einwand gegen deine Entscheidung.\n\n---\n\nDu kannst direkt hier tippen oder ein gut lesbares Foto schicken. Wenn du feststeckst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a524b5f6-58e5-5305-9129-e1ff74c73146"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8105cbe-09f4-556d-b3c4-19a307e342d9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Wirkungsketten**\n\n*Güterwirtschaftlich*\n1. Material: Bis 2006 wurden sehr viele Häuser gebaut, dann fanden viele keine Käufer mehr.\n2. Wer auf unverkauften Häusern sitzt, baut weniger neue, denn zusätzliche Häuser würde er auch nicht loswerden. Der Wohnungsbau zählt zu den Investitionen, also sinken diese.\n3. Die Baufirmen und ihre Zulieferer setzen weniger ab. Ihre Maschinen sind nicht ausgelastet, deshalb kaufen sie keine zusätzlichen und verschieben sogar Ersatzkäufe. Die Investitionen sinken weiter.\n4. Dort und im Maschinenbau sinken Produktion und Einkommen. Die Beschäftigten konsumieren weniger, was die Nachfrage nochmals drückt.\n\n*Monetär*\n1. Material: Im Sommer 2007 fielen immer mehr riskante Kredite aus.\n2. Die Banken machen Verluste, wegen der weiterverkauften Kreditbündel auch in Europa. Ihr Eigenkapital schrumpft.\n3. Sie wissen auch nicht sicher, wer noch wie viele faule Kredite hat. Spätestens mit der Lehman-Insolvenz werden sie sehr vorsichtig und vergeben weniger Kredite.\n4. Haushalte und Betriebe können Häuser, Autos und Maschinen schlechter finanzieren. Nachfrage und Investitionen sinken.\n5. Die Betriebe produzieren weniger, Einkommen sinken, und noch mehr Kredite fallen aus.\n\n*Rechnung:* 2 827 − 1 947 = 880, und 880 / 2 827 ≈ 0,311. Die Investitionen sanken um **rund 31,1 %**.\n\n**B. Der Blog**\n\nDie Reihenfolge zeigt nur, dass die Investitionen schon zurückgingen, bevor der gesamte Kreditbestand schrumpfte. Ein Schrumpfen des Bestands kann also nicht der erste Auslöser gewesen sein.\n\nSie beweist aber nicht, dass Geld und Kredit keine Rolle spielten:\n- \"Zuerst\" heißt nicht automatisch \"Ursache\".\n- Der Bestand zählt alle alten Kredite mit. Neue Kredite können schon schwerer zu bekommen sein, während der Bestand noch wächst.\n- Er kann auch sinken, weil wegen des Abschwungs weniger Kredite nachgefragt werden. Dann wäre der Rückgang eher eine Folge.\n\nGegen \"allein\" spricht, dass schon im Sommer 2007 immer mehr riskante Kredite ausfielen und Banken Verluste machten. Das ist ein Problem auf der Kreditseite, das ungefähr gleichzeitig mit dem erneuten Investitionsrückgang und vor dem Rückgang der Industrieproduktion (Januar 2008) auftrat.\n\n*Rechnung:* 6 992 − 6 468 = 524, und 524 / 6 468 ≈ 0,081. Der Kreditbestand wuchs noch um **rund 8,1 %**.\n\n**C. Nordland und Südland**\n\n| | vorher | jetzt |\n|---|---|---|\n| Nordland | 800/1 000 = 80 % | 480/600 = 80 % |\n| Südland | 800/1 000 = 80 % | 490/980 = 50 % |\n\n**Nordland** stützt stärker die güterwirtschaftliche Erklärung. Die Banken bewilligen denselben Anteil wie vorher. Es gibt weniger Kredite, weil weniger beantragt werden (−400). Dazu passt, dass die Auslastung von 90 % auf 65 % gefallen ist: Die Betriebe brauchen keine neuen Maschinen.\n\n**Südland** stützt stärker die monetäre Erklärung. Es wird fast so viel beantragt wie vorher (980), aber nur noch die Hälfte bewilligt, obwohl die Risiken ähnlich sind. Die Auslastung ist mit 88 % noch hoch, die Betriebe wollen also investieren, kommen aber schlechter an Geld.\n\nNiedrigere Zinsen dürften in **Nordland** weniger zusätzliche Maschinenkäufe auslösen. Bei 65 % Auslastung stehen 35 % der möglichen Menge ungenutzt, und ein billiger Kredit bringt keine Kunden für das, was eine weitere Maschine herstellen würde.\n\n**D. Der Zeitungsschluss**\n\nDer Schluss ist zu stark:\n- Es werden nur zwei Fälle verglichen, die sich auch in anderem unterscheiden können. Beispielsweise senkte die Zentralbank ab Herbst 2007 die Zinsen, und vor 2007 gab es den Bauboom.\n- Die Geldmenge kann auch schrumpfen, *weil* die Wirtschaft einbricht und Banken zusammenbrechen. Die Richtung der Wirkung ist damit offen.\n- Ab 2007 wuchs M2 (um rund 14 %, nicht real), und trotzdem sank die Industrieproduktion um rund 17 %. Die Geldmenge allein erklärt das nicht.\n- Die Zeiträume sind verschieden abgegrenzt (Geldmenge 1929–1933, Produktion 1929–1932).\n\nMan kann höchstens sagen, dass es dazu passt, dass eine schrumpfende Geldmenge einen Abschwung vertiefen kann.\n\n| Erklärung | macht verständlich | lässt offen |\n|---|---|---|\n| güterwirtschaftlich | Nach dem Bauboom fehlen Käufer, deshalb brechen Bau und Investitionen ein. | Warum traf es auch Banken in Europa, und warum wurde die Krise so groß? |\n| monetär | Kreditausfälle führen zu Bankverlusten, die sich weltweit ausbreiten, und zu weniger Kredit. | Warum wurden so viele Häuser gebaut, für die es keine Käufer gab? |\n\n**Entscheidung:** Ich gebe der monetären Erklärung für die Krise ab 2007 mehr Gewicht.\n\n- *Grund für die güterwirtschaftliche:* Die Investitionen sanken erstmals schon 2006 und dann ab Mitte 2007, lange bevor der Kreditbestand schrumpfte. Das Überangebot an Häusern war ein wichtiger Startpunkt.\n- *Grund für die monetäre:* Die riskanten Kredite hatten den Bauboom mitfinanziert, und über die Ausfälle und gebündelten Kredite wurde aus einem Problem am Häusermarkt eine weltweite Bankenkrise mit Lehman.\n\nDer zweite Grund wiegt für mich schwerer, weil ein Überangebot an Häusern allein vor allem den Bau und seine Zulieferer treffen würde. Die Breite der Krise erklärt sich eher über die Banken.\n\n**Einwand:** Der Kreditbestand wuchs bis Oktober 2008 noch um 8,1 %, obwohl die Industrieproduktion schon seit Januar 2008 sank. Zu Beginn kann also die fehlende Güternachfrage wichtiger gewesen sein. Um das zu entscheiden, bräuchte man Daten zu Kreditanträgen und Bewilligungen wie in den Modellländern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Wirkungsketten | 3/3 | Beide Ketten beginnen am Material und sind begründet. Der Schritt von der schwachen Nachfrage zu den Investitionen ist klar, und 31,1 % stimmt. |\n| **B** Blog | 3/3 | Du trennst, was die Reihenfolge ausschließt und was sie nicht beweist. Dass der Bestand trotz weniger neuer Kredite wachsen kann, ist der entscheidende Punkt, und 8,1 % stimmt. |\n| **C** Modellländer | 3/3 | Du hast Bewilligungsquote und Auslastung zusammen gelesen, statt nur auf die Zahl der Kredite zu schauen. |\n| **D** Zeitung | 3/3 | Du hast den Schluss begründet zurückgewiesen, beide Erklärungen abgewogen und einen Einwand genannt, der wirklich gegen dein Urteil spricht. |\n\n**Zwei Punkte zum Schärfen,** ohne Abzug:\n\n- **B:** Dein Argument gegen „allein“ stützte sich dort vor allem auf den Zeitpunkt, obwohl du selbst geschrieben hattest, dass „zuerst“ nicht „Ursache“ heißt. Stärker ist der ausgesprochene Weg, den du in A schon angelegt hast: Ausfälle im Sommer 2007 → Verluste → vorsichtigere Vergabe → weniger Hauskäufe, noch bevor der Bestand sinkt.\n- **D:** Auch für 2007 passen die Zeiträume nicht ganz zusammen. Die Geldmenge reicht bis Dezember 2009, die Industrieproduktion nur bis Juni 2009.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt bei den Rechnungen und Zuordnungen zum selben Ergebnis. Beim Urteil in D gibt sie als mögliches Beispiel ebenfalls der monetären Erklärung mehr Gewicht. Eine gut begründete andere Gewichtung wäre genauso richtig.\n\nAls Nächstes käme **„Den Arbeitsmarkt in zwei Modellen erklären“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a524b5f6-58e5-5305-9129-e1ff74c73146",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a8105cbe-09f4-556d-b3c4-19a307e342d9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 19.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Arbeitsmarkt in zwei Modellen erklären\n\nDie Leitfrage: **Kostet ein Mindestlohn Arbeitsplätze?**\n\nIn einem Modellland arbeiten 1 Million Menschen in einfachen Berufen für 12 Euro je Stunde. Die Regierung plant einen Mindestlohn von 14 Euro. Alle Zahlen sind erfunden.\n\nZwei Modelle geben darauf verschiedene Antworten:\n\n- **Neoklassisch:** Der Lohn ist der Preis auf einem Markt. Betriebe fragen Arbeit nach, und Menschen bieten sie an.\n- **Nachfrageorientiert:** Betriebe stellen so viele Menschen ein, wie sie für die Güter brauchen, die sie verkaufen können.\n\n**Was vermutest du:** Was passiert in jedem der beiden Modelle mit der Beschäftigung, wenn der Mindestlohn kommt, und warum?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, schreib einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b5d1d53-71c3-5fbf-b1cf-977c868b60e3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8105cbe-09f4-556d-b3c4-19a307e342d9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

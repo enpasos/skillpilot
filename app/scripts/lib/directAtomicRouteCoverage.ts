@@ -7,6 +7,8 @@ export interface DirectAtomicRouteProfile {
   motivationAnchorGoalIds: string[]
   terminalAutonomyClusterIds: string[]
   terminalAutonomyGoalIds?: string[]
+  /** Goals and closing tasks of whole blocks that the course takes from another subject. */
+  sharedGoalIds?: ReadonlySet<string>
   goalSelector: (goal: LearningGoal) => boolean
   /** Goals of this stage of the course that their own tags file elsewhere. */
   routeSupport?: (goal: LearningGoal) => boolean
@@ -16,7 +18,7 @@ export interface DirectAtomicRouteProfile {
 
 /** CQR-102 reachability only. This does not claim GVR-012 semantic route order. */
 export function evaluateDirectAtomicRouteCoverage(landscape: SkillLandscape, profile: DirectAtomicRouteProfile, canonicalCatalog?: readonly SkillLandscape[]) {
-  const ownGoalIds = new Set(landscape.goals.map(goal => goal.id))
+  const ownGoalIds = new Set([...landscape.goals.map(goal => goal.id), ...(profile.sharedGoalIds ?? [])])
   if (canonicalCatalog) landscape = buildRouteCatalogContext(landscape, canonicalCatalog).landscape
   const goals = new Map(landscape.goals.map(goal => [goal.id, goal]))
   const atomic = (goal: LearningGoal) => !goal.contains?.length

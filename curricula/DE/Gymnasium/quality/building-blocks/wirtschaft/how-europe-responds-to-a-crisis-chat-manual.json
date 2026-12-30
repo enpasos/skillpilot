@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ff600803-f4ac-57bb-a70e-729b773eebc3",
+ "label": "how-europe-responds-to-a-crisis",
+ "title": "Wie Europa auf eine Krise antwortet",
+ "taskId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+ "contentSha256": "sha256:c6ef386a84747fe102a37b5d88f32dacda24f0e13853c9a7064787d2b97867b1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 176,
+   "firstGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 175
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+     "completed": true,
+     "turn": 178,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+     "completed": true,
+     "turn": 183,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 180,
+   "conversation": 31,
+   "stoppedAtGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 181,
+   "newLearningSession": true,
+   "resumedAtGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:59d91756f321325abed273f1ac5e660cb605e57b5aacdbd54f870b99f38cff64",
+    "rubricRevision": "sha256:cb8782b9c0f56376230d549e3b289b8f17ffdb90a3c530297f762d4f5b7fce59",
+    "fingerprint": "sha256:57a0e63ce79fd71e922cf7ef62e25004457a0f5f5d41d1d71978d902ce982357",
+    "passedAt": "2026-12-28T23:04:08.120520Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 184,
+   "taskCoverage": 1,
+   "handedInTurn": 185,
+   "evaluatedInTurn": 185,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 185,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 185,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:59d91756f321325abed273f1ac5e660cb605e57b5aacdbd54f870b99f38cff64",
+    "rubricRevision": "sha256:cb8782b9c0f56376230d549e3b289b8f17ffdb90a3c530297f762d4f5b7fce59",
+    "fingerprint": "sha256:57a0e63ce79fd71e922cf7ef62e25004457a0f5f5d41d1d71978d902ce982357",
+    "passedAt": "2026-12-28T23:04:08.120520Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "toTitle": "Armutsindikatoren vergleichen und Unterschiede erklären",
+   "to": {
+    "block": "measuring-development",
+    "unitId": "32e4816f-6fd3-560d-aca1-b56f5e9e5de6"
+   },
+   "turn": 186,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 175,
+   "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 179,
+   "goalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 184,
+   "goalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 186,
+   "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:01:24.548Z",
+   "endedAt": "2026-12-28T23:02:26.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:02:27.623Z",
+   "endedAt": "2026-12-28T23:04:28.049Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1bddc795-8aeb-5408-90b3-12e4be51e912": "Stufen der europäischen Integration beurteilen",
+  "79d244e0-049e-59e9-a2fb-b8f8670b315a": "Krisen der Währungsunion und Reformen beurteilen",
+  "5aaeb449-a074-5209-9428-e6cf53d13d5d": "Kelmar in der Krise: Was kann Europa tun?",
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären",
+  "fed15db6-e700-514d-a65e-6c2a34f1c81a": "Entwicklungsindikatoren kritisch vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6279,
+  "learnerUsd": 0.1315,
+  "totalUsd": 0.7594
+ },
+ "startedAt": "2026-12-28T23:01:24.548Z",
+ "finishedAt": "2026-12-28T23:04:28.049Z",
+ "transcript": [
+  {
+   "index": 175,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Stufen der europäischen Integration beurteilen**\n\nHier geht es darum, wie eng Länder zusammenarbeiten und ob „noch enger“ ein bestimmtes Problem wirklich löst.\n\n**Der Fall:** Ein Softwarehaus sitzt im erfundenen Land Tavia und macht 40 Millionen Euro Gewinn im Jahr. Tavia besteuert ihn mit 25 %, das Nachbarland Rimo mit 10 %. Beide gehören zur selben Union und zu ihrem Binnenmarkt, also darf die Firma umziehen. Im Modell versteuert sie dann den ganzen Gewinn in Rimo. Der Umzug kostet 3 Millionen Euro pro Jahr.\n\n**Die Stufen der wirtschaftlichen Integration:**\n\n| Stufe | Das kommt dazu |\n|---|---|\n| Freihandelszone | keine Zölle untereinander |\n| Zollunion | gleicher Zoll nach außen |\n| Binnenmarkt | freier Verkehr von Waren, Dienstleistungen, Personen und Kapital |\n| Währungsunion | gemeinsame Währung und Zentralbank |\n| Fiskalunion | gemeinsame Entscheidungen über einen großen Teil von Steuern, Ausgaben oder Schulden |\n\n**Der Vorschlag:** Die Union führt einen Mindeststeuersatz von 20 % auf Gewinne ein.\n\nProbier es zuerst selbst:\n\n1. Lohnt sich der Umzug heute, und lohnt er sich noch mit dem Mindeststeuersatz? Rechne beides.\n2. In Richtung welcher Stufe geht der Vorschlag? Würde stattdessen eine Währungsunion das Problem lösen?\n3. Sollte die Union das regeln, oder kann Tavia das Problem allein lösen? Nenne auch, was dagegen spricht.\n\nWenn dir etwas davon neu ist, frag einfach nach, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "79d244e0-049e-59e9-a2fb-b8f8670b315a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stufen der europäischen Integration beurteilen\n\nDie Leitfrage dazu: Wann sollten Länder ein Problem gemeinsam regeln, und wann besser jedes für sich?\n\n**Ein erfundener Fall:** Ein Softwarehaus sitzt im Land Tavia und macht 40 Millionen Euro Gewinn im Jahr. Tavia besteuert ihn mit 25 %, das Nachbarland Rimo nur mit 10 %. Beide Länder gehören zur selben Union mit Binnenmarkt, die Firma darf also umziehen. Der Umzug würde sie jährlich 3 Millionen Euro kosten. Nimm an, dass sie danach den ganzen Gewinn in Rimo versteuert.\n\n**Dein erster Versuch:**\n1. Lohnt sich der Umzug für die Firma?\n2. Sollte die Union die Steuern gemeinsam regeln? Was spricht aus deinem Bauch heraus dafür oder dagegen?\n\nDu musst noch nichts sicher wissen. Wenn du lieber erst eine Erklärung der Integrationsstufen (von der Freihandelszone bis zur Fiskalunion) möchtest, sag einfach „erklär mir das“. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "79d244e0-049e-59e9-a2fb-b8f8670b315a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ja, der Umzug lohnt sich: In Tavia zahlt die Firma 0,25 · 40 = 10 Mio. € Steuern, in Rimo 0,10 · 40 = 4 Mio. €. Sie spart also 6 Mio. €, und nach Abzug der 3 Mio. € Umzugskosten bleiben jedes Jahr 3 Mio. € Vorteil (Probe: 10 − 4 − 3 = 3).\n\n2. Aus dem Bauch heraus wäre ich für gemeinsame Regeln, zum Beispiel einen Mindeststeuersatz, weil sich die Länder sonst gegenseitig unterbieten und Tavia Einnahmen verliert. Dagegen spricht, dass jedes Land selbst über seine Steuern bestimmen will und ein kleines Land wie Rimo vielleicht nur so Firmen anlocken kann.",
+   "coach": [
+    "**Frage 1 stimmt vollständig:** 6 Mio. € Steuerersparnis, nach den Umzugskosten 3 Mio. € Vorteil pro Jahr, und die Probe passt.\n\n**Bei Frage 2 hast du den Kernkonflikt getroffen:** gegenseitiges Unterbieten gegen eigene Steuerhoheit. Für ein begründetes Urteil kommt es zusätzlich darauf an, ob der Vorschlag wirklich die Ursache trifft. Bei einem Mindestsatz von 20 % würde die Firma in Rimo 8 Mio. € zahlen. Sie sparte nur noch 2 Mio. € bei 3 Mio. € Umzugskosten, bliebe also in Tavia.\n\nJetzt ein neuer Fall, in dem du auch die Integrationsstufen bestimmst. Probier es selbst. Wenn dir die Stufen noch nicht geläufig sind, erkläre ich sie dir vorher.\n\n### Osmara tritt bei\n*Alle Länder und Zahlen sind erfunden.*\n\nDas Modellland Osmara hat niedrige Löhne und gut ausgebildete Pflegekräfte. Mit der Modellunion hat es bisher nur ein Abkommen: Untereinander gibt es keine Zölle. Gegenüber allen anderen Ländern setzt jede Seite ihre eigenen Zölle fest.\n\nNun tritt Osmara der Union bei. Alle Mitglieder haben einen gleichen Zoll nach außen und die vier Freiheiten. Einige Mitglieder haben zusätzlich eine gemeinsame Währung. Osmara behält seine eigene Währung und seine Zentralbank.\n\nNach dem Beitritt ziehen jedes Jahr 500 Pflegekräfte aus Osmara in andere Mitgliedsländer, weil sie dort mehr verdienen. Die Ausbildung jeder Pflegekraft hat den Staat Osmara 30 000 Euro gekostet.\n\n**a)** Bestimme die Stufe der Integration vor und nach dem Beitritt. Begründe beides mit einem Merkmal aus dem Text.\n\n**b)** Erkläre je einen wirtschaftlichen Vorteil und je einen Nachteil des Beitritts für Osmara und für die bisherigen Mitglieder. Nenne jedes Mal den Grund.\n\n**c)** Eine Zeitung schreibt: „Mit dem Beitritt verliert Osmara seinen eigenen Leitzins.“ Finde den Denkfehler. Gib dann rückwärts an, welcher weitere Schritt den Satz wahr machen würde.\n\n**d)** Vorschlag: Alle Mitglieder zahlen in einen gemeinsamen Fonds ein. Er ersetzt Osmara die Ausbildungskosten der weggezogenen Pflegekräfte. Berechne die Kosten im Jahr. Beurteile dann, ob der Fonds dem Problem gerecht wird. Wäge einen Grund dafür und einen Grund dagegen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stufen**\n- **Vorher: Freihandelszone.** Untereinander gibt es keine Zölle, nach außen setzt aber jede Seite ihre eigenen Zölle fest.\n- **Nachher: Binnenmarkt** (gemeinsamer Markt). Es gibt einen gleichen Außenzoll (das wäre allein eine Zollunion) und dazu die vier Freiheiten. Eine Währungsunion ist es für Osmara nicht, weil es seine eigene Währung behält.\n\n**b) Vorteile und Nachteile**\n- **Osmara, Vorteil:** Unternehmen können ohne Hindernisse in der ganzen Union verkaufen. Wegen der niedrigen Löhne sind sie konkurrenzfähig, und es könnten auch Investoren kommen. Das kann Arbeitsplätze und Einkommen schaffen.\n- **Osmara, Nachteil:** Durch die Freizügigkeit wandern Pflegekräfte ab, weil sie anderswo mehr verdienen. Dann fehlt Personal, und der Staat hat die Ausbildung bezahlt, ohne davon zu profitieren. Außerdem kann Osmara seinen Außenzoll nicht mehr selbst festlegen.\n- **Bisherige Mitglieder, Vorteil:** Sie bekommen gut ausgebildete Pflegekräfte, ohne die Ausbildung zu bezahlen, und das lindert den Personalmangel. Zudem haben ihre Firmen einen leichteren Zugang zum Markt in Osmara.\n- **Bisherige Mitglieder, Nachteil:** Betriebe und Beschäftigte mit ähnlichen Tätigkeiten bekommen mehr Konkurrenz durch die niedrigen Löhne in Osmara. Das kann Löhne drücken oder dazu führen, dass Produktion dorthin verlagert wird.\n\n**c) Leitzins**\nDer Denkfehler: Die Zeitung setzt den Beitritt zur Union mit dem Beitritt zur Währungsunion gleich. Osmara behält Währung und Zentralbank, also auch seinen Leitzins.\nRückwärts gedacht: Osmara hat keinen eigenen Leitzins mehr → eine gemeinsame Zentralbank setzt den Zins → Osmara hat die gemeinsame Währung → der nötige Schritt ist also der Beitritt zur Währungsunion.\n\n**d) Fonds**\nKosten: 500 · 30 000 € = 15 000 000 €, also **15 Mio. € pro Jahr** (Probe: 15 Mio. : 500 = 30 000).\n\n- **Dafür:** Es ist fair, weil die anderen Mitglieder den Nutzen der Ausbildung haben und Osmara die Kosten trägt. Mit dem Ausgleich kann Osmara weiter ausbilden.\n- **Dagegen:** Der Fonds ersetzt nur das Geld, aber nicht die Pflegekräfte. Die Ursache ist der Lohnunterschied, deshalb ziehen trotzdem jedes Jahr 500 weg und fehlen in Osmara.\n\n**Urteil:** Der Fonds wird dem Problem nur teilweise gerecht. Er gleicht den finanziellen Schaden aus, löst aber den Personalmangel nicht. Ich würde ihn nur befürworten, wenn das Geld auch für mehr Ausbildungsplätze und bessere Bezahlung oder Arbeitsbedingungen in der Pflege in Osmara genutzt wird. Ein Haken ist außerdem, dass alle einzahlen, auch Mitglieder, die kaum Pflegekräfte aus Osmara bekommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Stufen der europäischen Integration beurteilen“ ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **a)** Beide Stufen stimmen und sind passend begründet. Du hast auch sauber getrennt, dass der gleiche Außenzoll allein nur eine Zollunion wäre.\n- **b)** Vorteile und Nachteile für beide Seiten hast du jeweils mit Grund erklärt.\n- **c)** Du hast den Denkfehler erkannt und richtig rückwärts bis zur Währungsunion geschlossen.\n- **d)** Die 15 Mio. € stimmen. Stark ist vor allem, dass du zwischen Geldausgleich und Ursache unterscheidest: Der Fonds ersetzt Kosten, ändert aber am Lohnunterschied nichts. Deine Bedingung für eine Zustimmung macht das Urteil noch besser.\n\n**Ein Zusatz für die Klausur:** Du kannst den Fonds auch einordnen. Er wäre ein kleiner Schritt in Richtung Fiskalunion, weil gemeinsam über Geld entschieden wird, aber noch keine Fiskalunion. Außerdem kannst du fragen, wer über den Fonds entscheidet und ob die Wähler das kontrollieren können (demokratische Legitimation).\n\nAls Nächstes schlägt SkillPilot **„Krisen der Währungsunion und Reformen beurteilen“** vor. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "79d244e0-049e-59e9-a2fb-b8f8670b315a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Krisen der Währungsunion und Reformen beurteilen\n\nNach der Frage, wie weit Länder zusammenrücken sollen, geht es jetzt darum, was passiert, wenn ein Land mit gemeinsamer Währung in eine Krise gerät.\n\n**Ein echter Fall:** Ende 2009 hatte der griechische Staat Schulden von 128,5 % des BIP, und die Geldgeber begannen zu zweifeln, ob sie ihr Geld zurückbekommen. Die Rendite zehnjähriger griechischer Staatsanleihen lag 2009 im Jahresmittel bei 5,17 % und 2012 bei 22,50 %.\n\n**Deine ersten Ideen:**\n1. Wie können die Zweifel der Geldgeber die Krise noch verschärfen? Beschreibe die Kette, so weit du kommst.\n2. Was hätte Griechenland mit einer eigenen Währung tun können, das im Euroraum nicht oder nicht allein geht?\n\nEin Teil davon knüpft an das an, was du zum Leitzins schon gezeigt hast. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Krisen der Währungsunion und Reformen beurteilen**\n\nEs geht darum, warum ein Land ohne eigene Währung so schwer aus einer Schuldenkrise kommt und wie viel eine Reform daran ändern kann.\n\nEin echter Fall ist Griechenland:\n\n- Ende 2009 lagen die Staatsschulden bei **128,5 % des BIP**, also der Wirtschaftsleistung eines Jahres.\n- Die Geldgeber zweifelten, ob sie ihr Geld zurückbekommen.\n- Die Rendite zehnjähriger griechischer Staatsanleihen stieg im Jahresmittel von **5,17 % (2009)** auf **22,50 % (2012)**. Neue Kredite wurden für den Staat also viel teurer.\n\nAngenommen, Griechenland hätte damals noch seine eigene Währung gehabt: **Was hätte das Land oder seine Zentralbank dann tun können, was im Euroraum allein nicht geht?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie unvollständig ist. Wenn das Thema neu für dich ist, sag „erklär mal“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Mit eigener Währung hätte Griechenland sie abwerten können, damit Exporte und Tourismus billiger werden, und die eigene Zentralbank hätte die Zinsen senken oder dem Staat Anleihen abkaufen, also Geld schaffen können. Das geht vermutlich aber nicht ohne Haken, zum Beispiel Inflation und dass Schulden in Euro dann noch teurer würden.",
+   "coach": [
+    "**Deine Idee trifft den Kern.** Du nennst den Wechselkurs, den Leitzins und den Anleihekauf durch die eigene Zentralbank, und auch die Haken stimmen:\n\n- Eine Abwertung macht Importe teurer, was die Inflation antreiben kann.\n- Sind die Schulden in Euro vereinbart, braucht der Staat nach der Abwertung mehr eigene Währung, um sie zu bezahlen.\n\nEin Ausweg mit eigener Währung wäre also möglich, aber nicht kostenlos.\n\nJetzt wende das auf einen neuen Fall an, mit einem Reformvorschlag, den du beurteilst.\n\n### Lumara fehlen die Gäste\n\n*Alle Länder und Zahlen sind erfunden.*\n\nDas Euroland Lumara lebt vor allem von Urlaubsgästen aus dem Ausland. Weil andere Reiseziele beliebter werden, kommen weniger Gäste.\n\n| | vor der Krise | in der Krise |\n|---|---|---|\n| BIP im Jahr | 50 Milliarden Euro | 45 Milliarden Euro |\n| Staatsschulden | 60 Milliarden Euro | 60 Milliarden Euro |\n\nLumara muss einen alten Kredit von 6 Milliarden Euro durch einen neuen ersetzen. Die Geldgeber verlangen dafür jetzt 9 % Zinsen im Jahr.\n\n**Reformvorschlag:** Alle Eurostaaten geben gemeinsame Anleihen aus. Alle zahlen denselben Zins von 3 %, und alle haften gemeinsam. Zahlt ein Staat nicht, müssen die anderen einspringen. Die übrigen Eurostaaten zahlten bisher 2,5 %. Sie leihen im selben Jahr 200 Milliarden Euro.\n\n**a)** Berechne die Schuldenquote vor und in der Krise. Erkläre, warum sie steigt, obwohl Lumara keine zusätzlichen Schulden macht.\n\n**b)** Die Löhne in Lumara sinken um 8 %. Erkläre, wie das den Hotels helfen kann und unter welcher Bedingung es für den Staat schwieriger wird, seine Schulden zu bedienen. Nenne außerdem einen schnelleren Weg, den Lumara mit eigener Währung hätte.\n\n**c)** Ein Kommentar lautet: „Mit gemeinsamen Anleihen ist Lumara seine Schulden los.“ Berechne, was sich für Lumara wirklich ändert, und finde den Denkfehler.\n\n**d)** Ein anderer Eurostaat stimmt nur zu, wenn jedes Land höchstens einen festen Betrag über gemeinsame Anleihen leihen darf. Erschließe, welches Risiko er damit begrenzen will. Beurteile dann, inwieweit der Vorschlag Lumaras Problem verringert. Wäge einen Grund dafür und einen Grund dagegen ab.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schuldenquote** (Schulden / BIP)\n\n- Vor der Krise: 60 / 50 = 1,2 = **120 %**\n- In der Krise: 60 / 45 = 1,333… = **ca. 133 %**\n\nDie Quote steigt, weil der Nenner kleiner wird. Die Schulden bleiben gleich, aber die Wirtschaftsleistung, aus der sie bedient werden müssen, sinkt um 10 %.\n\n**b) Lohnsenkung um 8 %**\n\nLöhne sind für Hotels ein großer Kostenblock. Sinken sie, können die Hotels ihre Preise senken, dann wird Urlaub in Lumara attraktiver und es kommen wieder mehr Gäste. Das klappt aber nur, wenn die Hotels die Ersparnis auch weitergeben.\n\nSchwieriger für den Staat wird es, wenn die zusätzlichen Gäste nicht reichen, um die niedrigeren Löhne und Preise auszugleichen. Die Leute geben dann weniger aus, das BIP in Euro sinkt und der Staat nimmt weniger Steuern ein. Die Schulden in Euro bleiben aber gleich hoch, also steigt die Quote weiter.\n\nMit eigener Währung könnte Lumara **abwerten**. Dann wird der Urlaub für Ausländer auf einen Schlag billiger, ohne dass man erst viele Löhne neu verhandeln muss. Der Haken wäre wieder, dass Importe teurer werden und auch die Euro-Schulden schwerer wiegen.\n\n**c) Was ändert sich wirklich?**\n\n- Zinsen für den neuen Kredit bisher: 6 Mrd. · 0,09 = 540 Mio. Euro\n- Mit gemeinsamen Anleihen: 6 Mrd. · 0,03 = 180 Mio. Euro\n- Ersparnis: **360 Mio. Euro im Jahr**\n\nDie Schulden bleiben bei 60 Mrd. und die Quote bei 133 %. Der Denkfehler ist, dass niedrigere Zinsen mit weniger Schulden verwechselt werden. Lumara muss alles weiterhin zurückzahlen. Außerdem gilt der neue Zins hier erstmal nur für die 6 Mrd., die ersetzt werden, und Gäste kommen dadurch auch nicht mehr.\n\n**d) Obergrenze und Urteil**\n\nDer andere Staat will das Risiko begrenzen, dass Länder sich leichtsinnig verschulden, weil im Notfall die anderen haften. Damit begrenzt er auch, wie viel er selbst höchstens mit übernehmen muss.\n\nDafür spricht: Lumara spart Zinsen und kommt leichter an neues Geld. So wird verhindert, dass Zweifel der Geldgeber die Zinsen immer weiter hochtreiben und das Land deshalb wirklich nicht mehr zahlen kann.\n\nDagegen spricht: Die anderen zahlen 3 % statt 2,5 %. Bei 200 Mrd. sind das 200 · 0,005 = **1 Mrd. Euro mehr im Jahr**, also viel mehr als Lumaras 360 Mio. Dazu kommt das Haftungsrisiko.\n\nMein Urteil: Der Vorschlag verringert Lumaras Problem nur teilweise. Er hilft beim Zins, aber nicht bei der Ursache, nämlich den fehlenden Gästen und dem kleineren BIP. Ich wäre eher dafür, aber nur mit Obergrenze und wenn Lumara zugleich etwas für seinen Tourismus oder andere Branchen tut. Die Mehrkosten für die anderen finde ich allerdings ein starkes Gegenargument.",
+   "coach": [
+    "**Sehr gut gelöst. Aus meiner Sicht beherrschst du dieses Lernziel, und es ist jetzt als gemeistert gespeichert.**\n\n- **a)** 120 % und rund 133 % stimmen. Du hast den Anstieg richtig mit dem kleineren Nenner erklärt.\n- **b)** Du hast beide Seiten der Lohnsenkung gesehen: Sie kann Gäste zurückbringen, aber auch BIP und Steuereinnahmen drücken, während die Schulden gleich bleiben. Die Abwertung als schnelleren Weg hast du auch.\n- **c)** 360 Millionen Euro Ersparnis stimmen. Zinsen und Schuldenstand hast du sauber getrennt.\n- **d)** Du hast das Risiko erkannt, beide Seiten abgewogen und ein begründetes Urteil mit Bedingungen gefällt.\n\n**Eine Feinheit zu d):** Die 1 Milliarde Mehrkosten und die 360 Millionen Ersparnis sind ein Vergleich für dieses eine Jahr. Ersetzt Lumara nach und nach weitere alte Kredite, kann seine Ersparnis wachsen. Wie stark, hängt davon ab, welche Zinsen es bisher zahlt und wie viel es gemeinsam leihen darf.\n\nAls Nächstes würde die Prüfungsaufgabe **„Kelmar in der Krise: Was kann Europa tun?“** passen. Du bearbeitest sie ohne Hilfe und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79d244e0-049e-59e9-a2fb-b8f8670b315a",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5aaeb449-a074-5209-9428-e6cf53d13d5d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kelmar in der Krise: Was kann Europa tun?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest alle Teile ohne Hilfe und gibst sie **einmal vollständig** ab. Bewertet wird erst danach.\n\n---\n\nAlle Länder und Zahlen sind erfundene Modelldaten.\n\n### Material: zwei Länder, ein Einbruch\n\nKelmar und Dovan gehören beide zum EU-Binnenmarkt. Kelmar hat den Euro. Dovan hat eine eigene Währung, den Taler, und eine eigene Zentralbank. In beiden Ländern geht die Nachfrage in mehreren Branchen zurück. Bei Fliesen sinkt der Absatz ins Ausland von je 100 000 Paletten in Jahr 1 auf je 70 000 in Jahr 2.\n\n| | Kelmar, Jahr 1 | Kelmar, Jahr 3 | Dovan, Jahr 1 | Dovan, Jahr 3 |\n|---|---|---|---|---|\n| ins Ausland verkaufte Paletten | 100 000 | 70 000 | 100 000 | 98 000 |\n| Preis je Palette | 240 Euro | 240 Euro | 500 Taler | 500 Taler |\n| Leitzins | 2 % | 2 % | 3 % | 0,5 % |\n| Zins für Kredite an Betriebe | 4 % | 4 % | 5 % | 2,5 % |\n| erwartete Inflationsrate | 2 % | 0 % | 2 % | 2 % |\n\nEin Taler kostete in Jahr 1 noch 0,50 Euro, in Jahr 3 nur 0,40 Euro. In Jahr 2 kauften die Betriebe in beiden Ländern weniger Maschinen als in Jahr 1. In Jahr 3 kaufen sie in Dovan wieder so viele wie in Jahr 1, in Kelmar nur halb so viele. Im gesamten Euroraum beträgt die Inflationsrate 2 %.\n\n### Material: Kelmars Staatsfinanzen\n\n| | Jahr 1 | Jahr 3 |\n|---|---|---|\n| jährliches BIP zu den Preisen des jeweiligen Jahres | 200 Milliarden Euro | 180 Milliarden Euro |\n| Staatsschulden am Jahresende | 220 Milliarden Euro | 225 Milliarden Euro |\n| Schuldenquote | 110 % | 125 % |\n| Rendite neuer Staatsanleihen | 3 % | 8 % |\n| Arbeitslosenquote | 7 % | 16 % |\n\n### Material: drei Vorgänge in Kelmar\n\n- **Vorgang 1:** 40 000 EU-Bürgerinnen und EU-Bürger ziehen aus Kelmar in andere EU-Länder und arbeiten dort. Eine Arbeitserlaubnis brauchen sie nicht. Viele waren arbeitslos, einige sind gesuchte Fachkräfte.\n- **Vorgang 2:** Kreditgeber verlängern fällige Betriebskredite in Kelmar nicht. Sie legen ihr Geld ungehindert in anderen EU-Ländern an.\n- **Vorgang 3:** Ein Fliesenwerk verkauft in ein anderes Euroland. Das Werk rechnet in Euro ab und hat bei dieser Zahlung keinen Umtausch und kein Wechselkursrisiko.\n\n### Material: Vorschlag für einen Fonds\n\nAlle Eurostaaten zahlen jedes Jahr 0,5 % ihres BIP in einen gemeinsamen Fonds. Steigt die Arbeitslosenquote eines Landes in zwei Jahren um mehr als 5 Prozentpunkte, bekommt es einmal 3 % seines BIP als Zuschuss. Es muss ihn nicht zurückzahlen und kann damit Arbeitslosengeld und öffentliche Aufträge bezahlen. Auflagen wie Kürzungen oder Reformen gibt es nicht. Kelmar würde in Jahr 3 also 0,9 Milliarden Euro einzahlen und 5,4 Milliarden Euro bekommen. Über Beiträge und Zuschüsse entscheiden die Finanzminister aller Eurostaaten mit Mehrheit. Ein einzelnes Parlament kann das nicht ändern. Viele Fliesenwerke in Kelmar arbeiten mit veralteter Technik.\n\n---\n\n### Aufgaben\n\n**A.** Nenne jeweils die Stufe der Integration, die in Vorgang 1 den Umzug ohne Arbeitserlaubnis, in Vorgang 2 die ungehinderte Geldanlage und in Vorgang 3 die Zahlung ohne Umtausch möglich macht. Erkläre dann, wie Vorgang 1 Kelmar entlastet und wie er Kelmar belastet. Erkläre außerdem in zwei Schritten, wie Vorgang 2 die Krise in Kelmar verschärfen kann.\n\n**B.** Ein Kommentar lautet: „Kelmars Schuldenquote ist um 15 Prozentpunkte gestiegen, weil der Staat so viel neues Geld geliehen hat. Kürzt er jetzt kräftig seine Ausgaben, sinkt die Quote auf jeden Fall.“ Berechne, wie hoch Kelmars Schulden in Jahr 3 bei einem BIP von 180 Milliarden Euro hätten sein müssen, damit die Quote bei 110 % geblieben wäre. Beurteile dann beide Sätze des Kommentars und begründe dein Urteil.\n\n**C.** Dovans Fliesenausfuhr und Maschinenkäufe sind wieder gestiegen. Erkläre mit den Wechselkursdaten, wie die Änderung des Wechselkurses zur Erholung der Fliesenausfuhr beigetragen haben kann. Nutze die Daten zum Leitzins und zum Zins für Betriebskredite, um zu erklären, wie die Zinsänderungen zu mehr Maschinenkäufen beigetragen haben können. Begründe jeweils, warum Kelmar diesen Weg allein nicht nutzen kann. Berechne außerdem näherungsweise den erwarteten Realzins für Betriebe in Kelmar in Jahr 1 und in Jahr 3 und gib an, ob Kredite dort real teurer oder billiger geworden sind.\n\n**D.** Gib an, in Richtung welcher Stufe der Integration der Fonds führt, und nenne das Merkmal, an dem du das erkennst. Erkläre anhand der gestiegenen Rendite neuer Staatsanleihen, wie der Zuschuss den Teufelskreis der Schuldenkrise in Kelmar bremsen könnte. Erkläre auch ein Problem, das bleibt oder neu entsteht. Entscheide zum Schluss, ob die Eurostaaten den Fonds einführen sollen. Wäge dafür einen Grund dafür und einen Grund dagegen ab. Beide sollen sich auf das Material stützen. Die Wirkung und das Problem, die du erklärt hast, darfst du als Gründe benutzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Integration und zwei Vorgänge**\n\n- **Vorgang 1** (Umzug ohne Arbeitserlaubnis): **Binnenmarkt**, hier die Freizügigkeit der Arbeitnehmer.\n- **Vorgang 2** (Geld frei anlegen): auch **Binnenmarkt**, hier der freie Kapitalverkehr.\n- **Vorgang 3** (Zahlung ohne Umtausch): **Währungsunion**.\n\n*Vorgang 1:* Er entlastet Kelmar, weil weniger Menschen arbeitslos sind und der Staat weniger Arbeitslosengeld zahlen muss. Er belastet Kelmar, weil gesuchte Fachkräfte fehlen. Außerdem geben die Weggezogenen ihr Geld woanders aus und zahlen dort Steuern. Dadurch können BIP und Steuereinnahmen sinken.\n\n*Vorgang 2:*\n1. Die Betriebe müssen die Kredite zurückzahlen und bekommen keinen Anschluss. Ihnen fehlt Geld, also streichen sie Investitionen, entlassen Leute oder gehen pleite.\n2. Dadurch sinken Produktion und Einkommen. Der Staat nimmt weniger Steuern ein und zahlt mehr für Arbeitslose, die Schuldenquote steigt und die Geldgeber werden noch misstrauischer.\n\n**B. Der Kommentar**\n\nFür 110 % bei 180 Mrd.: 1,10 · 180 = **198 Mrd. Euro**. Tatsächlich sind es 225 Mrd., also 27 Mrd. mehr. Kelmar hätte also 22 Mrd. gegenüber Jahr 1 abbauen müssen.\n\n*Satz 1 ist so falsch.* Der Staat hat nur 5 Mrd. neue Schulden. Mit den alten Schulden und dem neuen BIP wäre die Quote schon 220 / 180 = 122,2 %. Von den 15 Punkten kommen also etwa 12 vom gesunkenen BIP und nur knapp 3 von neuen Schulden. Gegenprobe: Bei gleichem BIP wäre es nur 225 / 200 = 112,5 %.\n\n*Satz 2 ist auch falsch, wegen „auf jeden Fall“.* Kürzungen senken zwar die neuen Schulden, aber auch die Nachfrage: weniger Aufträge, weniger Einkommen, weniger Steuern. Das BIP kann dadurch weiter sinken. Angenommenes Beispiel: Die Schulden sind durch das Kürzen 216 statt 225 Mrd., das BIP fällt aber auf 170 Mrd. Dann ist die Quote 216 / 170 = 127 %, also höher als vorher. Sinken kann die Quote, wenn die Schulden prozentual stärker zurückgehen als das BIP, sicher ist das aber nicht.\n\n**C. Dovan und Kelmar**\n\n*Wechselkurs:* Eine Palette kostet in Euro\n- Jahr 1: 500 · 0,50 = 250 Euro\n- Jahr 3: 500 · 0,40 = 200 Euro\n\nFür Käufer mit Euro ist sie 20 % billiger, obwohl der Talerpreis gleich ist. Vorher war sie teurer als die aus Kelmar (240 Euro), jetzt ist sie billiger. Das kann erklären, warum die Ausfuhr wieder bei 98 000 liegt. Kelmar kann das nicht, weil es den Euro hat und keinen eigenen Wechselkurs, den es allein ändern könnte.\n\n*Zinsen:* Der Leitzins sinkt von 3 % auf 0,5 %. Banken kommen billiger an Geld und geben das weiter, der Kreditzins sinkt von 5 % auf 2,5 %. Dann lohnen sich mehr Investitionen und die Betriebe kaufen mehr Maschinen. Kelmar kann das nicht, weil die Europäische Zentralbank den Leitzins für den ganzen Euroraum festlegt. Dort liegt die Inflation bei 2 %, und die Lage in Kelmar allein entscheidet nicht.\n\n*Realzins in Kelmar* (Kreditzins minus erwartete Inflation):\n- Jahr 1: 4 % − 2 % = **2 %**\n- Jahr 3: 4 % − 0 % = **4 %**\n\nKredite sind real **teurer** geworden, obwohl der Zins auf dem Papier gleich ist. Das passt dazu, dass nur halb so viele Maschinen gekauft werden.\n\n**D. Der Fonds**\n\nEr führt in Richtung **Fiskalunion**, also einer tieferen Wirtschafts- und auch politischen Union. Das Merkmal: Es gibt gemeinsame Beiträge und Zuschüsse zwischen den Staaten, und darüber wird gemeinsam mit Mehrheit entschieden, nicht mehr von jedem Parlament allein.\n\n*Wirkung:* Der Teufelskreis geht so: Die Geldgeber zweifeln, die Rendite steigt (hier von 3 % auf 8 %), neue Schulden werden teurer, die Lage wird schlechter und die Zweifel wachsen. Kelmar erfüllt die Bedingung, denn die Arbeitslosigkeit ist um 9 Punkte gestiegen. Es bekommt 5,4 Mrd. und zahlt 0,9 Mrd. ein, netto also 4,5 Mrd. Dieses Geld muss es nicht zu 8 % leihen. Mit den Aufträgen und dem Arbeitslosengeld bleibt außerdem die Nachfrage höher, was das BIP stützt. Dann können die Zweifel abnehmen und die Rendite kann sinken.\n\n*Problem:* Es gibt keine Auflagen. Kelmar kann das Geld ausgeben, ohne an den Ursachen etwas zu ändern, zum Beispiel an der veralteten Technik der Fliesenwerke. Auch andere Länder könnten sich darauf verlassen, dass im Notfall Geld kommt. Außerdem ist die Hilfe nur einmalig.\n\n*Entscheidung:* **Ja, die Eurostaaten sollten den Fonds einführen.**\n- Dafür: Kelmar hat weder Wechselkurs noch eigenen Leitzins. Der Zuschuss hilft in der Krise, ohne die Schulden zu erhöhen, und kann den Teufelskreis bremsen.\n- Dagegen: Die anderen zahlen ohne Bedingungen mit, ihr Parlament kann allein nichts daran ändern, und die alte Technik wird dadurch nicht automatisch erneuert.\n\nIch gewichte das Dafür höher, weil eine Krise mit 16 % Arbeitslosigkeit schnell Hilfe braucht und der Zuschuss an eine klare Schwelle gebunden und begrenzt ist. Das Problem mit der Technik bleibt aber, dafür bräuchte es zusätzlich etwas anderes.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Integration und Vorgänge | 3 / 3 | Alle drei Stufen stimmen. Du zeigst Entlastung und Belastung durch den Wegzug und eine klare Wirkungskette beim Kreditabzug. |\n| **B** Kommentar | 3 / 3 | 198 Milliarden sind richtig. Du zerlegst den Anstieg in Nenner- und Schuldeneffekt und zeigst, warum Kürzen die Quote nicht sicher senkt. |\n| **C** Dovan und Kelmar | 3 / 3 | Wechselkurs und Zinsen sind sauber getrennt, du begründest, warum Kelmar beide Wege fehlen, und die Realzinsen von 2 % und 4 % stimmen. |\n| **D** Fonds | 3 / 3 | Fiskalunion mit Merkmal, Wirkung auf den Teufelskreis, verbleibendes Problem und eine abgewogene Entscheidung. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Du schreibst, der Staat habe „nur 5 Mrd. neue Schulden“. Genauer ist der *Schuldenstand* um 5 Milliarden gestiegen. Wie viele Kredite neu aufgenommen wurden, steht nicht in der Tabelle, denn alte Kredite können durch neue ersetzt worden sein.\n- **D:** Die Musterlösung lässt auch ein Nein zu, etwa weil ohne Reformauflagen die Werke veraltet bleiben könnten. Dein Ja ist gut begründet.\n\nAls Nächstes ist **„Armutsindikatoren vergleichen und Unterschiede erklären“** vorgeschlagen.\n\n**Sollen wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+      "expectedStateVersion": 105,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5aaeb449-a074-5209-9428-e6cf53d13d5d",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Armutsindikatoren vergleichen und Unterschiede erklären**\n\nZwei Modellländer, R und S, haben dasselbe Durchschnittseinkommen: **5 Dollar pro Person und Tag**. Jede der fünf Personen steht für ein Fünftel der Bevölkerung.\n\n| Einkommen pro Tag in internationalen Dollar | R | S |\n|---|---|---|\n| Person 1 | 1 | 2,40 |\n| Person 2 | 2 | 2,40 |\n| Person 3 | 4 | 4 |\n| Person 4 | 6 | 6 |\n| Person 5 | 12 | 10,20 |\n| ohne sauberes Trinkwasser | 1 Person | 3 Personen |\n\nDie Weltbank zieht die Grenze für extreme Armut bei **3 internationalen Dollar** pro Person und Tag (Kaufkraft von 2021).\n\n**Ist die Armut in R und S gleich groß?** Sag, was du messen oder vergleichen würdest und was dir dabei auffällt.\n\nEine erste Idee reicht. Wenn die Begriffe neu für dich sind, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fed15db6-e700-514d-a65e-6c2a34f1c81a"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.1
+   }
+  }
+ ]
+}

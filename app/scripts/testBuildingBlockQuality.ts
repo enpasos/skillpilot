@@ -289,7 +289,13 @@ const metadata = structuredClone(comics)
 Object.assign(metadata.get(row.id)!.de!, { keywords: ['new tag'] })
 assert.deepEqual(evaluate({ comics: metadata, register: walked, readEvidence }), baseline, 'unused comic metadata')
 const generated = generateBuildingBlockQualityStatus().courses.find(entry => entry.landscapeId === course.landscapeId)!
-assert.ok(comicInputs.has('scripts/config/comic-sets.json'))
+// Comics and maps of other subjects leave the report of this course as it is.
+const mapReport = 'docs/qa-ci/status/learning-unit-quality-status.json'
+for (const shared of ['scripts/config/comic-sets.json', mapReport]) assert.ok(!(shared in generated.inputs), shared)
+const ownMap = (JSON.parse(readFileSync(resolve(root, mapReport), 'utf8')) as { courses: { landscapeId: string; evidenceSha256: string }[] })
+  .courses.find(entry => entry.landscapeId === course.landscapeId)!
+assert.match(ownMap.evidenceSha256, /^sha256:[0-9a-f]{64}$/)
+assert.equal(generated.mapEvidenceSha256, ownMap.evidenceSha256)
 assert.ok([...comicInputs.keys()].some(path => path.endsWith('/comics/u1/oer-handouts.json')))
 for (const [path, bytes] of comicInputs) assert.equal(generated.inputs[path], sha(bytes), path)
 

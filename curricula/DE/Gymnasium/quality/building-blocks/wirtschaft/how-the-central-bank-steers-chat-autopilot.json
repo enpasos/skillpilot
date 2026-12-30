@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "1f0db766-6dec-5ac5-9886-3b29816b0e8c",
+ "label": "how-the-central-bank-steers",
+ "title": "Wie die Zentralbank steuert",
+ "taskId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+ "contentSha256": "sha256:4c7f83617e352151b465085fe55e41b1a68202ad05f7476f95e96b30638f4e02",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 117,
+   "firstGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+   "chosenBy": "backend",
+   "startedInTurn": 116
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+     "completed": true,
+     "turn": 120,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+     "completed": true,
+     "turn": 125,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 121,
+   "conversation": 23,
+   "stoppedAtGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 122,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ffff898176b778d2ac01b63ffc160cb39125dfd3b5a121cf4ee96bad14113a3",
+    "rubricRevision": "sha256:2e29635cd1b621e4a9c40abb3f9e21b481e212cd20143acc48405debf69a4eaf",
+    "fingerprint": "sha256:727f4042adefb6c949c7c6e3b3838f37cbfa7d8d9c9b86a896d70e8d95210b55",
+    "passedAt": "2026-12-28T22:25:11.282588Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 126,
+   "taskCoverage": 1,
+   "handedInTurn": 127,
+   "evaluatedInTurn": 127,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 127,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 127,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ffff898176b778d2ac01b63ffc160cb39125dfd3b5a121cf4ee96bad14113a3",
+    "rubricRevision": "sha256:2e29635cd1b621e4a9c40abb3f9e21b481e212cd20143acc48405debf69a4eaf",
+    "fingerprint": "sha256:727f4042adefb6c949c7c6e3b3838f37cbfa7d8d9c9b86a896d70e8d95210b55",
+    "passedAt": "2026-12-28T22:25:11.282588Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "toTitle": "Preis- und Zinsniveauwirkungen makroökonomisch analysieren",
+   "to": {
+    "block": "who-gains-and-who-loses-from-interest-rate-changes",
+    "unitId": "fb5054fe-02d4-5278-ba65-b5e0d4837388"
+   },
+   "turn": 127,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 116,
+   "goalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 125,
+   "goalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 127,
+   "goalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:22:57.306Z",
+   "endedAt": "2026-12-28T22:23:41.909Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:23:42.545Z",
+   "endedAt": "2026-12-28T22:25:18.249Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f9132615-8166-5e42-ad04-d8b2b75d719d": "Leitzins und andere Instrumente der Zentralbank erklären",
+  "0242e34e-e2fe-5a0f-8aed-57905c6ebb26": "Geldpolitische Entscheidungen der EZB erklären",
+  "05761c69-a3bb-5926-aa31-abc7275d5939": "Die Zentralbank der Modellunion und eine Küchenwerkstatt",
+  "f70be9a9-3ec5-52e8-84b0-213f2061856c": "Preis- und Zinsniveauwirkungen makroökonomisch analysieren",
+  "89aae954-d9cf-5040-8a6c-7f8960d9d96c": "Streit um die Zentralbank",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.5172,
+  "learnerUsd": 0.1307,
+  "totalUsd": 0.6479
+ },
+ "startedAt": "2026-12-28T22:22:57.306Z",
+ "finishedAt": "2026-12-28T22:25:18.249Z",
+ "transcript": [
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDen Leitzins beschließt der **EZB-Rat**. Er besteht aus den sechs Mitgliedern des **Direktoriums** und den **Präsidenten der nationalen Zentralbanken der Euroländer**.\n\n- **Falk** braucht einen neuen Kredit. Der wird durch den höheren Leitzins wahrscheinlich teurer, weil die Banken das an die Kunden weitergeben. Dann lohnt sich die Säge vielleicht nicht mehr, und Falk verschiebt den Kauf.\n- **Oster** hat schon gekauft, und der Zins ist fest. Der Kauf dieser Säge lässt sich nicht mehr bremsen, und auch die Rate bleibt gleich.\n\nWenn viele Käufe wie bei Falk ausbleiben, sinkt die Nachfrage. Die ausgelasteten Betriebe bekommen weniger Aufträge und können Preiserhöhungen schwerer durchsetzen. Die Preise steigen dann langsamer, meist aber erst mit Verzögerung.\n\n**Art. 127:** Vorrangiges Ziel ist die Preisstabilität, und bei 5 % ist sie klar verfehlt (Ziel 2 %). Die allgemeine Wirtschaftspolitik, also auch Beschäftigung, unterstützt die EZB nur, soweit das die Preisstabilität nicht beeinträchtigt. Deshalb darf sie erhöhen, auch wenn Arbeitsplätze verloren gehen können.\n\n**B.**\nDie Regierung darf die Stimme **nicht** vorschreiben.\n- **Präsident:** Er ist Mitglied eines Beschlussorgans und darf nach Art. 130 Weisungen weder einholen noch entgegennehmen. Im EZB-Rat stimmt er nicht als Vertreter seiner Regierung ab.\n- **Regierung:** Sie hat sich verpflichtet, das zu beachten und nicht einmal zu versuchen, ihn zu beeinflussen.\n- **Wahl:** Dass die Regierung gewählt ist, ändert daran nichts. Die gewählten Regierungen haben den Vertrag selbst so vereinbart. Ändern könnte man die Regel nur durch eine Vertragsänderung, nicht durch eine einzelne Regierung.\n\nDer letzte Satz stimmt nicht. Unabhängig heißt nicht unkontrolliert: Die Präsidentin der EZB muss sich im Europäischen Parlament regelmäßig den Fragen der Abgeordneten stellen, und die EZB legt einen Jahresbericht vor. Außerdem kann der Europäische Gerichtshof prüfen, ob sie den Vertrag einhält, was er z. B. bei Programmen zum Kauf von Staatsanleihen getan hat.\n\n**C.**\n**Muster:** Gesenkt wird nur in den Jahren 2 und 6, also in den Wahljahren. Im Jahr danach liegt die Inflation jeweils bei 6 %.\n\n**Vermutete Regel:** Die Chefin wird für vier Jahre ernannt, ihre Amtszeit endet kurz nach der Wahl, und die (neu gewählte) Regierung kann sie **wiederernennen**.\n\n**Vorjahresinflation:** In den Jahren 1 und 5 lag sie bei 2 %, also genau am Ziel. Die Betriebe waren ausgelastet und Importe nicht teurer. Es gab also keinen Grund, die Nachfrage anzuschieben.\n\n**Warum im Wahljahr:** Sie will wiederernannt werden. Ein niedriger Zins sorgt vor der Wahl für gute Stimmung und hilft der Regierung. Dafür braucht es keine Weisung, sie kann das in vorauseilendem Gehorsam tun.\n\n**Verzögerung:** Niedriger Zins → Kredite billiger → mehr Käufe und Investitionen. Weil die Betriebe schon ausgelastet sind, können sie kaum mehr herstellen, und die Preise steigen. Bis Kredite aufgenommen, Aufträge erteilt und Preise angepasst sind, vergeht Zeit, deshalb zeigt sich das erst im Jahr danach.\n\nDie Daten beweisen die Regel nicht, sie ist nur eine mögliche Erklärung.\n\n**EZB-Direktorium:** Die Amtszeit beträgt acht Jahre, eine Wiederernennung ist nicht möglich.\n\n**D.**\n**Regel Klima**\n- **Dafür:** Weniger Treibhausgase können langfristig das Dürrerisiko senken. Dann fallen seltener Ernten aus, und Lebensmittel werden seltener teurer. Das hilft auch der Preisstabilität, und Umweltschutz ist ein Ziel der Union (Art. 3 EUV).\n- **Dagegen:** Billiges Geld für Bauprojekte erhöht die Nachfrage, obwohl die Baubetriebe ausgelastet sind und die Inflation bei 5 % liegt. Das kann die Preise weiter treiben und der Zinserhöhung entgegenwirken.\n\n**Entscheidung: nein.** Das Dagegen wiegt schwerer, weil der Preisdruck jetzt wirkt, der Nutzen gegen Dürren erst langfristig und unsicher ist. Außerdem müssten bei Gleichrang nicht gewählte Leute zwischen Klima und Preisen abwägen. Klimaförderung können gewählte Regierungen und Parlamente selbst beschließen.\n\n**Regel Parlament**\n- **Dafür:** Das Parlament ist gewählt. Zinsbeschlüsse treffen viele Menschen, etwa durch verlorene Arbeitsplätze, und so gäbe es mehr demokratische Kontrolle.\n- **Dagegen:** Abgeordnete wollen wiedergewählt werden. Vor Wahlen könnten sie Zinserhöhungen aufheben, mit ähnlichen Folgen wie in Taral: kurz gute Stimmung, später höhere Inflation.\n\n**Entscheidung: nein.** Das Dagegen wiegt schwerer, weil die Unabhängigkeit dann bei jedem Beschluss nur noch auf Abruf gelten würde. Kontrolle gibt es auch ohne Aufhebungsrecht, durch Berichte, Anhörungen und das Gericht.\n\n**Bedingung zur Regel Klima:** Ich wäre dafür, wenn Klimaschutz nicht gleichrangig wäre, sondern die billigen Kredite nur erlaubt wären, solange die Preisstabilität nicht gefährdet ist, also z. B. bei Inflation um 2 % und freien Kapazitäten am Bau.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12. Bestanden** (ab 10 Punkten). Die Prüfung ist als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Leitzins und Auftrag | 3/3 | Gremium und Zusammensetzung stimmen. Du unterscheidest klar zwischen Falks neuem Kredit und Osters Festzins und begründest die Erhöhung mit dem Vorrang aus Art. 127. |\n| **B** Weisungsverbot | 3/3 | Du prüfst Präsident, Regierung und Wahlargument einzeln am Vertrag und nennst konkrete Kontrollen. |\n| **C** Taral | 3/3 | Die Regel zur Wiederernennung erklärt das Muster plausibel. Vorjahresinflation, Anreiz, Verzögerung und die Amtszeit im Direktorium stimmen. |\n| **D** Reformpaket | 3/3 | Zu beiden Regeln gibt es Pro, Contra, eine Entscheidung mit Gewichtung und eine Bedingung. |\n\n**Besonders stark:** In C sagst du selbst, dass die Daten deine Vermutung nicht beweisen. In D überträgst du das Muster aus Taral auf das Parlament.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt im Kern zum selben Ergebnis. Sie betont, dass auch die Gegenurteile vertretbar sind, wenn man sie begründet, etwa die Klimaregel anzunehmen und dafür eine Zeit lang höhere Preise hinzunehmen.\n\n**Ein Tipp zur Bedingung in D:** Du hast darin auch die Regel selbst geändert (nicht mehr gleichrangig). Am klarsten ist es, die Regel unverändert zu lassen und nur die Umstände zu nennen, unter denen du anders entscheiden würdest.\n\nAls Nächstes käme „Leitzins und andere Instrumente der Zentralbank erklären“. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "expectedStateVersion": 48,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leitzins und andere Instrumente der Zentralbank erklären\n\nEs geht darum, wie eine Entscheidung der Europäischen Zentralbank (EZB) bis in einen kleinen Betrieb und am Ende bis zu den Preisen wirkt.\n\n**Unser Fall** (erfundene Zahlen):\nDie Bäckerei Sommer will einen Ofen für 100.000 € ganz auf Kredit kaufen.\n\n- Der Ofen bringt 5.000 € im Jahr. Alle Kosten außer den Zinsen sind schon abgezogen.\n- Die Bank verlangt 4 % Zinsen, zurückgezahlt wird erst ab Jahresende.\n- Im ersten Jahr kostet der Kredit also 4.000 €, und 1.000 € bleiben übrig.\n\nNun erhöht die EZB ihren Leitzins, genauer den **Einlagesatz**, von 2 % auf 3,5 %. Das ist der Zins, den eine Bank bekommt, wenn sie Geld über Nacht bei ihrer Zentralbank anlegt.\n\n**Deine erste Idee:** Was könnte das mit dem Ofen der Bäckerei zu tun haben, obwohl die Bäckerei ihr Geld gar nicht bei der Zentralbank anlegt?\n\nRate ruhig, es muss noch nicht stimmen. Wenn dir das Thema neu ist, schreib einfach „erklär mal“, dann gehen wir den Weg zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f70be9a9-3ec5-52e8-84b0-213f2061856c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, wenn die Banken bei der Zentralbank mehr Zinsen bekommen, verleihen sie Geld auch nur noch zu höheren Zinsen. Dann würde der Kredit für den Ofen teurer, und wenn er mehr als 5 % kostet, lohnt er sich für die Bäckerei nicht mehr.",
+   "coach": [
+    "Das trifft den Kern. Du hast auch die Grenze richtig erkannt: Bei genau 5 % kosten die Zinsen 5.000 €, so viel wie der Ofen einbringt. Darüber macht die Bäckerei Verlust.\n\nEin Gedanke zum „Warum“: Geld bei der Zentralbank anzulegen ist für die Bank eine sichere Alternative. Bringt das mehr, gibt sie Kredite eher nur, wenn diese entsprechend mehr abwerfen. Die EZB schreibt ihr den Kreditzins aber nicht vor.\n\n**Jetzt der nächste Schritt:** Die Bank verlangt nun 5,5 %, und die Bäckerei verzichtet auf den Ofen. So wie ihr geht es vielen Betrieben und Haushalten im Land.\n\nWie kann sich das **bis auf die Preise** auswirken? Beschreib die Kette Schritt für Schritt, ausgehend vom Ofenbauer, und sag bei jedem Schritt kurz, warum er folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich gehe die Kette vom Ofenbauer aus durch:\n\n1. Die Bäckerei bestellt den Ofen nicht. Weil es vielen Betrieben so geht, bekommt der Ofenbauer weniger Aufträge.\n2. Er produziert deshalb weniger, macht Überstunden weg, stellt niemanden mehr ein oder entlässt sogar Leute. Er bestellt auch weniger bei seinen Zulieferern.\n3. Die Beschäftigten haben dann weniger Einkommen oder Angst um ihren Job, also geben sie weniger aus. Dazu kommt, dass Haushalte wegen der höheren Zinsen weniger auf Kredit kaufen und eher sparen.\n4. Insgesamt sinkt die Nachfrage, oder sie wächst langsamer. Die Firmen bleiben auf ihrem Angebot sitzen und können Preise schlechter erhöhen. Auch die Löhne steigen weniger stark, weil Arbeitskräfte nicht mehr so knapp sind.\n5. Dadurch steigen die Preise langsamer, also sinkt die Inflation.\n\nKurz geprüft: Das heißt nicht unbedingt, dass die Preise fallen, nur dass sie weniger stark steigen. Ich glaube auch, dass das ziemlich lange dauert, weil die Betriebe nicht sofort alles ändern.",
+   "coach": [
+    "Sehr gut, die Kette sitzt: Aufträge, Produktion, Einkommen, Nachfrage, Preise. Du hast auch richtig getrennt, dass eine sinkende Inflation nicht fallende Preise bedeutet. Zur Dauer kommt noch hinzu, dass viele Kredite eine Weile zum alten Zins weiterlaufen.\n\nDie EZB hat außer dem Einlagesatz noch weitere Hebel. Hier sind drei:\n\n- **Leitzins für Kredite an Banken:** Diesen Zins zahlen Banken, wenn sie sich bei ihrer Zentralbank Geld leihen.\n- **Anleihebestand:** Die EZB besitzt Anleihen, also Schuldpapiere von Staaten und Unternehmen. Sie kann neue kaufen oder auslaufende nicht mehr ersetzen.\n- **Mindestreserve:** Banken müssen einen Teil bestimmter Kundeneinlagen unverzinst bei ihrer Zentralbank halten.\n\n**Neue Lage:** Die Wirtschaft in der Modellunion lahmt, und die EZB will Kredite **billiger** machen.\n\nWas müsste sie bei jedem der drei Hebel tun, und **warum** wird Kredit dadurch jeweils billiger? Beim Anleihebestand darfst du knobeln: Überleg, was mit den Zinsen passiert, wenn plötzlich ein großer zusätzlicher Käufer auftritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Leitzins für Kredite an Banken: senken.** Die Banken kommen dann billiger an Geld. Weil sie auch untereinander konkurrieren, geben sie das zumindest teilweise an die Kunden weiter.\n\n2. **Anleihebestand: neue Anleihen kaufen.** Ein großer zusätzlicher Käufer erhöht die Nachfrage, also steigt der Kurs der Anleihen. Die jährliche Zinszahlung bleibt aber gleich. Beispiel: Eine Anleihe zahlt 3 € im Jahr. Bei einem Kurs von 100 € sind das 3 %, bei 105 € nur noch 3 / 105 ≈ 2,9 % (ohne den Rückzahlungsbetrag gerechnet). Staaten und Unternehmen können sich dann zu niedrigeren Zinsen neu verschulden. Wer seine Anleihen verkauft hat, sucht eine andere Anlage, zum Beispiel Kredite, und das drückt auch dort die Zinsen.\n\n3. **Mindestreserve: senken.** Die Banken müssen dann weniger Geld unverzinst liegen lassen. Sie können es verleihen oder verzinst anlegen, ihre Kosten sinken, und Kredit kann etwas billiger werden.\n\nIch würde aber vermuten, dass auch billiger Kredit nicht sicher hilft. Wenn die Bäckerei befürchtet, dass sie weniger Brot verkauft, kauft sie den Ofen vielleicht trotzdem nicht.",
+   "coach": [
+    "**Das Lernziel „Leitzins und andere Instrumente der Zentralbank erklären“ ist gemeistert und gespeichert.**\n\n- **Instrumente:** Alle drei Richtungen stimmen, jeweils mit passender Begründung.\n- **Anleihen:** Stark, dass du den Zusammenhang von Kurs und Zins selbst an Zahlen gezeigt hast. Mit Rückzahlung zu 100 € läge die Rendite bei Kauf zu 105 € sogar noch niedriger.\n- **Grenze der Geldpolitik:** Dein Bäckerei-Einwand trifft zu. Billiger Kredit erleichtert das Investieren, erzwingt es aber nicht, wenn die Absatzerwartungen schlecht sind.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach käme das Thema „Geldpolitische Entscheidungen der EZB erklären“.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zu den Instrumenten der Zentralbank ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung bis dahin abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir danach Bescheid, dann geht es mit deinem aktuellen Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f70be9a9-3ec5-52e8-84b0-213f2061856c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab die Lernkarte geübt und bewertet. Wir können mit dem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Geldpolitische Entscheidungen der EZB erklären\n\nAm 17. Dezember 2026 hat der EZB-Rat den Einlagesatz von 2,50 % auf 2,75 % erhöht, obwohl die Inflationsrate gerade von 4,0 % (Oktober) auf 3,7 % (November) gesunken war.\n\n| Bereich | Euroraum 2026 |\n|---|---|\n| Preise | Inflation im November: 3,7 % (Ziel: 2 %) |\n| Geld | Geldmenge M3 im Oktober: +3,6 % zum Vorjahr |\n| Kredit | Bankkredite im Oktober zum Vorjahr: Unternehmen +4,5 %, Haushalte +3,1 % |\n| Realwirtschaft | Reales BIP zum Vorquartal: +0,7 % im 2. Quartal, +0,4 % im 3. Quartal |\n\n**Warum trotzdem höhere Zinsen?** Versuch eine erste Erklärung:\n\n1. Was sprechen Geld, Kredit und Realwirtschaft für die Erhöhung, und was spricht fürs Abwarten?\n2. Wie passt die Entscheidung zum Auftrag der EZB?\n\nStichworte reichen, und es muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, wie die EZB so eine Entscheidung trifft, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f70be9a9-3ec5-52e8-84b0-213f2061856c"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Für die Erhöhung spricht, dass die Inflation mit 3,7 % noch weit über dem 2-%-Ziel liegt und Kredite und BIP weiter wachsen, fürs Abwarten, dass die Inflation schon sinkt, M3 mit 3,6 % nicht stark steigt und sich das Wachstum von 0,7 % auf 0,4 % abschwächt. Zum Auftrag passt es, weil die EZB vor allem für Preisstabilität sorgen soll und höhere Zinsen Kredite teurer machen und so die Nachfrage und den Preisdruck bremsen.",
+   "coach": [
+    "**Gut begründet.** Du hast Daten für beide Seiten genutzt und die Erhöhung mit dem Auftrag verknüpft: teurere Kredite, weniger Nachfrage, weniger Preisdruck.\n\nJetzt wendest du das auf eine andere Lage an. Alle Angaben sind erfundene Modelldaten.\n\n### Wenn die Preise kaum steigen\nDie Zentralbank von Modellland hat denselben Auftrag und dieselbe Strategie wie die EZB. Ihr Rat **senkt** den Einlagesatz von 3 % auf 2,25 %. Vor der Entscheidung lagen diese Daten vor:\n\n| Angabe | Wert |\n|---|---|\n| Inflationsrate | 0,8 % |\n| Prognose für die Inflationsrate in zwei Jahren, wenn der Leitzins so bleibt | 1,1 % |\n| Geldmenge M3 zum Vorjahr | +1 % |\n| Bankkredite an Unternehmen zum Vorjahr | −2 % |\n| Reales BIP zum Vorquartal | −0,3 % |\n\n**a)** Erkläre mit einer Angabe zu den Preisen, einer zu Geld oder Kredit und einer zur Realwirtschaft, was für die Senkung spricht.\n\n**b)** Eine Zeitung schreibt: „0,8 % sind noch besser als das Ziel. Die Senkung widerspricht dem Auftrag, für stabile Preise zu sorgen.“ Finde den Denkfehler.\n\n**c)** Ein Jahr später beträgt die Inflationsrate 1,6 %. Die neue Prognose für die Zeit in zwei Jahren liegt bei 2,0 %, wenn der Leitzins so bleibt. Stelle den Regelkreis von der ersten Messung bis zur nächsten Entscheidung in sechs Schritten dar. Erkläre, wie die Rückmeldung diese Entscheidung verändert.\n\n**d)** Jetzt rückwärts: Einige Jahre danach **erhöht** der Rat den Leitzins. Erfinde je eine passende Angabe zu Preisen, Kredit und Realwirtschaft und begründe, warum sie zusammen für die Erhöhung sprechen.\n\nStichpunkte sind in Ordnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Für die Senkung spricht:\n- **Preise:** Die Inflation liegt mit 0,8 % deutlich unter 2 %, und auch in zwei Jahren wären es bei gleichem Zins nur 1,1 %.\n- **Kredit:** Die Kredite an Unternehmen sinken um 2 %. Es wird also weniger auf Kredit investiert.\n- **Realwirtschaft:** Das BIP schrumpft um 0,3 %, die Nachfrage ist schwach.\n\nNiedrigere Zinsen machen Kredite billiger. Dadurch steigen Investitionen und Konsum und damit auch der Preisdruck.\n\n**b)** Der Denkfehler ist „je niedriger die Inflation, desto besser“. Stabile Preise heißt für die Zentralbank mittelfristig 2 %, und Abweichungen nach unten sind genauso unerwünscht wie nach oben. Bei sehr niedriger Inflation droht eine Deflation: Die Leute verschieben Käufe, und die Wirtschaft wird noch schwächer. Die Senkung passt also zum Auftrag.\n\n**c)** Regelkreis:\n1. **Messung:** Die Inflation ist 0,8 %, die Prognose 1,1 %.\n2. **Vergleich mit dem Ziel:** Es sind 2 % angestrebt, die Prognose liegt 0,9 Prozentpunkte darunter.\n3. **Entscheidung:** Der Einlagesatz wird von 3 % auf 2,25 % gesenkt.\n4. **Übertragung:** Kredite werden billiger, Investitionen und Konsum steigen.\n5. **Wirkung und neue Messung:** Nach einem Jahr ist die Inflation 1,6 %, die neue Prognose 2,0 %.\n6. **Nächste Entscheidung:** Der Zins bleibt vermutlich bei 2,25 %.\n\nDie Rückmeldung verändert die Entscheidung, weil die Prognose jetzt das Ziel trifft. Obwohl 1,6 % noch unter 2 % liegen, braucht es keine weitere Senkung, denn die bisherige wirkt erst mit Verzögerung. Würde man weiter senken, könnte die Inflation über das Ziel hinausschießen.\n\n**d)** Erfundene Angaben:\n- **Preise:** Inflation 3,4 %, Prognose in zwei Jahren 2,9 %\n- **Kredit:** Kredite an Unternehmen +7 % zum Vorjahr\n- **Realwirtschaft:** BIP +0,9 % zum Vorquartal\n\nDie Inflation bleibt ohne Eingreifen über 2 %. Die stark wachsenden Kredite und das kräftige BIP zeigen eine hohe Nachfrage, die die Preise weiter treiben kann. Höhere Zinsen bremsen das.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark. Das Lernziel „Geldpolitische Entscheidungen der EZB erklären“ ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **Daten deuten (a):** Du hast Preise, Kredit und Realwirtschaft ausgewertet und über die Nachfrage mit der Zinssenkung verbunden.\n- **Auftrag (b):** Du hast den Denkfehler genau getroffen: Das Ziel ist symmetrisch, 0,8 % sind also zu niedrig.\n- **Regelkreis (c):** Er ist vollständig, und du hast die Rückmeldung richtig genutzt. Entscheidend ist, dass die Prognose das Ziel trifft, obwohl der Messwert noch darunter liegt.\n- **Rückwärts denken (d):** Deine erfundenen Daten passen zusammen und sprechen klar für eine Erhöhung.\n\nAls Nächstes folgt die Prüfungsaufgabe **„Die Zentralbank der Modellunion und eine Küchenwerkstatt“** mit maximal 12 Punkten. Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0242e34e-e2fe-5a0f-8aed-57905c6ebb26",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Zentralbank der Modellunion und eine Küchenwerkstatt\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Die Zentralbank der Modellunion hat denselben Auftrag und dieselbe Strategie wie die Europäische Zentralbank. Sie strebt also mittelfristig eine Inflationsrate von 2 % an.\n\n### Zwei Datenlagen\nDatenlage 2 stammt aus einem viel späteren Jahr als Datenlage 1.\n\n| Angabe vor der Entscheidung | Datenlage 1 | Datenlage 2 |\n|---|---|---|\n| Inflationsrate | 3,2 % | 3,2 % |\n| Prognose für die Inflationsrate in zwei Jahren, wenn der Leitzins so bleibt | 3,4 % | 1,2 % |\n| Geldmenge M3 zum Vorjahr | +8 % | +1 % |\n| Bankkredite an Unternehmen zum Vorjahr | +9 % | −2 % |\n| reales BIP zum Vorquartal | +0,9 % | −0,4 % |\n| Einlagesatz | 1,5 % | 4 % |\n\nIn Datenlage 1 erhöhte der Rat den Einlagesatz auf 2,25 %. Wie er in Datenlage 2 entscheidet, ist noch offen.\n\n### Drei Vorschläge\nNeben dem Einlagesatz sprach der Rat in Datenlage 1 über drei weitere Vorschläge:\n- **Vorschlag X:** „Banken zahlen für Geld, das sie sich eine Woche lang bei uns leihen, künftig 2,40 % statt 1,65 % Zinsen.“\n- **Vorschlag Y:** „Bald sind Anleihen aus unserem Bestand fällig. Wir bekommen dafür 40 Milliarden Euro zurück. Davon legen wir nur 10 Milliarden Euro wieder in Anleihen an.“\n- **Vorschlag Z:** „Banken müssen künftig nur noch 1 % statt 2 % bestimmter Kundeneinlagen ohne Zinsen bei uns halten.“\n\n### Eine Werkstatt\nFrau Falk baut in ihrer Werkstatt Küchen. Die Werkstatt hat keine Schulden. Viele Kunden bestellen eine Küche, wenn sie eine Wohnung kaufen oder umbauen. Eine Küche kostete bisher 10 000 Euro. Frau Falk wollte den Preis um 6 % erhöhen. Ein Jahr nach der Erhöhung des Einlagesatzes in Datenlage 1 hat sie deutlich weniger Aufträge. Sie erhöht den Preis nun nur um 2 %.\n\n### Auszug aus Artikel 127 Absatz 1 AEUV, der hier ebenso gilt\n„Das vorrangige Ziel des Europäischen Systems der Zentralbanken […] ist es, die Preisstabilität zu gewährleisten. Soweit dies ohne Beeinträchtigung des Zieles der Preisstabilität möglich ist, unterstützt das ESZB die allgemeine Wirtschaftspolitik in der Union […].“\n\nESZB ist die Abkürzung für das Europäische System der Zentralbanken. Dazu gehören die Europäische Zentralbank und die nationalen Zentralbanken der EU-Staaten.\n\n---\n\n### Aufgaben\n\n**A.** Ein Mitarbeiter behauptet: „Alle drei Vorschläge machen Kredite für Haushalte und Betriebe eher teurer.“ Prüfe die Behauptung. Nenne für jeden Vorschlag das Instrument und erkläre, in welche Richtung und warum er die Kreditkosten beeinflusst. Berechne außerdem, um wie viele Milliarden Euro der Anleihebestand durch Vorschlag Y sinkt.\n\n**B.** Frau Falk sagt: „Ich habe keinen Kredit. Der Leitzins geht mich also nichts an.“ Zeige, dass sie sich irren kann, indem du rückwärts schließt: Beginne bei ihrer kleineren Preiserhöhung und frage bei jedem Schritt nach einer möglichen Ursache, bis du beim Beschluss des Rates ankommst. Nenne alle Zwischenschritte und begründe jeden. Berechne außerdem den geplanten und den tatsächlichen neuen Preis einer Küche. Gib an, ob die Küche gegenüber früher billiger geworden ist.\n\n**C.** Erkläre mit einer Angabe zu den Preisen, mit der Geldmenge M3 und mit einer Angabe zur Realwirtschaft, was in Datenlage 1 für die Erhöhung sprach. Ein Ratsmitglied sagt nun: „In Datenlage 2 ist die Inflationsrate genauso hoch. Also müssen wir den Leitzins wieder erhöhen.“ Beurteile diesen Schluss und begründe, welche Entscheidung du in Datenlage 2 für richtig hältst. Geh dabei auf die Prognose, auf die Kredite und darauf ein, wie schnell ein Leitzins wirkt. Gib außerdem an, um wie viele Prozentpunkte die gemessene Inflationsrate vom Ziel abweicht.\n\n**D.** Ein Wirtschaftsverband kritisiert die Erhöhung in Datenlage 1: „Sie bremst die Wirtschaft. Die Zentralbank soll aber auch die Wirtschaftspolitik unterstützen. Also passt die Erhöhung nicht zu ihrem Auftrag.“ Gib zuerst an, ob die Erhöhung die Wirtschaft bremsen kann. Beurteile dann den Schluss mit dem Wortlaut von Artikel 127 und der gemessenen oder der prognostizierten Inflationsrate aus Datenlage 1. Ein Jahr nach der Erhöhung liegt die neue Prognose für die Zeit in zwei Jahren noch immer bei 3,4 %, wenn der Leitzins so bleibt. Gib an, mit welchem Wert der Rat sie vergleicht. Entscheide, was der Rat als Nächstes tun sollte, und begründe deine Entscheidung kurz mit der neuen Prognose."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Prüfung der Behauptung**\n- **X:** Das ist der **Hauptrefinanzierungssatz** (Leitzins für einwöchige Kredite an Banken). Er steigt von 1,65 % auf 2,40 %. Für die Banken wird es teurer, sich Geld zu leihen, und das geben sie weiter. Kredite werden also eher **teurer**.\n- **Y:** Das ist der **Abbau des Anleihebestands** (quantitative Straffung). Die Zentralbank kauft weniger Anleihen nach. Die Nachfrage nach Anleihen sinkt, ihre Kurse fallen eher und die Renditen steigen. Auch die Banken haben weniger Zentralbankgeld. Vor allem langfristige Kredite werden eher **teurer**.\n  - Rechnung: 40 − 10 = **30 Milliarden Euro** weniger Bestand.\n- **Z:** Das ist die **Mindestreserve**. Der Satz sinkt von 2 % auf 1 %. Banken müssen weniger Geld unverzinst halten, haben geringere Kosten und mehr freie Mittel. Kredite werden eher **billiger**.\n\nDie Behauptung ist also **falsch**: Sie stimmt für X und Y, aber nicht für Z.\n\n**B. Frau Falk, rückwärts geschlossen**\n1. Sie erhöht den Preis nur um 2 %. *Mögliche Ursache:* Sie hat deutlich weniger Aufträge und will nicht noch mehr Kunden abschrecken.\n2. Weniger Aufträge. *Ursache:* Weniger Kunden kaufen eine Wohnung oder bauen um, und daran hängt oft die Küchenbestellung.\n3. Weniger Käufe und Umbauten. *Ursache:* Kredite dafür sind teurer geworden, sodass sich manche das nicht mehr leisten können oder warten.\n4. Teurere Kredite. *Ursache:* Für die Banken ist Geld teurer. Bei der Zentralbank bekommen sie jetzt mehr Zinsen für Einlagen und verleihen deshalb nicht billiger als vorher.\n5. Das liegt am **Beschluss des Rates**, den Einlagesatz von 1,5 % auf 2,25 % zu erhöhen.\n\nSie kann sich also irren: Auch ohne eigenen Kredit trifft sie der Leitzins über ihre Kunden. Sicher ist das nicht, denn die Aufträge könnten auch andere Ursachen haben, z. B. neue Konkurrenz.\n\nPreise:\n- geplant: 10 000 € · 1,06 = **10 600 €**\n- tatsächlich: 10 000 € · 1,02 = **10 200 €**\n\nDie Küche ist **nicht billiger** geworden. Sie kostet 200 € mehr als früher, nur 400 € weniger als geplant.\n\n**C. Datenlagen**\nFür die Erhöhung in Datenlage 1 sprach:\n- **Preise:** 3,2 % Inflation und eine Prognose von 3,4 %, also über 2 % und ohne Eingreifen eher steigend.\n- **Geld:** M3 wächst mit +8 % stark. Es ist viel Geld für Nachfrage da (dazu +9 % Kredite).\n- **Realwirtschaft:** Das BIP wächst kräftig um 0,9 %, die hohe Nachfrage kann die Preise weiter treiben.\n\nDie gemessene Inflation weicht in beiden Lagen um 3,2 − 2 = **1,2 Prozentpunkte** nach oben ab.\n\nDer Schluss des Ratsmitglieds ist **falsch**. Ein Leitzins wirkt erst mit Verzögerung, oft erst nach ein bis zwei Jahren. Deshalb zählt vor allem die Prognose und nicht nur der heutige Wert. In Datenlage 2 liegt sie bei 1,2 %, also 0,8 Prozentpunkte **unter** dem Ziel. Die Kredite sinken um 2 %, M3 wächst kaum und das BIP schrumpft um 0,4 %.\n\nIch halte eine **Senkung** für richtig, z. B. von 4 % auf 3,5 %. Schrittweise deshalb, weil die aktuelle Inflation noch bei 3,2 % liegt und man prüfen sollte, ob sie wirklich zurückgeht. Eine weitere Erhöhung würde die Wirtschaft noch mehr bremsen und die Inflation noch weiter unter das Ziel drücken.\n\n**D. Kritik des Verbands**\nJa, die Erhöhung **kann die Wirtschaft bremsen**, weil teurere Kredite Investitionen und Konsum dämpfen.\n\nDer Schluss daraus ist trotzdem falsch. Nach Artikel 127 ist das „vorrangige Ziel“ die Preisstabilität. Die Wirtschaftspolitik wird nur unterstützt, „soweit dies ohne Beeinträchtigung des Zieles der Preisstabilität möglich ist“. In Datenlage 1 lag die Prognose mit 3,4 % deutlich über 2 %, die Preisstabilität war also gefährdet. Die Erhöhung passt deshalb zum Auftrag.\n\nEin Jahr später vergleicht der Rat die neue Prognose von 3,4 % mit dem Ziel von **2 %**. Er sollte den Einlagesatz **weiter erhöhen**, z. B. von 2,25 % auf 2,75 %. Die Prognose gilt für den jetzigen Zins und liegt immer noch 1,4 Prozentpunkte über dem Ziel. Die bisherige Erhöhung reicht also nicht aus, auch wenn sie noch nachwirkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Die Zentralbank der Modellunion und eine Küchenwerkstatt“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Drei Vorschläge | 3 / 3 | Instrument, Richtung und Grund stimmen bei allen drei. Du hast Z als Ausnahme erkannt und die 30 Milliarden Euro richtig berechnet. |\n| **B** Werkstatt | 3 / 3 | Die Kette vom Preis bis zum Ratsbeschluss ist vollständig, beide Preise stimmen, und die Küche ist nicht billiger geworden. |\n| **C** Zwei Datenlagen | 3 / 3 | Gleiche Inflation heißt nicht gleiche Entscheidung. Das hast du mit Prognose, Krediten und Wirkungsverzögerung begründet. |\n| **D** Auftrag | 3 / 3 | Du hast die Bremswirkung eingeräumt, den Vorrang der Preisstabilität am Wortlaut gezeigt und die nächste Entscheidung mit der Prognose begründet. |\n\n**Ergänzungen aus der Musterlösung** (ohne Einfluss auf die Punkte):\n- **Zu A, Vorschlag Y:** Für Banken werden Anleihen mit höherer Rendite zur attraktiveren Alternative zu langfristigen Krediten. Auch deshalb verlangen sie für solche Kredite eher mehr Zins.\n- **Zu B:** Überweist ein Kreditkunde Geld an eine andere Bank, verliert seine Bank Zentralbankguthaben und damit die höheren Zinsen darauf. Außerdem gibt es einen zweiten Weg über das Einkommen: Bekommen andere Betriebe weniger Aufträge, zahlen sie womöglich weniger Löhne und Gewinne, und weniger Menschen können sich eine Küche leisten.\n- **Zu C und D:** Deine Entscheidungen sind gut begründet. Abwarten wäre mit passender Begründung in beiden Fällen auch vertretbar gewesen.\n\nAls Nächstes käme das Thema **„Preis- und Zinsniveauwirkungen makroökonomisch analysieren“**: wem höhere oder niedrigere Zinsen und Preise nützen und schaden.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05761c69-a3bb-5926-aa31-abc7275d5939",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.8
+   }
+  }
+ ]
+}

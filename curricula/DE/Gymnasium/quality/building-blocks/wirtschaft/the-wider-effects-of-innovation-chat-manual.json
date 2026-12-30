@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7afd9606-73a4-5c29-9a64-dfa4bc9d6936",
+ "label": "the-wider-effects-of-innovation",
+ "title": "Was eine Neuerung auslöst",
+ "taskId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+ "contentSha256": "sha256:0b6f11522508667d1085ecc93e1e00d2c816946ea5042a990a815252730afd62",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 191,
+   "firstGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 190
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f90e4741-368b-5524-8053-417d06197c80",
+     "completed": true,
+     "turn": 196,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 193,
+   "conversation": 31,
+   "stoppedAtGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 194,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47f3d0f477547545c530fef472ef51478eb83ca80a650f6d67b6e5288ab002f6",
+    "rubricRevision": "sha256:ec55fa4c0e1f51e37e61717dea3f6c4036096484908784629b592bfbbe4fa070",
+    "fingerprint": "sha256:273ef64c564bfa6ca1f8534c8dfa331050a39fc6ae7d444e6e12e7a36f39183f",
+    "passedAt": "2026-12-28T22:21:58.862243Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 198,
+   "taskCoverage": 1,
+   "handedInTurn": 199,
+   "evaluatedInTurn": 199,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 199,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 199,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47f3d0f477547545c530fef472ef51478eb83ca80a650f6d67b6e5288ab002f6",
+    "rubricRevision": "sha256:ec55fa4c0e1f51e37e61717dea3f6c4036096484908784629b592bfbbe4fa070",
+    "fingerprint": "sha256:273ef64c564bfa6ca1f8534c8dfa331050a39fc6ae7d444e6e12e7a36f39183f",
+    "passedAt": "2026-12-28T22:21:58.862243Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "toTitle": "Sparen und Investieren im erweiterten Kreislauf verbinden",
+   "to": {
+    "outside": true
+   },
+   "turn": 200,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 190,
+   "goalId": "f90e4741-368b-5524-8053-417d06197c80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 198,
+   "goalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 200,
+   "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:19:49.584Z",
+   "endedAt": "2026-12-28T22:20:15.622Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T22:20:16.282Z",
+   "endedAt": "2026-12-28T22:22:26.098Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f90e4741-368b-5524-8053-417d06197c80": "Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren",
+  "a9da0a63-fc1b-57e5-a703-8a0b534d78da": "Der Container kommt nach Modellhafen",
+  "2fc060cb-6a40-5f27-bba1-7d283ef3ec50": "Sparen und Investieren im erweiterten Kreislauf verbinden",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "26ebbe6e-6512-520d-80a4-2e7e80f29f72": "Wirtschafts-, Sozial- und Umweltstatistiken auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.627,
+  "learnerUsd": 0.1046,
+  "totalUsd": 0.7316
+ },
+ "startedAt": "2026-12-28T22:19:49.584Z",
+ "finishedAt": "2026-12-28T22:22:26.098Z",
+ "transcript": [
+  {
+   "index": 190,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren**\n\nDie Leitfrage: Wer merkt etwas von einer Neuerung in einer Fabrik, obwohl er nie dort war? Du verfolgst die Wirkung Schritt für Schritt nach draußen und prüfst, wovon sie abhängt und welche Ziele sich dabei in die Quere kommen.\n\nWenn du möchtest, erkläre ich das zuerst an einem Beispiel. Sonst kannst du direkt loslegen:\n\n### T-Shirts erst nach der Bestellung\n\nAlle Betriebe und Zahlen sind erfunden.\n\nDie Näherei Fadenlauf nähte bisher 50 000 T-Shirts im Jahr auf Vorrat. Davon verkaufte sie 40 000. Den Rest warf sie weg. Nun hat sie eine neue Anlage, die ein T-Shirt erst nach der Bestellung zuschneidet und näht. Deshalb stellt Fadenlauf jetzt nur noch 40 000 T-Shirts im Jahr her und verkauft alle. Die Kosten je verkauftem T-Shirt sinken von 12 auf 10 Euro.\n\nFür ein T-Shirt braucht man 1,5 Quadratmeter Stoff. Fadenlauf kauft jedes Jahr bei der Weberei Garnwald genau so viel Stoff, wie es im selben Jahr verarbeitet. Die Weberei ist der größte Arbeitgeber in einem kleinen Ort.\n\n**a)** Berechne, wie viel Stoff Fadenlauf im Jahr vorher und nachher kauft. Erkläre dann in drei Schritten, wie die neue Anlage auf die Weberei und ihren Ort wirken kann. Gib zu jedem Schritt den Grund an.\n\n**b)** Nenne zwei Ziele, die hier in Konflikt geraten. Erkläre am Fall, warum mehr vom einen weniger vom anderen bedeutet.\n\n**c)** Jetzt rückwärts: Zwei Jahre später kauft Fadenlauf wieder so viel Stoff wie vor der Umstellung. Die Näherei verkauft weiterhin alle T-Shirts, die sie näht. Berechne, wie viele T-Shirts Fadenlauf jetzt im Jahr verkauft. Erschließe eine Wirkungskette, die von der neuen Anlage dorthin geführt haben kann. Sag auch, was das für den Verbrauch von Stoff bedeutet.\n\n**d)** Die Chefin von Fadenlauf sagt kurz nach der Umstellung: „Wir werfen nichts mehr weg. Davon haben alle etwas.“ Erkläre ihren Denkfehler. Nenne eine Bedingung, unter der die Beschäftigten der Weberei den Wandel leichter verkraften."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f90e4741-368b-5524-8053-417d06197c80",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 121
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren**\n\n**1. Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig. Wenn du sie zuerst machen willst, schreib einfach „Karten“.\n\n**2. Direkt zum Lernziel:** Es geht darum, wie eine Neuerung in einem Betrieb auch Menschen trifft, die nie dort waren, und wer dabei gewinnt oder verliert.\n\nEin erfundenes Beispiel: Die Fabrik Holzfein baut Regale und setzt jetzt einen Roboter ein.\n- Ein Regal braucht nur noch 1 statt 2 Arbeitsstunden.\n- Die Kosten je Regal sinken von 80 € auf 65 €.\n- Holzfein senkt den Preis von 90 € auf 80 €, um mehr Regale zu verkaufen.\n\n**Wer außerhalb der Fabrik könnte davon etwas merken, und warum?** Eine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Kundinnen und Kunden etwas merken, weil die Regale günstiger werden, und andere Regalhersteller, weil sie bei 80 € mithalten müssen oder Aufträge verlieren. Vielleicht auch Zulieferer, wenn Holzfein mehr Regale verkauft und deshalb mehr Holz bestellt.",
+   "coach": [
+    "Das passt, und du hast jeweils den Grund mitgeliefert:\n\n- **Kunden:** Sie sparen 10 € je Regal und können das Geld anderswo ausgeben.\n- **Konkurrenten:** Wechseln Kunden zu Holzfein, verkaufen die anderen weniger oder müssen mit dem Preis nachziehen.\n- **Zulieferer:** Deine Bedingung „wenn Holzfein mehr Regale verkauft“ ist wichtig. Bei gleichem Holzbedarf je Regal wird dann auch mehr Holz bestellt.\n\nEin vierter Weg fehlt noch: die **Löhne**. Holzfein baut jetzt vielleicht 14.000 statt 10.000 Regale, braucht dafür aber nur 14.000 statt 20.000 Arbeitsstunden. Werden bezahlte Stunden gekürzt, haben Beschäftigte weniger Einkommen, und das können auch Läden in der Stadt spüren.\n\nJetzt du an einem neuen Fall. Alle Betriebe und Zahlen sind erfunden.\n\n**T-Shirts erst nach der Bestellung**\n\nDie Näherei Fadenlauf nähte bisher 50.000 T-Shirts im Jahr auf Vorrat. Davon verkaufte sie 40.000. Den Rest warf sie weg. Nun hat sie eine neue Anlage, die ein T-Shirt erst nach der Bestellung zuschneidet und näht. Deshalb stellt Fadenlauf jetzt nur noch 40.000 T-Shirts im Jahr her und verkauft alle. Die Kosten je verkauftem T-Shirt sinken von 12 auf 10 Euro.\n\nFür ein T-Shirt braucht man 1,5 Quadratmeter Stoff. Fadenlauf kauft jedes Jahr bei der Weberei Garnwald genau so viel Stoff, wie es im selben Jahr verarbeitet. Die Weberei ist der größte Arbeitgeber in einem kleinen Ort.\n\n**a)** Berechne, wie viel Stoff Fadenlauf im Jahr vorher und nachher kauft. Erkläre dann in drei Schritten, wie die neue Anlage auf die Weberei und ihren Ort wirken kann. Gib zu jedem Schritt den Grund an.\n\n**b)** Nenne zwei Ziele, die hier in Konflikt geraten. Erkläre am Fall, warum mehr vom einen weniger vom anderen bedeutet.\n\nSchick mir deine Lösung zu a) und b). Danach folgen noch zwei Teile."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bei dieser Einheit ist **1 Lernkarte fällig**. Wenn du magst, mach die zuerst. Sag einfach „Karte“.\n\nOder wir steigen direkt ein:\n\n**Dein aktives Lernziel: Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren**\n\nEs gehört zur Einheit „Was eine Neuerung auslöst“. Eine **Innovation** ist ein neues oder deutlich verbessertes Produkt oder Verfahren, das ein Betrieb anbietet oder einsetzt.\n\nEin erfundenes Beispiel: In der Regalfabrik Holzfein sägt und bohrt seit Januar ein Roboter. Ein Regal braucht nur noch 1 Arbeitsstunde statt 2, und die Kosten je Regal sinken von 80 auf 65 Euro.\n\n**Wer könnte davon etwas merken, obwohl er nie in der Fabrik war, und warum?**\n\nSchreib einfach deine erste Idee, sie muss nicht vollständig sein. Wenn dir das Thema neu ist, sag „erklär mal“, dann gehe ich die Wirkungen mit dir am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Kundschaft merkt etwas, weil Regale billiger werden könnten, wenn Holzfein die 15 Euro Ersparnis teilweise weitergibt. Auch andere Regalhersteller spüren das, weil sie dann unter Preisdruck geraten und vielleicht selbst einen Roboter anschaffen oder Aufträge verlieren.",
+   "coach": [
+    "Das ist ein guter Start. Du hast zwei Wirkungswege gefunden und jeweils begründet. Stark ist auch dein **„teilweise weitergibt“**, denn sinkende Kosten senken den Preis nicht automatisch. Ob Holzfein die Ersparnis weitergibt, hängt unter anderem davon ab, wie stark die Konkurrenz ist: Müssen Kunden bei Holzfein kaufen, kann es den Vorteil eher selbst behalten.\n\nDie Wirkung kann noch weiter reichen als bis zu Kunden und Konkurrenten. Probier das an einem neuen Fall aus:\n\n### T-Shirts erst nach der Bestellung\n\nAlle Betriebe und Zahlen sind erfunden.\n\nDie Näherei Fadenlauf nähte bisher 50 000 T-Shirts im Jahr auf Vorrat. Davon verkaufte sie 40 000. Den Rest warf sie weg. Nun hat sie eine neue Anlage, die ein T-Shirt erst nach der Bestellung zuschneidet und näht. Deshalb stellt Fadenlauf jetzt nur noch 40 000 T-Shirts im Jahr her und verkauft alle. Die Kosten je verkauftem T-Shirt sinken von 12 auf 10 Euro.\n\nFür ein T-Shirt braucht man 1,5 Quadratmeter Stoff. Fadenlauf kauft jedes Jahr bei der Weberei Garnwald genau so viel Stoff, wie es im selben Jahr verarbeitet. Die Weberei ist der größte Arbeitgeber in einem kleinen Ort.\n\n**a)** Berechne, wie viel Stoff Fadenlauf im Jahr vorher und nachher kauft. Erkläre dann in drei Schritten, wie die neue Anlage auf die Weberei und ihren Ort wirken kann. Gib zu jedem Schritt den Grund an.\n\n**b)** Nenne zwei Ziele, die hier in Konflikt geraten. Erkläre am Fall, warum mehr vom einen weniger vom anderen bedeutet.\n\n**c)** Jetzt rückwärts: Zwei Jahre später kauft Fadenlauf wieder so viel Stoff wie vor der Umstellung. Die Näherei verkauft weiterhin alle T-Shirts, die sie näht. Berechne, wie viele T-Shirts Fadenlauf jetzt im Jahr verkauft. Erschließe eine Wirkungskette, die von der neuen Anlage dorthin geführt haben kann. Sag auch, was das für den Verbrauch von Stoff bedeutet.\n\n**d)** Die Chefin von Fadenlauf sagt kurz nach der Umstellung: „Wir werfen nichts mehr weg. Davon haben alle etwas.“ Erkläre ihren Denkfehler. Nenne eine Bedingung, unter der die Beschäftigten der Weberei den Wandel leichter verkraften.\n\nDu kannst alles auf einmal beantworten oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorher: 50 000 × 1,5 = 75 000 m². Nachher: 40 000 × 1,5 = 60 000 m². Das sind 15 000 m² weniger, also 20 %.\n\n1. Fadenlauf näht nur noch auf Bestellung und kauft deshalb weniger Stoff. Die Weberei hat dadurch weniger Aufträge und weniger Umsatz (falls sie keine neuen Kunden findet).\n2. Weil weniger zu weben ist, braucht sie weniger Arbeitsstunden. Es kann Kurzarbeit geben oder Stellen fallen weg.\n3. Die Beschäftigten haben dann weniger Einkommen und geben im Ort weniger aus. Läden und Handwerker merken das. Weil die Weberei der größte Arbeitgeber ist, trifft es den Ort besonders.\n\n**b)** Ressourcen bzw. Umwelt schonen steht gegen die Sicherung der Arbeitsplätze in der Weberei. Je weniger Shirts auf Halde genäht und weggeworfen werden, desto weniger Stoff wird gebraucht. Das spart Rohstoffe, aber damit sinkt auch die Arbeit in der Weberei.\n\n**c)** Fadenlauf kauft wieder 75 000 m². 75 000 : 1,5 = **50 000 T-Shirts**, und alle werden verkauft, also 10 000 mehr als früher.\n\nMögliche Kette: neue Anlage → Kosten je Shirt sinken von 12 auf 10 Euro → Fadenlauf senkt den Preis, z. B. wegen der Konkurrenz → mehr Leute kaufen, oder sie kaufen öfter → 50 000 Shirts → wieder 75 000 m² Stoff. Dass der Preis gesunken ist, steht nicht im Fall, das ist meine Annahme.\n\nFür den Stoff heißt das: Der Verbrauch ist wieder so hoch wie vorher, die Einsparung ist durch die größere Menge aufgezehrt. Pro verkauftem Shirt braucht man zwar weniger (früher 75 000 : 40 000 = 1,875 m², jetzt 1,5 m²), insgesamt wird aber nichts gespart.\n\n**d)** Die Chefin schließt vom Vorteil für ihren Betrieb (und beim Abfall für die Umwelt) auf alle. Die Weberei, ihre Beschäftigten und der Ort haben aber erst einmal Nachteile.\n\nDie Beschäftigten verkraften den Wandel leichter, wenn es in der Region andere Arbeit gibt und sie dafür umgeschult oder weitergebildet werden.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Folgen einer Innovation“ ist damit gemeistert und gespeichert.**\n\n- **a)** Deine Rechnung stimmt, und die Kette von der Weberei bis in den Ort ist lückenlos begründet. Der Vorbehalt „falls sie keine neuen Kunden findet“ ist wichtig.\n- **b)** Du hast den Konflikt zwischen Ressourcenschonung und Arbeitsplätzen direkt am Fall erklärt.\n- **c)** Die 50 000 T-Shirts sind richtig. Du hast offen gesagt, dass die Preissenkung deine Annahme ist. Stark ist auch die Unterscheidung: weniger Stoff **je verkauftem Shirt**, aber **insgesamt** keine Einsparung. Diesen Mengeneffekt nennt man Rebound-Effekt.\n- **d)** Du hast gezeigt, wer zunächst verliert, und mit anderer Arbeit in der Region plus Weiterbildung eine passende Bedingung genannt.\n\nBei dieser Einheit ist **1 Lernkarte fällig**. Die würde ich zuerst machen. Danach käme die Prüfung **„Der Container kommt nach Modellhafen“**.\n\nSollen wir so weitermachen (erst die Karte), oder möchtest du noch Fragen zur Innovation klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f90e4741-368b-5524-8053-417d06197c80",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f90e4741-368b-5524-8053-417d06197c80",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a9da0a63-fc1b-57e5-a703-8a0b534d78da"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Beantworte und bewerte sie dort, und schreib danach **„weiter“**. Dann geht es mit der Prüfung „Der Container kommt nach Modellhafen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 122,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Der Container kommt nach Modellhafen**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite sie allein und gib alles **einmal zusammen** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n**Material: Geschichte**\n\nFrüher luden Hafenarbeiter jede Kiste und jeden Sack einzeln um. Diese Fracht heißt Stückgut. Am 26. April 1956 fuhr das Schiff Ideal X mit 58 Containern von Port Newark nach Houston. Container sind große Behälter mit festen Maßen. Ein Kran hebt sie geschlossen vom Schiff auf Bahn oder Lastwagen. Ein Branchenvergleich von 1970 aus den USA nennt für rund 11 000 Tonnen Fracht diese Arbeitszeit im Hafen:\n\n| Verfahren | Arbeitsstunden |\n|---|---|\n| Stückgut | 10 584 |\n| Container | 546 |\n\n**Material: zwei Hafenstädte**\n\nAlles Folgende ist erfunden. Modellhafen und Inselhafen liegen in verschiedenen Ländern. Beide Häfen stellen im selben Jahr von Stückgut auf Container um. Reedereien sind Unternehmen, die mit Schiffen Fracht befördern. Der Frachtpreis ist das Geld, das Händler ihnen für den Transport zahlen. Er wird in beiden Häfen jeden Monat neu ausgehandelt.\n\n| Euro je Tonne | Modellhafen | Inselhafen |\n|---|---|---|\n| Kosten der Reedereien vorher | 100 | 100 |\n| Kosten der Reedereien nachher | 60 | 60 |\n| Frachtpreis vorher | 110 | 110 |\n| Frachtpreis nachher | 68 | 107 |\n\nIn Modellhafen wurden vorher 110 000 Tonnen Fracht im Monat umgeladen. Nachher sind es 550 000 Tonnen. Für je 11 000 Tonnen braucht man dort genau die Arbeitsstunden aus dem Vergleich von 1970.\n\nIn der Stadt Modellhafen steht eine Schuhfabrik, die nur im eigenen Land verkauft. Viele ihrer Beschäftigten essen mittags im Café nebenan. Über den Hafen kommen auch Schuhe aus fernen Ländern ins Land.\n\n300 frühere Hafenarbeiter von Modellhafen können die neuen Kräne nicht bedienen und finden keine Stelle. Sie fordern eine Abgabe: Die Reedereien sollen zwei Jahre lang 2 Euro je Tonne an die Stadt zahlen. Mit dem Geld bezahlt die Stadt den 300 Menschen eine Weiterbildung für Kräne und Lager. Zurzeit suchen Betriebe in der Stadt dafür 120 Leute. Der Frachtpreis würde durch die Abgabe von 68 auf 70 Euro je Tonne steigen. Ein Nachbarhafen verlangt keine Abgabe.\n\n---\n\n### Aufgaben\n\n**A.** Das Café neben der Schuhfabrik hat mit dem Hafen nichts zu tun. Trotzdem kann es wegen des Containers weniger einnehmen. Erkläre in vier Schritten einen möglichen Weg vom gesunkenen Frachtpreis in Modellhafen über die Schuhfabrik und ihre Beschäftigten bis zum Café. Gib zu jedem Schritt den Grund an. Nenne außerdem eine Gruppe, die durch dieselben billigeren Transporte gewinnt, und sag, wodurch.\n\n**B.** Berechne für beide Häfen, wie viel Euro je Tonne den Reedereien vorher und nachher nach Abzug ihrer Kosten übrig bleiben. Wer erhält in Inselhafen den größten Teil der Ersparnis? Leite aus den Zahlen eine mögliche Erklärung dafür ab, dass die Reedereien dort nur wenig von der Ersparnis an die Händler weitergeben. Erkläre, wie das zustande kommen kann.\n\n**C.** Ein Sprecher der Reedereien sagt: „In Modellhafen wird heute fünfmal so viel Fracht umgeladen wie früher. Die Arbeit an der zusätzlichen Fracht gleicht die eingesparte Arbeit im Hafen also aus.“ Berechne, wie viele Arbeitsstunden im Monat der Container bei der früheren Frachtmenge einspart. Berechne auch, wie viele Arbeitsstunden im Monat die zusätzliche Fracht nach der Umstellung braucht. Beurteile damit die Behauptung und erkläre, was der Sprecher übersieht. Gib außerdem einen Grund an, warum die Stunden im Hafen allein nicht zeigen, wie sich die Arbeit im ganzen Land verändert.\n\n**D.** Nenne zwei Ziele, die bei der geforderten Abgabe in Konflikt geraten, und erkläre, warum die Abgabe das eine fördert und das andere erschwert. Entscheide dann, ob die Stadt Modellhafen die Abgabe einführen soll. Stelle dazu einen Grund dafür und einen Grund dagegen gegenüber, stütze beide auf das Material und begründe, welcher schwerer wiegt. Nenne außerdem eine Bedingung, von der abhängt, ob die Abgabe den früheren Hafenarbeitern wirklich hilft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9da0a63-fc1b-57e5-a703-8a0b534d78da"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vom Frachtpreis zum Café**\n\n1. Der Frachtpreis sinkt von 110 auf 68 Euro je Tonne. Dadurch lassen sich Schuhe aus fernen Ländern billiger ins Land bringen, und Händler können sie billiger anbieten (wenn sie den Vorteil weitergeben).\n2. Die Schuhfabrik verkauft dann weniger, weil ein Teil der Kundschaft zu den billigeren Importschuhen wechselt. Sie verkauft nur im Inland und kann das nicht durch Exporte ausgleichen.\n3. Weil sie weniger absetzt, produziert sie weniger. Es kommt zu Kurzarbeit oder Entlassungen.\n4. Die Beschäftigten haben weniger Einkommen, oder es sind weniger von ihnen mittags da. Deshalb verkauft das Café weniger Essen und nimmt weniger ein.\n\nGewinnen können die Verbraucher, weil sie Schuhe und andere Importwaren billiger bekommen.\n\n**B. Was den Reedereien bleibt (Frachtpreis minus Kosten)**\n\n| Euro je Tonne | Modellhafen | Inselhafen |\n|---|---|---|\n| vorher | 110 − 100 = 10 | 110 − 100 = 10 |\n| nachher | 68 − 60 = 8 | 107 − 60 = 47 |\n\nDie Ersparnis ist in beiden Häfen 100 − 60 = 40 Euro. In Inselhafen sinkt der Preis nur um 3 Euro. Die Reedereien behalten also 37 von 40 Euro (92,5 %) und erhalten den größten Teil. In Modellhafen sinkt der Preis dagegen um 42 Euro, also sogar etwas mehr als die Kosten.\n\nMögliche Erklärung: In Inselhafen gibt es wenig Wettbewerb, z. B. nur eine Reederei, oder die wenigen sprechen sich ab. Die Händler können bei den monatlichen Verhandlungen dann nicht zu einem billigeren Anbieter wechseln, und die Reedereien müssen den Preis kaum senken. Bei viel Konkurrenz würden sie sich dagegen unterbieten. Bewiesen ist das mit den Zahlen aber nicht.\n\n**C. Behauptung des Sprechers**\n\nFrühere Menge: 110 000 t = 10 × 11 000 t\n- Stückgut: 10 × 10 584 = 105 840 Stunden\n- Container: 10 × 546 = 5 460 Stunden\n- **Einsparung: 100 380 Stunden im Monat**\n\nZusätzliche Menge: 550 000 − 110 000 = 440 000 t = 40 × 11 000 t\n- 40 × 546 = **21 840 Stunden im Monat**\n\nDie Behauptung ist falsch. 21 840 Stunden sind viel weniger als 100 380. Insgesamt braucht man nachher 5 460 + 21 840 = 27 300 Stunden statt 105 840, also 78 540 weniger (Probe: 50 × 546 = 27 300).\n\nDer Sprecher übersieht, dass jede Tonne nur noch rund ein Zwanzigstel der früheren Arbeit braucht (546 : 10 584 ≈ 5 %). Für gleich viele Stunden müsste die Menge mehr als 19-mal so groß sein, nicht nur 5-mal.\n\nFür das ganze Land reichen die Hafenstunden nicht, weil sich auch anderswo Arbeit verändert: Bei Lagern, Bahn und Lastwagen kann mehr entstehen, in Betrieben wie der Schuhfabrik kann welche wegfallen.\n\n**D. Die Abgabe**\n\nZielkonflikt: Absicherung bzw. neue Chancen für die Verlierer des Wandels gegen billigen Transport und Wettbewerbsfähigkeit des Hafens. Die Abgabe bringt Geld für die Weiterbildung, macht aber die Fracht teurer (70 statt 68 Euro).\n\nDafür: Die 300 finden keine Stelle, und Betriebe suchen 120 Leute für Kräne und Lager. Die Weiterbildung kann beides zusammenbringen. Bei gleicher Menge kämen 2 × 550 000 = 1,1 Mio. Euro im Monat zusammen.\n\nDagegen: Der Nachbarhafen verlangt keine Abgabe. Reedereien oder Händler könnten dorthin ausweichen, dann gäbe es in Modellhafen weniger Fracht, weniger Arbeit und weniger Einnahmen aus der Abgabe.\n\nEntscheidung: **Ja, einführen**, befristet auf zwei Jahre. Der Grund dafür wiegt für mich schwerer, weil die 300 ohne Hilfe kaum wieder Arbeit finden. Der Aufschlag ist mit 2 Euro (etwa 3 %) klein, und der Preis liegt immer noch weit unter den früheren 110 Euro. Das Risiko mit dem Nachbarhafen bleibt aber: Wenn viele Schiffe abwandern, müsste man neu entscheiden. 1,1 Mio. im Monat wären in zwei Jahren 26,4 Mio. Euro, also 88 000 Euro je Person. Falls die Weiterbildung weniger kostet, könnte auch eine niedrigere Abgabe reichen.\n\nBedingung: Die Abgabe hilft nur, wenn die Weitergebildeten danach wirklich eingestellt werden. Aktuell gibt es 120 Stellen für 300 Menschen. Es müssten also weitere Stellen entstehen, sonst gehen mindestens 180 leer aus, falls keine andere Arbeit dazukommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Prüfung ist damit **gemeistert und gespeichert**. Auf deiner Liste sind jetzt alle Prüfungen der Einführungsphase bestanden.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Vier begründete Schritte vom Frachtpreis bis zum Café, ohne Sprung, und die Verbraucher als Gewinner mit Begründung |\n| **B** | 3 / 3 | Alle vier Werte richtig (10 → 8 und 10 → 47), Anteil der Reedereien (37 von 40 Euro) und schwacher Wettbewerb als Erklärung |\n| **C** | 3 / 3 | 100 380 gegen 21 840 Stunden, der Denkfehler erklärt und Arbeit außerhalb des Hafens berücksichtigt |\n| **D** | 3 / 3 | Zielkonflikt, beide Seiten mit Material belegt, klar gewichtet und eine passende Bedingung genannt |\n\n**Besonders stark:** Du hast die Grenzen deiner Aussagen benannt, etwa bei B („bewiesen ist das nicht“). Deine Überlegung in C, dass die Menge mehr als 19-mal so groß sein müsste, geht über das Verlangte hinaus.\n\n**Ergänzungen aus der Musterlösung:**\n- **A:** Die Schuhfabrik könnte auch erst ihre Preise senken. Sinkt der Umsatz trotzdem, kürzt sie womöglich Stunden. Gewinnen können außerdem Betriebe, die ins Ausland liefern.\n- **B:** Auch knappe Transportplätze könnten den hohen Preis erklären. Wenn die Schiffe ohnehin fast voll sind, bringt ein niedrigerer Preis kaum zusätzliche Fracht.\n- **D:** Auch die Entscheidung gegen die Abgabe wäre mit guter Begründung voll gewertet worden.\n\n**Ein Tipp ohne Punktabzug:** Deine 26,4 Mio. Euro setzen voraus, dass die Frachtmenge gleich bleibt. Wandert Fracht zum Nachbarhafen ab, was du selbst als Risiko nennst, kommt weniger zusammen.\n\nIm aktuellen Lernbereich ist kein weiteres Ziel offen, als Nächstes kannst du also einen neuen Bereich wählen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+      "expectedStateVersion": 124,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9da0a63-fc1b-57e5-a703-8a0b534d78da",
+      "savedMastery": 1,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Zur Prüfung habe ich keine Fragen mehr, und den Hinweis zu den 26,4 Mio. Euro habe ich verstanden: Wandert Fracht ab, kommt auch weniger Geld zusammen.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Lass uns mit dem neuen Bereich weitermachen. Wenn du einen als nächsten Schritt empfiehlst, nehme ich den.",
+   "coach": [
+    "Ich habe den Bereich „Sekundarstufe II“ eingestellt und das dort vorgeschlagene erste Ziel gestartet. Es kann losgehen.\n\n**Dein aktives Lernziel: Sparen und Investieren im erweiterten Kreislauf verbinden**\n\nEs gehört zur Einheit „Wenn alle weniger ausgeben“. Du kennst schon Geld- und Güterströme. Jetzt kommen **Banken und Ausland** in den Wirtschaftskreislauf.\n\nDie Ausgangsfrage: In einem Modellland wollen plötzlich alle Haushalte mehr sparen. Sie bringen das Geld zur Bank. Emil sagt: **„Dort wird es ja investiert.“**\n\nDabei heißt:\n- **Sparen:** Haushalte geben einen Teil ihres Einkommens nach Steuern nicht aus.\n- **Investieren:** Unternehmen kaufen zum Beispiel Maschinen oder Gebäude.\n\n**Stimmt Emils Satz immer? Was könnte mit den Unternehmen und den Einkommen passieren, wenn alle weniger kaufen?**\n\nSchreib deine erste Vermutung. Wenn du lieber zuerst den Kreislauf mit Zahlen erklärt haben möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-gk:structure:economics-sekii-gk"
+      ],
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 126
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2fc060cb-6a40-5f27-bba1-7d283ef3ec50"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 3.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,1077 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "725799f8-56d5-56f4-86a4-1d79a01ecbc1",
+ "label": "how-a-product-reaches-its-customers",
+ "title": "Wie ein Produkt seine Käufer erreicht",
+ "taskId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+ "contentSha256": "sha256:5166bad02c085ddb781ddd6917897aeadb2f868a5d474387fb426c5b38b0bc58",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 94,
+   "firstGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 93
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+     "completed": true,
+     "turn": 96,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+     "completed": true,
+     "turn": 101,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+     "completed": true,
+     "turn": 103,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 98,
+   "conversation": 17,
+   "stoppedAtGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 99,
+   "newLearningSession": true,
+   "resumedAtGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2aa838f4d7074c80755532f894f7016cf9f488c304734904d324d3238f0b80af",
+    "rubricRevision": "sha256:311798c779e90d400c23e72f7d6d8600045fa7daf5ded074caf2b9dc82765ebe",
+    "fingerprint": "sha256:0330d43e1e0537a0a4e9e930620cc3d143b32b35928e32a34d9e13137b9b3b3e",
+    "passedAt": "2026-12-28T21:38:57.685606Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 104,
+   "taskCoverage": 0.926,
+   "handedInTurn": 105,
+   "evaluatedInTurn": 105,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 105,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 105,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2aa838f4d7074c80755532f894f7016cf9f488c304734904d324d3238f0b80af",
+    "rubricRevision": "sha256:311798c779e90d400c23e72f7d6d8600045fa7daf5ded074caf2b9dc82765ebe",
+    "fingerprint": "sha256:0330d43e1e0537a0a4e9e930620cc3d143b32b35928e32a34d9e13137b9b3b3e",
+    "passedAt": "2026-12-28T21:38:57.685606Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "toTitle": "Umsatz, Kosten und Gewinn berechnen",
+   "to": {
+    "block": "revenue-and-profit",
+    "unitId": "b6ca5c30-22f3-5ba5-8403-fc66e2f6f44c"
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 93,
+   "goalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:36:12.447Z",
+   "endedAt": "2026-12-28T21:37:03.160Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:37:03.679Z",
+   "endedAt": "2026-12-28T21:39:14.508Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78": "Marketingmaßnahmen auf Ziel und Wirkung untersuchen",
+  "75cdc9a3-4cce-57a1-85e2-87c9994244da": "Die Bedeutung des Marketings beurteilen",
+  "95f2b860-d21d-5627-8dcd-cd53efd94b7b": "Ein einfaches Marketingkonzept entwickeln und begründen",
+  "58a20849-9e68-51a9-839b-96ba7fe761c5": "Ein Müsliriegel, drei Zielgruppen",
+  "ec9f6e23-31ed-5909-9251-ae7e496d085d": "Umsatz, Kosten und Gewinn berechnen",
+  "96ab60e8-7645-5c34-84be-62e1c2a3cb16": "Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6807,
+  "learnerUsd": 0.1256,
+  "totalUsd": 0.8063
+ },
+ "startedAt": "2026-12-28T21:36:12.447Z",
+ "finishedAt": "2026-12-28T21:39:14.508Z",
+ "transcript": [
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Marketingmaßnahmen auf Ziel und Wirkung untersuchen\n\nDie neue Einheit heißt **„Wie ein Produkt seine Käufer erreicht“**. Hier ein erfundenes Beispiel zum Einstieg:\n\nDie Limonade **Sprudelfink** gibt es in drei Flaschen, und drin ist immer dasselbe:\n\n| Flasche | Preis | Ort |\n|---|---|---|\n| 0,5 Liter, Schraubdeckel | 1,50 Euro | Kiosk am Badesee |\n| 1,5 Liter, Schraubdeckel | 1,80 Euro | Supermarkt |\n| 0,25 Liter, Glas mit Goldrand | 2,50 Euro | Café |\n\n**Was meinst du: Warum macht sich der Hersteller diese Mühe?** Such dir eine der drei Flaschen aus und überlege, wer sie kaufen soll und was an ihr genau dazu passt.\n\nEine erste Vermutung reicht. Wenn du möchtest, erkläre ich dir stattdessen zuerst an einer der Flaschen, wie man so eine Maßnahme untersucht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec9f6e23-31ed-5909-9251-ae7e496d085d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Marketingmaßnahmen auf Ziel und Wirkung untersuchen\n\nEs geht darum, wie ein Produkt seine Käufer erreicht. Die (erfundene) Limonade **Sprudelfink** gibt es in drei Flaschen, und drin ist immer dasselbe:\n\n| Flasche | Preis | Ort |\n|---|---|---|\n| 0,5 Liter, Schraubdeckel | 1,50 Euro | Kiosk am Badesee |\n| 1,5 Liter, Schraubdeckel | 1,80 Euro | Supermarkt |\n| 0,25 Liter, Glas mit Goldrand | 2,50 Euro | Café |\n\n**Warum macht sich der Hersteller diese Mühe?** Nimm dir zum Start die Flasche am Badesee:\n\n- Wer soll da was tun?\n- Was wurde an der Flasche und am Angebot dafür so festgelegt?\n- Warum könnte genau das diese Leute zum Kaufen bringen?\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn dir das Thema noch neu ist, erkläre ich es dir erst am Beispiel. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec9f6e23-31ed-5909-9251-ae7e496d085d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Am Badesee sollen Badegäste, die gerade Durst haben, sich spontan was zu trinken kaufen, deshalb die kleine 0,5-Liter-Flasche mit Schraubdeckel für 1,50 Euro direkt am Kiosk. Die kann man gut mit aufs Handtuch nehmen und wieder zumachen (damit keine Wespen reinkommen), und 1,50 Euro hat man auch eher mal lose in der Tasche.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du hast alle drei Dinge getrennt und begründet:\n\n- **Ziel:** Durstige Badegäste sollen spontan kaufen.\n- **Gestaltung:** kleine Flasche, Schraubdeckel, 1,50 Euro, direkt am Kiosk.\n- **Wirkung:** Man kann sie mit aufs Handtuch nehmen und wieder verschließen, und das Geld hat man eher lose dabei.\n\nDein Wespen-Argument zeigt gut, dass du aus der Lage der Zielgruppe heraus denkst.\n\nNebenbei hast du schon drei der vier **Marketingbereiche** benutzt:\n\n- **Produkt:** Größe, Verpackung, Eigenschaften des Angebots\n- **Preis:** was es kostet\n- **Vertrieb:** wo und wie man es bekommt\n- **Kommunikation:** wie Käufer davon erfahren, etwa durch Werbung\n\nProbier das jetzt an einem neuen Fall aus.\n\n**Leere Sitze am Montag**\n\nDas erfundene Kino Lichtspatz ist am Wochenende voll. Montags bleiben die meisten Sitze leer. Das Kino hat vier Maßnahmen:\n\n- **Montagskarte:** Montags zahlen alle unter 18 Jahren 6 statt 9 Euro.\n- **App:** Man wählt den Sitzplatz am Handy, bezahlt dort und geht ohne Anstehen in den Saal.\n- **Sofareihe:** Die letzte Reihe hat breite Sofas für kleine Gruppen.\n- **Video:** Ein kurzer Film in sozialen Medien zeigt eine lachende Freundesgruppe im Kino. Dazu steht: „Montag ist Freundetag.“\n\n**a)** Ordne jede Maßnahme einem der vier Marketingbereiche zu.\n\n**b)** Untersuche die Montagskarte nach Ziel, Gestaltung und Wirkung. Erkläre dabei, warum der Preis nur montags und nur für diese Altersgruppe sinkt.\n\n**c)** Jetzt rückwärts: Das Kino plant eine neue Vorstellung. Sie läuft mittwochs um 10 Uhr. Der Ton ist leiser, und das Licht bleibt schwach an. Kinderwagen dürfen in den Saal, und im Vorraum steht ein Wickeltisch. Erschließe die Zielgruppe und das Ziel. Begründe mit zwei Merkmalen.\n\n**d)** Ein Mitarbeiter sagt: „Nur das Video ist Marketing. Der Rest ist Organisation.“ Erkläre seinen Denkfehler an einer anderen Maßnahme."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Montagskarte: Preis\n- App: Vertrieb (so kommt man an die Karte)\n- Sofareihe: Produkt\n- Video: Kommunikation\n\n**b)**\n- **Ziel:** Montags sollen mehr Sitze besetzt werden, und zwar von Jugendlichen.\n- **Gestaltung:** 6 statt 9 Euro, also 3 Euro (ein Drittel) billiger, nur montags und nur unter 18.\n- **Wirkung:** Jugendliche haben meistens nicht so viel Geld, deshalb macht der günstigere Preis für sie viel aus. Vielleicht gehen sie dann montags ins Kino statt gar nicht, oder sie bringen Freunde mit.\n\nNur montags, weil am Wochenende eh alles voll ist. Da würde das Kino bloß Geld verschenken. Nur unter 18, weil die anderen dann weiter 9 Euro zahlen und Jugendliche wahrscheinlich eher auf den Preis achten. Ob es klappt, weiß man aber nicht sicher, weil montags ja auch Schule ist und manche abends nicht lange wegdürfen.\n\n**c)** Die Zielgruppe sind Eltern mit Babys, die vormittags Zeit haben, zum Beispiel in Elternzeit. Das Ziel ist, zu einer Zeit, wo das Kino sonst wahrscheinlich leer oder zu ist, neue Besucher zu bekommen.\n- Kinderwagen dürfen rein und es gibt einen Wickeltisch: Man kann das Baby mitbringen und braucht keinen Babysitter.\n- Leiser Ton und schwaches Licht: Das Baby erschrickt nicht so und man kann nach ihm schauen.\n\n**d)** Der Denkfehler ist, dass er Marketing nur mit Werbung gleichsetzt. Werbung ist aber nur ein Bereich (Kommunikation). Die Sofareihe verändert zum Beispiel das Angebot selbst: Kleine Gruppen können gemütlich zusammensitzen, und das kann ein Grund sein, ins Kino zu gehen statt zu Hause zu streamen. Sie ist also auch dafür da, Leute zum Kaufen zu bringen, und gehört zum Produkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig gelöst. **Das Lernziel „Marketingmaßnahmen auf Ziel und Wirkung untersuchen“ sitzt und ist gespeichert.**\n\n- **a)** Alle vier Zuordnungen stimmen.\n- **b)** Ziel, Gestaltung und Wirkung sind sauber getrennt. Stark ist deine Begründung „nur montags“: Am vollen Wochenende würde das Kino Geld verschenken. Gut auch, dass du den Erfolg nicht als sicher darstellst.\n- **c)** Du hast aus den Merkmalen auf Eltern mit Babys geschlossen und das Ziel passend benannt.\n- **d)** Du hast den Denkfehler an der Sofareihe erklärt: Auch das Angebot selbst ist Marketing.\n\nEin kleiner Zusatz zu b): Dass nur unter 18-Jährige sparen, lohnt sich für das Kino, weil alle anderen weiter den vollen Preis zahlen. Das hast du richtig erkannt. Ob die Rechnung aufgeht, hängt davon ab, ob genug zusätzliche Jugendliche kommen.\n\nAls Nächstes käme **„Die Bedeutung des Marketings beurteilen“**: Wie wichtig ist Marketing für den Erfolg im Vergleich zu Kosten oder Konkurrenz? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Kino?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "75cdc9a3-4cce-57a1-85e2-87c9994244da"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung des Marketings beurteilen\n\nBisher hast du untersucht, wie eine Maßnahme wirken soll. Jetzt geht es darum, **wie viel** sie im Vergleich zu anderen Einflüssen für den Erfolg ausmacht.\n\nAyla verkauft in ihrem (erfundenen) Onlineshop Handyhüllen für 15 Euro. Im März bezahlt sie zum ersten Mal Werbevideos und jubelt: **„300 Hüllen mehr! Werbung ist das Wichtigste für meinen Erfolg.“**\n\n| | Februar | März |\n|---|---|---|\n| Verkaufte Hüllen (Absatz) | 1000 | 1300 |\n| Kosten je Hülle | 9 Euro | 10 Euro (Kunststoff teurer) |\n| Werbung | 0 Euro | 1200 Euro |\n\nAußerdem hatte ein Konkurrenzshop im März keine Ware. Weitere Kosten gibt es nicht.\n\nZur Erinnerung: **Umsatz** ist Preis mal Absatz, **Gewinn** ist Umsatz minus alle Kosten.\n\n**Hat Ayla recht?** Schreib deine erste Einschätzung und rechne dabei gern schon nach. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "95f2b860-d21d-5627-8dcd-cd53efd94b7b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Sie gilt 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung des Marketings beurteilen\n\nDu hast schon untersucht, wie Marketingmaßnahmen wirken. Jetzt geht es darum, **wie wichtig** Marketing im Vergleich zu anderen Einflüssen wie Kosten oder Konkurrenz für den Erfolg ist.\n\n**Ein Fall zum Einstieg:** Ayla verkauft in ihrem Onlineshop Handyhüllen für 15 € pro Stück. Im März bezahlt sie zum ersten Mal Werbevideos.\n\n| | Februar | März |\n|---|---|---|\n| verkaufte Hüllen | 1 000 | 1 300 |\n| Kosten je Hülle | 9 € | 10 € (Kunststoff teurer) |\n| Werbung | 0 € | 1 200 € |\n\nAyla jubelt: „300 Hüllen mehr! Werbung ist das Wichtigste für meinen Erfolg.“\n\n**Was meinst du, hat sie recht?** Rechne dafür den Gewinn in beiden Monaten aus und sag in ein bis zwei Sätzen, was dich an ihrem Schluss überzeugt oder stört. Weitere Kosten gibt es hier nicht.\n\nEin erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "95f2b860-d21d-5627-8dcd-cd53efd94b7b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Februar:** 1 000 · 15 € = 15 000 € Umsatz, minus 1 000 · 9 € = 9 000 € Kosten, also **6 000 € Gewinn**.\n\n**März:** 1 300 · 15 € = 19 500 € Umsatz, minus 1 300 · 10 € = 13 000 € Kosten, minus 1 200 € Werbung, also **5 300 € Gewinn**.\n\nIch finde, sie hat so nicht recht: Sie verkauft zwar mehr, verdient aber 700 € weniger, weil Kunststoff teurer wurde und die Werbung Geld kostet. Außerdem weiß man nicht sicher, ob die 300 zusätzlichen Hüllen nur von der Werbung kommen.",
+   "coach": [
+    "Richtig gerechnet: 6 000 € im Februar, 5 300 € im März. Du hast auch gut erkannt, dass mehr Verkäufe nicht automatisch mehr Gewinn bedeuten und dass nicht alle 300 Hüllen von der Werbung kommen müssen.\n\n**Eine Sache kannst du schärfer trennen:** Nimm an, alle 300 kämen wirklich von den Videos.\n\n- **Werbung:** Bei 9 € Kosten je Hülle bringt jede 6 €. Das sind 300 · 6 € − 1 200 € = **+600 €**.\n- **Kunststoff:** 1 € mehr bei 1 300 Hüllen macht **−1 300 €**.\n\nUnter dieser Annahme hat sich die Werbung also gelohnt. Der Gewinn sinkt, weil der Kunststoff stärker ins Gewicht fällt.\n\n**Jetzt du, an einem neuen Fall:** Der Eisladen Frostfuchs hat zwei Filialen. Eine Kugel kostet 1,50 €, die Herstellung 0,90 € je Kugel. Im Juli hängen nur rund um die Filiale Nord Plakate für 500 €. Der Juli ist in der ganzen Stadt viel heißer als der Juni. Weitere Kosten gibt es nicht.\n\n| verkaufte Kugeln | Juni | Juli |\n|---|---|---|\n| Nord (im Juli mit Plakaten) | 4 000 | 5 000 |\n| Süd (ohne Plakate) | 4 000 | 4 800 |\n\na) Berechne den Gewinn der Filiale Nord im Juni und im Juli.\n\nb) Der Chef sagt: „Nord hat 1 000 Kugeln mehr verkauft. So viel haben die Plakate gebracht.“ Wo liegt der Denkfehler? Schätze mithilfe von Süd, wie viele zusätzliche Kugeln eher auf die Plakate zurückgehen.\n\nc) Beurteile, wie wichtig die Plakate im Vergleich zum Wetter für den Erfolg waren. Nenne deinen Maßstab, einen Grund für die Plakate und einen dagegen, und entscheide dann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gewinn Nord** (je Kugel bleiben 1,50 € − 0,90 € = 0,60 €)\n\n- Juni: 4 000 · 0,60 € = **2 400 €**\n- Juli: 5 000 · 0,60 € − 500 € = 3 000 € − 500 € = **2 500 €**\n\n**b) Denkfehler**\n\nDer Chef schreibt alle 1 000 Kugeln den Plakaten zu, obwohl es im Juli auch viel heißer war. Süd hatte keine Plakate und hat trotzdem 800 Kugeln mehr verkauft, also 20 %. Wäre es bei Nord genauso gelaufen, hätte Nord auch ohne Plakate etwa 4 800 verkauft. Auf die Plakate gehen dann nur etwa **200 Kugeln** zurück.\n\n**c) Urteil**\n\nMein Maßstab ist, wie viel zusätzlicher Gewinn durch etwas entsteht.\n\n- Wetter: 800 · 0,60 € = +480 €\n- Plakate: 200 · 0,60 € − 500 € = **−380 €**\n- Probe: Ohne Plakate wären es 4 800 · 0,60 € = 2 880 € gewesen, mit Plakaten sind es 2 500 €, also 380 € weniger.\n\nFür die Plakate spricht, dass sie 200 Kugeln mehr gebracht haben und vielleicht neue Kunden auch später wiederkommen. Dagegen spricht, dass sie viel mehr kosten, als sie im Juli einbringen.\n\nIch finde, die Plakate waren viel weniger wichtig als das Wetter und haben sich im Juli nicht gelohnt. Das gilt aber nur, wenn Nord und Süd vergleichbar sind, also ohne Plakate ähnlich vom heißen Wetter profitiert hätten. Ob später noch Stammkunden dazukommen, weiß man aus den Zahlen nicht.",
+   "coach": [
+    "Das war sehr stark. **Das Lernziel „Die Bedeutung des Marketings beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Gewinn:** Beide Werte stimmen, die Plakatkosten hast du richtig abgezogen.\n- **Vergleich:** Mit Süd hast du den Wettereinfluss (+800 Kugeln) von den Plakaten (etwa 200 Kugeln) getrennt.\n- **Urteil:** Du hast einen klaren Maßstab genannt, abgewogen und entschieden. Die Probe mit −380 € belegt dein Ergebnis.\n- **Grenzen:** Du hast gesagt, wann die Schätzung gilt: nur wenn Nord und Süd vergleichbar sind.\n\nAls Nächstes käme **„Ein einfaches Marketingkonzept entwickeln und begründen“**. Dort stellst du selbst Maßnahmen zusammen, die zu einer Zielgruppe passen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75cdc9a3-4cce-57a1-85e2-87c9994244da",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "95f2b860-d21d-5627-8dcd-cd53efd94b7b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein einfaches Marketingkonzept entwickeln und begründen\n\nBisher hast du Marketing untersucht und beurteilt, jetzt planst du es selbst. Ein **Marketingkonzept** ist ein Plan mit Zielgruppe und Ziel, bei dem die Maßnahmen aus **Produkt, Preis, Vertrieb und Kommunikation** zusammenpassen. Gute Einzelideen allein reichen dafür nicht.\n\n**Dein Fall: eine Brotdose zum Schulstart**\n\nDie Firma Krümelwerk hat eine Brotdose entwickelt. Die Zielgruppe sind Familien, deren Kind nach den Sommerferien in die erste Klasse kommt. Eine Umfrage zeigt:\n\n- Die Kinder wollen die Dose allein öffnen und das Motiv selbst aussuchen.\n- Die Eltern bezahlen. Sie wollen die Dose in die Spülmaschine stellen und höchstens 16 € ausgeben.\n- Die meisten Familien kaufen im Juli im Schreibwarenladen ein, weil sie dort auch Hefte und Stifte bekommen.\n\nDie Herstellung kostet 8 € je Dose. Die Läden behalten in diesem Modell nichts vom Preis.\n\n**a)** Entwickle ein einfaches Marketingkonzept. Nenne ein Ziel und je eine Maßnahme für Produkt, Preis, Vertrieb und Kommunikation. Begründe jede mit der Zielgruppe.\n\n**b)** Wähle zwei verschiedene Paare aus deinen Maßnahmen und erkläre für jedes, wie sie sich unterstützen. Prüfe außerdem, ob dein Preis die Herstellung deckt.\n\n**c)** Eine andere Firma plant: „Unsere Dose hat ein Comicmotiv und kostet 14 €. Wir werben im Juli im Schreibwarenladen. Verkauft wird sie dort ab Oktober. Jede Idee ist gut, also ist auch das Konzept gut.“ Wo liegt der Denkfehler?\n\n**d)** Krümelwerk will die Dose nun an Erwachsene verkaufen, die ihr Mittagessen mit ins Büro nehmen. Welche zwei Maßnahmen würdest du zuerst ändern, und warum?\n\nSchreib einfach deine Ideen auf. Wenn du vorher lieber ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec9f6e23-31ed-5909-9251-ae7e496d085d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mein Konzept**\n\n**Ziel:** Bis zum Schulstart 500 Dosen an Familien mit Erstklässlern verkaufen.\n\n- **Produkt:** Eine dichte, spülmaschinenfeste Dose mit einem Verschluss, den Kinder allein aufbekommen, und mehreren Motiven zur Auswahl. So können die Kinder selbst öffnen und aussuchen, und die Eltern können sie einfach spülen.\n- **Preis:** 14,90 €. Das liegt unter der Grenze von 16 €, die die Eltern nennen.\n- **Vertrieb:** Verkauf im Schreibwarenladen, spätestens ab Anfang Juli. Dort kaufen die meisten Familien dann sowieso Hefte und Stifte.\n- **Kommunikation:** Im Juli ein Aufsteller im Laden mit einer Musterdose zum Ausprobieren und dem Spruch „Such dir dein Motiv aus, krieg sie selbst auf, ab in die Spülmaschine“. Das spricht Kinder und Eltern an.\n\n**b) Wie die Maßnahmen zusammenpassen**\n\n- **Produkt und Kommunikation:** Die Kinder können an der Musterdose selbst testen, ob sie den Verschluss aufbekommen, und sehen die Motive. Die Werbung zeigt also genau das, was die Dose kann.\n- **Vertrieb und Kommunikation:** Der Aufsteller steht dort und dann, wo die Dose auch verkauft wird. Wer Lust darauf bekommt, kann sie gleich mitnehmen.\n\n**Preisprüfung:** 14,90 € − 8 € = 6,90 € bleiben je Dose, die Herstellung ist also gedeckt. Bei 500 Dosen wären das 3 450 €. Davon müssten noch der Aufsteller und andere Kosten bezahlt werden, die ich nicht kenne.\n\n**c) Denkfehler**\n\nJede Idee kann für sich gut sein, aber sie müssen auch zusammenpassen. Hier wird im Juli geworben, kaufen kann man die Dose aber erst ab Oktober. Dann ist der Schulstart vorbei, und viele Familien haben schon eine andere Dose. Außerdem gibt es anscheinend nur ein Comicmotiv, also können die Kinder nicht wirklich aussuchen.\n\n**d) Verkauf an Erwachsene**\n\nZuerst würde ich das **Produkt** ändern: schlichtes Design statt Kindermotive, größer und vielleicht mit Trennfächern, weil ein Mittagessen mehr Platz braucht als ein Pausenbrot.\n\nDann den **Vertrieb**: nicht im Schreibwarenladen zum Schulstart, sondern das ganze Jahr zum Beispiel in Haushaltsläden oder online, weil Erwachsene dort eher nach so etwas suchen. Das ist aber nur meine Vermutung, dafür bräuchte man eine neue Umfrage. Die Werbung müsste man danach auch anpassen.",
+   "coach": [
+    "Richtig gut. **„Ein einfaches Marketingkonzept entwickeln und begründen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Konzept:** Du hast ein messbares Ziel mit Termin gesetzt und alle vier Maßnahmen aus den Wünschen von Kindern und Eltern begründet.\n- **Zusammenspiel:** Beide Paare erklären, *warum* eine Maßnahme die andere stützt. Auch die Preisprüfung stimmt: 6,90 € je Dose.\n- **Denkfehler:** Du hast das Problem mit dem Timing erkannt und zusätzlich die fehlende Motivauswahl.\n- **Neue Zielgruppe:** Deine Änderungen passen, und du hast offen gesagt, was nur eine Vermutung ist.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit, **„Ein Müsliriegel, drei Zielgruppen“**. Sie funktioniert wie ein kurzer Test: Du bearbeitest alle Teile allein, ohne Hinweise, und gibst einmal ab. Danach bekommst du Punkte und Rückmeldung.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95f2b860-d21d-5627-8dcd-cd53efd94b7b",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58a20849-9e68-51a9-839b-96ba7fe761c5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Müsliriegel, drei Zielgruppen\n\nDas ist die Abschlussaufgabe, maximal **12 Punkte**. Bearbeite alle Teile allein und gib einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDie erfundene Firma Kornkrähe verkauft einen Müsliriegel an verschiedene Zielgruppen. Das Rezept ist immer gleich. Alle Zahlen und Umfragen sind erfunden. Den Verkaufspreis bekommt in diesem Modell immer ganz die Firma. Weitere Kosten als die genannten gibt es nicht.\n\n### Der Wanderriegel\n\nEr ist für Menschen gedacht, die in den Bergen wandern. Kornkrähe hat drei Maßnahmen:\n\n- **Verpackung:** Sie ist wasserdicht, lässt sich mit Handschuhen öffnen und wieder verschließen.\n- **Platz:** Der Riegel liegt in Berghütten direkt an der Kasse.\n- **Tafeln:** Am Wanderweg steht: „Noch 2 Kilometer bis zur Hütte. Dein Riegel wartet schon.“\n\nDie Tafeln stehen erst seit Juni. Im Juni wurde auch der Hafer billiger. Außerdem hat ein Konkurrent im Juni seinen Riegel teurer gemacht.\n\n| Wanderriegel | Mai | Juni |\n|---|---|---|\n| Absatz in Stück | 2 000 | 2 400 |\n| Preis je Riegel | 2,00 € | 2,00 € |\n| Herstellungskosten je Riegel | 1,40 € | 1,20 € |\n| Kosten der Tafeln im Monat | 0 € | 600 € |\n\n### Der Bahnriegel\n\nEr ist für Menschen gedacht, die morgens ohne Frühstück zum Zug gehen. Auf Plakaten am Bahnsteig steht: „Kein Frühstück? Greif zu!“ Den Bahnriegel gibt es nur in Packungen mit 12 Riegeln für 18 €. Verkauft wird er in Supermärkten am Stadtrand.\n\nKornkrähe hat 100 Menschen am Bahnsteig befragt. Das Plakat kannten 80 von ihnen. Gern sofort einen Riegel gegessen hätten 60. Eine Packung gekauft hatten nur 2. Den Preis je Riegel fanden fast alle in Ordnung. Wer den Riegel probiert hatte, mochte ihn.\n\n### Der Trainingsriegel\n\nEr ist neu und für Jugendliche gedacht, die in einem Sportverein trainieren. Eine Umfrage zeigt:\n\n- Nach dem Training haben sie großen Hunger und fahren meist direkt nach Hause.\n- Für einen Snack geben sie höchstens 1,50 € aus.\n- Neues probieren sie eher, wenn andere aus ihrem Team es gut finden.\n\n| Bereich | Möglichkeiten |\n|---|---|\n| Produkt | Riegel mit 60 Gramm, Herstellungskosten 1,20 €, oder Riegel mit 30 Gramm, Herstellungskosten 0,70 € |\n| Preis | legst du selbst fest |\n| Vertrieb | Verkaufstisch im Vereinsheim, Supermarkt neben der Schule oder Onlineshop mit Lieferung nach drei Tagen |\n| Kommunikation | Probierstücke für das Team nach dem Training, Plakat in der Innenstadt oder Anzeige in der Tageszeitung; alle drei kosten gleich viel |\n\n---\n\n### Aufgaben\n\n**A.** Wähle für den Wanderriegel zwei Maßnahmen aus unterschiedlichen Marketingbereichen. Nenne zu jeder den Marketingbereich. Erkläre dann für jede, welches Ziel Kornkrähe damit verfolgt, wie die Maßnahme dafür gestaltet ist und warum diese Gestaltung Wandernde beeinflussen kann.\n\n**B.** Viele Befragte hätten gern sofort einen Riegel gegessen, aber kaum jemand hatte eine Packung Bahnriegel gekauft. Finde eine Erklärung, die zu allen Angaben der Umfrage passt. Nenne dabei zwei Maßnahmen, die einander behindern, und erkläre Schritt für Schritt, warum sie das tun. Schlage zum Schluss eine Änderung vor, die das von dir erklärte Hindernis abbaut.\n\n**C.** Die Chefin sagt über den Wanderriegel: „Der Gewinn ist im Juni gestiegen. Das beweist, dass die Tafeln dafür das Wichtigste waren.“\n- Berechne den Gewinn im Mai und im Juni.\n- Berechne, wie viele zusätzliche Riegel die Tafeln bei den Herstellungskosten vom Juni verkaufen helfen müssen, damit sie ihre Kosten decken.\n- Nimm für die Prüfung der Behauptung an, dass Kornkrähe im Juni auch ohne Tafeln mindestens so viele Riegel verkauft hätte wie im Mai. Prüfe die Behauptung unter dieser Annahme.\n- Beurteile dann, wie wichtig die Tafeln im Juni für den Erfolg waren. Nenne deinen Maßstab, Absatz oder Gewinn, und stütze dein Urteil auf zwei Gründe aus dem Material.\n\n**D.** Entwirf ein einfaches Marketingkonzept für den Trainingsriegel.\n- Wähle für Produkt, Vertrieb und Kommunikation je eine Möglichkeit aus der Tabelle.\n- Lege einen Preis fest, der über den Herstellungskosten liegt und zu dem passt, was die Jugendlichen ausgeben.\n- Begründe jede der vier Entscheidungen mit einer Angabe zur Zielgruppe oder zu den Kosten.\n- Vergleiche beim Produkt beide Größen zum selben Preis und nenne für jede Größe einen Vorteil.\n- Wähle dann zwei verschiedene Paare aus deinen Maßnahmen. Erkläre für jedes Paar, wie sich die Maßnahmen unterstützen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec9f6e23-31ed-5909-9251-ae7e496d085d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wanderriegel: zwei Maßnahmen**\n\n**1. Verpackung (Produkt)**\n- Ziel: Wandernde sollen den Riegel kaufen, weil er unterwegs praktischer ist als andere.\n- Gestaltung: wasserdicht, mit Handschuhen zu öffnen, wieder verschließbar.\n- Wirkung: In den Bergen kann es nass und kalt sein. Man muss die Handschuhe nicht ausziehen, der Riegel wird nicht nass, und den Rest kann man für später einstecken.\n\n**2. Platz an der Hüttenkasse (Vertrieb)**\n- Ziel: mehr spontane Käufe.\n- Gestaltung: Der Riegel liegt in Berghütten direkt an der Kasse.\n- Wirkung: Nach dem Aufstieg sind Wandernde oft hungrig oder brauchen Proviant für den Weiterweg. Beim Bezahlen sehen sie den Riegel und können ohne Umweg zugreifen.\n\n**B. Bahnriegel**\n\nDie beiden Maßnahmen, die sich behindern, sind das **Plakat am Bahnsteig** (Kommunikation) und der **Verkauf im Supermarkt am Stadtrand** (Vertrieb).\n\n1. Das Plakat erreicht Menschen ohne Frühstück am Bahnsteig (80 von 100 kennen es).\n2. Es weckt den Wunsch, jetzt sofort zu essen (60 hätten gern sofort einen gegessen).\n3. Am Bahnsteig gibt es den Riegel aber nicht. Dafür müsste man zum Stadtrand, während man eigentlich zum Zug will.\n4. Später ist der Hunger vielleicht gestillt oder der Riegel vergessen. Deshalb kaufen nur 2.\n\nDazu kommt, dass es nur 12er-Packungen für 18 € gibt. Wer jetzt einen Riegel will, will wahrscheinlich nicht gleich zwölf kaufen und tragen. Am Preis je Riegel (1,50 €) oder am Geschmack liegt es eher nicht, denn beides fanden die Leute in Ordnung.\n\n**Änderung:** Einzelne Riegel für 1,50 € an einem Automaten oder Kiosk direkt am Bahnsteig verkaufen.\n\n**C. Behauptung der Chefin**\n\n**Gewinn**\n- Mai: 2 000 · (2,00 € − 1,40 €) = 2 000 · 0,60 € = **1 200 €**\n- Juni: 2 400 · (2,00 € − 1,20 €) − 600 € = 1 920 € − 600 € = **1 320 €**\n\n**Nötige Zusatzverkäufe:** 600 € : 0,80 € = **750 Riegel**\n\n**Prüfung:** Wenn auch ohne Tafeln mindestens 2 000 Riegel verkauft worden wären, gehen höchstens 400 zusätzliche auf die Tafeln zurück. Das sind höchstens 400 · 0,80 € = 320 €, bei 600 € Kosten. Die Tafeln haben den Gewinn also um mindestens 280 € gesenkt. Probe: Ohne Tafeln wären es mindestens 2 000 · 0,80 € = 1 600 € gewesen, mehr als 1 320 €. Die Behauptung ist damit **falsch**.\n\n**Urteil (Maßstab Gewinn):** Die Tafeln waren nicht das Wichtigste, sondern haben im Juni dem Gewinn geschadet.\n1. Sie bringen höchstens 320 € ein und kosten 600 €.\n2. Der billigere Hafer spart 0,20 € je Riegel, bei 2 400 Riegeln also 480 €. Ohne das wäre der Gewinn nicht gestiegen.\n\nAußerdem kann ein Teil der 400 Riegel daher kommen, dass der Konkurrent teurer geworden ist.\n\n**D. Konzept Trainingsriegel**\n\n- **Produkt:** 60-Gramm-Riegel, weil die Jugendlichen nach dem Training großen Hunger haben.\n- **Preis:** 1,50 €. Das ist ihre Obergrenze und liegt 0,30 € über den Herstellungskosten von 1,20 €.\n- **Vertrieb:** Verkaufstisch im Vereinsheim, weil sie nach dem Training meist direkt heimfahren. So bekommen sie den Riegel noch vorher.\n- **Kommunikation:** Probierstücke für das Team nach dem Training, weil sie Neues eher probieren, wenn andere aus dem Team es gut finden.\n\n**Vergleich der Größen bei 1,50 €**\n- 60 g: 0,30 € bleiben je Riegel. Vorteil: Er macht eher satt.\n- 30 g: 0,80 € bleiben je Riegel. Vorteil: Die Firma verdient je Stück 0,50 € mehr.\n\nIch nehme trotzdem den großen, weil der kleine für großen Hunger wahrscheinlich zu wenig ist und dann vielleicht nicht wieder gekauft wird. Die Probierstücke und der Tisch müssen aber auch bezahlt werden, und diese Kosten kenne ich nicht.\n\n**Zwei Paare**\n- **Kommunikation und Vertrieb:** Wer beim Probieren auf den Geschmack kommt und hört, dass andere im Team den Riegel gut finden, kann ihn gleich im Vereinsheim kaufen.\n- **Produkt und Vertrieb:** Der große Riegel stillt den Hunger, und der Tisch bietet ihn genau dann an, wenn der Hunger da ist, also direkt nach dem Training.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen waren 10 Punkte nötig. **„Ein Müsliriegel, drei Zielgruppen“ ist damit gemeistert und gespeichert.** Glückwunsch!\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Wanderriegel | 3 / 3 | Zwei Maßnahmen aus Produkt und Vertrieb, jeweils mit Ziel, Gestaltung und einem Grund aus der Lage der Wandernden (Nässe, Handschuhe, Hunger). |\n| **B** Bahnriegel | 3 / 3 | Du hast Schritt für Schritt gezeigt, wie das Plakat und der Supermarkt am Stadtrand sich behindern. Deine Änderung mit Einzelriegeln am Bahnsteig räumt das Hindernis aus. |\n| **C** Gewinn und Tafeln | 3 / 3 | 1 200 € und 1 320 €, 750 Riegel zur Kostendeckung, die Behauptung sauber widerlegt und mit zwei Gründen geurteilt. |\n| **D** Trainingsriegel | 3 / 3 | Alle vier Entscheidungen begründet, beide Größen beim selben Preis verglichen, zwei Paare erklärt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Sie betont, dass die Umfrage nicht zeigt, ob erst das Plakat den Appetit geweckt hat. Du hast in Schritt 2 geschrieben, dass es den Wunsch weckt. Vorsichtiger wäre: „Es fordert zum sofortigen Zugreifen auf.“\n- **C:** Mit dem Maßstab Absatz wäre auch ein anderes Urteil möglich gewesen, nämlich dass die Tafeln eine wichtige Rolle gespielt haben könnten. Deshalb ist es gut, dass du deinen Maßstab genannt hast.\n- **D:** Ein Konzept mit dem 30-Gramm-Riegel, zum Beispiel für 1,20 €, wäre ebenso möglich gewesen.\n\nAls Nächstes käme **„Umsatz, Kosten und Gewinn berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Abschlussaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+      "expectedStateVersion": 64,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58a20849-9e68-51a9-839b-96ba7fe761c5",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ec9f6e23-31ed-5909-9251-ae7e496d085d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 17.7
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umsatz, Kosten und Gewinn berechnen\n\nDamit beginnt die Einheit „Umsatz ist noch kein Gewinn“. Die Grundidee kennst du schon: **Gewinn = Umsatz − Gesamtkosten**. Neu ist die Unterscheidung: **Feste Kosten** hängen nicht von der verkauften Menge ab, **veränderliche Kosten** wachsen mit ihr.\n\n**Dein Fall: bedruckte Taschen auf dem Flohmarkt**\n\nTarek und Mia bedrucken Stofftaschen und verkaufen sie auf einem Flohmarkt. Sie haben diese Kosten:\n\n- Standgebühr: 60 € am Tag\n- Leihgebühr für die Druckpresse: 90 € am Tag\n- unbedruckte Tasche: 3 € je Stück\n- Farbe: 1 € je Tasche\n\nSie bedrucken eine Tasche erst, wenn jemand sie kauft. Übrige Taschen und Farbe geben sie ohne Kosten zurück. Am ersten Tag verkaufen sie 40 Taschen für je 9 €.\n\n**a)** Ordne die vier Kosten den festen und den veränderlichen Kosten zu. Berechne für den ersten Tag Umsatz, Gesamtkosten und Gewinn oder Verlust.\n\n**b)** Mia möchte wissen, was ein Tag mit 50 verkauften Taschen kostet. Sie sagt: „Ich teile die Gesamtkosten vom ersten Tag durch 40 und nehme das Ergebnis mal 50.“ Finde ihren Denkfehler und berechne die richtigen Gesamtkosten.\n\n**c)** Tarek will den Preis auf 10 € erhöhen. Er sagt: „Jede Tasche bringt dann 1 € mehr. Also haben wir am Tag 40 € mehr Gewinn.“ Am nächsten Tag probieren sie es aus und verkaufen 30 Taschen. Berechne das Ergebnis dieses Tages. Was hat Tarek übersehen?\n\n**d)** Jetzt rückwärts: An einem anderen Tag kostet eine Tasche wieder 9 €. Am Abend haben die beiden 50 € Verlust. Wie viele Taschen haben sie verkauft?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.5
+   }
+  }
+ ]
+}

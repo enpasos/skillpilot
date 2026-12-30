@@ -1,4 +1,4 @@
-import { Atom, Axis3d, Backpack, BookOpen, Dna, FlaskConical, GraduationCap, MountainSnow, Pi, type LucideIcon } from 'lucide-react'
+import { Atom, Axis3d, Backpack, BookOpen, Coins, Dna, FlaskConical, GraduationCap, Landmark, MountainSnow, Pi, Sun, type LucideIcon } from 'lucide-react'
 import type { CourseLevel, CourseLook } from '../../utils/publicLearningMap'
 
 /**
@@ -7,5 +7,5 @@ import type { CourseLevel, CourseLook } from '../../utils/publicLearningMap'
  * one per field (AGENTS.md, „Public map“).
  */
 export const COURSE_SIGNS: Readonly<Record<CourseLook, LucideIcon>> = {
-  biology: Dna, chemistry: FlaskConical, mathematics: Pi, physics: Atom, 'linear-algebra': Axis3d }
+  biology: Dna, chemistry: FlaskConical, economics: Coins, mathematics: Pi, physics: Atom, politics: Landmark, 'linear-algebra': Axis3d, radiation: Sun }
 export const LEVEL_SIGNS: Readonly<Record<CourseLevel, LucideIcon>> = { seki: Backpack, gk: BookOpen, lk: MountainSnow, university: GraduationCap }

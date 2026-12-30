@@ -36,7 +36,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
     footerLabels: ['Statistiken', 'Nutzungsbedingungen', 'Datenschutz', 'Impressum'],
     imageCaption: 'KI-generiert',
-    scenes: [['Karte', 'Mathematik, Physik, Chemie, Biologie: Auf der Lernkarte hat jedes Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
+    scenes: [['Karte', 'Mathematik, Physik, Chemie, Biologie, Wirtschaft: Auf der Lernkarte hat jedes Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
       ['Papier', 'Du rechnest selbst'], ['Coach', 'Im Gespräch oder im Chat'], ['Geschafft', 'Was du kannst, wird auf deiner Karte grün.']],
     landingPillLabels: [
       'Jetzt lernen',
@@ -67,7 +67,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',
     footerLabels: ['Statistics', 'Terms of Use', 'Privacy', 'Imprint'],
     imageCaption: 'AI-generated',
-    scenes: [['Map', 'Mathematics, physics, chemistry, biology: every goal has its place'], ['Path', 'Every step builds on what you can already do.'],
+    scenes: [['Map', 'Mathematics, physics, chemistry, biology, economics: every goal has its place'], ['Path', 'Every step builds on what you can already do.'],
       ['Paper', 'You work it out yourself'], ['Coach', 'Talking or typing'], ['Done', 'What you can do turns green on your map.']],
     landingPillLabels: [
       'Learn now',

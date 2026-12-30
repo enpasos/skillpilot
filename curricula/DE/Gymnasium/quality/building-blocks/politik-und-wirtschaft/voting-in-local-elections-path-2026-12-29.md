@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:23deda97d67f53893b17d99923ca67ea694fdd94fc4bdc897207a6c921071481
+Closing task: The election in Gleisfeld and the old station hall (d8993c76-e2b0-5a88-af8c-969e027bde4f)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:39c3d2113548364492b62c7c977ff90d6b3dc35ce38f5c053fdea13de8b45873, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: Both added captions agree with the ballot illustration, which shows Pia third with $3$ crosses and Nils first with $2$ crosses and one empty box. The picture illustrates the lesson’s personal votes and supplies no answer to the exercise or closing task. In both languages, the revised D prompt, core and indispensable performance now require the learner to explain how council support could change and why the hall decision remains open. The request for one missing fact matches the new detail point, and the recounted totals confirm that all $6$ votes on the last ballot go to Rampe under either plan.
+Path:
+- Stimmen bei einer Kommunalwahl verteilen: The lesson builds on the prior goal about municipal bodies and teaches personal and list votes, ballot validity and how votes affect list seats and candidate ranking, with a correct worked split of $5$ to $2$ and a correct four-part exercise in which the $7$ to $1$ split is preserved when Luis overtakes Vera.
+Closing task:
+- A: Uses the prior goal on municipal bodies and the lesson’s rule that a personal vote also counts for the candidate’s list. The new comparison tracks both lists’ seat prospects when one vote moves between them and the total stays fixed.
+- B: Uses the two voting methods, both vote limits and the rules for distributing and disregarding list votes. The new cases exhaust the only eligible candidate’s capacity, exceed only the overall limit and require the learner to devise an allocation with two list marks.
+- C: Uses the taught allocation order, the individual cap, the effect of crossing out a name and the exercise’s practice of working from a desired result. The new step is to reconstruct two ballot marks from the count and rule out the other list.
+- D: Uses the exercise’s ranking and tie-break rules, the lesson’s distinction between winning a seat and securing a policy decision, and the prior goal on the council’s role. The new step is to test both claims by tracing how a single vote can change council support and identifying what is still needed to predict the decision.
+Must fix: none.

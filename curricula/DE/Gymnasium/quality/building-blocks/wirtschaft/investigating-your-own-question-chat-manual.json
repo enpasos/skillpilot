@@ -1,0 +1,2165 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "85ce2360-058e-5711-8b6c-a8798626936f",
+ "label": "investigating-your-own-question",
+ "title": "Eine eigene Frage untersuchen",
+ "taskId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+ "contentSha256": "sha256:0568c6da784792983d95a3837daea9b123ce5da7098de3e6d7ad7595027a6577",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order investigating-your-own-question: goals outside the block became active before its closing task: f5d76508-c5bb-5782-8b39-2ba21d7fe539, e3cd6940-26f0-55a9-a348-4a90c245266c, b84f3f68-4d35-5277-9c9d-a6506d147414, eee7217a-c2fb-58b6-ba84-2a8d5235edb5, e9c42eab-23af-5093-89f6-136f6e01db56, 74c2c2b1-367d-5203-9935-cabe6bcfae57"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e670b6cdca8e1ed5268902858a9f1fc0f8ff96b31cd4bdcc78648f9cff49fcff"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  },
+  {
+   "fromConversation": 15,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:cd8d9eb23c8283ca32d3bb45a981cc86fa20ef4f68b7ac9cf85ad6fae295e5bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:208f8dab92fce5831d8288b942381edb96d593fc5e86f1dd3eed3f9fe87bb900"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-971a7907",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "asking-economic-questions",
+   "what-works-against-unemployment",
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "spreading-investment-risk",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-971a7907/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:9bb71429751c243179d0c1c9e0c0e879fd8f06ffd50660ae311797e0ba4a17ce",
+   "sha256": "sha256:d4c2ba8f53259fb6114a80d4d571a8c3eaf5b8c904753695d369ea6bda81c90d",
+   "bytes": 461543,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 60,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+     "completed": true,
+     "turn": 24,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+     "completed": true,
+     "turn": 27,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+     "completed": true,
+     "turn": 72,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+     "completed": true,
+     "turn": 75,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": [
+    "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+    "e9c42eab-23af-5093-89f6-136f6e01db56",
+    "74c2c2b1-367d-5203-9935-cabe6bcfae57"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 3,
+   "stoppedAtGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b2ad86bd0c80175a5be17a5c1afc8cfaf4aa6d083afe91b85693ee4a7d720eb4",
+    "rubricRevision": "sha256:27a5443d5ed0e3d408e2903f958b4c890641546864238f736a1f2e81ce8a6989",
+    "fingerprint": "sha256:bb5f158ce2925006205ab561632b4b50c08013ef770d17612ddf97df7f9969ee",
+    "passedAt": "2026-12-29T01:12:19.801256Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b2ad86bd0c80175a5be17a5c1afc8cfaf4aa6d083afe91b85693ee4a7d720eb4",
+    "rubricRevision": "sha256:27a5443d5ed0e3d408e2903f958b4c890641546864238f736a1f2e81ce8a6989",
+    "fingerprint": "sha256:bb5f158ce2925006205ab561632b4b50c08013ef770d17612ddf97df7f9969ee",
+    "passedAt": "2026-12-29T01:12:19.801256Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+   "toTitle": "Eine wirtschaftliche Position im Gespräch vertreten",
+   "to": {
+    "block": "disagreements-over-environmental-policy",
+    "unitId": "5e7f83f3-c83b-5d5d-af70-54f0bb1afe85"
+   },
+   "turn": 78,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7
+  },
+  {
+   "turn": 28,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7
+  },
+  {
+   "turn": 36,
+   "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 47,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3,
+   "askedByLearner": true
+  },
+  {
+   "turn": 69,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:58:37.716Z",
+   "endedAt": "2026-12-29T01:00:13.774Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:00:14.556Z",
+   "endedAt": "2026-12-29T01:03:21.261Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:03:22.027Z",
+   "endedAt": "2026-12-29T01:07:01.336Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:09:56.005Z",
+   "endedAt": "2026-12-29T01:12:41.595Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d76af11e-7fb3-5e81-a622-9f3642efedaf": "Eine wirtschaftliche Untersuchungsfrage präzisieren",
+  "a04fc1a7-e037-580e-9324-9282f4acebc1": "Eine prüfbare wirtschaftliche Hypothese formulieren",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "943fd59c-661a-5163-b5a4-c6bb5a983855": "Eigene wirtschaftliche Ergebnisse zur Kritik stellen",
+  "1d7b29de-b317-5db1-b12c-3b652a7b7569": "Parken, Tanken, Busfahren in Modellstadt",
+  "f5d76508-c5bb-5782-8b39-2ba21d7fe539": "Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären",
+  "b84f3f68-4d35-5277-9c9d-a6506d147414": "Die Wirkung einer Weiterbildung beurteilen",
+  "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0": "Eine wirtschaftliche Position im Gespräch vertreten",
+  "e3cd6940-26f0-55a9-a348-4a90c245266c": "Konflikte in der Umweltpolitik herausarbeiten",
+  "eee7217a-c2fb-58b6-ba84-2a8d5235edb5": "Arbeitsmarktpolitische Maßnahmen Fällen zuordnen",
+  "e9c42eab-23af-5093-89f6-136f6e01db56": "Beschäftigungspolitische Strategien vergleichen",
+  "74c2c2b1-367d-5203-9935-cabe6bcfae57": "Ein Werk schließt: Was hilft den Menschen in Rautal?",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 1.9993,
+  "learnerUsd": 0.357,
+  "totalUsd": 2.3563
+ },
+ "startedAt": "2026-12-29T00:58:37.716Z",
+ "finishedAt": "2026-12-29T01:12:41.595Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir mit „Eine wirtschaftliche Untersuchungsfrage präzisieren“ loslegen: In dieser Einheit sind **7 Lernkarten fällig**.\n\nMöchtest du **zuerst die Lernkarten** machen oder **direkt mit dem neuen Thema** anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine wirtschaftliche Untersuchungsfrage präzisieren\n\n**7 Lernkarten dieser Einheit sind fällig.** Wenn du mit ihnen anfangen möchtest, sag einfach „Karten“. Sonst starten wir direkt mit dem neuen Thema:\n\nIm erfundenen **Café Morgenrot** gibt es seit dem 1. März 2025 einen Rabatt: Wer den eigenen Becher mitbringt, zahlt 30 Cent weniger. Die Kasse speichert jedes Heißgetränk und auch, ob es in einen eigenen Becher kam.\n\nLeyla macht dort ein Praktikum. Ihr Chef fragt sie: **„Ist Mehrweg gut?“**\n\nAm Ende sollst du aus so einer vagen Frage eine machen, die man mit Daten beantworten kann.\n\n**Deine erste Idee:** Warum kann Leyla diese Frage so nicht beantworten, und was würdest du stattdessen fragen?\n\nEin grober Versuch reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Frage ist zu vage, weil unklar ist, was „gut“ heißt (für die Umwelt, den Gewinn oder die Kundschaft?) und womit man vergleicht. Ich würde eher fragen: „Ist im Café Morgenrot der Anteil der Heißgetränke im eigenen Becher seit Einführung des 30-Cent-Rabatts am 1. März 2025 gestiegen, verglichen mit der Zeit davor?“",
+   "coach": [
+    "Sehr gut, der Kern sitzt. Du hast erkannt, dass „gut“ offenlässt, was gemessen und womit verglichen wird. Deine Frage nennt Ort, Messgröße (Anteil im eigenen Becher), möglichen Einfluss (Rabatt) und Vergleich.\n\nNur eins würde ich schärfen: „seit Einführung“ und „davor“ sind noch offen. Besser sind zwei feste, gleich lange Zeiträume, etwa **März 2025 gegenüber Februar 2025**.\n\nJetzt überträgst du das auf einen neuen Fall:\n\n**Reparieren statt neu kaufen**\n\nModellland ist ein erfundenes Land. Seit dem 1. Januar 2025 zahlt der Staat dort die Hälfte der Kosten, wenn jemand eine kaputte Waschmaschine reparieren lässt. Alle Werkstätten melden dem Staat, wie viele Waschmaschinen sie im Jahr reparieren. Alle Händler melden, wie viele neue sie im Jahr verkaufen. Die Zahlen liegen für 2024 und 2025 vor.\n\n**a)** Welche dieser Fragen lässt sich so, wie sie dasteht, mit den Daten beantworten? Woran scheitern die beiden anderen?\n- Ana: „Ist der Zuschuss gerecht?“\n- Ben: „Was bringt der Zuschuss?“\n- Caro: „Wurden in Modellland 2025 mehr Waschmaschinen repariert als 2024?“\n\n**b)** Formuliere eine eigene beantwortbare Frage zum **Verkauf neuer** Waschmaschinen. Gib Gegenstand, Messgröße, Zusammenhang, Vergleich sowie Gebiet und Zeitraum an.\n\n**c)** Was muss eine Antwort auf deine Frage zeigen? Und was müsste zusätzlich geprüft werden, wenn man den Zuschuss für die Ursache hält?\n\n**d)** Jetzt rückwärts: In einem Bericht steht nur: „In der Werkstatt Schraubwerk in Modellstadt wurden 2025 im Durchschnitt 12 Waschmaschinen je Woche repariert, 2024 waren es 8.“ Auf welche Frage antwortet der Satz? Warum beantwortet er Caros Frage nicht?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Beantworten lässt sich nur **Caros** Frage: Man vergleicht die gemeldeten Reparaturen von 2024 mit denen von 2025.\n- **Ana:** „Gerecht“ ist eine Wertfrage. Es fehlt ein Maßstab (gerecht für wen und woran gemessen?), und Reparaturzahlen sagen darüber nichts.\n- **Ben:** „Was bringt“ lässt offen, was gemessen werden soll (Reparaturen, Neukäufe, Müll, Kosten?) und womit verglichen wird.\n\n**b)** „Wurden in Modellland 2025, nach Einführung des Reparaturzuschusses, weniger neue Waschmaschinen verkauft als 2024?“\n- Gegenstand: neue Waschmaschinen\n- Messgröße: Anzahl verkaufter Geräte pro Jahr\n- Zusammenhang: Reparaturzuschuss und Neukauf (wer repariert, kauft vermutlich keine neue)\n- Vergleich: 2025 (mit Zuschuss) gegenüber 2024 (ohne)\n- Gebiet und Zeitraum: Modellland, 2024 und 2025\n\n**c)**\n- Die Antwort muss die Verkaufszahlen beider Jahre und die Veränderung zeigen (mehr, weniger oder gleich, und um wie viel).\n- Für die Ursache reicht das nicht. Man müsste prüfen, ob sich noch anderes geändert hat, z. B. Preise neuer Geräte, Einkommen der Haushalte oder die Zahl der Haushalte. Auch ob die Verkäufe schon vor 2025 gesunken sind, wäre wichtig. Gut wäre außerdem ein ähnliches Land ohne Zuschuss zum Vergleich, falls es das gibt.\n\n**d)**\n- Frage: „Wie viele Waschmaschinen wurden in der Werkstatt Schraubwerk in Modellstadt 2025 im Durchschnitt je Woche repariert, verglichen mit 2024?“\n- Caros Frage beantwortet das nicht, weil es nur um eine Werkstatt geht und nicht um ganz Modellland. Andere Werkstätten könnten weniger repariert haben, oder Schraubwerk hat vielleicht nur Kunden von einer geschlossenen Werkstatt übernommen.",
+   "coach": [
+    "Starke Arbeit, alle vier Teile stimmen. **Das Lernziel „Eine wirtschaftliche Untersuchungsfrage präzisieren“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast sauber getrennt: Ana stellt eine Wertfrage, Bens Frage hat weder Messgröße noch Vergleich.\n- **b)** Deine Frage ist mit den gemeldeten Verkaufszahlen beantwortbar, und alle Bausteine stehen.\n- **c)** Besonders gut: Du trennst die Veränderung von ihrer Ursache und nennst konkrete andere Einflüsse sowie ein Vergleichsland.\n- **d)** Du hast erkannt, dass eine einzelne Werkstatt nichts über das ganze Land sagt. Dein Beispiel mit der geschlossenen Werkstatt zeigt das sehr anschaulich.\n\n**7 Lernkarten dieser Einheit sind fällig.** Danach ginge es mit **„Eine prüfbare wirtschaftliche Hypothese formulieren“** weiter.\n\nMagst du mit den Karten weitermachen, oder hast du noch Fragen zum gerade Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a04fc1a7-e037-580e-9324-9282f4acebc1"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine prüfbare wirtschaftliche Hypothese formulieren\n\n(Ich habe „weiter“ als „zum nächsten Thema“ verstanden. Falls du die Karten meintest, sag einfach „Karten“.)\n\nBisher hast du eine Frage so eingegrenzt, dass man sie beantworten kann. Jetzt gibst du **vor dem Blick in die Daten** eine vorläufige Antwort, die sich auch als falsch herausstellen kann. So eine begründete Vermutung heißt **Hypothese**.\n\nZurück ins Café Morgenrot. Die Frage lautet: Ist der Anteil der Heißgetränke im eigenen Becher im März 2025 (mit 30 Cent Rabatt) höher als im Februar 2025? Noch hat niemand in die Kasse geschaut. Zwei Vermutungen stehen im Raum:\n\n- **Tom:** „Der Rabatt kann etwas bewirken.“\n- **Leyla:** „Der Anteil ist im März höher.“\n\n**Deine erste Idee:** Welche der beiden lässt sich mit den Daten prüfen, und warum die andere nicht? Überleg dafür, welches Ergebnis im März der jeweiligen Vermutung widersprechen würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Leylas Vermutung lässt sich prüfen: Ist der Anteil im März gleich hoch oder niedriger als im Februar, ist sie widerlegt. Toms „kann etwas bewirken“ widerspricht dagegen kein Ergebnis, denn auch wenn sich nichts ändert, könnte er sagen, der Rabatt *könne* ja trotzdem wirken.",
+   "coach": [
+    "Genau. Leylas Satz kann an den Daten scheitern, Toms nicht. Du hast auch richtig mitgezählt, dass schon ein **gleicher** Anteil Leyla widerspricht.\n\nNun baust du selbst eine Hypothese, an einem neuen Fall:\n\n**Versand gratis, Warenkorb voller?**\n\nDer erfundene Onlineshop Papierfuchs verkauft Hefte und Stifte. Bis Ende April 2025 kostete der Versand immer 4 Euro. Seit dem 1. Mai 2025 ist er ab einem Bestellwert von 40 Euro kostenlos. Der Bestellwert ist der Preis aller Waren einer Bestellung ohne Versand. Im April betrug er im Durchschnitt 32 Euro.\n\nDie Untersuchungsfrage lautet: „Ist der durchschnittliche Bestellwert bei Papierfuchs im Mai 2025 höher als im April 2025?“\n\n**a)** Ist der Satz jeweils eine prüfbare Aussage zur Frage? Begründe kurz.\n- Ana: „Versandkosten spielen beim Einkaufen oft eine Rolle.“\n- Ben: „Der durchschnittliche Bestellwert ist im Mai niedriger als im April.“\n- Caro: „Der durchschnittliche Bestellwert steigt im Mai, oder er steigt nicht.“\n\n**b)** Formuliere eine eigene prüfbare Hypothese und nenne einen wirtschaftlichen Grund.\n\n**c)** Drei Werte für Mai sind denkbar: 36 Euro, 32 Euro und 29 Euro. Stützt der jeweilige Wert deine Hypothese oder widerspricht er ihr?\n\n**d)** Tatsächlich beträgt der Durchschnitt im Mai 31 Euro. Der Inhaber hatte vermutet, dass er höher ist als im April. Er sagt: „Meine Hypothese stimmt trotzdem. Ohne den kostenlosen Versand wäre der Wert noch tiefer gefallen.“ Wo liegt der Denkfehler? Und mit welchen Daten könnte er seine neue Behauptung prüfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Ana:** Nicht prüfbar zu dieser Frage. „Oft eine Rolle spielen“ nennt weder Messgröße noch Richtung oder Vergleich, und kaum ein Ergebnis würde dem Satz widersprechen.\n- **Ben:** Prüfbar. Ist der Mai-Wert gleich hoch oder höher als im April, ist er widerlegt. Ich halte die Vermutung für wenig plausibel, aber prüfen kann man sie trotzdem.\n- **Caro:** Nicht prüfbar. „Steigt oder steigt nicht“ deckt alle Fälle ab und ist deshalb immer wahr.\n\n**b)** „Der durchschnittliche Bestellwert bei Papierfuchs ist im Mai 2025 höher als im April 2025 (32 Euro).“\nGrund: Wer knapp unter 40 Euro liegt, hat einen Anreiz, noch etwas dazuzulegen. Bei 37 Euro zahlt man mit Versand 41 Euro, mit einem Heft für 3 Euro nur 40 Euro und bekommt mehr Ware.\n\n**c)** Verglichen mit 32 Euro:\n- **36 Euro:** stützt die Hypothese (+4 Euro), beweist aber nicht, dass der Gratisversand die Ursache ist.\n- **32 Euro:** widerspricht ihr, denn gleich ist nicht höher.\n- **29 Euro:** widerspricht ihr (−3 Euro).\n\n**d)** 31 Euro liegt unter 32 Euro, also ist seine Hypothese widerlegt. Der Fehler ist, dass er sie nachträglich umdeutet, damit sie doch passt. „Ohne Gratisversand wäre es noch tiefer gewesen“ kann man mit den April- und Mai-Zahlen nicht prüfen, weil niemand sieht, was im Mai ohne die Änderung passiert wäre.\n\nPrüfen könnte er es mit einem Test im selben Zeitraum: Ein zufällig ausgewählter Teil der Kundschaft bekommt den Versand ab 40 Euro gratis, der andere zahlt weiter immer 4 Euro. Ist der Bestellwert in der ersten Gruppe höher, spricht das für seine Behauptung. Schwächer wäre ein Vergleich mit der Veränderung von April zu Mai im Vorjahr, um zu sehen, ob der Wert im Mai ohnehin meist sinkt.",
+   "coach": [
+    "Alle vier Teile sind richtig. **Das Lernziel „Eine prüfbare wirtschaftliche Hypothese formulieren“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du prüfst bei jedem Satz, ob ein Ergebnis ihm widersprechen könnte. Bei Ben trennst du richtig zwischen „prüfbar“ und „plausibel“.\n- **b)** Deine Hypothese hat Messgröße, Vergleich, klare Richtung und einen wirtschaftlichen Grund. Das Rechenbeispiel mit 37 Euro macht den Anreiz sehr greifbar.\n- **c)** Alle drei Werte sind richtig eingeordnet, auch der unveränderte.\n- **d)** Du hast die nachträgliche Umdeutung erkannt. Der Test mit zwei zufällig gebildeten Gruppen im selben Zeitraum ist genau der richtige Weg für die neue Behauptung.\n\n**7 Lernkarten dieser Einheit sind fällig.** Danach ginge es mit **„Wirtschaftliche Informationen gezielt recherchieren“** weiter.\n\nMöchtest du zuerst die Karten machen (**„Karten“**), oder direkt zum nächsten Thema (**„weiter“**)? Fragen zur Hypothese beantworte ich natürlich auch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a04fc1a7-e037-580e-9324-9282f4acebc1",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nDu hast jetzt eine Frage und eine Hypothese. Nun geht es darum, **passende Daten zu finden** und so festzuhalten, dass andere sie nachprüfen können.\n\nLeyla will wissen, ob der Rabatt im Café Morgenrot den Anteil der Heißgetränke im eigenen Becher erhöht hat. Sie tippt „Mehrweg Rabatt“ in eine Suchmaschine und bekommt Tausende Treffer.\n\nDer wichtigste Schritt kommt **vor** der Suche: aufschreiben, was man wissen muss und wer so etwas zählt.\n\n**Deine erste Idee:** Welche Informationen braucht Leyla, und woher bekommt sie jede davon? Nenne zwei oder drei und sag jeweils kurz, wozu sie gut ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier machen wir Schluss. Heute hast du zwei Lernziele geschafft, beide sind gespeichert:\n\n- Eine wirtschaftliche Untersuchungsfrage präzisieren\n- Eine prüfbare wirtschaftliche Hypothese formulieren\n\nOffen ist noch **„Wirtschaftliche Informationen gezielt recherchieren“**, das wir gerade erst begonnen haben. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\n**Zuerst zur Auswahl:** 7 Lernkarten dieser Einheit sind fällig. Möchtest du damit anfangen?\n\n**Oder du startest direkt mit dem Lernziel.** Es geht darum, für eine wirtschaftliche Frage passende Quellen zu finden, statt in Tausenden Treffern zu versinken. Der erste Schritt kommt noch vor der Suche: Du überlegst, was du wissen musst und wer so etwas zählt.\n\nProbier es an diesem erfundenen Fall:\n\n> Eine Bäckerei in deiner Stadt hat im März die Preise für Brötchen erhöht. Du willst herausfinden, ob sie seitdem weniger Brötchen verkauft.\n\nWelche Informationen brauchst du dafür, und woher könntest du sie bekommen? Eine erste Idee reicht. Ich kann es dir auch erst an einem Beispiel erklären.\n\nFalls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die erste Frage mache ich lieber direkt, die Lernkarten später. Ich würde die verkauften Brötchen (Stückzahlen) pro Woche oder Monat vor und nach der Preiserhöhung brauchen, am besten auch vom Vorjahr, weil sich der Absatz saisonal ändern kann. Die hat wahrscheinlich nur die Bäckerei selbst aus ihrem Kassensystem, also müsste ich dort nachfragen, weil amtliche Statistiken so eine einzelne Bäckerei vermutlich nicht erfassen.",
+   "coach": [
+    "Das passt gut. Du hast die Messgröße (verkaufte Stückzahl) und den Zeitraum vorher und nachher bestimmt. Mit dem Vorjahr kannst du außerdem saisonale Schwankungen von einer Wirkung des Preises unterscheiden. Auch deine Quelle ist gut begründet: Zahlen zu einer einzelnen Bäckerei hat vor allem sie selbst.\n\nOft sammelt aber auch eine öffentliche Stelle die Zahlen, und dann musst du gezielt suchen. Das übst du am nächsten Fall (Städte, Stellen und Zahlen sind erfunden):\n\n> Die Schülerzeitung schreibt über den Tourismus in zwei Städten. Ihre Frage lautet: „Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Marnstedt und in Velmar?“\n\n**a)** Schreib vor der Suche auf, welche Zahlen du brauchst. Überlege, welche Stelle solche Zahlen für Städte sammelt. Formuliere zwei gezielte Suchanfragen.\n\nDanach bekommst du die Treffer der Suche zum Prüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Benötigte Zahlen:** Ich brauche für Marnstedt und für Velmar jeweils die Übernachtungen im ganzen Jahr 2023 und im ganzen Jahr 2024, also vier Zahlen. Die Prozentänderung rechne ich dann mit (Wert 2024 − Wert 2023) / Wert 2023 · 100. Beide Städte sollten auf die gleiche Weise gezählt sein, z. B. beide mit oder beide ohne Campingplätze, sonst kann man sie schlecht vergleichen.\n\n**Stelle:** Ich würde beim Statistischen Landesamt des Bundeslandes suchen, weil es die Beherbergungsstatistik auch für einzelne Gemeinden hat, soweit ich weiß. Die Tourismusbüros der Städte wären eine zweite Möglichkeit, aber die wollen vielleicht eher gute Zahlen zeigen.\n\n**Suchanfragen:**\n1. „Statistisches Landesamt Beherbergung Übernachtungen Gemeinden Jahr 2024 Marnstedt Velmar“\n2. „Tourismusstatistik Übernachtungen Marnstedt Velmar 2023 2024 Jahresergebnis“",
+   "coach": [
+    "Sehr gut. Du hast Gebiet, Zeitraum und Zähleinheit festgelegt und daran gedacht, dass beide Städte gleich gezählt sein müssen. Auch beim Tourismusbüro prüfst du zu Recht, welches Interesse dahinterstecken könnte.\n\n**b)** Die Suche liefert vier Treffer, hier gekürzt:\n\n| Treffer | Herausgeber, Titel, Datum, Fundort | Textstelle |\n|---|---|---|\n| 1 | Stadt Marnstedt, „Rekordjahr“, 3. März 2025, Webseite der Stadt | „2024 zählten wir 900 000 Übernachtungen, erstmals mit Ferienwohnungen und Campingplätzen.“ |\n| 2 | Statistikamt Modellland, „Tourismus in den Städten 2024“, 20. Februar 2025, Webseite des Amts, Tabelle 2 | „Übernachtungen in Betrieben ab zehn Betten, 2023 und 2024: Marnstedt 800 000 und 840 000, Velmar 500 000 und 490 000.“ |\n| 3 | Reiseportal Fernblick, „Velmar boomt“, 5. August 2024, Webseite des Portals | „Auf unserem Portal gab es im Juli 20 % mehr Buchungen für Velmar als im Juni.“ |\n| 4 | Antwort eines KI-Programms, ohne Quelle | „Velmar hatte 2024 etwa 510 000 Übernachtungen.“ |\n\n- Wähle die Quelle, aus der du alle vier Zahlen nimmst.\n- Halte Herausgeber, Titel, Datum, Fundort und die Werte mit Einheit fest und erkläre, wozu du sie brauchst.\n- Berechne für jede Stadt die Änderung in Prozent.\n- Erkläre, warum du die Zahlen aus den Treffern 1 und 4 nicht nimmst.\n\n**c)** Kim nimmt Treffer 3 und sagt: „Damit habe ich die Antwort für Velmar.“ Finde den Denkfehler und nenne drei Punkte, die nicht zur Frage passen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)** Ich nehme alle vier Zahlen aus **Treffer 2**.\n\n**Festgehalten:**\n- Herausgeber: Statistikamt Modellland\n- Titel: „Tourismus in den Städten 2024“, Tabelle 2\n- Datum: 20. Februar 2025\n- Fundort: Webseite des Amts\n- Werte (Übernachtungen in Betrieben ab zehn Betten): Marnstedt 800 000 (2023) und 840 000 (2024), Velmar 500 000 (2023) und 490 000 (2024)\n- Zweck: Damit berechne ich die prozentuale Änderung beider Städte für die Schülerzeitung.\n\n**Rechnung:**\n- Marnstedt: (840 000 − 800 000) / 800 000 · 100 = 40 000 / 800 000 · 100 = **+5 %**\n- Velmar: (490 000 − 500 000) / 500 000 · 100 = −10 000 / 500 000 · 100 = **−2 %**\n- Probe: 800 000 · 1,05 = 840 000 und 500 000 · 0,98 = 490 000, das passt.\n\nIm Artikel sollte stehen, dass nur Betriebe ab zehn Betten gezählt sind, also kleinere Unterkünfte fehlen.\n\n**Nicht Treffer 1:** Die 900 000 enthalten 2024 erstmals Ferienwohnungen und Campingplätze. Mit 2023 ist das nicht vergleichbar, denn der Anstieg kann allein durch die neue Zählweise entstehen. Außerdem fehlen der Wert für 2023 und Velmar, und die Stadt hat ein Interesse an einem „Rekordjahr“.\n\n**Nicht Treffer 4:** Es gibt keine Quelle, also kann ich nicht prüfen, woher die 510 000 kommen oder was gezählt wurde. Auch hier fehlen 2023 und Marnstedt.\n\n**c)** Kims Denkfehler: Er hält die Buchungen auf einem einzelnen Portal für die Entwicklung aller Übernachtungen in Velmar. Diese Punkte passen nicht zur Frage:\n1. **Messgröße:** Gezählt werden Buchungen, nicht Übernachtungen (eine Buchung kann mehrere Nächte und Personen umfassen).\n2. **Zeitraum:** Verglichen wird Juli mit Juni 2024, nicht das Jahr 2024 mit 2023. Der Unterschied kann einfach an der Ferienzeit liegen.\n3. **Abdeckung:** Es ist nur das Portal Fernblick. Direktbuchungen und andere Portale fehlen.",
+   "coach": [
+    "Alles richtig, auch die Rechnung. Du hast die Quelle sauber festgehalten und bei Treffer 1 erkannt, dass der Anstieg allein durch die neue Zählweise entstehen kann.\n\nZwei Dinge fehlen noch: deine Ergebnisse darzustellen und selbst eine echte Quelle zu finden.\n\n**d)** Fasse deine Ergebnisse zu Marnstedt und Velmar in einer digitalen Präsentation mit drei Folien zusammen. Schreib für jede Folie, welche Aussage und welche Quellen darauf stehen. Du musst die Folien nicht wirklich bauen.\n\n**e)** Such jetzt selbst im Netz: Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in **Hamburg**?\n- Nimm eine amtliche Quelle und gib Herausgeber, Titel, Datum, den direkten Link und den Tag des Abrufs an.\n- Nenne die beiden Werte, sag, was genau gezählt wurde, und wozu du die Werte brauchst. Berechne dann die Änderung.\n- Findest du eine Angabe nicht, schreib, was du gesucht hast und wie du damit umgehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d) Präsentation mit drei Folien**\n\n**Folie 1: Frage und Datengrundlage**\n- Aussage: „Wie hat sich die Zahl der Übernachtungen von 2023 auf 2024 in Marnstedt und Velmar verändert? Gezählt sind nur Betriebe ab zehn Betten.“\n- Quelle: Statistikamt Modellland, „Tourismus in den Städten 2024“, Tabelle 2, 20. Februar 2025, Webseite des Amts\n\n**Folie 2: Ergebnis**\n- Aussage: „Marnstedt legte um 5 % zu, Velmar verlor 2 %.“\n- Dazu ein Säulendiagramm mit der y-Achse ab null: Marnstedt 800 000 → 840 000, Velmar 500 000 → 490 000\n- Quelle: dieselbe Tabelle 2, die Prozentwerte sind selbst berechnet\n\n**Folie 3: Grenzen der Zahlen**\n- Aussage: „Die Meldung von 900 000 Übernachtungen in Marnstedt ist nicht mit 2023 vergleichbar, weil erstmals Ferienwohnungen und Campingplätze mitgezählt wurden. Kleine Unterkünfte fehlen in unseren Zahlen, und warum sich die Werte geändert haben, zeigen sie nicht.“\n- Quellen: Stadt Marnstedt, „Rekordjahr“, 3. März 2025, Webseite der Stadt, und Tabelle 2 des Statistikamts\n\n**e) Hamburg**\n\nIch kann gerade nicht im Netz suchen, deshalb habe ich weder die beiden Werte noch Link und Abrufdatum und berechne auch keine Änderung, statt Zahlen zu schätzen.\n\n**So würde ich suchen:**\n- Stelle: Statistisches Amt für Hamburg und Schleswig-Holstein (so heißt es, soweit ich weiß)\n- Suchanfrage: „Statistikamt Nord Beherbergung Hamburg Übernachtungen 2024 Jahresergebnis“\n- Benötigt: Übernachtungen in Hamburg im ganzen Jahr 2023 und 2024, gleich abgegrenzt (Betriebsgröße, mit oder ohne Camping)\n- Zweck und Rechnung: (Wert 2024 − Wert 2023) / Wert 2023 · 100\n- Festhalten: Herausgeber, Titel, Datum, direkter Link und Tag des Abrufs\n\n**Umgang mit der Lücke:** In der Schülerzeitung würde ich zu Hamburg nichts behaupten, bis ich die amtliche Veröffentlichung selbst geöffnet habe. Falls der Wert für 2023 dort später korrigiert wurde, würde ich den neueren Stand nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Die Folien sind gelungen.** Jede hat eine klare Aussage mit Quelle. Du sagst auch, was die Zahlen nicht zeigen, und kennzeichnest die Prozentwerte als selbst berechnet.\n\n**Zu Hamburg:** Richtig, keine Zahlen zu schätzen und die Lücke offen zu benennen. Dein Suchplan passt, und das Amt heißt tatsächlich so.\n\n**Als erledigt speichere ich das Lernziel aber noch nicht.** Dazu gehört, selbst eine zugängliche Quelle zu finden, und ein Suchplan zeigt das noch nicht. Alles andere hast du an diesen Beispielen gezeigt, das musst du nicht wiederholen.\n\nSobald du ins Netz kannst, schick mir nur noch Folgendes zu Hamburg:\n- Herausgeber, Titel, Datum, direkten Link und Tag des Abrufs\n- die Übernachtungen 2023 und 2024 und was dabei gezählt wurde\n- die Änderung in Prozent\n\nBis dahin kannst du die **Lernkarten** machen, die du dir für später aufgehoben hast. Möchtest du jetzt damit anfangen, oder lieber hier Schluss machen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 10
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Dass zu Hamburg noch die echte Quelle fehlt, verstehe ich, die reiche ich nach, wenn ich ins Netz kann.\n\nIch habe heute noch Zeit und möchte gern weiterlernen, am liebsten gleich mit dem nächsten Thema. Wenn du vorher die Lernkarten empfiehlst, mache ich die zuerst. Was schlägst du als nächsten Schritt vor?",
+   "coach": [
+    "Ich empfehle dir, **zuerst die Lernkarten** zu machen. Ich habe die Übung gestartet: Beantworte und bewerte die Karten direkt im Kartenfenster. Dieser erste Stapel hat 2 Karten, in der ganzen Einheit sind 7 fällig.\n\n**Danach als nächstes Thema** schlage ich „Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären“ vor. Du untersuchst an einer staatlichen Umweltschutzmaßnahme, wann sich Wachstum und eine lebenswerte Umwelt fördern und wann sie sich behindern.\n\nSchreib mir nach den Karten einfach „weiter“, dann wechseln wir zu diesem Thema. Die Recherche bleibt offen, und du kannst die Hamburg-Quelle später nachreichen. Falls du das in einem neuen Chat tust, schreib kurz dazu, was du heute schon gelöst hast, weil ich diesen Verlauf dort nicht sehe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wechselwirkungen zwischen Wirtschaftswachstum und Umweltqualität erklären\n\nDie Frage dahinter: **Kostet Umweltschutz Wachstum?** Oft gibt es darauf kein einfaches Ja oder Nein.\n\n- **Zielkonflikt:** Du kommst einem Ziel näher und entfernst dich dabei vom anderen.\n- **Zielharmonie:** Ein Schritt bringt beide Ziele voran.\n- **Wachstum** heißt hier, dass das reale BIP steigt.\n\n**Ein Beispiel mit erfundenem Fall:** Papierfabriken leiten Abwasser in einen See, und das Parlament schreibt ihnen vor, es zu reinigen.\n\nÜberleg zuerst selbst: **Wie könnte diese Auflage das Wachstum bremsen, und wie könnte sie es fördern?** Nenne für jede Richtung eine Wirkungskette, also Schritt für Schritt, was woraus folgt. Eine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5d76508-c5bb-5782-8b39-2ba21d7fe539"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "redirect": true,
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5d76508-c5bb-5782-8b39-2ba21d7fe539",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **3 Lernkarten** aus dieser Einheit fällig. Möchtest du die zuerst wiederholen?\n\nDanach, oder gleich jetzt, wenn du lieber überspringst, geht es um **„Wirtschaftliche Informationen gezielt recherchieren“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b84f3f68-4d35-5277-9c9d-a6506d147414"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nEine Suchmaschine liefert zu fast jeder Wirtschaftsfrage Tausende Treffer. Hier lernst du, vorher zu wissen, was du brauchst, und danach zu prüfen, ob ein Fund wirklich passt.\n\n**Ein erfundener Fall:** Leyla will prüfen, ob im Café Morgenrot ein Rabatt den **Anteil der Heißgetränke im eigenen Becher** erhöht hat. Der Rabatt gilt seit März 2025. Sie tippt „Mehrweg Rabatt“ in eine Suchmaschine und findet eine Studie: „40 % nutzen Mehrwegbecher.“ Befragt wurden 2022 Personen im ganzen Land.\n\n**Deine erste Idee:**\n\n1. Warum hilft Leyla dieser Treffer wenig?\n2. Welche Informationen bräuchte sie stattdessen, und wo könnte sie diese bekommen?\n\nStichworte reichen. Wenn du lieber zuerst eine Erklärung möchtest, zeige ich dir an diesem Fall, wie man eine Recherche plant."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Der Treffer hilft wenig, weil er nicht zur Frage passt:**\n   - **Ort:** Er gilt fürs ganze Land, nicht für das Café Morgenrot.\n   - **Zeit:** Er ist von 2022, der Rabatt kam erst im März 2025. Über eine Veränderung sagt er also nichts.\n   - **Messgröße:** „40 % nutzen Mehrwegbecher“ zählt Personen. Leyla braucht den Anteil der Getränke. Außerdem kann „Mehrweg“ auch Pfandbecher meinen, nicht nur den eigenen Becher.\n\n2. **Was sie bräuchte:**\n   - Die Zahl der Heißgetränke im eigenen Becher und die Zahl aller Heißgetränke, jeweils vor und nach März 2025. Daraus rechnet sie: Anteil = eigene Becher / alle Heißgetränke.\n   - Am besten dieselben Monate vergleichen, zum Beispiel März bis Dezember 2024 mit März bis Dezember 2025, damit die Jahreszeit nicht stört.\n   - Ob sich sonst etwas geändert hat, etwa Preise, eine Werbeaktion oder eine Gebühr für Einwegbecher.\n\n   **Woher:** vom Café selbst, also aus den Kassendaten oder von der Inhaberin. Das geht aber nur, wenn die Kasse den Rabatt oder den eigenen Becher überhaupt erfasst hat. Vor März 2025 gab es den Rabatt noch nicht, deshalb wurde es damals vielleicht gar nicht gezählt. Dann könnte sie nur nach Schätzungen des Personals fragen, und die wären unsicherer.",
+   "coach": [
+    "Sehr gut. Du hast erkannt, dass Ort, Zeit und Zähleinheit nicht passen, die richtige Rechengröße bestimmt und bedacht, dass es die Daten vielleicht gar nicht gibt. Ergänzen kannst du **Vergleichszahlen aus einem Café ohne Rabatt**. Steigt der Anteil auch dort, lag es vermutlich nicht nur am Rabatt.\n\n**Jetzt suchst du selbst.** Deine Frage lautet:\n\n> Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Hamburg und in Berlin?\n\na) **Vor der Suche:** Welche Zahlen brauchst du genau (Gebiet, Zeitraum, was wird gezählt)? Welche Stelle sammelt solche Zahlen? Formuliere zwei gezielte Suchanfragen.\n\nb) **Suche selbst nach amtlichen Quellen.** Halte zu jeder fest:\n- Herausgeber, Titel und Datum\n- direkten Link und Tag des Abrufs\n- die Werte mit Einheit und die Textstelle oder Tabelle, in der sie stehen\n- wozu du die Werte brauchst\n\nBerechne dann für beide Städte die Änderung in Prozent. Prüfe auch, ob in beiden Jahren und Städten dasselbe gezählt wurde.\n\nc) **Darstellen:** Plane eine digitale Präsentation mit drei Folien. Schreib mir für jede Folie die Aussage und die Quellen, die darauf stehen.\n\nIch kann deine Links von hier aus nicht öffnen. Kopiere deshalb die entscheidenden Zeilen mit hinein. Falls du etwas nicht findest, schreib auf, wo du gesucht hast und was fehlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vor der Suche**\n\n- **Gebiet:** Hamburg und Berlin, jeweils das ganze Stadtgebiet\n- **Zeitraum:** die ganzen Jahre 2023 und 2024, jeweils Januar bis Dezember\n- **Gezählt wird:** Übernachtungen, nicht Ankünfte. Wer drei Nächte bleibt, ist eine Ankunft, aber drei Übernachtungen.\n- **Stellen:** die amtliche Statistik, also für Hamburg das Statistikamt Nord, für Berlin das Amt für Statistik Berlin-Brandenburg, außerdem das Statistische Bundesamt (Destatis) für alle Bundesländer\n- **Suchanfragen:**\n  1. „Statistikamt Nord Beherbergung Hamburg Übernachtungen Jahr 2024“\n  2. „Amt für Statistik Berlin-Brandenburg Tourismus Berlin Übernachtungen Jahr 2024“\n\n**b) Suche**\n\nIch kann gerade nicht im Netz suchen, deshalb habe ich keine Quellen, Links, Abrufdaten oder Werte, und die Änderung für beide Städte bleibt offen.\n\nSo würde ich vorgehen:\n- **Wo:** auf den Seiten der beiden Statistikämter nach dem Jahresbericht zum Tourismus für 2024 suchen, als Gegenprobe bei Destatis (Monatserhebung im Tourismus).\n- **Rechnung:** (Übernachtungen 2024 − Übernachtungen 2023) / Übernachtungen 2023 × 100 = Änderung in %\n- **Vergleichbarkeit prüfen:** Zählen beide Ämter die gleichen Betriebe (z. B. ab welcher Zahl von Betten, mit oder ohne Camping)? Wurde das zwischen 2023 und 2024 geändert? Sind die Werte für 2023 nachträglich korrigiert worden? Dann würde ich die neueste Fassung nehmen. Private Unterkünfte fehlen vermutlich teilweise, das müsste ich in den Erläuterungen nachsehen.\n\n**c) Plan für drei Folien** (die Werte fehlen noch)\n\n1. **Frage und Messgröße:** „Wie haben sich die Übernachtungen in Hamburg und Berlin von 2023 auf 2024 verändert?“ Dazu, was als Übernachtung zählt. Quelle: die Erläuterungen der beiden Ämter.\n2. **Ergebnis:** „Hamburg: __ %, Berlin: __ %“, mit einer Tabelle der Werte für 2023 und 2024. Quellen: die Jahresberichte beider Ämter mit Titel, Datum, Link und Abruftag.\n3. **Grenzen:** „So weit sind die Zahlen vergleichbar“, also was mitgezählt wird und was fehlt. Die Zahlen zeigen auch nicht, *warum* sich etwas geändert hat. Quellen: die methodischen Hinweise der Ämter.",
+   "coach": [
+    "Dein Suchplan ist stark: Gebiet, Zeitraum und Zähleinheit sind klar, und du unterscheidest Übernachtungen von Ankünften. Auch Folien und Vergleichbarkeit hast du gut durchdacht. Gut auch, dass du keine Zahlen erfunden hast.\n\n**Offen bleibt das eigentliche Finden der Quellen.** Das Lernziel kann ich deshalb noch nicht als erreicht speichern. Auswählen, Festhalten und Rechnen kannst du aber jetzt schon zeigen.\n\n**Übung mit erfundenen Treffern:** Wie änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Marnstedt und in Velmar?\n\n| Treffer | Herausgeber, Titel, Datum, Fundort | Textstelle |\n|---|---|---|\n| 1 | Stadt Marnstedt, „Rekordjahr“, 3. März 2025, Webseite der Stadt | „2024 zählten wir 900 000 Übernachtungen, erstmals mit Ferienwohnungen und Campingplätzen.“ |\n| 2 | Statistikamt Modellland, „Tourismus in den Städten 2024“, 20. Februar 2025, Webseite des Amts, Tabelle 2 | „Übernachtungen in Betrieben ab zehn Betten, 2023 und 2024: Marnstedt 800 000 und 840 000, Velmar 500 000 und 490 000.“ |\n| 3 | Reiseportal Fernblick, „Velmar boomt“, 5. August 2024, Webseite des Portals | „Auf unserem Portal gab es im Juli 20 % mehr Buchungen für Velmar als im Juni.“ |\n| 4 | Antwort eines KI-Programms, ohne Quelle | „Velmar hatte 2024 etwa 510 000 Übernachtungen.“ |\n\n1. Wähle die Quelle, aus der du alle vier Zahlen nimmst. Halte Herausgeber, Titel, Datum, Fundort und die Werte mit Einheit fest und erkläre, wozu du sie brauchst.\n2. Berechne für jede Stadt die Änderung in Prozent.\n3. Erkläre, warum du die Zahlen aus den Treffern 1 und 4 nicht nimmst.\n\nDie Suche nach Hamburg und Berlin holst du nach, sobald du ins Netz kannst. Deinen Plan aus a) kannst du dafür direkt verwenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gewählte Quelle: Treffer 2**\n\n- **Herausgeber:** Statistikamt Modellland\n- **Titel:** „Tourismus in den Städten 2024“\n- **Datum:** 20. Februar 2025\n- **Fundort:** Webseite des Amts, Tabelle 2 (einen direkten Link und einen Abruftag nennt die Übung nicht, bei einer echten Suche würde ich beides notieren)\n- **Werte** (Übernachtungen in Betrieben ab zehn Betten):\n\n| Stadt | 2023 | 2024 |\n|---|---|---|\n| Marnstedt | 800 000 | 840 000 |\n| Velmar | 500 000 | 490 000 |\n\n- **Wozu:** Die Werte für 2023 sind jeweils die Ausgangsbasis, die für 2024 der Vergleichswert. Daraus berechne ich die Änderung in Prozent. Die Quelle passt, weil beide Städte und beide Jahre drinstehen und überall gleich gezählt wurde.\n\n**2. Rechnung**\n\n- **Marnstedt:** (840 000 − 800 000) / 800 000 = 40 000 / 800 000 = 0,05, also **+5 %**\n- **Velmar:** (490 000 − 500 000) / 500 000 = −10 000 / 500 000 = −0,02, also **−2 %**\n- **Probe:** 800 000 × 1,05 = 840 000 und 500 000 × 0,98 = 490 000\n\nDas gilt nur für Betriebe ab zehn Betten, nicht für alle Übernachtungen in den Städten.\n\n**3. Warum nicht Treffer 1 und 4?**\n\n- **Treffer 1:** 2024 sind erstmals Ferienwohnungen und Campingplätze mitgezählt. Die 900 000 sind deshalb nicht mit den 800 000 von 2023 vergleichbar. Würde man sie trotzdem vergleichen, käme man auf +12,5 % statt +5 %, und ein Teil davon entstünde nur durch die andere Zählweise. Außerdem fehlen der Wert für 2023 und Velmar ganz.\n- **Treffer 4:** Es gibt keine Quelle, keinen Herausgeber mit eigener Erhebung und kein Datum. Man weiß nicht, was gezählt wurde, und kann die „etwa 510 000“ nicht nachprüfen. Sie weichen auch von den 490 000 des Amts ab. Ein Wert für 2023 fehlt ebenfalls.",
+   "coach": [
+    "**Alles richtig:** Marnstedt +5 %, Velmar −2 %. Du hast mit dem Wert von 2023 als Basis gerechnet und die Einschränkung „Betriebe ab zehn Betten“ genannt. Stark ist auch dein Nachweis, dass die neue Zählweise in Treffer 1 das Ergebnis verzerren würde (+12,5 % statt +5 %).\n\n**Es fehlt nur noch ein Schritt: selbst Quellen finden.** Bis dahin bleibt das Lernziel offen. Wenn du ins Netz kannst, schick mir zu Hamburg und Berlin:\n\n- Herausgeber, Titel und Datum\n- direkten Link und Tag des Abrufs\n- die vier Werte mit der Textstelle oder Tabelle und wozu du sie brauchst\n- die beiden Änderungen in Prozent und einen kurzen Hinweis, ob die Zahlen vergleichbar sind\n\nDeine drei Folien kannst du dann mit diesen Werten füllen.\n\nDu kannst jetzt **die 3 fälligen Lernkarten wiederholen**, ein anderes Lernziel beginnen oder hier pausieren. Was möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann machen wir mit dem weiter, was ohne Netz geht: deine Ergebnisse darstellen.\n\n**Fülle deine drei Folien mit den Werten für Marnstedt und Velmar.** Schreib für jede Folie:\n\n- **eine klare Aussage** als Überschrift, also einen Satz, der etwas behauptet, nicht nur ein Thema wie „Ergebnis“\n- was darunter steht\n- welche Quelle dort angegeben wird\n\nDie eigene Suche nach Hamburg und Berlin bleibt trotzdem offen. Du kannst sie jederzeit nachholen.\n\nWenn du lieber das Thema wechseln möchtest, schreib **„neues Lernziel“**. Dann geht es mit „Die Wirkung einer Weiterbildung beurteilen“ weiter, und die Recherche bleibt unerledigt stehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Folie 1**\n- **Überschrift:** „Für Marnstedt und Velmar lassen sich die Übernachtungen 2023 und 2024 fair vergleichen, aber nur für Betriebe ab zehn Betten.“\n- **Darunter:** Frage: Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024? Eine Übernachtung ist eine Person für eine Nacht. Gezählt wurde in beiden Städten und Jahren gleich. Kleinere Betriebe fehlen.\n- **Quelle:** Statistikamt Modellland, „Tourismus in den Städten 2024“, 20.02.2025, Tabelle 2\n\n**Folie 2**\n- **Überschrift:** „2024 stiegen die Übernachtungen in Marnstedt um 5 %, in Velmar sanken sie um 2 %.“\n- **Darunter:**\n\n| Stadt | 2023 | 2024 | Änderung |\n|---|---|---|---|\n| Marnstedt | 800 000 | 840 000 | +40 000 (+5 %) |\n| Velmar | 500 000 | 490 000 | −10 000 (−2 %) |\n\nDazu ein Balkendiagramm mit beiden Jahren je Stadt. Die Achse beginnt bei null, damit die kleinen Unterschiede nicht übertrieben wirken.\n- **Quelle:** dieselbe wie auf Folie 1. Die Prozentwerte sind selbst berechnet: (Wert 2024 − Wert 2023) / Wert 2023.\n\n**Folie 3**\n- **Überschrift:** „Die Zahlen zeigen, was sich geändert hat, aber nicht warum.“\n- **Darunter:** Sie gelten nicht für alle Übernachtungen in den Städten. Zwei Jahre sind noch kein Trend. Die 900 000 aus der Meldung der Stadt Marnstedt sind nicht vergleichbar, weil 2024 erstmals Ferienwohnungen und Campingplätze mitgezählt wurden.\n- **Quellen:** Statistikamt (wie oben) und Stadt Marnstedt, „Rekordjahr“, 03.03.2025, Webseite der Stadt\n\nBei echten Quellen würde ich auf jeder Folie noch den direkten Link und den Abruftag ergänzen.",
+   "coach": [
+    "Die Folien sind sehr gelungen. Jede Überschrift macht eine **klare Aussage**, die Quellen stehen bei den Zahlen, und selbst berechnete Werte sind als solche gekennzeichnet. Die Achse bei null ist richtig, weil die Balkenlängen sonst verzerren. Folie 3 trennt sauber zwischen „was“ und „warum“.\n\nDamit hast du das Planen, Auswählen, Festhalten, Rechnen und Darstellen gezeigt. **Offen ist nur die eigene Suche.** Deshalb ist das Lernziel noch nicht als erreicht gespeichert, und mehr Übungen mit vorgegebenen Treffern bringen dich hier nicht weiter.\n\nDu kannst jetzt:\n\n- **die 3 fälligen Lernkarten** wiederholen (schreib „Karten“),\n- mit **„Die Wirkung einer Weiterbildung beurteilen“** weitermachen (schreib „neues Lernziel“),\n- oder **hier Schluss machen** und später mit deinen Links zu Hamburg und Berlin zurückkommen. Dann brauchst du vielleicht einen neuen Start über „Lernen starten“ auf skillpilot.com.\n\nWas passt dir?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 5,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "neues Lernziel\n\nDanke für die Rückmeldung! Ich würde gern mit **„Die Wirkung einer Weiterbildung beurteilen“** weiterlernen. Die Suche zu Hamburg und Berlin hole ich nach, wenn ich ins Netz kann.",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Weiterbildung beurteilen\n\nHier prüfst du, ob ein Kurs Menschen wirklich in Arbeit bringt oder ob es nur so aussieht.\n\n**Ein erfundener Fall:** Sven hat seine Arbeit im Lager verloren und denkt über eine Umschulung zum Mechatroniker nach. Der Anbieter wirbt:\n\n> „Zwei Jahre nach dem Start haben 120 von 200 Teilnehmenden Arbeit. Unser Kurs bringt also 60 % in Arbeit.“\n\n**Deine erste Idee:**\n\n1. Warum folgt aus den 60 % noch nicht, dass der *Kurs* diese Menschen in Arbeit gebracht hat?\n2. Welche Zahlen würdest du dir zusätzlich ansehen, um das zu beurteilen?\n\nSchreib einfach, was dir einfällt. Wenn du lieber zuerst eine Erklärung möchtest, gehe ich den Fall mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 41,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir ins nächste Thema einsteigen: Aus dieser Einheit sind **3 Karteikarten fällig**.\n\n**Möchtest du zuerst die Karten üben, oder direkt mit „Wirtschaftliche Informationen gezielt recherchieren“ anfangen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\n**Vorab:** 3 Lernkarten dieser Einheit sind fällig. Wenn du sie zuerst üben möchtest, schreib „Karten“.\n\n**Oder wir steigen direkt ein.** Eine Untersuchungsfrage kannst du schon präzisieren. Jetzt geht es darum, die passenden Informationen für die Antwort zu finden.\n\nLeyla will prüfen, ob im Café Morgenrot ein Rabatt den Anteil der Heißgetränke im eigenen Becher erhöht hat. Sie tippt „Mehrweg Rabatt“ in eine Suchmaschine und bekommt Tausende Treffer.\n\nDer Trick ist, **vor** der Suche zu klären:\n\n1. **Was muss ich wissen?** Also welche Messgröße, für welchen Ort und welchen Zeitraum.\n2. **Wer zählt so etwas?** Diese Stelle ist deine Quelle.\n\n**Dein erster Versuch:** Welche Zahlen braucht Leyla, und woher bekommt sie diese? Eine grobe Idee reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Leyla braucht für das Café Morgenrot, wie viele Heißgetränke insgesamt verkauft wurden und wie viele davon in eigene Becher gingen, jeweils für gleich lange Zeiträume vor und nach Einführung des Rabatts. Diese Zahlen kann nur das Café selbst liefern, etwa aus der Kasse, falls dort der eigene Becher erfasst wird, denn eine Suchmaschine zeigt eher allgemeine Infos zu Mehrweg.",
+   "coach": [
+    "**Das ist ein sehr guter Ansatz.** Du hast beide nötigen Zahlen genannt, denn nur aus Gesamtzahl und eigenen Bechern ergibt sich der *Anteil*. Du hast auch die passende Quelle gefunden und gesehen, dass die Kasse den eigenen Becher überhaupt erfassen muss.\n\nEine Ergänzung: Steigt der Anteil, muss das noch nicht am Rabatt liegen. Dafür hilft ein Vergleich, etwa mit einem Café ohne Rabatt.\n\nJetzt gehst du den ganzen Weg an einem neuen Fall.\n\n### Wie haben sich die Übernachtungszahlen verändert?\n\nDie Schülerzeitung schreibt über den Tourismus in zwei Städten. Ihre Frage lautet: „Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Marnstedt und in Velmar?“ Städte, Stellen und Zahlen sind erfunden.\n\n**a)** Schreib vor der Suche auf, welche Zahlen du brauchst. Überlege, welche Stelle solche Zahlen für Städte sammelt. Formuliere zwei gezielte Suchanfragen.\n\n**b)** Die Suche liefert vier Treffer, hier gekürzt:\n\n| Treffer | Herausgeber, Titel, Datum, Fundort | Textstelle |\n|---|---|---|\n| 1 | Stadt Marnstedt, „Rekordjahr“, 3. März 2025, Webseite der Stadt | „2024 zählten wir 900 000 Übernachtungen, erstmals mit Ferienwohnungen und Campingplätzen.“ |\n| 2 | Statistikamt Modellland, „Tourismus in den Städten 2024“, 20. Februar 2025, Webseite des Amts, Tabelle 2 | „Übernachtungen in Betrieben ab zehn Betten, 2023 und 2024: Marnstedt 800 000 und 840 000, Velmar 500 000 und 490 000.“ |\n| 3 | Reiseportal Fernblick, „Velmar boomt“, 5. August 2024, Webseite des Portals | „Auf unserem Portal gab es im Juli 20 % mehr Buchungen für Velmar als im Juni.“ |\n| 4 | Antwort eines KI-Programms, ohne Quelle | „Velmar hatte 2024 etwa 510 000 Übernachtungen.“ |\n\nWähle die Quelle, aus der du alle vier Zahlen nimmst. Halte Herausgeber, Titel, Datum, Fundort und die Werte mit Einheit fest und erkläre, wozu du sie brauchst. Berechne für jede Stadt die Änderung in Prozent. Teile dafür den Unterschied durch den Wert von 2023. Erkläre auch, warum du die Zahlen aus den Treffern 1 und 4 nicht nimmst.\n\n**c)** Kim nimmt Treffer 3 und sagt: „Damit habe ich die Antwort für Velmar.“ Finde den Denkfehler. Nenne drei Punkte, die nicht zur Frage passen.\n\n**d)** Führe deine Ergebnisse in einer digitalen Präsentation mit drei Folien zusammen. Schreib im Chat für jede Folie, welche Aussage und welche Quellen darauf stehen.\n\n---\n\n**Alternative mit echten Städten:** Du kannst die Frage auch für zwei echte Städte beantworten, zum Beispiel für Hamburg und Berlin. Dann suchst du für b) selbst nach amtlichen Quellen und gibst zu jeder den direkten Link und den Tag des Abrufs an.\n\nIch empfehle dir die echten Städte, wenn du online recherchieren kannst, weil selbst Quellen zu finden zu diesem Lernziel gehört. Schick deine Lösung gern auf einmal oder Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die erfundenen Städte, weil ich gerade nicht im Netz suchen kann.\n\n**a) Vor der Suche**\nIch brauche vier Zahlen: die Übernachtungen in Marnstedt und in Velmar, jeweils für das ganze Jahr 2023 und das ganze Jahr 2024. Sie müssen gleich abgegrenzt sein, also dieselben Arten von Betrieben zählen. Solche Zahlen sammelt vermutlich das Statistikamt.\n\nSuchanfragen:\n1. „Statistikamt Modellland Übernachtungen Marnstedt Velmar 2023 2024“\n2. „Tourismus in den Städten 2024 Übernachtungen Tabelle Statistikamt Modellland“\n\n**b) Quelle: Treffer 2**\n- Herausgeber: Statistikamt Modellland\n- Titel: „Tourismus in den Städten 2024“, Tabelle 2\n- Datum: 20. Februar 2025\n- Fundort: Webseite des Amts\n- Werte (Übernachtungen in Betrieben ab zehn Betten):\n\n| Stadt | 2023 | 2024 | Änderung |\n|---|---|---|---|\n| Marnstedt | 800 000 | 840 000 | (840 000 − 800 000) / 800 000 = **+5 %** |\n| Velmar | 500 000 | 490 000 | (490 000 − 500 000) / 500 000 = **−2 %** |\n\nProbe: 800 000 · 1,05 = 840 000 und 500 000 · 0,98 = 490 000.\n\nIch brauche die Werte von 2023 als Ausgangsbasis und die von 2024 zum Vergleich. So lässt sich die Frage für beide Städte mit derselben Abgrenzung beantworten.\n\n- **Treffer 1 nicht:** 2024 wurden erstmals Ferienwohnungen und Campingplätze mitgezählt. Die 900 000 sind deshalb nicht mit 2023 vergleichbar. Mit 800 000 gerechnet kämen +12,5 % heraus, aber ein Teil davon entsteht nur durch die andere Zählweise. Außerdem steht Velmar dort nicht.\n- **Treffer 4 nicht:** Es gibt keine Quelle, also kann ich die Zahl nicht prüfen. Auch die Abgrenzung ist unbekannt, und der Wert für 2023 fehlt.\n\n**c) Kims Denkfehler**\nKim hält eine Zahl, in der „Velmar“ und „mehr“ vorkommen, schon für die Antwort, obwohl sie etwas anderes misst:\n1. Es geht um **Buchungen**, gefragt sind Übernachtungen.\n2. Es geht nur um **ein Portal**, nicht um alle Betriebe in Velmar.\n3. Verglichen werden **Juli und Juni**, nicht die Jahre 2023 und 2024.\n\n**d) Präsentation**\n\n| Folie | Aussage | Quelle |\n|---|---|---|\n| 1: Frage und Vorgehen | „Um wie viel Prozent änderten sich die Übernachtungen von 2023 auf 2024 in Marnstedt und Velmar?“ Gezählt werden Betriebe ab zehn Betten. | Statistikamt Modellland, „Tourismus in den Städten 2024“, 20.02.2025, Tabelle 2, Webseite des Amts |\n| 2: Ergebnis | Marnstedt: von 800 000 auf 840 000 (+5 %). Velmar: von 500 000 auf 490 000 (−2 %). Dazu ein Säulendiagramm. | dieselbe Tabelle 2 |\n| 3: Grenzen | Kleine Betriebe unter zehn Betten fehlen. Die 900 000 der Stadt und die 20 % des Portals sind nicht vergleichbar. Warum sich die Zahlen geändert haben, zeigt die Tabelle nicht. | Stadt Marnstedt, „Rekordjahr“, 03.03.2025, Webseite der Stadt; Reiseportal Fernblick, „Velmar boomt“, 05.08.2024, Webseite des Portals |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. „Wirtschaftliche Informationen gezielt recherchieren“ ist gemeistert und gespeichert.**\n\n- **a)** Du hast vor der Suche Gebiet, Zeitraum und gleiche Abgrenzung festgelegt und zwei gezielte Suchanfragen formuliert.\n- **b)** Quelle und Rechnung stimmen: Marnstedt +5 %, Velmar −2 %. Du hast auch erkannt, dass die +12,5 % aus Treffer 1 teilweise nur durch die neue Zählweise entstehen.\n- **c)** Alle drei Punkte treffen: falsche Messgröße, nur ein Portal, falscher Zeitraum.\n- **d)** Jede Aussage hat ihre Quelle. Besonders gut ist, dass du die Grenzen offen nennst, auch dass die Tabelle keine Ursachen erklärt.\n\n**Tipp:** Wenn du wieder ins Netz kannst, such dir die Zahlen für Hamburg und Berlin einmal selbst heraus. Mit den erfundenen Treffern konntest du das eigene Finden auf echten Webseiten nicht üben.\n\n**Wie geht es weiter?** 3 Lernkarten dieser Einheit sind fällig. Danach wäre „Eigene wirtschaftliche Ergebnisse zur Kritik stellen“ dran. Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Recherche?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "943fd59c-661a-5163-b5a4-c6bb5a983855"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann üben wir zuerst die 3 fälligen Lernkarten. Ich habe die Übung gestartet. Deck die Karten im Kartenfenster auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib wieder „weiter“, dann machen wir mit „Eigene wirtschaftliche Ergebnisse zur Kritik stellen“ weiter. Falls bei dir kein Kartenfenster erscheint, sag Bescheid, dann gehen wir direkt zu diesem Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 52,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigene wirtschaftliche Ergebnisse zur Kritik stellen\n\nDu hast schon eine Hypothese formuliert und Informationen recherchiert. Jetzt legst du dein Ergebnis so offen, dass andere es prüfen und kritisieren können.\n\n### Kurz am Beispiel\n\nLeyla vermutet, dass im Café Morgenrot wegen eines Rabatts im März anteilig mehr Heißgetränke in eigene Becher gingen als im Februar. Der Anteil steigt tatsächlich von 10 % auf 20 %.\n\n- **Vergleichen:** Die Daten *stützen* die Hypothese, *beweisen* sie aber nicht.\n- **Offenlegen:** Ergebnis, Begründung und Annahmen nennen. Eine Annahme ist etwas, das du voraussetzt, ohne es geprüft zu haben, zum Beispiel „Die Kasse hat in beiden Monaten gleich erfasst“.\n- **Auf Einwände antworten:** Jemand sagt: „Die Stadt hat im März für eigene Becher geworben.“ Dann klärst du: Was stimmt daran? Was sagen die Daten trotzdem? Was bleibt offen?\n\n### Jetzt du: Brot am Abend zum halben Preis\n\nDie erfundene Bäckerei Kornblume verkauft Brot für 4 Euro. In vier Testwochen kostet es am Abend nur 2 Euro. Die Inhaberin Selma hatte vorher diese Hypothese: „In den Testwochen ist der Umsatz mit Brot je Woche höher als davor, weil der halbe Preis zusätzliche Kunden bringt.“ Der Umsatz ist die Summe aller Einnahmen aus dem Verkauf.\n\n| Verkaufte Brote im Durchschnitt je Woche | vor dem Test | Testwochen |\n|---|---|---|\n| für 4 Euro | 1 000 | 900 |\n| für 2 Euro | 0 | 150 |\n\n**a)** Berechne den Umsatz je Woche vor dem Test und in den Testwochen. Vergleiche den Befund mit der Hypothese.\n\n**b)** Formuliere Selmas Ergebnis in zwei bis vier Sätzen. Nenne darin die Begründung und eine Annahme.\n\n**c)** Eine Kundin wendet ein: „In den Testwochen war die Straße vor dem Laden gesperrt. Also sagt dein Vergleich nicht sicher, was der halbe Preis bewirkt.“ Antworte ihr. Sag, was an dem Einwand stimmt, was vom Ergebnis bleibt und welche weitere Information helfen würde.\n\n**d)** Jetzt rückwärts: In einer einzelnen Woche verkauft Selma 900 Brote zu 4 Euro. Wie viele Brote zu 2 Euro muss sie in dieser Woche mindestens verkaufen, damit ihr Umsatz mit Brot über dem früheren Wochendurchschnitt liegt?\n\nLöse die Aufgabe selbstständig. Wenn dir etwas am Beispiel unklar ist, frag vorher gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "943fd59c-661a-5163-b5a4-c6bb5a983855"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Umsatz je Woche**\n- Vor dem Test: 1 000 · 4 € = **4 000 €**\n- Testwochen: 900 · 4 € + 150 · 2 € = 3 600 € + 300 € = **3 900 €**\n- Unterschied: 3 900 € − 4 000 € = −100 €, also −100 / 4 000 = **−2,5 %**\n\nDie Daten stützen die Hypothese nicht, denn der Umsatz war in den Testwochen niedriger statt höher. Es wurden zwar mehr Brote verkauft (1 050 statt 1 000), aber das sagt noch nicht, dass mehr Kunden kamen. Kunden wurden gar nicht gezählt.\n\n**b) Selmas Ergebnis**\n„In den Testwochen lag mein Brotumsatz im Schnitt bei 3 900 € je Woche und damit 100 € unter dem früheren Wert, meine Hypothese hat sich also nicht bestätigt. Zwar habe ich 150 Brote für 2 € verkauft (+300 €), aber gleichzeitig 100 Brote weniger für 4 € (−400 €). Ich nehme dabei an, dass die Wochen vor dem Test und die Testwochen sonst vergleichbar waren, zum Beispiel bei Öffnungszeiten, Angebot und Laufkundschaft.“\n\nDass einige Kunden einfach auf den billigeren Abendverkauf gewartet haben, wäre eine mögliche Erklärung, die ich aber nicht belegen kann.\n\n**c) Antwort an die Kundin**\n„Du hast recht: Wenn die Straße gesperrt war, war meine Annahme der Vergleichbarkeit verletzt. Vielleicht kamen deshalb weniger Leute, und ohne Sperrung wäre der Umsatz höher gewesen. Dann kann ich nicht sagen, dass der halbe Preis den Rückgang verursacht hat. Es bleibt aber, dass der Umsatz in den Testwochen tatsächlich 3 900 € statt 4 000 € betrug. Helfen würden Testwochen ohne Sperrung, oder Umsätze aus einer früheren Sperrung ohne Rabatt. Auch die Zahl der Kunden je Woche wäre nützlich.“\n\n**d) Mindestmenge**\n- Umsatz aus 4-€-Broten: 900 · 4 € = 3 600 €\n- Bedingung: 3 600 + 2x > 4 000, also 2x > 400 und x > 200\n\nSie muss **mindestens 201 Brote** zu 2 € verkaufen.\nProbe: Mit 200 wären es genau 4 000 € (nicht darüber), mit 201 sind es 4 002 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut. „Eigene wirtschaftliche Ergebnisse zur Kritik stellen“ ist gemeistert und gespeichert.**\n\n- **a)** Beide Umsätze stimmen (4 000 € und 3 900 €). Du hast genau den Umsatz verglichen, von dem die Hypothese spricht, und nicht die gestiegene Stückzahl.\n- **b)** Ergebnis, Begründung und Annahme sind klar. Stark ist, dass du die wartenden Kunden als unbelegte Vermutung kennzeichnest.\n- **c)** Du gibst der Kundin recht, wo es zutrifft, hältst am gemessenen Befund fest und nennst hilfreiche Zusatzdaten.\n- **d)** 201 ist richtig, weil bei 200 der Umsatz nur gleich wäre, nicht höher.\n\n**Als Nächstes** kommt die Abschlussprüfung dieser Einheit: „Parken, Tanken, Busfahren in Modellstadt“. Sie läuft wie eine Klausur: Du bearbeitest alle Teile selbstständig ohne Hilfen, gibst einmal ab und bekommst danach die Bewertung.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "943fd59c-661a-5163-b5a4-c6bb5a983855",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1d7b29de-b317-5db1-b12c-3b652a7b7569"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parken, Tanken, Busfahren in Modellstadt\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie möglichst auf einmal ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAlle Orte, Stellen und Zahlen sind erfunden. Eine Schulklasse untersucht den Verkehr in Modellstadt.\n\n### Material zur Parkgebühr\nSeit dem 1. Mai 2025 kostet eine Stunde Parken in der Innenstadt 2 Euro. Vorher war es 1 Euro. Im Stadtteil Nord kostet die Stunde weiter 1 Euro. Die Stadt zählt in beiden Gebieten jeden Tag die geparkten Autos. Die Läden in beiden Gebieten melden der Stadt jeden Monat ihren Umsatz. Diese Zahlen liegen für das ganze Jahr 2025 vor. Eine Stadträtin fragt: „Ist die neue Parkgebühr gut für Modellstadt?“\n\n### Material zur Quellensuche\nJule untersucht Benzinpreise und Buseinstiege in Modellstadt. Für Januar 2025 sucht sie den mittleren Benzinpreis je Liter und die Zahl der Einstiege in die Stadtbusse im ganzen Monat. Im Archiv der Klasse liegen diese Berichtsauszüge:\n\n- **Auszug 1. Preisamt Modellland, „Tanken im Januar 2025“.** Abschnitt „Landesmittel“: Benzin 1,68 Euro je Liter. Abschnitt „Modellstadt“: Benzin 1,65 Euro je Liter, Diesel 1,60 Euro je Liter. Alle Angaben sind Monatsmittel.\n- **Auszug 2. Verkehrsamt Modellland, „Unterwegs in Modellland“.** Abschnitt „Modellstadt, Gesamtjahr 2025“: Im Stadtgebiet wurden 8 400 000 Fahrten mit Bus und Bahn gezählt. Eine Fahrt mit Umstieg zählt einmal.\n- **Auszug 3. Verkehrsbetrieb Modellstadt, „Betriebsbericht Januar 2025“.** Abschnitt „Stadtbahn“: 410 000 Einstiege. Abschnitt „Stadtbusse“: 589 000 Einstiege. Jeder Einstieg nach einem Umstieg zählt erneut.\n- **Auszug 4. Magazin Motorzeit, „Preistafel am Bahnhof“.** Am 11. Januar 2025 kostete Benzin an der Tankstelle am Bahnhof Modellstadt 1,72 Euro je Liter.\n\nOskar rät: „Nimm für den Nahverkehr den Bericht des Verkehrsamts. Ein Amt ist verlässlicher als ein Betrieb, der seine eigenen Fahrgäste zählt.“\n\n### Material zu Jules Ergebnis\nJules Hypothese lautet: „Steigt der Benzinpreis in Modellstadt gegenüber dem Vormonat, steigt im selben Monat auch die durchschnittliche Zahl der Buseinstiege je Tag, weil Autofahren teurer wird.“ Sie hat diese Zahlen zusammengestellt.\n\n| Monat 2025 | Tage | Benzinpreis in Euro je Liter | Einstiege im Monat |\n|---|---|---|---|\n| Februar | 28 | 1,70 | 560 000 |\n| März | 31 | 1,80 | 620 000 |\n| April | 30 | 1,90 | 660 000 |\n\nJule schließt daraus: „Benzinpreis und Einstiege sind beide von Monat zu Monat gestiegen. Damit ist meine Hypothese bewiesen.“\n\nOskar wendet ein: „Seit dem 1. April 2025 kostet die Monatskarte für den Bus 40 statt 50 Euro. Also hat der Benzinpreis mit den Fahrgastzahlen nichts zu tun.“\n\n---\n\n## Aufgaben\n\n**A.** Die Frage der Stadträtin lässt sich so nicht mit Daten beantworten. Formuliere eine eigene Frage zu einer beobachtbaren Änderung rund um die Erhöhung der Parkgebühr in der Innenstadt. Sie soll sich mit den vorliegenden Zahlen beantworten lassen. Gib an, was du misst, welchen Zusammenhang du untersuchst, was du vergleichst und für welches Gebiet und welchen Zeitraum die Frage gilt. Erkläre dann, was eine Antwort zeigen muss. Erkläre zum Schluss in ein bis zwei Sätzen, wozu dir die Zahlen aus Nord zusätzlich nützen.\n\n**B.** Formuliere zu deiner Frage aus A eine prüfbare Hypothese und nenne einen wirtschaftlichen Grund für deine Vermutung. Beschreibe einen Befund, der sie stützen würde, und einen Befund, der ihr widersprechen würde. Schließe dann rückwärts: Eine Schülerin notiert „Im Mai 2025 parkten in Nord im Durchschnitt je Tag ebenso viele Autos wie im April 2025. Das widerspricht meiner Hypothese.“ Gib an, wie ihre Hypothese gelautet haben kann.\n\n**C.** Finde im Archiv die beiden Angaben, die Jule für Januar 2025 braucht. Halte für jede den Wert mit Einheit, den Herausgeber und die genaue Fundstelle fest. Dafür genügen Auszugsnummer und Abschnitt. Erkläre, wie Jule mit diesen Werten die mittleren Benzinpreise und die durchschnittlichen Buseinstiege je Tag zwischen den Monaten vergleichen kann. Beurteile Oskars Rat anhand eines konkreten Merkmals des Amtsberichts.\n\n**D.** Berechne für jeden der drei Monate in der Tabelle die Einstiege je Tag. Vergleiche damit den Wechsel von Februar zu März und den Wechsel von März zu April mit Jules Hypothese. Beurteile dann ihren Schluss und formuliere selbst ein Ergebnis. Nenne eine Annahme, die du für den Vergleich der gezählten Einstiege brauchst. Antworte zuletzt auf Oskars Einwand zur Monatskarte: Sag, was daran richtig ist und was daraus nicht folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Meine Frage**\n\n„Wie hat sich in der Innenstadt von Modellstadt die durchschnittliche Zahl der geparkten Autos je Tag verändert, nachdem die Gebühr am 1. Mai 2025 von 1 € auf 2 € je Stunde gestiegen ist? Verglichen wird Januar bis April 2025 mit Mai bis Dezember 2025.“\n\n- **Messgröße:** geparkte Autos je Tag\n- **Zusammenhang:** Parkgebühr und Zahl der geparkten Autos\n- **Vergleich:** vor und nach der Erhöhung\n- **Gebiet und Zeitraum:** Innenstadt, Jahr 2025\n\nEine Antwort muss beide Tagesdurchschnitte nennen und zeigen, ob und um wie viel (in Autos und in Prozent) die Zahl gestiegen oder gesunken ist. Ob das „gut“ für die Stadt ist, beantwortet sie nicht.\n\n**Nutzen von Nord:** Dort blieb die Gebühr bei 1 €. Ändert sich die Zahl in Nord ähnlich wie in der Innenstadt, spricht das eher für andere Ursachen wie die Jahreszeit. Allerdings könnten auch Autofahrer nach Nord ausweichen, dann wäre Nord kein unberührter Vergleich.\n\n**B. Hypothese**\n\n„In der Innenstadt parken von Mai bis Dezember 2025 im Durchschnitt je Tag weniger Autos als von Januar bis April, und der Rückgang ist prozentual stärker als eine mögliche Abnahme in Nord.“\n\n**Grund:** Parken wird teurer, deshalb fahren manche mit dem Bus, parken woanders, kürzen ihre Fahrten ab oder kommen seltener.\n\n- **Stützender Befund:** Die Innenstadt sinkt z. B. um 10 %, Nord bleibt etwa gleich.\n- **Widersprechender Befund:** Die Zahl in der Innenstadt bleibt gleich oder steigt, oder sie sinkt nicht stärker als in Nord.\n\n**Rückwärts:** Die Hypothese der Schülerin kann gelautet haben: „Weil das Parken in der Innenstadt ab Mai teurer ist, weichen Autofahrer nach Nord aus. Deshalb parken in Nord im Mai 2025 im Durchschnitt je Tag mehr Autos als im April 2025.“ Gleich viele Autos widersprechen dieser Vorhersage.\n\n**C. Angaben für Januar 2025**\n\n| Angabe | Wert | Herausgeber | Fundstelle |\n|---|---|---|---|\n| mittlerer Benzinpreis | 1,65 € je Liter | Preisamt Modellland | Auszug 1, Abschnitt „Modellstadt“ |\n| Einstiege in Stadtbusse | 589 000 Einstiege im Monat | Verkehrsbetrieb Modellstadt | Auszug 3, Abschnitt „Stadtbusse“ |\n\n**Vergleich:** Der Benzinpreis ist schon ein Monatsmittel. Jule kann ihn direkt mit den Preisen der anderen Monate vergleichen, wenn diese ebenso Monatsmittel für Benzin in Modellstadt sind. Die Einstiege teilt sie durch die Tage des Monats: 589 000 / 31 = **19 000 Einstiege je Tag**.\n\n**Oskars Rat** ist hier falsch. Der Bericht des Verkehrsamts enthält nur das **Gesamtjahr 2025** und keinen Januarwert. Außerdem zählt er Bus und Bahn zusammen und Fahrten statt Einstiege. Auch wenn ein Amt verlässlich ist, passt die Zahl nicht zur Frage.\n\n**D. Einstiege je Tag**\n\n- Februar: 560 000 / 28 = **20 000**\n- März: 620 000 / 31 = **20 000**\n- April: 660 000 / 30 = **22 000**\n\n**Vergleich mit der Hypothese:**\n\n- **Februar → März:** Der Preis stieg von 1,70 € auf 1,80 €, die Einstiege je Tag blieben gleich. Das widerspricht der Hypothese.\n- **März → April:** Der Preis stieg von 1,80 € auf 1,90 €, die Einstiege je Tag stiegen um 2 000 (+10 %). Das passt zur Hypothese.\n\n**Jules Schluss** ist nicht haltbar. Die Monatssummen stiegen von Februar zu März nur, weil der März mehr Tage hat. Und selbst ein passender Verlauf würde die Ursache nicht beweisen.\n\n**Mein Ergebnis:** „Die Hypothese wird durch die Daten nicht durchgehend gestützt. Trotz höheren Benzinpreises blieben die Einstiege je Tag im März gleich. Nur im April stiegen sie zusammen mit dem Preis, was noch nicht zeigt, dass der Benzinpreis der Grund war.“\n\n**Annahme:** Die Einstiege wurden in allen Monaten auf dieselbe Weise und für dasselbe Busnetz gezählt.\n\n**Oskars Einwand:** Richtig ist, dass die billigere Monatskarte ab April eine andere mögliche Ursache für den Anstieg ist. Den Einfluss von Benzinpreis und Kartenpreis kann man mit diesen Zahlen nicht trennen. Daraus folgt aber nicht, dass der Benzinpreis nichts mit den Fahrgastzahlen zu tun hat. Beides könnte zusammen wirken, und es ist weder das eine noch das andere belegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Parken, Tanken, Busfahren in Modellstadt“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| A: Frage | 3 / 3 | Messgröße, Zusammenhang, Vergleich, Gebiet und Zeitraum sind festgelegt, die nötigen Werte benannt. Den Nutzen von Nord erklärst du samt Haken (Ausweichen). |\n| B: Hypothese | 3 / 3 | Klare Richtung, wirtschaftlicher Grund, stützender und widersprechender Befund. Deine Rückwärts-Hypothese passt zur Notiz der Schülerin. |\n| C: Quellen | 3 / 3 | Beide Werte mit Herausgeber und Fundstelle, Umrechnung je Tag, Oskars Rat am Jahreswert widerlegt. |\n| D: Auswertung | 3 / 3 | 20 000, 20 000 und 22 000 stimmen. Du erkennst den Effekt der Monatslänge und trennst „mögliche andere Ursache“ von „Benzinpreis wirkt nicht“. |\n\n**Vergleich mit der Musterlösung**\n- **A und B:** Sie fragt als Beispiel nach dem Tagesumsatz der Läden im April und Mai. Deine Frage nach den geparkten Autos ist genauso richtig.\n- **Ein Tipp ohne Punktabzug:** Januar bis April gegen Mai bis Dezember vermischt viele jahreszeitliche Unterschiede. April gegen Mai, wie in der Musterlösung, liegt enger beieinander. Auch das schließt andere Ursachen aber nicht aus.\n- **C und D:** Deine Werte und Schlüsse stimmen mit der Musterlösung überein.\n\n**Als Nächstes** wäre „Eine wirtschaftliche Position im Gespräch vertreten“ dran. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d7b29de-b317-5db1-b12c-3b652a7b7569",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine wirtschaftliche Position im Gespräch vertreten\n\nDeine Ergebnisse kannst du schon gegen Kritik verteidigen. Jetzt geht es darum, eine Position **passend zum Gegenüber** zu vertreten.\n\n### Kurz am Beispiel\nSamira ist für eine Steuer von 20 Cent auf Einwegbecher.\n\n- **Position begründen:** Sag, was geschehen soll, nenne einen Grund und einen Beleg.\n- **Rückfrage** („Wie viel nimmt die Stadt ein?“): Antworte zuerst genau darauf und sag offen, was du nicht weißt.\n- **Einwand** („Dann kaufen die Leute weniger Kaffee bei mir.“): Sag, was daran stimmt, geh auf den Punkt ein und sag, was für deine Position folgt.\n\nIm Stadtrat kann sie „Subvention“ sagen, am Kaffeestand besser „Geld für Pfandbecher“. Die Tatsachen bleiben für alle gleich.\n\n### Jetzt du: Ein Abo für die Fahrradwerkstatt\nJuna arbeitet in der erfundenen Werkstatt Kettenglück. Sie schlägt ein Abo vor.\n\n- Ein Abo kostet die Kundschaft 60 Euro im Jahr. Dafür gibt es zwei Inspektionen. Eine Inspektion ohne Abo kostet 40 Euro.\n- Ein Abo verursacht in der Werkstatt Kosten von 45 Euro im Jahr.\n- Von 400 befragten Stammkunden hätten 240 gern ein Abo. Juna rechnet vorsichtig mit 200 Abos.\n\n**a)** Juna notiert für die Besprechung: „Die Abos bringen uns 12 000 Euro Gewinn im Jahr.“ Finde den Fehler im Fachbegriff und berichtige den Satz mit einer Rechnung.\n\n**b)** Formuliere Junas Position für die Besprechung in drei bis vier Sätzen. Sag, was geschehen soll, und nenne einen Grund und einen Beleg.\n\n**c)** Zwei Menschen stellen Juna eine Rückfrage. Die Chefin fragt in der Besprechung: „Woher nehmen Sie die 200 Abos?“ Ein Kunde fragt an der Theke: „Lohnt sich das für mich?“ Schreib für beide eine passende Antwort in zwei bis vier Sätzen. Erkläre danach, warum sich die Antworten unterscheiden.\n\n**d)** Jetzt rückwärts: In der Pause sagt ein Kollege etwas gegen das Abo. Juna antwortet: „Stimmt, im Frühling ist die Werkstatt voll. Deshalb soll eine der beiden Inspektionen im Winter stattfinden. Dann verteilt sich die Arbeit besser.“ Erschließe den Einwand des Kollegen. Zeige an Junas Worten, warum ihre Antwort gut ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a46f8e-9732-5bbc-8989-a8f1bf1c7ba0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2
+   }
+  }
+ ]
+}

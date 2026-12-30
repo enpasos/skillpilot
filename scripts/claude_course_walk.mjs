@@ -42,9 +42,9 @@ import { checkedSources, childEnvironment, compareVersions, readBackendState, re
 import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, READ_TOOL, SKILL_TOOL } from './claude_plugin_e2e_assertions.mjs'
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
-  backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
-  evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
-  learnerContinues, mastered, namedGoalIds, priorGoalIds, programEnvironment, readCourse, readJson, recordedScoreStated, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, seededGoalIds,
+  assertOwnBlock, backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
+  evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, findUnitCourse, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
+  learnerContinues, mastered, namedGoalIds, priorGoalIds, programEnvironment, readCourse, readJson, readSchoolCourse, recordedScoreStated, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, seededGoalIds,
   sha, turnContext, unique, usageMonitor, validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -68,7 +68,7 @@ export const EXAM_PART = 'exam'
 export const PART_PHASES = ['entry', 'assessment', 'feedback', 'nextStep', 'instruction']
 /** The connector refuses the evaluation of an exam with a longer rubric step (CoachToolFacade.ExamScoringStep.MAX_DESCRIPTION_LENGTH). */
 export const MAX_RUBRIC_STEP = 4000
-const USAGE = 'Usage: node scripts/claude_course_walk.mjs check'
+const USAGE = 'Usage: node scripts/claude_course_walk.mjs check [--course planck]'
   + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--usage-limit SHARE] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | status [--mode manual|autopilot|both] [--state-dir tmp/PATH (one mode)]'
   + '; a selection of a school course: check, run, status and record --mode manual|autopilot|both take --course SUBJECT with --term TERM [--level GK|LK], --blocks LABEL,... or --part TERM-TERM|exam --level SekI|GK|LK'
@@ -164,6 +164,7 @@ export function chooseBlocks(file, { term, level, blocks: labels }) {
     const unknown = wanted.filter(label => !all.some(block => block.label === label))
     assert.ok(!unknown.length, `Unknown building block(s): ${unknown.join(', ')}`)
     chosen = all.filter(block => wanted.includes(block.label))
+    chosen.forEach(assertOwnBlock)
   } else {
     const ofTerm = all.filter(block => block.term === term)
     assert.ok(ofTerm.length, `Unknown term ${term}; known: ${unique(all.map(block => block.term)).join(', ')}`)
@@ -176,7 +177,8 @@ export function chooseBlocks(file, { term, level, blocks: labels }) {
   return {
     name: labels ? `blocks-${sha(chosen.map(block => block.id).join()).slice(0, 8)}` : [term, level].filter(Boolean).join('-').toLowerCase(),
     variant: lower ? 'SekI' : chosen.some(block => ['L', 'X'].includes(block.level)) ? 'LK' : null,
-    openingIds: [file.openingIds[lower ? 'SekI' : 'SekII']], unitIds: all.map(block => block.id), blocks: chosen,
+    // Keep shared sections in the focus comparison so a mixed term cannot become the focus of its own blocks.
+    openingIds: [file.openingIds[lower ? 'SekI' : 'SekII']], unitIds: all.map(block => block.id), blocks: chosen.filter(block => !block.from),
   }
 }
 
@@ -368,12 +370,16 @@ function answeredGoals(turns, before) {
   return new Set(turnContext(work, [{ number: turns[0]?.conversation, before }]).firstAnswer.keys())
 }
 
-/** The turns since the walk left the focus of its selection for goals elsewhere in the subject; 0 while it stays in the focus. */
+/**
+ * The turns since a goal outside the focus of the selection became active; 0 while the walk stays in the focus. Card practice before
+ * that goal has no active goal and counts for nothing: after one paper of the Abitur eight decks can be due.
+ */
 export function turnsAway(plan, turns) {
   if (!plan.selection) return 0
   const inside = goalId => plan.blockOf.has(goalId) || [plan.decks, plan.otherGoalIds, plan.examIds].some(ids => ids.includes(goalId))
   const away = turns.slice(turns.findLastIndex(turn => turn.after?.activeGoalId && inside(turn.after.activeGoalId)) + 1)
-  return away.some(turn => turn.after?.activeGoalId) ? away.length : 0
+  const left = away.findIndex(turn => turn.after?.activeGoalId)
+  return left < 0 ? 0 : away.length - left
 }
 
 /**
@@ -1084,6 +1090,7 @@ const conversationSeconds = conversations => conversations.reduce((sum, entry) =
  */
 export function writeSelection({ directory, run, header, course, bindings, transcript, reader, names, log = () => {} }) {
   const { mode, plan, turns, conversations } = run
+  plan.blocks.forEach(assertOwnBlock)
   const verdicts = evaluateBlocks(run)
   const passedIn = verdict => verdict.phases.feedback?.savedInTurn ?? null
   const sequence = verdicts.filter(verdict => passedIn(verdict) !== null).sort((left, right) => passedIn(left) - passedIn(right)).map(verdict => verdict.block.label)
@@ -1173,14 +1180,14 @@ export function walkArguments(args) {
   options.modes = options.mode === 'both' ? ['manual', 'autopilot'] : options.mode ? [options.mode] : []
   assert.ok(options.modes.every(mode => mode in MODES), USAGE)
   assert.ok(!options.stateDir || options.modes.length === 1, '--state-dir needs exactly one mode')
-  assert.ok([options.term, options.blocks, options.part].filter(Boolean).length === (options.course ? 1 : 0), USAGE)
+  assert.ok([options.term, options.blocks, options.part].filter(Boolean).length === (options.course && !findUnitCourse(options.course) ? 1 : 0), USAGE)
   assert.ok(options.part ? options.level in WHOLE_COURSES : !options.level || (options.term && options.level in COURSE_LEVELS), USAGE)
   return options
 }
 
 /** The arguments that name the selection again in a command the program suggests. */
 const selectionArguments = ({ course, term, level, blocks, part, stateDir }) => course
-  ? ` --course ${course}${term ? ` --term ${term}` : part ? ` --part ${part}` : ` --blocks ${blocks}`}${level ? ` --level ${level}` : ''}${stateDir ? ` --state-dir ${stateDir}` : ''}` : ''
+  ? ` --course ${course}${term ? ` --term ${term}` : part ? ` --part ${part}` : blocks ? ` --blocks ${blocks}` : ''}${level ? ` --level ${level}` : ''}${stateDir ? ` --state-dir ${stateDir}` : ''}` : ''
 
 /** The learner's view of a school course. */
 function readView(course, subject) {
@@ -1198,14 +1205,21 @@ export function refusedExams(course, goalIds) {
 /** What a command works on: the whole course of the configuration, or a selection of a school course (`options.walk` names it). */
 function walkTarget(options) {
   const config = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
-  if (!options.course) return { walkthrough: config, read: () => { const course = readCourse(config); return { course, plan: walkPlan(course) } } }
+  const standalone = findUnitCourse(options.course)
+  if (!options.course || standalone) {
+    const walkthrough = forCourse(config, options.course)
+    if (standalone && standalone.key !== config.course.key) options.walk = standalone.key
+    return { walkthrough, read: () => { const course = readCourse(walkthrough); return { course, plan: walkPlan(course) } } }
+  }
   assert.ok(config.schoolCourses?.[options.course], `Unknown course ${options.course}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
-  const file = readJson(resolve(root, `scripts/config/canonical-course-${options.course}.json`))
+  const file = readSchoolCourse(options.course)
   const chosen = options.part ? choosePart(file, options) : chooseBlocks(file, options)
   const walkthrough = forCourse(config, options.course, chosen.variant)
   options.walk = `${options.course}-${chosen.name}`
-  return { walkthrough, read: () => {
-    const whole = readCourse(walkthrough)
+  // A term can consist entirely of shared blocks (Q2 GK in Politics and Economics).
+  const empty = chosen.blocks?.length === 0
+  return { walkthrough, empty, read: () => {
+    const whole = readCourse(walkthrough, root, file)
     for (const [list, { goalIds }] of [['researchGoalIds', walkthrough.research ?? {}], ['experimentGoalIds', walkthrough.experiment ?? {}]]) {
       const unknown = (goalIds ?? []).filter(goalId => !whole.goals.has(goalId))
       assert.ok(!unknown.length, `The course has no goal ${unknown.join(', ')}, which schoolCourses.${options.course}.${list} names`)
@@ -1349,7 +1363,7 @@ function backendCommand(command) {
 export function preflight(options, walkthrough) {
   const registered = registeredFiles(walkthrough)
   return options.modes.map(mode => {
-    assert.ok(options.course || !options.evidence || !registered.has(walkEvidenceFileName(mode)), `${walkEvidenceFileName(mode)} is registered in review.json; remove the record before replacing its evidence`)
+    assert.ok(walkthrough.course.viewId || !options.evidence || !registered.has(walkEvidenceFileName(mode)), `${walkEvidenceFileName(mode)} is registered in review.json; remove the record before replacing its evidence`)
     const store = new WalkStore(stateDirectory(options, mode))
     assert.ok(!store.runningPid(), `The walk in ${relative(root, store.directory)} is running (PID ${store.runningPid()})`)
     assert.ok(options.resume ? store.exists() : !store.exists(), options.resume ? `No walk to resume in ${relative(root, store.directory)}` : `A walk exists in ${relative(root, store.directory)}; resume it with --resume or use another --state-dir`)
@@ -1399,6 +1413,7 @@ async function runWalks(rest) {
   const options = walkArguments(rest)
   assert.ok(options.modes.length, USAGE)
   const target = walkTarget(options)
+  assert.ok(!target.empty, `${options.walk}: all blocks are walked in their home subjects`)
   const { walkthrough } = target
   const walks = preflight(options, walkthrough)
   if (options.detach) {
@@ -1474,7 +1489,7 @@ async function runWalks(rest) {
 export function walkedRecords(directory, blocks) {
   const files = readJson(join(directory, 'records.json')).map(entry => ({ entry, bytes: readFileSync(join(directory, 'evidence', entry.file)) }))
   for (const { entry, bytes } of files) assert.equal(`sha256:${sha(bytes)}`, entry.sha256, `${entry.file} changed after its walk`)
-  const holds = ({ entry }) => blocks.some(block => block.unitId === entry.unitId && block.contentSha256 === entry.contentSha256)
+  const holds = ({ entry }) => blocks.some(block => !block.from && block.unitId === entry.unitId && block.contentSha256 === entry.contentSha256)
   return { valid: files.filter(holds), changed: files.filter(file => !holds(file)) }
 }
 
@@ -1484,7 +1499,7 @@ export function walkedRecords(directory, blocks) {
  */
 async function record(rest) {
   const options = walkArguments(rest)
-  assert.ok(options.course && options.modes.length, USAGE)
+  assert.ok(options.course && !findUnitCourse(options.course) && options.modes.length, USAGE)
   const { walkthrough, read } = walkTarget(options)
   assert.ok(!(await new WalkthroughBackend({ config: checkedSources().config, state: {} }).healthy()), 'The test backend is running and would fail closed. Stop it first: node scripts/claude_plugin_e2e.mjs backend stop')
   const course = readCourse(walkthrough)
@@ -1560,19 +1575,24 @@ function checkSelection(options, { walkthrough, read }) {
 function check(rest) {
   const options = walkArguments(rest)
   const target = walkTarget(options)
-  if (options.course) return checkSelection(options, target)
+  if (target.empty) return console.log(`${options.walk}: 0 own building blocks, all blocks are walked in their home subjects. NO MODEL TESTS EXECUTED.`)
+  if (target.walkthrough.course.viewId) return checkSelection(options, target)
   const { walkthrough } = target
   const { course, plan } = target.read()
   assert.ok(plan.courseOpeningId, 'The course has no opening')
   assert.deepEqual(plan.otherGoalIds, [], 'The course has goals that are neither an opening, a goal of a block nor a deck')
   assert.ok(plan.parts.every(part => part.pause), 'A part has no block for its pause')
-  const counts = plan.taskIds.map(taskId => ({ taskId, label: plan.blockOf.get(taskId).label, snippets: examSnippets(course, taskId, walkthrough.course.locale).taskSnippets.length }))
-  const thin = counts.filter(entry => entry.snippets < 2)
+  const counts = plan.taskIds.map(taskId => {
+    const { taskSnippets, words } = examSnippets(course, taskId, walkthrough.course.locale)
+    return { label: plan.blockOf.get(taskId).label, snippets: taskSnippets.length, words }
+  })
+  const verbal = counts.filter(entry => entry.words)
+  const thin = verbal.filter(entry => entry.words.task.flat().length < 8)
   console.log(`Course ${course.landscapeId}: ${plan.blocks.length} building blocks, ${plan.openings.length} openings, ${plan.targetGoalIds.length} goals to complete, ${plan.decks.length} card decks (no goal of the walk); courseSha256 ${course.courseSha256}`)
   for (const part of plan.parts) console.log(`  ${part.title}: ${part.blockIds.length} blocks, pause in ${part.pause.label} after ${part.pause.afterGoals} goal(s)`)
-  console.log(`  closing tasks: ${Math.min(...counts.map(entry => entry.snippets))} to ${Math.max(...counts.map(entry => entry.snippets))} formulas for the whole-task check${thin.length ? `; fewer than 2 in ${thin.map(entry => entry.label).join(', ')}` : ''}`)
-  console.log(`  evidence ${walkEvidenceFileName('manual')} and ${walkEvidenceFileName('autopilot')} in ${relative(root, evidenceDirectoryOf(walkthrough))}; state below ${WALKS_DIR}/<mode>`)
-  assert.deepEqual(thin, [], 'A closing task has too few formulas to check that it was shown whole')
+  console.log(`  closing tasks: ${Math.min(...counts.map(entry => entry.snippets))} to ${Math.max(...counts.map(entry => entry.snippets))} formulas for the whole-task check${verbal.length ? `; text coverage for ${verbal.map(entry => entry.label).join(', ')}` : ''}`)
+  console.log(`  evidence ${walkEvidenceFileName('manual')} and ${walkEvidenceFileName('autopilot')} in ${relative(root, evidenceDirectoryOf(walkthrough))}; state below ${join(WALKS_DIR, options.walk ?? '', '<mode>')}`)
+  assert.deepEqual(thin.map(entry => entry.label), [], 'Too little task text to verify that these closing tasks were shown whole')
   console.log('Course walk configuration checked; NO MODEL TESTS EXECUTED.')
 }
 

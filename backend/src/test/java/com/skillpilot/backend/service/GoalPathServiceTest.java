@@ -22,6 +22,7 @@ class GoalPathServiceTest {
 
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     private static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     private static final String NUMBERS = "11111111-0000-4000-8000-000000000001";
     private static final String FRACTIONS = "22222222-0000-4000-8000-000000000001";
@@ -29,7 +30,10 @@ class GoalPathServiceTest {
     private static final String INDUCTION = "44444444-0000-4000-8000-000000000001";
     private static final String BESIDE = "55555555-0000-4000-8000-000000000001";
     private static final String VECTOR = "66666666-0000-4000-8000-000000000001";
+    private static final String PLANCK = "aebed442-a0f3-593b-aaa4-8d8bd48c8218";
+    private static final String RADIATION = "88888888-0000-4000-8000-000000000001";
     private static final String SUM = "77777777-0000-4000-8000-000000000001";
+    private static final String MARKET = "99999999-0000-4000-8000-000000000001";
 
     private final ObjectMapper json = new ObjectMapper();
     private GoalPathService paths;
@@ -51,14 +55,24 @@ class GoalPathServiceTest {
                           {"id":"%s","title":"Induktionsgesetz $U_i$ und Lenz’sche Größe","titleEn":"Law of induction","description":"Induktion","requires":["%s","%s"]}]}
                         """.formatted(PHYSICS, WHY, INDUCTION, FRACTIONS, WHY)),
                 catalog("""
-                        {"landscapeId":"%s","title":"Lineare Algebra · angelehnt an MIT","titleEn":"Linear Algebra · aligned with MIT","goals":[
+                        {"landscapeId":"%s","learningUnitCoverage":"complete","title":"Lineare Algebra · angelehnt an MIT","titleEn":"Linear Algebra · aligned with MIT","goals":[
                           {"id":"course","title":"Lineare Algebra","contains":["part-a","part-b"]},
                           {"id":"part-a","title":"Auffrischung","titleEn":"Refresher","contains":["%s"]},
                           {"id":"part-b","title":"Teil I","titleEn":"Part I","contains":["block"]},
                           {"id":"block","title":"Summen","titleEn":"Sums","contains":["%s"]},
                           {"id":"%s","title":"Vektor","description":"Vektor"},
                           {"id":"%s","title":"Summe","description":"Summe","requires":["%s"]}]}
-                        """.formatted(LINEAR_ALGEBRA, VECTOR, SUM, VECTOR, SUM, VECTOR)));
+                        """.formatted(LINEAR_ALGEBRA, VECTOR, SUM, VECTOR, SUM, VECTOR)),
+                catalog("""
+                        {"landscapeId":"%s","learningUnitCoverage":"complete","title":"Strahlungsgesetz","goals":[
+                          {"id":"planck-root","contains":["planck-part"]},
+                          {"id":"planck-part","title":"Wärmestrahlung","contains":["%s"]},
+                          {"id":"%s","title":"Spektrum"}]}
+                        """.formatted(PLANCK, RADIATION, RADIATION)),
+                catalog("""
+                        {"landscapeId":"%s","title":"Wirtschaftswissenschaften (Gymnasium, DE)","titleEn":"Economics (Gymnasium, DE)","goals":[
+                          {"id":"%s","title":"Marktgleichgewicht","titleEn":"Market equilibrium","description":"Markt"}]}
+                        """.formatted(ECONOMICS, MARKET)));
         LandscapeService landscapes = mock(LandscapeService.class);
         when(landscapes.getAll()).thenReturn(catalogs);
         when(landscapes.getLandscapeIdForGoal(any())).thenAnswer(call -> catalogs.stream()
@@ -76,6 +90,10 @@ class GoalPathServiceTest {
                 {"rootNodes":[{"kind":"structure","id":"p","label":"Physik","children":[{"kind":"structure","id":"physics-q2","label":"Halbjahr Q2","labelEn":"Semester Q2",
                   "children":[{"kind":"goalEntry","goalId":"%s","projectionRole":"prerequisiteOnly"},{"kind":"goalEntry","goalId":"%s"}]}]}]}
                 """.formatted(NUMBERS, INDUCTION)));
+        when(views.findLearnerScopeView(eq(ECONOMICS), eq(course("GK")))).thenReturn(view("""
+                {"rootNodes":[{"kind":"structure","id":"w","label":"Wirtschaftswissenschaften","children":[{"kind":"structure","id":"economics-e2","label":"Halbjahr E2",
+                  "children":[{"kind":"goalEntry","goalId":"%s"}]}]}]}
+                """.formatted(MARKET)));
         paths = new GoalPathService(landscapes, views);
     }
 
@@ -109,7 +127,9 @@ class GoalPathServiceTest {
                 .isEqualTo("/explorer/" + INDUCTION + "?l=" + PHYSICS + "&course=lk&map=1");
         assertThat(paths.path(FRACTIONS, false).orElseThrow().mapAddress())
                 .isEqualTo("/explorer/" + FRACTIONS + "?l=" + MATHEMATICS + "&course=seki&map=1");
-        for (String unknown : List.of("99999999", "", "root", "Induktionsgesetz-44444444", "../44444444", "44444444-extra")) {
+        assertThat(paths.path(MARKET, true).orElseThrow().mapAddress())
+                .isEqualTo("/explorer/" + MARKET + "?l=" + ECONOMICS + "&course=gk&map=1");
+        for (String unknown : List.of("98989898", "", "root", "Induktionsgesetz-44444444", "../44444444", "44444444-extra")) {
             assertThat(paths.path(unknown, false)).as(unknown).isEmpty();
         }
     }
@@ -134,6 +154,14 @@ class GoalPathServiceTest {
         assertThat(path.subjects()).containsExactly(new Named(LINEAR_ALGEBRA, "Lineare Algebra"));
         assertThat(path.goal().unit()).isEqualTo("Summen");
         assertThat(path.mapAddress()).isEqualTo("/explorer/" + SUM + "?l=" + LINEAR_ALGEBRA + "&map=1");
+    }
+
+    @Test
+    void anotherUnitCourseLinksToItsOwnMapAndPart() {
+        GoalPath path = paths.path(RADIATION, false).orElseThrow();
+
+        assertThat(path.mapAddress()).isEqualTo("/explorer/" + RADIATION + "?l=" + PLANCK + "&map=1");
+        assertThat(path.stages()).extracting(Named::title).containsExactly("Wärmestrahlung");
     }
 
     private static Map<String, String> course(String profile) {

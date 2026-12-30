@@ -195,8 +195,8 @@ const registryFixture = {
 }
 assert.equal(
   parseGoalBookPublicationIndex(JSON.stringify(registryFixture)).books.length,
-  7,
-  'the closed registry accepts all seven registered books',
+  GOAL_BOOK_PUBLICATION_REGISTRY.length,
+  'the publication index contains every registered book',
 )
 const nationwideJurisdictions = [
   'DE-BB', 'DE-BE', 'DE-BW', 'DE-BY', 'DE-HB', 'DE-HE', 'DE-HH', 'DE-MV',

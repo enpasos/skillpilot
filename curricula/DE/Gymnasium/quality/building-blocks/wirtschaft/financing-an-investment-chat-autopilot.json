@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d2ecd0ba-ff90-5d52-926e-6df28d112af0",
+ "label": "financing-an-investment",
+ "title": "Eine Investition finanzieren",
+ "taskId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+ "contentSha256": "sha256:297810e6ed19ec83bc0e88e14b2dd1ec086ea576665606f50e127c7ad4ec09fb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:8717538b2b4b2ef5c688a9e09c9ee09df3ecc87ef2ee266100668f7f89d6ba6e",
+   "sha256": "sha256:d8dc55025367d2d6f1b04ec1908a51abc4ec456dbd6f31c4cea940fd4f416db2",
+   "bytes": 302514,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+     "completed": true,
+     "turn": 57,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 13,
+   "stoppedAtGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5415498cf6c57c1a519ff2d98d50d82dbccc20c3f2b8c5adcf0754ae9edfd193",
+    "rubricRevision": "sha256:7af04ac5edd5d457378c328ec42d9f9dc60c8f98209d6f4bba68c3535f2458f5",
+    "fingerprint": "sha256:41626577d724594211eed3f7ee40bf3109e5426bb753f47e2249584d2c1bfe0a",
+    "passedAt": "2026-12-28T22:34:20.578319Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5415498cf6c57c1a519ff2d98d50d82dbccc20c3f2b8c5adcf0754ae9edfd193",
+    "rubricRevision": "sha256:7af04ac5edd5d457378c328ec42d9f9dc60c8f98209d6f4bba68c3535f2458f5",
+    "fingerprint": "sha256:41626577d724594211eed3f7ee40bf3109e5426bb753f47e2249584d2c1bfe0a",
+    "passedAt": "2026-12-28T22:34:20.578319Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "toTitle": "Formen der Mitbestimmung im Aufsichtsrat unterscheiden",
+   "to": {
+    "block": "co-determination-on-the-supervisory-board",
+    "unitId": "e9ee0ea1-a4b4-5d36-9baf-9b7b92ff1127"
+   },
+   "turn": 60,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 60,
+   "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:31:38.158Z",
+   "endedAt": "2026-12-28T22:32:18.012Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:32:18.718Z",
+   "endedAt": "2026-12-28T22:34:26.220Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "15d18bd1-0ae1-58c8-89fd-623bebe12041": "Finanzierungsentscheidungen zielbezogen beurteilen",
+  "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8": "Ein Lieferwagen für die Großküche",
+  "fab48742-756b-564d-87ef-cd6f3c75f348": "Formen der Mitbestimmung im Aufsichtsrat unterscheiden",
+  "25799515-e9d3-5c5c-a8db-5f8807bce8c1": "Neue Wärme für die Gewächshäuser",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.6069,
+  "learnerUsd": 0.1385,
+  "totalUsd": 0.7454
+ },
+ "startedAt": "2026-12-28T22:31:38.158Z",
+ "finishedAt": "2026-12-28T22:34:26.220Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Statische Verfahren**\n\nRückfluss = 40 000 € Gas minus Ausgaben mit Pumpe:\n\n| in € | Jahr 1 | Jahr 2 | Jahr 3 | Jahr 4 | Summe |\n|---|---|---|---|---|---|\n| Luft | 16 000 | 16 000 | 16 000 | 16 000 | 64 000 |\n| Erde | 10 000 | 20 000 | 28 000 | 32 000 | 90 000 |\n\nDurchschnittlicher Gewinn:\n- Luft: (64 000 − 50 000) : 4 = **3 500 € pro Jahr**\n- Erde: (90 000 − 70 000) : 4 = **5 000 € pro Jahr**\n\nAmortisationsdauer:\n- Luft: 50 000 : 16 000 = **3,125 Jahre**\n- Erde: nach 3 Jahren 58 000, es fehlen 12 000 von 32 000, also **3,375 Jahre**\n\nBeim Gewinnvergleich liegt Erde vorn, bei der Amortisation Luft.\n\nBei einem Pachtende nach drei Jahren verdient keine Pumpe ihren Preis zurück, weil beide Amortisationsdauern über 3 Jahren liegen. Ohne Abzinsen verliert Luft 2 000 € (48 000 − 50 000) und Erde 12 000 € (58 000 − 70 000). Luft hat also den geringeren Verlust.\n\n**B. Kapitalwerte bei 8 %**\n\n- Luft: 16 000 · (1/1,08 + 1/1,08² + 1/1,08³ + 1/1,08⁴) − 50 000 = 52 994 − 50 000 = **2 994 €**\n- Erde: 9 259 + 17 147 + 22 227 + 23 521 − 70 000 = 72 154 − 70 000 = **2 154 €**\n\nErde minus Luft je Jahr: −6 000, +4 000, +12 000, +16 000, zusammen +26 000 €.\n\nNach der Regel der Verkäuferin läge Erde vorn (20 000 € gegen 14 000 € Überschuss). Bei 8 % liegt aber Luft um 840 € vorn, der Rat ist also falsch. Die Mehrrückflüsse von Erde kommen vor allem spät und sind abgezinst weniger wert. Der Aufpreis von 20 000 € **lohnt sich nicht**, denn die abgezinsten Mehrrückflüsse betragen nur rund 19 160 €.\n\n**C. Anderer Zinssatz**\n\nBeide Kapitalwerte sind höher als bei 8 %, also liegt ihr Zinssatz **unter 8 %**.\n\n1. Bei einem kleineren Zinssatz wird weniger abgezinst. Jeder Rückfluss hat einen höheren Barwert, der Preis bleibt gleich, also steigt der Kapitalwert.\n2. Je später ein Rückfluss kommt, desto stärker wirkt der Zins, weil öfter abgezinst wird. Erde hat die großen Rückflüsse in den Jahren 3 und 4 und steigt deshalb stärker (um 8 198 € statt 5 084 €).\n\nProbe mit 4 % für Luft: 15 385 + 14 793 + 14 224 + 13 677 − 50 000 = **8 078 €**. Das passt.\nZur Kontrolle Erde: 9 615 + 18 491 + 24 892 + 27 354 − 70 000 = 10 352 €. Sie hat mit **4 %** gerechnet.\n\n**D. Empfehlung: Luft**\n\n1. **Kapitalwert:** Bei 8 % hat Luft 2 994 € und Erde 2 154 €, außerdem braucht Luft 20 000 € weniger Kapital.\n2. **Risiko Pacht:** Endet sie nach drei Jahren, fällt bei Luft ein Barwert von 16 000/1,08⁴ = 11 760 € weg, bei Erde 23 521 €. Die Kapitalwerte sind dann −8 767 € und −21 367 €. Erde trifft es härter, weil ihr größter Rückfluss im vierten Jahr liegt.\n3. **Dagegen spricht:** Luft brummt, und die Nachbarn haben sich schon einmal beschwert. Erde ist leise und kann im Sommer kühlen. Das wiegt für mich weniger, weil der Betrieb bei Erde viel Geld auf ein Gelände setzt, das er vielleicht schon nach drei Jahren verliert. Auch die wochenlangen Bohrungen, die Kunden behindern, entfallen bei Luft. Den Lärm sollte man aber vorher mit den Nachbarn klären.\n\n**Änderung, bei der ich Erde empfehlen würde:** Der Strompreis steigt dauerhaft, und die vier Pachtjahre sind fest zugesichert. Dann gilt:\n- Luft: 2 994 − 1 000 · 3,3121 = −318 €\n- Erde: 2 154 − 500 · 3,3121 = 498 €\n\nDann wäre Erde besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Neue Wärme für die Gewächshäuser“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Statischer Vergleich | 3 / 3 | Rückflüsse, Gewinne (3 500 € / 5 000 €) und Amortisationsdauern (3,125 / 3,375 Jahre) stimmen. Den Fall Pachtende hast du richtig begründet. |\n| **B** Kapitalwerte und Rat | 3 / 3 | 2 994 € gegen 2 154 € stimmt. Du hast den Rat klar widerlegt und mit dem späten Rückfluss von Erde erklärt. |\n| **C** Anderer Zinssatz | 3 / 3 | Die Richtung und beide Erklärungsschritte stimmen, 4 % hast du mit der Probe belegt. |\n| **D** Empfehlung | 3 / 3 | Du hast gewichtet statt nur aufgezählt, ein Gegenargument entkräftet und eine passende Änderung genannt. |\n\n**Zwei Hinweise aus der Musterlösung, ohne Punktabzug:**\n- **Teil C:** Am präzisesten ist die Formulierung, dass der Barwert eines späten Rückflusses bei sinkendem Zins *prozentual* stärker steigt. Dass der Zuwachs bei Erde auch in Euro größer ist, liegt zusätzlich an den höheren späten Beträgen.\n- **Teil D:** Bei einem Pachtende nach drei Jahren sind beide Kapitalwerte negativ. Könnte der Betrieb die Gasheizung behalten, wäre das dann finanziell besser als jede der beiden Pumpen.\n\nAuch eine Empfehlung für Erde wäre möglich gewesen, wenn sie gut begründet ist. Für Erde spräche, dass der Vorsprung von Luft mit 840 € klein ist und bei dauerhaft höherem Strompreis kippt.\n\nAls Nächstes käme **„Finanzierungsentscheidungen zielbezogen beurteilen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 18.5
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzierungsentscheidungen zielbezogen beurteilen**\n\nEs geht darum, Finanzierungsangebote nach Kosten, Laufzeit, Liquidität und Risiko zu vergleichen und die Wahl mit den Zielen des Unternehmens zu begründen. Falls du daran schon gearbeitet hast: Sag mir kurz, was du bereits gelöst hast. Sonst starte mit diesem Fall.\n\n**Selmas neuer Ofen**\n\nSelma führt eine Bäckerei als GmbH. Ein neuer Ofen kostet 40.000 € und hält 8 Jahre, danach ist er wertlos. In der Kasse liegen 45.000 €. Nach dem Kauf und an jedem Jahresende sollen dort **mindestens 25.000 €** bleiben, für Löhne, Mehl und Miete. Teilhaber will sie nicht, weil sie allein entscheiden möchte.\n\n| | Aus einbehaltenem Gewinn | Kredit kurz | Kredit lang | Leasing |\n|---|---|---|---|---|\n| Laufzeit | keine | 4 Jahre | 8 Jahre | 8 Jahre |\n| Zahlung | 40.000 € sofort | 11.300 € pro Jahr | 6.300 € pro Jahr | 7.000 € pro Jahr |\n| Reparaturen | 500 € pro Jahr | 500 € pro Jahr | 500 € pro Jahr | enthalten |\n\nDer Ofen bringt im **Planfall 9.000 €** pro Jahr ein, im **Belastungsfall nur 5.000 €**. Der übrige Betrieb trägt sich selbst. Beim Leasing gehört der Ofen der Leasingfirma und geht am Ende zurück.\n\n**Deine erste Einschätzung:** Welche der vier Wege halten Selmas Reserve auch im Belastungsfall ein, und welchen würdest du ihr empfehlen?\n\nRechne so weit, wie du kommst, und schreib deine Überlegung dazu. Wenn dir Begriffe wie Liquidität oder Innenfinanzierung noch unklar sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nur der **lange Kredit** und das **Leasing** halten die 25.000 € auch im Belastungsfall ein. Ich würde Selma den **langen Kredit** empfehlen.\n\nDen Kredit zahlt die Bank direkt für den Ofen, also bleiben anfangs 45.000 € in der Kasse. Pro Jahr rechne ich Ertrag minus Rate minus Reparaturen, ohne Steuern und Guthabenzinsen.\n\n| Weg | Planfall pro Jahr | Belastungsfall pro Jahr | tiefster Kassenstand im Belastungsfall | alle Zahlungen in 8 Jahren |\n|---|---|---|---|---|\n| Gewinn | +8.500 € | +4.500 € | 5.000 € direkt nach dem Kauf | 40.000 + 4.000 = 44.000 € |\n| Kredit kurz (Jahr 1–4) | −2.800 € | −6.800 € | 45.000 − 4 · 6.800 = 17.800 € | 45.200 + 4.000 = 49.200 € |\n| Kredit lang | +2.200 € | −1.800 € | 45.000 − 8 · 1.800 = 30.600 € | 50.400 + 4.000 = 54.400 € |\n| Leasing | +2.000 € | −2.000 € | 45.000 − 8 · 2.000 = 29.000 € | 56.000 € |\n\n- **Gewinn:** Das ist am billigsten, aber die Reserve wird sofort unterschritten. Im Planfall ist sie erst am Ende von Jahr 3 wieder erreicht (30.500 €).\n- **Kredit kurz:** Er ist billiger als der lange, aber im Belastungsfall liegt die Kasse ab Jahr 3 unter 25.000 € (24.600 €). Im Planfall geht es (33.800 € nach Jahr 4).\n- **Kredit lang gegen Leasing:** Der Kredit ist 1.600 € günstiger und lässt 1.600 € mehr in der Kasse. Beim Leasing trägt Selma dafür kein Risiko bei teuren Reparaturen.\n\n**Meine Begründung:** Selma will vor allem ihre Reserve halten und allein entscheiden. Beides geht mit dem langen Kredit, und er ist der günstigere der zwei sicheren Wege. Dafür zahlt sie 10.400 € mehr als bei der Zahlung aus dem Gewinn und ist 8 Jahre an die Raten gebunden. Wenn die Reparaturen viel höher als 500 € sein könnten, wäre das Leasing eine Überlegung wert.",
+   "coach": [
+    "**Sehr gut gelöst, alle Zahlen stimmen.** Stark ist, dass du nicht einfach das billigste Angebot nimmst, sondern zuerst prüfst, ob die Reserve hält, und dann mit Selmas Zielen begründest. Auch die Bedingung, unter der Leasing interessant würde, ist gut.\n\nOffen ist noch, wie du mit anderen Laufzeiten und einem früheren Ausstieg umgehst. Dafür ein neuer Fall:\n\n**Tareks Waschmaschine**\n\nTarek führt eine Wäscherei als GmbH. Eine neue Industriemaschine kostet 30.000 € und kann 6 Jahre genutzt werden. Er weiß aber nicht, ob er sie nach 3 Jahren noch braucht.\n\n| | Kredit kurz | Kredit lang | Leasing |\n|---|---|---|---|\n| Laufzeit | 3 Jahre | 6 Jahre | 3 Jahre |\n| Zahlung pro Jahr | 11.000 € | 5.900 € | 8.000 € |\n| Nach 3 Jahren | abbezahlt | Restschuld 16.200 €, sofort ablösbar ohne Zusatzkosten | Maschine geht zurück |\n\nIn der Kasse liegen 20.000 €, am Ende jedes Jahres sollen es mindestens 12.000 € sein. Vor Abzug der Raten bleiben aus dem Betrieb pro Jahr 9.000 € übrig, im Belastungsfall nur 7.000 €. Reparaturen, Steuern und Zinsen auf das Guthaben lässt du weg.\n\n1. Welche Angebote halten in den ersten 3 Jahren auch im Belastungsfall die Reserve ein?\n2. Angenommen, Tarek trennt sich nach 3 Jahren von der Maschine: Bei welchem **Verkaufspreis** sind der lange Kredit und das Leasing gleich teuer?\n3. Passt die Laufzeit der beiden Kredite zur Nutzungsdauer von 6 Jahren? Begründe.\n4. Der Verkaufspreis nach 3 Jahren könnte zwischen 6.000 € und 14.000 € liegen. Was empfiehlst du Tarek, und welches Risiko bleibt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Den Fall mit Selma hast du richtig gelöst. Das Lernziel habe ich aber noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Sag dann am besten kurz dazu, dass du Selmas Ofen schon gelöst hast und Tareks Waschmaschine noch offen ist.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzierungsentscheidungen zielbezogen beurteilen**\n\nKreditangebote vergleichen und Eigen- gegen Fremdfinanzierung abwägen hast du schon nachgewiesen. Jetzt geht es darum, welche Finanzierung zu den **Zielen** eines Unternehmens passt: nach Kosten, Laufzeit, Liquidität und Risiko.\n\n**Ein Fall zum Einstieg:** Selma führt eine Bäckerei und braucht einen neuen Ofen für 40.000 Euro, der 8 Jahre hält. In der Kasse liegen 45.000 Euro. Nach dem Kauf und an jedem Jahresende sollen dort mindestens 25.000 Euro für Löhne, Mehl und Miete bleiben.\n\n| Weg | Zahlungen | Summe in 8 Jahren, inklusive Reparaturen |\n|---|---|---|\n| Aus der Kasse (einbehaltener Gewinn) | 40.000 Euro sofort | 44.000 Euro |\n| Kredit über 4 Jahre | 11.300 Euro pro Jahr | 49.200 Euro |\n| Kredit über 8 Jahre | 6.300 Euro pro Jahr | 54.400 Euro |\n| Leasing | 7.000 Euro pro Jahr | 56.000 Euro |\n\n**Deine erste Einschätzung:** Welchen Weg würdest du Selma empfehlen, und was müsstest du dafür noch wissen oder prüfen?\n\nEine Vermutung reicht zum Start. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde vermutlich den Kredit über 8 Jahre nehmen: Aus der Kasse blieben nur 5.000 Euro statt der nötigen 25.000, und die 6.300 Euro pro Jahr belasten die Liquidität weniger als die anderen Raten, auch wenn es insgesamt teurer ist. Dafür müsste ich noch wissen, wie viel die Bäckerei jedes Jahr übrig hat, wie sicher das ist und ob Selma den Ofen wirklich die ganzen 8 Jahre behalten will.",
+   "coach": [
+    "Das ist gut begründet. Du hast das Ziel „Reserve halten“ vor die reinen Kosten gestellt und erkannt, dass die niedrigere Rate Spielraum mit höheren Gesamtkosten erkauft. Auch deine offenen Fragen treffen den Kern: Wie hoch und wie sicher sind die Überschüsse, und passt die Bindung von 8 Jahren?\n\n**Eine Ergänzung:** Vergiss beim Vergleich die Risiken der Angebote selbst nicht. Beim Kredit trägt Selma teure Reparaturen, beim Leasing sind sie enthalten. Dafür gehört ihr der Ofen dort nicht.\n\n**Jetzt ein neuer Fall, den du selbstständig löst: Neue Boote vor der Saison**\n\nHenrik verleiht Boote an einem See. Am 1. Januar kauft er neue Boote für 24.000 Euro. Er kann sie 6 Jahre nutzen. Zwei Banken bieten ihm einen Kredit über den vollen Preis an:\n\n| | Angebot 1 | Angebot 2 |\n|---|---|---|\n| Laufzeit | 4 Jahre | 4 Jahre |\n| Rate | 1.650 Euro am Ende jedes Quartals | 6.900 Euro einmal im Jahr, Ende September |\n\nEin Quartal sind drei Monate. Am 1. Januar liegen 6.000 Euro in der Kasse. Kaufpreis und Kreditauszahlung gleichen sich am 1. Januar aus. Die Tabelle zeigt für jedes Quartal des ersten Jahres, was nach den übrigen Ein- und Auszahlungen übrig bleibt oder fehlt. Die Kreditraten sind noch nicht abgezogen.\n\n| Quartal | Januar bis März | April bis Juni | Juli bis September | Oktober bis Dezember |\n|---|---|---|---|---|\n| in Euro | −4.000 | 3.000 | 16.000 | −3.000 |\n\nHenrik hat zwei Ziele. Am Ende jedes Quartals sollen mindestens 1.500 Euro in der Kasse sein. Außerdem sollen die nominalen Kreditkosten möglichst niedrig sein.\n\n**a)** Berechne für beide Angebote die Summe aller Raten und die nominalen Kreditkosten, also den Betrag, den Henrik über den geliehenen Betrag hinaus zahlt. Erkläre, welches Risiko die kürzere Kreditlaufzeit im Vergleich zur Nutzungsdauer birgt und welche Angaben dir für ein abschließendes Urteil zur Laufzeit fehlen.\n\n**b)** Berechne für beide Angebote den Kassenstand am Ende jedes Quartals im ersten Jahr. Vergleiche ihn mit Henriks Ziel.\n\n**c)** Ein Freund sagt: „Im Jahr bleiben 12.000 Euro übrig, und bei Angebot 1 zahlst du im Jahr nur 6.600 Euro an Raten. Also kann es damit keine Schwierigkeiten geben.“ Finde den Denkfehler. Empfiehl Henrik dann ein Angebot und begründe es mit seinen Zielen. Nenne auch ein Risiko, das bei deiner Empfehlung bleibt.\n\n**d)** Jetzt rückwärts: Angenommen, Henrik wählt Angebot 1 und erreicht damit im ersten Jahr beide Ziele. Berechne, wie viel Geld dann am 1. Januar mindestens in der Kasse gewesen sein muss.\n\nSchick mir deine Rechnungen und Begründungen, gern auch Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Summe der Raten und Kreditkosten**\n\n- Angebot 1: 4 Jahre · 4 Quartale = 16 Raten, 16 · 1.650 = 26.400 Euro. Kreditkosten: 26.400 − 24.000 = **2.400 Euro**\n- Angebot 2: 4 · 6.900 = 27.600 Euro. Kreditkosten: 27.600 − 24.000 = **3.600 Euro**\n\nAngebot 1 ist also 1.200 Euro günstiger.\n\n**Risiko der kürzeren Laufzeit:** Die Boote werden 6 Jahre genutzt, müssen aber schon in 4 Jahren bezahlt sein. Dadurch sind die Raten höher, als wenn man auf 6 Jahre verteilt. In schlechten Jahren (z. B. verregneter Sommer) kann das Geld knapp werden. Dafür ist Henrik in Jahr 5 und 6 schuldenfrei.\n\n**Was mir für ein Urteil fehlt:** die erwarteten Überschüsse in den Jahren 2 bis 6 und wie sicher sie sind, die Kosten eines Angebots mit längerer Laufzeit, mögliche Reparaturen und ob er die Boote vorzeitig verkaufen könnte.\n\n**b) Kassenstand im ersten Jahr** (alter Stand + Überschuss oder Fehlbetrag − Rate, Start 6.000)\n\n| Ende Quartal | Angebot 1 | Angebot 2 |\n|---|---|---|\n| 1 | 6.000 − 4.000 − 1.650 = **350** | 6.000 − 4.000 = **2.000** |\n| 2 | 350 + 3.000 − 1.650 = **1.700** | 2.000 + 3.000 = **5.000** |\n| 3 | 1.700 + 16.000 − 1.650 = **16.050** | 5.000 + 16.000 − 6.900 = **14.100** |\n| 4 | 16.050 − 3.000 − 1.650 = **11.400** | 14.100 − 3.000 = **11.100** |\n\nAngebot 1 verfehlt das Ziel im 1. Quartal um 1.150 Euro. Angebot 2 hält die 1.500 Euro in jedem Quartal ein.\n\n**c) Denkfehler und Empfehlung**\n\nDer Freund schaut nur auf das ganze Jahr. Entscheidend ist aber auch, *wann* das Geld kommt. Das meiste kommt erst von Juli bis September, die Raten bei Angebot 1 sind aber schon vorher fällig, während im ersten Quartal sogar Geld fehlt.\n\nIch empfehle **Angebot 2**. Es kostet zwar 1.200 Euro mehr, aber Angebot 1 verletzt die Mindestreserve. Die 1.500 Euro verstehe ich als Bedingung, die erfüllt sein muss, und die Kosten sollen erst unter den Angeboten möglichst niedrig sein, die das schaffen. Die Rate Ende September passt außerdem zur Saison.\n\n**Restrisiko:** Die 6.900 Euro sind auf einmal fällig. Fällt die Saison schlecht aus, fehlt das Geld dafür oder die Reserve reicht im folgenden Winter nicht.\n\n**d) Rückwärts mit Angebot 1**\n\nVeränderung gegenüber dem Startbestand, aufaddiert:\n\n- Q1: −5.650\n- Q2: −5.650 + 1.350 = −4.300\n- Q3: −4.300 + 14.350 = 10.050\n- Q4: 10.050 − 4.650 = 5.400\n\nDer tiefste Punkt ist Q1. Also gilt: Start − 5.650 ≥ 1.500, daraus folgt **Start ≥ 7.150 Euro**.\n\nProbe: 1.500 / 2.850 / 17.200 / 12.550, alle mindestens 1.500. Er bräuchte also 1.150 Euro mehr als vorhanden und hätte dann auch das günstigere Angebot.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung hast du das Lernziel **„Finanzierungsentscheidungen zielbezogen beurteilen“** erreicht, und es ist gespeichert.\n\n- **Kosten und Kassenstände:** Deine Werte stimmen, auch die Mindestreserve von 7.150 Euro samt Probe.\n- **Denkfehler:** Ein guter Jahresüberschuss hilft nicht, wenn das Geld erst nach der Fälligkeit kommt.\n- **Entscheidung:** Du behandelst die Reserve als Bedingung und die Kosten als Kriterium unter den Angeboten, die diese Bedingung erfüllen. Diese klare Rangfolge macht deine Empfehlung überzeugend, und das Restrisiko hast du mitbenannt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du wählen:\n\n- **„Ein Lieferwagen für die Großküche“**, eine Prüfungsaufgabe zum Finanzieren\n- **„Formen der Mitbestimmung im Aufsichtsrat unterscheiden“**\n\n**Ist es okay, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zu Henriks Fall?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie direkt in der Kartenansicht und bewerte dich dort selbst.\n\nSchreib mir danach einfach „weiter“, dann geht es mit dem nächsten Schritt weiter. Falls keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "d2ecd0ba-ff90-5d52-926e-6df28d112af0",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, deshalb habe ich jetzt das nächste Lernziel für dich gestartet. Es ist eine Prüfungsaufgabe, hier ist sie vollständig.\n\n**Dein aktives Lernziel: Ein Lieferwagen für die Großküche**\n\n**Prüfung, maximal 12 Punkte.** Du arbeitest allein und gibst einmal alles zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nDie Firma und alle Zahlen sind erfunden.\n\nDie Großküche Tellerrand GmbH hat einen neuen Auftrag. Ab dem 1. Januar liefert sie jeden Tag Mittagessen an mehrere Seniorenheime. Der Auftrag läuft fest über 3 Jahre. Ob er danach um weitere 3 Jahre verlängert wird, ist offen.\n\n**Der Wagen.** Für den Auftrag braucht die Firma einen Lieferwagen. Er kostet 48.000 Euro und ist 6 Jahre nutzbar. Nach 3 Jahren lässt er sich voraussichtlich für 18.000 bis 27.000 Euro verkaufen, nach 6 Jahren für etwa 8.000 Euro. Ohne den Auftrag braucht die Firma den Wagen nicht.\n\n**Drei Möglichkeiten**\n\n- **Einbehaltener Gewinn:** Die Firma bezahlt den Wagen am 1. Januar vollständig aus ihrer Kasse.\n- **Kredit:** Die Bank bezahlt am 1. Januar den vollen Preis. Die Firma zahlt 6 Jahre lang 800 Euro im Monat. Die Summe aller Raten beträgt 57.600 Euro. Verkauft sie den Wagen nach 3 Jahren, muss sie der Bank sofort die Restschuld von 26.200 Euro zahlen. Weitere Raten oder Gebühren gibt es dann nicht. Restschuld ist das Geld, das sie der Bank zu diesem Zeitpunkt noch schuldet.\n- **Leasing:** Die Firma zahlt 3 Jahre lang 1.000 Euro im Monat. Die Summe aller Raten beträgt 36.000 Euro. Früher kündigen kann sie nicht. Danach gibt sie den Wagen ohne weitere Zahlung zurück. Sie kann den Vertrag auch um 3 Jahre zur gleichen Monatsrate verlängern.\n\nVersicherung, Strom und Reparaturen kosten bei allen drei Möglichkeiten gleich viel. Lass sie weg, wenn du die Kosten des Wagens berechnest, ebenso Steuern und entgangene Zinsen. Vergleiche die Kosten ohne Abzinsung.\n\n**Die Kasse.** Am 1. Januar liegen vor dem Kauf 64.000 Euro in der Kasse. Der Auftrag kostet jeden Monat 14.000 Euro für Löhne, Lebensmittel und den Betrieb des Wagens. Dieses Geld ist am Ende des Monats fällig. Die Seniorenheime zahlen für jeden Monat 16.500 Euro, aber immer zwei Monate später: das Geld für Januar Ende März, das Geld für Februar Ende April und so weiter. Die Raten für Kredit oder Leasing sind am Monatsende fällig, zum ersten Mal Ende Januar. In den 14.000 Euro sind sie nicht enthalten. Beim übrigen Geschäft der Firma sind Einnahmen und Ausgaben in jedem Monat gleich hoch.\n\n**Die Ziele der Firma.** Die Reihenfolge ist keine Rangfolge.\n\n- **Ziel 1:** Am Ende jedes Monats liegen mindestens 25.000 Euro in der Kasse.\n- **Ziel 2:** Der Wagen kostet insgesamt möglichst wenig.\n- **Ziel 3:** Endet der Auftrag nach 3 Jahren, belastet der Wagen die Firma nicht weiter.\n\n---\n\n### Aufgaben\n\n**A.** Nimm an, der Auftrag endet nach 3 Jahren und der Wagen lässt sich dann für 27.000 Euro verkaufen. Berechne für alle drei Möglichkeiten, was der Wagen die Firma in diesen 3 Jahren unter dem Strich kostet. Erkläre, warum der bloße Vergleich der Ratensummen von 57.600 Euro beim Kredit und 36.000 Euro beim Leasing in die Irre führt. Ordne außerdem jede der drei Möglichkeiten der Innenfinanzierung oder der Außenfinanzierung zu.\n\n**B.** Ein Gesellschafter sagt: „Der Auftrag bringt jeden Monat 2.500 Euro mehr ein, als er kostet. Und wenn wir den Wagen aus einbehaltenem Gewinn bezahlen, zahlen wir keine Raten. Also können wir damit nicht in Zahlungsschwierigkeiten kommen.“ Berechne für diese Möglichkeit, wie viel Geld Ende Januar, Ende Februar und Ende März jeweils übrig ist oder insgesamt zum Bezahlen aller Rechnungen fehlt. Beurteile damit die Behauptung und erkläre, wie das Ergebnis zustande kommt. Gib zum Vergleich an, wie viel Ende Februar beim Kredit und beim Leasing in der Kasse liegt.\n\n**C.** Eine Beraterin nimmt an, dass der Auftrag nach 3 Jahren endet. Sie kommt zu dem Ergebnis, dass Kredit und Leasing die Firma dann genau gleich viel kosten. Erschließe, mit welchem Verkaufspreis des Wagens sie gerechnet hat. Erkläre danach, wer beim Kredit und wer beim Leasing das Risiko trägt, dass der Wagen nach 3 Jahren weniger wert ist als erwartet. Gib außerdem an, welche dieser beiden Möglichkeiten bei einem Verkaufspreis von 18.000 Euro günstiger ist und um wie viel Euro.\n\n**D.** Wähle eine der drei Möglichkeiten und sag, ob sie Ziel 1 bis Ende März einhält. Belege deine Antwort mit den rechnerischen Kassenständen an allen drei Monatsenden oder mit dem niedrigsten dieser Stände und dem zugehörigen Monatsende. Fehlt dabei Geld für fällige Rechnungen, sag auch, wie die Firma diese Lücke schließen könnte. Stelle dann den stärksten Grund für deine Wahl dem stärksten Grund für eine andere Möglichkeit gegenüber. Stütze beide Gründe auf Angaben aus dem Material und verbinde jeden mit einem Ziel der Firma. Mindestens einer der beiden Gründe soll die Laufzeit betreffen. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine neue Information, die deine Entscheidung ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fab48742-756b-564d-87ef-cd6f3c75f348"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten in den 3 Jahren (Verkauf für 27.000 Euro)**\n\n- **Einbehaltener Gewinn:** 48.000 − 27.000 = **21.000 Euro**\n- **Kredit:** 36 · 800 = 28.800, plus 26.200 Restschuld = 55.000, minus 27.000 Verkaufserlös = **28.000 Euro**\n- **Leasing:** 36 · 1.000 = **36.000 Euro**\n\nDer Vergleich von 57.600 mit 36.000 Euro führt in die Irre, weil die Zeiträume und Leistungen verschieden sind. Die 57.600 Euro sind Raten für 6 Jahre, und danach gehört der Firma der Wagen (Wert etwa 8.000 Euro). Die 36.000 Euro sind nur 3 Jahre Nutzung ohne Verkaufserlös. Endet der Auftrag nach 3 Jahren, ist der Kredit sogar 8.000 Euro günstiger.\n\n**Zuordnung:** Der einbehaltene Gewinn ist Innenfinanzierung. Kredit und Leasing sind Außenfinanzierung, wobei Leasing eine Sonderform bzw. ein Kreditersatz ist.\n\n**B. Kasse bei Bezahlung aus einbehaltenem Gewinn**\n\nStart: 64.000 − 48.000 = 16.000 Euro\n\n- Ende Januar: 16.000 − 14.000 = **2.000 Euro übrig**\n- Ende Februar: 2.000 − 14.000 = **−12.000 Euro, es fehlen 12.000**\n- Ende März: −12.000 − 14.000 + 16.500 = **−9.500 Euro, es fehlen insgesamt 9.500**\n\nDie Behauptung ist falsch. Die 2.500 Euro Überschuss je Monat stimmen rechnerisch, aber die Heime zahlen erst zwei Monate später, während die 14.000 Euro sofort fällig sind. Die Firma muss also vorfinanzieren, und durch den Barkauf fehlt ihr dafür das Geld. Keine Raten zu haben, schützt nicht vor Zahlungsschwierigkeiten.\n\nEnde Februar zum Vergleich:\n- Kredit: 64.000 − 2 · 14.800 = **34.400 Euro**\n- Leasing: 64.000 − 2 · 15.000 = **34.000 Euro**\n\n**C. Gleiche Kosten**\n\n55.000 − Verkaufspreis = 36.000, also **Verkaufspreis 19.000 Euro**.\n\n- **Kredit:** Die Firma trägt das Risiko. Ein niedrigerer Erlös erhöht ihre Kosten, und die Restschuld bleibt gleich.\n- **Leasing:** Der Leasinggeber trägt es, weil die Firma den Wagen ohne weitere Zahlung zurückgibt.\n\nBei 18.000 Euro kostet der Kredit 37.000 und das Leasing 36.000 Euro. **Leasing ist um 1.000 Euro günstiger.**\n\n**D. Ich wähle Leasing**\n\n| Ende | Rechnung | Kasse |\n|---|---|---|\n| Januar | 64.000 − 14.000 − 1.000 | 49.000 |\n| Februar | 49.000 − 14.000 − 1.000 | 34.000 |\n| März | 34.000 − 15.000 + 16.500 | 35.500 |\n\n**Ziel 1 wird eingehalten.** Der niedrigste Stand ist 34.000 Euro Ende Februar, und es entsteht keine Lücke.\n\n**Stärkster Grund für Leasing (Laufzeit, Ziel 3):** Die 3 Jahre Vertrag passen genau zu den 3 festen Jahren des Auftrags. Danach gibt die Firma den Wagen zurück und hat weder Restschuld noch Verkaufsrisiko.\n\n**Stärkster Grund für den Kredit (Ziel 2):** Bei 27.000 Euro Erlös kostet er nur 28.000 statt 36.000 Euro, also 8.000 weniger.\n\n**Abwägung:** Mir wiegt Ziel 3 schwerer. Beim Kredit kann der Erlös unter der Restschuld von 26.200 Euro liegen, bei 18.000 Euro müsste die Firma noch 8.200 Euro nachzahlen. Beim Leasing stehen die Kosten dagegen von Anfang an fest. Allerdings ist das eine Wertung: Der Kredit ist bei jedem Erlös über 19.000 Euro günstiger, und die Nachzahlung könnte die Firma nach 3 Jahren Überschüssen wahrscheinlich verkraften. Ich nehme für die Sicherheit also in Kauf, vermutlich mehr zu bezahlen.\n\n**Neue Information, die meine Entscheidung ändern würde:** Wenn die Verlängerung des Auftrags schon sicher zugesagt wäre, würde ich den Kredit nehmen. Über 6 Jahre kostet er 57.600 − 8.000 = 49.600 Euro, Leasing dagegen 72.000 Euro. Auch der Kredit hält Ziel 1 in den ersten Monaten ein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung hast du **„Ein Lieferwagen für die Großküche“** gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kosten | 3/3 | 21.000, 28.000 und 36.000 Euro sind richtig. Du vergleichst über denselben Zeitraum, berücksichtigst den Wert des Wagens und ordnest Innen- und Außenfinanzierung korrekt zu. |\n| **B** Liquidität | 3/3 | Deine Kassenstände stimmen. Du widerlegst die Behauptung mit den Zahlungsterminen und gibst beide Vergleichswerte an. |\n| **C** Restwertrisiko | 3/3 | 19.000 Euro, die Verteilung des Risikos und der Vorteil von 1.000 Euro beim Leasing sind richtig. |\n| **D** Entscheidung | 3/3 | Du prüfst Ziel 1, wägst Ziel 3 gegen Ziel 2 ab, benennst den Preis deiner Wahl und nennst eine Information, die sie ändern würde. |\n\n**Zur Musterlösung:** Sie wählt als Beispiel ebenfalls Leasing, lässt aber auch den Kredit gelten. Für ihn spricht vor allem die Ersparnis bei einer Verlängerung: über 6 Jahre 49.600 statt 72.000 Euro, also 22.400 Euro weniger. Du hattest beide Beträge berechnet. Dieser Abstand zeigt, wie viel an deiner Annahme zur Verlängerung hängt.\n\nAls Nächstes folgt **„Formen der Mitbestimmung im Aufsichtsrat unterscheiden“**.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 23
+   }
+  }
+ ]
+}

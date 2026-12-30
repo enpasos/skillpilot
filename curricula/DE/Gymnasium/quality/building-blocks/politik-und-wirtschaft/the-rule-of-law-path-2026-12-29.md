@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:a85bd929978a1b17b89b63808f8cb3b7cf18d14bff3907b5896c685c6ab02b42
+Closing task: Disputes at Lindenhafen’s autumn market (a6704edc-f0d1-572f-8181-b2d9b9dccf86)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:0948789231545377fbbef155f7741539a6ec73a35d54c33667a1bfdf318fc951, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: The listed changes add two goal pictures and their descriptions in both languages. In the German pictures, the laptop handover, deadlines and waiting card match the youth-centre lesson, and the parliament, building authority and court scenes match the roles and events in the tower lesson. The English descriptions convey the same details using the corresponding English labels. The pictures contain no arrows or numerical figures to verify, and neither gives a finished answer to an exercise or closing-task question.
+Path:
+- Gleichheit vor dem Gesetz prüfen: The lesson builds on the prior goal about fundamental rights by teaching comparison, unequal treatment and objective justification against the public aim, and the laptop example, ticket ratios and workshop exercise apply that method correctly.
+- Geteilte Macht und unabhängige Gerichte begründen: The lesson builds on the prior goal that public authorities are bound by fundamental rights and teaches lawful and proportionate enforcement, institutional roles, access to court, judicial independence and the right to be heard, with the tower example and concert exercise correctly applying those principles and distinguishing defence of another person from retaliation.
+Closing task:
+- A: Uses the equality test and the taught method of comparing chances from equally likely tickets. The new judgement is whether counting repeated applications serves an aim framed in terms of access for distinct traders.
+- B: Uses the equality test and the workshop exercise’s method of reasoning backwards from an outcome. The new application is to infer a possible reason from what would happen if the pitches were swapped and propose equal access to electricity while preserving Lea’s ability to trade.
+- C: Uses the limits on private force, the statutory condition for intervention and the division of roles between parliament and the authority. The new application is to distinguish authorised removal after an unsuccessful request from an unauthorised penalty and identify where the crates can safely stand.
+- D: Uses access to court, judicial independence and the right to be heard. The new application is to diagnose two established procedural failures in the same case and explain how Daria’s receipt could affect the court’s assessment of the payment list.
+Must fix: none.

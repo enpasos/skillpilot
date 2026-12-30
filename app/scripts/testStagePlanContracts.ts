@@ -178,10 +178,10 @@ duplicateSupport.full.rootNodes[1].children.push({ kind: 'goalEntry', goalId: 's
 assert(!legacyCompile(duplicateSupport).findings.some(finding => finding.code === 'CPV-005'))
 assert.deepEqual(validateStagePlanCatalog(catalog(duplicateSupport)).findings, [], 'Repeated support declarations do not duplicate visible goals.')
 
-// Actual Economics deliberately displays an examination cluster as an opaque
+// Actual Informatics deliberately displays an examination cluster as an opaque
 // goalEntry. It must remain visible without acquiring its hidden examinations.
-const economics = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json', import.meta.url), 'utf8')) as { goals: StagePlanGoal[] }
-const economicsView = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/composition-views/wirtschaft/de-he-gym-economics-lk.view.json', import.meta.url), 'utf8')) as { rootNodes: CompositionViewNode[] }
+const informatics = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_INFORMATIK.de.json', import.meta.url), 'utf8')) as { goals: StagePlanGoal[] }
+const informaticsView = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/composition-views/informatik/de-de-gym-informatics-lk.view.json', import.meta.url), 'utf8')) as { rootNodes: CompositionViewNode[] }
 function findGoalEntry(nodes: CompositionViewNode[], goalId: string): CompositionViewNode | undefined {
   for (const node of nodes) {
     if (node.kind === 'goalEntry' && node.goalId === goalId) return node
@@ -189,11 +189,11 @@ function findGoalEntry(nodes: CompositionViewNode[], goalId: string): Compositio
   }
   return undefined
 }
-const opaqueId = 'a068e975-4dae-56ba-b510-f26532d6de0b', opaqueEntry = findGoalEntry(economicsView.rootNodes, opaqueId)
-const opaqueGoal = economics.goals.find(goal => goal.id === opaqueId)
+const opaqueId = 'c764b417-2d6b-5f1f-ba1a-851bfb44fb24', opaqueEntry = findGoalEntry(informaticsView.rootNodes, opaqueId)
+const opaqueGoal = informatics.goals.find(goal => goal.id === opaqueId)
 assert(opaqueEntry && opaqueGoal?.type === 'cluster' && opaqueGoal.contains?.length, 'Keep the real opaque examination-cluster reproduction meaningful.')
 const opaque = fixture()
-economics.goals.forEach(goal => opaque.goals.set(goal.id, goal))
+informatics.goals.forEach(goal => opaque.goals.set(goal.id, goal))
 opaque.full.rootNodes[1].children.push(structuredClone(opaqueEntry) as typeof opaque.full.rootNodes[1]['children'][number])
 const opaqueResult = validateStagePlanCatalog(catalog(opaque))
 assert.deepEqual(opaqueResult.findings, [])

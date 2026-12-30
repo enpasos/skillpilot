@@ -1,0 +1,1042 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "47de3f86-d8b9-5410-ab8c-bf563d0000be",
+ "label": "reading-a-balance-sheet",
+ "title": "Die Bilanz lesen",
+ "taskId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+ "contentSha256": "sha256:8dd7dbc43736e5a282550b1664abbef106a7f66f110fdb7fc63eff8f62f6d91c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+     "completed": true,
+     "turn": 76,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+     "completed": true,
+     "turn": 81,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 13,
+   "stoppedAtGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c4438b207c648cd514eae99a0e71860381f65cac04d62c063ae6971d3bc19cfd",
+    "rubricRevision": "sha256:86e377d3f34240e58a7c9a9e78a21c3dc5281d4490d615ec3caebee4714a6bbd",
+    "fingerprint": "sha256:a66671230f5075d5b07b3cac2a57f976a5b0be6e0e1d68ce1995d43b0032ad0f",
+    "passedAt": "2026-12-28T22:14:41.439245Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 1,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c4438b207c648cd514eae99a0e71860381f65cac04d62c063ae6971d3bc19cfd",
+    "rubricRevision": "sha256:86e377d3f34240e58a7c9a9e78a21c3dc5281d4490d615ec3caebee4714a6bbd",
+    "fingerprint": "sha256:a66671230f5075d5b07b3cac2a57f976a5b0be6e0e1d68ce1995d43b0032ad0f",
+    "passedAt": "2026-12-28T22:14:41.439245Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+   "toTitle": "Erfolgswirksame Geschäftsvorfälle beschreiben",
+   "to": {
+    "block": "working-out-profit",
+    "unitId": "7d974d66-b536-5bbd-bac9-8313a7482d6a"
+   },
+   "turn": 85,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:12:21.255Z",
+   "endedAt": "2026-12-28T22:13:16.999Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:13:17.591Z",
+   "endedAt": "2026-12-28T22:15:00.567Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "04c17efe-4451-52bd-8116-1042d1501c41": "Vereinfachte Bilanz erstellen",
+  "66a0d96f-a231-5b36-894e-2ffb16adf7db": "Geschäftsvorfälle in der Bilanz darstellen",
+  "4b466bec-4323-518a-86e3-f4f8112a272b": "Ein Sommer in der Buchhandlung",
+  "c7bd5875-b547-5ba6-8b41-122420cf0bf1": "Erfolgswirksame Geschäftsvorfälle beschreiben",
+  "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04": "Direkte und indirekte Steuern vergleichen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.6199,
+  "learnerUsd": 0.0998,
+  "totalUsd": 0.7197
+ },
+ "startedAt": "2026-12-28T22:12:21.255Z",
+ "finishedAt": "2026-12-28T22:15:00.567Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vereinfachte Bilanz erstellen\n\nEine Bilanz beantwortet für einen bestimmten Tag, den **Stichtag**, zwei Fragen:\n- **Aktiva (links):** Welches Vermögen hat der Betrieb?\n- **Passiva (rechts):** Wie ist dieses Vermögen finanziert?\n\nProbier es gleich selbst. Wenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n### Kanus zum Verleihen, Kanus zum Verkaufen\n\nJaro führt einen Kanuverleih. Am 31. Oktober schreibt er auf:\n- 20 Kanus, die er jede Saison verleiht: 24 000 €\n- 4 neue Kanus, die er weiterverkaufen will: 5 000 €\n- Transporter für die Kanus: 15 000 €\n- Geld, das zwei Vereine ihm noch schulden: 2 000 €\n- Guthaben auf dem Geschäftskonto: 7 000 €\n- Bankkredit, der noch zurückzuzahlen ist: 18 000 €\n- unbezahlte Rechnung einer Werkstatt: 3 000 €\n- Bootshaus: gemietet, für den Vermieter 90 000 € wert\n\n**a)** Erstelle die vereinfachte Bilanz. Schreib jede Seite als Liste mit Posten und Beträgen. Trenne links Anlagevermögen und Umlaufvermögen. Gib auf beiden Seiten die Bilanzsumme an.\n\n**b)** Erkläre, warum die Kanus an zwei verschiedenen Stellen stehen und warum das Bootshaus fehlt.\n\n**c)** Jaros Mitarbeiter sagt: „Dein Eigenkapital reicht. Also können wir sofort einen zweiten Transporter für 30 000 € vom Konto bezahlen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr später beträgt das Anlagevermögen 33 000 €, das Umlaufvermögen 12 000 € und das Eigenkapital 28 000 €. Berechne die Schulden. Erkläre dann mit Vermögen und Schulden, warum das Eigenkapital gesunken ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Vereinfachte Bilanz erstellen**\n\nEine Bilanz zeigt für einen Stichtag, **was ein Betrieb hat** (links, Aktiva) und **wie das finanziert ist** (rechts, Passiva). Probier es direkt an diesem Fall:\n\n### Kanus zum Verleihen, Kanus zum Verkaufen\n\nJaro führt einen Kanuverleih. Am 31. Oktober schreibt er auf:\n\n- 20 Kanus, die er jede Saison verleiht: 24 000 Euro\n- 4 neue Kanus, die er weiterverkaufen will: 5 000 Euro\n- Transporter für die Kanus: 15 000 Euro\n- Geld, das zwei Vereine ihm noch schulden: 2 000 Euro\n- Guthaben auf dem Geschäftskonto: 7 000 Euro\n- Bankkredit, der noch zurückzuzahlen ist: 18 000 Euro\n- unbezahlte Rechnung einer Werkstatt: 3 000 Euro\n- Bootshaus: gemietet, für den Vermieter 90 000 Euro wert\n\n**a)** Erstelle die vereinfachte Bilanz. Schreib jede Seite als Liste mit Posten und Beträgen. Trenne links Anlagevermögen und Umlaufvermögen. Gib auf beiden Seiten die Bilanzsumme an.\n\n**b)** Erkläre, warum die Kanus an zwei verschiedenen Stellen stehen und warum das Bootshaus fehlt.\n\n**c)** Jaros Mitarbeiter sagt: „Dein Eigenkapital reicht. Also können wir sofort einen zweiten Transporter für 30 000 Euro vom Konto bezahlen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr später beträgt das Anlagevermögen 33 000 Euro, das Umlaufvermögen 12 000 Euro und das Eigenkapital 28 000 Euro. Berechne die Schulden. Erkläre dann mit Vermögen und Schulden, warum das Eigenkapital gesunken ist.\n\nDu kannst auch mit a) anfangen und den Rest danach machen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Und falls du zu diesem Ziel schon etwas gelöst hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache gleich alles.\n\n**a) Bilanz zum 31. Oktober**\n\n**Aktiva**\n- Anlagevermögen\n  - Verleihkanus: 24 000 €\n  - Transporter: 15 000 €\n  - Summe: 39 000 €\n- Umlaufvermögen\n  - Kanus zum Verkauf: 5 000 €\n  - Forderungen an die Vereine: 2 000 €\n  - Bankguthaben: 7 000 €\n  - Summe: 14 000 €\n- **Bilanzsumme: 53 000 €**\n\n**Passiva**\n- Eigenkapital: 32 000 €\n- Bankkredit: 18 000 €\n- Verbindlichkeiten an die Werkstatt: 3 000 €\n- **Bilanzsumme: 53 000 €**\n\nRechnung: Die Schulden sind 18 000 + 3 000 = 21 000 €. Das Eigenkapital ist 53 000 − 21 000 = 32 000 €. Probe: 32 000 + 21 000 = 53 000 ✓\n\n**b)** Es kommt darauf an, wofür die Kanus da sind. Die Verleihkanus bleiben länger im Betrieb und werden immer wieder genutzt, also sind sie Anlagevermögen. Die neuen Kanus sollen bald verkauft werden, also sind sie Umlaufvermögen. Das Bootshaus ist nur gemietet und gehört Jaro nicht, deshalb steht es nicht in seiner Bilanz.\n\n**c)** Eigenkapital ist kein Geld, das irgendwo liegt. Es ist nur der Unterschied zwischen Vermögen und Schulden und steckt zum Beispiel auch in den Kanus und im Transporter. Auf dem Konto sind nur 7 000 €, das reicht nicht für 30 000 €. Er bräuchte also z. B. einen weiteren Kredit.\n\n**d)** Vermögen: 33 000 + 12 000 = 45 000 €\nSchulden: 45 000 − 28 000 = 17 000 €\n\nDas Eigenkapital ist von 32 000 auf 28 000 € gesunken, also um 4 000 €. Das Vermögen ist um 8 000 € gesunken (53 000 → 45 000), die Schulden aber nur um 4 000 € (21 000 → 17 000). Weil das Vermögen stärker abgenommen hat als die Schulden, bleibt weniger Eigenkapital übrig. Warum das Vermögen kleiner geworden ist, kann man aus den Zahlen allein nicht sehen.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Vereinfachte Bilanz erstellen“ ist aus meiner Sicht erreicht und gespeichert.\n\n- **a)** Alle Posten stehen auf der richtigen Seite, und beide Seiten ergeben 53 000 €. Das Eigenkapital von 32 000 € hast du korrekt als Rest berechnet.\n- **b)** Du hast genau die entscheidenden Punkte genannt: Bei den Kanus zählt der Zweck, beim Bootshaus, wem es gehört.\n- **c)** Du trennst sauber zwischen Eigenkapital und Geld auf dem Konto. Selbst wenn Jaro die vollen 7 000 € ausgibt, fehlen noch 23 000 €.\n- **d)** Die 17 000 € stimmen und deine Begründung auch: Das Vermögen sinkt um 8 000 €, die Schulden nur um 4 000 €. Gut, dass du keine Ursache hineingelesen hast, die die Zahlen nicht hergeben.\n\nBevor es weitergeht: **1 Lernkarte** aus dieser Einheit ist fällig. Danach wäre „Geschäftsvorfälle in der Bilanz darstellen“ dran, also wie sich die Bilanz verändert, wenn im Betrieb etwas passiert.\n\nMöchtest du jetzt die Karte machen und dann weitergehen, oder hast du noch Fragen zur Bilanz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "66a0d96f-a231-5b36-894e-2ffb16adf7db"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht geöffnet. Beantworte und bewerte sie direkt dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Geschäftsvorfälle in der Bilanz darstellen“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 52,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geschäftsvorfälle in der Bilanz darstellen**\n\nDu kannst eine Bilanz jetzt aufstellen. Nun geht es darum, wie sie sich verändert, wenn im Betrieb etwas passiert. Frag bei jedem Vorfall: **Welche Posten sind betroffen, und steigen oder sinken sie?**\n\n| Art | Beispiel | Bilanzsumme |\n|---|---|---|\n| Aktivtausch | Ware kaufen und sofort überweisen | bleibt gleich |\n| Passivtausch | Bank bezahlt den Lieferanten, der Kredit steigt | bleibt gleich |\n| Beide Seiten wachsen | Kredit aufnehmen | steigt |\n| Beide Seiten schrumpfen | Lieferantenrechnung überweisen | sinkt |\n\n**Soll und Haben** sind nur die Namen für die linke und rechte Spalte eines Kontos:\n\n| Konto | Zunahme | Abnahme |\n|---|---|---|\n| Aktivposten | Soll | Haben |\n| Passivposten | Haben | Soll |\n\nBeispiel: Ein Trockner für 8 000 € wird gekauft, 3 000 € davon werden sofort überwiesen, der Rest später. Dann stehen im Soll 8 000 € (Maschinen) und im Haben 3 000 € (Bankguthaben) plus 5 000 € (Lieferanten).\n\n### Ein Monat in der Gärtnerei\n\nEmil führt eine Gärtnerei. Seine Bilanz am 1. März, alle Beträge in Euro:\n\n| Aktiva | Betrag | Passiva | Betrag |\n|---|---|---|---|\n| Gewächshaus und Geräte | 60 000 | Eigenkapital | 45 000 |\n| Pflanzen und Erde | 8 000 | Bankkredit | 36 000 |\n| Bankguthaben | 17 000 | Lieferanten | 4 000 |\n| **Bilanzsumme** | **85 000** | **Bilanzsumme** | **85 000** |\n\nIm März geschieht der Reihe nach:\n\n- **Vorfall 1:** Emil zahlt 6 000 € von seinem privaten Geld als Einlage auf das Geschäftskonto ein.\n- **Vorfall 2:** Er bekommt Erde für 3 000 € geliefert. Er muss sie erst im April bezahlen.\n- **Vorfall 3:** Er zahlt 5 000 € des Bankkredits vom Geschäftskonto zurück.\n- **Vorfall 4:** Er überweist 2 000 € vom Geschäftskonto auf ein zweites Konto der Gärtnerei.\n\n**a)** Gib für jeden Vorfall an, welche Posten der Bilanz sich um wie viel verändern. Stell danach die neue Bilanz auf.\n\n**b)** Trage den Vorfall 3 in Soll und Haben ein. Trage dann diesen Kauf ein: Eine Bewässerungsanlage kostet 9 000 €. Emil überweist 2 500 €. Die übrigen 6 500 € zahlt die Bank direkt an den Verkäufer, und um diesen Betrag steigt Emils Bankkredit. Zeig jeweils, dass die Summen gleich sind.\n\n**c)** Emils Aushilfe sagt: „Vorfall 4 steht einmal im Soll und einmal im Haben. Also muss sich die Bilanz verändern.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zu einem anderen Vorfall steht in den Büchern nur dies: Bankguthaben im Soll 700 €, Gewächshaus und Geräte im Haben 700 €. Gib an, welche Änderungen daraus sicher folgen. Nenne dann einen möglichen Vorfall, der dazu passt.\n\nWenn dir etwas aus der Erklärung unklar ist, frag einfach, bevor du loslegst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66a0d96f-a231-5b36-894e-2ffb16adf7db"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, machen wir Schluss für heute.\n\n„Vereinfachte Bilanz erstellen“ ist gespeichert. „Geschäftsvorfälle in der Bilanz darstellen“ ist noch offen.\n\nWenn du weitermachen willst, klick auf [skillpilot.com](https://skillpilot.com/) wieder auf **„Lernen starten“**.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Geschäftsvorfälle in der Bilanz darstellen**\n\nEin Geschäftsvorfall verändert immer bestimmte Posten der Bilanz. Frag dich jedes Mal: **Welche Posten sind betroffen, und steigen oder sinken sie?**\n\nGebucht wird in zwei Spalten, links **Soll**, rechts **Haben**:\n\n| Posten | Zunahme | Abnahme |\n|---|---|---|\n| Aktiva (Vermögen) | Soll | Haben |\n| Passiva (Kapital und Schulden) | Haben | Soll |\n\n**Kurzes Beispiel:** Selma nimmt einen Kredit über 10.000 € auf. Das Bankguthaben steigt (Soll 10.000 €), der Bankkredit auch (Haben 10.000 €). Beide Bilanzseiten wachsen um denselben Betrag.\n\n## Deine Aufgabe: Ein Monat in der Gärtnerei\n\nEmils Bilanz am 1. März (in Euro):\n\n| Aktiva | Betrag | Passiva | Betrag |\n|---|---|---|---|\n| Gewächshaus und Geräte | 60.000 | Eigenkapital | 45.000 |\n| Pflanzen und Erde | 8.000 | Bankkredit | 36.000 |\n| Bankguthaben | 17.000 | Lieferanten | 4.000 |\n| **Bilanzsumme** | **85.000** | **Bilanzsumme** | **85.000** |\n\nIm März geschieht der Reihe nach:\n\n1. Emil zahlt 6.000 € von seinem privaten Geld als Einlage auf das Geschäftskonto ein.\n2. Er bekommt Erde für 3.000 € geliefert, die er erst im April bezahlen muss.\n3. Er zahlt 5.000 € des Bankkredits vom Geschäftskonto zurück.\n4. Er überweist 2.000 € vom Geschäftskonto auf ein zweites Konto der Gärtnerei.\n\n**a)** Gib für jeden Vorfall an, welche Posten sich um wie viel verändern. Stell danach die neue Bilanz auf.\n\n**b)** Trage Vorfall 3 in Soll und Haben ein. Trage dann diesen Kauf ein: Eine Bewässerungsanlage kostet 9.000 €. Emil überweist 2.500 €. Die übrigen 6.500 € zahlt die Bank direkt an den Verkäufer, und um diesen Betrag steigt Emils Bankkredit. Zeig jeweils, dass die Summen gleich sind.\n\n**c)** Emils Aushilfe sagt: „Vorfall 4 steht einmal im Soll und einmal im Haben. Also muss sich die Bilanz verändern.“ Finde den Denkfehler.\n\n**d)** Zu einem anderen Vorfall steht in den Büchern nur: Bankguthaben im Soll 700 €, Gewächshaus und Geräte im Haben 700 €. Welche Änderungen folgen daraus sicher? Nenne einen möglichen Vorfall, der dazu passt.\n\nDu kannst mit a) anfangen. Wenn dir Soll und Haben noch neu sind, erkläre ich sie dir vorher an einem weiteren Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vorfälle** (Beträge in €)\n\n1. Bankguthaben +6.000 (17.000 → 23.000), Eigenkapital +6.000 (45.000 → 51.000)\n2. Pflanzen und Erde +3.000 (8.000 → 11.000), Lieferanten +3.000 (4.000 → 7.000)\n3. Bankguthaben −5.000 (23.000 → 18.000), Bankkredit −5.000 (36.000 → 31.000)\n4. Bankguthaben −2.000 und +2.000, bleibt also bei 18.000. Ich nehme an, dass beide Konten im selben Posten stehen.\n\n**Neue Bilanz**\n\n| Aktiva | Betrag | Passiva | Betrag |\n|---|---|---|---|\n| Gewächshaus und Geräte | 60.000 | Eigenkapital | 51.000 |\n| Pflanzen und Erde | 11.000 | Bankkredit | 31.000 |\n| Bankguthaben | 18.000 | Lieferanten | 7.000 |\n| **Bilanzsumme** | **89.000** | **Bilanzsumme** | **89.000** |\n\nProbe: 85.000 + 6.000 + 3.000 − 5.000 = 89.000\n\n**b) Vorfall 3**\n\n| Soll | Haben |\n|---|---|\n| Bankkredit 5.000 | Bankguthaben 5.000 |\n\nSummen: 5.000 = 5.000\n\n**Bewässerungsanlage**\n\n| Soll | Haben |\n|---|---|\n| Gewächshaus und Geräte 9.000 | Bankguthaben 2.500 |\n| | Bankkredit 6.500 |\n\nSummen: 9.000 = 2.500 + 6.500\n\n**c)** Soll und Haben heißen nicht \"linke und rechte Bilanzseite ändern sich\". Sie zeigen je nach Posten eine Zunahme oder Abnahme. Bei Vorfall 4 steht das Bankguthaben im Soll (Zugang auf dem zweiten Konto) und im Haben (Abgang vom ersten). Beides gehört zum selben Posten und gleicht sich aus, deshalb ändert sich an der Bilanz nichts.\n\n**d)** Sicher ist: Das Bankguthaben steigt um 700 € und der Posten Gewächshaus und Geräte sinkt um 700 €. Es ist ein Aktivtausch, die Bilanzsumme bleibt gleich. Passen würde: Emil verkauft ein gebrauchtes Gerät, das mit 700 € in den Büchern steht, für 700 € und bekommt das Geld aufs Konto.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen. Das Lernziel „Geschäftsvorfälle in der Bilanz darstellen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a)** Alle Änderungen stimmen mit Richtung und Betrag, und die neue Bilanz geht mit 89.000 € auf beiden Seiten auf. Deine Annahme zum zweiten Konto passt: Beide Konten gehören zum Posten Bankguthaben.\n- **b)** Beide Buchungen stehen auf den richtigen Seiten, und die Summen sind jeweils gleich.\n- **c)** Du hast den Denkfehler erkannt: Zugang und Abgang betreffen denselben Posten und gleichen sich aus.\n- **d)** Du hast sauber zwischen dem unterschieden, was sicher folgt (Aktivtausch um 700 €), und dem, was nur ein mögliches Beispiel ist (Verkauf zum Buchwert).\n\nJetzt sind **2 Lernkarten** aus dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Ein Sommer in der Buchhandlung“** dran, die zu diesem Thema passt.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4b466bec-4323-518a-86e3-f4f8112a272b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **2 Karten** sind jetzt fällig. Bearbeite sie in der Kartenansicht und schreib mir „fertig“, wenn du durch bist. Dann geht es weiter, voraussichtlich mit der Prüfungsaufgabe „Ein Sommer in der Buchhandlung“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Sommer in der Buchhandlung**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und bestätige auch keine Zwischenergebnisse.\n\n---\n\nDie Buchhandlung Zeilensprung und alle Zahlen sind erfunden. Sie gehört Frau Demir.\n\n**Frau Demirs Entwurf der Bilanz zum 30. Juni**\n\n| Aktiva | Euro | Passiva | Euro |\n|---|---|---|---|\n| **Anlagevermögen** | | **Eigenkapital** | 39.000 |\n| Regale, Ladentheke und Registrierkasse | 26.000 | **Verbindlichkeiten** | |\n| Lastenrad | 4.000 | Bankkredit | 28.000 |\n| **Umlaufvermögen** | | Lieferanten (Großhändler) | 12.000 |\n| E-Reader | 2.500 | Schule, offene Rechnung | 3.500 |\n| Bücher zum Verkauf | 38.000 | | |\n| Bankguthaben | 12.000 | | |\n| **Bilanzsumme** | 82.500 | **Bilanzsumme** | 82.500 |\n\nDas Eigenkapital hat Frau Demir als Rest berechnet. Die Beträge aller anderen Posten hat sie richtig ermittelt.\n\n**Vermerk zum Entwurf**\n- E-Reader: Geräte für 1.000 Euro bleiben mehrere Jahre als Vorführgeräte im Laden. Geräte für 1.500 Euro sollen verkauft werden.\n- Schule: Die Buchhandlung hat der Schule im Juni Bücher für 3.500 Euro geliefert. Die Schule hat die Rechnung noch nicht bezahlt.\n\n**Geschäftsvorfälle im Juli, der Reihe nach**\n- Vorfall 1: Der Großhändler liefert Bücher für 5.000 Euro. Frau Demir muss sie erst im September bezahlen.\n- Vorfall 2: Die Schule überweist die 3.500 Euro auf das Geschäftskonto.\n- Vorfall 3: Frau Demir überweist dem Großhändler 8.000 Euro für alte Rechnungen.\n- Vorfall 4: Weitere 4.000 Euro für alte Rechnungen des Großhändlers werden bezahlt. Davon überweist Frau Demir 1.000 Euro vom Geschäftskonto. Die anderen 3.000 Euro zahlt die Bank direkt an den Großhändler. Um diesen Betrag steigt der Bankkredit.\n\n**Buchung des Auszubildenden zu Vorfall 4**\n\n| Konto | Soll in Euro | Haben in Euro |\n|---|---|---|\n| Bankkredit | 3.000 | |\n| Lieferanten | | 4.000 |\n| Bankguthaben | | 1.000 |\n\nSeine Begründung: „Zunahmen stehen immer im Soll, Abnahmen immer im Haben. Das gilt für jedes Konto.“\n\n**Zwei Möglichkeiten für den August**\n\nFrau Demir überlegt, wie sie zu mehr Geld auf dem Geschäftskonto kommt. Sie vergleicht zwei Möglichkeiten und will nur eine davon nutzen. Verkauft wird dabei nichts.\n\n| Änderung in Euro | Möglichkeit X | Möglichkeit Y |\n|---|---|---|\n| Bankguthaben | +10.000 | +10.000 |\n| alle anderen Aktiva zusammen | 0 | 0 |\n| Eigenkapital | 0 | +10.000 |\n\n---\n\n## Aufgaben\n\n**A.** Prüfe den Entwurf mit dem Vermerk. Nenne die Fehler bei der Einordnung und begründe, wohin die Beträge gehören. Schreib danach die richtige Bilanz zum 30. Juni auf, jede Seite als Liste mit Posten und Beträgen. Trenne dabei Anlagevermögen und Umlaufvermögen, berechne das Eigenkapital neu und gib die Bilanzsumme an. Gib außerdem an, um wie viel Euro das richtige Eigenkapital vom Entwurf abweicht und in welche Richtung.\n\n**B.** Geh von deiner Bilanz aus A aus. Stell für die Vorfälle 1 bis 3 dar, welche Posten der Bilanz sich in welche Richtung und um wie viel verändern. Gib nach jedem Vorfall die Bilanzsumme an. Erkläre an Vorfall 2, warum Geld auf das Konto kommt und die Bilanzsumme trotzdem nicht wächst. Berechne außerdem das Bankguthaben nach Vorfall 3.\n\n**C.** Prüfe die Buchung des Auszubildenden zu Vorfall 4. Erkläre den Fehler in seiner Begründung und schreib die richtige Buchung auf. Gib dabei für jedes Konto an, ob der Betrag im Soll oder im Haben steht, und begründe es. Zeig, dass die beiden Summen gleich sind. Gib außerdem an, um wie viel Euro sich die Bilanzsumme durch Vorfall 4 verändert und in welche Richtung.\n\n**D.** Berechne für X und für Y, um wie viel Euro sich die Schulden der Buchhandlung verändern. Nenne dann für X und für Y je einen möglichen Geschäftsvorfall, der zu allen Angaben passt. Ein Freund sagt: „In beiden Fällen ist die Buchhandlung danach um 10.000 Euro reicher, denn ihr Vermögen ist um 10.000 Euro größer.“ Beurteile diese Behauptung für beide Möglichkeiten und begründe dein Urteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b466bec-4323-518a-86e3-f4f8112a272b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7bd5875-b547-5ba6-8b41-122420cf0bf1"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Prüfung des Entwurfs** (Beträge in €)\n\n**Fehler 1, E-Reader:** Der Entwurf führt alle 2.500 im Umlaufvermögen. Die Vorführgeräte für 1.000 bleiben aber mehrere Jahre im Laden und gehören deshalb ins Anlagevermögen. Die 1.500 sollen verkauft werden und bleiben im Umlaufvermögen.\n\n**Fehler 2, Schule:** Die offene Rechnung steht als Verbindlichkeit auf der Passivseite. Die Buchhandlung schuldet aber nichts, sondern die Schule schuldet ihr Geld. Es ist eine Forderung und gehört ins Umlaufvermögen auf der Aktivseite.\n\n**Richtige Bilanz zum 30. Juni**\n\nAktiva\n- Anlagevermögen:\n  - Regale, Ladentheke, Kasse: 26.000\n  - Lastenrad: 4.000\n  - E-Reader (Vorführgeräte): 1.000\n- Umlaufvermögen:\n  - E-Reader zum Verkauf: 1.500\n  - Bücher: 38.000\n  - Forderung Schule: 3.500\n  - Bankguthaben: 12.000\n- **Bilanzsumme: 86.000**\n\nPassiva\n- Eigenkapital: 46.000\n- Bankkredit: 28.000\n- Lieferanten: 12.000\n- **Bilanzsumme: 86.000**\n\nEigenkapital: 86.000 − 28.000 − 12.000 = 46.000. Es ist **7.000 höher** als im Entwurf: 3.500, weil die Schule nicht mehr als Schuld zählt, und 3.500, weil die Forderung als Vermögen dazukommt.\n\n**B. Vorfälle 1 bis 3**\n\n1. Bücher +5.000 (auf 43.000), Lieferanten +5.000 (auf 17.000). **Bilanzsumme 91.000**\n2. Bankguthaben +3.500 (auf 15.500), Forderung Schule −3.500 (auf 0). **Bilanzsumme 91.000**\n3. Bankguthaben −8.000 (auf 7.500), Lieferanten −8.000 (auf 9.000). **Bilanzsumme 83.000**\n\nZu Vorfall 2: Es kommt Geld aufs Konto, aber dafür verschwindet die Forderung in gleicher Höhe. Die Lieferung an die Schule zählte schon vorher als Vermögen. Es wird nur ein Aktivposten gegen einen anderen getauscht (Aktivtausch).\n\n**Bankguthaben nach Vorfall 3:** 12.000 + 3.500 − 8.000 = **7.500**\n\n**C. Vorfall 4**\n\nDie Regel des Auszubildenden gilt nur für Aktivkonten. Bei Passivkonten ist es umgekehrt: Zunahmen stehen im Haben, Abnahmen im Soll. Man sieht den Fehler auch daran, dass seine Summen nicht gleich sind (Soll 3.000, Haben 5.000).\n\n| Konto | Soll | Haben | Begründung |\n|---|---|---|---|\n| Lieferanten | 4.000 | | Passivkonto, Schuld sinkt |\n| Bankkredit | | 3.000 | Passivkonto, Schuld steigt |\n| Bankguthaben | | 1.000 | Aktivkonto, Guthaben sinkt |\n| **Summe** | **4.000** | **4.000** | |\n\nDie Bilanzsumme **sinkt um 1.000** (von 83.000 auf 82.000). Aktiva: Bankguthaben −1.000. Passiva: −4.000 + 3.000 = −1.000.\n\n**D. Möglichkeiten für den August**\n\nDie Aktiva steigen in beiden Fällen um 10.000. Die Änderung der Schulden ist die Änderung der Aktiva minus die Änderung des Eigenkapitals.\n\n- **X:** 10.000 − 0 = **Schulden +10.000**. Möglicher Vorfall: Frau Demir nimmt einen Bankkredit über 10.000 auf, der auf das Geschäftskonto ausgezahlt wird.\n- **Y:** 10.000 − 10.000 = **Schulden unverändert (0)**. Möglicher Vorfall: Frau Demir zahlt 10.000 aus ihrem privaten Geld als Einlage auf das Geschäftskonto ein.\n\n**Urteil zur Behauptung:** Das Vermögen ist zwar in beiden Fällen um 10.000 größer, \"reicher\" ist die Buchhandlung aber nur, wenn das Vermögen nach Abzug der Schulden wächst, also das Eigenkapital.\n\n- Bei **X** ist die Behauptung falsch. Den 10.000 mehr auf dem Konto stehen 10.000 mehr Schulden gegenüber, die zurückgezahlt werden müssen.\n- Bei **Y** trifft sie für die Buchhandlung zu, weil das Eigenkapital um 10.000 steigt. Das Geld ist aber nicht durch Verkäufe verdient, sondern kommt von Frau Demir selbst. Sie privat ist dadurch insgesamt nicht reicher geworden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Ein Sommer in der Buchhandlung“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Bilanz berichtigen** | 3 / 3 | Beide Fehler mit Grund korrigiert: Vorführgeräte ins Anlagevermögen, Schulrechnung als Forderung. Bilanzsumme 86.000 €, Eigenkapital 46.000 €, also 7.000 € mehr als im Entwurf. |\n| **B. Vorfälle 1 bis 3** | 3 / 3 | Jeweils beide Posten mit Richtung und Betrag, Bilanzsummen 91.000, 91.000 und 83.000 €, Aktivtausch bei Vorfall 2 erklärt, Bankguthaben 7.500 €. |\n| **C. Buchung prüfen** | 3 / 3 | Die falsche Regel für Passivkonten korrigiert, alle drei Buchungen begründet, Soll und Haben je 4.000 €, Bilanzsumme −1.000 €. |\n| **D. Möglichkeiten X und Y** | 3 / 3 | Schulden +10.000 € bzw. unverändert, je ein passender Vorfall, Behauptung am Eigenkapital beurteilt. |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich stimmt deine Lösung mit ihr überein. Bei D merkt sie an, dass der Schluss des Freundes für Y zwar stimmt, seine Begründung allein aber nicht ausreicht. Genau das hast du über das Eigenkapital gezeigt. Dein Zusatz, dass Frau Demir privat durch die Einlage nicht reicher wird, geht noch darüber hinaus.\n\nAls Nächstes käme **„Erfolgswirksame Geschäftsvorfälle beschreiben“**: wie Aufwendungen und Erträge das Eigenkapital verändern. Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c7bd5875-b547-5ba6-8b41-122420cf0bf1"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Erfolgswirksame Geschäftsvorfälle beschreiben**\n\nBisher ging es darum, welche Posten sich ändern. Jetzt geht es darum, wann ein Betrieb etwas **verdient** oder **Werte verbraucht**.\n\n- **Ertrag:** Das Eigenkapital wächst durch das Geschäft. Dafür zählt die erbrachte Leistung.\n- **Aufwand:** Das Eigenkapital sinkt, weil für das Geschäft Werte verbraucht werden. Dafür zählt der Verbrauch.\n- **Zahlung:** Geld fließt. Das kann zur selben Zeit passieren, früher oder später.\n\n**Beispiel:** Nora liefert im Dezember ein Buffet für 5.000 €, der Kunde zahlt erst im Januar. Schon im Dezember hat sie einen Anspruch auf das Geld (eine Forderung). Ihr Vermögen und damit ihr Eigenkapital wachsen um 5.000 €.\n\nDamit man sieht, *woher* sich das Eigenkapital ändert, bucht man Erträge und Aufwendungen auf eigenen **Unterkonten des Eigenkapitalkontos**.\n\n## Deine Aufgabe: Ein März in der Druckerei\n\nVera führt eine kleine Druckerei. Im März geschieht Folgendes:\n\n| Nr. | Vorfall |\n|---|---|\n| 1 | Vera kauft Papier für 1.500 € auf Vorrat und überweist das Geld sofort. |\n| 2 | Sie liefert Flyer für 3.200 € auf Rechnung. Der Kunde zahlt erst im April. |\n| 3 | Sie verbraucht Papier für 900 € aus dem Vorrat. |\n| 4 | Sie verbraucht im März Strom für 400 €. Die Rechnung bezahlt sie erst im April. |\n| 5 | Ein Kunde überweist 1.000 € für Plakate, die Vera im Februar auf Rechnung geliefert hat. |\n\n**a)** Gib für jeden Vorfall an, wie sich im März das Bankguthaben und das Eigenkapital ändern. Begründe deine Angaben zum Eigenkapital bei den Vorfällen 1 und 4.\n\n**b)** Berechne, um wie viel sich im ganzen März das Eigenkapital und das Bankguthaben ändern.\n\n**c)** Der Auszubildende sagt: „Im April überweist der Kunde die 3.200 € für die Flyer. Dann buchen wir einen Ertrag.“ Erkläre seinen Denkfehler und gib die richtige Buchung im April mit Soll und Haben an. Erkläre auch, warum der Ertrag aus den Flyern im März im Haben steht.\n\n**d)** Im Mai steigt das Bankguthaben durch einen Vorfall um 700 €. Das Eigenkapital bleibt gleich. Vera hat keinen Kredit aufgenommen, und niemand hat eine alte Rechnung bezahlt. Nenne einen möglichen Vorfall und erkläre, welcher andere Posten sich ändert.\n\nWenn etwas unklar ist, frag einfach, dann erkläre ich es dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

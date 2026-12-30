@@ -1,0 +1,853 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f077a837-7fcc-571e-b26d-5f2fe73bb2fd",
+ "label": "solving-a-legal-case",
+ "title": "Einen Rechtsfall lösen",
+ "taskId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+ "contentSha256": "sha256:f47f5ba6c07660e4d780cbbd60ce25524bdd0df916888ef57e387d62b52cbf69",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment solving-a-legal-case: 2 learner message(s) before the hand-in",
+  "pause Einen Rechtsfall lösen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 126,
+   "firstGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 125
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+     "completed": true,
+     "turn": 128,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 131,
+   "conversation": 25,
+   "stoppedAtGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 132,
+   "newLearningSession": true,
+   "resumedAtGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2e2b8008dc286bab78a7fe493e531d6ee39df29a74596642413b150affbdfcc7",
+    "rubricRevision": "sha256:c03a76a9edc24e61e26602f1be350228796ab06e4a5b92db5bce271df432cb69",
+    "fingerprint": "sha256:8391a7f2df35605334245e77a625929eb559e77b2f5f95d7d6a7d43792cbc65d",
+    "passedAt": "2026-12-28T21:47:04.328788Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 130,
+   "taskCoverage": 1,
+   "handedInTurn": 133,
+   "evaluatedInTurn": 133,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 133,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 133,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2e2b8008dc286bab78a7fe493e531d6ee39df29a74596642413b150affbdfcc7",
+    "rubricRevision": "sha256:c03a76a9edc24e61e26602f1be350228796ab06e4a5b92db5bce271df432cb69",
+    "fingerprint": "sha256:8391a7f2df35605334245e77a625929eb559e77b2f5f95d7d6a7d43792cbc65d",
+    "passedAt": "2026-12-28T21:47:04.328788Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+   "toTitle": "Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden",
+   "to": {
+    "block": "compensation-and-punishment",
+    "unitId": "62c55e6b-f91e-5269-b5f8-d1019b5cfa49"
+   },
+   "turn": 134,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 125,
+   "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 130,
+   "goalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:45:17.317Z",
+   "endedAt": "2026-12-28T21:46:26.546Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:46:27.093Z",
+   "endedAt": "2026-12-28T21:47:26.342Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dae93971-726c-56e5-8044-19dbd40febf7": "Eine Rechtsnorm auf einen Fall anwenden",
+  "817fe55e-f26a-52a6-a0cd-6f31798230ed": "Kuh, Hund und Schaf: Wer ersetzt den Schaden?",
+  "c73bc13e-6871-50c3-82d3-90283f1f54ce": "Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden",
+  "61da4203-44c1-5e60-8880-5e8a64943675": "Öffentlich-rechtliche Regelungen beurteilen",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht",
+  "537a6f0d-0cf9-5a80-82d6-618ec790e7a6": "Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.4928,
+  "learnerUsd": 0.0788,
+  "totalUsd": 0.5716
+ },
+ "startedAt": "2026-12-28T21:45:17.317Z",
+ "finishedAt": "2026-12-28T21:47:26.342Z",
+ "transcript": [
+  {
+   "index": 125,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Rechtsnorm auf einen Fall anwenden**\n\nJetzt geht es darum, einen Rechtsfall so zu lösen, wie ein Gericht vorgeht.\n\n**Das Werkzeug in Kürze:** Eine **Rechtsnorm** ist eine Regel im Gesetz. Lies sie mit der Frage „Wenn was? Dann was?“:\n- Die Bedingungen nach dem „Wenn“ heißen **Tatbestandsmerkmale**, alle zusammen der **Tatbestand**.\n- Das „Dann“ ist die **Rechtsfolge**.\n- Achte auf **„und“** (die Merkmale müssen zusammen vorliegen) und **„oder“** (eines genügt).\n- Eine **Ausnahme** prüfst du erst, wenn die Grundregel erfüllt ist.\n\nWenn dir das neu ist, erkläre ich es dir zuerst an einem Fall mit einer gefundenen Kamera. Sonst probier es direkt:\n\n### Geld zurück für die Saisonkarte?\n\nModellstadt hat für ihr Freibad eigene Regeln erlassen, eine Satzung. In dieser erfundenen Freibadsatzung steht:\n\n> „Wer eine Saisonkarte gekauft hat und das Freibad wegen Krankheit oder wegen eines Umzugs mindestens 4 Wochen lang nicht besuchen kann, bekommt von der Stadt die Hälfte des Kaufpreises zurück. Das gilt nicht, wenn in dieser Zeit eine andere Person die Karte benutzt hat und der Käufer damit einverstanden war.“\n\nHelin hat eine Saisonkarte für 70 Euro gekauft. Im Juni wird sie krank und kann 6 Wochen lang nicht ins Freibad. In dieser Zeit nimmt ihr Bruder heimlich die Karte und geht damit schwimmen. Helin weiß davon nichts. Sie hätte es ihm verboten.\n\n**a)** Nenne für beide Sätze die Tatbestandsmerkmale und die Rechtsfolge. Gib an, welche Merkmale zusammen vorliegen müssen und wo eines genügt.\n\n**b)** Prüfe, ob der erste Satz bei Helin erfüllt ist. Nenne zu jedem nötigen Merkmal eine Angabe aus dem Fall.\n\n**c)** Die Stadt schreibt: „Eine andere Person hat die Karte benutzt. Also bekommen Sie nichts.“ Finde den Denkfehler. Sag dann, wie viel Geld Helin zurückbekommt.\n\n**d)** Jetzt rückwärts: Auch Tom hat eine Saisonkarte gekauft. Im Sommer ist er umgezogen. Krank war er nie, und niemand sonst hat seine Karte benutzt. Trotzdem lehnt die Stadt seinen Antrag zu Recht ab. Erschließe, welches Merkmal fehlt, und erfinde eine Angabe, die dazu passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Rechtsnorm auf einen Fall anwenden\n\nStell dir vor: Fenja findet im Park eine Kamera im Wert von 200 €, die Herrn Kaya aus der Tasche gefallen ist, und nimmt sie mit. Sie sieht sofort auf der Hülle seine Nummer und ruft ihn an. Vorher hat niemand sie nach der Kamera gefragt. Fenja möchte Finderlohn, Herr Kaya will nichts zahlen.\n\nDazu diese Regel, vereinfacht nach §§ 965 und 971 BGB:\n\n> 1. Wer eine verlorene Sache findet **und** an sich nimmt, kann Finderlohn von der Person verlangen, die die Sache zurückverlangen darf.\n> 2. Der Anspruch entfällt, wenn der Finder seine Meldepflicht verletzt **oder** den Fund auf Nachfrage verheimlicht.\n\nDie Meldepflicht heißt hier: Fenja muss Herrn Kaya den Fund ohne unnötiges Zögern melden.\n\nEine solche Regel heißt **Rechtsnorm**. Lies sie als „Wenn …, dann …“:\n- Die Bedingungen im „Wenn“ sind die **Tatbestandsmerkmale**.\n- Das „Dann“ ist die **Rechtsfolge**.\n\n**Probier es zuerst selbst:** Welche Tatbestandsmerkmale und welche Rechtsfolge findest du im ersten Satz? Und bekommt Fenja deiner Meinung nach Finderlohn?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach, dann gehe ich den Fall Schritt für Schritt mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, die Tatbestandsmerkmale im ersten Satz sind „eine verlorene Sache finden“ und „sie an sich nehmen“, und die Rechtsfolge ist, dass man Finderlohn verlangen kann. Fenja bekommt ihn meiner Meinung nach, weil beides erfüllt ist, sie Herrn Kaya sofort angerufen und nichts verheimlicht hat (gefragt hatte sie vorher ja niemand).",
+   "coach": [
+    "**Richtig.** Du hast Merkmale und Rechtsfolge sauber getrennt und auch die Ausnahme geprüft. Wegen „oder“ hätte schon eine der beiden Pflichtverletzungen den Anspruch entfallen lassen. Hier liegt keine vor.\n\nBeim Begründen kannst du noch genauer werden, indem du **jedem** Merkmal seine Angabe aus dem Fall zuordnest: „verlorene Sache“, weil die Kamera aus der Tasche gefallen ist, und „an sich genommen“, weil Fenja sie mitnimmt.\n\nProbier das jetzt an einem neuen Fall:\n\n### Geld zurück für die Saisonkarte?\n\nModellstadt hat für ihr Freibad eigene Regeln erlassen, eine Satzung. In dieser erfundenen Freibadsatzung steht:\n\n> „Wer eine Saisonkarte gekauft hat und das Freibad wegen Krankheit oder wegen eines Umzugs mindestens 4 Wochen lang nicht besuchen kann, bekommt von der Stadt die Hälfte des Kaufpreises zurück. Das gilt nicht, wenn in dieser Zeit eine andere Person die Karte benutzt hat und der Käufer damit einverstanden war.“\n\nHelin hat eine Saisonkarte für 70 Euro gekauft. Im Juni wird sie krank und kann 6 Wochen lang nicht ins Freibad. In dieser Zeit nimmt ihr Bruder heimlich die Karte und geht damit schwimmen. Helin weiß davon nichts. Sie hätte es ihm verboten.\n\n**a)** Nenne für beide Sätze die Tatbestandsmerkmale und die Rechtsfolge. Gib an, welche Merkmale zusammen vorliegen müssen und wo eines genügt.\n\n**b)** Prüfe, ob der erste Satz bei Helin erfüllt ist. Nenne zu jedem nötigen Merkmal eine Angabe aus dem Fall.\n\n**c)** Die Stadt schreibt: „Eine andere Person hat die Karte benutzt. Also bekommen Sie nichts.“ Finde den Denkfehler. Sag dann, wie viel Geld Helin zurückbekommt.\n\n**d)** Jetzt rückwärts: Auch Tom hat eine Saisonkarte gekauft. Im Sommer ist er umgezogen. Krank war er nie, und niemand sonst hat seine Karte benutzt. Trotzdem lehnt die Stadt seinen Antrag zu Recht ab. Erschließe, welches Merkmal fehlt, und erfinde eine Angabe, die dazu passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Merkmale und Rechtsfolgen**\n\n*Satz 1:*\n- Tatbestandsmerkmale: Saisonkarte gekauft **und** das Freibad nicht besuchen können **und** wegen Krankheit **oder** Umzug **und** mindestens 4 Wochen lang\n- Bei Krankheit oder Umzug genügt eins, alles andere muss zusammen vorliegen.\n- Rechtsfolge: Die Stadt zahlt die Hälfte des Kaufpreises zurück.\n\n*Satz 2 (Ausnahme):*\n- Tatbestandsmerkmale: Eine andere Person hat in dieser Zeit die Karte benutzt **und** der Käufer war damit einverstanden. Beides muss vorliegen.\n- Rechtsfolge: Es gibt kein Geld zurück.\n\n**b) Ist Satz 1 bei Helin erfüllt?**\n- Saisonkarte gekauft: ja, für 70 €\n- Krankheit: ja, sie wird im Juni krank (ein Umzug ist dann nicht nötig)\n- Nicht besuchen können, mindestens 4 Wochen: ja, sie kann 6 Wochen nicht ins Freibad\n\nSatz 1 ist also erfüllt.\n\n**c) Denkfehler der Stadt**\nDie Stadt prüft nur eines der beiden Merkmale der Ausnahme. Wegen des „und“ müsste Helin auch einverstanden gewesen sein. Sie wusste aber nichts davon und hätte es verboten. Die Ausnahme greift also nicht.\n\nRechnung: 70 € : 2 = **35 €** bekommt Helin zurück.\n\n**d) Tom**\nGekauft hat er die Karte, ein Umzug liegt vor, und die Ausnahme greift nicht, weil niemand sonst die Karte benutzt hat. Dann muss fehlen, dass er **mindestens 4 Wochen lang das Freibad nicht besuchen kann**.\n\nPassende Angabe: Tom ist nur zwei Straßen weitergezogen und kann weiterhin ganz normal ins Freibad gehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Eine Rechtsnorm auf einen Fall anwenden“ hast du gemeistert, und es ist gespeichert.\n\n- **a)** Du hast Merkmale und Rechtsfolgen in beiden Sätzen getrennt und „und“ und „oder“ richtig gelesen.\n- **b)** Jedes nötige Merkmal hast du mit einer Angabe aus dem Fall belegt.\n- **c)** Du hast den Denkfehler erkannt: Ohne Helins Einverständnis greift die Ausnahme nicht. Die 35 € stimmen.\n- **d)** Du hast richtig rückwärts geschlossen, und dein Beispiel passt: Trotz Umzug kann Tom das Freibad weiter besuchen.\n\nEin kleiner Feinschliff: Es kommt auch auf das Wort **„wegen“** an. Krankheit oder Umzug müssen der *Grund* sein, warum jemand nicht kommen kann. Bei Helin ist das so.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Kuh, Hund und Schaf: Wer ersetzt den Schaden?“**.\n\n**Magst du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zu diesem Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "817fe55e-f26a-52a6-a0cd-6f31798230ed"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach **„weiter“**, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 76,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kuh, Hund und Schaf: Wer ersetzt den Schaden?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in **einer** Abgabe ab. Vorher prüfe oder bespreche ich nichts davon.\n\nAlle drei Fälle sind erfunden.\n\n### Gesetzestext: § 833 BGB\n\n> „Wird durch ein Tier ein Mensch getötet oder der Körper oder die Gesundheit eines Menschen verletzt oder eine Sache beschädigt, so ist derjenige, welcher das Tier hält, verpflichtet, dem Verletzten den daraus entstehenden Schaden zu ersetzen. Die Ersatzpflicht tritt nicht ein, wenn der Schaden durch ein Haustier verursacht wird, das dem Beruf, der Erwerbstätigkeit oder dem Unterhalt des Tierhalters zu dienen bestimmt ist, und entweder der Tierhalter bei der Beaufsichtigung des Tieres die im Verkehr erforderliche Sorgfalt beobachtet oder der Schaden auch bei Anwendung dieser Sorgfalt entstanden sein würde.“\n\n### Worterklärungen\n- Tierhalter ist, wer über das Tier bestimmt und seine Kosten trägt.\n- Verletzter ist hier auch, wessen Sache beschädigt wurde.\n- Kuh, Hund und Schaf zählen hier zu den Haustieren.\n- Ein Tier dient dem Beruf, der Erwerbstätigkeit oder dem Unterhalt, wenn der Halter es hält, um damit zu arbeiten oder davon zu leben.\n- Die im Verkehr erforderliche Sorgfalt beobachtet, wer so vorsichtig ist, wie man es in dieser Lage von einem gewissenhaften Halter erwarten darf. Mit dem Straßenverkehr hat das nichts zu tun.\n\n### Der Kuhfall\nFrau Winter hält Kühe und lebt vom Verkauf der Milch. Seit Wochen weiß sie, dass der Riegel am Weidetor kaputt ist. Sie bindet das Tor nur mit einer dünnen Schnur zu. Eine Kette hätte es sicher zugehalten. In der Nacht drückt eine Kuh das Tor auf. Auf dem Zeltplatz nebenan zertrampelt sie Samiras Zelt und ihren Kocher. Am Zelt entsteht ein Schaden von 180 Euro, am Kocher von 40 Euro. Samiras Lampe im Wert von 25 Euro war schon am Tag davor im Sturm zerbrochen. Samira verlangt für alle drei Sachen zusammen 245 Euro.\n\n### Der Hundefall\nHerr Albers arbeitet in einem Büro. Er hält einen Hund, weil er gern mit ihm wandert. Auf einem Spaziergang führt er ihn kurz an einer festen Leine. Plötzlich knallt neben ihnen ein Feuerwerkskörper. Der Hund reißt sich los und rennt Emils abgestelltes Fahrrad um. Die Reparatur kostet 85 Euro. Herr Albers sagt: „Erstens ist kein Mensch verletzt. Zweitens war ich so vorsichtig, wie man es erwarten darf. Nach § 833 BGB muss ich also nichts ersetzen.“ Herr Albers hat die erforderliche Sorgfalt eingehalten.\n\n### Der Schaffall\nFrau Demir ist Schäferin. Sie lebt vom Verkauf der Wolle und des Käses ihrer Schafe. Eines ihrer Schafe gelangt von der eingezäunten Weide auf den Radweg und läuft Herrn Lang ins Rad. Beim Sturz bricht er sich das Handgelenk und muss deshalb Behandlungskosten selbst tragen. Das Gericht wendet § 833 BGB richtig an und entscheidet: Frau Demir muss nichts ersetzen. Wie das Schaf von der Weide kam, ist hier nicht angegeben.\n\n### Aufgaben\n\n**A.** Zerlege beide Sätze von § 833 BGB in Tatbestandsmerkmale und Rechtsfolge. Gib bei jedem Satz an, welche Merkmale zusammen vorliegen müssen und wo eines von mehreren genügt. Sag außerdem, wer nach dem ersten Satz wem etwas ersetzen muss.\n\n**B.** Prüfe im Kuhfall, ob Frau Winter nach § 833 BGB Ersatz leisten muss. Gehe auf beide Sätze der Vorschrift ein und begründe jeden Schritt mit einer Angabe aus dem Fall. Begründe auch, welche der geforderten Schäden die Kuh verursacht hat, und gib den Ersatzbetrag an.\n\n**C.** Herr Albers nennt zwei Gründe, warum er nichts ersetzen müsse. Beurteile jeden der beiden Gründe mit dem Gesetzestext und mit Angaben aus dem Hundefall. Entscheide dann, ob er Ersatz leisten muss, und gib den Betrag an. Muss er nichts ersetzen, dann schreib 0 Euro.\n\n**D.** Erschließe aus der Entscheidung im Schaffall, was das Gericht festgestellt haben muss. Prüfe dazu zuerst den ersten Satz der Vorschrift. Erkläre dann, welche Merkmale des zweiten Satzes vorliegen müssen, welche davon du schon aus dem Fall kennst und was noch offen ist. Erfinde zum Schluss eine Tatsache, mit der auch das noch offene Merkmal erfüllt ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "817fe55e-f26a-52a6-a0cd-6f31798230ed"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c73bc13e-6871-50c3-82d3-90283f1f54ce"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Prüfungsaufgabe „Kuh, Hund und Schaf“ wurde nicht bewertet. Du kannst sie ein anderes Mal bearbeiten. Dein gemeistertes Lernziel von heute bleibt gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ eine neue Sitzung.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kuh, Hund und Schaf: Wer ersetzt den Schaden?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\nAlle drei Fälle sind erfunden.\n\n**Gesetzestext: § 833 BGB**\n\n> „Wird durch ein Tier ein Mensch getötet oder der Körper oder die Gesundheit eines Menschen verletzt oder eine Sache beschädigt, so ist derjenige, welcher das Tier hält, verpflichtet, dem Verletzten den daraus entstehenden Schaden zu ersetzen. Die Ersatzpflicht tritt nicht ein, wenn der Schaden durch ein Haustier verursacht wird, das dem Beruf, der Erwerbstätigkeit oder dem Unterhalt des Tierhalters zu dienen bestimmt ist, und entweder der Tierhalter bei der Beaufsichtigung des Tieres die im Verkehr erforderliche Sorgfalt beobachtet oder der Schaden auch bei Anwendung dieser Sorgfalt entstanden sein würde.“\n\n**Worterklärungen**\n\n- Tierhalter ist, wer über das Tier bestimmt und seine Kosten trägt.\n- Verletzter ist hier auch, wessen Sache beschädigt wurde.\n- Kuh, Hund und Schaf zählen hier zu den Haustieren.\n- Ein Tier dient dem Beruf, der Erwerbstätigkeit oder dem Unterhalt, wenn der Halter es hält, um damit zu arbeiten oder davon zu leben.\n- Die im Verkehr erforderliche Sorgfalt beobachtet, wer so vorsichtig ist, wie man es in dieser Lage von einem gewissenhaften Halter erwarten darf. Mit dem Straßenverkehr hat das nichts zu tun.\n\n**Der Kuhfall.** Frau Winter hält Kühe und lebt vom Verkauf der Milch. Seit Wochen weiß sie, dass der Riegel am Weidetor kaputt ist. Sie bindet das Tor nur mit einer dünnen Schnur zu. Eine Kette hätte es sicher zugehalten. In der Nacht drückt eine Kuh das Tor auf. Auf dem Zeltplatz nebenan zertrampelt sie Samiras Zelt und ihren Kocher. Am Zelt entsteht ein Schaden von 180 Euro, am Kocher von 40 Euro. Samiras Lampe im Wert von 25 Euro war schon am Tag davor im Sturm zerbrochen. Samira verlangt für alle drei Sachen zusammen 245 Euro.\n\n**Der Hundefall.** Herr Albers arbeitet in einem Büro. Er hält einen Hund, weil er gern mit ihm wandert. Auf einem Spaziergang führt er ihn kurz an einer festen Leine. Plötzlich knallt neben ihnen ein Feuerwerkskörper. Der Hund reißt sich los und rennt Emils abgestelltes Fahrrad um. Die Reparatur kostet 85 Euro. Herr Albers sagt: „Erstens ist kein Mensch verletzt. Zweitens war ich so vorsichtig, wie man es erwarten darf. Nach § 833 BGB muss ich also nichts ersetzen.“ Herr Albers hat die erforderliche Sorgfalt eingehalten.\n\n**Der Schaffall.** Frau Demir ist Schäferin. Sie lebt vom Verkauf der Wolle und des Käses ihrer Schafe. Eines ihrer Schafe gelangt von der eingezäunten Weide auf den Radweg und läuft Herrn Lang ins Rad. Beim Sturz bricht er sich das Handgelenk und muss deshalb Behandlungskosten selbst tragen. Das Gericht wendet § 833 BGB richtig an und entscheidet: Frau Demir muss nichts ersetzen. Wie das Schaf von der Weide kam, ist hier nicht angegeben.\n\n---\n\n**Aufgaben**\n\n**A.** Zerlege beide Sätze von § 833 BGB in Tatbestandsmerkmale und Rechtsfolge. Gib bei jedem Satz an, welche Merkmale zusammen vorliegen müssen und wo eines von mehreren genügt. Sag außerdem, wer nach dem ersten Satz wem etwas ersetzen muss.\n\n**B.** Prüfe im Kuhfall, ob Frau Winter nach § 833 BGB Ersatz leisten muss. Gehe auf beide Sätze der Vorschrift ein und begründe jeden Schritt mit einer Angabe aus dem Fall. Begründe auch, welche der geforderten Schäden die Kuh verursacht hat, und gib den Ersatzbetrag an.\n\n**C.** Herr Albers nennt zwei Gründe, warum er nichts ersetzen müsse. Beurteile jeden der beiden Gründe mit dem Gesetzestext und mit Angaben aus dem Hundefall. Entscheide dann, ob er Ersatz leisten muss, und gib den Betrag an. Muss er nichts ersetzen, dann schreib 0 Euro.\n\n**D.** Erschließe aus der Entscheidung im Schaffall, was das Gericht festgestellt haben muss. Prüfe dazu zuerst den ersten Satz der Vorschrift. Erkläre dann, welche Merkmale des zweiten Satzes vorliegen müssen, welche davon du schon aus dem Fall kennst und was noch offen ist. Erfinde zum Schluss eine Tatsache, mit der auch das noch offene Merkmal erfüllt ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c73bc13e-6871-50c3-82d3-90283f1f54ce"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zerlegung von § 833 BGB**\n\n**Satz 1**\n\nTatbestandsmerkmale:\n1. Ein Mensch wird getötet **oder** sein Körper oder seine Gesundheit wird verletzt **oder** eine Sache wird beschädigt (eines genügt).\n2. Das geschieht durch ein Tier.\n3. In Anspruch genommen wird der Halter dieses Tieres.\n\nDie Merkmale 1 bis 3 müssen zusammen vorliegen.\n\nRechtsfolge: Der Tierhalter muss dem Verletzten den daraus entstehenden Schaden ersetzen. Wer wem: Der Halter zahlt an den Verletzten, auch an den, dessen Sache beschädigt wurde.\n\n**Satz 2 (Ausnahme)**\n\nTatbestandsmerkmale:\n1. Der Schaden wird durch ein Haustier verursacht, **und**\n2. das Tier dient dem Beruf **oder** der Erwerbstätigkeit **oder** dem Unterhalt des Halters (eines genügt), **und**\n3. a) der Halter hat die erforderliche Sorgfalt beobachtet **oder** b) der Schaden wäre auch mit dieser Sorgfalt entstanden (eines genügt).\n\n1, 2 und 3 müssen zusammen vorliegen.\n\nRechtsfolge: Die Ersatzpflicht tritt nicht ein.\n\n**B. Kuhfall**\n\nSatz 1:\n- Tierhalterin: Frau Winter hält die Kühe.\n- Sachbeschädigung: Zelt und Kocher sind zertrampelt.\n- Durch ein Tier: Die Kuh hat beides zertrampelt.\n\nSatz 1 ist also erfüllt.\n\nSatz 2:\n- Haustier: ja, eine Kuh zählt dazu.\n- Erwerbstätigkeit: ja, Frau Winter lebt vom Milchverkauf.\n- Sorgfalt: nein. Sie wusste seit Wochen vom kaputten Riegel und hat das Tor nur mit einer dünnen Schnur zugebunden.\n- Wäre der Schaden auch mit Sorgfalt entstanden? Nein, eine Kette hätte das Tor sicher zugehalten.\n\nBeide Möglichkeiten beim dritten Merkmal fehlen, deshalb greift die Ausnahme nicht. Frau Winter muss zahlen.\n\nSchäden: Zelt (180 €) und Kocher (40 €) hat die Kuh verursacht. Die Lampe war schon am Tag davor im Sturm zerbrochen, also nicht „durch ein Tier“.\n\nErsatzbetrag: 180 € + 40 € = **220 €** (Probe: 245 € − 25 € = 220 €)\n\n**C. Hundefall**\n\nGrund 1 („kein Mensch verletzt“): Das stimmt als Grund nicht. Im Gesetz steht „**oder** eine Sache beschädigt“. Emils Fahrrad wurde beschädigt, das genügt.\n\nGrund 2 („ich war sorgfältig“): Er war zwar sorgfältig, aber das allein reicht nicht. Die Sorgfalt hilft nur im Satz 2, und dafür muss der Hund auch dem Beruf, der Erwerbstätigkeit oder dem Unterhalt dienen. Herr Albers arbeitet im Büro und hält den Hund zum Wandern, also aus Freizeitgründen. Der Hund ist zwar ein Haustier, aber das zweite Merkmal fehlt. Die Ausnahme greift nicht.\n\nEntscheidung: Er ist Halter, und sein Hund hat eine Sache beschädigt (Satz 1). Dass ein Feuerwerkskörper den Hund erschreckt hat, ändert daran nach dem Gesetzestext nichts. Er muss **85 €** ersetzen.\n\n**D. Schaffall**\n\nSatz 1: Frau Demir ist Halterin, Herr Lang ist am Körper verletzt (gebrochenes Handgelenk), und das Schaf hat den Sturz verursacht. Satz 1 ist also erfüllt, und sie müsste eigentlich zahlen.\n\nDa das Gericht richtig entschieden hat, dass sie nichts ersetzen muss, muss die Ausnahme aus Satz 2 vollständig vorliegen.\n\nAus dem Fall bekannt:\n- Haustier: Das Schaf zählt dazu.\n- Erwerbstätigkeit/Unterhalt: Sie lebt vom Verkauf von Wolle und Käse.\n\nOffen: Das dritte Merkmal, weil nicht angegeben ist, wie das Schaf von der Weide kam. Das Gericht muss festgestellt haben, dass Frau Demir die erforderliche Sorgfalt beobachtet hat **oder** dass der Schaden auch mit dieser Sorgfalt entstanden wäre. Welches von beiden es war, kann man aus der Entscheidung nicht erkennen.\n\nErfundene Tatsache: Frau Demir hat den stabilen Zaun und das Tor jeden Tag kontrolliert, auch am Unfalltag, und alles war in Ordnung. Kurz danach hat ein unbekannter Wanderer das Tor geöffnet und offen gelassen, wodurch das Schaf auf den Radweg kam. Dann hätte sie die Sorgfalt beobachtet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du „Kuh, Hund und Schaf: Wer ersetzt den Schaden?“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Zerlegung** | 3/3 | Du hast Merkmale und Rechtsfolge in beiden Sätzen getrennt und „und“ und „oder“ richtig zugeordnet. Auch „der Halter ersetzt dem Verletzten“ stimmt. |\n| **B. Kuhfall** | 3/3 | Du hast beide Sätze geprüft, die Sorgfalt mit dem Riegel und der Schnur verneint, mit der Kette argumentiert, die Lampe ausgeschlossen und 220 € berechnet. |\n| **C. Hundefall** | 3/3 | Du hast beide Gründe widerlegt. Entscheidend ist, dass Sorgfalt allein nicht reicht, wenn der Hund nur ein Freizeithund ist. Der Betrag von 85 € stimmt. |\n| **D. Schaffall** | 3/3 | Du hast richtig vom Urteil auf die Ausnahme geschlossen, das offene Merkmal benannt und eine passende Tatsache erfunden. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- Deine Lösung stimmt in allen Ergebnissen mit ihr überein.\n- **Kleine Ergänzung zu D (ohne Abzug):** Satz 1 verlangt, den „daraus entstehenden Schaden“ zu ersetzen. Bei Herrn Lang sind das die Behandlungskosten, die aus dem Handgelenkbruch folgen. Das kannst du beim nächsten Mal ausdrücklich dazuschreiben.\n- **Die zweite Möglichkeit in D:** Du hast eine Tatsache für die Sorgfalt gewählt. Auch der andere Weg wäre möglich: Frau Demir hat die Zaunkontrolle vergessen, aber ein umstürzender Baum reißt den intakten Zaun kurz vor dem Unfall nieder. Eine Kontrolle hätte also nichts verhindert.\n\nAls Nächstes schlage ich **„Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden“** vor. Dabei prüfst du an demselben Vorfall, ob eine der beiden Vorschriften greift, beide oder keine.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+      "expectedStateVersion": 78,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "817fe55e-f26a-52a6-a0cd-6f31798230ed",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c73bc13e-6871-50c3-82d3-90283f1f54ce"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden\n\nBei Kuh, Hund und Schaf ging es darum, wer einen Schaden bezahlen muss. Jetzt kommt eine zweite Frage dazu: **Kann man dafür auch bestraft werden?**\n\n**Der Fall:** Tessa (21) fährt mit dem Rad zum Bahnhof. Sie schaut auf ihr Handy und rammt das abgestellte Fahrrad von Herrn Brandt. Dessen Vorderrad ist verbogen. Hätte sie auf den Weg geschaut, hätte sie das Rad sehen und ausweichen können.\n\n**Die Vorschriften (vereinfacht)**\n\n- **§ 823 BGB:** „Wer vorsätzlich oder fahrlässig das Eigentum oder die Gesundheit eines anderen widerrechtlich verletzt, muss ihm den Schaden ersetzen, der daraus entsteht.“\n- **§ 303 StGB:** „Wer rechtswidrig eine fremde Sache beschädigt, wird mit Freiheitsstrafe oder Geldstrafe bestraft.“\n- **§ 15 StGB:** „Strafbar ist nur vorsätzliches Handeln, wenn nicht das Gesetz fahrlässiges Handeln ausdrücklich mit Strafe bedroht.“\n\n**Zwei Begriffe**\n\n- **Vorsätzlich** handelt, wer den Schaden will oder bewusst in Kauf nimmt.\n- **Fahrlässig** handelt, wer eine erkennbare Gefahr mit der nötigen Sorgfalt hätte vermeiden können.\n\n„Widerrechtlich“ und „rechtswidrig“ bedeuten hier dasselbe: Es gibt keinen Grund, der die Beschädigung rechtfertigt.\n\n**Probier es zuerst selbst:** Muss Tessa zahlen, und droht ihr auch eine Strafe? Prüfe jede der beiden Regelungen für sich und begründe mit Angaben aus dem Fall. § 303 und § 15 gehören dabei zusammen.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  }
+ ]
+}

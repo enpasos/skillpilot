@@ -18,6 +18,7 @@ import {
   type SourceCoverageGoalLike,
 } from './sourceCoverageEvidence'
 import { collectAuthoritativeTargetAtomicGoalIds } from './compositionViewSourceCoverage'
+import { withSharedBlocks, type SchoolCourse } from './lib/schoolBuildingBlocks'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 
 const LANDSCAPE = 'landscape'
@@ -221,6 +222,77 @@ const bindBasis = (goal: LearningGoal, refs: string[]) => {
   goal.extendedData = { ...goal.extendedData,
     assessmentApplicabilityBasis: { kind: 'allOfGoalApplicability', goalRefs: refs } }
 }
+
+test('a Land takes whole building blocks where the course says so, without any new official evidence', () => {
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+  const read = <T>(path: string) => JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8')) as T
+  type WholeBlockCourse = SchoolCourse & { landsTakeWholeBlocks?: boolean }
+  const course = (subject: string) => read<WholeBlockCourse>(`scripts/config/canonical-course-${subject}.json`)
+  const inputs = ['WIRTSCHAFT', 'POLITIKWIRTSCHAFT'].map((name) => {
+    const file = resolve(repoRoot, `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${name}.de.json`)
+    return { file, landscape: read<SkillLandscape>(file) }
+  })
+  const { reports } = buildApplicabilityCompilation(inputs)
+  const [economics, politics] = inputs.map(({ landscape }) => reports.find(({ landscapeId }) => landscapeId === landscape.landscapeId)!)
+  for (const [report, subject] of [[economics, 'wirtschaft'], [politics, 'politik-und-wirtschaft']] as const) {
+    assert.equal(course(subject).landsTakeWholeBlocks, true)
+    const { landscapeId } = report
+    const goals = [...report.goals, ...report.sharedGoals]
+    const goalById = new Map(goals.map(goal => [goal.goalId, goal]))
+    let prepared = 0
+    for (const block of withSharedBlocks(course(subject), course).blocks) {
+      const rows = block.goalIds.map(id => goalById.get(id)!)
+      for (const goal of rows) for (const evidence of goal.evidence.filter(entry => entry.kind === 'course-block')) {
+        const named = rows.find(row => evidence.source === `block ${block.id} with ${row.goalId}`)
+        assert(named?.evidence.some(entry => entry.kind === 'mapping' && entry.value === evidence.value),
+          `${goal.goalId} is prepared in ${evidence.value} without a goal of its block that the curriculum names`)
+        for (const row of rows) assert(row.compiledApplicability.jurisdiction?.includes(evidence.value),
+          `${evidence.value} does not get ${row.goalId} of block ${block.id}`)
+        if (goal.evidence.some(entry => entry.value === evidence.value && entry.kind !== 'course-block')) continue
+        prepared += 1
+        assert.equal(createReviewedRequiresClosureCoverageChecker({
+          landscapeId, jurisdiction: evidence.value, goals, canonicalGoalById: new Map(), surrogateEntriesByKey: new Map(),
+          isEligibleCanonicalGoal: () => true,
+        }).hasCoverageBackedJurisdictionEvidence(goal), false, 'A prepared goal must not count as demanded by the curriculum')
+      }
+    }
+    assert(prepared > 0, `The course of ${subject} must exercise goals that a Land only prepares`)
+  }
+
+  // A block that a second course borrows: its own catalog keeps its own Länder, the second course reports its own.
+  assert.deepEqual(economics.sharedGoals, [], 'Economics borrows no block')
+  const borrowed = course('politik-und-wirtschaft').blocks.filter(({ from }) => from).map(({ id }) => id)
+  const lent = course('wirtschaft').blocks.filter(({ id }) => borrowed.includes(id))
+  assert.deepEqual(politics.sharedGoals.map(({ goalId }) => goalId).sort(), lent.flatMap(({ goalIds, taskId }) => [...goalIds, taskId!]).sort())
+  const laender = new Map([...politics.goals, ...politics.sharedGoals].map(({ goalId, compiledApplicability }) =>
+    [goalId, compiledApplicability.jurisdiction ?? []]))
+  for (const { taskId, goalIds, id } of lent) {
+    assert.deepEqual(laender.get(taskId!), laender.get(goalIds[0])!.filter(land => goalIds.every(goalId => laender.get(goalId)!.includes(land))),
+      `The closing task of the shared block ${id} is valid where all its goals are`)
+  }
+  const shared = new Set(politics.sharedGoals.map(({ goalId }) => goalId))
+  for (const goal of inputs.flatMap(({ landscape }) => landscape.goals)) {
+    if (goal.contains.length > 0 || goal.examData || goal.tags?.includes('memorization') || !laender.has(goal.id)) continue
+    for (const required of goal.requires.filter(id => shared.has(id))) for (const land of laender.get(goal.id)!) {
+      assert(laender.get(required)!.includes(land), `${land} has ${goal.title} without the shared goal ${required} it builds on`)
+    }
+  }
+  // A task that also needs shared goals follows the Länder these goals have in this course.
+  const mixedTasks = inputs[1].landscape.goals.filter(goal => goal.examData && laender.get(goal.id)?.length
+    && goal.requires.some(id => shared.has(id)))
+  assert(mixedTasks.length > 0, 'An exam task of Politics and Economics needs a shared goal')
+  for (const { id, title, requires } of mixedTasks) {
+    assert.deepEqual(laender.get(id), laender.get(requires[0])!.filter(land => requires.every(goal => laender.get(goal)!.includes(land))),
+      `${title} is valid where the Land has every goal it needs`)
+  }
+  const economicsRows = new Set(economics.goals.flatMap(({ evidence }) => evidence.map(({ source }) => source)))
+  for (const { goalId, evidence } of politics.sharedGoals) for (const { kind, source } of evidence) {
+    assert(kind !== 'mapping' || !economicsRows.has(source),
+      `A row of Politics and Economics (${source}) must not say where Economics teaches ${goalId}`)
+  }
+  assert.deepEqual(buildApplicabilityCompilation(inputs.slice(0, 1)).reports[0].goals, economics.goals,
+    'The second course changes nothing in the Länder of the first')
+})
 
 test('live assessment basis preserves the literal cluster predicate while learning demand is normalized', () => {
   const original = basisFixture(), normalized = structuredClone(original)

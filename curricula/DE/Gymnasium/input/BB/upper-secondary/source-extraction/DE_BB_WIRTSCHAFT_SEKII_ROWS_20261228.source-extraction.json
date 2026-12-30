@@ -1,0 +1,2925 @@
+{
+  "schemaVersion": 1,
+  "extractionId": "DE-BB-WIRTSCHAFT-SEKII-ROWS-20261228",
+  "title": "DE-BB - Wirtschaftswissenschaft gymnasiale Oberstufe (Brandenburg, alle verbindlichen Zeilen des Rahmenlehrplans)",
+  "sourceLandscapeId": "70c6b73a-99b1-53c8-a280-8bb4529b8942",
+  "targetLandscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+  "jurisdiction": "DE-BB",
+  "subject": "Wirtschaftswissenschaften",
+  "stage": "SekII",
+  "sourceDocument": {
+    "key": "BB-WIRTSCHAFT-SEKII-2022",
+    "title": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022",
+    "path": "curricula/DE/Gymnasium/input/BB/upper-secondary/Teil_C_RLP_GOST_2018_Wirtschaftswissenschaft.pdf",
+    "official": true,
+    "url": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2018_Wirtschaftswissenschaft.pdf"
+  },
+  "sourceDocuments": [
+    {
+      "key": "BB-WIRTSCHAFT-SEKII-2022",
+      "title": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022",
+      "path": "curricula/DE/Gymnasium/input/BB/upper-secondary/Teil_C_RLP_GOST_2018_Wirtschaftswissenschaft.pdf",
+      "official": true,
+      "url": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2018_Wirtschaftswissenschaft.pdf"
+    }
+  ],
+  "method": {
+    "passageExtraction": "The official PDF was read page by page (pages 6 to 9 and 17 to 26); one passage per course half-year and course type.",
+    "sourceGoalExtraction": "One source goal per content line and per competency line of the official lists, in the official wording. A line that the curriculum prints for two course types is one source goal with both pages. Elective areas are kept, because every school chooses among them."
+  },
+  "expectedTopicCodes": [
+    "E1",
+    "E2-GK",
+    "E2-LK",
+    "E2-LKB",
+    "Q1-GK",
+    "Q2-GK",
+    "Q3-GK",
+    "Q4-GK",
+    "Q1-LK",
+    "Q2-LK",
+    "Q3-LK",
+    "Q4-LK"
+  ],
+  "qualityReview": {
+    "sourceGoalCountPeerBaseline": {
+      "accepted": true,
+      "details": "157 rows: every content line and every competency line of the official lists. The count follows the granularity of the official text."
+    }
+  },
+  "pipelineStatus": {
+    "version": 1,
+    "currentStep": "",
+    "steps": [
+      {
+        "id": "MAPPING-1",
+        "label": "Original-Lehrplanpassagen extrahiert",
+        "status": "complete",
+        "dependsOn": [],
+        "checks": [
+          {
+            "id": "official-source-extraction",
+            "label": "Der Auszug beruht auf dem amtlichen Text",
+            "passed": true,
+            "details": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022"
+          },
+          {
+            "id": "expected-topic-coverage",
+            "label": "Alle Themenfelder sind vorhanden",
+            "passed": true,
+            "details": "12/12 Themenfelder"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-2",
+        "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1"
+        ],
+        "checks": [
+          {
+            "id": "source-goals-created",
+            "label": "Je verbindliche Zeile ein Source-Ziel",
+            "passed": true,
+            "details": "157 Source-Ziele"
+          },
+          {
+            "id": "source-goal-ids-unique",
+            "label": "Source-Ziel-IDs sind eindeutig",
+            "passed": true,
+            "details": "Doppelte IDs: -"
+          },
+          {
+            "id": "source-goals-reference-passages",
+            "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+            "passed": true,
+            "details": "Ohne Passage: -"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-3",
+        "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1",
+          "MAPPING-2"
+        ],
+        "checks": [
+          {
+            "id": "m3-review-file-present",
+            "label": "M3-Review-Datei ist vorhanden",
+            "passed": true,
+            "details": "curricula/DE/Gymnasium/mapping/DE-BB/upper-secondary/brandenburg_economics_upper_secondary_rows.row-reading-20261228.review.json"
+          },
+          {
+            "id": "m3-all-source-goals-reviewed",
+            "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+            "passed": true,
+            "details": "157/157; davon 77 mit offener Anforderung"
+          }
+        ]
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "E1 Grundlagen der Wirtschaftswissenschaft",
+      "text": "Einführung in das Fach\nwirtschaftliche Grundbegriffe\nProduktionsfaktoren\nStellung der Unternehmen in der Volkswirtschaft\nordnen die Wirtschaftswissenschaft in das System der Wissenschaften begründet ein und unterscheiden Volks- und Betriebswirtschaftslehre\nproblematisieren wirtschaftliches Handeln in den Kategorien der ökonomischen Verhaltenstheorie\nbeschreiben die Produktionsfaktoren und arbeiten Interdependenzen heraus\nerklären die konstitutiven Merkmale eines Unternehmens in einem marktwirtschaftlichen System und klassifizieren die Unternehmen nach verschiedenen Aspekten"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs)",
+      "text": "Systematik des Rechts\nGrundlagen des Vertragsrechts\nInventur und Inventar, Bilanz\nBuchen auf Bestands- und Erfolgskonten\nunterscheiden die wirtschaftlich relevanten Rechtsgebiete und setzen sich mit ausgewählten Rechtsnormen auseinander\nanalysieren ihre rechtliche Position als Minderjährige\nbeschreiben die Wesensmerkmale von Verträgen und beurteilen die rechtlichen Folgen von Vertragsverletzungen\ndiskutieren wirtschafts- und lebensweltbezogene rechtliche Sachverhalte\nerklären das System der Buchführung und ordnen dieses in das betriebliche Rechnungswesen ein\nermitteln den Erfolg einer Unternehmung auf Grundlage des Eigenkapitalvergleichs\nbuchen grundlegende Geschäftsfälle im System der doppelten Buchführung und beurteilen das über die Gewinn- und Verlustrechnung ausgewiesene Betriebsergebnis"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs)",
+      "text": "historische Einführung\nSäulen der sozialen Marktwirtschaft\nProbleme, Grenzen, Herausforderungen\nfassen ausgehend von der wirtschaftlichen Analyse der deutschen Nachkriegssituation die historische Entwicklung der sozialen Marktwirtschaft zusammen und beschreiben deren Säulen\nerläutern die Probleme und Herausforderungen der sozialen Marktwirtschaft und diskutieren sowohl ihre Verantwortung als auch ihre Möglichkeiten der Mitwirkung"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt)",
+      "text": "Entwicklung und Funktionen des Geldes\nmoderner Zahlungsverkehr\nVermögensbildung\nVerbraucherdarlehen\nWirtschaftskreislauf\nPreisbildung im Modell des vollkommenen Marktes\nIdealtypen der Wirtschaftsordnung\nerläutern die Entwicklung und Funktionen des Geldes\nstellen aktuelle Formen des Zahlungsverkehrs dar und beurteilen diese aus der Sicht des Verbrauchers\nvergleichen aktuelle Vermögensbildungsformen\narbeiten heraus, welche persönlichen Konsequenzen eine Überschuldung nach sich ziehen kann\nbeschreiben das Verfahren der Modellbildung und arbeiten die Funktionen von Modellen in der Wirtschaftswissenschaft heraus\nveranschaulichen Wirtschaftskreisläufe in alternativen Darstellungsformen und erklären immanente Beziehungen\nuntersuchen den Preismechanismus auf dem vollkommenen Markt auf grundlegendem Niveau\nerklären die Notwendigkeit einer Wirtschaftsordnung und deren Verankerung in der jeweiligen Gesellschaftsordnung, vergleichen die beiden idealtypischen Grundmodelle und diskutieren die jeweiligen Prämissen im Modell"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "Q1-GK Betrieblicher Leistungsprozess",
+      "text": "betriebliches Zielsystem\nbetriebliche Funktionsbereiche\nstellen die Ziele der Unternehmung als Ergebnis eines Entscheidungsprozesses unterschiedlicher Interessengruppen dar\narbeiten Beziehungen zwischen den Zielen heraus und diskutieren betriebliche Kennzahlen als Maßstab der Zielerreichung\nerläutern in Abhängigkeit von Aufbau und Struktur verschiedener Unternehmen die betrieblichen Grundfunktionen und beurteilen deren Interdependenzen"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q2-gk",
+      "topicCode": "Q2-GK",
+      "title": "Q2-GK Betriebliche Entscheidungsprozesse",
+      "text": "Investition\nFinanzierung\nbeschreiben Motive unternehmerischer Investitionstätigkeit und vergleichen die Wirtschaftlichkeit möglicher Investitionsalternativen\nermitteln den Finanzierungsbedarf und beurteilen unter Einbeziehung von Finanzierungsregeln beispielhaft Möglichkeiten seiner Deckung"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "Q3-GK Märkte",
+      "text": "Preisbildungsprozesse\nglobalisierte Märkte\ncharakterisieren Märkte, erklären den Preismechanismus im Modell der vollständigen Konkurrenz und begründen die Notwendigkeit funktionierender Preisbildungsprozesse\nbeschreiben an Beispielen die Eigenschaften globalisierter Märkte und diskutieren die Vor- und Nachteile globaler Märkte aus Sicht der Wirtschaftssubjekte\nprüfen die Ziele und Möglichkeiten nationalstaatlicher Eingriffe in den Preismechanismus an aktuellen Beispielen der Weltwirtschaftspolitik"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "Q4-GK Nachhaltiges Wirtschaften",
+      "text": "Wachstum und Strukturwandel\nUmweltökonomie\nanalysieren die Zusammenhänge zwischen Produktion, Konsum, Umweltbelastung und politischen Rahmenbedingungen in der modernen Industriegesellschaft\nerörtern Grenzen des wirtschaftlichen Wachstums und untersuchen Handlungskonzepte zur Einbindung alternativer Wohlfahrtsindikatoren in die Ökonomie\ndiskutieren das Konzept der Nachhaltigkeit sowie ausgewählte aktuelle internationale Vereinbarungen bezüglich ihres Beitrags zur Zukunftsbeständigkeit"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Q1-LK Betriebswirtschaftslehre",
+      "text": "Grundlagen des Marketings\nMarketinginstrumente/Marketing-Mix\nrechtliche Grenzen\nFinanzierung als betriebswirtschaftliche Funktion\nInvestitionsrechnung\nFinanzierungsarten\nFinanzierungskennziffern\nFolgen falscher Investitions- bzw. Finanzierungsentscheidungen\nGrundsätze der Beschaffung\nLagerhaltung und Lagerüberwachung\nOptimierungsansätze der Beschaffungs- und Lagerlogistik\nZiele der Produktion\nProduktionsverfahren\nPersonalplanung\nFührungsprinzipien\nMitarbeiterbeurteilung\nMitbestimmung\nleiten aus der marktwirtschaftlichen Entwicklung die Notwendigkeit des Marketings ab und stellen die Phasen des Marketing-Management-Prozesses dar\nerläutern ausgewählte Marketinginstrumente und leiten deren Einsatz und Zusammenwirken aus den Marketingzielen ab\nanalysieren fallbezogen Marktverhältnisse, Unternehmenssituationen und Rahmenbedingungen, arbeiten adäquate Verfahren der Informationsbeschaffung heraus und wenden diese an\ndiskutieren in diesem Zusammenhang die Problematik des Datenschutzes und der Datensicherheit\nstellen Entscheidungstatbestände zur Gestaltung und Steuerung des betriebswirtschaftlichen Geldstromes dar und erläutern Determinanten des Finanzierungsbedarfs\nbeurteilen Interessenkonflikte zwischen betriebswirtschaftlicher sowie volkswirtschaftlicher Zielsetzung von Investitionen\nbeurteilen Möglichkeiten der Investitionslenkung unter Anwendung der Investitionsrechnung\nanalysieren die Finanzierungsarten rechtsformbezogen, berechnen und beurteilen Finanzierungskennziffern\nbeschreiben Verfahrensweisen bei einer Zahlungsunfähigkeit und erläutern deren Auswirkungen\nbeschreiben die Aufgaben und den Gesamtprozess der Materiallogistik\nanalysieren die Struktur der Beschaffungs- bzw. Lagerkosten\nberechnen markante Lagerkennziffern und untersuchen fallorientiert deren Einfluss auf verschiedene Ziele der Unternehmung\nstellen einfache Verfahren der Optimierung mathematisch sowie grafisch dar und diskutieren deren Vor- und Nachteile\ndefinieren und systematisieren Ziele der Produktion, arbeiten Zielbeziehungen heraus und wenden das betriebliche Kennzahlensystem als Maßstab der Zielerreichung an\nunterscheiden die Produktionsverfahren und problematisieren deren Umsetzung\nerläutern die betriebswirtschaftlichen Produktionsfaktoren und leiten deren optimale Kombination als Ergebnis eines betrieblichen Entscheidungsprozesses ab\nbeschreiben die Aufgaben und Verfahren der Personalplanung und analysieren diese sowohl aus Sicht der Arbeitgeber als auch aus der der Arbeitnehmerinnen und der Arbeitnehmer\ndiskutieren Führungsprinzipien und beurteilen Strategien der Personalentwicklung\nüberprüfen die Umsetzung des demokratischen Prinzips in den Betrieben am Beispiel der Mitbestimmung\nerläutern grundlegende Festlegungen des BetrVG sowie des MitbestG"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Q2-LK Mikroökonomie",
+      "text": "Ertragsgesetz\nLEONTIEF-Produktionsfunktion\nNutzentheorie\nindividuelle Nachfrage\nGesamtnachfrage\nMarktarten, Marktformen\nPreisbildung\nPreisfunktionen\nMotive der Marktsteuerung\nmarktkonforme und marktkonträre Staatseingriffe\nUnternehmenszusammenschlüsse\nMissbrauchsaufsicht\ndefinieren den Begriff der Produktionsfunktion, formulieren das Ertragsgesetz und beschreiben dieses unter Berücksichtigung der zugrunde liegenden Prämissen\nberechnen Gesamtertrag, Durchschnittsertrag und Grenzertrag und führen grafische Auswertungen durch\nberechnen resultierende Gesamt-, Durchschnitts- und Grenzkosten, stellen deren Verläufe grafisch dar und analysieren diese\nbegründen die abzuleitende Angebotskurve\nerläutern die Produktionsfunktion vom Typ B\nanalysieren die Problematik der Nutzenmessung und kennzeichnen den Grenznutzen als Bestimmungsfaktor der Nutzenerwägungen eines Haushaltes\nleiten die individuelle Nachfragekurve ab und untersuchen mögliche Verschiebungen\ndefinieren und ermitteln die Gesamtnachfrage mengen- und wertmäßig\nbewerten die Erkenntnisse unter Berücksichtigung weiterer Bestimmungsgründe für die Gesamtnachfrage\nberechnen Elastizitäten und beurteilen die Ergebnisse\nbeschreiben den Markt nach verschiedenen Kriterien, charakterisieren die Marktformen und leiten im Ergebnis das Anbieterverhalten ab\nübertragen ihre Erkenntnisse zum vollkommenen und unvollkommenen Polypol in ein Preis-Mengen-Diagramm\nvergleichen die Marktversorgung zwischen Polypol und Monopol und bewerten ihre Ergebnisse\ndiskutieren Gewinnsteigerungen infolge von Preisdifferenzierungen\nerläutern die Preisfunktionen als Voraussetzung einer funktionsfähigen Marktwirtschaft\nstellen Motive der Marktsteuerung dar und unterscheiden Mengen- und Preissteuerung im Kontext wirtschaftspolitischer Entscheidungen\nanalysieren Staatseingriffe, veranschaulichen diese im Preis-Mengen-Diagramm und bewerten sie\nunterscheiden fallbezogen Konzentrationsprozesse hinsichtlich rechtlich-wirtschaftlicher Formen und arbeiten Chancen und Risiken heraus\ndiskutieren Handlungsspielräume der Kartellbehörden vor dem Hintergrund negativer Effekte zu großer Marktmacht"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Q3-LK Makroökonomie (Wirtschaftspolitik)",
+      "text": "Begriff und Arten der Wirtschaftspolitik\nTräger und Ziele der Wirtschaftspolitik\nBestimmungsfaktoren des Wachstums\nBerechnung des Wachstums\nkonjunkturelle Schwankungen\nStaatshaushalt\nStaatsverschuldung\nEuropäisches System der Zentralbanken (ESZB)\ngeldpolitisches Instrumentarium\nordnen die Wirtschaftspolitik in die Gesellschaftspolitik ein und erläutern diese als Gesamtheit zielgerichteter Maßnahmen verschiedener Entscheidungs- und Einflussträger\nerklären wirtschaftspolitische Ziele und problematisieren diese vor dem Hintergrund fortschreitender Globalisierung und des Wirkens verschiedener Zielbeziehungen\nbeurteilen durch Analyse realwirtschaftlicher Daten Maßnahmen zur Zielrealisierung\nanalysieren die Bestimmungsfaktoren des Wachstums und erörtern dessen Grenzen\nermitteln das Wachstum mithilfe der Methoden der volkswirtschaftlichen Gesamtrechnung\nbeschreiben den Konjunkturzyklus und arbeiten Kausalitäten für Schwankungen heraus\nbeschreiben die Aufstellung eines Staatshaushaltes und ordnen wesentliche Einnahme- und Ausgabeposten zu\nerörtern Ursachen und Folgen sowie ökonomische Grenzen der Staatsverschuldung\nanalysieren Statistiken, vergleichen die Staatsverschuldung auch international und diskutieren das fiskalpolitische Instrumentarium\nerläutern Aufbau und Stellung des ESZB und beschreiben die geldpolitische Zielsetzung und Strategie der Europäischen Zentralbank (EZB)\nunterscheiden die Formen der Geldschöpfung\nerklären anhand aktueller wirtschaftspolitischer Entwicklungen den Einsatz des geldpolitischen Instrumentariums und diskutieren Grenzen der Geldpolitik"
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "Q4-LK Makroökonomie (Globalisierung)",
+      "text": "Außenhandelstheorien und -politik\nglobale Märkte\nRessourcenökonomie\ndemografische Entwicklung\nbeschreiben ausgewählte Vorgänge internationaler Wirtschaftsbeziehungen und erläutern Vorgänge des Außenhandels anhand eines geeigneten theoretischen Ansatzes\narbeiten die Antriebskräfte zur Bildung globaler Märkte heraus und diskutieren deren gesellschaftliche Auswirkungen\nbewerten Ziele und Strategien der Außenhandelspolitik\nbeschreiben und beurteilen exemplarisch involvierte internationale Organisationen und Abkommen in ihrer Funktion sowie ihrer Struktur\nerläutern die Versorgungs- und Wettbewerbssituation ausgewählter Ressourcen und leiten strategische Ziele wirtschaftspolitischen Handelns ab\nuntersuchen die Tendenzen der demografischen Entwicklung, stellen das System der sozialen Sicherung dar und diskutieren die Interdependenzen"
+    }
+  ],
+  "sourceGoals": [
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-001",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "Einführung in das Fach",
+      "description": "Einführung in das Fach",
+      "sourceText": "Einführung in das Fach",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-002",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "wirtschaftliche Grundbegriffe",
+      "description": "wirtschaftliche Grundbegriffe",
+      "sourceText": "wirtschaftliche Grundbegriffe",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-003",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "Produktionsfaktoren",
+      "description": "Produktionsfaktoren",
+      "sourceText": "Produktionsfaktoren",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-004",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "Stellung der Unternehmen in der Volkswirtschaft",
+      "description": "Stellung der Unternehmen in der Volkswirtschaft",
+      "sourceText": "Stellung der Unternehmen in der Volkswirtschaft",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-005",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "ordnen die Wirtschaftswissenschaft in das System der Wissenschaften begründet ein und unterscheiden Volks- und Betriebswirtschaftslehre",
+      "description": "ordnen die Wirtschaftswissenschaft in das System der Wissenschaften begründet ein und unterscheiden Volks- und Betriebswirtschaftslehre",
+      "sourceText": "ordnen die Wirtschaftswissenschaft in das System der Wissenschaften begründet ein und unterscheiden Volks- und Betriebswirtschaftslehre",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-006",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "problematisieren wirtschaftliches Handeln in den Kategorien der ökonomischen Verhaltenstheorie",
+      "description": "problematisieren wirtschaftliches Handeln in den Kategorien der ökonomischen Verhaltenstheorie",
+      "sourceText": "problematisieren wirtschaftliches Handeln in den Kategorien der ökonomischen Verhaltenstheorie",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-007",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "beschreiben die Produktionsfaktoren und arbeiten Interdependenzen heraus",
+      "description": "beschreiben die Produktionsfaktoren und arbeiten Interdependenzen heraus",
+      "sourceText": "beschreiben die Produktionsfaktoren und arbeiten Interdependenzen heraus",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e1-008",
+      "passageId": "bb-rlp-wirtschaft-sekii:e1",
+      "topicCode": "E1",
+      "title": "erklären die konstitutiven Merkmale eines Unternehmens in einem marktwirtschaftlichen System und klassifizieren die Unternehmen nach verschiedenen Aspekten",
+      "description": "erklären die konstitutiven Merkmale eines Unternehmens in einem marktwirtschaftlichen System und klassifizieren die Unternehmen nach verschiedenen Aspekten",
+      "sourceText": "erklären die konstitutiven Merkmale eines Unternehmens in einem marktwirtschaftlichen System und klassifizieren die Unternehmen nach verschiedenen Aspekten",
+      "sourceSpan": "S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 6, E1 Grundlagen der Wirtschaftswissenschaft",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-009",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "Systematik des Rechts",
+      "description": "Systematik des Rechts",
+      "sourceText": "Systematik des Rechts",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-010",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "Grundlagen des Vertragsrechts",
+      "description": "Grundlagen des Vertragsrechts",
+      "sourceText": "Grundlagen des Vertragsrechts",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-011",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "Inventur und Inventar, Bilanz",
+      "description": "Inventur und Inventar, Bilanz",
+      "sourceText": "Inventur und Inventar, Bilanz",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-012",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "Buchen auf Bestands- und Erfolgskonten",
+      "description": "Buchen auf Bestands- und Erfolgskonten",
+      "sourceText": "Buchen auf Bestands- und Erfolgskonten",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "courseLevel": "GK_LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-013",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "unterscheiden die wirtschaftlich relevanten Rechtsgebiete und setzen sich mit ausgewählten Rechtsnormen auseinander",
+      "description": "unterscheiden die wirtschaftlich relevanten Rechtsgebiete und setzen sich mit ausgewählten Rechtsnormen auseinander",
+      "sourceText": "unterscheiden die wirtschaftlich relevanten Rechtsgebiete und setzen sich mit ausgewählten Rechtsnormen auseinander",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-014",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "analysieren ihre rechtliche Position als Minderjährige",
+      "description": "analysieren ihre rechtliche Position als Minderjährige",
+      "sourceText": "analysieren ihre rechtliche Position als Minderjährige",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-015",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "beschreiben die Wesensmerkmale von Verträgen und beurteilen die rechtlichen Folgen von Vertragsverletzungen",
+      "description": "beschreiben die Wesensmerkmale von Verträgen und beurteilen die rechtlichen Folgen von Vertragsverletzungen",
+      "sourceText": "beschreiben die Wesensmerkmale von Verträgen und beurteilen die rechtlichen Folgen von Vertragsverletzungen",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-016",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "diskutieren wirtschafts- und lebensweltbezogene rechtliche Sachverhalte",
+      "description": "diskutieren wirtschafts- und lebensweltbezogene rechtliche Sachverhalte",
+      "sourceText": "diskutieren wirtschafts- und lebensweltbezogene rechtliche Sachverhalte",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Recht",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-017",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "erklären das System der Buchführung und ordnen dieses in das betriebliche Rechnungswesen ein",
+      "description": "erklären das System der Buchführung und ordnen dieses in das betriebliche Rechnungswesen ein",
+      "sourceText": "erklären das System der Buchführung und ordnen dieses in das betriebliche Rechnungswesen ein",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-018",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "ermitteln den Erfolg einer Unternehmung auf Grundlage des Eigenkapitalvergleichs",
+      "description": "ermitteln den Erfolg einer Unternehmung auf Grundlage des Eigenkapitalvergleichs",
+      "sourceText": "ermitteln den Erfolg einer Unternehmung auf Grundlage des Eigenkapitalvergleichs",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-gk-019",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-gk",
+      "topicCode": "E2-GK",
+      "title": "buchen grundlegende Geschäftsfälle im System der doppelten Buchführung und beurteilen das über die Gewinn- und Verlustrechnung ausgewiesene Betriebsergebnis",
+      "description": "buchen grundlegende Geschäftsfälle im System der doppelten Buchführung und beurteilen das über die Gewinn- und Verlustrechnung ausgewiesene Betriebsergebnis",
+      "sourceText": "buchen grundlegende Geschäftsfälle im System der doppelten Buchführung und beurteilen das über die Gewinn- und Verlustrechnung ausgewiesene Betriebsergebnis",
+      "sourceSpan": "S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 7 und 8, E2-GK Grundlagen der Wirtschaftswissenschaft (Grundkurs): Buchführung",
+      "courseLevel": "GK_LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lk-020",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "historische Einführung",
+      "description": "historische Einführung",
+      "sourceText": "historische Einführung",
+      "sourceSpan": "S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lk-021",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "Säulen der sozialen Marktwirtschaft",
+      "description": "Säulen der sozialen Marktwirtschaft",
+      "sourceText": "Säulen der sozialen Marktwirtschaft",
+      "sourceSpan": "S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lk-022",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "Probleme, Grenzen, Herausforderungen",
+      "description": "Probleme, Grenzen, Herausforderungen",
+      "sourceText": "Probleme, Grenzen, Herausforderungen",
+      "sourceSpan": "S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lk-023",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "fassen ausgehend von der wirtschaftlichen Analyse der deutschen Nachkriegssituation die historische Entwicklung der sozialen Marktwirtschaft zusammen und beschreiben deren Säulen",
+      "description": "fassen ausgehend von der wirtschaftlichen Analyse der deutschen Nachkriegssituation die historische Entwicklung der sozialen Marktwirtschaft zusammen und beschreiben deren Säulen",
+      "sourceText": "fassen ausgehend von der wirtschaftlichen Analyse der deutschen Nachkriegssituation die historische Entwicklung der sozialen Marktwirtschaft zusammen und beschreiben deren Säulen",
+      "sourceSpan": "S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lk-024",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lk",
+      "topicCode": "E2-LK",
+      "title": "erläutern die Probleme und Herausforderungen der sozialen Marktwirtschaft und diskutieren sowohl ihre Verantwortung als auch ihre Möglichkeiten der Mitwirkung",
+      "description": "erläutern die Probleme und Herausforderungen der sozialen Marktwirtschaft und diskutieren sowohl ihre Verantwortung als auch ihre Möglichkeiten der Mitwirkung",
+      "sourceText": "erläutern die Probleme und Herausforderungen der sozialen Marktwirtschaft und diskutieren sowohl ihre Verantwortung als auch ihre Möglichkeiten der Mitwirkung",
+      "sourceSpan": "S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 8 und 9, E2-LK Grundlagen der Wirtschaftswissenschaft (Leistungskurs): Soziale Marktwirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-025",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Entwicklung und Funktionen des Geldes",
+      "description": "Entwicklung und Funktionen des Geldes",
+      "sourceText": "Entwicklung und Funktionen des Geldes",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-026",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "moderner Zahlungsverkehr",
+      "description": "moderner Zahlungsverkehr",
+      "sourceText": "moderner Zahlungsverkehr",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-027",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Vermögensbildung",
+      "description": "Vermögensbildung",
+      "sourceText": "Vermögensbildung",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-028",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Verbraucherdarlehen",
+      "description": "Verbraucherdarlehen",
+      "sourceText": "Verbraucherdarlehen",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-029",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Wirtschaftskreislauf",
+      "description": "Wirtschaftskreislauf",
+      "sourceText": "Wirtschaftskreislauf",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-030",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Preisbildung im Modell des vollkommenen Marktes",
+      "description": "Preisbildung im Modell des vollkommenen Marktes",
+      "sourceText": "Preisbildung im Modell des vollkommenen Marktes",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-031",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "Idealtypen der Wirtschaftsordnung",
+      "description": "Idealtypen der Wirtschaftsordnung",
+      "sourceText": "Idealtypen der Wirtschaftsordnung",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-032",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "erläutern die Entwicklung und Funktionen des Geldes",
+      "description": "erläutern die Entwicklung und Funktionen des Geldes",
+      "sourceText": "erläutern die Entwicklung und Funktionen des Geldes",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-033",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "stellen aktuelle Formen des Zahlungsverkehrs dar und beurteilen diese aus der Sicht des Verbrauchers",
+      "description": "stellen aktuelle Formen des Zahlungsverkehrs dar und beurteilen diese aus der Sicht des Verbrauchers",
+      "sourceText": "stellen aktuelle Formen des Zahlungsverkehrs dar und beurteilen diese aus der Sicht des Verbrauchers",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-034",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "vergleichen aktuelle Vermögensbildungsformen",
+      "description": "vergleichen aktuelle Vermögensbildungsformen",
+      "sourceText": "vergleichen aktuelle Vermögensbildungsformen",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-035",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "arbeiten heraus, welche persönlichen Konsequenzen eine Überschuldung nach sich ziehen kann",
+      "description": "arbeiten heraus, welche persönlichen Konsequenzen eine Überschuldung nach sich ziehen kann",
+      "sourceText": "arbeiten heraus, welche persönlichen Konsequenzen eine Überschuldung nach sich ziehen kann",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Geld",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-036",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "beschreiben das Verfahren der Modellbildung und arbeiten die Funktionen von Modellen in der Wirtschaftswissenschaft heraus",
+      "description": "beschreiben das Verfahren der Modellbildung und arbeiten die Funktionen von Modellen in der Wirtschaftswissenschaft heraus",
+      "sourceText": "beschreiben das Verfahren der Modellbildung und arbeiten die Funktionen von Modellen in der Wirtschaftswissenschaft heraus",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-037",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "veranschaulichen Wirtschaftskreisläufe in alternativen Darstellungsformen und erklären immanente Beziehungen",
+      "description": "veranschaulichen Wirtschaftskreisläufe in alternativen Darstellungsformen und erklären immanente Beziehungen",
+      "sourceText": "veranschaulichen Wirtschaftskreisläufe in alternativen Darstellungsformen und erklären immanente Beziehungen",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-038",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "untersuchen den Preismechanismus auf dem vollkommenen Markt auf grundlegendem Niveau",
+      "description": "untersuchen den Preismechanismus auf dem vollkommenen Markt auf grundlegendem Niveau",
+      "sourceText": "untersuchen den Preismechanismus auf dem vollkommenen Markt auf grundlegendem Niveau",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-e2-lkb-039",
+      "passageId": "bb-rlp-wirtschaft-sekii:e2-lkb",
+      "topicCode": "E2-LKB",
+      "title": "erklären die Notwendigkeit einer Wirtschaftsordnung und deren Verankerung in der jeweiligen Gesellschaftsordnung, vergleichen die beiden idealtypischen Grundmodelle und diskutieren die jeweiligen Prämissen im Modell",
+      "description": "erklären die Notwendigkeit einer Wirtschaftsordnung und deren Verankerung in der jeweiligen Gesellschaftsordnung, vergleichen die beiden idealtypischen Grundmodelle und diskutieren die jeweiligen Prämissen im Modell",
+      "sourceText": "erklären die Notwendigkeit einer Wirtschaftsordnung und deren Verankerung in der jeweiligen Gesellschaftsordnung, vergleichen die beiden idealtypischen Grundmodelle und diskutieren die jeweiligen Prämissen im Modell",
+      "sourceSpan": "S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 9, E2-LKB Grundlagen der Wirtschaftswissenschaft (Leistungskurs, berufsorientierter Schwerpunkt): Modelle in der Volkswirtschaft",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:E2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-gk-040",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "betriebliches Zielsystem",
+      "description": "betriebliches Zielsystem",
+      "sourceText": "betriebliches Zielsystem",
+      "sourceSpan": "S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-gk-041",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "betriebliche Funktionsbereiche",
+      "description": "betriebliche Funktionsbereiche",
+      "sourceText": "betriebliche Funktionsbereiche",
+      "sourceSpan": "S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-gk-042",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "stellen die Ziele der Unternehmung als Ergebnis eines Entscheidungsprozesses unterschiedlicher Interessengruppen dar",
+      "description": "stellen die Ziele der Unternehmung als Ergebnis eines Entscheidungsprozesses unterschiedlicher Interessengruppen dar",
+      "sourceText": "stellen die Ziele der Unternehmung als Ergebnis eines Entscheidungsprozesses unterschiedlicher Interessengruppen dar",
+      "sourceSpan": "S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-gk-043",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "arbeiten Beziehungen zwischen den Zielen heraus und diskutieren betriebliche Kennzahlen als Maßstab der Zielerreichung",
+      "description": "arbeiten Beziehungen zwischen den Zielen heraus und diskutieren betriebliche Kennzahlen als Maßstab der Zielerreichung",
+      "sourceText": "arbeiten Beziehungen zwischen den Zielen heraus und diskutieren betriebliche Kennzahlen als Maßstab der Zielerreichung",
+      "sourceSpan": "S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-gk-044",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-gk",
+      "topicCode": "Q1-GK",
+      "title": "erläutern in Abhängigkeit von Aufbau und Struktur verschiedener Unternehmen die betrieblichen Grundfunktionen und beurteilen deren Interdependenzen",
+      "description": "erläutern in Abhängigkeit von Aufbau und Struktur verschiedener Unternehmen die betrieblichen Grundfunktionen und beurteilen deren Interdependenzen",
+      "sourceText": "erläutern in Abhängigkeit von Aufbau und Struktur verschiedener Unternehmen die betrieblichen Grundfunktionen und beurteilen deren Interdependenzen",
+      "sourceSpan": "S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 17, Q1-GK Betrieblicher Leistungsprozess",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-gk-045",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-gk",
+      "topicCode": "Q2-GK",
+      "title": "Investition",
+      "description": "Investition",
+      "sourceText": "Investition",
+      "sourceSpan": "S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-gk-046",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-gk",
+      "topicCode": "Q2-GK",
+      "title": "Finanzierung",
+      "description": "Finanzierung",
+      "sourceText": "Finanzierung",
+      "sourceSpan": "S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-gk-047",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-gk",
+      "topicCode": "Q2-GK",
+      "title": "beschreiben Motive unternehmerischer Investitionstätigkeit und vergleichen die Wirtschaftlichkeit möglicher Investitionsalternativen",
+      "description": "beschreiben Motive unternehmerischer Investitionstätigkeit und vergleichen die Wirtschaftlichkeit möglicher Investitionsalternativen",
+      "sourceText": "beschreiben Motive unternehmerischer Investitionstätigkeit und vergleichen die Wirtschaftlichkeit möglicher Investitionsalternativen",
+      "sourceSpan": "S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-gk-048",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-gk",
+      "topicCode": "Q2-GK",
+      "title": "ermitteln den Finanzierungsbedarf und beurteilen unter Einbeziehung von Finanzierungsregeln beispielhaft Möglichkeiten seiner Deckung",
+      "description": "ermitteln den Finanzierungsbedarf und beurteilen unter Einbeziehung von Finanzierungsregeln beispielhaft Möglichkeiten seiner Deckung",
+      "sourceText": "ermitteln den Finanzierungsbedarf und beurteilen unter Einbeziehung von Finanzierungsregeln beispielhaft Möglichkeiten seiner Deckung",
+      "sourceSpan": "S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q2-GK Betriebliche Entscheidungsprozesse",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-gk-049",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "Preisbildungsprozesse",
+      "description": "Preisbildungsprozesse",
+      "sourceText": "Preisbildungsprozesse",
+      "sourceSpan": "S. 18, Q3-GK Märkte",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q3-GK Märkte",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-gk-050",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "globalisierte Märkte",
+      "description": "globalisierte Märkte",
+      "sourceText": "globalisierte Märkte",
+      "sourceSpan": "S. 18, Q3-GK Märkte",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q3-GK Märkte",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-gk-051",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "charakterisieren Märkte, erklären den Preismechanismus im Modell der vollständigen Konkurrenz und begründen die Notwendigkeit funktionierender Preisbildungsprozesse",
+      "description": "charakterisieren Märkte, erklären den Preismechanismus im Modell der vollständigen Konkurrenz und begründen die Notwendigkeit funktionierender Preisbildungsprozesse",
+      "sourceText": "charakterisieren Märkte, erklären den Preismechanismus im Modell der vollständigen Konkurrenz und begründen die Notwendigkeit funktionierender Preisbildungsprozesse",
+      "sourceSpan": "S. 18, Q3-GK Märkte",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q3-GK Märkte",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-gk-052",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "beschreiben an Beispielen die Eigenschaften globalisierter Märkte und diskutieren die Vor- und Nachteile globaler Märkte aus Sicht der Wirtschaftssubjekte",
+      "description": "beschreiben an Beispielen die Eigenschaften globalisierter Märkte und diskutieren die Vor- und Nachteile globaler Märkte aus Sicht der Wirtschaftssubjekte",
+      "sourceText": "beschreiben an Beispielen die Eigenschaften globalisierter Märkte und diskutieren die Vor- und Nachteile globaler Märkte aus Sicht der Wirtschaftssubjekte",
+      "sourceSpan": "S. 18, Q3-GK Märkte",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q3-GK Märkte",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-gk-053",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-gk",
+      "topicCode": "Q3-GK",
+      "title": "prüfen die Ziele und Möglichkeiten nationalstaatlicher Eingriffe in den Preismechanismus an aktuellen Beispielen der Weltwirtschaftspolitik",
+      "description": "prüfen die Ziele und Möglichkeiten nationalstaatlicher Eingriffe in den Preismechanismus an aktuellen Beispielen der Weltwirtschaftspolitik",
+      "sourceText": "prüfen die Ziele und Möglichkeiten nationalstaatlicher Eingriffe in den Preismechanismus an aktuellen Beispielen der Weltwirtschaftspolitik",
+      "sourceSpan": "S. 18, Q3-GK Märkte",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 18, Q3-GK Märkte",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-gk-054",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "Wachstum und Strukturwandel",
+      "description": "Wachstum und Strukturwandel",
+      "sourceText": "Wachstum und Strukturwandel",
+      "sourceSpan": "S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-gk-055",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "Umweltökonomie",
+      "description": "Umweltökonomie",
+      "sourceText": "Umweltökonomie",
+      "sourceSpan": "S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "courseLevel": "GK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-gk-056",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "analysieren die Zusammenhänge zwischen Produktion, Konsum, Umweltbelastung und politischen Rahmenbedingungen in der modernen Industriegesellschaft",
+      "description": "analysieren die Zusammenhänge zwischen Produktion, Konsum, Umweltbelastung und politischen Rahmenbedingungen in der modernen Industriegesellschaft",
+      "sourceText": "analysieren die Zusammenhänge zwischen Produktion, Konsum, Umweltbelastung und politischen Rahmenbedingungen in der modernen Industriegesellschaft",
+      "sourceSpan": "S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-gk-057",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "erörtern Grenzen des wirtschaftlichen Wachstums und untersuchen Handlungskonzepte zur Einbindung alternativer Wohlfahrtsindikatoren in die Ökonomie",
+      "description": "erörtern Grenzen des wirtschaftlichen Wachstums und untersuchen Handlungskonzepte zur Einbindung alternativer Wohlfahrtsindikatoren in die Ökonomie",
+      "sourceText": "erörtern Grenzen des wirtschaftlichen Wachstums und untersuchen Handlungskonzepte zur Einbindung alternativer Wohlfahrtsindikatoren in die Ökonomie",
+      "sourceSpan": "S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-gk-058",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-gk",
+      "topicCode": "Q4-GK",
+      "title": "diskutieren das Konzept der Nachhaltigkeit sowie ausgewählte aktuelle internationale Vereinbarungen bezüglich ihres Beitrags zur Zukunftsbeständigkeit",
+      "description": "diskutieren das Konzept der Nachhaltigkeit sowie ausgewählte aktuelle internationale Vereinbarungen bezüglich ihres Beitrags zur Zukunftsbeständigkeit",
+      "sourceText": "diskutieren das Konzept der Nachhaltigkeit sowie ausgewählte aktuelle internationale Vereinbarungen bezüglich ihres Beitrags zur Zukunftsbeständigkeit",
+      "sourceSpan": "S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 19 und 26, Q4-GK Nachhaltiges Wirtschaften: Nachhaltiges Wirtschaften",
+      "courseLevel": "GK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-059",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Grundlagen des Marketings",
+      "description": "Grundlagen des Marketings",
+      "sourceText": "Grundlagen des Marketings",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-060",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Marketinginstrumente/Marketing-Mix",
+      "description": "Marketinginstrumente/Marketing-Mix",
+      "sourceText": "Marketinginstrumente/Marketing-Mix",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-061",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "rechtliche Grenzen",
+      "description": "rechtliche Grenzen",
+      "sourceText": "rechtliche Grenzen",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-062",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Finanzierung als betriebswirtschaftliche Funktion",
+      "description": "Finanzierung als betriebswirtschaftliche Funktion",
+      "sourceText": "Finanzierung als betriebswirtschaftliche Funktion",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-063",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Investitionsrechnung",
+      "description": "Investitionsrechnung",
+      "sourceText": "Investitionsrechnung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-064",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Finanzierungsarten",
+      "description": "Finanzierungsarten",
+      "sourceText": "Finanzierungsarten",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-065",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Finanzierungskennziffern",
+      "description": "Finanzierungskennziffern",
+      "sourceText": "Finanzierungskennziffern",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-066",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Folgen falscher Investitions- bzw. Finanzierungsentscheidungen",
+      "description": "Folgen falscher Investitions- bzw. Finanzierungsentscheidungen",
+      "sourceText": "Folgen falscher Investitions- bzw. Finanzierungsentscheidungen",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-067",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Grundsätze der Beschaffung",
+      "description": "Grundsätze der Beschaffung",
+      "sourceText": "Grundsätze der Beschaffung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-068",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Lagerhaltung und Lagerüberwachung",
+      "description": "Lagerhaltung und Lagerüberwachung",
+      "sourceText": "Lagerhaltung und Lagerüberwachung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-069",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Optimierungsansätze der Beschaffungs- und Lagerlogistik",
+      "description": "Optimierungsansätze der Beschaffungs- und Lagerlogistik",
+      "sourceText": "Optimierungsansätze der Beschaffungs- und Lagerlogistik",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-070",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Ziele der Produktion",
+      "description": "Ziele der Produktion",
+      "sourceText": "Ziele der Produktion",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-071",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Produktionsverfahren",
+      "description": "Produktionsverfahren",
+      "sourceText": "Produktionsverfahren",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-072",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Personalplanung",
+      "description": "Personalplanung",
+      "sourceText": "Personalplanung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-073",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Führungsprinzipien",
+      "description": "Führungsprinzipien",
+      "sourceText": "Führungsprinzipien",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-074",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Mitarbeiterbeurteilung",
+      "description": "Mitarbeiterbeurteilung",
+      "sourceText": "Mitarbeiterbeurteilung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-075",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "Mitbestimmung",
+      "description": "Mitbestimmung",
+      "sourceText": "Mitbestimmung",
+      "sourceSpan": "S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 20, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-076",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "leiten aus der marktwirtschaftlichen Entwicklung die Notwendigkeit des Marketings ab und stellen die Phasen des Marketing-Management-Prozesses dar",
+      "description": "leiten aus der marktwirtschaftlichen Entwicklung die Notwendigkeit des Marketings ab und stellen die Phasen des Marketing-Management-Prozesses dar",
+      "sourceText": "leiten aus der marktwirtschaftlichen Entwicklung die Notwendigkeit des Marketings ab und stellen die Phasen des Marketing-Management-Prozesses dar",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-077",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "erläutern ausgewählte Marketinginstrumente und leiten deren Einsatz und Zusammenwirken aus den Marketingzielen ab",
+      "description": "erläutern ausgewählte Marketinginstrumente und leiten deren Einsatz und Zusammenwirken aus den Marketingzielen ab",
+      "sourceText": "erläutern ausgewählte Marketinginstrumente und leiten deren Einsatz und Zusammenwirken aus den Marketingzielen ab",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-078",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "analysieren fallbezogen Marktverhältnisse, Unternehmenssituationen und Rahmenbedingungen, arbeiten adäquate Verfahren der Informationsbeschaffung heraus und wenden diese an",
+      "description": "analysieren fallbezogen Marktverhältnisse, Unternehmenssituationen und Rahmenbedingungen, arbeiten adäquate Verfahren der Informationsbeschaffung heraus und wenden diese an",
+      "sourceText": "analysieren fallbezogen Marktverhältnisse, Unternehmenssituationen und Rahmenbedingungen, arbeiten adäquate Verfahren der Informationsbeschaffung heraus und wenden diese an",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-079",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "diskutieren in diesem Zusammenhang die Problematik des Datenschutzes und der Datensicherheit",
+      "description": "diskutieren in diesem Zusammenhang die Problematik des Datenschutzes und der Datensicherheit",
+      "sourceText": "diskutieren in diesem Zusammenhang die Problematik des Datenschutzes und der Datensicherheit",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Marketing",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-080",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "stellen Entscheidungstatbestände zur Gestaltung und Steuerung des betriebswirtschaftlichen Geldstromes dar und erläutern Determinanten des Finanzierungsbedarfs",
+      "description": "stellen Entscheidungstatbestände zur Gestaltung und Steuerung des betriebswirtschaftlichen Geldstromes dar und erläutern Determinanten des Finanzierungsbedarfs",
+      "sourceText": "stellen Entscheidungstatbestände zur Gestaltung und Steuerung des betriebswirtschaftlichen Geldstromes dar und erläutern Determinanten des Finanzierungsbedarfs",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-081",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "beurteilen Interessenkonflikte zwischen betriebswirtschaftlicher sowie volkswirtschaftlicher Zielsetzung von Investitionen",
+      "description": "beurteilen Interessenkonflikte zwischen betriebswirtschaftlicher sowie volkswirtschaftlicher Zielsetzung von Investitionen",
+      "sourceText": "beurteilen Interessenkonflikte zwischen betriebswirtschaftlicher sowie volkswirtschaftlicher Zielsetzung von Investitionen",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-082",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "beurteilen Möglichkeiten der Investitionslenkung unter Anwendung der Investitionsrechnung",
+      "description": "beurteilen Möglichkeiten der Investitionslenkung unter Anwendung der Investitionsrechnung",
+      "sourceText": "beurteilen Möglichkeiten der Investitionslenkung unter Anwendung der Investitionsrechnung",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-083",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "analysieren die Finanzierungsarten rechtsformbezogen, berechnen und beurteilen Finanzierungskennziffern",
+      "description": "analysieren die Finanzierungsarten rechtsformbezogen, berechnen und beurteilen Finanzierungskennziffern",
+      "sourceText": "analysieren die Finanzierungsarten rechtsformbezogen, berechnen und beurteilen Finanzierungskennziffern",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-084",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "beschreiben Verfahrensweisen bei einer Zahlungsunfähigkeit und erläutern deren Auswirkungen",
+      "description": "beschreiben Verfahrensweisen bei einer Zahlungsunfähigkeit und erläutern deren Auswirkungen",
+      "sourceText": "beschreiben Verfahrensweisen bei einer Zahlungsunfähigkeit und erläutern deren Auswirkungen",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Finanzierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-085",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "beschreiben die Aufgaben und den Gesamtprozess der Materiallogistik",
+      "description": "beschreiben die Aufgaben und den Gesamtprozess der Materiallogistik",
+      "sourceText": "beschreiben die Aufgaben und den Gesamtprozess der Materiallogistik",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-086",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "analysieren die Struktur der Beschaffungs- bzw. Lagerkosten",
+      "description": "analysieren die Struktur der Beschaffungs- bzw. Lagerkosten",
+      "sourceText": "analysieren die Struktur der Beschaffungs- bzw. Lagerkosten",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-087",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "berechnen markante Lagerkennziffern und untersuchen fallorientiert deren Einfluss auf verschiedene Ziele der Unternehmung",
+      "description": "berechnen markante Lagerkennziffern und untersuchen fallorientiert deren Einfluss auf verschiedene Ziele der Unternehmung",
+      "sourceText": "berechnen markante Lagerkennziffern und untersuchen fallorientiert deren Einfluss auf verschiedene Ziele der Unternehmung",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-088",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "stellen einfache Verfahren der Optimierung mathematisch sowie grafisch dar und diskutieren deren Vor- und Nachteile",
+      "description": "stellen einfache Verfahren der Optimierung mathematisch sowie grafisch dar und diskutieren deren Vor- und Nachteile",
+      "sourceText": "stellen einfache Verfahren der Optimierung mathematisch sowie grafisch dar und diskutieren deren Vor- und Nachteile",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Beschaffung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-089",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "definieren und systematisieren Ziele der Produktion, arbeiten Zielbeziehungen heraus und wenden das betriebliche Kennzahlensystem als Maßstab der Zielerreichung an",
+      "description": "definieren und systematisieren Ziele der Produktion, arbeiten Zielbeziehungen heraus und wenden das betriebliche Kennzahlensystem als Maßstab der Zielerreichung an",
+      "sourceText": "definieren und systematisieren Ziele der Produktion, arbeiten Zielbeziehungen heraus und wenden das betriebliche Kennzahlensystem als Maßstab der Zielerreichung an",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-090",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "unterscheiden die Produktionsverfahren und problematisieren deren Umsetzung",
+      "description": "unterscheiden die Produktionsverfahren und problematisieren deren Umsetzung",
+      "sourceText": "unterscheiden die Produktionsverfahren und problematisieren deren Umsetzung",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-091",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "erläutern die betriebswirtschaftlichen Produktionsfaktoren und leiten deren optimale Kombination als Ergebnis eines betrieblichen Entscheidungsprozesses ab",
+      "description": "erläutern die betriebswirtschaftlichen Produktionsfaktoren und leiten deren optimale Kombination als Ergebnis eines betrieblichen Entscheidungsprozesses ab",
+      "sourceText": "erläutern die betriebswirtschaftlichen Produktionsfaktoren und leiten deren optimale Kombination als Ergebnis eines betrieblichen Entscheidungsprozesses ab",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Produktion",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-092",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "beschreiben die Aufgaben und Verfahren der Personalplanung und analysieren diese sowohl aus Sicht der Arbeitgeber als auch aus der der Arbeitnehmerinnen und der Arbeitnehmer",
+      "description": "beschreiben die Aufgaben und Verfahren der Personalplanung und analysieren diese sowohl aus Sicht der Arbeitgeber als auch aus der der Arbeitnehmerinnen und der Arbeitnehmer",
+      "sourceText": "beschreiben die Aufgaben und Verfahren der Personalplanung und analysieren diese sowohl aus Sicht der Arbeitgeber als auch aus der der Arbeitnehmerinnen und der Arbeitnehmer",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-093",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "diskutieren Führungsprinzipien und beurteilen Strategien der Personalentwicklung",
+      "description": "diskutieren Führungsprinzipien und beurteilen Strategien der Personalentwicklung",
+      "sourceText": "diskutieren Führungsprinzipien und beurteilen Strategien der Personalentwicklung",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-094",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "überprüfen die Umsetzung des demokratischen Prinzips in den Betrieben am Beispiel der Mitbestimmung",
+      "description": "überprüfen die Umsetzung des demokratischen Prinzips in den Betrieben am Beispiel der Mitbestimmung",
+      "sourceText": "überprüfen die Umsetzung des demokratischen Prinzips in den Betrieben am Beispiel der Mitbestimmung",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q1-lk-095",
+      "passageId": "bb-rlp-wirtschaft-sekii:q1-lk",
+      "topicCode": "Q1-LK",
+      "title": "erläutern grundlegende Festlegungen des BetrVG sowie des MitbestG",
+      "description": "erläutern grundlegende Festlegungen des BetrVG sowie des MitbestG",
+      "sourceText": "erläutern grundlegende Festlegungen des BetrVG sowie des MitbestG",
+      "sourceSpan": "S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 21, Q1-LK Betriebswirtschaftslehre: Personal",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q1",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-096",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Ertragsgesetz",
+      "description": "Ertragsgesetz",
+      "sourceText": "Ertragsgesetz",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-097",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "LEONTIEF-Produktionsfunktion",
+      "description": "LEONTIEF-Produktionsfunktion",
+      "sourceText": "LEONTIEF-Produktionsfunktion",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-098",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Nutzentheorie",
+      "description": "Nutzentheorie",
+      "sourceText": "Nutzentheorie",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-099",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "individuelle Nachfrage",
+      "description": "individuelle Nachfrage",
+      "sourceText": "individuelle Nachfrage",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-100",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Gesamtnachfrage",
+      "description": "Gesamtnachfrage",
+      "sourceText": "Gesamtnachfrage",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-101",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Marktarten, Marktformen",
+      "description": "Marktarten, Marktformen",
+      "sourceText": "Marktarten, Marktformen",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-102",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Preisbildung",
+      "description": "Preisbildung",
+      "sourceText": "Preisbildung",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-103",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Preisfunktionen",
+      "description": "Preisfunktionen",
+      "sourceText": "Preisfunktionen",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-104",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Motive der Marktsteuerung",
+      "description": "Motive der Marktsteuerung",
+      "sourceText": "Motive der Marktsteuerung",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Marktsteuerung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Marktsteuerung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-105",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "marktkonforme und marktkonträre Staatseingriffe",
+      "description": "marktkonforme und marktkonträre Staatseingriffe",
+      "sourceText": "marktkonforme und marktkonträre Staatseingriffe",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Marktsteuerung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Marktsteuerung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-106",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Unternehmenszusammenschlüsse",
+      "description": "Unternehmenszusammenschlüsse",
+      "sourceText": "Unternehmenszusammenschlüsse",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-107",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "Missbrauchsaufsicht",
+      "description": "Missbrauchsaufsicht",
+      "sourceText": "Missbrauchsaufsicht",
+      "sourceSpan": "S. 22, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 22, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-108",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "definieren den Begriff der Produktionsfunktion, formulieren das Ertragsgesetz und beschreiben dieses unter Berücksichtigung der zugrunde liegenden Prämissen",
+      "description": "definieren den Begriff der Produktionsfunktion, formulieren das Ertragsgesetz und beschreiben dieses unter Berücksichtigung der zugrunde liegenden Prämissen",
+      "sourceText": "definieren den Begriff der Produktionsfunktion, formulieren das Ertragsgesetz und beschreiben dieses unter Berücksichtigung der zugrunde liegenden Prämissen",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-109",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "berechnen Gesamtertrag, Durchschnittsertrag und Grenzertrag und führen grafische Auswertungen durch",
+      "description": "berechnen Gesamtertrag, Durchschnittsertrag und Grenzertrag und führen grafische Auswertungen durch",
+      "sourceText": "berechnen Gesamtertrag, Durchschnittsertrag und Grenzertrag und führen grafische Auswertungen durch",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-110",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "berechnen resultierende Gesamt-, Durchschnitts- und Grenzkosten, stellen deren Verläufe grafisch dar und analysieren diese",
+      "description": "berechnen resultierende Gesamt-, Durchschnitts- und Grenzkosten, stellen deren Verläufe grafisch dar und analysieren diese",
+      "sourceText": "berechnen resultierende Gesamt-, Durchschnitts- und Grenzkosten, stellen deren Verläufe grafisch dar und analysieren diese",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-111",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "begründen die abzuleitende Angebotskurve",
+      "description": "begründen die abzuleitende Angebotskurve",
+      "sourceText": "begründen die abzuleitende Angebotskurve",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-112",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "erläutern die Produktionsfunktion vom Typ B",
+      "description": "erläutern die Produktionsfunktion vom Typ B",
+      "sourceText": "erläutern die Produktionsfunktion vom Typ B",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie des Angebots",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-113",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "analysieren die Problematik der Nutzenmessung und kennzeichnen den Grenznutzen als Bestimmungsfaktor der Nutzenerwägungen eines Haushaltes",
+      "description": "analysieren die Problematik der Nutzenmessung und kennzeichnen den Grenznutzen als Bestimmungsfaktor der Nutzenerwägungen eines Haushaltes",
+      "sourceText": "analysieren die Problematik der Nutzenmessung und kennzeichnen den Grenznutzen als Bestimmungsfaktor der Nutzenerwägungen eines Haushaltes",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-114",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "leiten die individuelle Nachfragekurve ab und untersuchen mögliche Verschiebungen",
+      "description": "leiten die individuelle Nachfragekurve ab und untersuchen mögliche Verschiebungen",
+      "sourceText": "leiten die individuelle Nachfragekurve ab und untersuchen mögliche Verschiebungen",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-115",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "definieren und ermitteln die Gesamtnachfrage mengen- und wertmäßig",
+      "description": "definieren und ermitteln die Gesamtnachfrage mengen- und wertmäßig",
+      "sourceText": "definieren und ermitteln die Gesamtnachfrage mengen- und wertmäßig",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-116",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "bewerten die Erkenntnisse unter Berücksichtigung weiterer Bestimmungsgründe für die Gesamtnachfrage",
+      "description": "bewerten die Erkenntnisse unter Berücksichtigung weiterer Bestimmungsgründe für die Gesamtnachfrage",
+      "sourceText": "bewerten die Erkenntnisse unter Berücksichtigung weiterer Bestimmungsgründe für die Gesamtnachfrage",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-117",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "berechnen Elastizitäten und beurteilen die Ergebnisse",
+      "description": "berechnen Elastizitäten und beurteilen die Ergebnisse",
+      "sourceText": "berechnen Elastizitäten und beurteilen die Ergebnisse",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Theorie der Nachfrage",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-118",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "beschreiben den Markt nach verschiedenen Kriterien, charakterisieren die Marktformen und leiten im Ergebnis das Anbieterverhalten ab",
+      "description": "beschreiben den Markt nach verschiedenen Kriterien, charakterisieren die Marktformen und leiten im Ergebnis das Anbieterverhalten ab",
+      "sourceText": "beschreiben den Markt nach verschiedenen Kriterien, charakterisieren die Marktformen und leiten im Ergebnis das Anbieterverhalten ab",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-119",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "übertragen ihre Erkenntnisse zum vollkommenen und unvollkommenen Polypol in ein Preis-Mengen-Diagramm",
+      "description": "übertragen ihre Erkenntnisse zum vollkommenen und unvollkommenen Polypol in ein Preis-Mengen-Diagramm",
+      "sourceText": "übertragen ihre Erkenntnisse zum vollkommenen und unvollkommenen Polypol in ein Preis-Mengen-Diagramm",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-120",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "vergleichen die Marktversorgung zwischen Polypol und Monopol und bewerten ihre Ergebnisse",
+      "description": "vergleichen die Marktversorgung zwischen Polypol und Monopol und bewerten ihre Ergebnisse",
+      "sourceText": "vergleichen die Marktversorgung zwischen Polypol und Monopol und bewerten ihre Ergebnisse",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-121",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "diskutieren Gewinnsteigerungen infolge von Preisdifferenzierungen",
+      "description": "diskutieren Gewinnsteigerungen infolge von Preisdifferenzierungen",
+      "sourceText": "diskutieren Gewinnsteigerungen infolge von Preisdifferenzierungen",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-122",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "erläutern die Preisfunktionen als Voraussetzung einer funktionsfähigen Marktwirtschaft",
+      "description": "erläutern die Preisfunktionen als Voraussetzung einer funktionsfähigen Marktwirtschaft",
+      "sourceText": "erläutern die Preisfunktionen als Voraussetzung einer funktionsfähigen Marktwirtschaft",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Markt und Preis",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-123",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "stellen Motive der Marktsteuerung dar und unterscheiden Mengen- und Preissteuerung im Kontext wirtschaftspolitischer Entscheidungen",
+      "description": "stellen Motive der Marktsteuerung dar und unterscheiden Mengen- und Preissteuerung im Kontext wirtschaftspolitischer Entscheidungen",
+      "sourceText": "stellen Motive der Marktsteuerung dar und unterscheiden Mengen- und Preissteuerung im Kontext wirtschaftspolitischer Entscheidungen",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Marktsteuerung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Marktsteuerung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-124",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "analysieren Staatseingriffe, veranschaulichen diese im Preis-Mengen-Diagramm und bewerten sie",
+      "description": "analysieren Staatseingriffe, veranschaulichen diese im Preis-Mengen-Diagramm und bewerten sie",
+      "sourceText": "analysieren Staatseingriffe, veranschaulichen diese im Preis-Mengen-Diagramm und bewerten sie",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Marktsteuerung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Marktsteuerung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-125",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "unterscheiden fallbezogen Konzentrationsprozesse hinsichtlich rechtlich-wirtschaftlicher Formen und arbeiten Chancen und Risiken heraus",
+      "description": "unterscheiden fallbezogen Konzentrationsprozesse hinsichtlich rechtlich-wirtschaftlicher Formen und arbeiten Chancen und Risiken heraus",
+      "sourceText": "unterscheiden fallbezogen Konzentrationsprozesse hinsichtlich rechtlich-wirtschaftlicher Formen und arbeiten Chancen und Risiken heraus",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q2-lk-126",
+      "passageId": "bb-rlp-wirtschaft-sekii:q2-lk",
+      "topicCode": "Q2-LK",
+      "title": "diskutieren Handlungsspielräume der Kartellbehörden vor dem Hintergrund negativer Effekte zu großer Marktmacht",
+      "description": "diskutieren Handlungsspielräume der Kartellbehörden vor dem Hintergrund negativer Effekte zu großer Marktmacht",
+      "sourceText": "diskutieren Handlungsspielräume der Kartellbehörden vor dem Hintergrund negativer Effekte zu großer Marktmacht",
+      "sourceSpan": "S. 23, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 23, Q2-LK Mikroökonomie: Konzentration und Wettbewerb",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q2",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-127",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Begriff und Arten der Wirtschaftspolitik",
+      "description": "Begriff und Arten der Wirtschaftspolitik",
+      "sourceText": "Begriff und Arten der Wirtschaftspolitik",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-128",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Träger und Ziele der Wirtschaftspolitik",
+      "description": "Träger und Ziele der Wirtschaftspolitik",
+      "sourceText": "Träger und Ziele der Wirtschaftspolitik",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-129",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Bestimmungsfaktoren des Wachstums",
+      "description": "Bestimmungsfaktoren des Wachstums",
+      "sourceText": "Bestimmungsfaktoren des Wachstums",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-130",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Berechnung des Wachstums",
+      "description": "Berechnung des Wachstums",
+      "sourceText": "Berechnung des Wachstums",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-131",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "konjunkturelle Schwankungen",
+      "description": "konjunkturelle Schwankungen",
+      "sourceText": "konjunkturelle Schwankungen",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-132",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Staatshaushalt",
+      "description": "Staatshaushalt",
+      "sourceText": "Staatshaushalt",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-133",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Staatsverschuldung",
+      "description": "Staatsverschuldung",
+      "sourceText": "Staatsverschuldung",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-134",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "Europäisches System der Zentralbanken (ESZB)",
+      "description": "Europäisches System der Zentralbanken (ESZB)",
+      "sourceText": "Europäisches System der Zentralbanken (ESZB)",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-135",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "geldpolitisches Instrumentarium",
+      "description": "geldpolitisches Instrumentarium",
+      "sourceText": "geldpolitisches Instrumentarium",
+      "sourceSpan": "S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 24, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-136",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "ordnen die Wirtschaftspolitik in die Gesellschaftspolitik ein und erläutern diese als Gesamtheit zielgerichteter Maßnahmen verschiedener Entscheidungs- und Einflussträger",
+      "description": "ordnen die Wirtschaftspolitik in die Gesellschaftspolitik ein und erläutern diese als Gesamtheit zielgerichteter Maßnahmen verschiedener Entscheidungs- und Einflussträger",
+      "sourceText": "ordnen die Wirtschaftspolitik in die Gesellschaftspolitik ein und erläutern diese als Gesamtheit zielgerichteter Maßnahmen verschiedener Entscheidungs- und Einflussträger",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-137",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "erklären wirtschaftspolitische Ziele und problematisieren diese vor dem Hintergrund fortschreitender Globalisierung und des Wirkens verschiedener Zielbeziehungen",
+      "description": "erklären wirtschaftspolitische Ziele und problematisieren diese vor dem Hintergrund fortschreitender Globalisierung und des Wirkens verschiedener Zielbeziehungen",
+      "sourceText": "erklären wirtschaftspolitische Ziele und problematisieren diese vor dem Hintergrund fortschreitender Globalisierung und des Wirkens verschiedener Zielbeziehungen",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-138",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "beurteilen durch Analyse realwirtschaftlicher Daten Maßnahmen zur Zielrealisierung",
+      "description": "beurteilen durch Analyse realwirtschaftlicher Daten Maßnahmen zur Zielrealisierung",
+      "sourceText": "beurteilen durch Analyse realwirtschaftlicher Daten Maßnahmen zur Zielrealisierung",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Grundlagen der Wirtschaftspolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-139",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "analysieren die Bestimmungsfaktoren des Wachstums und erörtern dessen Grenzen",
+      "description": "analysieren die Bestimmungsfaktoren des Wachstums und erörtern dessen Grenzen",
+      "sourceText": "analysieren die Bestimmungsfaktoren des Wachstums und erörtern dessen Grenzen",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-140",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "ermitteln das Wachstum mithilfe der Methoden der volkswirtschaftlichen Gesamtrechnung",
+      "description": "ermitteln das Wachstum mithilfe der Methoden der volkswirtschaftlichen Gesamtrechnung",
+      "sourceText": "ermitteln das Wachstum mithilfe der Methoden der volkswirtschaftlichen Gesamtrechnung",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-141",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "beschreiben den Konjunkturzyklus und arbeiten Kausalitäten für Schwankungen heraus",
+      "description": "beschreiben den Konjunkturzyklus und arbeiten Kausalitäten für Schwankungen heraus",
+      "sourceText": "beschreiben den Konjunkturzyklus und arbeiten Kausalitäten für Schwankungen heraus",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Wachstum und Konjunktur",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-142",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "beschreiben die Aufstellung eines Staatshaushaltes und ordnen wesentliche Einnahme- und Ausgabeposten zu",
+      "description": "beschreiben die Aufstellung eines Staatshaushaltes und ordnen wesentliche Einnahme- und Ausgabeposten zu",
+      "sourceText": "beschreiben die Aufstellung eines Staatshaushaltes und ordnen wesentliche Einnahme- und Ausgabeposten zu",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-143",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "erörtern Ursachen und Folgen sowie ökonomische Grenzen der Staatsverschuldung",
+      "description": "erörtern Ursachen und Folgen sowie ökonomische Grenzen der Staatsverschuldung",
+      "sourceText": "erörtern Ursachen und Folgen sowie ökonomische Grenzen der Staatsverschuldung",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-144",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "analysieren Statistiken, vergleichen die Staatsverschuldung auch international und diskutieren das fiskalpolitische Instrumentarium",
+      "description": "analysieren Statistiken, vergleichen die Staatsverschuldung auch international und diskutieren das fiskalpolitische Instrumentarium",
+      "sourceText": "analysieren Statistiken, vergleichen die Staatsverschuldung auch international und diskutieren das fiskalpolitische Instrumentarium",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Staatshaushalt",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-145",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "erläutern Aufbau und Stellung des ESZB und beschreiben die geldpolitische Zielsetzung und Strategie der Europäischen Zentralbank (EZB)",
+      "description": "erläutern Aufbau und Stellung des ESZB und beschreiben die geldpolitische Zielsetzung und Strategie der Europäischen Zentralbank (EZB)",
+      "sourceText": "erläutern Aufbau und Stellung des ESZB und beschreiben die geldpolitische Zielsetzung und Strategie der Europäischen Zentralbank (EZB)",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-146",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "unterscheiden die Formen der Geldschöpfung",
+      "description": "unterscheiden die Formen der Geldschöpfung",
+      "sourceText": "unterscheiden die Formen der Geldschöpfung",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q3-lk-147",
+      "passageId": "bb-rlp-wirtschaft-sekii:q3-lk",
+      "topicCode": "Q3-LK",
+      "title": "erklären anhand aktueller wirtschaftspolitischer Entwicklungen den Einsatz des geldpolitischen Instrumentariums und diskutieren Grenzen der Geldpolitik",
+      "description": "erklären anhand aktueller wirtschaftspolitischer Entwicklungen den Einsatz des geldpolitischen Instrumentariums und diskutieren Grenzen der Geldpolitik",
+      "sourceText": "erklären anhand aktueller wirtschaftspolitischer Entwicklungen den Einsatz des geldpolitischen Instrumentariums und diskutieren Grenzen der Geldpolitik",
+      "sourceSpan": "S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 25, Q3-LK Makroökonomie (Wirtschaftspolitik): Geldpolitik",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q3",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-148",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "Außenhandelstheorien und -politik",
+      "description": "Außenhandelstheorien und -politik",
+      "sourceText": "Außenhandelstheorien und -politik",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-149",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "globale Märkte",
+      "description": "globale Märkte",
+      "sourceText": "globale Märkte",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-150",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "Ressourcenökonomie",
+      "description": "Ressourcenökonomie",
+      "sourceText": "Ressourcenökonomie",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-151",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "demografische Entwicklung",
+      "description": "demografische Entwicklung",
+      "sourceText": "demografische Entwicklung",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "courseLevel": "LK",
+      "granularity": "officialContentRow",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-152",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "beschreiben ausgewählte Vorgänge internationaler Wirtschaftsbeziehungen und erläutern Vorgänge des Außenhandels anhand eines geeigneten theoretischen Ansatzes",
+      "description": "beschreiben ausgewählte Vorgänge internationaler Wirtschaftsbeziehungen und erläutern Vorgänge des Außenhandels anhand eines geeigneten theoretischen Ansatzes",
+      "sourceText": "beschreiben ausgewählte Vorgänge internationaler Wirtschaftsbeziehungen und erläutern Vorgänge des Außenhandels anhand eines geeigneten theoretischen Ansatzes",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-153",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "arbeiten die Antriebskräfte zur Bildung globaler Märkte heraus und diskutieren deren gesellschaftliche Auswirkungen",
+      "description": "arbeiten die Antriebskräfte zur Bildung globaler Märkte heraus und diskutieren deren gesellschaftliche Auswirkungen",
+      "sourceText": "arbeiten die Antriebskräfte zur Bildung globaler Märkte heraus und diskutieren deren gesellschaftliche Auswirkungen",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-154",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "bewerten Ziele und Strategien der Außenhandelspolitik",
+      "description": "bewerten Ziele und Strategien der Außenhandelspolitik",
+      "sourceText": "bewerten Ziele und Strategien der Außenhandelspolitik",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-155",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "beschreiben und beurteilen exemplarisch involvierte internationale Organisationen und Abkommen in ihrer Funktion sowie ihrer Struktur",
+      "description": "beschreiben und beurteilen exemplarisch involvierte internationale Organisationen und Abkommen in ihrer Funktion sowie ihrer Struktur",
+      "sourceText": "beschreiben und beurteilen exemplarisch involvierte internationale Organisationen und Abkommen in ihrer Funktion sowie ihrer Struktur",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Außenwirtschaft und Globalisierung",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-156",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "erläutern die Versorgungs- und Wettbewerbssituation ausgewählter Ressourcen und leiten strategische Ziele wirtschaftspolitischen Handelns ab",
+      "description": "erläutern die Versorgungs- und Wettbewerbssituation ausgewählter Ressourcen und leiten strategische Ziele wirtschaftspolitischen Handelns ab",
+      "sourceText": "erläutern die Versorgungs- und Wettbewerbssituation ausgewählter Ressourcen und leiten strategische Ziele wirtschaftspolitischen Handelns ab",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4",
+        "elective-area"
+      ]
+    },
+    {
+      "id": "bb-rlp-wirtschaft-sekii-q4-lk-157",
+      "passageId": "bb-rlp-wirtschaft-sekii:q4-lk",
+      "topicCode": "Q4-LK",
+      "title": "untersuchen die Tendenzen der demografischen Entwicklung, stellen das System der sozialen Sicherung dar und diskutieren die Interdependenzen",
+      "description": "untersuchen die Tendenzen der demografischen Entwicklung, stellen das System der sozialen Sicherung dar und diskutieren die Interdependenzen",
+      "sourceText": "untersuchen die Tendenzen der demografischen Entwicklung, stellen das System der sozialen Sicherung dar und diskutieren die Interdependenzen",
+      "sourceSpan": "S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "sourceRef": "Rahmenlehrplan gymnasiale Oberstufe Wirtschaftswissenschaft Berlin-Brandenburg 2022, S. 26, Q4-LK Makroökonomie (Globalisierung): Wirtschaftspolitische Handlungsfelder",
+      "courseLevel": "LK",
+      "granularity": "officialCompetency",
+      "tags": [
+        "jurisdiction:DE-BB",
+        "stage:SekII",
+        "phase:Q4",
+        "elective-area"
+      ]
+    }
+  ]
+}

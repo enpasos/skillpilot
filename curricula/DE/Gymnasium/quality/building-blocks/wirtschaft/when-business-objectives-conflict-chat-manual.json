@@ -1,0 +1,1022 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d058860d-a352-5f4f-9601-a6c6afb09291",
+ "label": "when-business-objectives-conflict",
+ "title": "Ziele, die sich in die Quere kommen",
+ "taskId": "edf93121-826b-58db-8c71-77acfece884e",
+ "contentSha256": "sha256:e40bdd8da7a75d8356436d3a949150347309d415861a0edd70d3e1539256e308",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 63,
+   "firstGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 62
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+     "completed": true,
+     "turn": 65,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+     "completed": true,
+     "turn": 71,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "edf93121-826b-58db-8c71-77acfece884e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8eb13a87f44d70df19ce4863f2087fd0565213d598b4330d939f2b308038d61",
+    "rubricRevision": "sha256:162e18ba4030237561a5400173cbb98dd5ebc19129dc2e045439424e5651d3dc",
+    "fingerprint": "sha256:08f37cdaf10289dcfa46f84e0bf831d20b419b71452049d65743357211e2679c",
+    "passedAt": "2026-12-28T22:11:58.663546Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8eb13a87f44d70df19ce4863f2087fd0565213d598b4330d939f2b308038d61",
+    "rubricRevision": "sha256:162e18ba4030237561a5400173cbb98dd5ebc19129dc2e045439424e5651d3dc",
+    "fingerprint": "sha256:08f37cdaf10289dcfa46f84e0bf831d20b419b71452049d65743357211e2679c",
+    "passedAt": "2026-12-28T22:11:58.663546Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+   "toTitle": "Vereinfachte Bilanz erstellen",
+   "to": {
+    "block": "reading-a-balance-sheet",
+    "unitId": "47de3f86-d8b9-5410-ab8c-bf563d0000be"
+   },
+   "turn": 74,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 62,
+   "goalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "edf93121-826b-58db-8c71-77acfece884e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:09:25.514Z",
+   "endedAt": "2026-12-28T22:10:27.265Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:10:27.876Z",
+   "endedAt": "2026-12-28T22:12:20.681Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2": "Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen",
+  "4d64efdb-d8d1-5765-877d-0072d7d5249a": "Entscheidungen über Beschaffung und Absatz beurteilen",
+  "edf93121-826b-58db-8c71-77acfece884e": "Regenjacken: Ein Hersteller stellt die Weichen",
+  "04c17efe-4451-52bd-8116-1042d1501c41": "Vereinfachte Bilanz erstellen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04": "Direkte und indirekte Steuern vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6203,
+  "learnerUsd": 0.1095,
+  "totalUsd": 0.7298
+ },
+ "startedAt": "2026-12-28T22:09:25.514Z",
+ "finishedAt": "2026-12-28T22:12:20.681Z",
+ "transcript": [
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen\n\n**Eine Stuhlwerkstatt:** Frau Okoro gehört eine Werkstatt, die Schulen beliefert. Sie will mehr Gewinn. Zwei Vorschläge liegen auf dem Tisch:\n\n- **Reste:** Holzreste werden zu Streben verarbeitet. Das spart 800 € Holz im Monat.\n- **Kontrolle:** Niemand prüft mehr die fertigen Stühle. Das spart 1.500 € Lohn im Monat.\n\n**Die Leitfrage:** Wenn der Betrieb *einem* Ziel näher kommt, was passiert mit dem anderen?\n\n- **Zielharmonie:** Die Ziele fördern einander. Beim Vorschlag Reste steigt der Gewinn, und zugleich sinkt der Abfall.\n- **Zielkonflikt:** Ein Ziel behindert das andere.\n- **Zielneutralität:** Das eine Ziel bleibt vom anderen unberührt.\n\n**Jetzt du:** Der Vorschlag Kontrolle spart fast doppelt so viel wie der Vorschlag Reste. Ist er deshalb besser? Überlege kurz, wie ihn wohl **die Eigentümerin, die Schulen und die Beschäftigten** sehen, und ob sich das **nach einem Jahr** ändern könnte.\n\nEine erste Vermutung reicht. Wenn du an diesem Ziel schon gearbeitet hast, schreib dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen**\n\nFrau Okoro hat eine Stuhlwerkstatt, die Schulen beliefert. Sie will mehr Gewinn, und zwei Vorschläge liegen vor:\n\n- **Reste:** Holzreste werden zu Streben verarbeitet. Das spart 800 € Holz im Monat.\n- **Kontrolle:** Niemand prüft mehr die fertigen Stühle. Das spart 1.500 € Lohn im Monat.\n\nDer zweite Vorschlag spart mehr. Aber ist er auch besser?\n\nDafür fragst du bei zwei Zielen immer: **Wenn der Betrieb dem einen näher kommt, was passiert mit dem anderen?**\n\n| Zielbeziehung | Bedeutung | Beispiel |\n|---|---|---|\n| **Zielharmonie** | Die Ziele fördern einander. | „Reste“ erhöht den Gewinn und senkt zugleich den Abfall. |\n| **Zielkonflikt** | Die Ziele behindern einander. | „Kontrolle“ erhöht zunächst den Gewinn, senkt aber die Qualität. |\n| **Zielneutralität** | Die Ziele sind voneinander unabhängig. | „Kontrolle“ ändert nichts am Lärm der Sägen. |\n\n**Jetzt du:** Angenommen, Frau Okoro schafft die Kontrolle ab.\n\n1. Wie bewerten das wohl die **Schulen** und die **Beschäftigten**, und an welchem Ziel messen sie es jeweils?\n2. Könnte sich die Entscheidung nach ein oder zwei Jahren auch für **Frau Okoro selbst** anders darstellen? Warum?\n\nEine erste Vermutung in eigenen Worten reicht. Wenn du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die **Schulen** finden das schlecht, weil sie sichere und haltbare Stühle wollen (Ziel Qualität), und die **Beschäftigten** auch, weil sie um ihre Stellen oder Stunden fürchten (Ziel sichere Arbeitsplätze). Für **Frau Okoro** könnte es nach ein, zwei Jahren kippen: Wenn mehr kaputte Stühle geliefert werden, gibt es Reklamationen und die Schulen bestellen woanders, dann sinkt ihr Gewinn trotz der gesparten 1.500 € im Monat.",
+   "coach": [
+    "Das passt gut. Du hast jeder Gruppe ihr eigenes Ziel zugeordnet und eine nachvollziehbare Wirkungskette erklärt: weniger Kontrolle, mehr kaputte Stühle, Reklamationen, verlorene Aufträge, weniger Gewinn. Für Schulen und Beschäftigte steht die Abschaffung der Kontrolle also **im Konflikt** mit ihrem Ziel. Bei Frau Okoro hängt das Urteil davon ab, welchen **Zeitraum** man betrachtet.\n\nJetzt probierst du das selbst an einem neuen Fall, bei dem du die Zielbeziehungen ausdrücklich benennst.\n\n### Vollere Touren beim Paketdienst\n\nEin erfundener Paketdienst liefert jeden Tag 1.200 Pakete aus. Bisher fährt er 10 Touren mit je 120 Paketen. Eine Tour kostet 240 Euro. Um Kosten zu senken, packt er nun 150 Pakete in jede Tour. Jetzt genügen 8 Touren. Im Modell bleiben Strecke, Kosten und Abgase je Tour gleich.\n\nIm ersten Jahr tragen die Fahrerinnen und Fahrer mehr und machen kaum Pausen. Die Schulung der Auszubildenden im Büro läuft weiter wie bisher.\n\nIm zweiten Jahr sind viele Fahrer krank, und einige kündigen. Vertretungen und neue Leute kosten 300 Euro am Tag. Weil Pakete zu spät kommen, wechseln zwei Händler zur Konkurrenz. Dadurch sinkt der Gewinn um weitere 250 Euro am Tag.\n\n**a)** Berechne die Kosten je Paket vor und nach der Änderung und die Ersparnis am Tag im ersten Jahr. Bestimme dann, wie das Ziel „Kosten senken“ im ersten Jahr zu diesen drei Zielen steht: weniger Abgase, gesunde Fahrer, gute Schulung im Büro. Begründe jeweils.\n\n**b)** Erkläre, warum eine Fahrerin und die Stadt die Änderung im ersten Jahr verschieden bewerten.\n\n**c)** Der Chef sagt: „Vollere Touren sparen jeden Tag Geld. Also sind sie auch auf Dauer gut für den Gewinn.“ Prüfe das mit den Zahlen des zweiten Jahres. Begründe damit, warum er ein langfristiges Ziel braucht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kosten je Paket**\n- Vorher: 10 Touren · 240 € = 2.400 € am Tag, 2.400 € : 1.200 Pakete = **2,00 € je Paket**\n- Nachher: 8 Touren · 240 € = 1.920 € am Tag, 1.920 € : 1.200 = **1,60 € je Paket**\n- Ersparnis im ersten Jahr: 2.400 € − 1.920 € = **480 € am Tag** (Probe: 0,40 € · 1.200 = 480 €)\n\nZielbeziehungen zu „Kosten senken“ im ersten Jahr:\n- **Weniger Abgase: Zielharmonie.** Es sind nur noch 8 statt 10 Touren, und bei gleichen Abgasen je Tour sinken sie um 20 %.\n- **Gesunde Fahrer: Zielkonflikt.** Die Fahrer tragen mehr und machen kaum Pausen, das belastet ihre Gesundheit, auch wenn die Krankheitsfälle erst später auftauchen.\n- **Gute Schulung im Büro: Zielneutralität.** Die Schulung läuft unverändert weiter, die volleren Touren haben darauf keinen Einfluss.\n\n**b)** Die Fahrerin misst die Änderung an ihrer Gesundheit und ihren Arbeitsbedingungen. Sie muss 150 statt 120 Pakete schaffen und hat kaum Pausen, deshalb bewertet sie es schlecht. Die Stadt achtet zum Beispiel auf saubere Luft und weniger Verkehr. Für sie sind 2 Touren weniger gut.\n\n**c)** Im zweiten Jahr: 480 € Ersparnis − 300 € Vertretungen und neue Leute − 250 € Gewinnverlust durch die Händler = **−70 € am Tag**. Der Gewinn ist also um 70 € am Tag niedriger als vor der Änderung, obwohl die Touren weiterhin Geld sparen. Der Satz vom Chef stimmt deshalb nicht. Er braucht ein langfristiges Ziel, etwa „dauerhaft Gewinn sichern mit gesunden Fahrern und zuverlässiger Lieferung“, weil man sonst nur die schnelle Ersparnis sieht und die späteren Folgen übersieht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen“ ist damit aus meiner Sicht erreicht und gespeichert.\n\n- **a)** Die Rechnung stimmt (2,00 € auf 1,60 €, 480 € Ersparnis am Tag). Du hast alle drei Zielbeziehungen richtig bestimmt und aus der Wirkung der Maßnahme begründet.\n- **b)** Du hast die unterschiedlichen Urteile klar auf die unterschiedlichen Ziele von Fahrerin und Stadt zurückgeführt.\n- **c)** −70 € am Tag stimmt, und die Aussage des Chefs ist damit für diesen Fall widerlegt.\n\nEine Ergänzung zu c): Im ersten Jahr stehen „Kosten senken“ und „gesunde Fahrer“ im Konflikt. Auf Dauer **fördern** gesunde Fahrer aber den Gewinn, weil Vertretungen wegfallen und pünktlich geliefert wird. Mit dieser Zielbeziehung kannst du ein langfristiges Ziel besonders gut begründen.\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**, die würde ich zuerst machen. Danach käme als nächstes Thema „Entscheidungen über Beschaffung und Absatz beurteilen“.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4d64efdb-d8d1-5765-877d-0072d7d5249a"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Deck die Antwort dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Entscheidungen über Beschaffung und Absatz beurteilen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Entscheidungen über Beschaffung und Absatz beurteilen**\n\nFrau Okoro lässt ihre Stühle lackieren. Der alte Lack reizt beim Trocknen die Atemwege. Ein neuer Lack auf Wasserbasis tut das nicht, ist aber teurer. Beide sind erlaubt. Soll sie wechseln?\n\n- **Beschaffung:** Was kauft der Betrieb ein, bei wem und zu welchem Preis?\n- **Absatz:** Was verkauft er, zu welchem Preis, auf welchem Weg und mit welcher Werbung?\n\n| Schätzung im Modell | alter Lack | neuer Lack |\n|---|---|---|\n| Preis je Stuhl | 90 € | 92 € |\n| Kosten je Stuhl | 80 € | 84 € |\n| verkaufte Stühle im Jahr | 4.000 | 3.800 |\n| Stuhl hält | 10 Jahre | 8 Jahre |\n| **Gewinn im Jahr** | **40.000 €** | **30.400 €** |\n\nZum Beurteilen helfen vier Blickwinkel:\n- **Kundeninteressen:** Preis, Qualität, Haltbarkeit\n- **Ökologisch:** Folgen für die Natur\n- **Sozial:** Folgen für Menschen, etwa Gesundheit, Lohn und Stellen\n- **Ethisch:** Behandeln wir andere richtig, zum Beispiel ehrlich und ohne sie krank zu machen?\n\nEin häufiger Denkfehler ist: „Erlaubt ist erlaubt, also ist jede Wahl gleich gut.“ Das Gesetz zieht aber nur eine Grenze.\n\n**Deine erste Einschätzung:** Würdest du wechseln? Nenne den stärksten Grund dafür und den stärksten dagegen, und sag, welcher für dich schwerer wiegt. Wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d64efdb-d8d1-5765-877d-0072d7d5249a"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen“ hast du heute geschafft, und es ist gespeichert.\n\nBeim nächsten Mal geht es mit „Entscheidungen über Beschaffung und Absatz beurteilen“ und Frau Okoros Lackfrage weiter. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Entscheidungen über Beschaffung und Absatz beurteilen**\n\nEs geht darum, zu erklären, **warum** ein Betrieb beim Einkauf und Verkauf so entscheidet, und diese Entscheidung zu **beurteilen**.\n\n**Ein Beispiel:** Frau Okoro lässt ihre Stühle lackieren. Der alte Lack reizt beim Trocknen die Atemwege, ein neuer Lack auf Wasserbasis nicht. Beide sind erlaubt.\n\n| Schätzung im Modell | alter Lack | neuer Lack |\n|---|---|---|\n| Preis je Stuhl | 90 € | 92 € |\n| Kosten je Stuhl | 80 € | 84 € |\n| verkaufte Stühle im Jahr | 4 000 | 3 800 |\n| Stuhl hält | 10 Jahre | 8 Jahre |\n\nZwei Begriffe dazu:\n- **Beschaffung:** Was kauft der Betrieb ein, bei wem und zu welchem Preis?\n- **Absatz:** Was verkauft er, zu welchem Preis, auf welchem Weg und mit welcher Werbung?\n\n**Deine erste Einschätzung:** Sollte Frau Okoro wechseln? Nenne den stärksten Grund dafür und den stärksten dagegen, gern mit Zahlen aus der Tabelle, und sag, welcher für dich schwerer wiegt.\n\nDas muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher nicht wechseln: Dafür spricht, dass der neue Lack die Atemwege nicht reizt, aber dagegen wiegt für mich schwerer, dass der Gewinn von 4 000 · (90 € − 80 €) = 40 000 € auf 3 800 · (92 € − 84 €) = 30 400 € sinkt, also um 9 600 € im Jahr, und die Stühle auch noch 2 Jahre kürzer halten. Ganz sicher bin ich aber nicht, weil die Gesundheit der Leute, die lackieren, auch viel zählt.",
+   "coach": [
+    "**Gut abgewogen.** Deine Rechnung stimmt, du hast einen Grund auf jeder Seite genannt und gesagt, welcher für dich schwerer wiegt.\n\n- **Haltbarkeit:** Das ist vor allem ein Argument aus Sicht der Kundschaft. Sie zahlt beim alten Lack 9 € je Nutzungsjahr (90 € : 10), beim neuen 11,50 € (92 € : 8).\n- **Deine Unsicherheit** ist berechtigt. Wie stark der Lack reizt, ist eine Tatsachenfrage. Ob Gesundheit mehr zählt als 9 600 € Gewinn, ist eine Wertfrage. Und die 3 800 verkauften Stühle sind nur eine Schätzung.\n\nJetzt ein neuer Fall, bei dem auch die ökologische und die ethische Seite drankommen:\n\n### Die kleinere Schokoladentafel\n\nDie erfundene Schokoladenwerkstatt Tamm kaufte ihren Kakao bisher bei einem Händler. Er kostete 0,40 € je Tafel zu 100 g. Qualität und Preis schwankten von Monat zu Monat. Woher der Kakao kam, konnte der Händler nicht sagen.\n\nJetzt kauft Tamm bei einer Kooperative, einem gemeinsamen Betrieb von Bäuerinnen und Bauern, hier in einem Modellland. Der Kakao kostet 0,60 € je Tafel zu 100 g. Preis und Qualität sind für fünf Jahre vereinbart. Unabhängige Prüfer bestätigen, dass dort keine Kinder arbeiten.\n\nBisher kostet eine Tafel mit 100 g 2,00 €. Tamm erwägt zwei Verkaufsvarianten:\n- **Variante Preis:** Die Tafel behält 100 g und kostet 2,20 €.\n- **Variante Klein:** Die Tafel hat nur noch 90 g und kostet weiter 2,00 €. Die Verpackung bleibt bis auf die neue Gewichtsangabe unverändert. Die neue Grammzahl steht klein auf der Rückseite.\n\nNimm an, dass beide Varianten rechtlich erlaubt sind.\n\n**a)** Erkläre mit zwei Gründen, warum Tamm trotz des höheren Preises bei der Kooperative kauft. Führe jeden Grund bis zu einem Ziel des Unternehmens.\n\n**b)** Berechne für beide Varianten den Preis für 100 g. Beurteile die Varianten dann nach den Interessen der Kundschaft und nach einem ökologischen Kriterium.\n\n**c)** Der Verkaufsleiter sagt: „Die Grammzahl steht auf der Packung, und erlaubt ist es auch. Also ist die Variante Klein ethisch in Ordnung.“ Sag, was daran stimmt, und finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Mitarbeiter urteilt: „Wir sollten wieder beim Händler kaufen, denn er ist günstiger.“ Erschließe, was diesem Urteil fehlt. Ergänze einen starken Gegengrund und eine Abwägung.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Warum Kooperative?**\n1. Preis und Qualität sind für fünf Jahre fest → Tamm kann besser planen und kalkulieren, die Tafeln schmecken gleichbleibend → Kundschaft bleibt treu → Ziel: sicherer Umsatz und Gewinn auf Dauer.\n2. Geprüft ohne Kinderarbeit → Tamm kann damit werben und vermeidet einen Skandal → guter Ruf, manche zahlen dafür mehr → Ziel: Absatz und Gewinn sichern. Außerdem kann es auch ein eigenes ethisches Ziel sein, verantwortlich zu wirtschaften.\n\n**b) Preis je 100 g**\n- Variante Preis: 2,20 €\n- Variante Klein: 2,00 € : 90 g · 100 g ≈ 2,22 € (Probe: 2,22 · 0,9 ≈ 2,00)\n\nKundschaft: Variante Preis ist besser. Sie ist je 100 g etwas billiger, und man sieht die Erhöhung sofort und kann selbst entscheiden. Bei Klein merkt man es vielleicht gar nicht. Für Klein spricht nur, dass man an der Kasse weiter 2,00 € zahlt und manche auch weniger Schokolade wollen.\n\nÖkologisch (Verpackungsmüll je 100 g Schokolade): Variante Klein braucht ungefähr gleich viel Verpackung für weniger Inhalt, also etwa 11 % mehr je 100 g (100 : 90 ≈ 1,11). Da ist Variante Preis besser. Das gilt, wenn die Leute insgesamt gleich viel Schokolade essen.\n\n**c)** Es stimmt, dass es erlaubt ist und die Angabe nicht gelogen ist. Der Denkfehler ist, aus „erlaubt“ gleich „ethisch in Ordnung“ zu machen. Das Gesetz ist nur eine Mindestgrenze. Die Verpackung sieht gleich aus und die Zahl steht klein hinten, also rechnet Tamm wohl damit, dass viele es nicht merken. Das nutzt das Vertrauen aus und ist für mich nicht fair.\n\n**d)** Dem Urteil fehlen weitere Kriterien außer dem Preis (Qualität, Planbarkeit, Herkunft, Kinderarbeit) und eine Abwägung. Es stimmt zwar, dass der Händler 0,20 € je Tafel günstiger war (0,60 € − 0,40 €).\nGegengrund: Beim Händler weiß niemand, woher der Kakao kommt, also kann Kinderarbeit nicht ausgeschlossen werden.\nAbwägung: Für mich wiegt das schwerer als die 0,20 €, weil Kinder geschützt werden müssen und ein Skandal Tamm viel mehr kosten könnte. Anders wäre es vielleicht, wenn die Kundschaft den höheren Preis gar nicht zahlt und Tamm dadurch Verlust macht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das ist dir sehr gut gelungen. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Einkauf (a):** Du hast beide Gründe Schritt für Schritt bis zu einem Unternehmensziel geführt.\n- **Varianten (b):** Der Vergleich für dieselbe Menge stimmt (2,20 € gegenüber etwa 2,22 € je 100 g). Stark ist auch, dass du beim Verpackungsmüll deine Annahme dazugesagt hast.\n- **Ethik (c):** Du trennst klar zwischen „erlaubt“ und „fair“ und begründest das mit der unveränderten Verpackung.\n- **Rückwärts (d):** Gegengrund und Abwägung sind da, und du nennst sogar, unter welcher Bedingung dein Urteil kippen könnte.\n\nEin kleiner Feinschliff zu d): Dass der Händler nicht weiß, woher der Kakao kommt, **beweist** keine Kinderarbeit. Du hast das richtig als „nicht ausgeschlossen“ formuliert, und so genau solltest du auch in einer Prüfung bleiben.\n\nAls Nächstes wird die Prüfungsaufgabe **„Regenjacken: Ein Hersteller stellt die Weichen“** vorgeschlagen. Darin geht es um Unternehmensziele, Interessengruppen und zwei Pläne für Einkauf und Verkauf. Du bearbeitest sie allein und ohne Hilfen, bewertet wird nach der Abgabe.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d64efdb-d8d1-5765-877d-0072d7d5249a",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "edf93121-826b-58db-8c71-77acfece884e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regenjacken: Ein Hersteller stellt die Weichen\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nDer Hersteller Regenpfad verkauft Regenjacken. Das Unternehmen und alle Zahlen sind erfunden.\n\n### Material: Der Reparaturdienst\n\nVor drei Jahren hat Regenpfad eine Werkstatt eröffnet. Seitdem kann man beschädigte Jacken für 15 Euro reparieren lassen. Aus dem ersten Jahr ist bekannt:\n\n- 1 500 beschädigte Jacken wurden repariert und weiter getragen.\n- Zwei erfahrene Fachkräfte wechselten aus der Nähhalle in die Werkstatt. Eine neue Jacke kam nun nach 9 statt nach 5 Tagen bei der Kundschaft an. Die übrigen Beschäftigten der Nähhalle machten Überstunden.\n- Auf dem Dach des Bürohauses gewinnt Regenpfad eigenen Solarstrom. Die Werkstatt änderte nichts an der Anlage und an ihrem Ertrag.\n\nDie Tabelle zeigt für jedes Jahr, um wie viel der Gewinn im Modell vom erwarteten Gewinn desselben Jahres ohne Reparaturdienst abweicht.\n\n| erstes Jahr | zweites Jahr | drittes Jahr |\n|---|---|---|\n| −40 000 Euro | −10 000 Euro | +60 000 Euro |\n\nIm ersten Jahr musste Regenpfad die Werkstatt einrichten. In einer Umfrage im dritten Jahr sagten 800 neue Kundinnen und Kunden, dass sie durch Bekannte vom Reparaturdienst erfahren hatten.\n\n### Material: Der neue Stoff\n\nFür die nächste Jacke braucht Regenpfad einen Stoff. Zwei Webereien bieten ihn an, Lumo und Karsa. Zu jedem Angebot gibt es einen Plan. Lumo webt aus wiederverwerteten Fasern, Karsa aus neuen Fasern, die aus Erdöl gemacht werden. Das Gas CO₂ erwärmt das Klima.\n\n| | Plan Lumo | Plan Karsa |\n|---|---|---|\n| Stoffkosten je Jacke | 20 Euro | 26 Euro |\n| übrige Kosten je Jacke | 85 Euro | 85 Euro |\n| Verkaufspreis je Jacke | 120 Euro | 129 Euro |\n| erwarteter Absatz im Jahr | 10 000 Jacken | 8 000 Jacken |\n| Lieferzeit des Stoffs | 10 Wochen | 2 Wochen |\n| Jacke hält etwa | 5 Jahre | 6 Jahre |\n| Ausstoß von CO₂ bei der Herstellung je Jacke | 8 Kilogramm | 12 Kilogramm |\n| längste Schicht in der Weberei, unabhängig geprüft | 12 Stunden | 8 Stunden |\n\n---\n\n### Aufgaben\n\n**A.** Mit dem Reparaturdienst verfolgt Regenpfad das Ziel, dass Jacken lange genutzt werden. Finde im Material drei weitere Ziele, die das Unternehmen haben kann:\n- eines, das der Reparaturdienst im ersten Jahr fördert\n- eines, das der Reparaturdienst im ersten Jahr behindert\n- eines, auf das der Reparaturdienst im ersten Jahr keinen Einfluss hat\n\nBegründe jede Beziehung mit dem Material und nenne ihren Fachbegriff. Wähle dann eine Interessengruppe, deren Ziel der Reparaturdienst im ersten Jahr fördert, und eine, deren Ziel er behindert. Erkläre mit diesen Zielen, warum die beiden den Dienst verschieden bewerten.\n\n**B.** Am Ende des ersten Jahres sagte ein Miteigentümer: „Die Zahlen sind eindeutig. Wer Gewinn machen will, darf sich so einen Dienst nicht leisten.“ Berechne, wie sich der Gewinn in allen drei Jahren zusammen durch den Dienst verändert hat. Erschließe aus dem Material eine plausible Erklärung dafür, wie der Dienst den Gewinn im dritten Jahr erhöht haben kann. Gib sie in mindestens zwei Schritten an. Beurteile dann die Aussage und begründe, warum Regenpfad langfristige Ziele verfolgen sollte.\n\n**C.** Berechne für beide Pläne den erwarteten Gewinn im Jahr. Erkläre dann für jeden Plan, warum sich ein Unternehmen für ihn entscheiden könnte. Nenne dazu je ein Ziel des Unternehmens und führe in Schritten von einer Angabe aus der Tabelle zu diesem Ziel. Berechne außerdem, wie viel Gewinn je Jacke beim Plan Karsa bliebe, wenn der Verkaufspreis nur 120 Euro wäre. Erkläre damit, wie Einkauf und Verkaufspreis zusammenhängen.\n\n**D.** Entscheide, welchen Plan Regenpfad wählen soll. Vergleiche dafür beide Pläne nach den Interessen der Kundschaft, nach einem ökologischen und nach einem sozialen Kriterium. Stütze jeden Vergleich auf eine Angabe aus dem Material. Stelle dann die Gründe gegenüber, die aus deiner Sicht am stärksten für und gegen deinen Plan sprechen. Begründe mit einem ethischen Maßstab, den du nennst, welcher Grund schwerer wiegt. Regenpfad möchte für deinen Plan so werben: „Dieser Stoff ist besser für die Beschäftigten und besser fürs Klima als der andere.“ Gib außerdem an, ob das Material diesen Satz belegt, und begründe das mit einer Angabe.\n\n---\n\nViel Erfolg! Schick mir deine Lösung, wenn alle vier Teile fertig sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "edf93121-826b-58db-8c71-77acfece884e",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edf93121-826b-58db-8c71-77acfece884e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edf93121-826b-58db-8c71-77acfece884e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ziele**\n\n- **Gefördert: Ressourcen schonen und Abfall vermeiden.** 1 500 beschädigte Jacken wurden repariert und weiter getragen, statt im Müll zu landen. Fachbegriff: **Zielharmonie** (komplementäre Ziele).\n- **Behindert: schnell liefern.** Zwei Fachkräfte fehlen in der Nähhalle, die Lieferzeit stieg von 5 auf 9 Tage. Fachbegriff: **Zielkonflikt**.\n- **Kein Einfluss: eigenen Solarstrom erzeugen.** Die Werkstatt änderte nichts an der Anlage und am Ertrag. Fachbegriff: **Zielneutralität** (Indifferenz).\n\nInteressengruppen:\n- **Kundschaft mit beschädigter Jacke:** Sie will ihre Jacke lange und günstig nutzen. Für 15 € statt eines Neukaufs geht das, also bewertet sie den Dienst gut.\n- **Beschäftigte in der Nähhalle:** Sie wollen eine normale Arbeitszeit und Freizeit. Weil zwei Fachkräfte fehlen, machen sie Überstunden, also sehen sie den Dienst eher kritisch.\n\n**B. Gewinn**\n\n−40 000 € − 10 000 € + 60 000 € = **+10 000 €** in drei Jahren zusammen.\n\nErklärung: Kundschaft ist mit der Reparatur zufrieden → erzählt Bekannten davon (800 neue Kundinnen und Kunden haben so davon erfahren) → diese kaufen bei Regenpfad → mehr Umsatz → mehr Gewinn.\n\nUrteil: Die Aussage stimmt so nicht. Im ersten Jahr war der Gewinn zwar um 40 000 € niedriger, aber da musste die Werkstatt erst eingerichtet werden. Über drei Jahre ist das Ergebnis positiv. Deshalb sollte Regenpfad langfristig denken: Kosten fallen oft sofort an, der Nutzen wie Ruf und Kundenbindung erst später. Ganz sicher ist die Erklärung aber nicht: Die Umfrage zeigt nicht, wie viel von den 60 000 € wirklich durch die neuen Leute kommt.\n\n**C. Gewinn der Pläne**\n\n- Lumo: 120 € − 20 € − 85 € = 15 € je Jacke; · 10 000 = **150 000 €**\n- Karsa: 129 € − 26 € − 85 € = 18 € je Jacke; · 8 000 = **144 000 €**\n\nFür Lumo, Ziel hoher Gewinn: Stoff nur 20 € → niedrigere Kosten → Verkaufspreis 120 € möglich → 10 000 statt 8 000 Jacken → 150 000 € Gewinn, also 6 000 € mehr.\n\nFür Karsa, Ziel zufriedene und treue Kundschaft: Stoff kommt in 2 statt 10 Wochen → Regenpfad kann schnell nachbestellen, wenn mehr verkauft wird → Jacken sind seltener ausverkauft → Kundschaft ist zufrieden und bleibt.\n\nKarsa bei 120 €: 120 € − 26 € − 85 € = **9 € je Jacke** (halb so viel wie 18 €). Zusammenhang: Der teurere Einkauf muss über den Verkaufspreis wieder hereinkommen. Sonst schrumpft der Gewinn je Jacke. Ein höherer Preis kann aber dazu führen, dass weniger Leute kaufen.\n\n**D. Entscheidung: Karsa**\n\n- **Kundschaft:** Karsa hält 6 statt 5 Jahre. Je Nutzungsjahr: 129 € : 6 = 21,50 €, bei Lumo 120 € : 5 = 24 €. An der Kasse ist Lumo aber 9 € billiger.\n- **Ökologisch (CO₂):** Lumo ist besser. Je Jacke 8 statt 12 kg, je Nutzungsjahr 1,6 statt 2 kg, insgesamt 80 t statt 96 t im Jahr.\n- **Sozial (Arbeitsbedingungen):** Karsa ist besser, längste Schicht 8 statt 12 Stunden.\n\nStärkster Grund für Karsa: die 8-Stunden-Schicht. Stärkster Grund dagegen: mehr CO₂ und Fasern aus Erdöl.\n\nMaßstab **Menschenwürde**: Menschen dürfen nicht bloß als Mittel für billigen Stoff benutzt werden. 12-Stunden-Schichten gefährden direkt die Gesundheit und erhöhen die Unfallgefahr. Deshalb wiegt das für mich schwerer als 4 kg CO₂ je Jacke, auch wenn der Klimaschaden ebenfalls Menschen trifft. Dazu verzichtet Regenpfad auf 6 000 € Gewinn, das halte ich für vertretbar.\n\n**Werbesatz:** Er ist **nicht belegt**. Für meinen Plan Karsa stimmt nur der erste Teil (8 statt 12 Stunden). Der zweite ist falsch, denn Karsa verursacht 12 kg statt 8 kg CO₂ je Jacke. Regenpfad dürfte also nur mit den kürzeren geprüften Schichten werben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**Nach meiner Einschätzung ist diese Prüfungsaufgabe gemeistert, und das Ergebnis ist gespeichert.** Starke Leistung!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Ziele | 3 / 3 | Alle drei Beziehungen mit Beleg und richtigem Fachbegriff. Bei Kundschaft und Nähhalle zeigst du klar, warum sie den Dienst verschieden bewerten. |\n| **B** Langfristigkeit | 3 / 3 | +10 000 € richtig, die Erklärung läuft in mehreren Schritten, und du begründest, warum das erste Jahr allein nicht reicht. |\n| **C** Zwei Pläne | 3 / 3 | 150 000 € und 144 000 € stimmen, beide Pläne führen zu einem Ziel, und der Zusammenhang mit den 9 € je Jacke ist erklärt. |\n| **D** Entscheidung | 3 / 3 | Drei Vergleiche mit Angaben, eine echte Abwägung mit genanntem Maßstab und eine richtige Prüfung des Werbesatzes. |\n\n**Im Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung sagt ausdrücklich, dass die zusätzlichen Erlöse **höher als die zusätzlichen Kosten** sein müssen. Mehr Umsatz allein bringt noch keinen Gewinn. Diesen halben Satz kannst du beim nächsten Mal ergänzen.\n- **C:** Für Karsa nennt sie vor allem die längere Haltbarkeit, die zu Weiterempfehlungen führen kann. Dein Weg über die kurze Lieferzeit zählt genauso.\n- **D:** Sie lässt auch Lumo als Entscheidung zu, begründet mit dem Klimaschutz für spätere Menschen. Entscheidend ist die Abwägung, nicht welchen Plan du wählst.\n\nAls Nächstes wird **„Vereinfachte Bilanz erstellen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "edf93121-826b-58db-8c71-77acfece884e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edf93121-826b-58db-8c71-77acfece884e",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edf93121-826b-58db-8c71-77acfece884e",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "04c17efe-4451-52bd-8116-1042d1501c41"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vereinfachte Bilanz erstellen\n\nEine Bilanz beantwortet für einen bestimmten Tag, den **Stichtag**, zwei Fragen:\n- **Aktiva (links):** Welches Vermögen hat der Betrieb?\n- **Passiva (rechts):** Wie ist dieses Vermögen finanziert?\n\nProbier es gleich selbst. Wenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n### Kanus zum Verleihen, Kanus zum Verkaufen\n\nJaro führt einen Kanuverleih. Am 31. Oktober schreibt er auf:\n- 20 Kanus, die er jede Saison verleiht: 24 000 €\n- 4 neue Kanus, die er weiterverkaufen will: 5 000 €\n- Transporter für die Kanus: 15 000 €\n- Geld, das zwei Vereine ihm noch schulden: 2 000 €\n- Guthaben auf dem Geschäftskonto: 7 000 €\n- Bankkredit, der noch zurückzuzahlen ist: 18 000 €\n- unbezahlte Rechnung einer Werkstatt: 3 000 €\n- Bootshaus: gemietet, für den Vermieter 90 000 € wert\n\n**a)** Erstelle die vereinfachte Bilanz. Schreib jede Seite als Liste mit Posten und Beträgen. Trenne links Anlagevermögen und Umlaufvermögen. Gib auf beiden Seiten die Bilanzsumme an.\n\n**b)** Erkläre, warum die Kanus an zwei verschiedenen Stellen stehen und warum das Bootshaus fehlt.\n\n**c)** Jaros Mitarbeiter sagt: „Dein Eigenkapital reicht. Also können wir sofort einen zweiten Transporter für 30 000 € vom Konto bezahlen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr später beträgt das Anlagevermögen 33 000 €, das Umlaufvermögen 12 000 € und das Eigenkapital 28 000 €. Berechne die Schulden. Erkläre dann mit Vermögen und Schulden, warum das Eigenkapital gesunken ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04c17efe-4451-52bd-8116-1042d1501c41",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

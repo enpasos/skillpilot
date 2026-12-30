@@ -1,0 +1,741 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d32a5638-577b-541e-a115-136a44f328bc",
+ "label": "who-to-trust-when-shopping",
+ "title": "Wem man beim Einkaufen glauben kann",
+ "taskId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+ "contentSha256": "sha256:64c08059f2a1353730c9408887392bb15ad41fc1d1be953085e2ce56e363a95d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 150,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/autopilot/walk-autopilot-transcript-150.json",
+   "finalSha256": "sha256:6cb129e0ecac30f023d6b30cac564a1d41b7a654e62bd6497b4c3187a7d2c529",
+   "sha256": "sha256:b4350bf83a087700babbe987eb95f14f8ced1b003c21b83161932eabf5ed523b",
+   "bytes": 524795,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+   "chosenBy": "backend",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+     "completed": true,
+     "turn": 86,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+     "completed": true,
+     "turn": 89,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 87,
+   "conversation": 17,
+   "stoppedAtGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 88,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b3420d1a685001b2bb84e69cae5f9943fd388fb5409f4dc6a3e278552ed383bf",
+    "rubricRevision": "sha256:07321bb8e86ea3f36fe4b6a335d814cda238f29113275adab7a072406960cea0",
+    "fingerprint": "sha256:ced24ab84300d69dec4cd5acb5c57513f5ab5ec78c15d9d79068bbf77362f193",
+    "passedAt": "2026-12-28T21:36:32.711324Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 90,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b3420d1a685001b2bb84e69cae5f9943fd388fb5409f4dc6a3e278552ed383bf",
+    "rubricRevision": "sha256:07321bb8e86ea3f36fe4b6a335d814cda238f29113275adab7a072406960cea0",
+    "fingerprint": "sha256:ced24ab84300d69dec4cd5acb5c57513f5ab5ec78c15d9d79068bbf77362f193",
+    "passedAt": "2026-12-28T21:36:32.711324Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+   "toTitle": "Siegel und Produktinformationen prüfen",
+   "to": {
+    "block": "what-product-labels-tell-us",
+    "unitId": "07f494cf-c8e5-5935-b32b-da8f556e1b3f"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 89,
+   "goalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:34:30.041Z",
+   "endedAt": "2026-12-28T21:35:20.613Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:35:21.237Z",
+   "endedAt": "2026-12-28T21:36:39.632Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e673342c-693a-562f-a71d-2f44be1b0eb3": "Werbung und Empfehlungen in sozialen Medien untersuchen",
+  "a60e0541-80e1-5f94-86fd-073f5a00bee8": "Kaufentscheidungen bei knappem Geld begründen",
+  "9f375c0b-cf51-5663-b38d-beb714acbc7c": "Eine Handcreme, drei Empfehlungen",
+  "722b6a2e-352b-5f57-9ae1-2ac20934adce": "Siegel und Produktinformationen prüfen",
+  "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26": "Mateo und der Elektroroller",
+  "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5": "Vertragsschluss und Vertragsfolgen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.464,
+  "learnerUsd": 0.1272,
+  "totalUsd": 0.5912
+ },
+ "startedAt": "2026-12-28T21:34:30.041Z",
+ "finishedAt": "2026-12-28T21:36:39.632Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage des Händlers**\n\n*Gesamtkosten*\n- Händler: 12 · 100 = 1 200 Euro, also 1 200 − 1 200 = **0 Euro** Kosten\n- Bank: 24 · 55 = 1 320 Euro, also 1 320 − 1 200 = **120 Euro** Kosten\n\n*Budget* (Überschuss bisher: 1 050 − 930 = 120 Euro)\n- Monat 1–6: 120 − 15 = 105 Euro\n- ab Monat 7: 105 − 40 = 65 Euro\n\n| | Monat 1–6 | ab Monat 7 |\n|---|---|---|\n| Händler (100 Euro) | 5 Euro übrig | **35 Euro fehlen** (Monat 7–12) |\n| Bank (55 Euro) | 50 Euro übrig | 10 Euro übrig |\n\n- **„Günstiger“:** Das stimmt hier, weil er 0 Euro Kosten hat und die Bank 120 Euro. Allgemein folgt das aber bei unterschiedlichen Laufzeiten nicht allein aus dem Zins. Der effektive Jahreszins ist ein Wert pro Jahr, und die Gesamtkosten hängen auch davon ab, wie lange man wie viel Geld schuldet.\n- **„Passt besser ins Budget“:** Das ist falsch. Der Zins sagt nichts über die Höhe der Monatsrate. Die kurze Laufzeit macht die Rate beim Händler hoch, und sie passt ab Monat 7 nicht. Nur die Bankrate passt in jedem Monat.\n\n**B. Lidas Sätze**\n\n*Bürgschaft:* Der Satz ist falsch. Lida bestätigt nicht nur, dass Mateo zuverlässig ist, sondern verpflichtet sich, für seine Schuld zu zahlen, wenn er nicht zahlt.\n- Die Bank kann jetzt die **776 Euro** von ihr verlangen.\n- Lida kann die 776 Euro von Mateo zurückverlangen.\n- Ihr endgültiger Verlust hängt davon ab, wie viel Mateo ihr später zurückzahlen kann. Zahlt er alles, ist er null, zahlt er nichts, sind es 776 Euro.\n\n*E-Bike:* Auch dieser Satz ist falsch. Es ist zwar Mateos Kredit, aber es haftet Lidas Sache.\n- Die Bank darf das E-Bike an sich nehmen und verkaufen.\n- Lida verliert das Rad und kann es nicht mehr nutzen (Wert beim Verkauf 520 Euro). Sie kann von Mateo Ersatz verlangen, ob sie ihn bekommt, ist aber unsicher.\n- Restschuld: 776 − 520 = **256 Euro**. Diese schuldet **Mateo** der Bank. Lida haftet hier nur mit dem E-Bike.\n\n**C. Rückwärts**\n\nGeplant wären ab Monat 7 nach der Rate 10 Euro übrig. Jetzt fehlen 60 Euro. Die Einnahmen sind also um 10 + 60 = **70 Euro** gesunken.\nProbe: Einnahmen 980 Euro, Ausgaben 930 + 40 + 15 = 985 Euro, plus 55 Euro Rate = 1 040 Euro. 980 − 1 040 = −60 Euro.\n\n1. Von Monat 9 bis 24 (16 Monate) fehlen je 60 Euro. Das sind 960 Euro Minus, mit Dispozinsen ungefähr 1 035 Euro.\n2. Nach Monat 24 fällt die Rate weg, aber die Einnahmen (980 Euro) liegen immer noch unter den Ausgaben (985 Euro). Es fehlen weiter 5 Euro im Monat.\n3. Dazu kommen die Dispozinsen, rund 10 Euro im Monat. Das Minus wächst also jeden Monat um etwa 15 Euro, und die Zinsen steigen mit.\n\nEr hat keine Reserven, kann nichts kürzen und die Einnahmen bleiben dauerhaft niedrig. Er kann die Schuld also nie abbauen und ist überschuldet. Das Ende der Raten hilft nicht, weil auch ohne Rate nichts zum Tilgen übrig bleibt.\n\n**D. Sparen oder Raten**\n\n*Anlage:* **Tagesgeld**. Das Festgeld ist nach 12 Monaten noch nicht verfügbar, und beim Aktienfonds kann ein Verlust entstehen.\n- 600 · 1,02 = 612 Euro\n- Monat 1–6: 6 · 120 = 720 Euro\n- Monat 7–12: 6 · 80 = 480 Euro\n- zusammen: 612 + 720 + 480 = **1 812 Euro**. Das reicht für den Roller, 12 Euro bleiben übrig.\n\n*Grund für den Ratenkauf (Bank):* Er spart sofort 60 Minuten an jedem Arbeitstag, ein ganzes Jahr früher als beim Sparen.\n\n*Grund für das Sparen:* Er zahlt keine 120 Euro Kreditkosten, hat keine Schulden und Lida trägt kein Risiko.\n\n*Meine Entscheidung:* **erst sparen.** Für mich wiegt das Risiko schwerer als die Zeit. Beim Bankkredit bleiben ab Monat 7 nur 10 Euro Puffer und er hat keine Ersparnisse mehr. Schon eine kleine Änderung wie in C kann ihn in Schulden bringen, und dann trifft es auch Lida. Die längere Busfahrt ist lästig, aber auf ein Jahr begrenzt. Ein Nachteil bleibt: Auch nach dem Sparen hat er beim Kauf fast keine Reserve und sollte danach gleich wieder etwas zurücklegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung hast du die Prüfung **„Mateo und der Elektroroller“** gemeistert, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Händleraussage | 3 / 3 | 0 und 120 Euro Kosten richtig, Raten über die ganze Laufzeit samt Mieterhöhung geprüft. Beide Folgerungen sauber getrennt. |\n| **B** Lidas Sicherheiten | 3 / 3 | Bürgschaft und E-Bike klar unterschieden, Rückforderung und endgültiger Verlust erklärt, 256 Euro Restschuld bei Mateo. |\n| **C** Überschuldung | 3 / 3 | 70 Euro erschlossen und die Kette begründet: Dispo, wachsendes Minus, Lücke auch nach der letzten Rate. |\n| **D** Entscheidung | 3 / 3 | Tagesgeld und 1 812 Euro richtig, zwei Gründe gegeneinander abgewogen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht denselben Weg wie du. Für das Sparen nennt sie noch einen Vorteil: Geht etwas schief, kann Mateo mit dem Sparen aussetzen, eine Rate muss er dagegen zahlen. Auch die Entscheidung für den sofortigen Kauf wäre bei guter Begründung voll zählbar gewesen, wenn Lida das Risiko kennt und es tragen kann und will.\n\nAls nächstes Thema steht **„Werbung und Empfehlungen in sozialen Medien untersuchen“** an. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7dbc6bfa-297d-56b4-a44b-7b2fb1e96a26",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Werbung und Empfehlungen in sozialen Medien untersuchen\n\nStell dir vor: Tarek (14) sieht an der Haltestelle ein Plakat für die Trinkflasche Kühlkauz: **„Hält Wasser 24 Stunden kalt!“**\n\nAbends sagt die Läuferin Juna in einem Video: **„Ohne meinen Kühlkauz laufe ich nie los. 9 von 10 Leuten sind begeistert!“** Über dem Video steht „Werbung“.\n\n**Wem würdest du eher glauben, dem Plakat oder Juna? Und was würdest du gern wissen, bevor du ihnen glaubst?**\n\nAntworte einfach mit deiner ersten Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Thema schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher dem Plakat glauben, weil Juna für das Video wahrscheinlich Geld bekommt (da steht ja „Werbung“), aber das Plakat will natürlich auch verkaufen. Ich würde gern wissen, ob jemand unabhängig getestet hat, dass das Wasser wirklich 24 Stunden kalt bleibt, und wer die „9 von 10 Leute“ überhaupt waren und wie viele gefragt wurden.",
+   "coach": [
+    "Das ist stark gedacht. Du hast gesehen, dass **beide verkaufen wollen**, und du fragst nach einem unabhängigen Test und danach, wer hinter den „9 von 10“ steckt. Eins zur Vorsicht: Dass Juna wahrscheinlich Geld bekommt, macht ihre Aussage noch nicht falsch. Sie braucht nur einen Beleg, genau wie die 24 Stunden auf dem Plakat.\n\nAngenommen, der Hersteller hat 20 Personen befragt, ihnen die Flasche geschenkt, und 18 waren begeistert. Dann stimmt „9 von 10“ zwar rechnerisch, aber die Gruppe ist klein und das Geschenk kann die Antworten beeinflusst haben.\n\n**Wie Werbung wirkt**\n- **Vier Fragen:** Wer ist der *Absender*? Was ist sein *Ziel*? Mit welchen *Mitteln* lockt er? Woran erkennt man die Werbung (*Kennzeichnung*)?\n- **Kaufwunsch:** Juna wirkt vertraut und sportlich. Wer auch so sein will, verbindet diesen Wunsch leicht mit ihrer Flasche.\n- **Empfehlungen:** Schaut Tarek das Video an, kann die App das als Interesse deuten und ihm mehr davon zeigen. Dann wirkt es schnell, als hätte „jeder“ diese Flasche.\n\n**Jetzt du, mit einem neuen Fall**\n\nVokabelkrake ist eine erfundene Lern-App für 6 Euro im Monat. Mia (14) begegnet ihr unter anderem hier:\n\n- **Radiospot im Werbeblock:** Zu schneller Musik ruft eine fröhliche Stimme: „Mit Vokabelkrake lernst du doppelt so schnell! Hol dir die App!“\n- **Beitrag von Kolja:** Der Influencer sitzt in seinem Zimmer und lacht: „Vokabeltest? Für mich kein Stress mehr!“ Über dem Beitrag steht „Anzeige“. Der Hersteller hat Kolja bezahlt. Mia schaut den Beitrag mehrmals an. Danach zeigt ihr die Video-App jeden Tag neue Beiträge über Lern-Apps.\n\n**a)** Untersuche den Radiospot und Koljas Beitrag jeweils nach Absender, Ziel, Mitteln und Kennzeichnung.\n\n**b)** Erkläre Schritt für Schritt, wie Koljas Beitrag und danach die Empfehlungen bei Mia einen Kaufwunsch wecken können. Begründe jeden Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die vier Fragen**\n\n| | Radiospot | Koljas Beitrag |\n|---|---|---|\n| **Absender** | der Hersteller von Vokabelkrake (er lässt den Spot senden) | Kolja spricht, aber dahinter steht der Hersteller, weil er ihn bezahlt hat |\n| **Ziel** | Leute sollen die App holen und 6 Euro im Monat zahlen | Der Hersteller will, dass die Zuschauer die App kaufen. Kolja will vermutlich Geld verdienen. |\n| **Mittel** | schnelle Musik, fröhliche Stimme, Versprechen „doppelt so schnell“, Aufforderung „Hol dir die App!“ | Vorbild bzw. vertraute Person, privates Zimmer, Lachen, Versprechen „kein Stress mehr“ |\n| **Kennzeichnung** | läuft im Werbeblock, daran erkennt man die Werbung | „Anzeige“ steht über dem Beitrag |\n\nBei „doppelt so schnell“ fehlt ein Beleg: doppelt so schnell als was, und wer hat das gemessen?\n\n**b) Wie bei Mia ein Kaufwunsch entstehen kann**\n\n1. Mia sieht Kolja in seinem Zimmer. Das wirkt privat, fast wie ein Tipp von einem Freund, auch wenn „Anzeige“ dasteht. Deshalb ist sie vielleicht weniger misstrauisch.\n2. Kolja lacht und sagt, Vokabeltests seien kein Stress mehr. Mia kennt den Stress wahrscheinlich selbst und will auch so entspannt sein. Diesen Wunsch verbindet sie dann mit der App.\n3. Sie schaut den Beitrag mehrmals an. Die App kann das als Interesse deuten.\n4. Deshalb zeigt sie ihr jeden Tag neue Beiträge über Lern-Apps.\n5. Wenn Mia so oft davon sieht, kann es wirken, als würden alle so eine App benutzen und als bräuchte man sie. Dann ist der Wunsch größer, sie für 6 Euro zu kaufen.\n\nDas muss aber nicht so passieren. Mia kann auch genervt sein oder erst prüfen, ob die App wirklich etwas bringt. Und die vielen Beiträge zeigen nur, was die App ihr auswählt, nicht, wie viele Leute Vokabelkrake wirklich gut finden.",
+   "coach": [
+    "Das ist sehr gut gelöst. Deine Tabelle ist vollständig, und in b) begründest du jeden Schritt vom Beitrag bis zum Kaufwunsch. Stark ist auch dein Schluss: Die Wirkung muss nicht eintreten, und viele Beiträge im Feed sagen nichts darüber, wie viele Leute die App wirklich gut finden.\n\nOffen ist noch, ob du eine Werbeaussage **an vorhandenen Informationen prüfen** kannst. Dafür kommt Mias dritte Begegnung:\n\n**Zeitungsartikel mit erfundener Studie:**\n„Lern-App begeistert alle. Immer mehr Jugendliche nutzen Vokabelkrake. ‚Mit uns lernt man doppelt so schnell‘, sagt die Chefin der Firma. Wie sie das gemessen hat, sagt sie nicht. Eine Forscherin, die kein Geld von der Firma bekommt, hat 200 Jugendliche verglichen. Die eine Hälfte übte mit der App, die andere gleich lange mit Karteikarten. Danach konnte die App-Gruppe im Schnitt 33 neue Wörter, die Karten-Gruppe 30.“\n\nJugendliche, die die App nutzen, kommen im Artikel nicht zu Wort.\n\n**c)** Mias Bruder sagt: „In der Zeitung steht, dass man doppelt so schnell lernt. Also stimmt es.“ Finde den Denkfehler. Untersuche dazu den Artikel nach **Quellen, Belegen und Perspektive**.\n\n**d)** Jetzt rückwärts: Nimm an, „doppelt so schnell“ wäre richtig. Wie viele Wörter hätte die App-Gruppe dann im Schnitt lernen müssen? Was zeigt die Studie wirklich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Der Denkfehler**\n\nMias Bruder denkt: Es steht in der Zeitung, also ist es bewiesen. Die Zeitung gibt an dieser Stelle aber nur wieder, was die Chefin der Firma sagt.\n\n- **Quellen:** Der Satz „doppelt so schnell“ kommt von der Chefin. Sie will die App verkaufen und ist also nicht unabhängig. Die Forscherin bekommt kein Geld von der Firma und ist deshalb die bessere Quelle.\n- **Belege:** Die Chefin sagt nicht, wie sie gemessen hat, also gibt es für „doppelt so schnell“ keinen Beleg. Auch „begeistert alle“ und „immer mehr Jugendliche“ werden nicht mit Zahlen belegt. Die Studie ist ein Beleg, weil zwei Gruppen mit je 100 Jugendlichen gleich lange geübt haben.\n- **Perspektive:** Zu Wort kommen die Firma und die Forscherin, aber keine Jugendlichen, die die App nutzen. Deshalb weiß man nicht, ob sie wirklich begeistert sind. Die Überschrift klingt auch eher nach der Sicht der Firma.\n\n**d) Rückwärts gerechnet**\n\nBeide Gruppen haben gleich lange geübt. Doppelt so schnell hieße also doppelt so viele Wörter in derselben Zeit:\n2 · 30 = **60 Wörter**\n\nGelernt hat die App-Gruppe aber nur 33:\n33 − 30 = 3 Wörter mehr\n3 : 30 = 0,1 = **10 % mehr**\nProbe: 30 · 1,1 = 33\n\nDie Studie zeigt also, dass die App-Gruppe im Schnitt etwas mehr gelernt hat als die Karten-Gruppe, aber bei Weitem nicht doppelt so viel. Sie sagt auch nur etwas über diesen Vergleich mit Karteikarten. Ob jede einzelne Person mit der App mehr lernt, weiß man nicht, weil es Durchschnittswerte sind. Und ich wüsste noch gern, wie die Jugendlichen auf die Gruppen verteilt wurden und wie lange sie geübt haben, bevor ich sage, dass die 3 Wörter wirklich an der App liegen.",
+   "coach": [
+    "Ausgezeichnet, c) und d) sitzen. Du trennst die Behauptung der Chefin vom Vergleich der Forscherin, merkst, dass die Jugendlichen nicht zu Wort kommen, und rechnest richtig: Für „doppelt so schnell“ wären **60 Wörter** nötig gewesen, es waren aber nur **33, also 10 % mehr**. Auch deine Frage nach der Gruppeneinteilung ist genau richtig, denn davon hängt ab, ob man den Unterschied der App zuschreiben kann.\n\n**Das Lernziel „Werbung und Empfehlungen in sozialen Medien untersuchen“ hast du aus meiner Sicht erreicht, und es ist gespeichert.** ✅\n\nAls Nächstes käme **„Kaufentscheidungen bei knappem Geld begründen“**. Dort kannst du dein Wissen über Werbetricks direkt anwenden. Wollen wir damit weitermachen, oder hast du noch Fragen zur Werbung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e673342c-693a-562f-a71d-2f44be1b0eb3",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein heutiges Lernziel ist gespeichert, du hast richtig gut gearbeitet.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kaufentscheidungen bei knappem Geld begründen\n\nEs geht darum, was du tust, wenn das Geld nicht für alles reicht und eine Anzeige „Schnell zugreifen!“ ruft. Probier es an diesem Fall aus:\n\n### Drei T-Shirts zum Preis von zwei\n\nAlmas (13) Sportshirt ist zerrissen. Sie braucht ein neues. Bis zum Monatsende hat sie 30 Euro. Am Samstag möchte sie außerdem mit einer Freundin ins Kino. Das kostet 11 Euro. Alma hat drei Möglichkeiten:\n\n- **Paket im Online-Shop:** Neben den Shirts blinkt: „Kauf drei, zahl zwei! Nur noch 4 Pakete da! Schon 900 Leute haben zugegriffen!“ Alma bezahlt also zwei Shirts zu je 12 Euro und bekommt drei.\n- **Ein einzelnes Shirt im Online-Shop:** Es ist das gleiche Shirt für 12 Euro. Die Shirts gefallen Alma sehr. Viele Käufer berichten aber, dass sie nach wenigen Wäschen die Form verlieren.\n- **Ein gebrauchtes Shirt im Secondhandladen:** Es ist gut erhalten, aus festem Stoff und kostet 6 Euro. Die Farbe gefällt Alma nicht besonders.\n\n**a)** Berechne für jede Möglichkeit, wie viel Geld übrig bleibt. Gib an, bei welcher Möglichkeit das Kino ausfällt.\n\n**b)** Finde zwei Verkaufstricks in der Anzeige. Nenne zu jedem das Denkmuster, das er nutzt.\n\n**c)** Alma sagt: „Mit dem Paket spare ich 12 Euro.“ Erkläre ihren Denkfehler.\n\n**d)** Entscheide dich für eine der drei Möglichkeiten. Stelle einen Grund dafür und einen Grund dagegen gegenüber, darunter einen zur Nachhaltigkeit, und sage, welcher schwerer wiegt. Dann rückwärts: Wie müsste Almas Lage sein, damit das Paket gut begründet wäre?\n\nSchreib deine Lösung in eigenen Worten, Stichpunkte mit kurzer Begründung reichen. Wenn du lieber zuerst eine Erklärung zu Verkaufstricks und Denkmustern an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "722b6a2e-352b-5f57-9ae1-2ac20934adce"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne 30 € minus Preis, dann prüfe ich, ob noch 11 € fürs Kino da sind.\n- Paket: 2 · 12 € = 24 €, also 30 € − 24 € = **6 €** übrig. Das ist weniger als 11 €, **das Kino fällt aus**.\n- Einzelnes Shirt: 30 € − 12 € = **18 €** übrig. Kino geht, danach bleiben 7 €.\n- Secondhand: 30 € − 6 € = **24 €** übrig. Kino geht, danach bleiben 13 €.\n\n**b)**\n- „Nur noch 4 Pakete da!“: Das nutzt die Knappheit. Man denkt, was selten ist, ist wertvoll, und will es nicht verpassen, also entscheidet man zu schnell.\n- „Schon 900 Leute haben zugegriffen!“: Das ist der Herdentrieb. Man denkt, wenn so viele kaufen, wird es schon gut sein.\n\n**c)** Alma vergleicht mit 36 € für drei Shirts. Sie braucht aber nur eins. Gegenüber dem einzelnen Shirt spart sie nichts, sondern gibt 12 € **mehr** aus (24 € statt 12 €). Sparen würde sie nur, wenn sie sowieso drei Shirts gekauft hätte. Ich glaube, das ist so ein Ankereffekt, weil man die 36 € im Kopf hat.\n\n**d)** Ich nehme das **Secondhand-Shirt**.\n- Dafür: Es ist schon hergestellt, für Alma muss also kein neues produziert werden, das spart Rohstoffe und Wasser. Außerdem ist der Stoff fest und hält wahrscheinlich länger.\n- Dagegen: Die Farbe gefällt ihr nicht besonders, vielleicht zieht sie es dann ungern an.\n- Was schwerer wiegt: Für mich das Dafür. Es ist ein Sportshirt, da ist die Farbe nicht so wichtig, und sie kann trotzdem ins Kino und hat noch 13 € übrig. Wenn sie es wegen der Farbe aber gar nicht anziehen würde, wäre es auch Verschwendung.\n\n**Rückwärts:** Das Paket wäre gut begründet, wenn Alma wirklich drei Shirts braucht (z. B. weil sie dreimal die Woche Sport hat und alle alten kaputt sind), wenn die Shirts gut halten würden und wenn sie trotzdem genug Geld hat, also mindestens 24 € + 11 € = 35 € fürs Kino dazu, oder wenn ihr das Kino nicht wichtig ist.",
+   "coach": [
+    "**Richtig gelöst. Das Lernziel „Kaufentscheidungen bei knappem Geld begründen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **a)** Alle drei Restbeträge stimmen (6 €, 18 €, 24 €), und du hast richtig erkannt, dass nur beim Paket das Kino ausfällt.\n- **b)** Beide Tricks passen zu ihrem Denkmuster: Knappheit (die Angst, etwas zu verpassen) und Herdentrieb, auch Mitläufereffekt genannt.\n- **c)** Genau der Punkt: Wer nur ein Shirt braucht, gibt mit dem Paket 12 € mehr aus. Auch deine Idee mit dem Ankereffekt passt, weil die 36 € zum Vergleichswert werden.\n- **d)** Du hast beide Seiten abgewogen, die Nachhaltigkeit einbezogen und gesagt, wann dein Argument kippt: wenn sie das Shirt gar nicht anzieht. Beim Rückwärtsdenken hast du richtig gesehen, dass 30 € für Paket **und** Kino nicht reichen, dafür bräuchte sie 35 €.\n\nAls Nächstes steht die Prüfungsaufgabe **„Eine Handcreme, drei Empfehlungen“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab, Hilfen gibt es erst nach der Bewertung.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a60e0541-80e1-5f94-86fd-073f5a00bee8",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Handcreme, drei Empfehlungen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nAlle Personen, Produkte und Zahlen sind erfunden.\n\nEnno (14) fährt im Winter jeden Tag Rad. Seine Hände sind rau. Er sucht eine Handcreme und stößt auf die Marke Almwolke.\n\n**Werbespot.** Er läuft im Fernsehen im Werbeblock. Man sieht eine gemütliche Berghütte und lachende Freunde. Eine Stimme sagt: „Almwolke. Deine Hände werden dreimal so weich!“ Ganz klein steht darunter: „Befragt wurden 12 Beschäftigte der Firma Almwolke.“\n\n**Video der Influencerin Romy.** Romy sagt: „Ihr seid für mich wie Freunde! Diese Creme habe ich zufällig entdeckt. Nach einem Tag waren meine Hände glatt. Nur noch heute mit meinem Code: 14 statt 28 Euro!“ Einen Hinweis auf Werbung gibt es nicht. Später erzählt Romy in einem Interview, dass die Firma Almwolke sie für das Video bezahlt hat.\n\n**Forum.** Jemand mit dem Namen Radfuchs schreibt: „Ich habe Almwolke und die einfache Creme aus der Drogerie selbst gekauft. Zwei Wochen lang kam Almwolke auf die linke Hand und die einfache Creme auf die rechte. Ich merke keinen Unterschied.“ Wer Radfuchs ist, weiß niemand. Auch hier steht kein Hinweis auf Werbung.\n\n**Video-App.** Enno und seine Schwester Frida öffnen am selben Abend dieselbe App. Jeder zählt auf dem eigenen Handy die ersten 20 Beiträge.\n\n| Thema | bei Enno | bei Frida |\n|---|---|---|\n| Handcreme | 12 | 1 |\n| Gitarre | 0 | 11 |\n| anderes | 8 | 8 |\n\n**Ennos Geld.** Enno hat für diesen Monat noch 20 Euro. Am Samstag möchte er mit Freunden in die Eishalle. Das kostet 9 Euro.\n\n| | Almwolke | einfache Creme |\n|---|---|---|\n| Menge | 100 Milliliter | 100 Milliliter |\n| Preis | bei Romy heute 14 Euro, im Laden um die Ecke seit drei Monaten ebenfalls 14 Euro | 5 Euro |\n| Duft | Bergkräuter, gefällt Enno sehr | keiner |\n| Verpackung | Glasdose, im Laden für 5 Euro nachfüllbar | Kunststofftube, danach Abfall |\n\n**Regel aus § 5a Absatz 4 UWG (vereinfacht):** Wer mit einem Beitrag einen geschäftlichen Zweck verfolgt, muss das kenntlich machen. Das gilt, wenn man den Zweck nicht schon aus den Umständen sofort erkennt und wenn der fehlende Hinweis Menschen zu einem Kauf bringen kann, den sie sonst nicht gemacht hätten. Ein Beitrag für ein fremdes Unternehmen hat nur dann einen geschäftlichen Zweck, wenn man dafür Geld oder eine ähnliche Gegenleistung bekommt oder versprochen bekommt.\n\n---\n\n## Aufgaben\n\n**A.** Untersuche den Werbespot und Romys Video. Gib für beide an, wer dahintersteht und welches Ziel verfolgt wird. Erkläre dann für beide an je einem Mittel, wie es einen Kaufwunsch wecken kann. Wähle bei Romy ein Mittel, das nichts mit dem Preisangebot zu tun hat. Prüfe außerdem für beide mit der Regel aus § 5a UWG, ob ein zusätzlicher Hinweis auf Werbung nötig ist, und begründe es kurz.\n\n**B.** Ennos Freundin Selma sagt: „Bei Romy und im Forum steht nirgends ‚Werbung‘. Also haben beide nichts davon, und man kann beiden gleich gut glauben.“ Beurteile diese Aussage. Gehe darauf ein, was der fehlende Hinweis bei Romy und bei Radfuchs verrät und was nicht. Vergleiche dann, wie gut die beiden ihre Aussagen belegen. Nenne außerdem zwei Gründe, warum die Befragung im Werbespot die Aussage „dreimal so weich“ kaum belegt.\n\n**C.** Enno sagt: „Mehr als die Hälfte der Beiträge handelt von Handcreme. Das wollen gerade also die meisten Leute.“ Berechne für Enno und für Frida, wie viel Prozent der gezählten Beiträge von Handcreme handeln. Beurteile mit der Tabelle Ennos Schluss. Denke dann rückwärts: Was könnte Enno vorher in der App getan haben? Erkläre, wie die App sein Verhalten als Zeichen für Interesse nutzen könnte, wenn sie Beiträge für ihn auswählt. Erkläre zuletzt, wie diese Auswahl seinen Kaufwunsch verstärken kann.\n\n**D.** Welche der beiden Cremes soll Enno kaufen? Entscheide und begründe in diesen Schritten:\n- Berechne für jede Creme, wie viel Geld Enno nach dem Kauf übrig hat. Gib an, ob es noch für die Eishalle reicht.\n- Erkläre an Romys Preisangebot einen Verkaufstrick und wie er auf Ennos Denken wirken kann. Prüfe das Angebot mit dem Preis im Laden.\n- Stelle einen Grund für Almwolke und einen Grund für die einfache Creme gegenüber. Einer der beiden Gründe muss die Nachhaltigkeit betreffen. Sage, welcher Grund schwerer wiegt und warum. Beziehe dabei ein, was deine Wahl für Ennos Samstag bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Werbespot und Romys Video**\n\n*Werbespot*\n- **Wer und Ziel:** Dahinter steht die Firma Almwolke. Sie will ihre Creme verkaufen.\n- **Mittel:** Die gemütliche Berghütte und die lachenden Freunde machen gute Gefühle. Man verbindet diese Gefühle mit der Creme und möchte sie deshalb eher haben.\n- **§ 5a:** Kein zusätzlicher Hinweis nötig. Der Spot läuft im Werbeblock, deshalb erkennt man den geschäftlichen Zweck sofort.\n\n*Romys Video*\n- **Wer und Ziel:** Romy, bezahlt von der Firma Almwolke. Die Firma will verkaufen, Romy will damit Geld verdienen.\n- **Mittel:** „Ihr seid für mich wie Freunde“ schafft Nähe und Vertrauen. Einer Freundin glaubt man eher und kauft, was sie empfiehlt.\n- **§ 5a:** Ein Hinweis ist nötig. Sie bekommt Geld, also ist der Zweck geschäftlich. Man erkennt ihn nicht sofort, weil es wie ein privater Tipp wirkt („zufällig entdeckt“). Außerdem kann das Menschen zum Kauf bringen, die sonst nicht gekauft hätten.\n\n**B. Selmas Aussage**\n\nDie Aussage stimmt so nicht.\n- **Romy:** Der fehlende Hinweis heißt nicht, dass sie nichts davon hat. Sie wurde ja bezahlt, wie sie später selbst sagt. Der Hinweis fehlt also, obwohl er nötig wäre.\n- **Radfuchs:** Hier verrät der fehlende Hinweis nichts Sicheres. Vielleicht hat er wirklich keine Gegenleistung bekommen, dann braucht er auch keinen Hinweis. Vielleicht verschweigt er aber etwas. Wir wissen nicht, wer er ist.\n- **Belege:** Romy nennt nur einen Tag, ohne Vergleich, und ist bezahlt. Radfuchs hat zwei Wochen lang beide Cremes nebeneinander getestet, das ist besser. Es ist aber nur eine Person, er wusste, welche Creme auf welcher Hand ist, und man kann seine Angaben nicht nachprüfen.\n- **Befragung im Spot:** 1. Nur 12 Leute sind sehr wenige. 2. Sie arbeiten bei Almwolke und haben ein Interesse daran, die Creme gut zu finden. (Außerdem ist unklar, „dreimal so weich“ im Vergleich zu was und wie das gemessen wurde.)\n\n**C. Video-App**\n\n- Enno: 12 + 0 + 8 = 20 Beiträge, 12 : 20 = 0,6 = **60 %**\n- Frida: 1 + 11 + 8 = 20 Beiträge, 1 : 20 = 0,05 = **5 %**\n\n**Ennos Schluss ist falsch.** Am selben Abend in derselben App sieht Frida fast keine Handcreme, dafür viel Gitarre. Seine 20 Beiträge zeigen nur, was die App *ihm* zeigt, und nicht, was die meisten Leute wollen.\n\n**Rückwärts:** Enno hat vielleicht vorher nach Handcreme gesucht, Romys Video ganz angeschaut, geliked oder Kommentare dazu geöffnet. Die App kann das als Interesse werten und ihm mehr davon zeigen. Wenn er dann ständig Handcreme sieht, wirkt sie wichtig und beliebt. Er denkt vielleicht „alle haben die, ich brauche sie auch“, und Almwolke wird ihm vertraut. So wird der Kaufwunsch stärker.\n\n**D. Welche Creme?**\n\n- **Almwolke:** 20 € − 14 € = **6 €**. Das ist weniger als 9 €, die Eishalle geht **nicht**.\n- **Einfache Creme:** 20 € − 5 € = **15 €**. Die Eishalle geht, danach bleiben 15 € − 9 € = **6 €**.\n\n**Verkaufstrick:** „Nur noch heute 14 statt 28 Euro“ ist Zeitdruck zusammen mit einem Ankerpreis. Enno hat die 28 € im Kopf und denkt, er spart 14 €. Er will das nicht verpassen und entscheidet schnell. Im Laden kostet die Creme aber seit drei Monaten auch 14 €. Er spart also gar nichts und muss sich nicht beeilen.\n\n**Abwägung:**\n- **Für Almwolke:** Die Glasdose kann man nachfüllen, so entsteht weniger Abfall als mit Kunststofftuben.\n- **Für die einfache Creme:** Sie kostet nur 5 € statt 14 €, bei gleicher Menge.\n\n**Ich würde die einfache Creme kaufen.** Der Preis wiegt für mich schwerer, weil Enno nur 20 € hat. So kann er am Samstag mit seinen Freunden in die Eishalle, mit Almwolke nicht. Außerdem hat Radfuchs keinen Unterschied gemerkt, auch wenn das nur eine Person ist. Der Nachteil ist, dass die Tube im Müll landet und die Creme nicht nach Bergkräutern duftet. Wenn Enno länger dabei bleiben will und genug Geld hat, könnte Almwolke sinnvoller sein, weil das Nachfüllen auch nur 5 € kostet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Prüfung **„Eine Handcreme, drei Empfehlungen“** ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Werbespot und Video | 3 / 3 | Für beide Absender und Ziel, je ein passendes Mittel mit Wirkung (bei Romy ohne Preisbezug) und eine begründete Prüfung mit § 5a |\n| **B** Selmas Aussage | 3 / 3 | Romy und Radfuchs sauber unterschieden, die Belege verglichen und zwei Gründe gegen die Befragung genannt |\n| **C** Video-App | 3 / 3 | 60 % und 5 % richtig, Ennos Schluss mit Fridas Liste widerlegt und den Weg vom Verhalten über die Auswahl zum Kaufwunsch erklärt |\n| **D** Kaufentscheidung | 3 / 3 | Beide Restbeträge, den Verkaufstrick samt Ladenpreis und eine Abwägung mit Nachhaltigkeit und Samstag |\n\n**Besonders stark:** In B hast du nicht vorschnell behauptet, Radfuchs sei ehrlich oder gekauft, sondern offengelassen, was man nicht wissen kann. Außerdem hast du erkannt, dass er beim Test wusste, welche Creme auf welcher Hand war. Das geht über die Musterlösung hinaus.\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Bei Romy wäre auch „kein Hinweis nötig“ anerkannt worden, wenn man begründet, dass der Rabattcode die Werbung sofort verrät. Dein Argument mit dem scheinbar privaten Tipp ist ebenso tragfähig.\n- **D:** Auch der Kauf von Almwolke wäre mit guter Begründung möglich gewesen, etwa wegen des Dufts, den Enno sehr mag, und der nachfüllbaren Dose.\n\nAls Nächstes kommt das Lernziel **„Siegel und Produktinformationen prüfen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f375c0b-cf51-5663-b38d-beb714acbc7c",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 15.5
+   }
+  }
+ ]
+}

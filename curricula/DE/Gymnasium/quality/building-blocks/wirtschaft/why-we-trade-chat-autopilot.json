@@ -1,0 +1,628 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "76faf60c-cd9d-5648-a9af-eb604200da2c",
+ "label": "why-we-trade",
+ "title": "Warum wir tauschen",
+ "taskId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+ "contentSha256": "sha256:eb8fe6d4bd4285ddcae6d4e05b37aae916617252747cc1703026a0dc450c7640",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7c3c102998345748f04b8d5ccad5114ee3bc6bc58cce5e8357620e04aaa461b",
+    "rubricRevision": "sha256:f0a2e3e3ccc73a8e2787cb072631fa561f51637b1d0a74492273133ea7903d46",
+    "fingerprint": "sha256:fceecdf77c8a3dd5cfe2aab1b84b9f0571cf7fbd43b434d36439fb43e255280b",
+    "passedAt": "2026-12-28T21:17:54.215424Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7c3c102998345748f04b8d5ccad5114ee3bc6bc58cce5e8357620e04aaa461b",
+    "rubricRevision": "sha256:f0a2e3e3ccc73a8e2787cb072631fa561f51637b1d0a74492273133ea7903d46",
+    "fingerprint": "sha256:fceecdf77c8a3dd5cfe2aab1b84b9f0571cf7fbd43b434d36439fb43e255280b",
+    "passedAt": "2026-12-28T21:17:54.215424Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "toTitle": "Die Preisbildung auf einem Markt erklären",
+   "to": {
+    "block": "how-market-prices-are-set",
+    "unitId": "b9ae42fe-940b-55ef-b4f4-8dd6a76c6506"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 6,
+   "goalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:15:49.816Z",
+   "endedAt": "2026-12-28T21:16:13.159Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:16:13.708Z",
+   "endedAt": "2026-12-28T21:18:01.178Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ae7b709c-6139-5b05-8615-197bff511d9f": "Abläufe durch Arbeitsteilung verbessern",
+  "4ac2a236-4ffb-5a37-a1c1-094fc21fa622": "Kerzen für den Schulbasar",
+  "e77472b8-17e4-59bf-a717-dc9c29c85383": "Die Preisbildung auf einem Markt erklären"
+ },
+ "cost": {
+  "coachUsd": 0.3355,
+  "learnerUsd": 0.0819,
+  "totalUsd": 0.4174
+ },
+ "startedAt": "2026-12-28T21:15:49.816Z",
+ "finishedAt": "2026-12-28T21:18:01.178Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abläufe durch Arbeitsteilung verbessern\n\nEs geht darum, ob man durch Aufteilen wirklich mehr schafft und worauf man dabei achten muss.\n\nSamir und Lotte machen je 60 Minuten lang Wraps für das Sportfest. Für jeden Wrap wird erst eine Portion Gemüse geschnitten und dann gerollt.\n\n| Minuten je Wrap | Schneiden | Rollen |\n|---|---|---|\n| Samir | 2 | 4 |\n| Lotte | 4 | 2 |\n\n**Was meinst du: Wie sollten die beiden die Arbeit aufteilen, und wie viele Wraps schaffen sie dann mehr, als wenn jeder alles allein macht?**\n\nEin erster Versuch oder eine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Und falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e77472b8-17e4-59bf-a717-dc9c29c85383"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Samir nur schneiden und Lotte nur rollen lassen, dann schaffen beide je 30 Portionen in 60 Minuten, also 30 Wraps. Allein schafft jeder nur 60 : 6 = 10, zusammen 20, also sind es mit Aufteilen 10 Wraps mehr.",
+   "coach": [
+    "Richtig, deine Rechnung stimmt: 30 statt 20 Wraps. Du hast jedem den Schritt gegeben, den er schneller kann.\n\nJetzt kommt es auf das Zusammenspiel an. **Nimm einen eigenen Ablauf aus deinem Alltag** mit mindestens drei Schritten, zum Beispiel aus Haushalt, Schule oder Verein, und verbessere ihn:\n\n1. Wer von zwei oder drei Personen übernimmt was, und warum gerade diese Person?\n2. Was läuft gleichzeitig, und wer muss worauf warten?\n3. Wie sprecht ihr die Übergaben ab, damit möglichst wenig Leerlauf entsteht?\n4. Warum klappt es so besser, als wenn jeder alles allein macht? Und wann würde sich das Aufteilen nicht lohnen?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Wrap-Rechnung war richtig. Das Lernziel ist noch nicht als erreicht gespeichert, weil der eigene Ablauf noch fehlt.\n\nWenn du weitermachst, starte über „Lernen starten“ auf skillpilot.com. Was du heute gelöst hast, sehe ich in einem neuen Gespräch nicht, schreib es mir dann also kurz dazu. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Abläufe durch Arbeitsteilung verbessern**\n\nEs geht darum, wann es sich lohnt, eine Arbeit aufzuteilen, und wie man die Teile gut aufeinander abstimmt.\n\nSamir und Lotte machen Wraps für das Sportfest, jeder hat **60 Minuten** Zeit. Für jeden Wrap wird erst eine Portion Gemüse geschnitten, dann wird gerollt.\n\n| Minuten je Wrap | Schneiden | Rollen |\n|---|---|---|\n| Samir | 2 | 4 |\n| Lotte | 4 | 2 |\n\n**Was meinst du: Sollten die beiden sich die Arbeit teilen, und wenn ja, wie?** Vergleiche, wie viele Wraps sie mit und ohne Aufteilung schaffen. Überlege auch, worauf sie bei der Übergabe achten müssen.\n\nEine erste Idee oder ein halber Rechenweg reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e77472b8-17e4-59bf-a717-dc9c29c85383"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Arbeit so aufteilen, dass Samir nur schneidet (2 Minuten je Portion) und Lotte nur rollt (2 Minuten je Wrap), weil jeder dann das macht, was er schneller kann.\n\n**Ohne Aufteilung:** Jeder braucht für einen Wrap 2 + 4 = 6 Minuten. In 60 Minuten schafft jeder 10 Wraps, zusammen also 20.\n\n**Mit Aufteilung:** Samir schneidet 60 : 2 = 30 Portionen, Lotte rollt 60 : 2 = 30 Wraps. Zusammen sind das 30 Wraps, also 10 mehr.\n\n**Übergabe:** Beide sind gleich schnell, deshalb staut sich nichts. Lotte muss am Anfang aber 2 Minuten auf die erste Portion warten. Wenn sie erst dann anfängt, schafft sie in den restlichen 58 Minuten nur 29 Wraps, außer Samir schneidet schon vorher etwas. Außerdem sollten sie vorher absprechen, wie groß eine Portion ist und wo er sie hinlegt.",
+   "coach": [
+    "Sehr gut gerechnet: **30 statt 20 Wraps** stimmt. Dein Hinweis zur Übergabe ist besonders stark: Fängt Lotte erst bei Minute 2 an und hört bei Minute 60 auf, schafft sie nur 58 : 2 = 29 Wraps. Für 30 könnte Samir vorarbeiten, oder Lotte beginnt und endet 2 Minuten später.\n\nIn deiner Lösung stecken schon die Fachbegriffe:\n- **Spezialisierung:** Jeder übernimmt den Schritt, den er schneller kann.\n- **Kooperation:** Beide arbeiten auf ein gemeinsames Ziel hin, denn erst beide Schritte ergeben einen Wrap.\n- **Koordination:** Sie stimmen Start, Portionsgröße und Ablageort ab.\n\n**Jetzt bist du mit einem eigenen Beispiel dran.** Wähle einen Ablauf aus deinem Alltag mit mindestens drei Schritten, etwa Aufräumen nach einer Feier, gemeinsames Kochen oder den Aufbau beim Sport.\n\n1. Schreib die Schritte mit geschätzter Dauer auf und verteile sie auf zwei oder drei Personen. Begründe die Verteilung.\n2. Was läuft gleichzeitig, was muss warten, und wie wird übergeben?\n3. Welcher Schritt ist der **Engpass**, bremst also den Ablauf am meisten? Wie könntest du das verbessern?\n4. Wann würde sich das Aufteilen bei deinem Ablauf *nicht* lohnen?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme den Abwasch nach einer Geburtstagsfeier mit **30 Tellern** und drei erfundenen Personen: Mia, Ben und Ali.\n\n**1. Schritte und Verteilung (Zeit je Teller, geschätzt)**\n- Mia: abräumen und Reste abkratzen, 20 s, also 30 · 20 = 600 s = 10 min\n- Ben: spülen, 30 s, also 900 s = 15 min\n- Ali: abtrocknen und einräumen, 40 s, also 1200 s = 20 min\n\nBen spült, weil er das gründlich macht, und Ali trocknet ab, weil er weiß, wo alles hingehört. Mia übernimmt den Rest.\n\n**2. Gleichzeitig, Warten, Übergabe**\nAlle drei arbeiten gleichzeitig an verschiedenen Tellern. Am Anfang muss Ben 20 s auf den ersten Teller warten und Ali 50 s. Mia stapelt die Teller links neben der Spüle, Ben stellt die gespülten rechts ins Abtropfgestell.\n\n**3. Engpass**\nDas ist das Abtrocknen mit 40 s. Der erste Teller ist nach 90 s fertig, danach alle 40 s einer: 90 + 29 · 40 = 1250 s, also knapp **21 min**. Allein wären es 30 · 90 s = **45 min**.\n\nVerbesserung: Mia ist nach 10 min fertig und trocknet dann mit ab. Zu zweit schaffen sie alle 20 s einen Teller, dann bremst das Spülen. Ben ist nach 20 + 900 = 920 s fertig, der letzte Teller also nach etwa 960 s = **16 min**.\n\n**4. Wann lohnt es sich nicht?**\nBei nur 3 Tellern, weil das Absprechen und Warten dann fast so lange dauert wie die Arbeit selbst. Auch in einer sehr engen Küche, wo man sich zu dritt im Weg steht, oder wenn es nur ein Geschirrtuch gibt, denn dann kann Mia nicht mit abtrocknen.",
+   "coach": [
+    "Das ist eine starke Lösung. Deine Zeiten stimmen: knapp **21 min** mit fester Aufteilung und **16 min**, wenn Mia beim Abtrocknen hilft. Du hast auch erkannt, dass der Engpass dann vom Abtrocknen zum Spülen wandert.\n\n**Ein Punkt zum Vergleich:** Die 45 min braucht *eine* Person allein. Würden alle drei gleichzeitig je 10 Teller komplett selbst erledigen, wären sie nach 10 · 90 s = 15 min fertig, sofern alle so schnell arbeiten wie angenommen und es genug Platz, Spülbecken und Tücher gibt. Bei nur einer Spüle geht das nicht. Aufteilen bringt also nicht schon deshalb etwas, weil mehr Leute mitmachen.\n\n**Eine letzte Aufgabe** zu den drei Begriffen, diesmal in deinen Worten:\n\nBeim Schulfest betreiben Jana, Omar und Pia einen Crêpe-Stand. Jana backt, Omar kassiert und Pia belegt.\n\nErkläre kurz, wie **Spezialisierung, Kooperation und Koordination** diesem Stand helfen können. Nenne zu jedem ein Beispiel und was ohne ihn schiefgehen könnte. Je ein bis zwei Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Spezialisierung:** Jede Person übernimmt eine Aufgabe und wird darin mit der Zeit schneller und sicherer, zum Beispiel bekommt Jana beim Backen den Dreh raus, wann man den Crêpe wenden muss. Ohne das müsste jede alles machen, ständig wechseln, und vielleicht würden mehr Crêpes anbrennen oder reißen.\n\n**Kooperation:** Alle drei arbeiten auf das gemeinsame Ziel hin, fertige und bezahlte Crêpes auszugeben, und helfen sich dabei, zum Beispiel belegt Omar mit, wenn gerade niemand an der Kasse steht und sich bei Pia die Crêpes stapeln (mit sauberen Händen, nach dem Geldanfassen also erst waschen). Ohne das würde jede Person nur auf ihren Teil schauen, und Pia käme nicht hinterher, während Omar herumsteht.\n\n**Koordination:** Sie müssen die Schritte aufeinander abstimmen, zum Beispiel gibt Omar jede Bestellung mit einem nummerierten Zettel an Pia weiter, und Jana backt nur so viel, wie gebraucht wird. Ohne das bekämen Leute den falschen Belag, die Reihenfolge ginge durcheinander oder fertige Crêpes würden kalt.",
+   "coach": [
+    "**Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist gespeichert:** *Abläufe durch Arbeitsteilung verbessern*. 🎉\n\n- **Drei Begriffe:** Du hast sie klar auseinandergehalten und jeweils gezeigt, was ohne sie schiefgehen kann. Dass Omar mit belegt, wenn sich bei Pia die Crêpes stapeln, ist ein gutes Beispiel für Kooperation. An die sauberen Hände hast du auch gedacht.\n- **Eigener Ablauf:** Beim Abwasch hast du die Arbeit verteilt, die Übergaben festgelegt, den Engpass gefunden und ihn verbessert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Kerzen für den Schulbasar“** (12 Punkte). Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab, Rückmeldung gibt es erst danach.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder hast du vorher noch Fragen zur Arbeitsteilung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kerzen für den Schulbasar**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite A bis D allein und gib alles zusammen **einmal** ab. Rückmeldung gibt es erst danach.\n\n---\n\nEine Klasse stellt Kerzen für den Schulbasar her. Alle Zahlen sind erfunden. An jedem Nachmittag wird 120 Minuten lang gearbeitet. Eine Kerze entsteht in drei Schritten, immer in dieser Reihenfolge:\n\n| Schritt | Arbeitszeit einer Person je Kerze |\n|---|---|\n| Wachsplatte und Docht zuschneiden | 2 Minuten |\n| Kerze rollen | 2 Minuten |\n| Kerze verzieren | 4 Minuten |\n\nAlle arbeiten gleich schnell. Für jeden Schritt gibt es einen eigenen Tisch mit genug Platz.\n\n**Montag.** Vier Personen arbeiten. Jede stellt ganze Kerzen allein her. Dafür wechselt sie immer wieder den Tisch und räumt ihr Werkzeug um. Das kostet zusätzlich 4 Minuten je Kerze.\n\n**Plan für Dienstag.** Wieder arbeiten vier Personen. Eine schneidet nur zu, eine rollt nur, und zwei verzieren nur. Niemand wechselt den Tisch.\n\n**So lief der Dienstag wirklich.** Alle vier sind von Anfang an da. Jeder Tisch sammelt seine fertigen Teile in einer Kiste. Ist sie voll, geht sie sofort an den nächsten Tisch, vorher nicht. Alle Kisten sind gleich groß. Das Zuschneiden beginnt in Minute 0, das Rollen in Minute 40 und das Verzieren in Minute 80. Vorher lagen an diesen Tischen keine Teile. Ab ihrem Start arbeiten alle ohne Pause und so schnell wie sonst. Nach 120 Minuten sind nur 20 Kerzen fertig.\n\n**Plan für Donnerstag.** Die Kerzen bekommen ein neues Muster. Das Verzieren dauert jetzt 6 Minuten je Kerze. Zuschneiden und Rollen dauern so lange wie bisher. Die Aufteilung vom Dienstag bleibt, aber eine fünfte Person kommt dazu. Sie soll den ganzen Nachmittag an einem einzigen Tisch arbeiten.\n\n**Aufbau des Stands.** Drei Personen bauen am Basartag den Stand auf. Im letzten Jahr machten sie alle Schritte nacheinander und brauchten 50 Minuten. Mehr Personen als angegeben machen einen Schritt nicht schneller.\n\n| Schritt | Personen | Dauer | Was vorher fertig sein muss |\n|---|---|---|---|\n| Tisch aufbauen | 2 | 10 Minuten | nichts |\n| Preisschilder schreiben | 1 | 15 Minuten | nichts |\n| Wechselgeld holen | 1 | 10 Minuten | nichts |\n| Kerzen aufstellen | 1 | 10 Minuten | Tisch aufgebaut |\n| Preisschilder anbringen | 1 | 5 Minuten | Kerzen aufgestellt und Schilder geschrieben |\n\n### Aufgaben\n\n**A.** Berechne, wie viele Kerzen die vier Personen am Montag zusammen herstellen. Berechne dann, wie viele sie nach dem Plan für Dienstag schaffen könnten. Lass dabei die kurze Wartezeit am Anfang weg. Erkläre, woher der Unterschied kommt, obwohl niemand schneller schneidet, rollt oder verziert. Erkläre außerdem am Plan, worin die Kooperation der vier Personen besteht.\n\n**B.** Erschließe aus den Startzeiten am Dienstag, wann die erste Kiste vom Zuschneiden zum Rollen weitergegeben wurde und wie viele Teile darin lagen. Erkläre damit in zwei Schritten, warum so wenige Kerzen fertig wurden, obwohl alle so schnell arbeiteten wie sonst.\n\n**C.** Kilian sagt zum Plan für Donnerstag: „Die fünfte Person soll auch zuschneiden. Dann schaffen wir dort doppelt so viele Teile, also auch doppelt so viele Kerzen.“ Beurteile seine Behauptung mit einer Rechnung. Rechne mit 120 Minuten Arbeitszeit pro Person und genügend Teilen an jedem Tisch. Begründe, an welchem Tisch die fünfte Person am meisten hilft, und gib an, wie viele Kerzen unter dieser Annahme fertig werden können.\n\n**D.** Erstelle einen Plan, mit dem die drei Personen den Stand in höchstens 30 Minuten aufbauen. Gib für jede Person an, was sie von welcher bis zu welcher Minute tut. Begründe für einen Schritt, warum er warten muss. Gib für eine Übergabe an, wer wem wann etwas übergibt oder Bescheid sagt, damit niemand unnötig wartet. Gib außerdem an, nach wie vielen Minuten dein Stand fertig ist und wie viele Minuten du gegenüber dem letzten Jahr sparst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A.**\n\n*Montag:* Eine Kerze braucht 2 + 2 + 4 + 4 (Wechseln) = 12 Minuten. Eine Person schafft 120 : 12 = 10 Kerzen, vier Personen also **40 Kerzen**.\n\n*Plan für Dienstag:*\n- Zuschneiden: 120 : 2 = 60\n- Rollen: 120 : 2 = 60\n- Verzieren: 2 · 120 : 4 = 60\n\nEs sind also **60 Kerzen** möglich.\n\n*Unterschied:* Die 20 zusätzlichen Kerzen entstehen, weil das Wechseln und Umräumen wegfällt. Am Montag gingen dafür 40 · 4 = 160 Arbeitsminuten verloren, und 160 : 8 = 20 Kerzen. Außerdem passt die Verteilung genau, weil kein Tisch bremst.\n\n*Kooperation:* Alle vier arbeiten am gemeinsamen Ziel, fertige Kerzen herzustellen, und sind aufeinander angewiesen. Ohne Zuschneiden kann niemand rollen, und ohne Rollen niemand verzieren. Jede Person liefert also einen Teil, den die anderen brauchen.\n\n**B.**\n\nDas Rollen beginnt in Minute 40, also wurde die erste Kiste **in Minute 40** weitergegeben. Darin lagen 40 : 2 = **20 Teile**.\n\nProbe: Für 20 Teile braucht die rollende Person 20 · 2 = 40 Minuten. Die nächste Kiste ist also in Minute 80 voll, und das passt zum Start des Verzierens.\n\n1. Die Kisten sind so groß, dass die nächsten Tische lange warten müssen: das Rollen 40 Minuten und das Verzieren 80 Minuten, obwohl schon fertige Teile herumliegen.\n2. Zum Verzieren bleiben nur 120 − 80 = 40 Minuten. Zwei Personen schaffen in dieser Zeit 2 · 40 : 4 = **20 Kerzen**.\n\nKleinere Kisten würden helfen.\n\n**C.**\n\nOhne die fünfte Person:\n- Zuschneiden: 60\n- Rollen: 60\n- Verzieren: 2 · 120 : 6 = 40\n\nDas Verzieren ist der Engpass, es werden nur 40 Kerzen.\n\n*Kilians Vorschlag:* Es würden 120 Teile zugeschnitten, aber weiter nur 60 gerollt und **40 verziert**. Seine Behauptung ist also falsch. Die Zahl der Teile verdoppelt sich, die Zahl der Kerzen bleibt gleich, und es stapeln sich nur halbfertige Teile.\n\n*Besser:* Die fünfte Person **verziert**. Dann schaffen drei Personen 3 · 120 : 6 = 60. Alle Tische schaffen nun 60, also werden **60 Kerzen** fertig, 20 mehr als vorher. Beim Rollen würde eine weitere Person auch nichts bringen.\n\n**D.**\n\nDie drei Personen heißen Ana, Bo und Cem (erfunden).\n\n| Person | Minute 0–10 | Minute 10–20 | Minute 20–25 |\n|---|---|---|---|\n| Ana | Tisch aufbauen | Kerzen aufstellen | frei |\n| Bo | Tisch aufbauen | Wechselgeld holen | frei |\n| Cem | Schilder schreiben (bis Minute 15) | 15–20 warten | Schilder anbringen |\n\n*Warten:* Die Schilder können erst angebracht werden, wenn sie geschrieben sind **und** die Kerzen stehen. Cem muss deshalb bis Minute 20 warten, obwohl die Schilder schon in Minute 15 fertig sind.\n\n*Übergabe:* Ana sagt Cem in Minute 20 Bescheid, dass alle Kerzen stehen. Cem steht dann schon mit den fertigen Schildern bereit.\n\n*Ergebnis:* Der Stand ist nach **25 Minuten** fertig, also 50 − 25 = **25 Minuten gespart**. Schneller geht es nicht, weil Tisch, Kerzen und Anbringen nacheinander kommen müssen: 10 + 10 + 5 = 25.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n**Die Prüfung „Kerzen für den Schulbasar“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Montag und Dienstag | 3/3 | 40 und 60 Kerzen stimmen. Du erklärst den Unterschied mit dem wegfallenden Wechseln und die Kooperation mit der gegenseitigen Abhängigkeit beim gemeinsamen Ziel. |\n| **B** Die Kisten | 3/3 | Erste Weitergabe in Minute 40 mit 20 Teilen. Du zeigst, dass langes Warten zu wenig Zeit zum Verzieren lässt. |\n| **C** Kilians Vorschlag | 3/3 | Du widerlegst ihn mit dem Engpass beim Verzieren: Mit der fünften Person dort sind 60 statt 40 Kerzen möglich. |\n| **D** Standaufbau | 3/3 | Dein Plan hält alle Bedingungen ein, Warten und Übergabe sind begründet. Er dauert 25 Minuten und spart 25 Minuten. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung stimmt in den Ergebnissen mit ihr überein.\n- Bei B nennt die Musterlösung die Ursache ausdrücklich: Es fehlte nicht am Tempo, sondern an der **Koordination**. Dein Vorschlag mit kleineren Kisten setzt genau dort an.\n- Bei D hast du zusätzlich begründet, warum es nicht schneller geht: 10 + 10 + 5 = 25 Minuten müssen nacheinander ablaufen.\n\nAls Nächstes folgt **„Die Preisbildung auf einem Markt erklären“**: wie Angebot und Nachfrage zusammen einen Preis entstehen lassen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+      "expectedStateVersion": 8,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ac2a236-4ffb-5a37-a1c1-094fc21fa622",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 15.9
+   }
+  }
+ ]
+}

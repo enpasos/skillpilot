@@ -1,0 +1,1476 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "dec0c35e-5622-5165-942f-216fe62be916",
+ "label": "reforming-the-welfare-state",
+ "title": "Den Sozialstaat reformieren",
+ "taskId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+ "contentSha256": "sha256:720ad0c7db1ede23f18fed9e8cdfe83a5ba4f2bf67b1bc9aaea7e003eb353b50",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 201,
+   "firstGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 200
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+     "completed": true,
+     "turn": 203,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+     "completed": true,
+     "turn": 207,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+     "completed": true,
+     "turn": 214,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9832485e-8431-58cb-b251-9473da415a5e",
+     "completed": true,
+     "turn": 216,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 209,
+   "conversation": 33,
+   "stoppedAtGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 210,
+   "newLearningSession": true,
+   "resumedAtGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3add906d0d96b1388dec0d72a1962e0e7e271e83356b99aeaf691be95731834a",
+    "rubricRevision": "sha256:5bb98b61982497765abb81c49e84560ca48e1ece9f5a77177a365fe08f2fd5cc",
+    "fingerprint": "sha256:38f068e8651aec5adda8d01f72fc11b8e4b45133d9e9d46acc1ce1a5ca6683f4",
+    "passedAt": "2026-12-28T22:47:06.737545Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 217,
+   "taskCoverage": 0.898,
+   "handedInTurn": 218,
+   "evaluatedInTurn": 218,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 218,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 218,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3add906d0d96b1388dec0d72a1962e0e7e271e83356b99aeaf691be95731834a",
+    "rubricRevision": "sha256:5bb98b61982497765abb81c49e84560ca48e1ece9f5a77177a365fe08f2fd5cc",
+    "fingerprint": "sha256:38f068e8651aec5adda8d01f72fc11b8e4b45133d9e9d46acc1ce1a5ca6683f4",
+    "passedAt": "2026-12-28T22:47:06.737545Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "toTitle": "Fragestellungen von VWL und BWL unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 221,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 200,
+   "goalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 204,
+   "goalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 208,
+   "goalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 215,
+   "goalId": "9832485e-8431-58cb-b251-9473da415a5e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 217,
+   "goalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 221,
+   "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 16
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:42:36.287Z",
+   "endedAt": "2026-12-28T22:44:20.731Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T22:44:21.892Z",
+   "endedAt": "2026-12-28T22:47:54.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7c9efc27-e74f-5a82-bf56-95a9aa21cb94": "Verteilungswirkung von Sozialleistungen bestimmen",
+  "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0": "Wege aus der Armut vergleichen",
+  "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf": "Alternativen für die soziale Sicherung diskutieren",
+  "9832485e-8431-58cb-b251-9473da415a5e": "Eine Reform der sozialen Sicherung untersuchen",
+  "90297294-651e-5c9b-9470-69ca5be2dae3": "Kleine Renten: Modellland sucht eine Reform",
+  "72f45efc-459e-5407-b946-1bb1968135d2": "Fragestellungen von VWL und BWL unterscheiden",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "eee603d5-61d0-58e2-8f74-16de1e311630": "Mikroökonomische und makroökonomische Fragen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.9741,
+  "learnerUsd": 0.2512,
+  "totalUsd": 1.2253
+ },
+ "startedAt": "2026-12-28T22:42:36.287Z",
+ "finishedAt": "2026-12-28T22:47:54.864Z",
+ "transcript": [
+  {
+   "index": 200,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verteilungswirkung von Sozialleistungen bestimmen\n\nDie Kernidee: Wer eine Leistung bekommt, gewinnt nicht automatisch in voller Höhe. Man muss auch sehen, **was der Haushalt selbst zur Finanzierung beiträgt**. Du hast schon sicher gerechnet, also kannst du direkt an einem Fall loslegen. Wenn du lieber erst ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n## Ein Mietzuschuss und seine Rechnung\n\nIn einem Modellland leben drei Haushalte mit je einer Person. Ihre Einkommen im Monat sind:\n\n| Haushalt | Einkommen |\n|---|---|\n| Nord | 1 500 Euro |\n| Mitte | 3 500 Euro |\n| Süd | 5 000 Euro |\n\nNur Haushalt Nord bekommt einen Mietzuschuss von 300 Euro im Monat. Alle drei Haushalte bezahlen ihn gemeinsam mit einer Abgabe von 3 % auf ihr Einkommen.\n\n**a)** Berechne für jeden Haushalt die Abgabe, die Nettowirkung und das verfügbare Einkommen. Mach die Probe.\n\n**b)** Vergleiche, wievielmal so viel Süd vorher und nachher im Vergleich zu Nord hat. Deute das Ergebnis in einem Satz.\n\n**c)** Jemand sagt: „Für Nord zählt nur der Zuschuss. Wie er bezahlt wird, ist Nord egal.“ Prüfe das mit einer anderen Finanzierung: Jeder Haushalt zahlt 100 Euro. Erkläre den Denkfehler.\n\n**d)** Jetzt rückwärts: Statt des Mietzuschusses bekommen alle drei Haushalte denselben Betrag. Bezahlt wird wieder mit 3 % vom Einkommen. Nord hat danach 1 555 Euro. Erschließe, wie viel jeder Haushalt bekommt. Erkläre, warum Nord bei gleichen Kosten weniger gewinnt als mit dem Mietzuschuss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Verteilungswirkung von Sozialleistungen bestimmen**\n\nWenn der Staat allen gleich viel zahlt, wer gewinnt dann wirklich? Probier es an einem Modellland aus.\n\nDort leben drei Haushalte mit je einer Person:\n\n| Haushalt | Einkommen im Monat |\n|---|---|\n| A | 1.000 € |\n| B | 3.000 € |\n| C | 6.000 € |\n\nJeder Haushalt bekommt **200 € Energiegeld** im Monat. Bezahlt wird das mit einer neuen **Abgabe von 6 %** auf jedes Einkommen.\n\n**Haben danach alle 200 € mehr?** Schätze oder rechne für A, B und C, was unterm Strich übrig bleibt, und sag, was das für den Abstand zwischen A und C bedeutet.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst Schritt für Schritt. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, nicht alle haben 200 € mehr, weil man die Abgabe noch abziehen muss.\n\n| Haushalt | Rechnung | danach | Veränderung |\n|---|---|---|---|\n| A | 1.000 − 60 + 200 | 1.140 € | +140 € |\n| B | 3.000 − 180 + 200 | 3.020 € | +20 € |\n| C | 6.000 − 360 + 200 | 5.840 € | −160 € |\n\nProbe: Die Abgaben sind 60 + 180 + 360 = 600 €, und das Energiegeld ist 3 · 200 = 600 €. Die Veränderungen ergeben zusammen 140 + 20 − 160 = 0, es wird also nur umverteilt.\n\nDer Abstand zwischen A und C sinkt von 5.000 € auf 4.700 €. C hatte vorher das 6-Fache von A, danach nur noch etwa das 5,1-Fache (5.840 / 1.140). Obwohl alle gleich viel bekommen, wird die Verteilung also gleichmäßiger, weil Reichere in Euro mehr einzahlen.",
+   "coach": [
+    "**Alles richtig**, samt Probe und Deutung. Du hast sowohl den Abstand in Euro als auch das Verhältnis verglichen, und beides zeigt, dass er kleiner wird.\n\nJetzt schauen wir, welche Rolle die **Finanzierung** spielt, in einem neuen Fall:\n\n| Haushalt | Einkommen im Monat |\n|---|---|\n| Nord | 1.500 € |\n| Mitte | 3.500 € |\n| Süd | 5.000 € |\n\nNur Haushalt Nord bekommt einen **Mietzuschuss von 300 €** im Monat. Alle drei bezahlen ihn gemeinsam mit einer **Abgabe von 3 %** auf ihr Einkommen.\n\n**1.** Jemand sagt: „Für Nord zählt nur der Zuschuss. Wie er bezahlt wird, ist Nord egal.“ Prüfe das, indem du die 3-%-Abgabe mit einer anderen Finanzierung vergleichst: Jeder Haushalt zahlt fest 100 €. Was bedeutet das für die Umverteilung?\n\n**2.** Jetzt rückwärts: Statt des Mietzuschusses bekommen alle drei Haushalte denselben Betrag, wieder bezahlt mit 3 % vom Einkommen. Nord hat danach 1.555 €. Wie viel bekommt jeder Haushalt? Und warum gewinnt Nord so weniger als mit dem Mietzuschuss, obwohl der Staat gleich viel ausgibt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die Finanzierung ist Nord nicht egal.**\n\n| Haushalt | mit 3 % | Veränderung | mit fest 100 € | Veränderung |\n|---|---|---|---|---|\n| Nord | 1.500 − 45 + 300 = 1.755 € | +255 € | 1.500 − 100 + 300 = 1.700 € | +200 € |\n| Mitte | 3.500 − 105 = 3.395 € | −105 € | 3.400 € | −100 € |\n| Süd | 5.000 − 150 = 4.850 € | −150 € | 4.900 € | −100 € |\n\nBeide Male kommen 300 € zusammen (45 + 105 + 150 bzw. 3 · 100). Bei der 3-%-Abgabe zahlt Nord aber nur 45 € statt 100 €, dafür zahlt Süd mehr. Deshalb wird stärker umverteilt: Der Abstand zwischen Süd und Nord sinkt von 3.500 € auf 3.095 €, beim festen Beitrag nur auf 3.200 €.\n\n**2. Gleicher Betrag für alle**\n\nEinnahmen: 3 % von 10.000 € = 300 €, also bekommt jeder 300 : 3 = **100 €**.\nProbe mit Nord: 1.500 − 45 + 100 = 1.555 €, das passt.\n\nMitte hat dann 3.495 € (−5 €) und Süd 4.950 € (−50 €). Die Veränderungen sind +55 − 5 − 50 = 0.\n\nNord gewinnt nur 55 € statt 255 €, weil von den 300 € Ausgaben jetzt 200 € an Mitte und Süd gehen, die weniger bedürftig sind. Beim Mietzuschuss geht alles gezielt an Nord. Der Abstand zwischen Süd und Nord sinkt deshalb nur auf 3.395 €. Wie stark umverteilt wird, hängt also nicht nur davon ab, wie viel der Staat ausgibt, sondern auch davon, wer das Geld bekommt und wer es bezahlt.",
+   "coach": [
+    "**Stark, beides stimmt vollständig.**\n\n- **Finanzierung:** Du hast gezeigt, dass Nord bei fest 100 € nur 200 € statt 255 € gewinnt. Die einkommensabhängige Abgabe verteilt also stärker um.\n- **Rückwärtsrechnung:** 100 € je Haushalt ist richtig. Du hast auch den Kern erkannt: Bei gleichen Kosten kommt es darauf an, ob eine Leistung gezielt an einen Haushalt oder an alle geht.\n\nEine kleine Ergänzung: Ob diese Umverteilung *gerecht* ist, sagt die Rechnung allein nicht. Dafür braucht man einen Maßstab, etwa Bedarfs- oder Leistungsgerechtigkeit.\n\nAus meiner Sicht beherrschst du das Lernziel **„Verteilungswirkung von Sozialleistungen bestimmen“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Wege aus der Armut vergleichen“**: Was hilft besser, Geld, Sach- und Dienstleistungen oder Bildungsangebote? Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c9efc27-e74f-5a82-bf56-95a9aa21cb94",
+      "savedMastery": 1,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wege aus der Armut vergleichen**\n\nMarten ist 29, hat keinen Berufsabschluss und erzieht sein vierjähriges Kind allein. Er arbeitet halbtags, weil die Kita mittags schließt. Die beiden haben **1.700 € netto** im Monat.\n\n**Ist er arm?** Im Modellland gilt als armutsgefährdet, wer weniger als 60 % des Medians hat. Der Median ist das mittlere Einkommen, nach Haushaltsgröße gewichtet, und liegt hier bei 2.400 €. Für Alleinlebende ergibt das eine Schwelle von 1.440 €. Für eine erwachsene Person mit kleinem Kind ist sie 1,3-mal so hoch, also **1.872 €**. Marten fehlen damit 172 €.\n\nArmut heißt aber nicht nur wenig Geld, sondern auch fehlende **Teilhabe**: arbeiten, lernen, zum Arzt gehen, Freunde treffen.\n\nDie Stadt kann **200 € im Monat** für ihn ausgeben. Zur Wahl stehen:\n\n1. **Geld:** 200 € jeden Monat\n2. **Dienstleistung:** ein Kita-Platz bis zum Abend\n3. **Bildungsangebot:** ein Berufsabschluss in zwei Jahren\n\n**Was würdest du wählen?** Vergleiche die drei Wege kurz: Was ändert jeder an Martens Einkommen und an seiner Teilhabe, wie schnell und wie lange wirkt er, und wo liegt seine Grenze?\n\nEine erste Idee reicht. Ich kann dir den Vergleich auch zuerst an einem der Wege vormachen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich würde den Kita-Platz wählen, weil Marten dann mehr Stunden arbeiten kann, während 200 € zwar sofort die Lücke von 172 € schließen, aber nichts an seiner Lage ändern. Kannst du mir den Vergleich bitte an einem der Wege vormachen?",
+   "coach": [
+    "Gern, ich mache es an der **Geldleistung** vor, also 200 € jeden Monat.\n\n- **Einkommen:** 1.700 + 200 = 1.900 €. Marten liegt damit sofort 28 € über der Schwelle von 1.872 €.\n- **Teilhabe:** Er kann zum Beispiel den Sportverein oder einen Ausflug bezahlen und entscheidet selbst, was er braucht.\n- **Wann und wie lange:** Das Geld wirkt sofort, aber nur, solange es gezahlt wird.\n- **Grenze:** Betreuung, die es am Nachmittag gar nicht gibt, kann er damit nicht kaufen. Auch seine Qualifikation bleibt zunächst gleich.\n\n**Ergebnis:** Geld schließt die Einkommenslücke, beseitigt aber nicht unbedingt ihre Ursache.\n\nDeine Idee würde ich deshalb an einer Stelle schärfen: „Ändert nichts an seiner Lage“ ist zu streng. Die 200 € ändern sein Einkommen und seine Möglichkeiten sofort, nur nicht dauerhaft von selbst. Dein Argument für die Kita setzt an einem echten Hindernis an, nämlich der fehlenden Zeit.\n\n**Jetzt du:** Vergleiche **Kita-Platz** und **Berufsabschluss** mit denselben vier Punkten. Wovon hängt es jeweils ab, ob Marten dadurch wirklich über die Schwelle kommt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Kita-Platz bis zum Abend**\n\n- **Einkommen:** Die Kita selbst bringt kein Geld, erst zusätzliche Arbeitsstunden tun das. Er muss netto mindestens 172 € mehr bekommen. Als Annahme: Bei 10 € netto mehr pro Stunde wären das gut 17 Stunden im Monat, also etwa 4 bis 5 pro Woche.\n- **Teilhabe:** Er kann mehr arbeiten und hat Kontakt zu Kollegen, das Kind ist mit anderen Kindern zusammen. Bei mehr Arbeit bleibt aber nicht unbedingt mehr freie Zeit.\n- **Wann und wie lange:** ziemlich schnell, sobald der Platz da ist, und solange es ihn gibt. Mehr Berufserfahrung kann auch später noch helfen.\n- **Grenze / wovon es abhängt:** ob sein Arbeitgeber (oder ein anderer) ihm mehr Stunden gibt, ob die Zeiten zur Kita passen und wie viel vom Mehrverdienst übrig bleibt, falls Steuern steigen oder andere Leistungen gekürzt werden.\n\n**Berufsabschluss in zwei Jahren**\n\n- **Einkommen:** Zuerst ändert sich nichts, vielleicht sinkt es sogar, wenn er für die Ausbildung Stunden reduzieren muss. Danach kann er wahrscheinlich einen höheren Stundenlohn bekommen.\n- **Teilhabe:** Er lernt, hat bessere Berufschancen und vielleicht mehr Selbstvertrauen.\n- **Wann und wie lange:** erst nach etwa zwei Jahren, dann aber lange, weil ihm der Abschluss bleibt.\n- **Grenze / wovon es abhängt:** ob er das neben Arbeit und Kind schafft (ohne Nachmittagsbetreuung schwierig), ob er durchhält und ob es danach passende, besser bezahlte Stellen gibt.\n\n**Mein Urteil:** Ich bleibe beim Kita-Platz als erstem Schritt, weil er das Zeitproblem direkt angeht und auch Voraussetzung für die Ausbildung sein kann. Sicher über die Schwelle kommt Marten damit aber nur, wenn er wirklich mehr Stunden bekommt. Wenn es schnell und sicher gehen soll, spricht mehr für das Geld, und auf lange Sicht mehr für den Abschluss.",
+   "coach": [
+    "**Sehr guter Vergleich.** Besonders stark ist, dass du die Kita nicht automatisch als Einkommensgewinn zählst. Deine Rechnung stimmt: 172 € : 10 € sind gut 17 Stunden im Monat. Auch dein Urteil hängt richtig davon ab, was man erreichen will: Zeit verschaffen, schnell absichern oder langfristig herauskommen.\n\n**Jetzt ohne Vorlage an zwei neuen Fällen.** Im Modellland beträgt der Median hier **2.500 €**. Beide leben allein:\n\n- **Herr Wiese (58)** hat 1.380 € Rente. Er ist nach einer Krankheit fast blind, kann Briefe und Anträge nicht lesen und geht allein kaum noch aus dem Haus.\n- **Enno (23)** hat 1.300 €. Er hat keinen Berufsabschluss, bekommt nur kurze Aushilfsjobs und ist dazwischen oft wochenlang ohne Arbeit.\n\nDie Stadt kann je Person **150 € im Monat** ausgeben, für eines von drei Angeboten: **150 € in bar**, einen **Vorlese- und Begleitdienst** oder eine **Ausbildung in Teilzeit über 18 Monate**.\n\n**a)** Berechne die Armutsgefährdungsschwelle. Wären die beiden mit 150 € mehr noch darunter?\n\n**b)** Welches Angebot passt bei jedem am besten zum Hindernis? Vergleiche es jeweils mit der Geldleistung.\n\n**c)** Eine Stadträtin sagt: „Durch den Begleitdienst sinkt die Zahl der Armutsgefährdeten nicht. Also hilft er nicht gegen Armut.“ Wo liegt ihr Denkfehler?\n\n**d)** In zwei Orten lief je ein Programm zwei Jahre lang. In **Ort X** sank die Zahl der Armutsgefährdeten sofort und stieg nach Programmende wieder auf den alten Wert. In **Ort Y** blieb sie zuerst gleich, sank gegen Ende und blieb danach niedrig. Welche Art von Leistung war es wahrscheinlich jeweils?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schwelle und 150 € mehr**\n\n60 % von 2.500 € = **1.500 €** (beide leben allein, also ohne Zuschlag).\n\n| Person | heute | Lücke | mit 150 € | Ergebnis |\n|---|---|---|---|---|\n| Herr Wiese | 1.380 € | 120 € | 1.530 € | nicht mehr darunter (30 € drüber) |\n| Enno | 1.300 € | 200 € | 1.450 € | noch 50 € darunter |\n\n**b) Welches Angebot passt?**\n\n**Herr Wiese: Vorlese- und Begleitdienst.** Sein Haupthindernis ist, dass er fast blind ist. Mit dem Dienst kann er Briefe und Anträge erledigen, zum Arzt gehen und Leute treffen. Am Einkommen ändert das direkt nichts, außer er beantragt dadurch Leistungen, die ihm zustehen (das ist aber nur möglich, nicht sicher). Die Hilfe wirkt schnell und solange es den Dienst gibt.\nIm Vergleich dazu hebt das Geld ihn sofort über die Schwelle, aber er kann deshalb noch keine Briefe lesen. Er müsste sich selbst Hilfe organisieren, und ob 150 € dafür reichen, weiß ich nicht. Die Ausbildung passt bei ihm mit 58 und nach der Krankheit weniger zum Hindernis.\n\n**Enno: Ausbildung in Teilzeit.** Sein Hindernis ist der fehlende Abschluss. In den 18 Monaten ändert sich am Einkommen erst einmal nichts, danach kann er eher eine feste und besser bezahlte Stelle bekommen. Das wirkt spät, aber lange. Es hängt davon ab, ob er durchhält, ob er nebenbei genug verdienen kann und ob es danach Stellen gibt.\nDas Geld wirkt dagegen sofort, schließt die Lücke aber nicht ganz (50 € fehlen) und ändert nichts an den Aushilfsjobs. Allerdings könnte er während der Ausbildung knapp bei Kasse sein, das spricht gegen die Ausbildung ohne weitere Unterstützung.\n\n**c) Denkfehler der Stadträtin**\n\nSie setzt Armut nur mit dem Einkommen gleich. Die Quote der Armutsgefährdeten misst nur, wer unter 60 % des Medians liegt. Armut bedeutet aber auch fehlende Teilhabe, und die kann der Begleitdienst verbessern, auch wenn sich die Zahl nicht ändert. Richtig ist nur, dass er die Einkommensarmut nicht direkt senkt.\n\n**d) Ort X und Ort Y**\n\n- **Ort X:** wahrscheinlich eine **Geldleistung**. Sie wirkt sofort, und wenn sie wegfällt, ist auch die Wirkung weg.\n- **Ort Y:** wahrscheinlich ein **Bildungsangebot**. Während des Programms verdienen die Leute noch nicht mehr, erst mit den Abschlüssen steigt das Einkommen, und die Abschlüsse bleiben.\n\nSicher ist das nicht, weil sich in den zwei Jahren auch anderes geändert haben kann, zum Beispiel die Lage am Arbeitsmarkt oder der Median.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles stimmt, sehr gut begründet.**\n\n- **Schwelle:** 1.500 € ist richtig, ebenso dass nur Herr Wiese mit 150 € darüber käme.\n- **Passung:** Du hast jedes Angebot aus dem Hindernis abgeleitet. Bei Enno hast du auch den Haken gesehen, dass während der Ausbildung das Geld knapp bleibt. Eine Kombination mit Unterstützung zum Lebensunterhalt läge deshalb nahe.\n- **Stadträtin:** Du hast Einkommensarmut und Teilhabe sauber getrennt.\n- **Ort X und Y:** Deine Schlüsse passen zum zeitlichen Verlauf, und deine Einschränkung ist berechtigt. Vergleichsorte ohne Programm würden helfen, andere Ursachen auszuschließen.\n\nAus meiner Sicht beherrschst du das Lernziel **„Wege aus der Armut vergleichen“**, und es ist als gemeistert gespeichert.\n\nVon den Lernkarten dieser Einheit ist jetzt **1 fällig**. Danach käme das Thema **„Alternativen für die soziale Sicherung diskutieren“**.\n\n**Möchtest du zuerst die fällige Karte wiederholen, oder hast du noch Fragen zum gerade Gelernten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da73483a-2c18-5d42-b4f3-6ac6bcd6b5b0",
+      "savedMastery": 1,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Alternativen für die soziale Sicherung diskutieren**\n\nWie soll ein Land Menschen ohne Arbeit absichern? In unserem Modellland leben 1.000 Erwachsene. 900 arbeiten und verdienen je 3.000 € im Monat, 100 haben keine Arbeit. Die Kosten tragen allein die Beschäftigten, alle mit demselben Prozentsatz ihres Lohns.\n\n| Modell | Wer bekommt etwas? | Kosten im Monat | Anteil am Lohn |\n|---|---|---|---|\n| **Versicherung** (Beiträge) | 60 Arbeitslose, die lange genug eingezahlt haben, je 1.800 € | 108.000 € | 4 % |\n| **Grundsicherung** (Steuern, mit Bedarfsprüfung) | 90 Menschen ohne Lohn und größeres Erspartes, je 900 € | 81.000 € | 3 % |\n| **Grundeinkommen** (Steuern) | alle 1.000 Erwachsenen, je 900 € | 900.000 € | rund 33,3 % |\n\nEin gutes Argument hat drei Teile: **Behauptung, Angabe aus dem Fall und Maßstab**, also zum Beispiel Leistungs-, Bedarfs- oder Gleichheitsgerechtigkeit oder die Finanzierbarkeit.\n\n**Dein Einstieg:** Welches Modell würdest du zuerst verteidigen? Gib dafür ein solches Argument und nenne den stärksten Einwand dagegen.\n\nWenn du lieber erst ein Beispielargument sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9832485e-8431-58cb-b251-9473da415a5e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn dein Lernzugang dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alternativen für die soziale Sicherung diskutieren\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Möchtest du zuerst die Karte wiederholen oder direkt mit dem Lernziel weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9832485e-8431-58cb-b251-9473da415a5e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Die Frage heute: **Wie soll ein Land Menschen ohne Arbeit absichern?**\n\nIn Modellland leben 1 000 Erwachsene. 900 arbeiten und verdienen je 3 000 € im Monat, 100 haben keine Arbeit. Nur die Beschäftigten zahlen, alle mit demselben Prozentsatz ihres Lohns.\n\n| Modell | Wer bekommt etwas? | Kosten im Monat | Anteil an den Löhnen |\n|---|---|---|---|\n| **Versicherung** (Beiträge) | 60 Arbeitslose, die lange genug eingezahlt haben, je 1 800 € | 108 000 € | 4 % |\n| **Grundsicherung** (Steuern, mit Prüfung von Einkommen und Erspartem) | 90 Menschen ohne Lohn und größeres Erspartes, je 900 € | 81 000 € | 3 % |\n| **Grundeinkommen** (Steuern) | alle 1 000 Erwachsenen, je 900 € | 900 000 € | ca. 33,3 % |\n\nEin gutes Argument hat drei Teile: **Behauptung, Angabe aus dem Fall und Maßstab**, zum Beispiel Leistungs-, Bedarfs- oder Gleichheitsgerechtigkeit oder die Finanzierbarkeit.\n\n**Dein erster Versuch:** Welches Modell würdest du Modellland empfehlen? Nenne ein Argument dafür und den stärksten Einwand, den jemand dagegen vorbringen könnte.\n\nEine erste Idee reicht. Wenn du lieber erst die Modelle mit ihren Vor- und Nachteilen erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Modellland die Grundsicherung empfehlen, weil sie nach Bedarfsgerechtigkeit die 90 Menschen ohne Lohn und größeres Erspartes erreicht und dabei nur 81 000 € kostet, also 3 % der Löhne (81 000 / 2 700 000). Der stärkste Einwand wäre wohl die Leistungsgerechtigkeit: Wer lange eingezahlt und etwas gespart hat, geht bei der Prüfung leer aus oder bekommt nur so viel wie jemand, der nie eingezahlt hat.",
+   "coach": [
+    "Das ist ein starkes Argument: Behauptung, Angabe und Maßstab sind da, und dein Anteil von 3 % stimmt. Auch der Einwand trifft, denn wer zu viel gespart hat, geht leer aus, obwohl er eingezahlt hat.\n\nOffen ist noch, wie du zwischen Bedarf und Leistung abwägst. Das nehmen wir gleich in einen neuen Fall mit.\n\n### Wer bezahlt die Pflege?\n\nIn einem Modellland verdienen 1 000 Beschäftigte zusammen 3 000 000 € im Monat. 60 Menschen brauchen Pflege. Sie kostet je Person 2 000 € im Monat, also zusammen 120 000 €. Zwei Modelle stehen zur Wahl:\n\n- **Pflichtversicherung:** Alle Beschäftigten zahlen denselben Prozentsatz ihres Lohns. Die Versicherung bezahlt die ganze Pflege.\n- **Eigenvorsorge:** Jeder sorgt selbst vor. Eine private Versicherung kostet 100 € im Monat, egal wie hoch der Lohn ist. Wer nicht vorgesorgt hat und die Pflege nicht bezahlen kann, bekommt Hilfe aus Steuern. Das betrifft 24 der 60 Menschen und kostet den Staat 48 000 € im Monat.\n\nFrau Rieke verdient 2 000 €, Herr Thal 6 000 € im Monat.\n\n**a)** Berechne den Beitragssatz der Pflichtversicherung. Berechne dann für Frau Rieke und Herrn Thal, was sie dort zahlen und welchen Anteil ihres Lohns die private Versicherung kosten würde.\n\n**b)** Formuliere für jedes Modell ein Argument, das dafür spricht. Ein Argument stützt sich auf einen Gerechtigkeitsgrundsatz, das andere auf die Finanzierung. Nutze jeweils eine Angabe.\n\n**c)** Jemand sagt: „Bei der Eigenvorsorge kostet die Pflege nur noch 48 000 € statt 120 000 €.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Jemand lehnt die Pflichtversicherung so ab: „Herr Thal zahlt mehr als Frau Rieke, bekommt aber dieselbe Pflege.“ Erkläre, welcher Gerechtigkeitsgrundsatz hinter dem Einwand stehen kann. Formuliere die stärkste Antwort nach einem anderen Grundsatz. Begründe zum Schluss, welcher der beiden Gründe für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Beitragssatz: 120 000 € / 3 000 000 € = 0,04 = **4 %**\n\n| | Pflichtversicherung (4 %) | Private Versicherung (100 €) |\n|---|---|---|\n| Frau Rieke (2 000 €) | 80 € | 100 / 2 000 = **5 %** |\n| Herr Thal (6 000 €) | 240 € | 100 / 6 000 ≈ **1,7 %** |\n\nProbe: 4 % von 3 000 000 € sind wieder 120 000 €.\n\n**b)**\n- **Pflichtversicherung (Gerechtigkeit):** Sie ist solidarisch nach der Leistungsfähigkeit, weil alle denselben Anteil von 4 % zahlen. Frau Rieke zahlt nur 80 € statt 100 €, und jeder Pflegebedürftige ist abgesichert.\n- **Eigenvorsorge (Finanzierung):** Der Staat muss nur 48 000 € im Monat aus Steuern aufbringen, und es gibt keinen Pflichtbeitrag von 4 % auf die Löhne.\n\n**c)** Die 48 000 € sind nur das, was der **Staat** bezahlt. Die Pflege der 60 Menschen kostet weiterhin 60 · 2 000 € = 120 000 €. Die übrigen 72 000 € (für 36 Menschen) verschwinden nicht, sondern werden privat bezahlt, also von den Versicherungen aus den Prämien oder von den Betroffenen selbst. Die Kosten werden nur verschoben.\n\n**d)** Hinter dem Einwand kann die **Leistungsgerechtigkeit** stehen: Wer mehr einzahlt, soll auch mehr dafür bekommen. Herr Thal zahlt 240 €, dreimal so viel wie Frau Rieke, bekommt aber die gleiche Leistung.\n\nDie stärkste Antwort kommt aus der **Bedarfsgerechtigkeit**: Wie viel Pflege jemand braucht, hängt nicht vom Lohn ab, sondern vom Gesundheitszustand. Wer gleich pflegebedürftig ist, soll gleich versorgt werden. Außerdem zahlen beide denselben Anteil von 4 %, und auch Herr Thal ist gegen das Risiko abgesichert.\n\nFür mich wiegt der **Bedarf** schwerer, weil man sich Pflegebedürftigkeit nicht aussucht und eine schlechtere Pflege bei niedrigem Lohn die Menschen hart treffen würde. Die Leistung zählt für mich trotzdem: Wer mehr will als die nötige Pflege, etwa ein Einzelzimmer, könnte das zusätzlich privat bezahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gut gelöst. Deine Rechnungen stimmen. In c) erkennst du klar, dass Kosten nur verschoben und nicht gespart werden. In d) antwortest du mit einem anderen Grundsatz und wägst begründet ab, auch mit der Grenze, bei der Unterschiede für dich vertretbar sind.\n\nEins habe ich noch nicht von dir gesehen: in einem Streit zu trennen, **was Tatsache, was Annahme und was Wertfrage ist**. Dafür eine kurze letzte Aufgabe, zurück zu unserem ersten Modellland.\n\nJemand sagt:\n\n> „Niemand darf übersehen werden, das ist wichtiger als niedrige Steuern. Deshalb ist das Grundeinkommen besser als die Grundsicherung. Die Beschäftigten werden trotz der höheren Steuer genauso viel arbeiten wie vorher. Und bei der Grundsicherung gehen 10 der 100 Menschen ohne Arbeit leer aus.“\n\n1. Was davon ist eine **Tatsache des Falls**, was eine **Annahme** und was eine **Wertung**? Begründe jeweils kurz.\n2. Halte mit dem stärksten **Finanzierungsargument** dagegen. Nutze eine Zahl, und erkläre, was passiert, wenn die Annahme nicht stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tatsache, Annahme, Wertung**\n\n- **Tatsache des Falls:** „Bei der Grundsicherung gehen 10 der 100 Menschen ohne Arbeit leer aus.“ Das folgt aus der Tabelle, denn 100 − 90 = 10. Man muss aber dazusagen, dass es nach den Regeln die Menschen mit größerem Ersparten sind.\n- **Annahme:** „Die Beschäftigten werden genauso viel arbeiten wie vorher.“ Das ist eine Vorhersage über Verhalten, und der Fall belegt sie nicht.\n- **Wertung:** „Niemand darf übersehen werden, das ist wichtiger als niedrige Steuern.“ Das ist eine Rangfolge von Zielen, die man nicht mit Zahlen beweisen kann. „Deshalb ist das Grundeinkommen besser“ ist der Schluss daraus und damit auch ein Urteil.\n\n**2. Gegenargument zur Finanzierung**\n\nIch halte das Grundeinkommen für viel schwerer finanzierbar: Es kostet 900 000 € statt 81 000 € im Monat. Der Abgabensatz liegt bei 900 000 / 2 700 000 ≈ **33,3 %** statt 3 %.\n\nWenn die Annahme nicht stimmt und die Beschäftigten zum Beispiel 10 % weniger arbeiten (angenommene Zahl), sinkt die Lohnsumme auf 2 430 000 €. Die Kosten bleiben aber bei 900 000 €, weil alle 1 000 Erwachsenen weiter 900 € bekommen. Der Satz müsste dann auf 900 000 / 2 430 000 ≈ **37 %** steigen. Das könnte die Arbeit noch weniger lohnend machen, sodass die Lohnsumme weiter sinkt.\n\nEine Einschränkung ist mir beim Prüfen aufgefallen: Die Beschäftigten bekommen selbst auch die 900 €. Wer 3 000 € verdient, zahlt 1 000 € und erhält 900 €, netto also 100 € (bei der Grundsicherung 90 €). Die 900 000 € sind deshalb nicht alle eine zusätzliche Nettobelastung. Trotzdem gehen von jedem verdienten Euro etwa 33 Cent ab, und das kann den Arbeitsanreiz schwächen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark: Tatsache, Annahme und Wertung hast du sauber getrennt, und auch deine 37 % stimmen. Besonders gut ist, dass du selbst gemerkt hast, dass die 900 000 € nicht vollständig eine Nettobelastung sind.\n\n**Das Lernziel „Alternativen für die soziale Sicherung diskutieren“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**. Möchtest du sie jetzt wiederholen und danach mit „Eine Reform der sozialen Sicherung untersuchen“ weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73ffee8c-8ad4-595d-8d55-d7da5b44d8bf",
+      "savedMastery": 1,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9832485e-8431-58cb-b251-9473da415a5e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Reform der sozialen Sicherung untersuchen\n\nWer eine Reform beurteilen will, schaut zuerst, **wie die Leistung entstanden ist**. Jede Regel antwortet auf eine Forderung ihrer Zeit und schafft oft das nächste Problem. Bei der deutschen Rente sah das so aus:\n\n| Zeit | Forderung | Leistung |\n|---|---|---|\n| 1889 | Arbeiter sollen im Alter nicht in Not geraten. | kleine Rente ab 70 Jahren oder bei Invalidität |\n| 1957 | Rentner sollen am Wohlstand teilhaben. | Renten steigen mit den Löhnen |\n| ab 2001 | Beiträge sollen trotz mehr Älterer bezahlbar bleiben. | Renten steigen langsamer, ab 2012 steigt auch das Rentenalter schrittweise auf 67 |\n| seit 2019 | Die Rente soll nicht weiter zurückfallen. | Rentenniveau mindestens 48 %, gesichert bis 2031 (Stand Ende 2026) |\n\nDanach fragst du beim Reformvorschlag: **Was bewirkt er, was kostet er, und wen betrifft er?** Das probierst du jetzt an der Krankenversicherung aus.\n\n### Soll die Krankenkasse wieder Brillen bezahlen?\n\nDie einzige Krankenkasse eines Modelllands hat ihre Regel für Brillen mehrmals geändert:\n\n| Zeit | Forderung | Regel |\n|---|---|---|\n| 1965 | „Niemand soll schlecht sehen, weil das Geld fehlt.“ | Die Kasse zahlt alle Brillen. |\n| 2004 | „Die Beiträge sind zu hoch.“ | Die Kasse zahlt nur noch Brillen für Kinder. |\n| heute | „Gutes Sehen darf nicht vom Einkommen abhängen.“ | Vorschlag: Die Kasse zahlt wieder alle Brillen. |\n\nEine Brille kostet 150 €. Im Monat brauchen 10 Kinder und 40 Erwachsene eine neue Brille. Die Mitglieder verdienen zusammen 3 000 000 € im Monat. Beschäftigte und Arbeitgeber zahlen den Beitrag je zur Hälfte.\n\n**a)** Beschreibe, wie sich die Leistung entwickelt hat. Erkläre, wie jede Änderung mit der Forderung ihrer Zeit zusammenhängt.\n\n**b)** Untersuche den Vorschlag: Was bewirkt er für einen Erwachsenen, der eine Brille braucht? Was kostet er zusätzlich im Monat? Um wie viel steigt der Beitragssatz? Wer gewinnt, und wer bezahlt?\n\n**c)** Jemand rechnet: „Es sind 50 Brillen zu 150 €. Die Reform kostet also 7 500 € im Monat.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr nach der Reform sind die zusätzlichen Kosten höher als geplant. Sie betragen 9 000 € im Monat. Der Preis und die Zahl der Kinderbrillen sind gleich geblieben. Erschließe, wie viele Brillen Erwachsene nun im Monat bekommen, und nenne eine mögliche Ursache.\n\nWenn du vorher lieber ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9832485e-8431-58cb-b251-9473da415a5e",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 129
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9832485e-8431-58cb-b251-9473da415a5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9832485e-8431-58cb-b251-9473da415a5e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Entwicklung der Leistung**\n\n- **1965:** Die Kasse zahlt alle Brillen. Das antwortet auf die Forderung, dass niemand wegen fehlenden Geldes schlecht sehen soll (Bedarf).\n- **2004:** Die Kasse zahlt nur noch Kinderbrillen. Die Beiträge galten als zu hoch, deshalb wurde die Leistung gekürzt. Das neue Problem ist, dass Erwachsene selbst zahlen müssen und das bei wenig Einkommen schwerfallen kann.\n- **Heute:** Der Vorschlag, wieder alle Brillen zu zahlen, reagiert auf genau dieses Problem: Gutes Sehen soll nicht vom Einkommen abhängen.\n\n**b) Der Vorschlag**\n\n- **Wirkung:** Ein Erwachsener, der eine Brille braucht, zahlt 0 € statt 150 € selbst.\n- **Zusatzkosten:** 40 · 150 € = **6 000 € im Monat**\n- **Beitragssatz:** 6 000 / 3 000 000 = 0,002, also **+0,2 Prozentpunkte**, je 0,1 für Beschäftigte und Arbeitgeber (je 3 000 €).\n- **Wer gewinnt:** die Erwachsenen, die eine Brille brauchen, besonders die mit wenig Einkommen.\n- **Wer bezahlt:** alle beitragszahlenden Mitglieder und die Arbeitgeber, auch wenn sie selbst keine Brille brauchen. Bei 2 000 € Lohn wären das zum Beispiel 2 € mehr für die beschäftigte Person und 2 € für den Arbeitgeber.\n\n**c) Denkfehler**\n\nDie 10 Kinderbrillen (1 500 €) bezahlt die Kasse schon heute. Die Reform kostet deshalb nicht 7 500 €, sondern nur 7 500 − 1 500 = **6 000 € zusätzlich**. 7 500 € sind die gesamten Brillenausgaben nach der Reform.\n\n**d) Rückwärts**\n\n9 000 € / 150 € = **60 Erwachsenenbrillen** im Monat, also 20 mehr als geplant.\nProbe: (60 + 10) · 150 € = 10 500 €, minus die bisherigen 1 500 € = 9 000 €.\n\nEine mögliche Ursache: Weil die Brille nichts mehr kostet, holen sich manche öfter eine neue, etwa schon bei kleinen Änderungen der Sehstärke oder als Zweitbrille. Es kann auch sein, dass viele den Kauf vorher aufgeschoben haben und jetzt nachholen. Dann wäre der Anstieg nur vorübergehend. Aus den Zahlen allein kann man nicht erkennen, was davon zutrifft. Der Beitragssatz müsste jetzt um 0,3 statt 0,2 Prozentpunkte steigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Du hast die Regeln mit den Forderungen ihrer Zeit verbunden, nur die zusätzlichen Kosten gezählt und in d) sauber rückwärts auf 60 Erwachsenenbrillen geschlossen. Gut ist auch, dass du bei der Ursache offenlässt, was die Zahlen nicht zeigen können.\n\n**Das Lernziel „Eine Reform der sozialen Sicherung untersuchen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**. Danach käme die Abschlussprüfung der Einheit, „Kleine Renten: Modellland sucht eine Reform“. Möchtest du erst die Karte wiederholen und dann weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9832485e-8431-58cb-b251-9473da415a5e",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9832485e-8431-58cb-b251-9473da415a5e",
+      "savedMastery": 1,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "90297294-651e-5c9b-9470-69ca5be2dae3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kleine Renten: Modellland sucht eine Reform\n\nDas ist die Abschlussprüfung der Einheit mit **maximal 12 Punkten**. Bearbeite alle Aufgaben allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Alle Eurobeträge gelten für einen Monat.\n\n### Material: Einkommen und zwei Vorschläge\n\nIn Modellland leben 200 Rentner und 1 000 Beschäftigte. Alle leben allein.\n\n| Gruppe | Personen | Einkommen vor der Reform |\n|---|---|---|\n| Rentner mit kleiner Rente | 100 | 1 000 € |\n| Rentner mit höherer Rente | 100 | 2 000 € |\n| Beschäftigte mit kleinerem Lohn | 500 | 2 000 € |\n| Beschäftigte mit höherem Lohn | 500 | 4 000 € |\n\nDie Rentner haben nur ihre Rente. Wer eine höhere Rente hat, hat früher mehr Beiträge gezahlt. Für alle Vergleiche gilt die Armutsgefährdungsschwelle vor der Reform. Sie beträgt 1 200 €. Alle bisherigen Steuern und Beiträge bleiben gleich. Du brauchst sie nicht zu beachten.\n\n- **Vorschlag Zuschlag:** Rentner mit weniger als 1 200 € bekommen 240 € dazu. Sie müssen das beantragen, und ein Amt prüft Einkommen und Erspartes. Bezahlt wird mit einer neuen Steuer. Alle, die vor der Reform mindestens 1 200 € haben, zahlen 0,75 % ihres Einkommens. Bekommen alle 100 Rentner mit kleiner Rente den Zuschlag, kostet er 24 000 €. Die Kosten der Prüfung sind darin nicht enthalten. Bei ähnlichen Hilfen stellten nur 70 von 100 Berechtigten einen Antrag.\n- **Vorschlag Erhöhung:** Alle Renten steigen automatisch um 8 %. Das kostet ebenfalls 24 000 €. Bezahlt wird mit einem zusätzlichen Rentenbeitrag. Alle Beschäftigten zahlen 0,8 % ihres Lohns.\n\n### Material: Entwicklung der Rente\n\n| | 1970 | 2000 | heute |\n|---|---|---|---|\n| Durchschnittsrente | 600 € | 1 200 € | 1 500 € |\n| Durchschnittslohn | 1 000 € | 2 000 € | 3 000 € |\n| Rentner je 100 Beschäftigte | 12 | 15 | 20 |\n| Beitragssatz | 7,2 % | 9 % | 10 % |\n\nIm Jahr 1970 lautete die wichtigste Forderung: „Rentner sollen am wachsenden Wohlstand teilhaben.“ Um 2000 hieß es: „Der Beitragssatz darf nicht mehr so stark steigen.“ Danach dämpfte das Parlament den Anstieg der Renten. Heute fordern viele: „Die Rente muss wieder mehr wert sein.“\n\n### Material: Versuch in zwei Gemeinden\n\nAn einem früheren Versuch nahmen Rentner teil, deren Renten verschieden hoch waren, aber alle unter 1 200 € lagen. In Ahorn und in Birk bekamen je 40 von ihnen ein Jahr lang 150 € mehr im Monat. Wo zwei Werte stehen, gilt der erste für die Zeit vor Beginn und der zweite für den letzten Monat mit Zahlung.\n\n| | Ahorn | Birk |\n|---|---|---|\n| unter der Armutsgefährdungsschwelle | 40 und 20 | 40 und 20 |\n| jede Woche in einem Verein, Kurs oder Treff | 10 und 26 | 10 und 11 |\n| Rentner mit eigenem Auto | 6 | 6 |\n| Weg zum nächsten Treffpunkt | 0,5 km | 12 km |\n| Busse am Tag | 18 | 2 |\n| vom zusätzlichen Geld im Durchschnitt nicht ausgegeben | 20 € | 110 € |\n\n---\n\n## Aufgaben\n\n**A.** Nimm an, dass alle Rentner mit kleiner Rente den Zuschlag bekommen. Berechne für je eine Person aus den vier Gruppen, um wie viel Euro sich ihr Einkommen durch jeden Vorschlag ändert. Beachte Leistung und Finanzierung. Erkläre für jeden Vorschlag, wer gewinnt und wer bezahlt. Reicht bei diesen vier Gruppen unter der genannten Annahme das bisherige Einkommen aus, um das zu erkennen? Belege deine Antwort an den beiden Personen mit je 2 000 € Einkommen. Gib außerdem an, wie viele der 24 000 € beim Vorschlag Erhöhung an die Rentner mit höherer Rente gehen.\n\n**B.** Ein Abgeordneter sagt: „Seit 2000 ist die Durchschnittsrente um 300 € gestiegen. Die Rentner haben also gegenüber den Beschäftigten aufgeholt.“ Beurteile das, indem du für 1970, 2000 und heute berechnest, wie viel Prozent des Durchschnittslohns die Durchschnittsrente beträgt. Erkläre die Entwicklung seit 2000 mit der Forderung aus dieser Zeit. Berechne dann, wie viel Prozent des heutigen Durchschnittslohns die Durchschnittsrente nach dem Vorschlag Erhöhung beträgt, und ordne das in die Entwicklung ein. Nimm zum Schluss an, dass es 250 statt 200 Rentner gibt. Die Durchschnittsrente ohne Reform beträgt weiter 1 500 €, und Löhne und Zahl der Beschäftigten bleiben gleich. Berechne, was die Erhöhung dann im Monat gegenüber einer Zukunft ohne Reform kostet und wie viel Prozent ihres Lohns die Beschäftigten dafür zahlen müssten.\n\n**C.** Erkläre anhand der Daten plausibel, warum die wöchentliche Teilnahme in Ahorn stärker zunahm als in Birk. Nutze mindestens zwei Angaben aus der Tabelle. Schlage für Birk eine passende Dienstleistung vor. Vergleiche sie mit der Geldleistung: Was ändert sich jeweils beim Einkommen, und wie kann das Angebot die Teilnahme erleichtern? Vergleiche damit einen Kurs zum Berufsabschluss: Was ändert er zunächst an bestehenden Renten? Wie kann er Beschäftigten ohne Abschluss Zugang zu anderen Stellen und später eine höhere Rente ermöglichen?\n\n**D.** Modellland kann nur einen der beiden Vorschläge umsetzen, den Zuschlag oder die Erhöhung. Nenne für jeden Vorschlag einen Grund, der für ihn spricht. Stütze einen Grund auf einen Gerechtigkeitsgrundsatz und mache deutlich, was du darunter verstehst. Der andere Grund soll die Finanzierbarkeit betreffen. Nutze für jeden Grund eine Angabe aus dem Material. Entscheide und begründe, welcher Grund für dich schwerer wiegt. Teile das höhere Renteneinkommen nach deinem Vorschlag durch das kleinere und begründe, ob du diesen Abstand für vertretbar hältst. Nutze beim Zuschlag dieselbe Annahme wie in A."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 131
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Änderung des Einkommens pro Monat**\n\n| Person | Zuschlag | Erhöhung |\n|---|---|---|\n| Kleine Rente (1 000 €) | **+240 €** (zahlt keine Steuer, da unter 1 200 €) | +8 % = **+80 €** |\n| Höhere Rente (2 000 €) | −0,75 % = **−15 €** | +8 % = **+160 €** |\n| Lohn 2 000 € | **−15 €** | −0,8 % = **−16 €** |\n| Lohn 4 000 € | **−30 €** | **−32 €** |\n\nProbe Zuschlag: 100 · 15 + 500 · 15 + 500 · 30 = 24 000 €.\nProbe Erhöhung: 500 · 16 + 500 · 32 = 24 000 € = 100 · 80 + 100 · 160.\n\n- **Zuschlag:** Es gewinnen die Rentner mit kleiner Rente. Es bezahlen die Rentner mit höherer Rente und alle Beschäftigten.\n- **Erhöhung:** Es gewinnen alle Rentner, die mit höherer Rente in Euro am meisten. Es bezahlen die Beschäftigten.\n- **Reicht das Einkommen, um das zu erkennen?** Beim Zuschlag ja: Unter 1 200 € gewinnt man, ab 1 200 € zahlt man. Beide Personen mit 2 000 € verlieren 15 €. Bei der Erhöhung nein: Die Person mit 2 000 € Rente gewinnt 160 €, die mit 2 000 € Lohn verliert 16 €. Man muss also auch wissen, ob es Rente oder Lohn ist.\n- Von den 24 000 € der Erhöhung gehen 100 · 160 = **16 000 €** an die Rentner mit höherer Rente, also zwei Drittel.\n\n**B. Entwicklung der Rente**\n\n- 1970: 600 / 1 000 = **60 %**\n- 2000: 1 200 / 2 000 = **60 %**\n- heute: 1 500 / 3 000 = **50 %**\n\nDie Aussage des Abgeordneten ist falsch. Die Rente stieg zwar um 300 € (25 %), der Lohn aber um 1 000 € (50 %). Die Rentner sind also zurückgefallen.\n\nErklärung: Um 2000 sollte der Beitragssatz nicht mehr so stark steigen, deshalb dämpfte das Parlament den Rentenanstieg. Gleichzeitig stieg die Zahl der Rentner je 100 Beschäftigte von 15 auf 20. Bei weiter 60 % wäre ein Beitragssatz von etwa 20 · 0,6 = 12 % nötig gewesen statt 10 %.\n\nNach der Erhöhung: 1 500 · 1,08 = 1 620 €, und 1 620 / 3 000 = **54 %**. Das holt einen Teil des Rückgangs auf, bleibt aber unter den 60 % von 1970 und 2000. Das entspricht der heutigen Forderung, die Rente müsse wieder mehr wert sein.\n\nMit 250 Rentnern: 250 · 120 € = **30 000 €** im Monat mehr als ohne Reform. Die Lohnsumme ist 500 · 2 000 + 500 · 4 000 = 3 000 000 €. 30 000 / 3 000 000 = **1,0 %** (statt 0,8 %).\n\n**C. Ahorn und Birk**\n\nIn Ahorn stieg die Teilnahme von 10 auf 26, in Birk nur von 10 auf 11. Das Geld war gleich, und in beiden Orten sank die Zahl unter der Schwelle von 40 auf 20. Plausibel ist deshalb, dass es am Weg liegt: In Ahorn sind es 0,5 km und 18 Busse am Tag, in Birk 12 km und 2 Busse, und nur 6 der 40 haben ein Auto. Dazu passt, dass in Birk 110 € statt 20 € nicht ausgegeben wurden. Das Geld konnte dort wohl schlechter genutzt werden. Bewiesen ist das nicht, denn die Orte können sich auch sonst unterscheiden, etwa im Angebot der Treffs.\n\n**Vorschlag für Birk:** ein kostenloser Rufbus, der Rentner zu den Treffpunkten und zurück bringt.\n- Die Geldleistung erhöht das Einkommen um 150 €, man kann es frei verwenden. Sie schafft aber keine Fahrmöglichkeit.\n- Der Rufbus ändert das Geldeinkommen nicht (höchstens spart man Fahrtkosten). Er macht den Treffpunkt erreichbar, auch ohne Auto und zu passenden Zeiten.\n\n**Kurs zum Berufsabschluss:** An bestehenden Renten ändert er zunächst nichts. Beschäftigte ohne Abschluss können damit aber Stellen bekommen, die einen Abschluss verlangen. Verdienen sie dort mehr, zahlen sie höhere Beiträge und bekommen später eine höhere Rente. Das dauert lange und ist nicht garantiert.\n\n**D. Entscheidung**\n\n- **Für den Zuschlag (Bedarfsgerechtigkeit):** Darunter verstehe ich, dass Hilfe dorthin gehen soll, wo das Nötige fehlt. Wer 1 000 € hat, kommt mit 240 € auf 1 240 € und liegt damit über der Schwelle von 1 200 €. Mit der Erhöhung bleibt er bei 1 080 € darunter.\n- **Für die Erhöhung (Finanzierbarkeit):** Sie läuft automatisch und braucht keine Prüfung. Beim Zuschlag kommen die Prüfkosten noch zu den 24 000 € dazu.\n\n**Ich entscheide mich für den Zuschlag.** Der Bedarf wiegt für mich schwerer, weil bei gleichen Leistungskosten alle kleinen Renten über die Schwelle kommen, während bei der Erhöhung 16 000 € an Rentner gehen, die schon über der Schwelle liegen. Die Einschränkung: Das gilt nur, wenn alle den Antrag stellen. Bei ähnlichen Hilfen taten das nur 70 von 100. Dann gingen 30 leer aus und blieben bei 1 000 €. Deshalb müsste der Antrag sehr einfach sein.\n\n**Abstand:** höhere Rente 2 000 − 15 = 1 985 €, kleine Rente 1 240 €. 1 985 / 1 240 ≈ **1,60** (vorher 2,0).\n\nIch halte das für vertretbar. Wer früher mehr eingezahlt hat, hat weiterhin 745 € mehr im Monat, die Leistung zählt also noch. Gleichzeitig liegt niemand mit Zuschlag mehr unter der Schwelle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Grenze zum Bestehen lag bei 10 Punkten. **Die Prüfung ist nach meiner Bewertung bestanden und gespeichert.**\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Gewinner und Zahlende | 3 / 3 | Alle acht Änderungen stimmen, Leistung und Finanzierung sind verrechnet. Du zeigst, warum bei der Erhöhung das Einkommen allein nicht reicht, und nennst die 16 000 €. |\n| **B** Entwicklung der Rente | 3 / 3 | Du widerlegst die Behauptung mit 60 %, 60 % und 50 %, erklärst den Rückgang und ordnest die 54 % ein. 30 000 € und 1 % sind richtig. |\n| **C** Versuch in zwei Gemeinden | 3 / 3 | Du stützt die Erklärung auf mehrere Daten und vergleichst Geld, Rufbus und Kurs sauber. |\n| **D** Entscheidung | 3 / 3 | Du nennst zwei materialgestützte Gründe, wägst ab und bewertest den Abstand von 1,60 begründet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **D:** Auch die Erhöhung wäre vertretbar gewesen, etwa mit der Leistungsgerechtigkeit und einem Abstand von 2 : 1. Die kleine Rente bliebe dann aber unter der Schwelle.\n- **Eine Ergänzung zum Zuschlag:** Die neue Steuer bringt genau 24 000 € ein. Für die Prüfung der Anträge bleibt also nichts übrig, sie müsste zusätzlich finanziert werden.\n- **C:** Stark ist dein Hinweis, dass die Daten die Ursache nicht beweisen.\n\nDamit sind **alle 65 Lernziele in deinem aktuellen Lernbereich geschafft**.\n\nIn der Einheit ist noch **1 Lernkarte fällig**. Der Karten-Check der Einheit öffnet erst morgen, weil die Karten heute gelernt oder geprüft wurden. Möchtest du jetzt die Karte wiederholen und danach den nächsten Lernbereich wählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+      "expectedStateVersion": 131,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90297294-651e-5c9b-9470-69ca5be2dae3",
+      "savedMastery": 1,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen. Zur Prüfung habe ich keine Fragen. Lass uns die fällige Karte wiederholen und danach mit dem nächsten Lernbereich anfangen. Wenn du mehrere zur Wahl hast, nehme ich den, den du empfiehlst.",
+   "coach": [
+    "Die Karte ist bereit. Wiederhole sie in der Lernkarten-Ansicht und schreib mir danach kurz **„fertig“**.\n\nDann geht es mit dem nächsten Lernbereich weiter. Gibt es mehrere, nehme ich wie gewünscht den, den ich dir empfehle, und sage dir kurz, warum."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 132,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die fällige Karte ist erledigt. Als nächsten Lernbereich habe ich **Sekundarstufe II** gewählt. Er umfasst deinen ganzen Grundkurs, sodass auch alles außerhalb des abgeschlossenen Halbjahrs Q1 erreichbar ist.\n\nIm größeren Bereich sind nun **16 Lernkarten fällig**. Du kannst sie zuerst wiederholen oder direkt mit meiner Empfehlung starten: **„Fragestellungen von VWL und BWL unterscheiden“**. Was möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 133
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-gk:structure:economics-sekii-gk"
+      ],
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 134
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 16,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72f45efc-459e-5407-b946-1bb1968135d2"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen von VWL und BWL unterscheiden\n\n**Ein Beispiel:** Der Lieferdienst Kistenweise steht jeden Morgen im Stau.\n- **BWL (Betriebswirtschaftslehre):** „Lohnt sich ein Umweg für Kistenweise?“ Sie untersucht Entscheidungen eines Betriebs nach seinen eigenen Zielen, etwa Kosten oder Gewinn.\n- **VWL (Volkswirtschaftslehre):** „Wie verteilt eine Straßengebühr den Verkehr?“ Sie erklärt Verhalten, Märkte oder die ganze Wirtschaft.\n\nBeide untersuchen einen Stau. Das Thema allein entscheidet also nicht, sondern **was die Antwort leisten soll**.\n\n### Jetzt du: Wenn Kaffeebohnen teurer werden\n\nDie Kaffeeernte war schlecht, und Bohnen werden teurer. Alle Zahlen sind erfunden. Das Café Morgenlicht verkauft im Monat 2 000 Tassen für je 3 €. Die Inhaberin überlegt, den Preis auf 3,30 € zu erhöhen. Sie schätzt, dass sie dann noch 1 800 Tassen verkauft. Bei beiden Preisen fallen je verkaufter Tasse 1 € an, das sind die veränderlichen Kosten. Die übrigen Kosten sind fest: Sie bleiben unabhängig von der verkauften Menge gleich.\n\nVier Fragen stehen im Raum:\n1. Soll das Café Morgenlicht seinen Preis erhöhen?\n2. Wie ändert sich der Preis auf dem Kaffeemarkt nach einer schlechten Ernte?\n3. Trinken Haushalte mehr Tee, wenn Kaffee teurer wird?\n4. Soll eine Kette mit 800 Cafés ihre Bohnen bei einem anderen Händler kaufen?\n\n**a)** Ordne jede Frage der BWL oder der VWL zu. Begründe jeweils in einem Satz.\n\n**b)** Beantworte Frage 1 mit einer Rechnung. Vergleiche dazu, was nach Abzug der veränderlichen Kosten übrig bleibt. Erkläre danach, was die VWL an der schlechten Ernte untersucht.\n\n**c)** Tarek sagt: „Warum erhöhen fast alle Cafés im Land zur gleichen Zeit ihre Preise? Hier geht es um Betriebe, also ist das BWL.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Jemand kommt zu dem Ergebnis: „Mit zwei statt drei Aushilfen am Montag sinken unsere Kosten, und die Gäste warten kaum länger.“ Formuliere die Frage, die dazu gehört, und nenne das Fach. Ändere die Frage dann so, dass sie zum anderen Fach gehört."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 135
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 16,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

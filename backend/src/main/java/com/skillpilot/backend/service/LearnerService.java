@@ -57,6 +57,7 @@ import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.io.InputStream;
@@ -176,6 +177,7 @@ public class LearnerService {
     private final PlannedGoalRepository plannedGoalRepository;
     private final LearnerLearningPlanRepository learnerLearningPlanRepository;
     private final LandscapeService landscapeService;
+    private final TeachingSubjects catalogSubjects;
     private final GoalMappingService goalMappingService;
     private final DeckResourceService deckResourceService;
     private final CompositionViewService compositionViewService;
@@ -338,7 +340,7 @@ public class LearnerService {
             GoalProjection projection = getGoalProjection(learner);
             var compiled = compileCompletionScope(learner, workflow.profileId(), projection,
                     completionGraph(learner, projection));
-            assertCompletionApplicability(learner, compiled);
+            assertCompletionApplicability(learner, compiled, projection);
             return compiled.assessmentGoalIds().contains(workflow.directAssessment().goalId());
         } catch (RuntimeException error) { return false; }
     }
@@ -458,7 +460,54 @@ public class LearnerService {
                 resolved.put(id, atomic);
             }
         }
-        return applyRequiredUnitEntries(Collections.unmodifiableMap(resolved), projection);
+        return applyRequiredUnitEntries(Collections.unmodifiableMap(applyCourseOpenings(resolved, projection)), projection);
+    }
+
+    /** The catalog opening may be reached through a preparation several steps before the shared block. */
+    private Map<String, LearningGoal> applyCourseOpenings(Map<String, LearningGoal> graph, GoalProjection projection) {
+        var teaching = teaching(projection);
+        if (teaching.sharedTargets().isEmpty()) return graph;
+        Map<String, String> openings = new LinkedHashMap<>();
+        for (String id : projection.targetGoalIds()) {
+            if (CompletionProfileCompiler.isOrientation(graph.get(id)) && !teaching.shared(id)
+                    && (unitLearningMaterialService == null || !unitLearningMaterialService.isUnitOrientationGoal(id))) {
+                openings.putIfAbsent(landscapeService.getLandscapeIdForGoal(id), id);
+            }
+        }
+        Map<String, Set<String>> replacements = new LinkedHashMap<>();
+        for (String id : teaching.sharedTargets()) {
+            if (!projection.targetGoalIds().contains(id)) continue;
+            String owner = landscapeService.getLandscapeIdForGoal(id);
+            if (teaching.teaches(owner, id)) continue; // Both subjects were chosen.
+            for (String subject : teaching.of(id)) {
+                if (openings.containsKey(subject)) {
+                    replacements.computeIfAbsent(owner, ignored -> new LinkedHashSet<>()).add(openings.get(subject));
+                }
+            }
+        }
+        if (replacements.isEmpty()) return graph;
+        Map<String, Set<String>> replaced = new HashMap<>();
+        graph.forEach((id, goal) -> {
+            if (!CompletionProfileCompiler.isOrientation(goal) || projection.targetGoalIds().contains(id)) return;
+            var instead = replacements.get(landscapeService.getLandscapeIdForGoal(id));
+            if (instead != null) replaced.put(id, instead);
+        });
+        if (replaced.isEmpty()) return graph;
+        var result = new LinkedHashMap<>(graph);
+        result.keySet().removeAll(replaced.keySet());
+        result.replaceAll((id, goal) -> {
+            var requires = goal.getRequires();
+            var children = goal.getContains();
+            boolean redirect = requires != null && !Collections.disjoint(requires, replaced.keySet());
+            boolean prune = children != null && !Collections.disjoint(children, replaced.keySet());
+            if (!redirect && !prune) return goal;
+            var copy = objectMapper.convertValue(goal, LearningGoal.class);
+            if (redirect) copy.setRequires(requires.stream()
+                    .flatMap(ref -> replaced.getOrDefault(ref, Set.of(ref)).stream()).distinct().toList());
+            if (prune) copy.setContains(children.stream().filter(child -> !replaced.containsKey(child)).toList());
+            return copy;
+        });
+        return result;
     }
 
     private record UnitEntryGraphOverlay(Map<String, LearningGoal> source, Set<String> openingIds,
@@ -552,7 +601,7 @@ public class LearnerService {
             var placed = projectedAtomicTargetIds(List.of(binding.sectionGoalId()), projection);
             for (String id : candidates) {
                 var goal = projection.visibleGoals().get(id);
-                if (placed.contains(id) && binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(id))
+                if (placed.contains(id) && teaching(projection).teaches(binding.landscapeId(), id)
                         && isAtomicGoal(goal) && !isExamGoal(goal) && !isSrsGoal(goal) && !isOrientationGoal(goal)) {
                     required.add(id);
                 }
@@ -672,8 +721,8 @@ public class LearnerService {
                 var assessment = graph.get(id);
                 String target = offer.targetGoalId();
                 if (isAtomicGoal(assessment) && CompletionProfileCompiler.isAssessment(assessment) && releasedSectionAssessment(assessment)
-                        && binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(id))
-                        && binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(target))
+                        && teaching(projection).teaches(binding.landscapeId(), id)
+                        && teaching(projection).teaches(binding.landscapeId(), target)
                         && List.of(target).equals(assessment.getExamData().getCoveredGoalIds())
                         && assessment.getRequires() != null && assessment.getRequires().contains(target)
                         && projectedAtomicTargetIds(List.of(binding.sectionGoalId()), projection).contains(target)) {
@@ -711,7 +760,7 @@ public class LearnerService {
         var optional = policy.voluntaryAssessmentsFor(binding.viewId());
         if (optional.isEmpty()) return Set.of();
         if (optional.stream().anyMatch(id -> id == null || !targets.contains(id) || required.contains(id)
-                || !binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(id))
+                || !teaching(projection).teaches(binding.landscapeId(), id)
                 || !isAtomicGoal(graph.get(id)) || !CompletionProfileCompiler.isAssessment(graph.get(id))
                 || !releasedSectionAssessment(graph.get(id)))) return Set.of();
         var unit = validatedUnitAssessment(binding, projection, graph, Map.of(), Set.of());
@@ -805,7 +854,7 @@ public class LearnerService {
                 for (String anchor : anchors) {
                     var path = projectedFocusAncestors(view, anchor, projection);
                     if (unitLearningMaterialService != null && !path.isEmpty()) {
-                        String landscapeId = landscapeService.getLandscapeIdForGoal(anchor);
+                        String landscapeId = materialSubject(anchor, path.getFirst(), projection);
                         path.stream().flatMap(section -> unitLearningMaterialService.find(landscapeId, view, section.nodeId()).stream())
                                 .map(UnitLearningMaterialService.Material::assessmentGoalId).filter(Objects::nonNull)
                                 .findFirst().ifPresent(linkedAssessments::add);
@@ -864,11 +913,15 @@ public class LearnerService {
                 : new CompletionInputs(mastery);
     }
 
-    private void assertCompletionApplicability(Learner learner, CompiledCompletionProfile compiled) {
+    private void assertCompletionApplicability(Learner learner, CompiledCompletionProfile compiled,
+            GoalProjection projection) {
         if (compiled.profile().applicability().isEmpty()) return;
-        Set<String> subjects = compiled.targetGoalIds().stream().map(landscapeService::getLandscapeIdForGoal)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
-        if (subjects.contains(null)) throw new CompletionApplicability.UnresolvedScopeException();
+        Set<String> subjects = new LinkedHashSet<>();
+        for (String id : compiled.targetGoalIds()) {
+            var resolved = teaching(projection).of(id);
+            if (resolved.isEmpty()) throw new CompletionApplicability.UnresolvedScopeException();
+            subjects.addAll(resolved);
+        }
         Map<String, Map<String, Object>> config = parsePersonalCurriculumConfig(learner.getPersonalCurriculum());
         CompletionApplicability.requireMatches(compiled.profile().applicability(), subjects.stream()
                 .map(subject -> deriveCompositionScope(subject, config)).toList());
@@ -928,7 +981,7 @@ public class LearnerService {
             try {
                 CompiledCompletionProfile compiled = completionApplicationService.compile(profile.id(),
                         learner.getSelectedCurriculum(), graph, projection.targetGoalIds());
-                assertCompletionApplicability(learner, compiled);
+                assertCompletionApplicability(learner, compiled, projection);
                 profiles.add(compiled);
             } catch (CompletionApplicationService.ScopeNotApplicableException ignored) {
                 // A reviewed scope outside this Personal Curriculum supplies no plan credit.
@@ -1192,10 +1245,10 @@ public class LearnerService {
         if (contract.contentGoalIds().stream().anyMatch(id -> !isAtomicGoal(graph.get(id))
                 || CompletionProfileCompiler.isAssessment(graph.get(id)) || CompletionProfileCompiler.isMemory(graph.get(id))
                 || CompletionProfileCompiler.isOrientation(graph.get(id))
-                || !binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(id)))
+                || !teaching(projection).teaches(binding.landscapeId(), id))
                 || contract.parts().stream().anyMatch(part -> !isAtomicGoal(graph.get(part.goalId()))
                     || !CompletionProfileCompiler.isAssessment(graph.get(part.goalId()))
-                    || !binding.landscapeId().equals(landscapeService.getLandscapeIdForGoal(part.goalId())))) return null;
+                    || !teaching(projection).teaches(binding.landscapeId(), part.goalId()))) return null;
         Map<String, List<VerifiedExamPassResponse>> currentReceipts = new LinkedHashMap<>();
         Set<String> currentParts = new HashSet<>();
         for (var part : contract.parts()) {
@@ -1279,7 +1332,7 @@ public class LearnerService {
                         && (workflow == null || !Objects.equals(workflow.profileId(), profile.id()))) continue;
                 try {
                     var candidate = compileCompletionScope(learner, profile.id(), projection, graph);
-                    assertCompletionApplicability(learner, candidate);
+                    assertCompletionApplicability(learner, candidate, projection);
                     candidates.put(profile.id(), candidate);
                 } catch (CompletionApplicationService.PreparedContextUnavailableException | IllegalArgumentException e) {
                     /* Unprepared or inapplicable profiles are never offered. */
@@ -1363,7 +1416,7 @@ public class LearnerService {
         } else if (workflow != null) {
             try {
                 compiled = compileCompletionScope(learner, workflow.profileId(), projection, graph);
-                assertCompletionApplicability(learner, compiled);
+                assertCompletionApplicability(learner, compiled, projection);
                 if (masteryFailure != null) throw masteryFailure;
                 if (!candidates.containsKey(compiled.profile().id())) {
                     masterySnapshot = completionMasterySnapshot(learner, projection, graph, List.of(compiled), true);
@@ -1705,7 +1758,7 @@ public class LearnerService {
                 throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT, "Completion is unavailable.");
             }
             var compiled = compileCompletionScope(learner, request.profileId(), projection, completionGraph(learner, projection));
-            assertCompletionApplicability(learner, compiled);
+            assertCompletionApplicability(learner, compiled, projection);
             String currentGoalId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
             if (currentGoalId == null || !compiled.contextGoalIds().contains(currentGoalId)) {
                 // Selecting the profile deliberately leaves unrelated work. Existing
@@ -1835,7 +1888,7 @@ public class LearnerService {
         if (newRoute) {
             assertPersonalizationCompleteForLearning(learner);
             var compiled = compileCompletionScope(learner, request.profileId(), projection, completionGraph(learner, projection));
-            assertCompletionApplicability(learner, compiled);
+            assertCompletionApplicability(learner, compiled, projection);
             workflow = new CompletionWorkflowState(compiled.profile().id(), compiled.profile().revision(),
                     compiled.curriculumGeneration(), learner.getSelectedCurriculum(), completionScopeDigest(learner),
                     "required", null, null);
@@ -1956,6 +2009,7 @@ public class LearnerService {
         this.plannedGoalRepository = plannedGoalRepository;
         this.learnerLearningPlanRepository = learnerLearningPlanRepository;
         this.landscapeService = landscapeService;
+        this.catalogSubjects = new TeachingSubjects(id -> this.landscapeService.getLandscapeIdForGoal(id));
         this.goalMappingService = goalMappingService;
         this.deckResourceService = deckResourceService;
         this.compositionViewService = compositionViewService;
@@ -2394,8 +2448,8 @@ public class LearnerService {
         var preferredRules = SrsCardScope.Rules.read(targetId, target.getTags());
         // Require a direct witness. Neither chains nor reciprocal claims can hide cards.
         if (preferredRules.target() != null || preferredRules.regular().isEmpty()) return scope;
-        String subject = landscapeService.getLandscapeIdForGoal(deck);
-        if (subject == null || !unitDeckGoalIds(projection, subject, "de").containsAll(List.of(deck, targetId))) return scope;
+        if (teaching(projection).of(deck).stream().noneMatch(subject ->
+                unitDeckGoalIds(projection, subject, "de").containsAll(List.of(deck, targetId)))) return scope;
 
         var original = bilingualCardOrigins(projection, source, scope, cache);
         if (original.size() < 2) return scope;
@@ -2430,17 +2484,29 @@ public class LearnerService {
         return first;
     }
 
-    /** Canonical Gymnasium Mathematics and Physics: their decks hold cards of goals that not every Land teaches. */
+    private static final String CANONICAL_ECONOMICS_ID = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+
+    static final String CANONICAL_POLITICS_ECONOMICS_ID = "51b60137-46e8-5498-973e-ea38bb32f327";
+
+    /** These decks hold cards of goals that not every course teaches. */
     private static final Set<String> DECKS_WITHIN_CURRICULUM = Set.of(
-            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a");
+            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+            CANONICAL_ECONOMICS_ID, CANONICAL_POLITICS_ECONOMICS_ID);
 
     private SrsCardScope baseCardScope(GoalProjection projection, String deck, LearningGoal goal, Set<String> cards) {
         var requiredOnly = projection.learningScope() == null ? Set.<String>of()
                 : projection.learningScope().requiredByPaths().keySet();
-        Supplier<Set<String>> origins = () -> countedCardOriginGoals(projection);
+        var teaching = teaching(projection);
+        var subjects = teaching.deckSubjects(deck);
+        boolean shared = teaching.shared(deck);
+        Supplier<Set<String>> origins = () -> {
+            var counted = countedCardOriginGoals(projection);
+            if (shared) counted.removeIf(id -> Collections.disjoint(subjects, teaching.of(id)));
+            return counted;
+        };
         var scope = SrsCardScope.forDeck(deck, projection.compositionViewIds(), origins, requiredOnly);
         boolean national = compositionViewService != null && projection.compositionViewIds().stream()
-                .anyMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeService.getLandscapeIdForGoal(deck)));
+                .anyMatch(id -> subjects.stream().anyMatch(subject -> compositionViewService.isNationalCourse(id, () -> subject)));
         // Existing decks can still declare regular origins in extendedData, never alongside rule tags.
         if (goal != null && goal.getExtendedData() != null && goal.getExtendedData().containsKey("regularOriginCardIds")) {
             if (!cards.isEmpty() || !(goal.getExtendedData().get("regularOriginCardIds") instanceof List<?> ids)
@@ -2455,8 +2521,12 @@ public class LearnerService {
             }
             scope = regularCardScope(projection, cards);
         }
-        scope = scope.forCourse(deck, national, origins, requiredOnly);
-        if (national || !DECKS_WITHIN_CURRICULUM.contains(landscapeService.getLandscapeIdForGoal(deck))) return scope;
+        scope = scope.forCourse(deck, national || shared, origins, requiredOnly);
+        if (national || shared) return scope;
+        if (Collections.disjoint(subjects, DECKS_WITHIN_CURRICULUM)) return scope;
+        // Preserve the existing regional Politics and Economics decks until their views share blocks.
+        if (subjects.contains(CANONICAL_POLITICS_ECONOMICS_ID)
+                && !teaching.hasSharedTargets(CANONICAL_POLITICS_ECONOMICS_ID)) return scope;
         var known = new HashSet<>(projection.visibleGoals().keySet());
         known.addAll(projection.canonicalPrerequisiteGoals().keySet());
         // A view can still list the preparations of a task that is no target of the course. Nobody learns them there.
@@ -2507,9 +2577,9 @@ public class LearnerService {
             SrsCardRelease release, Set<String> countedOrigins) {
         Set<String> excludedOrigins = Set.of();
         if (!projection.excludedCardOriginsByLandscape().isEmpty()) {
-            String landscapeId = landscapeService.getLandscapeIdForGoal(deck.getId());
-            Set<String> removed = landscapeId == null ? null : projection.excludedCardOriginsByLandscape().get(landscapeId);
-            if (removed != null) excludedOrigins = removed;
+            excludedOrigins = teaching(projection).deckSubjects(deck.getId()).stream()
+                    .flatMap(subject -> projection.excludedCardOriginsByLandscape().getOrDefault(subject, Set.of()).stream())
+                    .collect(Collectors.toSet());
         }
         SrsCardRelease result = excludedOrigins.isEmpty() ? release : release.excludingRemovedOrigins(excludedOrigins);
         return projection.courseExcludedGoalIds().isEmpty() ? result
@@ -3434,7 +3504,9 @@ public class LearnerService {
         List<ProjectedUnit> path;
         if (activeId == null) {
             path = focus == null ? List.of() : List.of(focus);
-        } else if (!projection.declaredUnits().path(activeId).isEmpty() && !viewFocusHoldsOverCatalog(focus, activeId, projection)) {
+        } else if (viewFocusHoldsOverCatalog(focus, activeId, projection)) {
+            path = List.of(focus);
+        } else if (!projection.declaredUnits().path(activeId).isEmpty()) {
             path = projection.declaredUnits().path(activeId).stream().map(unit -> ProjectedUnit.declared(unit, language)).toList();
             if (focus != null && path.stream().anyMatch(unit -> unit.focusId().equals(focus.focusId()))) path = List.of(focus);
         } else {
@@ -3460,13 +3532,17 @@ public class LearnerService {
     /**
      * Whether the learner's explicit focus is a section of a view that holds the active goal while the goal's declared
      * path is that of a catalog delivered without a view: the explicit focus decides the card context before the
-     * implicit catalog path, as it did before catalogs had units (review of package C, 3 December 2026).
+     * implicit catalog path, as it did before catalogs had units (review of package C, 3 December 2026). The section
+     * holds the goal as a target or as a preparation with a place, such as a chemistry goal in a physics section.
      */
     private boolean viewFocusHoldsOverCatalog(ProjectedUnit focus, String activeId, GoalProjection projection) {
         if (focus == null || focus.declaration() != null || focus.viewId() == null || compositionViewService == null) return false;
         var declaredPath = projection.declaredUnits().path(activeId);
         if (declaredPath.isEmpty() || !projection.catalogUnitLandscapeIds().contains(declaredPath.getFirst().landscapeId())) return false;
-        return projectedFocusPaths(focus.viewId(), activeId, projection).stream().flatMap(List::stream)
+        var paths = new ArrayList<>(projectedFocusPaths(focus.viewId(), activeId, projection));
+        paths.addAll(compositionViewService.findCoachPreparationPaths(focus.viewId(), activeId,
+                projection.structuralGoals(), projection.learnerViews()));
+        return paths.stream().flatMap(List::stream)
                 .anyMatch(section -> section.viewId().equals(focus.viewId()) && section.nodeId().equals(focus.scopeId()));
     }
 
@@ -3508,7 +3584,7 @@ public class LearnerService {
         Set<String> atoms = members.stream()
                 .filter(id -> !projection.prerequisiteOnlyGoalIds().contains(id)
                         && (!explicitExtensions || projection.targetGoalIds().contains(id))
-                        && landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))
+                        && teaching(projection).teaches(landscapeId, id))
                 .filter(id -> {
                     LearningGoal member = projection.visibleGoals().get(id);
                     return !isExamGoal(member) && !isSrsGoal(member) && !isOrientationGoal(member);
@@ -3542,7 +3618,7 @@ public class LearnerService {
             if (!projection.targetGoalIds().contains(id) || projection.prerequisiteOnlyGoalIds().contains(id)
                     || !isAtomicGoal(goal) || !isSrsGoal(goal)) continue;
             String source = getVocabularySource(goal, language);
-            if (source == null || source.isBlank() || !landscapeId.equals(landscapeService.getLandscapeIdForGoal(id))) continue;
+            if (source == null || source.isBlank() || !teaching(projection).teaches(landscapeId, id)) continue;
             decks.add(id);
         }
         return decks;
@@ -4663,7 +4739,7 @@ public class LearnerService {
                     List<String> held = compositionViewService
                             .sectionsOfDissolvedFolder(storedGoalId, projection.learnerViews()).stream()
                             .filter(id -> isProjectedTargetFocus(id, projection)).toList();
-                    projectedGoalIds.addAll(held.isEmpty() ? List.of(storedGoalId) : held);
+                    projectedGoalIds.addAll(held.isEmpty() ? List.of(sectionInLearnerView(storedGoalId, projection)) : held);
                 }
                 continue;
             }
@@ -4681,6 +4757,30 @@ public class LearnerService {
                 new ArrayList<>(projectedGoalIds),
                 projection.visibleGoals(),
                 projection);
+    }
+
+    /** The Länder that read the lower stage of Economics without a Land until 28 December 2026, by the view they got then. */
+    private static final Set<String> OWN_LOWER_STAGES_OF_ECONOMICS = Set.of(
+            "de-hb-gym-seki-economics", "de-rp-gym-seki-economics", "de-sl-gym-seki-economics");
+
+    /**
+     * Bremen, Rheinland-Pfalz and Saarland read the lower stage of Economics without a Land until each got a view of its
+     * own on 28 December 2026. A focus stored before stays, like one on a dissolved folder, and reads as the section with
+     * the same node ID in that view. The root of a plan reads so in every subject ({@link #withCurrentSectionFoci}). In
+     * any other Land, and when the learner changes the stage, a focus on the course without a Land still goes.
+     * Politics and Economics split its former CrossStage view by profile on 29 December 2026.
+     */
+    private String sectionInLearnerView(String id, GoalProjection projection) {
+        String view = compositionViewService.structureReferenceViewId(id);
+        return "de-de-gym-seki-economics".equals(view)
+                && projection.compositionViewIds().stream().anyMatch(OWN_LOWER_STAGES_OF_ECONOMICS::contains)
+                ? currentSectionFocusId(id, CANONICAL_ECONOMICS_ID, projection)
+                : sectionOfSplitCourse(id, projection);
+    }
+
+    private String sectionOfSplitCourse(String id, GoalProjection projection) {
+        return compositionViewService != null && CompositionViewService.isSplitCourseSection(id)
+                ? compositionViewService.sectionOfSplitCourse(id, projection.compositionViewIds()) : id;
     }
 
     /**
@@ -4753,7 +4853,7 @@ public class LearnerService {
                 return Collections.emptyList();
             }
             CompositionViewService.CompositionStructureResolution resolution =
-                    projectedStructure(focusGoalId, projection);
+                    projectedStructure(sectionInLearnerView(focusGoalId, projection), projection);
             if (resolution == null
                     || !projection.compositionViewIds().contains(resolution.viewId())) {
                 return Collections.emptyList();
@@ -4776,6 +4876,12 @@ public class LearnerService {
                     && !projectedGoalId.isBlank()
                     && !projection.prerequisiteOnlyGoalIds().contains(projectedGoalId)) {
                 scopeRoots.add(projectedGoalId);
+                if (projection.presentationRootGoalIds().contains(projectedGoalId)) {
+                    // A catalog root cannot name the blocks a course borrows through its view.
+                    var subjects = teaching(projection);
+                    subjects.of(projectedGoalId).forEach(subject -> subjects.sharedTargets().stream()
+                            .filter(id -> subjects.teaches(subject, id)).forEach(scopeRoots::add));
+                }
             }
         }
         if (scopeRoots.isEmpty()) {
@@ -5174,10 +5280,18 @@ public class LearnerService {
      * learning obligations.
      */
     private List<String> planningScopeAtomicGoalIds(GoalProjection projection, String landscapeId) {
-        return projection.regularTargetGoalIds().stream()
-                .filter(goalId -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(goalId)))
+        return teaching(projection).inViewOrder(landscapeId, projection.regularTargetGoalIds()).stream()
+                .filter(goalId -> teaching(projection).teaches(landscapeId, goalId))
                 .filter(goalId -> isCountedAtomicGoal(projection.structuralGoals().get(goalId)))
                 .toList();
+    }
+
+    private TeachingSubjects teaching(GoalProjection projection) {
+        return projection.teaching() == null ? catalogSubjects : projection.teaching();
+    }
+
+    boolean teachesGoal(String skillpilotId, String landscapeId, String goalId) {
+        return teaching(getGoalProjection(getLearner(skillpilotId))).teaches(landscapeId, goalId);
     }
 
     /** Explicitly selected subjects with targets; foreign prerequisites do not select another subject. */
@@ -5191,8 +5305,7 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(learner);
         return projection.regularTargetGoalIds().stream()
                 .filter(id -> isCountedAtomicGoal(projection.structuralGoals().get(id)))
-                .map(landscapeService::getLandscapeIdForGoal)
-                .filter(Objects::nonNull).distinct()
+                .flatMap(id -> teaching(projection).of(id).stream()).distinct()
                 .filter(id -> isUnitAssignmentSubjectSelected(learner, id))
                 .sorted().toList();
     }
@@ -5217,15 +5330,14 @@ public class LearnerService {
             if (!isCountedAtomicGoal(projection.structuralGoals().get(goalId))) {
                 continue;
             }
-            String landscapeId = landscapeService.getLandscapeIdForGoal(goalId);
-            if (landscapeId != null) {
+            for (String landscapeId : teaching(projection).of(goalId)) {
                 byLandscape.computeIfAbsent(landscapeId, ignored -> new LinkedHashSet<>())
                         .add(goalId);
             }
         }
         Map<String, List<String>> result = new LinkedHashMap<>();
         byLandscape.forEach((landscapeId, goalIds) ->
-                result.put(landscapeId, List.copyOf(goalIds)));
+                result.put(landscapeId, List.copyOf(teaching(projection).inViewOrder(landscapeId, goalIds))));
         return Map.copyOf(result);
     }
 
@@ -5241,7 +5353,7 @@ public class LearnerService {
         Set<String> subjectAtoms = new LinkedHashSet<>(scope.scopeAtomicGoalIds());
         if (projection.learningScope() != null) {
             Set<String> subjectSeeds = projection.learningScope().seedAtomicGoalIds().stream()
-                    .filter(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))
+                    .filter(id -> teaching(projection).teaches(landscapeId, id))
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             if (subjectSeeds.equals(projection.learningScope().seedAtomicGoalIds())) {
                 subjectAtoms = projection.learningScope().learningAtomicGoalIds();
@@ -5268,11 +5380,11 @@ public class LearnerService {
                 false, prospectiveFocus, false, followedScope, landscapeId, Set.of()).stream()
                 .filter(goal -> "atomic".equals(goal.type()))
                 .filter(goal -> {
-                    String owner = landscapeService.getLandscapeIdForGoal(goal.id());
-                    if (owner == null || owner.equals(landscapeId)) return true;
+                    var subjects = teaching(projection).of(goal.id());
+                    if (subjects.isEmpty() || subjects.contains(landscapeId)) return true;
                     return startable.computeIfAbsent(goal.id(), id -> {
                         Set<String> ownerScope = followedLearningScopeIds(learner, projection, List.of(id),
-                                followed.stream().filter(plan -> owner.equals(plan.getLandscapeId())).toList());
+                                followed.stream().filter(plan -> subjects.contains(plan.getLandscapeId())).toList());
                         return ownerScope == null || ownerScope.contains(id);
                     });
                 })
@@ -5467,7 +5579,11 @@ public class LearnerService {
         Set<String> globallyRetired = retiredGoalIdsByLandscape.computeIfAbsent(landscape, loaded -> {
             Set<String> ids = new HashSet<>(RecutGoalIds.removedGoalIds(loaded.getLandscapeId()));
             for (LearningGoal goal : loaded.getGoals()) {
-                if (catalogRetiredAtom(goal)) {
+                // Some earlier Politics and Economics goals have no explicit type. Its retired collections
+                // also carry the exclusion on the catalog entry itself.
+                if (catalogRetiredAtom(goal) || CANONICAL_POLITICS_ECONOMICS_ID.equals(loaded.getLandscapeId())
+                        && goal.getExtendedData() != null
+                        && "excluded".equals(goal.getExtendedData().get("applicabilityProjection"))) {
                     ids.add(goal.getId());
                 }
             }
@@ -5492,7 +5608,8 @@ public class LearnerService {
      * The older tasks of grades 5 to 13, and the collections and folders that hold nothing there any more, for a learner
      * of the course without a Land that no longer offers them (25 December 2026,
      * {@link NationalPlanHistory#withdrawnTasks}). They are named one by one: any other correction that takes a goal
-     * out of every course of the Land and stage still outdates a plan. A Land keeps its tasks.
+     * out of every course of the Land and stage still outdates a plan. A Land keeps its tasks unless it took over
+     * the blocks of the common course ({@link CompositionViewService#leftOlderTasks}).
      */
     private Set<String> withdrawnNationalTasks(Learner learner, String landscapeId) {
         Set<String> tasks = NationalPlanHistory.withdrawnTasks(landscapeId);
@@ -5502,7 +5619,7 @@ public class LearnerService {
                 || !isUnitAssignmentSubjectSelected(learner, landscapeId)) return Set.of();
         GoalProjection projection = getGoalProjection(learner);
         if (projection.compositionViewIds().stream()
-                .noneMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeId))) return Set.of();
+                .noneMatch(id -> compositionViewService.leftOlderTasks(id, landscapeId))) return Set.of();
         ProjectionComputationCache cache = transactionProjectionCache();
         if (cache == null) return withdrawnNationalTasks(tasks, landscapeId, projection);
         return cache.withdrawnTasks.computeIfAbsent(projection, ignored -> new HashMap<>())
@@ -5510,9 +5627,26 @@ public class LearnerService {
     }
 
     private Set<String> withdrawnNationalTasks(Set<String> tasks, String landscapeId, GoalProjection projection) {
-        return tasks.stream().filter(id -> isCompositionStructureGoalId(id)
-                ? !learningPlanFocusResolves(projection, landscapeId, id)
-                : !projection.targetGoalIds().contains(id)).collect(Collectors.toSet());
+        Set<String> withdrawn = tasks.stream().filter(id -> {
+            LearningGoal goal = projection.structuralGoals().get(id);
+            boolean collection = isCompositionStructureGoalId(id) || goal != null && !isAtomicGoal(goal);
+            return collection ? !learningPlanFocusResolves(projection, landscapeId, id)
+                    : !projection.targetGoalIds().contains(id);
+        }).collect(Collectors.toCollection(HashSet::new));
+        // The list names the emptied sections of the course without a Land. Those of a Land are too many for it: they
+        // are the sections of its earlier tree that name nothing the learner can plan today.
+        if (!NationalPlanHistory.replacedLandCourses(landscapeId)) return withdrawn;
+        Set<String> regular = projection.regularTargetGoalIds();
+        for (String view : projection.compositionViewIds()) {
+            if (!compositionViewService.hasLandCourseHistory(view, landscapeId)) continue;
+            compositionViewService.formerLandSections(view).forEach((section, goals) -> {
+                if (computeScope(goals, projection.structuralGoals(), Map.of()).stream().noneMatch(id -> regular.contains(id)
+                        && isCountedAtomicGoal(projection.structuralGoals().get(id))
+                        && !projection.extensionPreparations().contains(id)
+                        && teaching(projection).teaches(landscapeId, id))) withdrawn.add(section);
+            });
+        }
+        return withdrawn;
     }
 
     /**
@@ -5842,8 +5976,7 @@ public class LearnerService {
                     List<String> resolvedTargets = resolveProjectedFocusTargetIds(focusGoalId, projection)
                             .stream()
                             .filter(projection.regularTargetGoalIds()::contains)
-                            .filter(goalId -> landscapeId.equals(
-                                    landscapeService.getLandscapeIdForGoal(goalId)))
+                            .filter(goalId -> teaching(projection).teaches(landscapeId, goalId))
                             .sorted()
                             .toList();
                     focusTargetIds.put(focusGoalId, resolvedTargets);
@@ -6176,7 +6309,7 @@ public class LearnerService {
                 if (allowedAtoms.contains(atomicGoalId)) continue;
                 if (!keptWithTheseSections.contains(atomicGoalId)
                         || !isCountedAtomicGoal(projection.structuralGoals().get(atomicGoalId))
-                        || !requestedLandscapeId.equals(landscapeService.getLandscapeIdForGoal(atomicGoalId))) {
+                        || !teaching(projection).teaches(requestedLandscapeId, atomicGoalId)) {
                     throw invalidLearningPlanFocus(block.id());
                 }
             }
@@ -6265,7 +6398,7 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(learner);
         // Fresh selections in a Land follow today's course. A stored exam can still name a lost topic.
         GoalProjection offered = compositionViewService != null && projection.compositionViewIds().stream()
-                .anyMatch(compositionViewService::hasPreparationHistory)
+                .anyMatch(compositionViewService::hasLandHistory)
                 ? getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()) : projection;
         LinkedHashSet<String> atoms = new LinkedHashSet<>();
         for (String root : roots) {
@@ -6274,14 +6407,17 @@ public class LearnerService {
             atoms.addAll(validateLearningPlanFocus(root, "selected-scope", landscapeId, reading));
         }
         atoms.removeAll(implicitVoluntaryAssessments(learner, roots, atoms));
-        return projection.regularTargetGoalIds().stream().filter(atoms::contains).toList();
+        return teaching(projection).inViewOrder(landscapeId, projection.regularTargetGoalIds()).stream()
+                .filter(atoms::contains).toList();
     }
 
     /** Stored focus, without defaulting or widening, for binding an ongoing exam. */
     @Transactional(readOnly = true)
     public List<String> getStoredLearningPlanFocus(String skillpilotId, String landscapeId) {
-        return getStoredPlannedGoals(skillpilotId).stream()
-                .filter(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id))).toList();
+        List<String> stored = getStoredPlannedGoals(skillpilotId);
+        if (stored.isEmpty()) return stored;
+        var teaching = teaching(getGoalProjection(getLearner(skillpilotId)));
+        return stored.stream().filter(id -> teaching.teaches(landscapeId, id)).toList();
     }
 
     /** The explicit focus binds manual plan choices only if its projected targets lie in one subject. */
@@ -6303,28 +6439,29 @@ public class LearnerService {
      */
     private Set<String> requestedLearningPlanSubjects(
             List<String> focusIds, Set<String> focusAtoms, GoalProjection projection) {
-        Set<String> subjects = landscapeIdsOf(focusAtoms);
-        if (subjects.size() < 2 || focusIds.stream().noneMatch(this::isCompositionStructureGoalId)) return subjects;
+        Set<String> subjects = teaching(projection).ofAll(focusAtoms);
+        if (subjects.size() < 2) return subjects;
+        boolean shared = !teaching(projection).sharedTargets().isEmpty();
+        if (!shared && focusIds.stream().noneMatch(this::isCompositionStructureGoalId)) return subjects;
         LinkedHashSet<String> narrowed = new LinkedHashSet<>();
         List<String> otherFoci = new ArrayList<>();
         for (String focusId : focusIds) {
+            if (shared && projection.presentationRootGoalIds().contains(focusId)) {
+                narrowed.addAll(teaching(projection).of(focusId));
+                continue;
+            }
             String viewSubject = sectionViewSubject(focusId, projection);
             if (viewSubject == null) {
                 otherFoci.add(focusId);
                 continue;
             }
-            Set<String> owners = landscapeIdsOf(projectedAtomicTargetIds(List.of(focusId), projection));
+            Set<String> owners = teaching(projection).ofAll(projectedAtomicTargetIds(List.of(focusId), projection));
             // A section without a goal of its own subject asks for the subjects it does hold.
             if (owners.contains(viewSubject)) narrowed.add(viewSubject);
             else narrowed.addAll(owners);
         }
-        if (!otherFoci.isEmpty()) narrowed.addAll(landscapeIdsOf(projectedAtomicTargetIds(otherFoci, projection)));
+        if (!otherFoci.isEmpty()) narrowed.addAll(teaching(projection).ofAll(projectedAtomicTargetIds(otherFoci, projection)));
         return narrowed;
-    }
-
-    private Set<String> landscapeIdsOf(Collection<String> goalIds) {
-        return goalIds.stream().map(landscapeService::getLandscapeIdForGoal).filter(Objects::nonNull)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     /**
@@ -6346,17 +6483,17 @@ public class LearnerService {
         if (focus.stream().noneMatch(this::isCompositionStructureGoalId)) return goalId -> null;
         Set<String> focusAtoms = projectedAtomicTargetIds(focus, projection);
         Set<String> requested = requestedLearningPlanSubjects(focus, focusAtoms, projection);
-        if (requested.containsAll(landscapeIdsOf(focusAtoms))) return goalId -> null;
+        if (requested.containsAll(teaching(projection).ofAll(focusAtoms))) return goalId -> null;
         // The exam of the other subject is the one that is going on once this focus is the stored
         // one, as the write under it sees it: the focus is the exam binding, never the goal asked
         // about. So the scope is the same for every goal of that subject: one evaluation each.
-        Map<String, Optional<Set<String>>> scopes = new HashMap<>();
+        Map<Set<String>, Optional<Set<String>>> scopes = new HashMap<>();
         return goalId -> {
-            String owner = landscapeService.getLandscapeIdForGoal(goalId);
-            if (owner == null || requested.contains(owner)) return null;
-            return scopes.computeIfAbsent(owner, subject -> {
+            var subjects = teaching(projection).of(goalId);
+            if (subjects.isEmpty() || !Collections.disjoint(subjects, requested)) return null;
+            return scopes.computeIfAbsent(subjects, key -> {
                 List<LearnerLearningPlan> plans = followed.stream()
-                        .filter(plan -> subject.equals(plan.getLandscapeId())).toList();
+                        .filter(plan -> key.contains(plan.getLandscapeId())).toList();
                 return plans.isEmpty() ? Optional.empty()
                         : Optional.ofNullable(followedPlanScope(learner, projection, plans, focus));
             }).orElse(null);
@@ -6448,8 +6585,7 @@ public class LearnerService {
                 }
                 var scope = LearningPlanScopeResolver.resolve(blocks, asOf,
                         roots -> resolveLearningPlanGoalIds(learner.getSkillpilotId(), plan.getLandscapeId(), roots),
-                        binding.stream().filter(id -> plan.getLandscapeId().equals(
-                                landscapeService.getLandscapeIdForGoal(id))).toList());
+                        binding.stream().filter(id -> teaching(projection).teaches(plan.getLandscapeId(), id)).toList());
                 if ("exam".equals(scope.kind())) {
                     hasExam = true;
                     scope.goalIds().stream().filter(projection.targetGoalIds()::contains).forEach(atoms::add);
@@ -6512,7 +6648,7 @@ public class LearnerService {
         for (String targetGoalId : focusTargetIds) {
             LearningGoal structuralGoal = projection.structuralGoals().get(targetGoalId);
             if (!isCountedAtomicGoal(structuralGoal) || projection.extensionPreparations().contains(targetGoalId)) continue;
-            if (!requestedLandscapeId.equals(landscapeService.getLandscapeIdForGoal(targetGoalId))) {
+            if (!teaching(projection).teaches(requestedLandscapeId, targetGoalId)) {
                 if (sectionOfThisSubject) continue;
                 throw invalidLearningPlanFocus(blockId);
             }
@@ -7376,9 +7512,7 @@ public class LearnerService {
                 || !isGoalOutOfPlannedScope(activeGoalId, focusScopeIds, projection.structuralGoals(), null)) {
             return null;
         }
-        String landscapeId = landscapeService.getLandscapeIdForGoal(activeGoalId);
-        if (landscapeId == null || focusScopeIds.stream()
-                .noneMatch(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))) {
+        if (Collections.disjoint(teaching(projection).of(activeGoalId), teaching(projection).ofAll(focusScopeIds))) {
             return null;
         }
         return activeGoalId;
@@ -7585,7 +7719,8 @@ public class LearnerService {
                 stored -> currentSectionFocusId(stored, landscapeId.trim(), projection)));
     }
 
-    private String currentSectionFocusId(String storedId, String landscapeId, GoalProjection projection) {
+    private String currentSectionFocusId(String id, String landscapeId, GoalProjection projection) {
+        String storedId = sectionOfSplitCourse(currentSectionAddress(id), projection);
         String storedViewId = compositionViewService.structureReferenceViewId(storedId);
         if (storedViewId == null || projection.compositionViewIds().contains(storedViewId)) return storedId;
         Map<String, Object> storedView = compositionViewService.findViewById(storedViewId);
@@ -7630,7 +7765,18 @@ public class LearnerService {
         return plannedGoalRepository.findByLearner_SkillpilotId(skillpilotId)
                 .stream()
                 .map(PlannedGoal::getGoalId)
+                .map(this::currentSectionAddress)
                 .toList();
+    }
+
+    /**
+     * A section address names its view by ID. One that was stored before the view got a new ID reads with today's
+     * ({@link CompositionViewService#structureReferenceViewId}), and only today's is written. Any other ID stays.
+     */
+    private String currentSectionAddress(String storedId) {
+        String viewId = compositionViewService == null || !isCompositionStructureGoalId(storedId) ? null
+                : compositionViewService.structureReferenceViewId(storedId);
+        return viewId == null ? storedId : "composition:" + viewId + ":structure:" + sectionNodeId(storedId);
     }
 
     @Transactional
@@ -7648,6 +7794,7 @@ public class LearnerService {
         Set<String> targetIds = goalIds == null ? Collections.emptySet() : goalIds;
         Set<String> saneTargetIds = targetIds.stream()
                 .filter(id -> id != null && !id.isBlank())
+                .map(this::currentSectionAddress)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
         if (!saneTargetIds.isEmpty()) {
             assertPersonalizationCompleteForLearning(learner);
@@ -7664,6 +7811,7 @@ public class LearnerService {
             for (String id : saneTargetIds) {
                 var declared = projection.declaredUnits().focus(id);
                 String mapped = declared != null ? declared.focusId() : mapGoalIdForVisibleGoals(id, structuralGoals, true);
+                mapped = sectionOfSplitCourse(mapped, projection);
                 if (mapped != null && !mapped.isBlank()) mappedTargetIds.add(declaredFocusId(mapped, projection));
             }
             List<String> invalidTargetIds = mappedTargetIds.stream()
@@ -7914,7 +8062,7 @@ public class LearnerService {
             if (landscape.getGoals() == null) continue;
             List<LearningGoal> filteredGoals = landscape.getGoals().stream()
                     .filter(goal -> visibleGoals.containsKey(goal.getId()))
-                    .map(goal -> cloneScopedGoal(goal, visibleGoals)).toList();
+                    .map(goal -> cloneScopedGoal(goal, projection)).toList();
             if (filteredGoals.isEmpty()) continue;
             SkillLandscape scopedLandscape = objectMapper.convertValue(landscape, SkillLandscape.class);
             scopedLandscape.setGoals(filteredGoals);
@@ -9992,7 +10140,8 @@ public class LearnerService {
                         goal.id(), followedScope, unitOrientationScopes)).toList();
         if (requiredOrientationGoals.stream().anyMatch(goal -> !unitOrientationScopes.containsKey(goal.id()))) {
             return orderFrontierByProjection(requiredOrientationGoals.stream()
-                    .filter(goal -> isNavigationInFollowedScope(goal.id(), followedScope, unitOrientationScopes)).toList(), projection);
+                    .filter(goal -> isNavigationInFollowedScope(goal.id(), followedScope, unitOrientationScopes)).toList(),
+                    projection, continuationSubjectId);
         }
 
         FrontierPrerequisites prerequisites = facts.prerequisites().get().within(scope);
@@ -10052,7 +10201,7 @@ public class LearnerService {
         }
         frontier = new ArrayList<>(filterVerifiedRecallAvailableMemoryGoals(skillpilotId, frontier,
                 () -> cardRelease(skillpilotId, projection, masteryMap, facts.prerequisites().get().planningCredits()), projection));
-        frontier = new ArrayList<>(orderFrontierByProjection(frontier, projection));
+        frontier = new ArrayList<>(orderFrontierByProjection(frontier, projection, continuationSubjectId));
         Map<String, StudyGuidance> studyGuidance = requiredRecommendations || prospectiveFocusGoalIds != null
                 ? unitStudyGuidance(learner, projection, subjectContinuation ? List.of() : projectedFocusIds,
                         scope, followedScope, unitOrientationScopes,
@@ -10092,7 +10241,7 @@ public class LearnerService {
 
     private List<FrontierGoal> orderFrontierByProjection(
             List<FrontierGoal> frontier,
-            GoalProjection projection) {
+            GoalProjection projection, String subject) {
         if (frontier == null || frontier.size() < 2 || projection == null) {
             return frontier == null ? Collections.emptyList() : frontier;
         }
@@ -10101,11 +10250,11 @@ public class LearnerService {
         // offer, respect their authored placement before applying the compact choice limit.
         // Membership, focus, study guidance and the order of unplaced goals are unchanged.
         if (projection.learningScope() == null || projection.placedFrontierOrder().isEmpty()) {
-            return orderFrontierByTargetOrder(frontier, projection.targetGoalIds());
+            return orderFrontierByTargetOrder(frontier, teaching(projection).inViewOrder(subject, projection.targetGoalIds()));
         }
         var order = new LinkedHashSet<>(projection.placedFrontierOrder());
         order.addAll(projection.targetGoalIds());
-        return orderFrontierByTargetOrder(frontier, order);
+        return orderFrontierByTargetOrder(frontier, teaching(projection).inViewOrder(subject, order));
     }
 
     private List<FrontierGoal> applyStudyGuidance(List<FrontierGoal> frontier, Map<String, StudyGuidance> guidance) {
@@ -10364,7 +10513,7 @@ public class LearnerService {
             } else {
                 unitScope = computeScope(resolveProjectedTargetScopeIds(List.of(unit.focusId()), projection),
                         projection.structuralGoals(), Map.of());
-                unitScope.removeIf(id -> !unit.landscapeId().equals(landscapeService.getLandscapeIdForGoal(id)));
+                unitScope.removeIf(id -> !teaching(projection).teaches(unit.landscapeId(), id));
             }
             if (unitScope.contains(unit.openingId())) scopes.computeIfAbsent(unit.openingId(),
                     ignored -> new LinkedHashSet<>()).addAll(unitScope);
@@ -10497,15 +10646,17 @@ public class LearnerService {
         if (learner.getPendingUnitEntry() == null) return null;
         try {
             PendingUnitEntry pending = objectMapper.readValue(learner.getPendingUnitEntry(), PendingUnitEntry.class);
-            // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026).
+            // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026), and a section
+            // by an earlier ID of its view.
             return Objects.equals(pending.curriculumDigest(), completionScopeDigest(learner, personalCurriculum))
                     && Objects.equals(translatedUnitIds(pending.focusIds()), translatedUnitIds(getStoredPlannedGoals(learner.getSkillpilotId())))
                     && Objects.equals(pending.completionWorkflow(), learner.getCompletionWorkflow()) ? pending : null;
         } catch (Exception invalid) { return null; }
     }
 
-    private static Set<String> translatedUnitIds(Collection<String> ids) {
-        return ids == null ? null : ids.stream().map(StoredUnitIds::translate).collect(Collectors.toSet());
+    private Set<String> translatedUnitIds(Collection<String> ids) {
+        return ids == null ? null : ids.stream().map(StoredUnitIds::translate).map(this::currentSectionAddress)
+                .collect(Collectors.toSet());
     }
 
     /** A confirmed opening resumes only the exact validated choice the learner already made. */
@@ -10728,11 +10879,11 @@ public class LearnerService {
                     // other subjects keep their own entry scope: earlier maths used in physics
                     // does not imply the learner has already started upper-stage maths.
                     Set<String> relevantScope = continuationSubjectId != null && continuationSubjectId.equals(landscape)
-                            ? scope.stream().filter(id -> Objects.equals(landscape, landscapeService.getLandscapeIdForGoal(id)))
+                            ? scope.stream().filter(id -> teaching(projection).teaches(landscape, id))
                                     .collect(Collectors.toSet())
                             : resolveRelevantPlannedScope(orientationGoal.id(), projectedFocusIds, structuralGoals, scope);
                     boolean hasUnitEntryOnThisPath = explicitGuidedEntry && unitScopes.entrySet().stream()
-                            .filter(entry -> Objects.equals(landscape, landscapeService.getLandscapeIdForGoal(entry.getKey())))
+                            .filter(entry -> teaching(projection).teaches(landscape, entry.getKey()))
                             .filter(entry -> scope.stream().anyMatch(entry.getValue()::contains))
                             .anyMatch(entry -> openUnitOrientations.contains(entry.getKey()) || unitCredits.contains(entry.getKey())
                                     || mastery.getOrDefault(entry.getKey(), 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD);
@@ -11392,6 +11543,15 @@ public class LearnerService {
                 ? focusedSection : null;
     }
 
+    private String materialSubject(String goalId, CompositionViewService.CompositionStructureResolution section,
+            GoalProjection projection) {
+        if (teaching(projection).shared(goalId)) {
+            String subject = sectionViewSubject(section.syntheticGoalId(), projection);
+            if (teaching(projection).teaches(subject, goalId)) return subject;
+        }
+        return landscapeService.getLandscapeIdForGoal(goalId);
+    }
+
     private ActiveGoalContext buildCoachUnitContext(Learner learner, LearningGoal goal, String phase,
             GoalProjection projection, Set<String> focus, List<List<CompositionViewService.CompositionStructureResolution>> paths,
             Set<String> publishedFrontierIds, boolean includeActivities, String landscapeId, String language) {
@@ -11414,7 +11574,8 @@ public class LearnerService {
         }
         if (unitLearningMaterialService != null) {
             for (var section : path) {
-                var material = unitLearningMaterialService.find(landscapeId, section.viewId(), section.nodeId());
+                String subject = activeId == null ? landscapeId : materialSubject(activeId, section, projection);
+                var material = unitLearningMaterialService.find(subject, section.viewId(), section.nodeId());
                 if (material.isEmpty()) continue;
                 String title = coachSectionTitle(section, projection, language);
                 if (title == null) continue;
@@ -12762,7 +12923,7 @@ public class LearnerService {
             if (!resume && !ownsCardWork(projection.visibleGoals().get(nextGoal.id()))) return nextGoal;
             UnitCardBox box = cardBox.get();
             if (resume) nextGoal = resumeUnitTask(learner, projection, frontierAtomic, box, nextGoal);
-            if (ownsCardWork(projection.visibleGoals().get(nextGoal.id())) && hasDueUnitCards(box, nextGoal.id())) {
+            if (ownsCardWork(projection.visibleGoals().get(nextGoal.id())) && hasDueUnitCards(box, nextGoal.id(), projection)) {
                 return null;
             }
         }
@@ -12807,9 +12968,9 @@ public class LearnerService {
         }
     }
 
-    private boolean hasDueUnitCards(UnitCardBox box, String nextId) {
+    private boolean hasDueUnitCards(UnitCardBox box, String nextId, GoalProjection projection) {
         return box != null
-                && box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))
+                && teaching(projection).teaches(box.context().section().landscapeId(), nextId)
                 && box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0);
     }
 
@@ -15335,6 +15496,7 @@ public class LearnerService {
 
     /**
      * A national plan may hold goals that the regrouping moved to another stage or course on 17 December 2026.
+     * A plan of a Land may too where the Länder took over the common course.
      * Only the learner who still has that selection in the same course keeps those goals. The plain projection
      * used to build new courses and plan choices remains independent of stored plans.
      */
@@ -15349,7 +15511,7 @@ public class LearnerService {
                 || compositionViewService == null || learner.getSkillpilotId() == null) return current;
         boolean regional = resolveProjectionStateFilterId(learner) != null;
         if (current.compositionViewIds().stream().noneMatch(regional
-                ? compositionViewService::hasPreparationHistory
+                ? compositionViewService::hasLandHistory
                 : compositionViewService::hasNationalCourseHistory)) return current;
         var cache = transactionProjectionCache();
         var key = new PlanProjectionKey(learner.getSkillpilotId(), learner.getPersonalCurriculum(),
@@ -15376,9 +15538,11 @@ public class LearnerService {
                 }
             }
         }
-        // A Land keeps only preparations its view still names. Course exclusions remain in force.
+        // A Land keeps only preparations its view still names and goals lost when it took over the common course.
+        // Course exclusions remain in force.
         if (regional && !kept.isEmpty()) {
-            kept.retainAll(current.prerequisiteOnlyGoalIds());
+            kept.removeIf(id -> !current.prerequisiteOnlyGoalIds().contains(id) && current.compositionViewIds().stream()
+                    .noneMatch(view -> compositionViewService.wasTargetInLand(view, id)));
             kept.removeAll(current.courseExcludedGoalIds());
             kept.removeAll(current.extensionPreparations());
         } else if (!kept.isEmpty()) {
@@ -15420,7 +15584,7 @@ public class LearnerService {
                     String view = compositionViewService.structureReferenceViewId(id);
                     List<String> former;
                     if (view == null) {
-                        if (!landscapeId.equals(landscapeService.getLandscapeIdForGoal(id))) continue;
+                        if (!teaching(current).teaches(landscapeId, id)) continue;
                         if (formerCourse == null) formerCourse = formerCourseTargets(current, landscapeId);
                         former = List.of(id);
                     } else {
@@ -15430,7 +15594,7 @@ public class LearnerService {
                     }
                     for (String goal : computeScope(former, current.structuralGoals(), Map.of())) {
                         if ((view != null || formerCourse.contains(goal))
-                                && landscapeId.equals(landscapeService.getLandscapeIdForGoal(goal))
+                                && teaching(current).teaches(landscapeId, goal)
                                 && isCountedAtomicGoal(current.structuralGoals().get(goal))) kept.add(goal);
                     }
                 }
@@ -15443,7 +15607,7 @@ public class LearnerService {
                 if (root == null) continue;
                 String viewId = compositionViewService.structureReferenceViewId(root);
                 if (viewId == null) {
-                    if (landscapeId.equals(landscapeService.getLandscapeIdForGoal(root))) canonical.add(root);
+                    if (teaching(current).teaches(landscapeId, root)) canonical.add(root);
                 } else if (current.compositionViewIds().contains(viewId)) {
                     var former = compositionViewService.formerSectionGoals(root, landscapeId);
                     if (former != null) sections.addAll(computeScope(former, current.structuralGoals(), Map.of()));
@@ -15453,7 +15617,7 @@ public class LearnerService {
             // records what was plannable then, even if a requirement has since changed.
             var focused = computeScope(canonical, current.structuralGoals(), Map.of());
             for (String id : held) {
-                if (id == null || regular.contains(id) || !landscapeId.equals(landscapeService.getLandscapeIdForGoal(id))
+                if (id == null || regular.contains(id) || !teaching(current).teaches(landscapeId, id)
                         || !isCountedAtomicGoal(current.structuralGoals().get(id))) continue;
                 if (sections.contains(id)) {
                     kept.add(id);
@@ -15531,6 +15695,7 @@ public class LearnerService {
         Map<String, LearningGoal> structuralGoals = new LinkedHashMap<>();
         Set<String> courseExcludedTaskIds = new LinkedHashSet<>();
         Map<String, CompositionViewExtensions.Selection> courseViews = new HashMap<>();
+        Map<String, CourseTaskScope.Course> courses = new LinkedHashMap<>();
         Map<String, Set<String>> excludedCardOrigins = new LinkedHashMap<>();
         for (SkillLandscape l : runtimeLandscapes) {
             // Filter by landscape selection
@@ -15649,8 +15814,9 @@ public class LearnerService {
                 }
                 Set<String> ownGoalIds = course == null ? Set.of()
                         : l.getGoals().stream().map(LearningGoal::getId).collect(Collectors.toSet());
-                Set<String> notOffered = CourseTaskScope.notOffered(kept, course, this::goalDefinitionOfReference,
-                        required -> ownGoalIds.contains(required.getId()), this::matchesCourseFilter, blocks);
+                var subject = new CourseTaskScope.Course(course, kept, ownGoalIds, blocks);
+                courses.put(l.getLandscapeId(), subject);
+                Set<String> notOffered = subject.excluded(Map.of(), this::goalDefinitionOfReference, this::matchesCourseFilter);
                 for (LearningGoal g : kept) {
                     if (notOffered.contains(g.getId())) {
                         courseExcludedTaskIds.add(g.getId());
@@ -15676,7 +15842,7 @@ public class LearnerService {
         // requirements were in the learning basis because of them.
         Set<String> courseExcludedTargets = new LinkedHashSet<>();
         GoalProjection seeds = applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, runtimeLandscapes,
-                courseExcludedTaskIds, courseExcludedTargets, courseViews, retainedPlanTargets);
+                courseExcludedTaskIds, courseExcludedTargets, courseViews, retainedPlanTargets, courses);
         seeds = seeds.withCourseExclusions(seeds.compositionViewApplied() ? courseExcludedTargets : courseExcludedTaskIds,
                 excludedCardOrigins);
         if (!closeLearningScope) return seeds;
@@ -15707,7 +15873,7 @@ public class LearnerService {
                 declared, projection.learnerViews(), projection.extensionPreparations(), projection.explicitExtensionLandscapeIds(),
                 projection.extensionPreparationTopology(), projection.excludedCardOriginsByLandscape(), Map.copyOf(taskPlacements),
                 projection.catalogUnitLandscapeIds(), CatalogUnitsByRule.Trees.of(placedCatalogTrees.values()),
-                projection.courseExcludedGoalIds(), projection.placedFrontierOrder());
+                projection.courseExcludedGoalIds(), projection.placedFrontierOrder(), teaching(projection));
     }
 
     // Without a matching view the catalog offers even atoms in an archive. Keep retired
@@ -15808,12 +15974,14 @@ public class LearnerService {
                 ? completionCanonicalGraphResolver
                 : new CompletionCanonicalGraphResolver(landscapeService, objectMapper);
         Map<String, LearningGoal> canonical;
+        Map<String, LearningGoal> original;
         PersonalCurriculumLearningScope.Compilation compilation;
         // The tasks of the course rule that a goal of the basis requires: before the cut they came back through it.
         Set<String> cutRequirements = new LinkedHashSet<>();
         try {
-            canonical = resolver.loadForAtomicSeeds(curriculumId, seeds, projection.structuralGoals(),
+            original = resolver.loadForAtomicSeeds(curriculumId, seeds, projection.structuralGoals(),
                     notOffered, cutRequirements);
+            canonical = applyCourseOpenings(original, projection);
             compilation = PersonalCurriculumLearningScope.compileWithTopology(canonical, seeds);
         } catch (CompletionCompilationException notCompilable) {
             // A graph that is not strictly compilable keeps its reviewed seed scope without
@@ -15832,6 +16000,14 @@ public class LearnerService {
         // Retain the bounded canonical context too: required clusters and
         // inheritance ancestors must not disappear from the exported graph.
         canonical.forEach(visible::putIfAbsent);
+        if (canonical != original) {
+            canonical.forEach((id, goal) -> {
+                if (goal != original.get(id)) {
+                    structural.put(id, goal);
+                    visible.put(id, goal);
+                }
+            });
+        }
         LinkedHashSet<String> targets = new LinkedHashSet<>(projection.targetGoalIds());
         targets.addAll(learningScope.learningAtomicGoalIds());
         Set<String> courseExcluded = courseExcludedGoalIds(curriculumId,
@@ -15859,7 +16035,7 @@ public class LearnerService {
                 projection.learnerViews(), Set.copyOf(extensionPreparations), projection.explicitExtensionLandscapeIds(),
                 extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(excludedCardOriginsByLandscape),
                 projection.taskPlacements(), projection.catalogUnitLandscapeIds(), projection.catalogTrees(), courseExcluded,
-                projection.placedFrontierOrder());
+                projection.placedFrontierOrder(), teaching(projection));
     }
 
     /**
@@ -15983,7 +16159,7 @@ public class LearnerService {
             Set<String> courseExcludedTaskIds,
             Set<String> courseExcludedTargets) {
         return applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, closure,
-                courseExcludedTaskIds, courseExcludedTargets, Map.of(), Set.of());
+                new LinkedHashSet<>(courseExcludedTaskIds), courseExcludedTargets, Map.of(), Set.of(), Map.of());
     }
 
     private GoalProjection applyCompositionViewProjection(
@@ -15994,12 +16170,13 @@ public class LearnerService {
             List<SkillLandscape> closure,
             Set<String> courseExcludedTaskIds,
             Set<String> courseExcludedTargets,
-            Map<String, CompositionViewExtensions.Selection> courseViews, Set<String> retainedPlanTargets) {
+            Map<String, CompositionViewExtensions.Selection> courseViews, Set<String> retainedPlanTargets,
+            Map<String, CourseTaskScope.Course> courses) {
         if (compositionViewService == null
                 || curriculumId == null
                 || curriculumId.isBlank()
                 || allGoals == null
-                || allGoals.isEmpty()
+                || (allGoals.isEmpty() && courses.isEmpty())
                 || closure == null
                 || closure.isEmpty()) {
             return identityGoalProjection(allGoals, structuralGoals);
@@ -16015,13 +16192,14 @@ public class LearnerService {
                     identity.prerequisiteOnlyGoalIds(), identity.structuralGoals(), identity.compositionViewIds(),
                     identity.presentationRootGoalIds(), identity.compositionViewApplied(), identity.learningScope(),
                     identity.canonicalPrerequisiteGoals(), DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null,
-                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of());
+                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of(), identity.teaching());
         }
         Map<String, Map<String, Object>> effectiveConfig =
                 config == null ? Collections.emptyMap() : config;
 
         LinkedHashMap<String, CompositionGoalReference> referencedGoals = new LinkedHashMap<>();
-        List<Map<String, CompositionGoalReference>> referencesByView = new ArrayList<>();
+        record ViewReferences(String subject, Map<String, CompositionGoalReference> goals) {}
+        List<ViewReferences> referencesByView = new ArrayList<>();
         LinkedHashSet<String> fallbackGoalIds = new LinkedHashSet<>();
         LinkedHashSet<String> compositionViewIds = new LinkedHashSet<>();
         Map<String, Map<String, Object>> learnerViews = new LinkedHashMap<>();
@@ -16048,7 +16226,7 @@ public class LearnerService {
                         landscapeService.getById(readString(defaultView.get("landscapeId"))),
                         presentationRootGoalIds);
                 collectCompositionViewGoalReferences(defaultView.get("rootNodes"), referencedGoals);
-                referencesByView.add(new LinkedHashMap<>(referencedGoals));
+                referencesByView.add(new ViewReferences(curriculumId, new LinkedHashMap<>(referencedGoals)));
             }
             authoritativeCandidateSeen = true;
         }
@@ -16108,19 +16286,23 @@ public class LearnerService {
                     addCourseExcludedLandscapeTaskIds(landscape, courseExcludedTaskIds, courseExcludedTargets);
                 }
             } else {
-                referencesByView.add(landscapeReferencedGoals);
+                referencesByView.add(new ViewReferences(landscapeId, landscapeReferencedGoals));
                 landscapeReferencedGoals.forEach((goalId, reference) ->
                         referencedGoals.merge(goalId, reference, this::mergeCompositionGoalReferences));
             }
         }
 
         // A Land may have taught a preparation only through a prerequisite, without any Land tag.
-        // Keep the captured atom in that same view only. Never reintroduce a task or deck here.
+        // Keep the captured atom in that same view only. The former Politics and Economics deck on social
+        // policy also lost its Land tags. Its cards still follow the learner's curriculum.
         for (String id : retainedPlanTargets) {
             var goal = structuralGoals.get(id);
             if (!allGoals.containsKey(id) && isAtomicGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)
-                    && !CompletionProfileCompiler.isMemory(goal) && !CompletionProfileCompiler.isOrientation(goal)
-                    && compositionViewIds.stream().anyMatch(view -> compositionViewService.wasPreparation(view, id))) {
+                    && !CompletionProfileCompiler.isOrientation(goal)
+                    && compositionViewIds.stream().anyMatch(view -> CompletionProfileCompiler.isMemory(goal)
+                            ? compositionViewService.hasLandCourseHistory(view, CANONICAL_POLITICS_ECONOMICS_ID)
+                                    && compositionViewService.wasTargetInLand(view, id)
+                            : compositionViewService.wasPreparation(view, id) || compositionViewService.wasTargetInLand(view, id))) {
                 allGoals.put(id, goal);
             }
             if (allGoals.containsKey(id)) fallbackGoalIds.add(id);
@@ -16138,16 +16320,38 @@ public class LearnerService {
                         structuralGoals);
         Map<String, CompositionProjectionAssignment> projectionAssignments = new LinkedHashMap<>();
         Set<String> independentlyPresentedRootGoalIds = new LinkedHashSet<>();
-        for (Map<String, CompositionGoalReference> viewReferences : referencesByView) {
+        var teaching = new TeachingSubjects(landscapeService::getLandscapeIdForGoal);
+        Set<String> chosenSubjects = defaultCurriculumViewRequested ? Set.of(curriculumId) : courses.keySet();
+        Map<String, Set<String>> placedAtHome = new LinkedHashMap<>();
+        // A Land can leave a block out of its own subject and teach it only in the second one.
+        BiPredicate<String, String> taughtAtHome = (home, id) -> chosenSubjects.contains(home)
+                && (referencesByView.stream().noneMatch(view -> home.equals(view.subject()))
+                || placedAtHome.computeIfAbsent(home, subject -> referencesByView.stream()
+                        .filter(view -> subject.equals(view.subject()))
+                        .flatMap(view -> resolveCompositionProjectionAssignments(view.goals(), compositionStructuralGoals)
+                                .keySet().stream())
+                        .collect(Collectors.toSet())).contains(id));
+        for (var view : referencesByView) {
             // Specificity resolves roles inside one subject view. Independently
             // selected views then join their targets without removing enrollment.
             Map<String, CompositionProjectionAssignment> viewAssignments =
-                    resolveCompositionProjectionAssignments(viewReferences, compositionStructuralGoals);
+                    resolveCompositionProjectionAssignments(view.goals(), compositionStructuralGoals);
             Set<String> viewTargetAncestors = viewAssignments.entrySet().stream()
                     .filter(entry -> entry.getValue().role() == ProjectionRole.TARGET)
                     .map(Map.Entry::getKey)
-                    .filter(allGoals::containsKey)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
+            var imported = teaching.foreignTargets(view.subject(), viewTargetAncestors);
+            if (!imported.isEmpty()) {
+                var refused = admitSharedTargets(imported, courses.get(view.subject()), compositionStructuralGoals,
+                        allGoals, courseExcludedTaskIds, teaching);
+                // A task can still be available through a different view.
+                for (String id : refused) {
+                    if (imported.remove(id) && allGoals.containsKey(id)) viewAssignments.remove(id);
+                }
+                viewTargetAncestors.removeAll(refused);
+            }
+            teaching.addView(view.subject(), viewTargetAncestors, imported, taughtAtHome);
+            viewTargetAncestors.retainAll(allGoals.keySet());
             addCompositionAncestors(compositionStructuralGoals, viewTargetAncestors);
             for (String rootGoalId : presentationRootGoalIds) {
                 CompositionProjectionAssignment ownAssignment = viewAssignments.get(rootGoalId);
@@ -16250,7 +16454,7 @@ public class LearnerService {
                 Collections.emptyList(),
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
                 projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
-                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder);
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder, teaching);
         List<String> effectivePresentationRootGoalIds = orderVisibleFocusGoalIds(
                         presentationRootGoalIds,
                         provisionalProjection.visibleGoals()).stream()
@@ -16265,7 +16469,32 @@ public class LearnerService {
                 effectivePresentationRootGoalIds,
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
                 projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
-                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder);
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder, teaching);
+    }
+
+    /** Recheck this course with the complete blocks. A task offered by either course stays in the joint graph. */
+    private Set<String> admitSharedTargets(Set<String> ids, CourseTaskScope.Course course, Map<String, LearningGoal> definitions,
+            Map<String, LearningGoal> allGoals, Set<String> excluded, TeachingSubjects teaching) {
+        Map<String, LearningGoal> imported = new LinkedHashMap<>();
+        ids.forEach(id -> imported.put(id, definitions.get(id)));
+        var refused = course == null ? Set.<String>of()
+                : course.excluded(imported, this::goalDefinitionOfReference, this::matchesCourseFilter);
+        for (var entry : imported.entrySet()) {
+            String id = entry.getKey();
+            if (!refused.contains(id)) {
+                excluded.remove(id);
+                allGoals.putIfAbsent(id, entry.getValue());
+            } else if (!allGoals.containsKey(id)) {
+                excluded.add(id);
+            }
+        }
+        // A local task can depend on the imported closing task.
+        for (String id : refused) {
+            if (ids.contains(id) || teaching.shared(id)) continue;
+            allGoals.remove(id);
+            excluded.add(id);
+        }
+        return refused;
     }
 
     /**
@@ -16582,7 +16811,7 @@ public class LearnerService {
              */
             Set<String> courseExcludedGoalIds,
             /** Authored order for ranking eligible choices and describing the immediate use of a preparation. */
-            List<String> placedFrontierOrder) {
+            List<String> placedFrontierOrder, TeachingSubjects teaching) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
                 Map<String, LearningGoal> structuralGoals, Set<String> compositionViewIds, List<String> presentationRootGoalIds,
                 boolean compositionViewApplied, PersonalCurriculumLearningScope learningScope,
@@ -16590,7 +16819,7 @@ public class LearnerService {
             this(visibleGoals, targetGoalIds, prerequisiteOnlyGoalIds, structuralGoals, compositionViewIds,
                     presentationRootGoalIds, compositionViewApplied, learningScope, canonicalPrerequisiteGoals,
                     DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of(), Set.of(),
-                    CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of());
+                    CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of(), null);
         }
 
         private GoalProjection withCourseExclusions(Set<String> ids, Map<String, Set<String>> cardOrigins) {
@@ -16601,7 +16830,7 @@ public class LearnerService {
                     compositionViewIds, presentationRootGoalIds, compositionViewApplied, learningScope,
                     canonicalPrerequisiteGoals, declaredUnits, learnerViews, extensionPreparations,
                     explicitExtensionLandscapeIds, extensionPreparationTopology, Map.copyOf(excluded),
-                    taskPlacements, catalogUnitLandscapeIds, catalogTrees, Set.copyOf(ids), placedFrontierOrder);
+                    taskPlacements, catalogUnitLandscapeIds, catalogTrees, Set.copyOf(ids), placedFrontierOrder, teaching);
         }
 
         private Set<String> regularTargetGoalIds() {
@@ -17676,10 +17905,12 @@ public class LearnerService {
         return null;
     }
 
-    private LearningGoal cloneScopedGoal(LearningGoal goal, Map<String, LearningGoal> visibleGoals) {
+    private LearningGoal cloneScopedGoal(LearningGoal goal, GoalProjection projection) {
+        var visibleGoals = projection.visibleGoals();
         LearningGoal clonedGoal = objectMapper.convertValue(goal, LearningGoal.class);
         clonedGoal.setContains(filterVisibleGoalRefs(goal.getContains(), visibleGoals));
-        clonedGoal.setRequires(filterVisibleGoalRefs(goal.getRequires(), visibleGoals));
+        var source = teaching(projection).sharedTargets().isEmpty() ? goal : visibleGoals.get(goal.getId());
+        clonedGoal.setRequires(filterVisibleGoalRefs(source.getRequires(), visibleGoals));
         return clonedGoal;
     }
 
@@ -17901,7 +18132,7 @@ public class LearnerService {
         DeclaredCourseUnits declared = projection.declaredUnits();
         return projection.visibleGoals().entrySet().stream()
                 .filter(entry -> projection.targetGoalIds().contains(entry.getKey()) && isAtomicGoal(entry.getValue()))
-                .filter(entry -> curriculumId.equals(landscapeService.getLandscapeIdForGoal(entry.getKey())))
+                .filter(entry -> teaching(projection).teaches(curriculumId, entry.getKey()))
                 .allMatch(entry -> !declared.path(entry.getKey()).isEmpty());
     }
 
@@ -17990,7 +18221,7 @@ public class LearnerService {
             // Only a subject with targets of its own needs a separate navigation root.
             if (projection.learningScope() != null && landscapeId != null && !landscapeId.equals(curriculumId)
                     && projection.learningScope().seedAtomicGoalIds().stream()
-                            .noneMatch(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))) {
+                            .noneMatch(id -> teaching(projection).teaches(landscapeId, id))) {
                 continue;
             }
             FrontierGoal entry = alias == null ? topLevelOption : toDeclaredUnitFrontierGoal(alias, "Module");
@@ -18465,14 +18696,19 @@ public class LearnerService {
         // section stay in their blocks.
         // The import runs without the course rule of tasks, so only the catalog's retirements leave here.
         java.util.function.Predicate<String> focusResolves = focus -> learningPlanFocusResolves(learner, landscapeId, focus);
+        // The list of emptied Politics and Economics sections uses today's view IDs, including for a
+        // milestone that only names sections. Resolve the old addresses before checking that list.
+        boolean renamed = CANONICAL_POLITICS_ECONOMICS_ID.equals(landscapeId);
+        var addressed = renamed ? LearnerLearningPlanService.currentSectionFoci(this, learner, landscapeId, portableBlocks)
+                : portableBlocks;
         List<LearnerLearningPlanApi.Block> restorableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                portableBlocks, catalogRetiredGoalIds(learner, landscapeId), focusResolves);
+                addressed, catalogRetiredGoalIds(learner, landscapeId), focusResolves);
         // Then as every path reads a stored plan (7 December 2026): a section of a view the learner no longer has
         // reads as the same section of the current view, and a goal that has left the learner's learning scope is
         // read as absent. The plan is then stored as the backup held it, as the course rule of tasks keeps it, so a
         // goal that comes back into the scope is read again. The plan is checked as it reads today.
-        List<LearnerLearningPlanApi.Block> currentBlocks =
-                LearnerLearningPlanService.currentSectionFoci(this, learner, landscapeId, restorableBlocks);
+        List<LearnerLearningPlanApi.Block> currentBlocks = renamed ? restorableBlocks
+                : LearnerLearningPlanService.currentSectionFoci(this, learner, landscapeId, restorableBlocks);
         Set<String> outsideScope = goalsOutsideLearningScope(learner, landscapeId);
         if (LearnerLearningPlanService.readsAwayEntirely(currentBlocks, outsideScope, focusResolves)) {
             // Every goal has left the learner's scope within the widest scope of the Land and stage: the plan is kept
@@ -18624,10 +18860,12 @@ public class LearnerService {
             List<PlannedGoal> existingGoals =
                     plannedGoalRepository.findByLearner_SkillpilotId(learner.getSkillpilotId());
             // A backup from before 1 December 2026 can name a unit focus by its computed ID; only cluster IDs are written.
+            // The same holds for a section of a view that has got a new ID since.
             Set<String> importedGoalIds = importedPlannedGoalIds.stream()
                     .filter(Objects::nonNull)
                     .filter(goalId -> !goalId.isBlank())
                     .map(StoredUnitIds::translate)
+                    .map(this::currentSectionAddress)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             Set<String> existingGoalIds = existingGoals.stream()
                     .map(PlannedGoal::getGoalId)

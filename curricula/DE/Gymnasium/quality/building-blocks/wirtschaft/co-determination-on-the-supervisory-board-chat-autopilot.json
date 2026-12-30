@@ -1,0 +1,834 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "e9ee0ea1-a4b4-5d36-9baf-9b7b92ff1127",
+ "label": "co-determination-on-the-supervisory-board",
+ "title": "Mitbestimmung im Aufsichtsrat",
+ "taskId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+ "contentSha256": "sha256:d717faf8277c599059e4152b766a29a891185a0a1d890c50fe6c2eeea88842f3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:8717538b2b4b2ef5c688a9e09c9ee09df3ecc87ef2ee266100668f7f89d6ba6e",
+   "sha256": "sha256:d8dc55025367d2d6f1b04ec1908a51abc4ec456dbd6f31c4cea940fd4f416db2",
+   "bytes": 302514,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "chosenBy": "backend",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+     "completed": true,
+     "turn": 63,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+     "completed": true,
+     "turn": 67,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 15,
+   "stoppedAtGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f1547df799b404c78ca9b3018b283987f04a3a7e3d50d42fd0fa2b1fc5d5bba",
+    "rubricRevision": "sha256:9291792e8b0aa7687bdbf9f0ce2bf168e619daba771671bf7ff34737d38de6cc",
+    "fingerprint": "sha256:c842e1466efa249f5969c6ba70ba3d59eb90e8e5d253de4de27fc093ffc3e55d",
+    "passedAt": "2026-12-28T22:37:00.870189Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f1547df799b404c78ca9b3018b283987f04a3a7e3d50d42fd0fa2b1fc5d5bba",
+    "rubricRevision": "sha256:9291792e8b0aa7687bdbf9f0ce2bf168e619daba771671bf7ff34737d38de6cc",
+    "fingerprint": "sha256:c842e1466efa249f5969c6ba70ba3d59eb90e8e5d253de4de27fc093ffc3e55d",
+    "passedAt": "2026-12-28T22:37:00.870189Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+   "toTitle": "Bahn, Zement und Brücken: Ein Modellland streitet",
+   "to": {
+    "outside": true
+   },
+   "turn": 70,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:34:27.142Z",
+   "endedAt": "2026-12-28T22:35:17.681Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T22:35:18.744Z",
+   "endedAt": "2026-12-28T22:37:31.297Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fab48742-756b-564d-87ef-cd6f3c75f348": "Formen der Mitbestimmung im Aufsichtsrat unterscheiden",
+  "912ab267-ee00-581b-a31c-dfc0b3587184": "Bestellung, Abberufung und Rolle des Arbeitsdirektors prüfen",
+  "b8704dbc-fc0e-5639-b33e-0caa00b699af": "Stahl und Software: Streit in zwei Aufsichtsräten",
+  "8839f1df-3a9d-5457-add5-458556b95a7f": "Bahn, Zement und Brücken: Ein Modellland streitet",
+  "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8": "Ein Lieferwagen für die Großküche",
+  "099086bb-5100-5ce0-8334-0aab8850a48e": "Rechte und Grenzen des Eigentums erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6339,
+  "learnerUsd": 0.1777,
+  "totalUsd": 0.8116
+ },
+ "startedAt": "2026-12-28T22:34:27.142Z",
+ "finishedAt": "2026-12-28T22:37:31.297Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten in den 3 Jahren (Verkauf für 27.000 Euro)**\n\n- **Einbehaltener Gewinn:** 48.000 − 27.000 = **21.000 Euro**\n- **Kredit:** 36 · 800 = 28.800, plus 26.200 Restschuld = 55.000, minus 27.000 Verkaufserlös = **28.000 Euro**\n- **Leasing:** 36 · 1.000 = **36.000 Euro**\n\nDer Vergleich von 57.600 mit 36.000 Euro führt in die Irre, weil die Zeiträume und Leistungen verschieden sind. Die 57.600 Euro sind Raten für 6 Jahre, und danach gehört der Firma der Wagen (Wert etwa 8.000 Euro). Die 36.000 Euro sind nur 3 Jahre Nutzung ohne Verkaufserlös. Endet der Auftrag nach 3 Jahren, ist der Kredit sogar 8.000 Euro günstiger.\n\n**Zuordnung:** Der einbehaltene Gewinn ist Innenfinanzierung. Kredit und Leasing sind Außenfinanzierung, wobei Leasing eine Sonderform bzw. ein Kreditersatz ist.\n\n**B. Kasse bei Bezahlung aus einbehaltenem Gewinn**\n\nStart: 64.000 − 48.000 = 16.000 Euro\n\n- Ende Januar: 16.000 − 14.000 = **2.000 Euro übrig**\n- Ende Februar: 2.000 − 14.000 = **−12.000 Euro, es fehlen 12.000**\n- Ende März: −12.000 − 14.000 + 16.500 = **−9.500 Euro, es fehlen insgesamt 9.500**\n\nDie Behauptung ist falsch. Die 2.500 Euro Überschuss je Monat stimmen rechnerisch, aber die Heime zahlen erst zwei Monate später, während die 14.000 Euro sofort fällig sind. Die Firma muss also vorfinanzieren, und durch den Barkauf fehlt ihr dafür das Geld. Keine Raten zu haben, schützt nicht vor Zahlungsschwierigkeiten.\n\nEnde Februar zum Vergleich:\n- Kredit: 64.000 − 2 · 14.800 = **34.400 Euro**\n- Leasing: 64.000 − 2 · 15.000 = **34.000 Euro**\n\n**C. Gleiche Kosten**\n\n55.000 − Verkaufspreis = 36.000, also **Verkaufspreis 19.000 Euro**.\n\n- **Kredit:** Die Firma trägt das Risiko. Ein niedrigerer Erlös erhöht ihre Kosten, und die Restschuld bleibt gleich.\n- **Leasing:** Der Leasinggeber trägt es, weil die Firma den Wagen ohne weitere Zahlung zurückgibt.\n\nBei 18.000 Euro kostet der Kredit 37.000 und das Leasing 36.000 Euro. **Leasing ist um 1.000 Euro günstiger.**\n\n**D. Ich wähle Leasing**\n\n| Ende | Rechnung | Kasse |\n|---|---|---|\n| Januar | 64.000 − 14.000 − 1.000 | 49.000 |\n| Februar | 49.000 − 14.000 − 1.000 | 34.000 |\n| März | 34.000 − 15.000 + 16.500 | 35.500 |\n\n**Ziel 1 wird eingehalten.** Der niedrigste Stand ist 34.000 Euro Ende Februar, und es entsteht keine Lücke.\n\n**Stärkster Grund für Leasing (Laufzeit, Ziel 3):** Die 3 Jahre Vertrag passen genau zu den 3 festen Jahren des Auftrags. Danach gibt die Firma den Wagen zurück und hat weder Restschuld noch Verkaufsrisiko.\n\n**Stärkster Grund für den Kredit (Ziel 2):** Bei 27.000 Euro Erlös kostet er nur 28.000 statt 36.000 Euro, also 8.000 weniger.\n\n**Abwägung:** Mir wiegt Ziel 3 schwerer. Beim Kredit kann der Erlös unter der Restschuld von 26.200 Euro liegen, bei 18.000 Euro müsste die Firma noch 8.200 Euro nachzahlen. Beim Leasing stehen die Kosten dagegen von Anfang an fest. Allerdings ist das eine Wertung: Der Kredit ist bei jedem Erlös über 19.000 Euro günstiger, und die Nachzahlung könnte die Firma nach 3 Jahren Überschüssen wahrscheinlich verkraften. Ich nehme für die Sicherheit also in Kauf, vermutlich mehr zu bezahlen.\n\n**Neue Information, die meine Entscheidung ändern würde:** Wenn die Verlängerung des Auftrags schon sicher zugesagt wäre, würde ich den Kredit nehmen. Über 6 Jahre kostet er 57.600 − 8.000 = 49.600 Euro, Leasing dagegen 72.000 Euro. Auch der Kredit hält Ziel 1 in den ersten Monaten ein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung hast du **„Ein Lieferwagen für die Großküche“** gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kosten | 3/3 | 21.000, 28.000 und 36.000 Euro sind richtig. Du vergleichst über denselben Zeitraum, berücksichtigst den Wert des Wagens und ordnest Innen- und Außenfinanzierung korrekt zu. |\n| **B** Liquidität | 3/3 | Deine Kassenstände stimmen. Du widerlegst die Behauptung mit den Zahlungsterminen und gibst beide Vergleichswerte an. |\n| **C** Restwertrisiko | 3/3 | 19.000 Euro, die Verteilung des Risikos und der Vorteil von 1.000 Euro beim Leasing sind richtig. |\n| **D** Entscheidung | 3/3 | Du prüfst Ziel 1, wägst Ziel 3 gegen Ziel 2 ab, benennst den Preis deiner Wahl und nennst eine Information, die sie ändern würde. |\n\n**Zur Musterlösung:** Sie wählt als Beispiel ebenfalls Leasing, lässt aber auch den Kredit gelten. Für ihn spricht vor allem die Ersparnis bei einer Verlängerung: über 6 Jahre 49.600 statt 72.000 Euro, also 22.400 Euro weniger. Du hattest beide Beträge berechnet. Dieser Abstand zeigt, wie viel an deiner Annahme zur Verlängerung hängt.\n\nAls Nächstes folgt **„Formen der Mitbestimmung im Aufsichtsrat unterscheiden“**.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e076fc7c-e150-5064-ae9c-9bd6be5cd4f8",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 23
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formen der Mitbestimmung im Aufsichtsrat unterscheiden\n\nStell dir zwei Aktiengesellschaften mit je 3.000 Beschäftigten vor:\n\n- Die **Rotgang AG** fördert vor allem Eisenerz unter Aufsicht der Bergbehörde.\n- Die **Frostkorb AG** stellt Tiefkühlkost her.\n\nBeide Vorstände wollen ein Werk verkaufen, und der Aufsichtsrat muss zustimmen. Dort sind alle Vertreter der Eigentümer dafür und alle Vertreter der Beschäftigten dagegen.\n\n**Was vermutest du: Kommt der Verkauf in beiden Firmen durch? Warum oder warum nicht?**\n\nRaten ist völlig in Ordnung. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei der Frostkorb AG kommt der Verkauf nicht so einfach durch, weil dort bei 3.000 Beschäftigten vermutlich nur ein Drittel des Aufsichtsrats Arbeitnehmervertreter sind, die Eigentümer also die Mehrheit haben und er eigentlich doch durchgeht. Bei der Rotgang AG gilt wegen Eisenerz wohl die Montanmitbestimmung mit Parität und einem neutralen Mitglied, das dann den Ausschlag gibt, sodass es dort davon abhängt, wie diese Person stimmt.",
+   "coach": [
+    "Dein Bauchgefühl stimmt in beiden Fällen: Bei Frostkorb geht der Verkauf durch, und bei Rotgang hängt er am neutralen Mitglied. Nur die Begründung für Frostkorb ist eine andere.\n\n**Frostkorb:** Ein Drittel Arbeitnehmersitze gilt nur bei mehr als 500 bis 2.000 Beschäftigten. Bei 3.000 greift das Mitbestimmungsgesetz, und es steht **6 : 6**. Die erste Abstimmung endet unentschieden. Endet auch die zweite so, hat der Vorsitzende **zwei Stimmen**. Er kommt hier von der Eigentümerseite, also gewinnt sie mit 7 : 6. Gleich viele Sitze heißt also nicht gleich viel Macht.\n\nJetzt probierst du es an neuen Fällen.\n\n### Kohle, Brot und Brillen\n\n| Unternehmen | Tätigkeit | Beschäftigte in der Regel |\n|---|---|---|\n| Grubenau GmbH | fördert vor allem Braunkohle unter Aufsicht der Bergbehörde | 1.400 |\n| Halmgold AG | stellt Backwaren her | 1.400 |\n| Linienblick GmbH | stellt Brillen her | 23.000 |\n\nDer Aufsichtsrat der Halmgold AG hat 12 Mitglieder. Bei der Linienblick GmbH kommt der Vorsitz von der Seite der Anteilseigner (Eigentümer). In allen drei Unternehmen entscheidet die Mehrheit der abgegebenen Stimmen, soweit das Gesetz nichts anderes sagt. Jede Seite stimmt geschlossen, niemand enthält sich.\n\n| Gesetz | Beschäftigte in der Regel (bei erfassten AGs und GmbHs) | Sitze in der Regel, Anteilseigner : Beschäftigte |\n|---|---|---|\n| Drittelbeteiligungsgesetz | mehr als 500 bis 2.000 | zwei Drittel zu einem Drittel |\n| Mitbestimmungsgesetz | mehr als 2.000 | 6 : 6, über 10.000 dann 8 : 8, über 20.000 dann 10 : 10 |\n| Montan-Mitbestimmungsgesetz | mehr als 1.000 | 5 : 5 und ein weiteres Mitglied |\n\nDas Montan-Mitbestimmungsgesetz hat Vorrang, wenn es das Unternehmen erfasst.\n\n**Gesetzesauszug**\n- **DrittelbG § 4:** „Der Aufsichtsrat eines in § 1 Abs. 1 bezeichneten Unternehmens muss zu einem Drittel aus Arbeitnehmervertretern bestehen.“\n- **MitbestG § 29:** „Ergibt eine Abstimmung im Aufsichtsrat Stimmengleichheit, so hat bei einer erneuten Abstimmung über denselben Gegenstand, wenn auch sie Stimmengleichheit ergibt, der Aufsichtsratsvorsitzende zwei Stimmen.“\n- **Montan-MitbestG § 4:** „Der Aufsichtsrat besteht aus elf Mitgliedern. Er setzt sich zusammen aus a) vier Vertretern der Anteilseigner und einem weiteren Mitglied, b) vier Vertretern der Arbeitnehmer und einem weiteren Mitglied, c) einem weiteren Mitglied.“\n\n**Deine Aufgaben**\n\n**a)** Ordne jedem Unternehmen das passende Gesetz zu und begründe es. Gib an, wie die Sitze verteilt sind.\n\n**b)** Bei Grubenau und bei Linienblick wird über eine teure neue Anlage abgestimmt. Alle Anteilseigner sind dafür, alle Vertreter der Beschäftigten dagegen. Beschreibe für beide, wie die Abstimmung verläuft und wer am Ende entscheidet.\n\n**c)** Jetzt rückwärts: In einem der drei Unternehmen wird ein Vorschlag angenommen, obwohl die ganze Seite der Anteilseigner mit Nein gestimmt hat. Welches ist es? Begründe, warum es die beiden anderen nicht sein können.\n\n**d)** Die Halmgold AG will eine neue Backfabrik bauen. Der Vorsitzende des Betriebsrats sagt: „Der Betriebsrat hat ein Mitbestimmungsrecht. Also darf der Vorstand nur bauen, wenn wir zustimmen.“ Erkläre den Denkfehler. Nenne dann eine Frage beim Start der Fabrik, bei der der Betriebsrat wirklich mitbestimmt.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gesetz und Sitze**\n\n- **Grubenau GmbH:** Montan-Mitbestimmungsgesetz, weil sie vor allem Braunkohle unter Aufsicht der Bergbehörde fördert und mit 1.400 über 1.000 Beschäftigte hat. Es hat Vorrang vor dem Drittelbeteiligungsgesetz, das von der Zahl her auch passen würde. Der Aufsichtsrat hat 11 Mitglieder: 5 Anteilseigner (4 + 1 weiteres), 5 Beschäftigte (4 + 1 weiteres) und 1 weiteres, neutrales Mitglied.\n- **Halmgold AG:** Drittelbeteiligungsgesetz, weil Backwaren nichts mit Montan zu tun haben und 1.400 zwischen 500 und 2.000 liegt. Bei 12 Mitgliedern sind es 8 Anteilseigner und 4 Beschäftigte.\n- **Linienblick GmbH:** Mitbestimmungsgesetz, weil sie kein Montanunternehmen ist und 23.000 über 20.000 liegt. Die Verteilung ist 10 : 10.\n\n**b) Neue Anlage**\n\n- **Grubenau:** 5 Ja (Anteilseigner) gegen 5 Nein (Beschäftigte). Das neutrale Mitglied entscheidet: Mit Ja wird es 6 : 5 angenommen, mit Nein 5 : 6 abgelehnt.\n- **Linienblick:** Zuerst steht es 10 : 10. Dann wird erneut abgestimmt, wieder 10 : 10. Dabei hat der Vorsitzende zwei Stimmen, also 11 : 10 für die Anlage. Am Ende entscheidet damit die Anteilseignerseite.\n\n**c) Angenommen trotz Nein aller Anteilseigner**\n\nEs ist die **Grubenau GmbH:** 5 Stimmen der Beschäftigten plus das neutrale Mitglied ergeben 6 Ja gegen 5 Nein.\n\n- Bei Halmgold geht das nicht, weil 8 Nein immer mehr sind als 4 Ja.\n- Bei Linienblick geht es auch nicht: Höchstens steht es 10 : 10, und in der zweiten Abstimmung gibt der Vorsitzende von der Anteilseignerseite mit seiner zweiten Stimme den Ausschlag zum Nein (10 Ja, 11 Nein).\n\n**d) Betriebsrat und Backfabrik**\n\nDer Denkfehler ist, aus „der Betriebsrat hat Mitbestimmungsrechte“ zu schließen, dass er bei *allem* mitbestimmt. Seine Mitbestimmung betrifft vor allem soziale Angelegenheiten im Betrieb. Ob investiert und gebaut wird, ist eine unternehmerische Entscheidung: Die trifft der Vorstand, eventuell mit Zustimmung des Aufsichtsrats. Der Betriebsrat ist auch nicht dasselbe wie die Arbeitnehmerbank im Aufsichtsrat. Soweit ich weiß, muss er bei so einer Planung informiert werden und darf beraten, hat aber kein Veto.\n\nWirklich mitbestimmen kann er beim Start der Fabrik zum Beispiel bei der Frage: **Wann beginnen und enden die Schichten, und wie wird der Schichtplan verteilt?**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, alle vier Teile stimmen. **Das Lernziel „Formen der Mitbestimmung im Aufsichtsrat unterscheiden“ ist damit erreicht und gespeichert.**\n\n- **Gesetz und Sitze:** Du hast Tätigkeit und Beschäftigtenzahl richtig geprüft und auch den Vorrang der Montanmitbestimmung bei Grubenau gesehen.\n- **Gleichstand:** Du hast sauber getrennt, wann das neutrale Mitglied und wann die Zweitstimme des Vorsitzenden entscheidet.\n- **Rückwärtsfrage:** Deine Begründung schließt die beiden anderen Unternehmen vollständig aus.\n- **Betriebsrat:** Du hast die unternehmerische Entscheidung klar von der Mitbestimmung bei den Schichten getrennt. Auch dein Hinweis auf Information und Beratung ohne Veto passt.\n\nAls Nächstes steht ein weiteres Thema zur Mitbestimmung bereit. **Ist es okay, wenn wir weitermachen, oder hast du noch Fragen zu diesem Ziel?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fab48742-756b-564d-87ef-cd6f3c75f348",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ eine neue Sitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bestellung, Abberufung und Rolle des Arbeitsdirektors prüfen\n\nStarten wir mit einem Rätsel:\n\nDie **Rotgang AG** fördert Eisenerz, steht unter Bergaufsicht und hat regelmäßig 3.000 Beschäftigte. Sie sucht einen neuen **Arbeitsdirektor**. Das ist ein Mitglied des Vorstands, das sich meist vor allem um Personal, Löhne und Arbeitsschutz kümmert.\n\nFrau Sommer bewirbt sich. Im Aufsichtsrat stimmen **8 Mitglieder mit Ja und 3 mit Nein**. Trotzdem bekommt sie das Amt nicht.\n\n**Was glaubst du: Wie kann das sein?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Weil die AG Bergbau betreibt und mehr als 1.000 Beschäftigte hat, gilt vielleicht die Montanmitbestimmung. Dann darf der Arbeitsdirektor nicht gegen die Mehrheit der Arbeitnehmervertreter bestellt werden, und die 3 Nein-Stimmen könnten von ihnen kommen (bei 11 Aufsichtsratsmitgliedern wären das 3 von 5).",
+   "coach": [
+    "**Ja, genau so ist es.** Du hast Gesetz und Abstimmung richtig verbunden. Zwei Präzisierungen:\n\n- Du kannst hier das „vielleicht“ streichen: Die Rotgang AG ist eine AG, fördert Eisenerz unter Bergaufsicht und hat regelmäßig mehr als 1.000 Beschäftigte. Damit gilt die Montanmitbestimmung.\n- Für die Sperre zählen die **nach § 6 gewählten Mitglieder**, also die fünf der Arbeitnehmerseite. Lehnen mindestens 3 von ihnen ab, reichen auch 8 Ja-Stimmen im ganzen Aufsichtsrat nicht.\n\nJetzt ein neuer Fall, in dem du das selbst anwendest:\n\n### Soll Herr Okafor gehen?\n\nDie erfundene **Erzhang GmbH** bereitet vor allem Eisenerz für Hochöfen auf. Die Bergbehörde beaufsichtigt den Betrieb. Er hat in der Regel 1.800 Beschäftigte. In der GmbH heißt die Leitung Geschäftsführung. Ihr gehört Herr Okafor als Arbeitsdirektor an. Der Aufsichtsrat stimmt darüber ab, ob er abberufen wird. Ein wichtiger Grund liegt vor.\n\n| Gruppe | Ja zur Abberufung | Nein |\n|---|---|---|\n| Anteilseignerseite | 5 | 0 |\n| nach § 6 gewählte Mitglieder | 1 | 4 |\n| elftes Mitglied | 1 | 0 |\n\n**Gesetzesauszug (Montan-Mitbestimmungsgesetz)**\n\n- **§ 1 Absatz 2:** „Dieses Gesetz findet nur auf diejenigen in Absatz 1 bezeichneten Unternehmen Anwendung, welche in Form einer Aktiengesellschaft oder einer Gesellschaft mit beschränkter Haftung betrieben werden und in der Regel mehr als eintausend Arbeitnehmer beschäftigen […].“ Absatz 1 nennt auch Unternehmen, die vor allem Eisenerz aufbereiten und unter Aufsicht der Bergbehörden stehen.\n- **§ 13 Absatz 1:** „Als gleichberechtigtes Mitglied des zur gesetzlichen Vertretung berufenen Organs wird ein Arbeitsdirektor bestellt. Der Arbeitsdirektor kann nicht gegen die Stimmen der Mehrheit der nach § 6 gewählten Aufsichtsratsmitglieder bestellt werden. Das gleiche gilt für den Widerruf der Bestellung.“\n\nDas „zur gesetzlichen Vertretung berufene Organ“ ist hier die Geschäftsführung.\n\n**a)** Prüfe Schritt für Schritt, ob der Aufsichtsrat Herrn Okafor abberufen darf. Beginne mit der Frage, ob das Gesetz für die Erzhang GmbH gilt.\n\n**b)** Ein Mitglied der Anteilseignerseite sagt: „7 von 11 sind eine klare Mehrheit. 4 Nein-Stimmen können 7 Ja-Stimmen nicht aufhalten.“ Finde den Denkfehler. Gib an, wie viele der nach § 6 gewählten Mitglieder höchstens mit Nein stimmen dürften, damit die Abberufung erlaubt wäre.\n\n**c)** Jetzt rückwärts: Zwei Jahre später geht Herr Okafor in den Ruhestand. Alle nach § 6 gewählten Mitglieder stimmen für Frau Jansen als Nachfolgerin. Trotzdem wird sie nicht bestellt. Alle elf Mitglieder haben mit Ja oder Nein gestimmt. Alle weiteren Voraussetzungen für die Bestellung sind erfüllt, und das Abstimmungsergebnis ist rechtmäßig. Erschließe, wie die übrigen sechs gestimmt haben. Erkläre, was das über die Macht der Arbeitnehmerseite zeigt.\n\n**d)** Ein Beschäftigter meint: „Herr Okafor kümmert sich um das Personal. Also ist er der oberste Betriebsrat.“ Erkläre den Unterschied an Verhandlungen über Pausenzeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Darf der Aufsichtsrat Herrn Okafor abberufen?**\n\n1. **Gilt das Gesetz?** Ja. Die Erzhang ist eine GmbH (§ 1 Abs. 2), bereitet vor allem Eisenerz auf, steht unter Bergaufsicht (Abs. 1) und hat mit 1.800 Beschäftigten in der Regel mehr als 1.000.\n2. **Welche Regel greift?** Nach § 13 Abs. 1 gilt für den Widerruf dasselbe wie für die Bestellung: nicht gegen die Mehrheit der nach § 6 gewählten Mitglieder.\n3. **Abstimmung:** Insgesamt steht es 7 Ja (5 + 1 + 1) zu 4 Nein. Von den fünf nach § 6 Gewählten stimmen aber 4 mit Nein, das ist die Mehrheit.\n4. **Ergebnis:** Der Aufsichtsrat darf ihn nicht abberufen, auch wenn ein wichtiger Grund vorliegt.\n\n**b) Denkfehler**\n\nDie Person schaut nur auf die Gesamtmehrheit. Es braucht aber zwei Dinge: die Mehrheit im Aufsichtsrat, und die Mehrheit der nach § 6 Gewählten darf nicht dagegen sein. Höchstens **2** von ihnen dürften mit Nein stimmen, weil 3 von 5 schon die Mehrheit sind. Bei sonst gleichen Stimmen stünde es dann 9 zu 2 (5 + 3 + 1 Ja), und die Abberufung wäre erlaubt.\n\n**c) Rückwärts**\n\nDie fünf nach § 6 Gewählten stimmen mit Ja. Für eine Mehrheit von 11 braucht es 6 Stimmen. Hätte nur eine der übrigen sechs Personen mit Ja gestimmt, wäre Frau Jansen bestellt worden. Also haben **alle sechs mit Nein** gestimmt, das Ergebnis ist 5 zu 6.\n\nDie Arbeitnehmerseite kann also mit ihrer Mehrheit eine Person verhindern, aber nicht allein eine durchsetzen. Sie hat ein Veto, kein Alleinbestimmungsrecht.\n\n**d) Arbeitsdirektor und Betriebsrat**\n\nHerr Okafor ist Mitglied der Geschäftsführung. Er vertritt das Unternehmen und damit die Arbeitgeberseite, auch wenn er die Interessen der Beschäftigten vielleicht besonders im Blick hat. Der Betriebsrat wird von den Beschäftigten gewählt und vertritt sie.\n\nBei den Pausenzeiten sitzen sie sich gegenüber: Herr Okafor verhandelt für die GmbH, der Betriebsrat für die Belegschaft. Soweit ich weiß, hat der Betriebsrat bei Beginn und Ende der Pausen ein Mitbestimmungsrecht (§ 87 BetrVG), die Geschäftsführung kann sie also nicht allein festlegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen.** Ich sehe dieses Lernziel als erreicht an, und es ist gespeichert.\n\n- **a)** Du hast zuerst geprüft, ob das Gesetz gilt, und dann die richtige Regel auf die Abstimmung angewendet. Auch ein wichtiger Grund hebt die Sperre nicht auf.\n- **b)** Höchstens 2 Nein-Stimmen ist richtig, ebenso das Ergebnis von 9 zu 2 bei sonst gleichen Stimmen.\n- **c)** Dein Rückschluss auf 5 zu 6 ist lückenlos: verhindern ja, allein durchsetzen nein.\n- **d)** Du hast Geschäftsführung und Betriebsrat sauber getrennt. Auch dein Hinweis auf die Pausen trifft zu: Das steht in § 87 Abs. 1 Nr. 2 BetrVG.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Stahl und Software: Streit in zwei Aufsichtsräten“** (12 Punkte). Du bearbeitest sie wie eine Klausur, also ohne Hilfen und mit einer einzigen Abgabe am Ende.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "912ab267-ee00-581b-a31c-dfc0b3587184",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stahl und Software: Streit in zwei Aufsichtsräten\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen ab, schriftlich oder gesprochen.\n\n---\n\nBeide Unternehmen sind erfunden.\n\n### Die Unternehmen\n\n| | Flammtal Stahl AG | Datenkai AG |\n|---|---|---|\n| Tätigkeit | erzeugt vor allem Rohstahl | entwickelt Software |\n| Beschäftigte (in der Regel) | 1.700 | 11.900 |\n\nBeide Aufsichtsräte haben die Größe, die das Gesetz in der Regel vorsieht. In beiden entscheidet die Mehrheit der abgegebenen Stimmen, soweit das Gesetz nichts anderes sagt. Bei der Datenkai AG kommt der Vorsitz des Aufsichtsrats von der Seite der Anteilseigner.\n\nEine Zeitung schreibt: „Datenkai hat siebenmal so viele Beschäftigte wie Flammtal und mehr Arbeitnehmervertreter im Aufsichtsrat. Also haben die Beschäftigten dort mehr Einfluss als bei Flammtal.“\n\n### Zwei Vorhaben bei Datenkai\n\n- **Vorhaben Kauf:** Der Vorstand will ein kleineres Unternehmen kaufen. Laut Satzung muss der Aufsichtsrat zustimmen.\n- **Vorhaben Messung:** Ein neues Programm soll zählen, wie viele Aufträge jede Person pro Stunde erledigt, und der Leitung langsame Beschäftigte melden. Gesetz und Tarifvertrag regeln dazu nichts.\n\nDer Aufsichtsrat stimmt beiden Vorhaben zu. Auch Frau Toprak stimmt mit Ja. Sie leitet den Betriebsrat und sitzt außerdem im Aufsichtsrat. Der Betriebsrat selbst hat über nichts beraten. Der Vorstand will am Montag mit beidem beginnen und sagt: „Im Aufsichtsrat haben Arbeitnehmervertreter zugestimmt, sogar die Vorsitzende des Betriebsrats. Damit haben die Beschäftigten mitbestimmt.“\n\n### Zwei Abstimmungen bei Flammtal\n\nDer Aufsichtsrat sucht einen Arbeitsdirektor. Er stimmt nacheinander über zwei Personen ab.\n\n| Person | Ja | Nein | Ergebnis |\n|---|---|---|---|\n| Frau Kessler | 8 | 3 | nicht bestellt |\n| Herr Anand | 7 | 4 | bestellt |\n\nBeide Male stimmten alle Mitglieder ab, und niemand enthielt sich. Alle weiteren Voraussetzungen für die Bestellung sind erfüllt. Die beiden Abstimmungsergebnisse sind rechtmäßig. Das weitere Mitglied nach § 4 Buchstabe c stimmte beide Male mit Ja. Wer sonst wie gestimmt hat, steht nicht im Protokoll.\n\n### Ein Schreiben bei Flammtal\n\nEin Jahr später beschließt der Vorstand, Stellen abzubauen. Herr Anand stimmt dafür. Der Betriebsrat schreibt: „Herr Anand ist unser Vertreter im Vorstand. Er musste deshalb gegen den Abbau stimmen. Für seine Bestellung und für seine Abberufung gilt dieselbe Regel. Also kann die Arbeitnehmerseite im Aufsichtsrat ihn jetzt allein abberufen.“\n\n### Gesetzesauszug\n\n**Montan-Mitbestimmungsgesetz**\n\n- **§ 1 Absatz 1** (vereinfacht): Erfasst sind Unternehmen, die vor allem Kohle oder Eisenerz fördern und unter Aufsicht der Bergbehörden stehen, und bestimmte Unternehmen, die Eisen und Stahl erzeugen. Flammtal zählt zu diesen Stahlunternehmen.\n- **§ 1 Absatz 2:** „Dieses Gesetz findet nur auf diejenigen in Absatz 1 bezeichneten Unternehmen Anwendung, welche in Form einer Aktiengesellschaft oder einer Gesellschaft mit beschränkter Haftung betrieben werden und in der Regel mehr als eintausend Arbeitnehmer beschäftigen […].“\n- **§ 4 Absatz 1:** „Der Aufsichtsrat besteht aus elf Mitgliedern. Er setzt sich zusammen aus a) vier Vertretern der Anteilseigner und einem weiteren Mitglied, b) vier Vertretern der Arbeitnehmer und einem weiteren Mitglied, c) einem weiteren Mitglied.“ Die Mitglieder unter Buchstabe b werden nach § 6 gewählt.\n- **§ 13:** „Als gleichberechtigtes Mitglied des zur gesetzlichen Vertretung berufenen Organs wird ein Arbeitsdirektor bestellt. Der Arbeitsdirektor kann nicht gegen die Stimmen der Mehrheit der nach § 6 gewählten Aufsichtsratsmitglieder bestellt werden. Das gleiche gilt für den Widerruf der Bestellung. […] Der Arbeitsdirektor hat wie die übrigen Mitglieder des zur gesetzlichen Vertretung berufenen Organs seine Aufgaben im engsten Einvernehmen mit dem Gesamtorgan auszuüben.“ Dieses Organ ist in der AG der Vorstand.\n\n**Mitbestimmungsgesetz**\n\n- **§ 1** (vereinfacht): Das Gesetz gilt unter anderem für AGs und GmbHs, die in der Regel mehr als 2.000 Menschen beschäftigen. Fällt das Unternehmen unter die Montanmitbestimmung, hat diese Vorrang.\n- **§ 7 Absatz 1** (vereinfacht): In der Regel hat der Aufsichtsrat bei bis zu 10.000 Beschäftigten je sechs Mitglieder der Anteilseigner und der Arbeitnehmer. Bei mehr als 10.000 bis 20.000 sind es je acht, bei mehr als 20.000 je zehn.\n- **§ 29 Absatz 2:** „Ergibt eine Abstimmung im Aufsichtsrat Stimmengleichheit, so hat bei einer erneuten Abstimmung über denselben Gegenstand, wenn auch sie Stimmengleichheit ergibt, der Aufsichtsratsvorsitzende zwei Stimmen.“\n\n**Betriebsverfassungsgesetz (BetrVG)**\n\n- **§ 87 Absatz 1:** „Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen“. In der Liste stehen unter anderem „Beginn und Ende der täglichen Arbeitszeit“ und „Einführung und Anwendung von technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen“. Käufe von Unternehmen stehen nicht in der Liste.\n- **§ 87 Absatz 2:** „Kommt eine Einigung über eine Angelegenheit nach Absatz 1 nicht zustande, so entscheidet die Einigungsstelle.“\n\n---\n\n### Aufgaben\n\n**A.** Ordne jedem der beiden Unternehmen das Gesetz zu, nach dem sein Aufsichtsrat besetzt wird, und begründe das mit den Unternehmensdaten. Gib für beide Aufsichtsräte an, wie die Sitze verteilt sind. Nimm dann an, dass die beiden Seiten in jedem der Aufsichtsräte über ein Vorhaben streiten. Alle Mitglieder stimmen mit Ja oder Nein, und die Arbeitnehmerseite stimmt geschlossen. Erkläre, wie die Abstimmung bei Datenkai ausgeht, wenn genau eine Person der Anteilseignerseite mit der Arbeitnehmerseite stimmt. Vergleiche, wessen einzelne Stimme der Arbeitnehmerseite in jedem der beiden Aufsichtsräte zur Mehrheit verhelfen kann. Beurteile damit den Schluss der Zeitung.\n\n**B.** Beurteile die Aussage des Vorstands von Datenkai. Begründe für jedes der beiden Vorhaben, ob der Betriebsrat nach § 87 BetrVG mitbestimmen muss. Gehe dabei auf die Stimme von Frau Toprak ein. Gib außerdem an, wer entscheidet, wenn in einer Angelegenheit nach § 87 BetrVG keine Einigung gelingt.\n\n**C.** Frau Kessler hatte mehr Ja-Stimmen als Herr Anand und wurde trotzdem nicht bestellt. Erkläre das mit § 13 Montan-Mitbestimmungsgesetz. Erschließe dazu, wie viele Nein-Stimmen gegen Frau Kessler von den nach § 6 gewählten Mitgliedern kamen und wie viele es bei Herrn Anand höchstens waren. Gib außerdem an, wie viele Mitglieder unter § 4 Buchstabe a mindestens gegen Herrn Anand gestimmt haben.\n\n**D.** Beurteile das Schreiben des Betriebsrats von Flammtal mit § 13 Montan-Mitbestimmungsgesetz. Prüfe zuerst, was es über die Rolle von Herrn Anand sagt, und danach, was es über seine Abberufung sagt. Nimm an, dass ein wichtiger Grund für eine Abberufung vorliegt. Gib außerdem an, wie viele weitere Ja-Stimmen für eine Abberufung mindestens nötig sind, wenn alle nach § 6 gewählten Mitglieder dafür stimmen und alle elf Mitglieder mit Ja oder Nein stimmen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welches Gesetz, welche Sitze?**\n\n- **Flammtal Stahl AG:** Montan-Mitbestimmungsgesetz. Sie zählt zu den erfassten Stahlunternehmen, ist eine AG und hat mit 1.700 Beschäftigten mehr als 1.000. Der Aufsichtsrat hat 11 Sitze: 5 auf der Anteilseignerseite (4 + 1), 5 auf der Arbeitnehmerseite (4 + 1) und 1 weiteres Mitglied.\n- **Datenkai AG:** Mitbestimmungsgesetz. Sie ist eine AG mit mehr als 2.000 Beschäftigten, und als Softwarefirma fällt sie nicht unter die Montanmitbestimmung. Bei 11.900 Beschäftigten (über 10.000, höchstens 20.000) sind es je 8 Sitze, zusammen 16.\n\n**Abstimmung bei Datenkai:** Stimmt eine Person der Anteilseignerseite mit den Arbeitnehmern, steht es 9 zu 7. Die Arbeitnehmerseite gewinnt schon im ersten Durchgang. Die Doppelstimme des Vorsitzenden spielt keine Rolle, weil es keinen Gleichstand gibt.\n\n**Vergleich:**\n- Bei Datenkai kann nur eine Stimme aus der Anteilseignerseite zur Mehrheit verhelfen. Ohne sie steht es 8 zu 8, auch beim zweiten Mal, und dann entscheidet der Vorsitzende mit zwei Stimmen (9 zu 8 für die Anteilseigner).\n- Bei Flammtal reicht eine Stimme der Anteilseignerseite **oder** die des elften Mitglieds (6 zu 5).\n\n**Zeitung:** Der Schluss ist falsch. Die Zahl der Beschäftigten oder der Arbeitnehmervertreter sagt wenig, es kommt auf die Stimmverhältnisse und Regeln an. Bei Datenkai haben die Anteilseigner im Streit durch den Vorsitz das Übergewicht. Bei Flammtal gibt es keine solche Doppelstimme, und die Arbeitnehmer haben zusätzlich die Sperre beim Arbeitsdirektor.\n\n**B. Aussage des Vorstands von Datenkai**\n\nSie ist so falsch. Die Mitbestimmung im Aufsichtsrat (Unternehmensebene) ersetzt nicht die des Betriebsrats (Betriebsebene). Frau Toprak hat als Aufsichtsratsmitglied abgestimmt. Das ist kein Beschluss des Betriebsrats, der gar nicht beraten hat, auch wenn sie ihn leitet.\n\n- **Kauf:** Er steht nicht in der Liste des § 87, also keine Mitbestimmung danach. Die Zustimmung des Aufsichtsrats, die die Satzung verlangt, liegt vor. Von § 87 her kann der Vorstand beginnen.\n- **Messung:** Das Programm ist eine technische Einrichtung, die die Leistung überwacht (Aufträge pro Stunde, Meldung langsamer Personen). Gesetz und Tarifvertrag regeln nichts. Also muss der Betriebsrat mitbestimmen, und der Vorstand darf am Montag ohne Einigung nicht damit beginnen.\n\nGelingt keine Einigung, entscheidet die Einigungsstelle (§ 87 Abs. 2).\n\n**C. Kessler und Anand**\n\nNach § 13 kann der Arbeitsdirektor nicht gegen die Mehrheit der nach § 6 Gewählten bestellt werden. Das sind die 5 Mitglieder unter Buchstabe b.\n\n- **Kessler (8 zu 3):** Sie wurde trotz Gesamtmehrheit nicht bestellt, also waren mindestens 3 von b dagegen. Da es nur 3 Nein gab, waren es **genau 3**.\n- **Anand (7 zu 4):** Er wurde bestellt, also kamen **höchstens 2** Nein von b.\n- **Buchstabe a:** Das elfte Mitglied (c) stimmte mit Ja. Die 4 Nein kommen also aus a und b. Bei höchstens 2 aus b sind es **mindestens 2** aus a (4 − 2).\n\n**D. Schreiben des Betriebsrats**\n\n**Rolle:** Die Aussage ist falsch. Herr Anand ist gleichberechtigtes Mitglied des Vorstands, also Teil der Unternehmensleitung. Er muss seine Aufgaben im engsten Einvernehmen mit dem Gesamtorgan ausüben. Er ist nicht an Weisungen des Betriebsrats oder der Arbeitnehmer gebunden und musste nicht gegen den Abbau stimmen. Die Belegschaft vertritt der Betriebsrat.\n\n**Abberufung:** Richtig ist, dass für Bestellung und Widerruf dieselbe Sperre gilt. Daraus folgt aber nur, dass er nicht **gegen** die Mehrheit der nach § 6 Gewählten abberufen werden kann. Allein abberufen können sie ihn nicht, denn es braucht auch die Mehrheit im Aufsichtsrat. Ihre 5 von 11 Stimmen reichen dafür nicht, trotz wichtigem Grund. Nötig ist **mindestens 1 weitere Ja-Stimme** (6 zu 5), von der Anteilseignerseite oder vom elften Mitglied.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Ich sehe dieses Lernziel als erreicht an, und es ist gespeichert. Sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gesetze, Sitze, Mehrheiten | 3 / 3 | Beide Gesetze sind mit den Unternehmensdaten begründet, die Sitze stimmen (5 : 5 + 1 und 8 : 8). Du gibst dem Vorsitz die zweite Stimme nur nach wiederholtem Gleichstand und vergleichst richtig, wessen Stimme zur Mehrheit verhelfen kann. |\n| **B** Vorstand von Datenkai | 3 / 3 | Du trennst Aufsichtsrat und Betriebsrat, beurteilst Kauf und Messung richtig und nennst die Einigungsstelle. |\n| **C** Kessler und Anand | 3 / 3 | Genau 3, höchstens 2 und mindestens 2 sind alle richtig und sauber hergeleitet. |\n| **D** Schreiben des Betriebsrats | 3 / 3 | Rolle und Abberufung sind klar getrennt, die eine fehlende Ja-Stimme stimmt. |\n\n**Zwei Feinheiten aus der Musterlösung, ohne Abzug:**\n- **Zeitung:** Ihre Zahlen stimmen sogar (11.900 ist das Siebenfache von 1.700, und Datenkai hat mehr Arbeitnehmervertreter). Am genauesten ist deshalb: Aus diesen Zahlen *folgt* der größere Einfluss nicht. Wie die Mitglieder tatsächlich abstimmen, verraten die Sitze nicht.\n- **Herr Anand:** Er *durfte* gegen den Stellenabbau stimmen, er *musste* es nur nicht.\n\nDamit hast du alle 22 Lernziele in deinem aktuellen Lernfokus erreicht. Die Überprüfung der Lernkarten dieser Einheit ist erst morgen möglich, weil du die Karten heute schon gelernt oder geprüft hast.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8704dbc-fc0e-5639-b33e-0caa00b699af",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Zur Prüfung habe ich keine Fragen mehr, die beiden Feinheiten sind mir klar. Ich möchte gern weiterlernen und den nächsten Lernbereich auswählen. Nimm den, den du empfiehlst.",
+   "coach": [
+    "Ich habe **Halbjahr Q1** gewählt. Dort sind noch Ziele offen: 36 von 87 sind geschafft. Weiter geht es direkt mit einer Prüfungsaufgabe.\n\nDein aktives Lernziel: Bahn, Zement und Brücken: Ein Modellland streitet\n\nSie bringt **maximal 12 Punkte**. Bearbeite alle Teile selbstständig und gib sie zusammen ab. Du musst sie nicht sofort lösen und kannst auch jederzeit eine Pause machen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Ein Modellland streitet über drei Themen.\n\n**Bahn.** Ein Gesetz erlaubt nur dem Unternehmen Linara, Züge zu fahren. Linara gehören auch alle Schienen. Eigene Schienen zu bauen wäre für andere viel zu teuer.\n\n**Zement.** Die vier Zementwerke des Landes haben ein Kartell gebildet: Sie haben vertraglich vereinbart, alle denselben hohen Preis zu verlangen.\n\n**Krise.** Die Haushalte rechnen in beiden Jahresplänen mit demselben Einkommen nach Steuern. Haushalte und Unternehmen ändern ihre Pläne:\n\n| | Vorjahr | dieses Jahr |\n|---|---|---|\n| geplantes Sparen der Haushalte | 30 Milliarden Euro | 38 Milliarden Euro |\n| geplante Investitionen der Unternehmen | 30 Milliarden Euro | 26 Milliarden Euro |\n| Zinssatz für Kredite | 4 % | 1 % |\n\nAlle Steuern, Staatsausgaben, Exporte und Importe sind unverändert. Vorgeschlagen ist ein Konjunkturprogramm: Der Staat würde Brücken reparieren lassen.\n\n### Drei Positionen\n\n- **Position 1 zur Bahn:** „Das Gesetz muss weg. Wer Züge fahren will, soll es versuchen dürfen. Gute Angebote setzen sich durch, ohne dass ein Amt sie plant. Mehr muss der Staat hier nicht tun.“\n- **Position 2 zum Zement:** „Verträge sind gut, solange sie anderen die Wahl lassen. Dieser Vertrag nimmt den Kunden die Wahl. Ein unabhängiges Amt soll ihn verbieten. Den Preis soll es nicht festlegen.“\n- **Position 3 zur Krise:** „Jeder zögert, weil auch die anderen zögern. Einer muss jetzt vorangehen, und das kann nur der Staat. Er soll die Brücken reparieren lassen, auch mit geliehenem Geld.“\n\n### Aufgaben\n\n**A.** Ordne jeder Position einen der drei Ansätze zu: klassisch liberal, ordoliberal oder keynesianisch. Begründe jede Zuordnung mit der Gefahr, die diese Position sieht. Belege eine deiner Zuordnungen mit einer Textstelle. Lässt sich aus der Begründung von Position 3 auch ableiten, ob das Zementkartell verboten werden soll? Begründe deine Antwort.\n\n**B.** Eine Beraterin sagt: „Die Produktion schafft nach Say genug Einkommen, um alle Güter zu kaufen. Auch wenn die Haushalte mehr sparen, gleichen zusätzliche Investitionen die fehlenden Käufe aus. Das Programm ist überflüssig.“ Erkläre mit dem klassischen Kreditmarktmodell, wie dieser Ausgleich zustande kommen soll. Zeige anhand der Tabelle, welche erwartete Entwicklung dieses Jahr ausbleibt. Gib eine mögliche keynesianische Erklärung dafür. Berechne außerdem, um wie viele Milliarden Euro die geplanten Ausgaben von Haushalten und Unternehmen zusammen gegenüber dem Vorjahr sinken.\n\n**C.** Angenommen, das Parlament streicht das Bahngesetz. Ein Jahr später fährt trotzdem nur Linara. Für jedes mögliche neue Unternehmen gelten im Modell dieselben Beträge je Kilometer, den ein Zug fährt.\n\n| Angabe | Betrag |\n|---|---|\n| Einnahmen aus Fahrkarten | 80 Euro |\n| Kosten für Zug und Personal | 50 Euro |\n| Preis, den Linara für die Nutzung der Schienen verlangt | 45 Euro |\n| Kosten, die Linara durch diese Nutzung entstehen | 20 Euro |\n\nBerechne den Gewinn oder Verlust eines neuen Unternehmens je Kilometer, einmal mit dem Schienenpreis von 45 Euro und einmal mit einem Schienenpreis von 20 Euro. Erschließe daraus, warum niemand gegen Linara antritt und welchen Vorteil Linara von dem hohen Schienenpreis hat. Formuliere eine Regel, die Ordoliberale in dieser Lage fordern könnten, und begründe sie. Nenne außerdem einen Einwand, den klassisch Liberale gegen diese Regel erheben könnten.\n\n**D.** Ein Kommentar behauptet: „Es geht immer nur um viel oder wenig Staat. Wer ein strenges Amt gegen Kartelle fordert, will viel Staat und muss auch für das Konjunkturprogramm sein. Wer das Konjunkturprogramm ablehnt, will gar keinen Staat.“ Beurteile die beiden Folgerungen im zweiten und im dritten Satz. Prüfe für jede: Gibt es einen Ansatz, auf den die Voraussetzung zutrifft, die behauptete Folge aber nicht? Wenn ja, nenne ihn und begründe mit seinem Grundgedanken. Nenne außerdem eine Grenze, die auch Keynesianer dem Eingreifen des Staates setzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-lk:structure:economics-q1"
+      ],
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "099086bb-5100-5ce0-8334-0aab8850a48e"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 2.1
+   }
+  }
+ ]
+}

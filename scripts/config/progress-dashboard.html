@@ -243,7 +243,7 @@ function overview(data) {
       m9 ? `${m9}${m8 ? '' : m9 === 1 ? ' Punkt' : ' Punkte'} bis M9` : ''}</td>` : '<td class="wide">nichts</td>'
   }
   return `<div class="title"><h1>Stand der Fächer</h1></div>
-    <section class="panel">${summary(data.subjects.flatMap(s => s.blocks))}</section>
+    <section class="panel">${summary([...new Map(data.subjects.flatMap(s => s.blocks).map(b => [b.id, b])).values()])}</section>
     <section class="panel"><table>
       <thead><tr><th>Fach</th><th>Stufe</th><th>Bausteine auf M9</th><th>Fertig bei diesem Tempo</th><th>Für die ganzen Kurse offen</th></tr></thead>
       <tbody>${data.subjects.map(s => `<tr><th scope="row"><a href="${address(s)}">${html(s.name)}</a></th>

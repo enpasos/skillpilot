@@ -53,7 +53,8 @@ export function CourseChoice({ start, language, onOpenHere }: {
           <span className="lum-course-sign"><Sign size={30} strokeWidth={1.8} aria-hidden="true" /></span>
           <span className="lum-course-copy">
             <small>{course.place}</small>
-            <strong>{course.name}</strong>
+            {/* A long compound breaks where its words meet. */}
+            <strong>{course.name.replace(/\Bwissenschaften$/u, '\u00adwissenschaften')}</strong>
             <span className="lum-course-level"><LevelSign size={16} strokeWidth={2} aria-hidden="true" />{start.levels.find(({ id }) => id === course.level)?.title}</span>
           </span>
         </a>

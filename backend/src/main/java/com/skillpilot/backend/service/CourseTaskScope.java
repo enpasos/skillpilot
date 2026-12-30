@@ -165,6 +165,23 @@ public final class CourseTaskScope {
                 && required.stream().anyMatch(block.reviewed()::contains);
     }
 
+    /** The matched course decides the level of imported blocks. Keep its own restrictions on local requirements. */
+    record Course(String profile, List<LearningGoal> kept, Set<String> catalogIds,
+            Map<String, NationalCourseTargets.Block> blocks) {
+        Set<String> excluded(Map<String, LearningGoal> imported, Function<String, LearningGoal> definitions,
+                BiPredicate<LearningGoal, String> inCourse) {
+            if (profile == null) return Set.of();
+            List<LearningGoal> goals = kept;
+            if (!imported.isEmpty()) {
+                goals = new ArrayList<>(kept);
+                goals.addAll(imported.values());
+            }
+            return notOffered(goals, profile, definitions,
+                    required -> catalogIds.contains(required.getId()) || imported.containsKey(required.getId()),
+                    (goal, level) -> imported.containsKey(goal.getId()) || inCourse.test(goal, level), blocks);
+        }
+    }
+
     /** The direct requirements of a goal within its own subject, a required cluster read as its atomic goals (E1). */
     private static List<LearningGoal> directOwnAtoms(LearningGoal goal, Function<String, LearningGoal> definitions,
             Predicate<LearningGoal> ownSubject) {

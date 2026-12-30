@@ -1,0 +1,738 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b156eedc-700c-5ba2-ab88-22e2952158df",
+ "label": "a-shared-currency",
+ "title": "Eine Währung für mehrere Länder",
+ "taskId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+ "contentSha256": "sha256:99e74c59f292483211b790cf572ed7fc279b72fb430548c11be7f4896b5ca082",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "sharing-the-cost-of-risk",
+   "how-the-government-raises-money",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/autopilot/walk-autopilot-transcript-159.json",
+   "finalSha256": "sha256:0fd902afc5d07e29fa0fc12923ad8460f13607b92359a2fb3dcdc236fba9a18f",
+   "sha256": "sha256:27ac18b032b9086569352834d7ff57a7a887c43961b3ec00b30564886fedb0e0",
+   "bytes": 601313,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 92,
+   "firstGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "chosenBy": "backend",
+   "startedInTurn": 91
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+     "completed": true,
+     "turn": 98,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 94,
+   "conversation": 21,
+   "stoppedAtGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 95,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d209b5ae62d2dcf4784e8598b1521ee3838b11a85834aa288d1de81429353825",
+    "rubricRevision": "sha256:edd6b25d54fc2041bd1f6587f07ebe26d0136d00f7494277d7fcff5748f186ee",
+    "fingerprint": "sha256:1a373bed011e3bed45a6bc0a8a541ed56172b1a1efb007d98c3d605e0e9de2cb",
+    "passedAt": "2026-12-28T21:39:45.054580Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 99,
+   "taskCoverage": 1,
+   "handedInTurn": 100,
+   "evaluatedInTurn": 100,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 100,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 100,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d209b5ae62d2dcf4784e8598b1521ee3838b11a85834aa288d1de81429353825",
+    "rubricRevision": "sha256:edd6b25d54fc2041bd1f6587f07ebe26d0136d00f7494277d7fcff5748f186ee",
+    "fingerprint": "sha256:1a373bed011e3bed45a6bc0a8a541ed56172b1a1efb007d98c3d605e0e9de2cb",
+    "passedAt": "2026-12-28T21:39:45.054580Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+   "toTitle": "Wirkungen des fairen Handels beurteilen",
+   "to": {
+    "block": "what-fair-trade-can-achieve",
+    "unitId": "8896d410-cae8-5f78-8653-a56221885ab5"
+   },
+   "turn": 100,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 91,
+   "goalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 98,
+   "goalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 100,
+   "goalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:38:02.813Z",
+   "endedAt": "2026-12-28T21:38:31.609Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:38:32.150Z",
+   "endedAt": "2026-12-28T21:39:50.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c099f0ac-9983-5237-ab73-9d80b2da4aae": "Vorteile und Nachteile des Euro beschreiben",
+  "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba": "Kerzen für Linz und Brünn",
+  "e21158e7-3bc3-51f2-887f-9eb5a8dd6243": "Wirkungen des fairen Handels beurteilen",
+  "af5d398c-97c1-5d0c-bf28-806bf78ead39": "Eine Tischlerei nahe der Grenze"
+ },
+ "cost": {
+  "coachUsd": 0.4426,
+  "learnerUsd": 0.0926,
+  "totalUsd": 0.5352
+ },
+ "startedAt": "2026-12-28T21:38:02.813Z",
+ "finishedAt": "2026-12-28T21:39:50.435Z",
+ "transcript": [
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die vier Fälle**\n\n- **Fall 1: freier Warenverkehr.** Frau Holm kauft Türgriffe, also Sachen, die aus den Niederlanden nach Deutschland kommen. Die Überweisung ist nur die Bezahlung dafür.\n- **Fall 2: freier Personenverkehr (Arbeitnehmer).** Femke wohnt in den Niederlanden und darf in Deutschland fest angestellt arbeiten.\n- **Fall 3: freier Dienstleistungsverkehr.** Die Tischlerei ist selbstständig für 2 Wochen in den Niederlanden, schleift dort Böden und fährt dann zurück.\n- **Fall 4: freier Kapitalverkehr.** Die belgische Firma gibt 30 000 Euro Geld und bekommt dafür einen Teil des Gewinns.\n\nVorteil von Fall 4: Frau Holm kann die neue Säge kaufen, ohne das ganze Geld selbst zu haben.\nNachteil: Sie muss jedes Jahr einen Teil des Gewinns abgeben, ihr bleibt also weniger.\n\n**B. Die zwei Regeln**\n\nDie Behauptung ist so pauschal falsch. „Frei“ heißt nicht, dass es gar keine Regeln geben darf.\n\n- **Regel Staub:** Die darf die Gemeinde einführen, wenn sie für alle Betriebe gleich gilt (deutsche, niederländische und andere), einem wichtigen Zweck wie dem Gesundheitsschutz dient und nicht strenger ist als nötig. Hier gilt sie für alle und schützt davor, Staub einzuatmen.\n- **Regel Gebühr:** Die ist nicht erlaubt. Sie trifft nur Betriebe aus anderen EU-Ländern, die Niederländer zahlen nichts. Holm aus Deutschland müsste 300 Euro je Auftrag zahlen. Das benachteiligt Betriebe wegen ihrer Herkunft und hat keinen erkennbaren Schutzzweck.\n\nVorteil einer gleichen EU-Regel: Holm bräuchte nur eine Absaugausrüstung und müsste nur eine Vorschrift kennen, egal ob sie in Deutschland oder den Niederlanden arbeitet.\n\n**C. Türen**\n\nNaheliegende Ursache: mehr Konkurrenz durch Türen aus Dänemark und Tschechien im Baumarkt. Dahinter steckt der freie Warenverkehr.\n\n1. Hersteller aus anderen EU-Ländern können ihre Türen ohne Zölle nach Deutschland verkaufen.\n2. Der Baumarkt hat dadurch viel mehr Modelle, vermutlich auch günstigere (die Preise dort stehen nicht im Material).\n3. Kunden wechseln zum Baumarkt, und Holm muss billiger werden, um nicht noch mehr Kunden zu verlieren.\n\nEigene Kosten und ausländische Betriebe im Ort scheiden als Erklärung aus, weil Holz und Löhne gleich viel kosten und kein solcher Betrieb dort gearbeitet hat.\n\nVorteil haben die Türkäufer in Grenzau: Bei Holm zahlen sie 340 statt 400 Euro, also 60 Euro weniger, und es werden insgesamt 260 statt 200 Türen gekauft.\n\nEinnahmen von Holm mit Türen:\n- vor 2 Jahren: 120 · 400 = 48 000 Euro\n- heute: 90 · 340 = 30 600 Euro\n- Unterschied: 17 400 Euro weniger\n\n**D. Abwägung**\n\n**Vorteil:** Holm kann in den Niederlanden arbeiten (Dienstleistungsfreiheit). Die Einnahmen dort sind von 20 000 auf 60 000 Euro gestiegen, also um 40 000 Euro.\n\n**Problem:** Durch die Waren aus anderen EU-Ländern (Warenverkehr) gibt es mehr Konkurrenz. Die Türeinnahmen sind um 17 400 Euro gesunken, und die 2 Beschäftigten, die nur Türen bauen, haben weniger Arbeit.\n\n**Urteil:** Bei den Einnahmen wiegt der Vorteil schwerer, denn 40 000 − 17 400 = 22 600 Euro mehr. Ob es sich für die Tischlerei wirklich lohnt, kann man damit aber nicht entscheiden. Einnahmen sind kein Gewinn, und bei 14 Wochen unterwegs entstehen wahrscheinlich Kosten für Fahrt und Unterkunft. Außerdem kommen fast alle Aufträge von einem Kunden. Springt er ab, fällt der Vorteil fast ganz weg.\n\n**Fehlende Angabe:** Wie viel Gewinn bleibt von den 60 000 Euro nach allen Kosten, verglichen mit dem verlorenen Gewinn bei den Türen? Wichtig wäre auch, ob der Kunde nächstes Jahr wieder bestellt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Damit ist „Eine Tischlerei nahe der Grenze“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vier Fälle | 3/3 | Alle vier Freiheiten stimmen und sind aus dem Fall begründet, mit Vor- und Nachteil zu Fall 4. Dass die Überweisung in Fall 1 nur die Bezahlung ist, hast du richtig erkannt. |\n| **B** Zwei Regeln | 3/3 | Du hast beide Regeln getrennt geprüft. Bei der Staubregel hast du nicht nur „gilt für alle“ angeführt, sondern auch den Gesundheitsschutz und dass sie nicht strenger als nötig sein darf. |\n| **C** Türen | 3/3 | Ursache, Freiheit, Wirkungskette, Vorteil für die Käufer und beide Rechnungen (48 000 und 30 600 Euro) stimmen. Andere Erklärungen hast du begründet ausgeschlossen. |\n| **D** Abwägung | 3/3 | Du hast beide Seiten belegt und gewichtet. Stark ist die Trennung von Einnahmen und Gewinn und der Hinweis auf die Abhängigkeit von einem Kunden. |\n\n**Zum Vergleich mit der Musterlösung** (Feinheiten ohne Punktabzug):\n\n- **C:** Die Zahlen passen zur Erklärung „Konkurrenz“, beweisen sie aber nicht. Dein dritter Schritt („Holm muss billiger werden“) klingt etwas sicherer, als das Material erlaubt. Besser wäre: „Holm könnte den Preis gesenkt haben, um Kunden zu halten.“\n- **C:** Auch der Baumarkt wäre als Gewinner der Entwicklung richtig gewesen: Er verkaufte erst 200 − 120 = 80 Türen und jetzt 260 − 90 = 170.\n- **D:** Die Musterlösung lässt drei Urteile gelten: Der Vorteil überwiegt, die Abhängigkeit überwiegt oder die Frage bleibt offen. Entscheidend ist die Begründung.\n\nAls Nächstes käme **„Vorteile und Nachteile des Euro beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 14
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorteile und Nachteile des Euro beschreiben\n\nEs geht darum, was sich ändert, wenn mehrere Länder dasselbe Geld benutzen: auf Reisen, im Handel und im Alltag. Dazu ein Fall zum Einstieg (die Kurse sind erfunden):\n\n**Merve baut in Köln Skateboards.** Im März bestellen zwei Läden, beide zahlen erst im Mai:\n\n- Der Laden in **Lyon** soll 1 000 Euro zahlen.\n- Der Laden in **Krakau** soll 4 000 Złoty zahlen, das ist die polnische Währung.\n\nIm März kostet 1 Euro 4 Złoty, im Mai 5 Złoty.\n\n**Was meinst du: Bekommt Merve am Ende von beiden Läden gleich viel? Und warum oder warum nicht?**\n\nSchreib einfach deine erste Idee auf, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du zu diesem Ziel schon etwas bearbeitet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e21158e7-3bc3-51f2-887f-9eb5a8dd6243"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e21158e7-3bc3-51f2-887f-9eb5a8dd6243"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht: Aus Lyon bekommt Merve sicher 1 000 Euro, aber die 4 000 Złoty sind im Mai nur noch 4 000 : 5 = 800 Euro wert statt 1 000 Euro wie im März. Weil Polen eine andere Währung hat, kann sich der Kurs bis zur Zahlung ändern, und hier verliert sie dadurch 200 Euro.",
+   "coach": [
+    "**Richtig, und gut begründet.** Aus 4 000 Złoty werden nur noch 800 Euro, also 200 Euro weniger als im März erwartet. Diese Unsicherheit heißt **Kursrisiko**. Der Kurs hätte sich auch zu Merves Gunsten ändern können, nur weiß das im März niemand.\n\nJetzt geht es um Reisen, Einkaufen und darum, was eine gemeinsame Währung für ein ganzes Land bedeutet.\n\n**Mit der Theatergruppe nach Riga und Stockholm**\n\nEmil wohnt in Dresden und reist mit seiner Theatergruppe erst nach Riga in Lettland und dann nach Stockholm in Schweden. Lettland gehört zum Euroraum. Schweden hat eine eigene Währung, die Schwedische Krone (Stand Ende 2026). Alle Kurse und Preise sind erfunden.\n\n- Vor der Reise kostet 1 Euro 10 Kronen. Emil gibt der Bank 205 Euro. Davon behält sie 5 Euro Wechselkosten. Den Rest tauscht sie in Kronen.\n- Nach der Reise hat Emil noch 440 Kronen. Jetzt kostet 1 Euro 11 Kronen. Er tauscht alles zurück. Vom Betrag in Euro zieht die Bank wieder 5 Euro ab.\n- Der gleiche Rucksack kostet in Dresden 50 Euro, in Riga 48 Euro und in Stockholm 520 Kronen.\n\n**a)** Berechne, wie viele Kronen Emil vor der Reise bekommt und wie viele Euro er nach der Reise zurückbekommt. Erkläre, warum er für Riga keine solche Rechnung braucht.\n\n**b)** Vergleiche die drei Preise für den Rucksack mit dem Kurs vor der Reise. Erkläre, warum der Vergleich zwischen Dresden und Riga leichter ist. Nenne einen Nachteil, den der Laden in Dresden dadurch haben kann.\n\n**c)** Emils Freundin Leonie sagt: „Eine gemeinsame Währung hat für ein Land nur Vorteile.“ Prüfe das an einem Modellland, das den Euro hat. Dort steigen die Preise schnell. In den anderen Euroländern fehlen den Betrieben Aufträge, und viele Menschen suchen Arbeit. Die EZB (Europäische Zentralbank) hält den Leitzins im Modell deshalb niedrig. Erkläre Leonies Denkfehler mit einer Wirkungskette, also Schritt für Schritt: Was führt wozu?\n\nDu kannst alles auf einmal oder nacheinander beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorteile und Nachteile des Euro beschreiben\n\nDabei geht es darum, was eine gemeinsame Währung für Menschen, Unternehmen und Länder leichter macht und was ein Land dafür aufgibt. Steigen wir mit einem Fall ein (die Kurse sind erfunden):\n\nMerve baut in Köln Skateboards. Im März bestellen zwei Läden bei ihr, und beide zahlen erst im Mai:\n\n- Der Laden in **Lyon** zahlt **1.000 Euro**.\n- Der Laden in **Krakau** zahlt **4.000 Złoty**, das ist die polnische Währung.\n\nIm März bekommt man für 1 Euro 4 Złoty.\n\n**Was meinst du: Kann Merve im März sicher sein, dass ihr beide Bestellungen gleich viel einbringen? Warum oder warum nicht?**\n\nEine erste Vermutung reicht. Wenn dir Wechselkurse noch neu sind, sag es, dann erkläre ich sie dir zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e21158e7-3bc3-51f2-887f-9eb5a8dd6243"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, sicher kann sie nicht sein. Die 1.000 Euro aus Lyon sind im Mai genau 1.000 Euro, aber die 4.000 Złoty sind nur beim März-Kurs auch 1.000 Euro wert (4.000 : 4 = 1.000), und der Kurs kann sich bis Mai ändern. Müsste man dann z. B. 5 Złoty für 1 Euro geben, bekäme sie nur 800 Euro.",
+   "coach": [
+    "Genau, und deine Rechnung stimmt: Bei 5 Złoty je Euro wären es nur 800 Euro. Diese Unsicherheit heißt **Kursrisiko**. Der Kurs könnte sich auch zu Merves Gunsten ändern, nur weiß sie das im März nicht. Außerdem verlangt die Bank für den Umtausch meist noch **Wechselkosten**.\n\nJetzt drehen wir den Fall um: **Angenommen, Polen hätte auch den Euro.** (Tatsächlich hat es ihn Stand Ende 2026 nicht.)\n\n1. Was würde dadurch für Merve einfacher, und was für jemanden, der aus Köln nach Krakau in den Urlaub fährt?\n2. Die Läden in Krakau könnten Merves Preise dann direkt mit denen anderer Hersteller im Euroraum vergleichen. Ist das für Merve nur gut? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für Merve gäbe es kein Kursrisiko mehr: Sie wüsste schon im März, wie viele Euro sie im Mai aus Krakau bekommt. Wenn beide Läden je 1.000 Euro zahlen, bringen beide Bestellungen auch gleich viel ein. Außerdem spart sie die Wechselkosten. Wer aus Köln nach Krakau in den Urlaub fährt, müsste kein Geld umtauschen und könnte die Preise direkt mit denen zu Hause vergleichen, ohne umzurechnen.\n\n2. Nein, nicht nur gut. Die Läden sehen dann sofort, wenn ein anderer Hersteller, zum Beispiel aus Frankreich oder Italien, ähnliche Skateboards billiger anbietet. Dann hat Merve mehr Konkurrenz und muss vielleicht ihre Preise senken. Es kann ihr aber auch helfen, wenn sie günstig oder besonders gut ist, weil man das dann leichter merkt. Für die Läden ist der Vergleich auf jeden Fall ein Vorteil.",
+   "coach": [
+    "Sehr gut begründet. Du hast beide Seiten gesehen: Kursrisiko, Wechselkosten und Umrechnen fallen weg, der leichtere Preisvergleich bringt Merve aber auch mehr Konkurrenz.\n\nJetzt fehlt noch die Ebene der **Länder**. Dafür brauchst du einen Begriff: Die Zentralbank, die für eine Währung zuständig ist, legt den **Leitzins** fest. Nach ihm richten sich meist die Zinsen für Kredite. Für alle Euroländer macht das gemeinsam die Europäische Zentralbank (EZB).\n\n**Ein erfundener Fall:** Das Land Nordland hat den Euro. Dort fehlen den Betrieben Aufträge, und viele Menschen suchen Arbeit. In den meisten anderen Euroländern läuft die Wirtschaft dagegen sehr gut, und die Preise steigen schnell. Die EZB erhöht deshalb den Leitzins.\n\n1. Was bewirkt das in Nordland? Beschreib die Schritte vom höheren Leitzins bis zu den Arbeitsplätzen.\n2. Was könnte Nordland mit einer eigenen Währung anders machen, und welchen Nachteil des Euro zeigt das?\n3. Welchen Vorteil hat Nordland als Land trotzdem davon, dass es den Euro hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1. Der höhere Leitzins macht in Nordland Kredite teurer. Dadurch leihen sich Betriebe weniger Geld für Investitionen, etwa neue Maschinen, und auch Haushalte kaufen weniger auf Kredit. Die Nachfrage sinkt, die Betriebe bekommen noch weniger Aufträge und stellen weniger Leute ein oder entlassen welche. Die Arbeitslosigkeit steigt also eher, obwohl Nordland schon ein Problem damit hat.\n\n2. Mit eigener Währung hätte Nordland eine eigene Zentralbank. Die könnte den Leitzins senken, damit Kredite billiger werden, mehr investiert und gekauft wird und Arbeitsplätze entstehen. Der Nachteil des Euro ist, dass ein Land seine eigene Zinspolitik aufgibt. Die EZB entscheidet für alle gemeinsam, und dieser eine Zins passt nicht unbedingt zu jedem Land.\n\n3. Nordlands Betriebe können ohne Kursrisiko und Wechselkosten in die anderen Euroländer verkaufen und dort einkaufen. Weil es den anderen gerade gut geht, können Nordlands Firmen dort vielleicht leichter Aufträge bekommen, was auch Arbeitsplätze sichern kann. Außerdem investieren ausländische Firmen vielleicht eher in Nordland, weil sie kein Kursrisiko haben.\n\nEine Frage hätte ich noch: Könnte Nordland mit eigener Währung den Zins einfach so weit senken, wie es will, oder hätte das auch Nachteile?",
+   "coach": [
+    "Das hast du sicher gezeigt: **Das Lernziel ist erreicht und gespeichert.** Du hast die Vor- und Nachteile für Menschen und Betriebe erklärt, die Wirkungskette vom Leitzins zu den Arbeitsplätzen richtig aufgebaut und daraus den Nachteil für ein Land abgeleitet. Bei den Vorteilen für Nordland ist „vielleicht“ passend, denn mehr Aufträge oder Investitionen sind möglich, aber nicht sicher.\n\n**Zu deiner Frage:** Nein, beliebig senken sollte Nordland den Zins nicht. Das hätte Nachteile:\n\n- **Preise:** Sehr billige Kredite können die Nachfrage stark erhöhen. Kommen die Betriebe mit dem Angebot nicht nach, steigen die Preise schneller.\n- **Wechselkurs:** Bei niedrigeren Zinsen legen Anleger ihr Geld eher anderswo an. Dann kann Nordlands Währung an Wert verlieren, und Importe wie Öl oder Maschinen werden teurer. Andererseits werden Nordlands Waren im Ausland günstiger.\n- **Grenzen der Wirkung:** Ein niedriger Zins garantiert keine Jobs. Wenn Betriebe wenig Hoffnung auf Aufträge haben, investieren sie vielleicht trotz billiger Kredite nicht.\n\nEine eigene Währung gibt Nordland also mehr Spielraum, aber keine freie Hand.\n\nAls Nächstes käme die Prüfungsaufgabe **„Kerzen für Linz und Brünn“** (12 Punkte), die du allein bearbeitest und am Stück abgibst. **Wollen wir damit weitermachen, oder hast du erst noch Fragen zum Euro?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kerzen für Linz und Brünn\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Aufgaben allein und gib sie **vollständig in einem Mal** ab.\n\n---\n\nDie Kerzenwerkstatt Dochtwerk in Passau ist erfunden. Auch alle Kurse, Beträge und Zinssätze sind erfunden.\n\n### Material: Drei Aufträge\n\nDochtwerk verkauft Kerzen an einen Laden in Linz in Österreich und an einen Laden in Brünn in der Tschechischen Republik. Österreich gehört wie Deutschland zum Euroraum. Die Tschechische Republik hat eine eigene Währung, die Tschechische Krone (Stand Ende 2026). Alle drei Aufträge werden am selben Tag im März bestellt. An diesem Tag kostet 1 Euro 25 Kronen.\n\n- **Auftrag 1, Linz:** Die Rechnung lautet auf 2.400 Euro. Der Laden zahlt im Mai. Auf dem Konto von Dochtwerk kommen 2.400 Euro an.\n- **Auftrag 2, Brünn:** Die Rechnung lautet auf 60.000 Kronen. Der Laden zahlt im Mai. Am Tag der Zahlung kostet 1 Euro 24 Kronen.\n- **Auftrag 3, Brünn:** Die Rechnung lautet auf 60.000 Kronen. Der Laden zahlt im September. Auf dem Konto von Dochtwerk kommen 1.970 Euro an.\n\nDer Laden in Brünn zahlt immer den vollen Rechnungsbetrag. Die Bank von Dochtwerk tauscht die Kronen am Tag der Zahlung in Euro. Von diesem Betrag in Euro zieht sie jedes Mal 30 Euro Wechselkosten ab. Der Rest kommt auf das Konto. Der Laden in Brünn nimmt von seinen eigenen Kunden nur Kronen ein.\n\n### Material: Ein Modellland überlegt\n\nEin Modellland hat eine eigene Währung und eine eigene Zentralbank. Es überlegt, den Euro einzuführen. Dazu gibt es diese Modelldaten:\n\n- Von je 100 Betrieben, die ins Ausland verkaufen, verkaufen 80 in den Euroraum.\n- Im Modellland suchen viele Menschen Arbeit. Viele Betriebe haben zu wenige Aufträge.\n- Die Zentralbank des Modelllands hat den Leitzins auf 1 % festgelegt.\n- Im Euroraum steigen die Preise schnell. Die EZB hat den Leitzins im Modell auf 4 % festgelegt.\n\n### Aufgaben\n\n**A.** Berechne für Auftrag 2 zwei Beträge, jeweils nach Abzug der Wechselkosten: Wie viel Euro wären auf dem Konto angekommen, wenn der Kurs seit der Bestellung gleich geblieben wäre? Wie viel Euro kamen im Mai wirklich an? Nimm nun an, Dochtwerk hätte im März für Auftrag 2 statt der Rechnung in Kronen auch eine Rechnung über 2.420 Euro vereinbaren können. Dann wären genau 2.420 Euro auf dem Konto angekommen. Erkläre mit deinen beiden Ergebnissen, ob Dochtwerk schon im März wissen konnte, welche der beiden Rechnungen mehr Geld bringt.\n\n**B.** Erschließe aus dem Betrag auf dem Konto, wie viele Kronen 1 Euro am Tag der Zahlung von Auftrag 3 kostete. Erkläre, ob die Krone seit der Bestellung gegenüber dem Euro an Wert gewonnen oder verloren hat. Bei Auftrag 3 kam weniger Geld an als bei Auftrag 1. Gib an, wie viel Euro dieses Unterschieds von den Wechselkosten kommen und wie viel Euro von der Änderung des Kurses.\n\n**C.** Ein Mitarbeiter schlägt vor: „Wir schreiben die Rechnungen nach Brünn künftig in Euro. Dann gibt es bei diesen Geschäften kein Kursrisiko und keine Wechselkosten mehr.“ Nimm an, der Laden kauft die Euro erst am Tag der Zahlung. Beurteile unter dieser Annahme die Begründung des Mitarbeiters. Erkläre dazu, was sich für Dochtwerk und was sich für den Laden in Brünn ändern würde. Berechne außerdem, wie viele Kronen der Laden für eine Rechnung über 2.400 Euro mehr braucht, wenn der Preis für 1 Euro seit der Bestellung von 25 auf 26 Kronen gestiegen ist. Lass die Wechselkosten bei dieser Rechnung weg.\n\n**D.** Soll das Modellland den Euro einführen? Entscheide selbst. Beschreibe dazu einen Vorteil für Betriebe des Modelllands. Erkläre dann in einer Wirkungskette einen Nachteil für das Modellland, der mit dem Leitzins zusammenhängt. Stütze beides auf Angaben aus dem Material und begründe, was für dich schwerer wiegt. Nenne außerdem einen Vorteil, den Menschen aus dem Modellland auf Reisen oder im Alltag hätten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Auftrag 2**\n\n- Bei gleichem Kurs (25 Kronen je Euro): 60.000 : 25 = 2.400 Euro, minus 30 Euro = **2.370 Euro**\n- Wirklich im Mai (24 Kronen je Euro): 60.000 : 24 = 2.500 Euro, minus 30 Euro = **2.470 Euro**\n\nDie Euro-Rechnung hätte sicher 2.420 Euro gebracht. Das ist 50 Euro mehr als die Kronen-Rechnung bei gleichem Kurs, aber 50 Euro weniger als das, was wirklich ankam. Welche Rechnung mehr bringt, hängt also vom Kurs im Mai ab, und den kannte Dochtwerk im März nicht. Es konnte das deshalb nicht wissen.\n\n**B. Auftrag 3**\n\n- Vor Abzug der Wechselkosten: 1.970 + 30 = 2.000 Euro\n- Kurs: 60.000 : 2.000 = **30 Kronen je Euro** (Probe: 60.000 : 30 − 30 = 1.970)\n\nDie Krone hat **an Wert verloren**: Für 1 Euro muss man jetzt 30 statt 25 Kronen geben, eine Krone ist also weniger Euro wert.\n\nUnterschied zu Auftrag 1: 2.400 − 1.970 = 430 Euro. Davon sind **30 Euro Wechselkosten** (bei Auftrag 1 gab es keine) und **400 Euro durch den Kurs** (2.400 − 2.000).\n\n**C. Rechnung in Euro**\n\nDie Begründung stimmt nur für Dochtwerk, nicht für das Geschäft insgesamt. Dochtwerk wüsste schon im März, wie viel Euro ankommen, und müsste nichts umtauschen. Der Laden in Brünn nimmt aber nur Kronen ein und muss die Euro kaufen. Jetzt trägt er das Kursrisiko und die Wechselkosten seiner Bank. Beides ist also nicht weg, sondern nur verschoben.\n\n- Bei 25 Kronen: 2.400 · 25 = 60.000 Kronen\n- Bei 26 Kronen: 2.400 · 26 = 62.400 Kronen\n- Der Laden braucht **2.400 Kronen mehr**.\n\nDeshalb könnte er auch einen niedrigeren Preis verlangen oder woanders bestellen.\n\n**D. Soll das Modellland den Euro einführen?**\n\n*Vorteil für Betriebe:* Von je 100 Betrieben, die ins Ausland verkaufen, verkaufen 80 in den Euroraum. Bei diesen Verkäufen fielen mit dem Euro das Kursrisiko und die Wechselkosten weg, und die Betriebe könnten sicherer planen.\n\n*Nachteil:* Das Land gibt seinen eigenen Leitzins auf. Statt 1 % würden dann die 4 % der EZB gelten → Kredite werden teurer → Betriebe investieren weniger und Haushalte kaufen weniger auf Kredit → die Nachfrage sinkt → die Betriebe, die ohnehin zu wenige Aufträge haben, bekommen noch weniger → sie stellen weniger ein oder entlassen Leute → die Arbeitslosigkeit steigt eher, obwohl schon viele Arbeit suchen.\n\n*Meine Entscheidung:* **Nein, jedenfalls jetzt noch nicht.** Der Nachteil wiegt für mich schwerer, weil er auch Menschen und Betriebe trifft, die gar nichts ins Ausland verkaufen, und das Problem mit der Arbeitslosigkeit verschärfen kann. Der Vorteil ist zwar groß für die Exportbetriebe, aber die 80 von 100 beziehen sich nur auf diese und nicht auf alle Betriebe. Wenn die Wirtschaft im Modellland und im Euroraum ähnlicher läuft, würde ich neu entscheiden.\n\n*Vorteil im Alltag:* Wer aus dem Modellland in den Euroraum reist, muss kein Geld umtauschen und kann Preise direkt vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Bewertung damit geschafft und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 2.370 und 2.470 Euro stimmen. Du hast klar begründet, dass Dochtwerk im März nicht wissen konnte, welche Rechnung besser ist. |\n| **B** | 3 / 3 | Du hast die Wechselkosten wieder dazugezählt, auf 30 Kronen je Euro zurückgerechnet, den Wertverlust der Krone richtig gedeutet und den Unterschied in 30 und 400 Euro zerlegt. |\n| **C** | 3 / 3 | Beide Seiten geprüft: Risiko und Kosten verschwinden nicht, sie wandern zum Laden. Auch die 2.400 Kronen stimmen. |\n| **D** | 3 / 3 | Vorteil mit Materialangabe, vollständige Wirkungskette vom Leitzins zur Arbeitslosigkeit, begründete Abwägung und ein Vorteil im Alltag. |\n\n**Zum Vergleich mit der Musterlösung:** Sie lässt in D beide Urteile gelten. Man kann sich auch *für* den Euro entscheiden, wenn man die regelmäßig gesparten Wechselkosten höher gewichtet als das Zinsrisiko. Besonders gut war dein Hinweis, dass sich die „80 von 100“ nur auf die Betriebe beziehen, die ins Ausland verkaufen, und nicht auf alle.\n\nAls Nächstes käme **„Wirkungen des fairen Handels beurteilen“**. **Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "409dccde-a2ab-522d-89a4-3fc2fa0bf0ba",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 12.9
+   }
+  }
+ ]
+}

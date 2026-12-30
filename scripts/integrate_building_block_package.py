@@ -34,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from canonical_school_course import course_file, with_shared_blocks  # noqa: E402
 from curriculum_learning_units import project_out_learning_units  # noqa: E402
 from goals_before_english_images import goals_before_english_images  # noqa: E402
 
@@ -43,6 +44,9 @@ SUBJECTS = {
     "physik": ("physics", "DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json", "bf980fff-b62b-4ea4-a20d-31681a7ad785"),
     "chemie": ("chemie", "DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", "442c31c5-c561-5c7a-90bb-2335d779175c"),
     "biologie": ("biologie", "DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json", "e8d54127-d42e-51f5-bfa5-51d826069f95"),
+    "wirtschaft": ("wirtschaft", "DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json", "96183c48-b499-54d7-8530-578f6ff40207"),
+    "politik-und-wirtschaft": (
+        "politik-und-wirtschaft", "DE_DEU_S_GYM_CANONICAL_POLITIKWIRTSCHAFT.de.json", "94b281ca-2317-5d73-9a4a-0ae2d5896c1e"),
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
@@ -103,8 +107,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--subject", choices=SUBJECTS, required=True)
     parser.add_argument("--package", type=Path, required=True, help="folder with the authored files")
-    parser.add_argument("--date", type=date.fromisoformat, required=True, help="day of the independent readings")
+    parser.add_argument("--date", type=date.fromisoformat, help="day of the independent readings")
+    parser.add_argument("--note", help="what has really been read so far, when the readings of --date are still to come")
     args = parser.parse_args()
+    if bool(args.date) == bool(args.note):
+        raise SystemExit("Give either the day of the independent readings or a note on what has been read")
     folder, catalog_name, parent_id = SUBJECTS[args.subject]
     source = args.package.resolve()
 
@@ -114,12 +121,18 @@ def main():
     if encode(catalog) != catalog_path.read_text(encoding="utf8"):
         raise SystemExit("The catalog is not in the layout this script writes")
     goals = {goal["id"]: goal for goal in catalog["goals"]}
-    blocks = {frozenset(block["goalIds"]): block for block in course["blocks"]}
+    # A shared block keeps the closing task of the subject that built it, so a package brings tasks for the own blocks only.
+    blocks = {frozenset(block["goalIds"]): block for block in course["blocks"] if "from" not in block}
+    course_goals = {goal for block in with_shared_blocks(course, course_file)["blocks"] for goal in block["goalIds"]}
 
     # What the goals of the course compile to, which can be more than their own field says.
     reports = [read(path) for path in (ROOT / "tmp/applicability").glob("*-*.json")]
     applies = {row["goalId"]: set(row["compiledApplicability"].get("jurisdiction", []))
                for report in reports for row in report["goals"]}
+    # A goal of a shared block applies here where this course teaches it, which can be other Länder than in its own subject.
+    applies.update({row["goalId"]: set(row["compiledApplicability"].get("jurisdiction", []))
+                    for report in reports if report["landscapeId"] == catalog["landscapeId"]
+                    for row in report.get("sharedGoals", [])})
     if not applies:
         raise SystemExit("Run npm --prefix app run report:applicability first")
 
@@ -144,9 +157,9 @@ def main():
             register(field, str(target.relative_to("curricula")))
             print(f"{len(data[kind])} {kind} · {target.name}")
 
-    note = (f"Independent reading in German and English, omission scripts and comparison with real basic-level Abitur "
-            f"tasks checked on {args.date.day} {args.date:%B %Y}. See "
-            f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json.")
+    review = f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json"
+    note = args.note or (f"Independent reading in German and English, omission scripts and comparison with real "
+                         f"basic-level Abitur tasks checked on {args.date.day} {args.date:%B %Y}. See {review}.")
     order = {id(block): index for index, block in enumerate(course["blocks"])}
     tasks = []
     for path in (source / GYM / "assessments" / args.subject).glob("*/author-assessment.json"):
@@ -154,7 +167,7 @@ def main():
         block = blocks.get(frozenset(task["examData"]["coveredGoalIds"]))
         # A task that closes a folder may also need goals of the other building blocks whose answers it brings together.
         # canonical_school_course.py refuses a course in which such a need runs in a circle.
-        if block is None or not set(task["requires"]) <= {goal for other in blocks for goal in other} | {ARROWS}:
+        if block is None or not set(task["requires"]) <= course_goals | {ARROWS}:
             raise SystemExit(f"{path.parent.name} covers no building block of the course exactly")
         task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
         # GVR-002 compares the period badges. Where a goal still carries the badge of an earlier course order, the task

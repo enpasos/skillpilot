@@ -9,13 +9,36 @@ from generate_physics_partial_orders import partial_order
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/config'
 CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
-SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology', 'wirtschaft': 'economics'}
+SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology', 'wirtschaft': 'economics',
+            'politik-und-wirtschaft': 'politics-economics'}
 LOWER = ('5', '6', '7', '8', '9', '10')
 UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def catalog_path(subject):
+    name = {'politik-und-wirtschaft': 'POLITIKWIRTSCHAFT'}.get(subject, subject.upper())
+    return CATALOG / f'DE_DEU_S_GYM_CANONICAL_{name}.de.json'
+
+
+def with_shared_blocks(source, other):
+    """A course can take whole blocks of another subject. Its file gives such a block a place and names the course that
+    owns it; everything else stays there. `other(subject)` returns the file of that course."""
+    def resolved(block):
+        if 'from' not in block:
+            return block
+        if set(block) != {'id', 'from', 'term', 'level'}:
+            raise ValueError(f"{block['id']}: a shared block has only a place of its own")
+        owned, = [b for b in other(block['from'])['blocks'] if b['id'] == block['id'] and 'from' not in b]
+        return {**owned, **block}
+    return {**source, 'blocks': [resolved(block) for block in source['blocks']]}
+
+
+def course_file(subject):
+    return read(CONFIG / f'canonical-course-{subject}.json')
 
 
 def section(key, label, english, children, after=()):
@@ -26,6 +49,16 @@ def section(key, label, english, children, after=()):
 
 def target(key):
     return {'kind': 'goalEntry', 'goalId': key}
+
+
+def term_names(term):
+    if term in LOWER:
+        return 'Klasse ' + term, 'Year ' + term
+    if term == 'Q4':
+        return 'Q4 · Wiederholung und Abitur', 'Q4 · Revision and Abitur'
+    if term.startswith('E'):
+        return term + ' · Einführungsphase', term + ' · Introductory phase'
+    return 'Halbjahr ' + term, 'Semester ' + term
 
 
 def members(node):
@@ -48,6 +81,11 @@ def deck_container(sections, origins):
         if node['kind'] == 'structure' and origins <= set(members(node)):
             return deck_container(node['children'], origins) or node
     return None
+
+
+def decks_together(stage, entries):
+    """More than three decks at the end of a stage share a section. Side by side they would shrink its first level on the map."""
+    return [section(stage + '-decks', 'Lernkarten', 'Flashcards', entries)] if len(entries) > 3 else entries
 
 
 DECK_TAGS_WITHOUT_SELECTION = {'structure', 'root', 'module', 'lesson', 'vocabulary', 'grammar', 'practice',
@@ -149,6 +187,32 @@ class Course:
                     todo.append(g)
         return needed
 
+    def block_section(self, bid):
+        """The goals of a block in learning order with its closing task, or None before its first goal is authored."""
+        block = self.blocks[bid]
+        goals = [g for g in block['goalIds'] if g in self.goals]
+        if not goals:
+            return None
+        keys, _ = ordered(goals, self.requires, bid)
+        for task in block.get('practiceIds', ()):
+            # Insert each single-goal check after the last skill it uses.
+            demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
+            positions = [i for i, g in enumerate(keys) if g in demand]
+            if not positions:
+                raise ValueError(f'{bid}: unrelated practice {task}')
+            keys.insert(max(positions) + 1, task)
+        if 'taskId' in block:
+            keys.append(block['taskId'])
+        children = list(map(target, keys))
+        # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
+        # so the parent and the closing entry are distinguishable (CPV-203).
+        for key, child in zip(keys, children):
+            if key in block.get('practiceIds', ()) and self.goals[key]['title'] == block['title']:
+                child['displayLabel'] = 'Übungsaufgabe · ' + block['title']
+        if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
+            children[keys.index(block['taskId'])]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
+        return section(bid, block['title'], block['titleEn'], children)
+
     def project(self, view):
         scope = view['scope']
         stage = scope['stage']
@@ -181,30 +245,7 @@ class Course:
                 if row.get('closesTerm'):
                     closing.add((row['term'], row['kind']))
 
-        entries = {}
-        for bid, block in blocks.items():
-            goals = [g for g in block['goalIds'] if g in self.goals]
-            if not goals:
-                continue  # The first goal of this block has not been authored yet.
-            keys, _ = ordered(goals, self.requires, bid)
-            for task in block.get('practiceIds', ()):
-                # Insert each single-goal check after the last skill it uses.
-                demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
-                positions = [i for i, g in enumerate(keys) if g in demand]
-                if not positions:
-                    raise ValueError(f'{bid}: unrelated practice {task}')
-                keys.insert(max(positions) + 1, task)
-            if 'taskId' in block:
-                keys.append(block['taskId'])
-            children = list(map(target, keys))
-            # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
-            # so the parent and the closing entry are distinguishable (CPV-203).
-            for key, child in zip(keys, children):
-                if key in block.get('practiceIds', ()) and self.goals[key]['title'] == block['title']:
-                    child['displayLabel'] = 'Übungsaufgabe · ' + block['title']
-            if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
-                children[keys.index(block['taskId'])]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
-            entries[bid] = section(bid, block['title'], block['titleEn'], children)
+        entries = {bid: node for bid in blocks if (node := self.block_section(bid))}
         subtrees = {k: [k] for k in entries}
         needs = {k: set(b.get('after', ())) for k, b in blocks.items()}
         for g in present:
@@ -288,14 +329,8 @@ class Course:
             if term == 'frei':
                 key = self.subject + '-extensions'
                 label, english = 'Erweiterungen ohne festes Halbjahr', 'Extensions with flexible timing'
-            elif lower:
-                label, english = 'Klasse ' + term, 'Year ' + term
-            elif term == 'Q4':
-                label, english = 'Q4 · Wiederholung und Abitur', 'Q4 · Revision and Abitur'
-            elif term.startswith('E'):
-                label, english = term + ' · Einführungsphase', term + ' · Introductory phase'
             else:
-                label, english = 'Halbjahr ' + term, 'Semester ' + term
+                label, english = term_names(term)
             for kind, title, caption in (
                 ('practice', 'Weitere Aufgaben', 'Additional problems'),
                 ('review', 'Unbekannte Probleme', 'Unfamiliar problems'),
@@ -335,12 +370,18 @@ class Course:
                 children.append(target(opening))
                 placed.add(opening)
             children.extend(times)
+            if self.subject == 'math':
+                key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
+            else:
+                key = self.subject + ('-seki' if lower else '-sekii-' + track)
+            # Decks whose goals lie in several terms close the stage.
+            loose = []
             deck_ids = self.data['decks'][profile]
             for g in deck_ids:
                 if g not in placed and (not lower or g in self.data['decks']['seki']):
                     # Use regular targets only, before adding preparations.
                     destination = deck_container(times, card_origins(self.goals[g]))
-                    container = destination['children'] if destination else children
+                    container = destination['children'] if destination else loose
                     entry = target(g)
                     label = self.data.get('deckLabels', {}).get(g)
                     if label:
@@ -352,15 +393,12 @@ class Course:
                     else:
                         container.append(entry)
                     placed.add(g)
-            if self.subject == 'math':
-                key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
-            else:
-                key = self.subject + ('-seki' if lower else '-sekii-' + track)
+            children.extend(decks_together(key, loose) if self.data.get('decksTogether') else loose)
             stages.append(section(key, 'Sekundarstufe I' if lower else 'Sekundarstufe II',
                                   'Lower secondary' if lower else 'Upper secondary',
                                   children, zip(timed[1:], timed)))
         english = {'math': 'Mathematics', 'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology',
-                   'economics': 'Economics'}[self.subject]
+                   'economics': 'Economics', 'politics-economics': 'Politics and Economics'}[self.subject]
         top = section(root['id'], root['label'], root.get('labelEn', english),
                       stages, [(stages[1]['id'], stages[0]['id'])] if len(stages) == 2 else [])
         regular = list(members(top))
@@ -416,21 +454,23 @@ class Course:
 
 @lru_cache(maxsize=len(SUBJECTS))
 def course(subject):
-    src = read(CONFIG / f'canonical-course-{subject}.json')
-    goals = {g['id']: g for code in SUBJECTS
-             for g in read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{code.upper()}.de.json')['goals']}
-    return Course(src, goals)
+    goals = {g['id']: g for name in SUBJECTS for g in read(catalog_path(name))['goals']}
+    return Course(with_shared_blocks(course_file(subject), lru_cache(course_file)), goals)
+
+
+def subject_of(view_id):
+    """The subject whose word the view carries. `politics-economics` is a word of its own and not a view of Economics."""
+    return max((s for s, slug in SUBJECTS.items() if f'-{slug}-' in f'-{view_id}-'), key=lambda s: len(SUBJECTS[s]))
 
 
 def project(view):
-    subject, = [s for s, slug in SUBJECTS.items() if slug in view['viewId'].split('-')]
-    return course(subject).project(view)
+    return course(subject_of(view['viewId'])).project(view)
 
 
 if __name__ == '__main__':
-    # Writes the five Chemistry and five Biology views without a Land. Mathematics and Physics have generators with
-    # further steps.
-    for path in sorted(p for s in ('chemie', 'biologie')
+    # Writes the five views without a Land of Chemistry, Biology, Economics, and Politics and Economics. Mathematics and
+    # Physics have generators with further steps.
+    for path in sorted(p for s in ('chemie', 'biologie', 'wirtschaft', 'politik-und-wirtschaft')
                        for p in (CATALOG.parent / 'composition-views' / s).glob('de-de-*.view.json')):
         path.write_text(json.dumps(project(read(path)), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         print(path.name)

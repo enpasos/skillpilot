@@ -25,7 +25,7 @@ PACKAGE_INSTALL_REPORT="${PACKAGE_OUTPUT}/provision-install.json"
 PACKAGE_VERIFY_REPORT="${PACKAGE_OUTPUT}/provision-verify.json"
 PACKAGE_ACTIVATE_REPORT="${PACKAGE_OUTPUT}/provision-activate.json"
 PACKAGE_STATUS_REPORT="${PACKAGE_OUTPUT}/provision-status.json"
-EXPECTED_CONTENT_DIGEST="sha256:305c51812a5a148c190261c468ec8856bddf3c7b7d8a8fcd326d7cb4adf52725"
+EXPECTED_CONTENT_DIGEST="sha256:481bfb9c6928a8cb6ffb0db0be5a595faef36d0637231502c9af5be23293ecf2"
 cd "${ROOT_DIR}"
 
 SOURCE_PDF_MODE="${SKILLPILOT_SOURCE_PDF_MODE:-strict}"
@@ -163,9 +163,9 @@ npm --prefix app run --silent export:full-standalone-package -- \
   --archive-root "${PACKAGE_ARCHIVE_ROOT}" \
   --supported-skillpilot-software ">=0.1.0 <1.0.0" \
   --zip \
-  --expect-entry-count 1509 \
-  --expect-manifest-file-count 1507 \
-  --expect-binary-asset-count 891 \
+  --expect-entry-count 1853 \
+  --expect-manifest-file-count 1851 \
+  --expect-binary-asset-count 1235 \
   --expect-content-digest "${EXPECTED_CONTENT_DIGEST}" \
   > "${PACKAGE_BUILD_REPORT}"
 

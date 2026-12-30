@@ -20,7 +20,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BackendClient, checkedSources, childEnvironment, readBackendState } from './claude_plugin_e2e.mjs'
-import { WALKTHROUGH_CONFIG, backendBuild, evidenceDirectoryOf, forCourse, servesCheckout } from './claude_block_walkthrough.mjs'
+import { WALKTHROUGH_CONFIG, backendBuild, evidenceDirectoryOf, forCourse, readCourse, readSchoolCourse, servesCheckout } from './claude_block_walkthrough.mjs'
 import { isDeck } from './claude_course_walk.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -129,26 +129,23 @@ export function parseArguments(args) {
 /** The course with its view, its blocks in order and the digest of its map (app/scripts/printBuildingBlocks.ts). */
 export function readWholeCourse(subject, level, repositoryRoot = root) {
   const config = forCourse(readJson(resolve(repositoryRoot, WALKTHROUGH_CONFIG)), subject, LEVELS[level])
-  const catalog = readJson(resolve(repositoryRoot, config.course.directory, config.course.catalog))
-  const printed = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts', '--school'], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
-  assert.equal(printed.status, 0, `Cannot compute the course: ${(printed.stderr ?? '').trim().split('\n').at(-1)}`)
-  const report = JSON.parse(printed.stdout).courses.find(entry => entry.landscapeId === catalog.landscapeId)
-  const whole = report?.wholeCourses?.find(entry => entry.course === level)
+  const courseFile = readSchoolCourse(subject, repositoryRoot)
+  const course = readCourse(config, repositoryRoot, courseFile)
+  const whole = course.wholeCourses.find(entry => entry.course === level)
   assert.ok(whole, `The report knows no course ${subject} ${level}`)
   assert.equal(whole.viewId, config.course.viewId, 'The learner of the walk configuration has another view')
   // The file name follows the subject, not the view ID, so the view is found by the ID it states.
   const views = resolve(repositoryRoot, config.course.directory, 'composition-views', subject)
   const view = readdirSync(views).filter(name => name.endsWith('.view.json')).map(name => readJson(resolve(views, name))).find(entry => entry.viewId === whole.viewId)
   assert.ok(view, `No view ${whole.viewId} for ${subject}`)
-  const courseFile = readJson(resolve(repositoryRoot, `scripts/config/canonical-course-${subject}.json`))
-  const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))
-  const byId = new Map(report.buildingBlocks.map(block => [block.unitId, block]))
+  const { goals, landscapeId } = course
+  const byId = new Map(course.blocks.map(block => [block.unitId, block]))
   const blocks = whole.unitIds.map(id => {
     const block = byId.get(id)
     assert.ok(block, `The building block ${id} has no closing task or lacks a goal`)
-    return { unitId: id, title: block.title, term: courseFile.blocks.find(entry => entry.id === id).term, goalIds: block.goalIds, taskId: block.taskId }
+    return { unitId: id, title: block.title, term: block.term, goalIds: block.goalIds, taskId: block.taskId }
   })
-  return { subject, level, config, landscapeId: catalog.landscapeId, view, goals, blocks, mapSha256: whole.mapSha256,
+  return { subject, level, config, landscapeId, view, goals, blocks, mapSha256: whole.mapSha256,
     targets: regularGoalIds(view), open: leftOpenIds(goals) }
 }
 

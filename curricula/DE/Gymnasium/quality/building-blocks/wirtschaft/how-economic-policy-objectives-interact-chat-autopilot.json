@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "978757ca-8b89-5da0-a086-5fe61133fe14",
+ "label": "how-economic-policy-objectives-interact",
+ "title": "Wie wirtschaftspolitische Ziele zusammenhängen",
+ "taskId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+ "contentSha256": "sha256:6e22782bfe7578fdaa8c15b708882a0d5e0024f9cf856f151ba25d960cef4f8e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+   "chosenBy": "backend",
+   "startedInTurn": 8
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+     "completed": true,
+     "turn": 16,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0e8b971453aa63d7d16297abb2fc8e48dbee2ca076188d1db22c26bbd2d271d",
+    "rubricRevision": "sha256:116fc0467e13a97fc7b74e8094ca0ed6809f9c4fda4a0af72a7aabd0a6dbfa1a",
+    "fingerprint": "sha256:67b4272586629d2209c0609af1d4a628c9d666cb6c86466864313933d63160e1",
+    "passedAt": "2026-12-28T21:59:24.413573Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0e8b971453aa63d7d16297abb2fc8e48dbee2ca076188d1db22c26bbd2d271d",
+    "rubricRevision": "sha256:116fc0467e13a97fc7b74e8094ca0ed6809f9c4fda4a0af72a7aabd0a6dbfa1a",
+    "fingerprint": "sha256:67b4272586629d2209c0609af1d4a628c9d666cb6c86466864313933d63160e1",
+    "passedAt": "2026-12-28T21:59:24.413573Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "toTitle": "Einen Nachfrageausfall im Modell berechnen",
+   "to": {
+    "block": "when-demand-falls",
+    "unitId": "7f93159e-63f5-53f4-952e-e87ab80f425a"
+   },
+   "turn": 19,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 8,
+   "goalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 12
+  },
+  {
+   "turn": 19,
+   "goalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:56:43.541Z",
+   "endedAt": "2026-12-28T21:57:33.635Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:57:34.251Z",
+   "endedAt": "2026-12-28T21:59:31.468Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6f1f4654-35ab-5ba6-a329-b19b994e84cc": "Wirtschaftspolitische Ziele an Daten prüfen",
+  "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b": "Beziehungen zwischen wirtschaftspolitischen Zielen beurteilen",
+  "31e6c35a-a397-5464-9e29-2254e6952c0f": "Ein Solarprogramm für zwei Lagen",
+  "bc3f895f-38d7-534b-998d-8d60fcbbb900": "Einen Nachfrageausfall im Modell berechnen",
+  "123a7d25-d8e8-5c30-a16a-a25474a725e3": "Ein Modellland zwischen Zahlen und Vorhersagen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.5983,
+  "learnerUsd": 0.1402,
+  "totalUsd": 0.7385
+ },
+ "startedAt": "2026-12-28T21:56:43.541Z",
+ "finishedAt": "2026-12-28T21:59:31.468Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Indikatoren und Konjunkturlage**\n\n| Indikator | Gruppe |\n|---|---|\n| Auftragseingang | früh |\n| Anteil der Betriebe, die bessere Geschäfte erwarten | früh |\n| reales BIP | gleichlaufend |\n| Arbeitslose | spät |\n\nVeränderung des realen BIP:\n- Q1 → Q2: 99,9 − 98,5 = **+1,4 Mrd. €**\n- Q2 → Q3: 100,6 − 99,9 = **+0,7 Mrd. €**\n- Q3 → Q4: 101,0 − 100,6 = **+0,4 Mrd. €**\n\nIn Quartal 4 steht die Wirtschaft in der **späten Phase des Aufschwungs, nahe am oberen Wendepunkt**:\n- Die frühen Indikatoren fallen seit Quartal 2 (Aufträge 107 → 104 → 99, Erwartungen 52 % → 45 % → 37 %). Das deutet auf einen kommenden Abschwung.\n- Das BIP wächst noch, aber immer langsamer. Ein Abschwung ist also noch nicht da.\n- Die Arbeitslosigkeit sinkt noch (640 → 590 Tausend). Als später Indikator zeigt sie noch den früheren Aufschwung.\n\n**B. Arbeitslosigkeit und Hilfsprogramm**\n\n1. Gehen weniger Aufträge ein, arbeiten die Betriebe zuerst noch die alten Aufträge ab. Die Produktion sinkt erst später.\n2. Auch dann entlassen sie nicht sofort, weil es Kündigungsfristen gibt, Überstunden abgebaut werden können und neue Leute später teuer zu finden und einzuarbeiten sind. Die Arbeitslosigkeit steigt deshalb noch später.\n\nDer Satz „Solange sie sinkt, droht nichts“ ist also **falsch**. Die sinkende Arbeitslosigkeit sagt wenig darüber, was kommt.\n\n**Entscheidung:** Die Regierung sollte das Programm **jetzt vorbereiten**. Der Auftragseingang ist von 107 in Quartal 2 auf 99 in Quartal 4 gefallen. Da die Vorbereitung sechs Monate dauert, käme sie zu spät, wenn man erst auf steigende Arbeitslosigkeit wartet. Vorbereiten heißt noch nicht, das Geld schon auszugeben.\n\n**Gegengrund:** Das BIP wächst noch, und der Abschwung kann ausbleiben. Dann wären die Fachleute umsonst gebunden gewesen und hätten an anderer Stelle gefehlt.\n\n**C. Die beiden Prognosen**\n\n0,6 · 1 % + 0,4 · x = 0,2 %\n0,4 · x = 0,2 % − 0,6 % = −0,4 %\nx = **−1 %**\n\nProbe: 0,6 − 0,4 = 0,2 %. Ahorn: 0,6 · 1 % + 0,4 · 3 % = 1,8 %, passt auch.\n\nDer Abstand von 1,6 Prozentpunkten kommt allein vom Auslandsmarkt: 0,4 · (3 − (−1)) = 1,6. Die Annahme zum Inland ist gleich.\n\n- Ahorn kannte Daten bis Quartal 2. Der Auftragseingang war von 102 auf 107 gestiegen. Das stützt +3 %.\n- Birke kannte Daten bis Quartal 4. Der Auftragseingang war über 104 auf 99 gefallen. Das stützt −1 %.\n\nWeil die Industrie fast alles ins Ausland verkauft, sagen die Aufträge viel über den Auslandsmarkt. Sie stützen die Annahmen, legen die genaue Zahl aber nicht fest.\n\n**D. Rückblick**\n\n| | Ahorn angenommen | tatsächlich | Abweichung |\n|---|---|---|---|\n| Inland | +1 % | +4 % | 3 Punkte zu niedrig |\n| Ausland | +3 % | −2 % | 5 Punkte zu hoch |\n\nRückblick: 0,6 · 4 % + 0,4 · (−2 %) = 2,4 % − 0,8 % = 1,6 %.\n\nAhorn passt trotzdem fast, weil sich die Fehler weitgehend aufheben: Beim Inland fehlen 0,6 · 3 = 1,8 Punkte, beim Ausland sind es 0,4 · 5 = 2,0 Punkte zu viel. Netto bleibt 2,0 − 1,8 = 0,2 Punkte (1,8 % statt 1,6 %).\n\n- **„Ahorns Annahmen waren richtig“:** Das ist falsch. Beide lagen deutlich daneben, nur das Gesamtergebnis passt fast.\n- **„Künftig nur noch Ahorn“:** Das folgt nicht daraus. Ein einzelnes Jahr mit Zufallstreffer reicht nicht, um die Güte eines Instituts zu beurteilen. Birke lag zwar beim Ergebnis 1,4 Punkte daneben, war aber beim Ausland (−1 % gegenüber −2 %) viel näher dran.\n\n**Unberücksichtigtes Ereignis:** der **Sturm** im Februar von Jahr 2. Er hat die Annahme zum **Inlandsmarkt** (+1 % bei beiden) durchkreuzt, weil die Reparaturen die Wirtschaftsleistung für das Inland erhöht haben. Wie viel von den zusätzlichen 3 Punkten auf den Sturm zurückgeht, steht nicht im Material.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Aufgabe ist nach meiner Bewertung geschafft und gespeichert. Das ist deine erste bestandene Pflichtprüfung.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Konjunkturlage | 3 / 3 | Alle Indikatoren richtig zugeordnet, Zuwächse 1,4 / 0,7 / 0,4 korrekt, Lage aus allen drei Gruppen begründet |\n| **B** Arbeitslosigkeit und Programm | 3 / 3 | Verzögerung in zwei Schritten erklärt, Entscheidung mit den Auftragsdaten belegt, Gegengrund genannt |\n| **C** Zwei Prognosen | 3 / 3 | −1 % sauber berechnet und die Richtung der Auftragsdaten mit beiden Annahmen verbunden |\n| **D** Rückblick | 3 / 3 | Die Fehler, die sich fast aufheben, vorgerechnet, beide Zeitungsschlüsse widerlegt, Sturm richtig zugeordnet |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dein „nahe am oberen Wendepunkt“ ist vertretbar. Die Musterlösung ist etwas vorsichtiger: Ob und wann das Hoch kommt, bleibt offen, weil frühe Indikatoren auch falsch warnen können.\n- **B:** Auch „noch warten“ wäre mit guter Begründung voll gewertet worden. Zur Verzögerung nennt die Musterlösung noch, dass die Arbeitslosigkeit dann steigt, wenn Entlassene keine neue Stelle finden.\n- **C und D:** Deine Lösung deckt sich mit der Musterlösung. Stark ist dein Hinweis, dass das Material nicht sagt, wie viel vom Zusatzwachstum im Inland auf den Sturm zurückgeht.\n\nAls Nächstes käme **„Wirtschaftspolitische Ziele an Daten prüfen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "123a7d25-d8e8-5c30-a16a-a25474a725e3",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftspolitische Ziele an Daten prüfen\n\nEin erfundenes Modellland meldet ein gutes Jahr:\n\n- Das nominale BIP stieg von 500 auf 520,2 Milliarden Euro.\n- Die Preise stiegen um 2 %.\n- Von 40 Millionen Menschen, die arbeiten oder Arbeit suchen, sind 3,2 Millionen arbeitslos.\n- Die Exporte betragen 220 Milliarden Euro, die Importe 180 Milliarden Euro.\n\nWar das Jahr wirklich gut? Am Ende sollst du das anhand der vier Ziele des Stabilitäts- und Wachstumsgesetzes und klarer Maßstäbe begründen können.\n\n**Was ist dein erster Eindruck, und worauf würdest du dabei achten?** Du darfst gern raten. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bc3f895f-38d7-534b-998d-8d60fcbbb900"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Eindruck: Das Jahr sieht ganz ordentlich aus, weil das BIP wächst und mehr exportiert als importiert wird. Ich würde aber darauf achten, wie viel vom BIP-Zuwachs nach Abzug der 2 % Preissteigerung real übrig bleibt, und ob 8 % Arbeitslosigkeit (3,2 von 40 Millionen) nicht zu hoch sind.",
+   "coach": [
+    "Du achtest schon auf zwei wichtige Dinge: **Wachstum muss man preisbereinigt betrachten**, und deine Arbeitslosenquote von **8 %** stimmt (3,2 / 40).\n\nBeim Export lohnt sich ein zweiter Blick: „Mehr Export als Import“ ist nicht automatisch gut. Das Ziel heißt **außenwirtschaftliches Gleichgewicht**, der Handel soll also ungefähr ausgeglichen sein. Verkauft ein Land dauerhaft viel mehr ins Ausland, als es dort kauft, hängen Arbeitsplätze stark davon ab, dass die ausländischen Kunden weiter zahlen können.\n\nDie vier Ziele des Gesetzes und dazu Maßstäbe, die wir für unser Modell wählen (das Gesetz selbst nennt keine Zahlen):\n\n| Ziel | Maßstab |\n|---|---|\n| Stabiles Preisniveau | Preisanstieg 1 bis 3 % |\n| Hoher Beschäftigungsstand | Arbeitslosenquote höchstens 5 % |\n| Außenwirtschaftliches Gleichgewicht | Exporte minus Importe zwischen −3 und 3 % des nominalen BIP |\n| Stetiges und angemessenes Wachstum | reales BIP wächst um 1 bis 3 %, in jedem der letzten drei Jahre |\n\nIn den beiden Vorjahren wuchs die Wirtschaft real um 1,8 % und 2,1 %.\n\n**Jetzt du:** Welche der vier Ziele sind erreicht, und welche verfehlt? Schreib zu jedem den Wert und den Maßstab dazu und zeig deine Rechnung für das reale Wachstum und den Außenhandel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stabiles Preisniveau: erreicht.**\nDie Preise stiegen um 2 %, der Maßstab ist 1 bis 3 %.\n\n**2. Hoher Beschäftigungsstand: verfehlt.**\n3,2 / 40 = 0,08 = 8 %, erlaubt sind höchstens 5 %.\n\n**3. Außenwirtschaftliches Gleichgewicht: verfehlt.**\n220 − 180 = 40 Mrd. Euro Überschuss.\n40 / 520,2 ≈ 0,0769, also ca. 7,7 % des nominalen BIP. Erlaubt sind −3 bis 3 %.\n\n**4. Stetiges und angemessenes Wachstum: erreicht.**\nReales BIP = 520,2 / 1,02 = 510 Mrd. Euro\n(510 − 500) / 500 = 2 % reales Wachstum.\nZusammen mit den Vorjahren (1,8 % und 2,1 %) liegen alle drei Jahre zwischen 1 und 3 %.\nProbe: 500 · 1,02 · 1,02 = 520,2, das passt.\n\n**Fazit:** Zwei Ziele sind erreicht (Preise, Wachstum) und zwei verfehlt (Beschäftigung, Außenhandel). Das Jahr war also nicht so gut, wie es zuerst aussah. Mein erster Eindruck beim Export war falsch, weil der große Überschuss gerade kein Gleichgewicht ist. Das Urteil hängt aber auch von den gewählten Maßstäben ab, weil das Gesetz selbst keine Zahlen nennt.",
+   "coach": [
+    "Alles richtig, auch deine Rechnungen und die Probe. Gut finde ich, dass du deinen ersten Eindruck zum Export selbst korrigiert hast und das Urteil an die Maßstäbe knüpfst.\n\nDie Namen der Ziele standen eben noch in meiner Tabelle. Versuch deshalb die nächste Aufgabe, **ohne nach oben zu schauen**.\n\n### Ein Rekordjahr?\n\nAlle Angaben sind erfundene Modelldaten. In einem anderen Modellland stieg das nominale BIP von 400 auf 420 Milliarden Euro. Alle Preise stiegen um 5 %. Von 20 Millionen Menschen, die arbeiten oder Arbeit suchen, waren 0,8 Millionen arbeitslos. Die Exporte betrugen 130 und die Importe 126 Milliarden Euro.\n\nMaßstäbe für dieses Jahr:\n\n- Die Preise steigen um 1 bis 3 %.\n- Die Arbeitslosenquote beträgt höchstens 5 %.\n- Exporte minus Importe liegen zwischen −3 und 3 % des nominalen BIP.\n- Das reale BIP wächst um 1 bis 3 %.\n\n**a)** Nenne zu jedem Maßstab das Ziel aus dem Stabilitäts- und Wachstumsgesetz. Prüfe dann, welche Ziele erreicht sind.\n\n**b)** Ein Regierungssprecher sagt: „Das BIP ist um 5 % gewachsen. Das Wachstumsziel ist sogar übertroffen.“ Erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Im nächsten Jahr steigt das nominale BIP von 420 auf 436,8 Milliarden Euro. Real wächst es um 2 %. Wieder steigen alle Preise gleich stark. Bestimme den Preisanstieg und prüfe, ob das Preisziel nun erreicht ist.\n\n**d)** Eine Forscherin verlangt eine Arbeitslosenquote von höchstens 3 %. Gib an, welches Urteil aus a) sich dadurch ändert. Erkläre, warum beide Urteile zum Gesetz passen können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Stabiles Preisniveau: verfehlt.** Die Preise steigen um 5 %, erlaubt sind 1 bis 3 %.\n- **Hoher Beschäftigungsstand: erreicht.** 0,8 / 20 = 0,04 = 4 %, also höchstens 5 %.\n- **Außenwirtschaftliches Gleichgewicht: erreicht.** 130 − 126 = 4 Mrd. Euro und 4 / 420 ≈ 0,95 %, das liegt zwischen −3 und 3 %.\n- **Stetiges und angemessenes Wachstum: verfehlt.** Reales BIP = 420 / 1,05 = 400 Mrd. Euro, also 0 % Wachstum statt 1 bis 3 %.\n\n**b)** Der Sprecher verwechselt nominales und reales Wachstum. Die 5 % (20 / 400) enthalten die Preissteigerung. Weil auch die Preise um 5 % gestiegen sind, wurde real gar nicht mehr produziert. Das BIP ist nur \"teurer\" geworden.\n\n**c)**\nNominaler Faktor: 436,8 / 420 = 1,04\nPreisfaktor: 1,04 / 1,02 ≈ 1,0196\nDer Preisanstieg ist also etwa **1,96 %**. Damit ist das Preisziel jetzt **erreicht** (1 bis 3 %).\nProbe: 420 · 1,02 = 428,4 und 428,4 · 1,0196 ≈ 436,8.\n\n**d)** Das Urteil zur Beschäftigung ändert sich: 4 % liegen über 3 %, das Ziel ist dann **verfehlt**. Beide Urteile können zum Gesetz passen, weil es nur einen \"hohen Beschäftigungsstand\" verlangt und keine Zahl nennt. Was \"hoch\" heißt, muss man selbst festlegen und begründen. Deshalb sollte man den Maßstab beim Urteil immer dazusagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dein Lernziel „Wirtschaftspolitische Ziele an Daten prüfen“ ist geschafft und gespeichert.** 🎉\n\nDu hast alle vier Teile selbstständig gelöst:\n\n- **a)** Du hast die vier Ziele ohne die Tabelle richtig benannt und geprüft: Beschäftigung und Außenwirtschaft erreicht, Preise und Wachstum verfehlt.\n- **b)** Du hast nominales und reales Wachstum sauber getrennt: Die 5 % mehr BIP sind reine Preissteigerung.\n- **c)** Die Rückwärtsrechnung stimmt: etwa 1,96 % Preisanstieg, Preisziel erreicht. Teilen der Faktoren (1,04 / 1,02) ist genauer als einfach 4 % − 2 % zu rechnen.\n- **d)** Du hast erklärt, dass das Gesetz keine Zahl nennt und das Urteil deshalb vom begründeten Maßstab abhängt.\n\nAls Nächstes käme **„Beziehungen zwischen wirtschaftspolitischen Zielen beurteilen“**: Wann helfen sich die Ziele gegenseitig, und wann stehen sie im Konflikt?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f1f4654-35ab-5ba6-a329-b19b994e84cc",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Fortschritt zum abgeschlossenen Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann, und schönen Tag noch! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen zwischen wirtschaftspolitischen Zielen beurteilen\n\nEs geht darum, wann sich Ziele wie Beschäftigung, stabile Preise, Wachstum, gerechte Verteilung und Umweltschutz gegenseitig helfen und wann sie sich in die Quere kommen.\n\n**Ein Fall zum Einstieg** (erfundene Modelldaten): Ein Modellland schickt jedem Haushalt einen Scheck über 250 Euro, zusammen 10 Milliarden Euro. Die Regierung hofft auf mehr Arbeitsplätze. Wir nehmen an, dass das ganze Geld zusätzlich für Güter aus dem Inland ausgegeben wird.\n\nDie **Kapazität** ist das, was die Betriebe mit ihren Maschinen und passenden Arbeitskräften höchstens herstellen können. Die **Nachfrage** ist das, was gekauft werden soll.\n\n| in Milliarden Euro | Flaute | Boom |\n|---|---|---|\n| Kapazität | 500 | 500 |\n| Nachfrage ohne Scheck | 460 | 498 |\n\n**Was vermutest du:** Was passiert durch den Scheck jeweils mit Arbeitsplätzen und Preisen, und warum?\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Frühere Gespräche kann ich nicht sehen. Hast du zu diesem Ziel schon etwas gelöst, dann schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bc3f895f-38d7-534b-998d-8d60fcbbb900"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: In der Flaute fehlen 40 Milliarden Nachfrage, deshalb können die Betriebe wegen der 10 Milliarden mehr herstellen und eher Leute einstellen, während die Preise kaum steigen. Im Boom sind nur noch 2 Milliarden Kapazität frei, also entstehen kaum neue Jobs und vor allem steigen die Preise, weil 8 Milliarden Nachfrage nicht bedient werden können.",
+   "coach": [
+    "**Das stimmt, und du hast es aus der Lage begründet.** In der Flaute passt die zusätzliche Nachfrage von 10 Milliarden in die freien 40 Milliarden. Beschäftigung und Wachstum gewinnen, ohne dass die Preisstabilität merklich leidet: Die Ziele vertragen sich.\n\nIm Boom können die freien 2 Milliarden noch etwas Produktion und einige Jobs bringen. Für die übrigen 8 Milliarden fehlt die Kapazität, deshalb können die Betriebe mehr verlangen. Der kleine Beschäftigungsgewinn gerät so in Konflikt mit dem Preisziel.\n\nJetzt kommen **Verteilung und Umweltschutz** dazu, und die Richtung dreht sich um.\n\n### Der Staat verschiebt den Straßenbau\n\n*Alle Angaben sind erfundene Modelldaten.* Ein Modellland will neue Straßen erst später bauen. Dadurch sinkt die Nachfrage in diesem Jahr um 12 Milliarden Euro. Auf dem Bau arbeiten in diesem Land viele Menschen mit niedrigem Lohn. Beim Bau der Straßen entstehen viele Treibhausgase.\n\n| in Milliarden Euro, zu heutigen Preisen | Lage X | Lage Y |\n|---|---|---|\n| Kapazität | 600 | 600 |\n| Nachfrage vor der Maßnahme | 612 | 560 |\n\n**a)** Berechne für beide Lagen die Nachfrage nach der Maßnahme. Vergleiche sie mit der Kapazität.\n\n**b)** Erkläre für beide Lagen, wie die Maßnahme auf Preise und Beschäftigung wirkt. Begründe jeden Schritt.\n\n**c)** Ein Berater sagt: „Weniger Straßenbau bremst die Preise und schont die Umwelt. Das ist also in jeder Lage richtig.“ Finde den Denkfehler. Gehe auch auf die Verteilung ein. Nimm als Maßstab, dass der Abstand zwischen hohen und niedrigen Einkommen kleiner werden soll.\n\n**d)** Jetzt rückwärts: In Lage Y sollen die Beschäftigung steigen und die Treibhausgase sinken. Erfinde eine Maßnahme des Staates, die beides fördert. Nenne eine Bedingung, ohne die sie nicht wirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Lage X: 612 − 12 = 600 Mrd. Euro. Das ist genau die Kapazität von 600.\n- Lage Y: 560 − 12 = 548 Mrd. Euro. Das sind 52 Mrd. weniger als die Kapazität (vorher 40).\n\n**b)**\n- **Lage X:** Vorher waren 12 Mrd. mehr nachgefragt, als hergestellt werden kann, also gab es Druck auf die Preise. Dieser Überhang fällt weg, deshalb steigen die Preise weniger stark. Die Betriebe bleiben trotzdem ausgelastet (600 von 600), also geht die Beschäftigung insgesamt kaum zurück. Das gilt aber nur, wenn die Bauleute auch woanders gebraucht werden und dort arbeiten können.\n- **Lage Y:** Es gab schon vorher freie Kapazität. Jetzt sinkt die Nachfrage von 560 auf 548, also wird weniger hergestellt und es werden eher Leute entlassen oder weniger eingestellt. Die Preise werden kaum gebremst, weil es ohnehin keinen Nachfrageüberhang gab.\n\n**c)** Der Denkfehler ist, dass der Berater die Wirkung aus einer Lage auf jede Lage überträgt. In X passt es eher: Die Preise werden gebremst, die Umwelt geschont und die Beschäftigung leidet insgesamt wenig. In Y bringt es für die Preise fast nichts, kostet aber Arbeitsplätze.\n\nBei der Verteilung trifft es vor allem die Bauarbeiter mit niedrigem Lohn. Verlieren sie Arbeit, wird der Abstand zwischen hohen und niedrigen Einkommen größer, besonders in Y. In X hängt es davon ab, ob sie schnell eine andere, ähnlich bezahlte Stelle finden. Auch die Umwelt wird vielleicht nur vorübergehend geschont, weil die Straßen später doch gebaut werden.\n\n**d)** Der Staat bezahlt zusätzlich die Dämmung von Schulen und anderen öffentlichen Gebäuden. Das schafft Nachfrage und Arbeit am Bau, und dafür ist in Y Kapazität frei. Danach wird weniger geheizt, also sinken die Treibhausgase.\n\nBedingung: Es muss genug Handwerker geben, die das können (oder man muss sie dafür umschulen). Außerdem muss beim Heizen mehr eingespart werden, als durch die Bauarbeiten und das Material an Gasen entsteht.",
+   "coach": [
+    "**Richtig gelöst. Das Lernziel „Beziehungen zwischen wirtschaftspolitischen Zielen beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a) und b):** Deine Rechnungen stimmen. Du hast sauber getrennt: In X baut die Maßnahme den Nachfrageüberhang ab, in Y vergrößert sie die freie Kapazität. Stark ist deine Einschränkung, dass die Bauleute in X auch woanders arbeiten können müssen.\n- **c):** Du hast den Denkfehler erkannt und die Verteilung am vorgegebenen Maßstab geprüft. Auch dein Hinweis, dass die Umwelt vielleicht nur vorübergehend geschont wird, ist gut. Den Konflikt in Y kannst du noch knapper benennen: **Umweltschutz gegen Beschäftigung und gerechtere Verteilung.**\n- **d):** Die Dämmung nutzt freie Kapazität und hilft beiden Zielen. Deine Bedingungen zu passenden Handwerkern und zur Gasbilanz treffen die entscheidenden Punkte.\n\nIn dieser Einheit ist gerade **1 Karteikarte fällig**, die wäre als Nächstes dran. Danach kannst du dein nächstes Ziel wählen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f2ecd1e-bf4e-59f9-8940-8e91d2db2d6b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "31e6c35a-a397-5464-9e29-2254e6952c0f"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Karteikarte** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein nächstes Ziel ist gestartet. Es ist eine Prüfung, hier ist die ganze Aufgabe.\n\nDein aktives Lernziel: Ein Solarprogramm für zwei Lagen\n\nDu kannst **höchstens 12 Punkte** erreichen. Wie bei einer Klausur bearbeitest du alle Teile allein und gibst **einmal vollständig** ab. Bis dahin prüfe oder bespreche ich nichts.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n### Material: Zwei Lagen\nEin Modellland hat zwei sehr verschiedene Jahre erlebt. Sie heißen hier Lage 1 und Lage 2.\n\n| | Lage 1 | Lage 2 |\n|---|---|---|\n| nominales BIP im Vorjahr, Milliarden Euro | 800 | 900 |\n| nominales BIP in diesem Jahr, Milliarden Euro | 807,84 | 977,85 |\n| Anstieg der Preise gegenüber dem Vorjahr | 2 % | 6 % |\n| Arbeitslosenquote | 9 % | 3 % |\n| Exporte in diesem Jahr, Milliarden Euro | 250 | 290 |\n| Importe in diesem Jahr, Milliarden Euro | 240 | 345 |\n\nDie angegebene Rate misst im Modell sowohl den Anstieg der Verbraucherpreise als auch die Preisänderung, mit der das BIP bereinigt wird.\n\nDas Land benutzt vier Maßstäbe:\n- Die Preise steigen um 1 bis 3 %.\n- Die Arbeitslosenquote beträgt höchstens 5 %.\n- Exporte minus Importe liegen zwischen −3 und 3 % des nominalen BIP dieses Jahres.\n- Das reale BIP wächst gegenüber dem Vorjahr um 1 bis 3 %.\n\n### Material: Das Solarprogramm\nFür beide Lagen wird dasselbe Programm geprüft. Wer auf dem eigenen Haus eine Solaranlage bauen lässt, bekommt vom Staat 4 000 Euro. Eine Anlage kostet bisher 18 000 Euro. Ohne Zuschuss führen die Betriebe alle bisherigen Bestellungen aus. Material gibt es genug. Für zusätzliche Anlagen brauchen die Betriebe zusätzliche Fachkräfte, also Menschen mit der passenden Ausbildung. Bis zur Jahresgrenze können sie diese einstellen. In Lage 2 erreichen sie die Grenze schon mit dem Zuschuss von 4 000 Euro.\n\n| Solaranlagen im Jahr | Lage 1 | Lage 2 |\n|---|---|---|\n| Jahresgrenze mit den verfügbaren Fachkräften | 100 000 | 100 000 |\n| Bestellungen ohne Programm | 70 000 | 95 000 |\n| zusätzliche Bestellwünsche durch das Programm, solange der Preis gleich bleibt | 20 000 | 20 000 |\n\nJede Anlage vermeidet 2 Tonnen Treibhausgase im Jahr. Haushalte mit eigenem Haus haben im Durchschnitt 5 000 Euro Einkommen im Monat, Haushalte in Mietwohnungen 3 000 Euro. Das Programm wird aus Steuern bezahlt, die alle Haushalte zahlen. Als Maßstab für gerechte Verteilung gilt hier: Haushalte, die zur Miete wohnen, sollen die Förderung ebenso nutzen können wie Haushalte mit eigenem Haus.\n\n### Material: Das Nachbarland\nEin Nachbarland hat das gleiche Programm schon eingeführt. Darauf stiegen dort die Bestellungen deutlich. Material für die Anlagen gab es genug. Die Löhne in den Berufen, die Solaranlagen bauen, stiegen stark.\n\n| | vor dem Programm | ein Jahr danach |\n|---|---|---|\n| Arbeitslosenquote im ganzen Land | 9 % | 9 % |\n| gebaute Solaranlagen im Jahr | 40 000 | 40 000 |\n| Preis einer Anlage in Euro | 18 000 | 21 000 |\n\n---\n\n## Aufgaben\n\n**A.** Nenne zu jedem der vier Maßstäbe das passende Ziel des Stabilitäts- und Wachstumsgesetzes. Prüfe dann für beide Lagen, welche Ziele erreicht und welche verfehlt sind. Berechne dafür in beiden Lagen das reale Wachstum. Berechne für Lage 1 auch den Anteil von Exporten minus Importen am BIP. Gehe in Lage 2 umgekehrt vor: Bestimme, wie hoch die Importe bei gleichen Exporten und gleichem BIP höchstens sein dürften, damit der Maßstab erfüllt ist. Vergleiche das mit den tatsächlichen Importen.\n\n**B.** Berechne für beide Lagen, wie viele zusätzliche Bestellwünsche beim Zuschuss von 4 000 Euro und beim bisherigen Anlagenpreis höchstens erfüllt werden können und wie viele offenbleiben. Vergleiche diesen Zuschuss mit der Lage ohne Programm. Erkläre für beide Lagen, wie die zusätzlichen Bestellungen auf die Beschäftigung im Solarbau und die Anlagenpreise wirken. Beurteile für Lage 2, was sich daraus über einen möglichen Konflikt mit dem Ziel eines stabilen allgemeinen Preisniveaus ableiten lässt. Eine Ministerin schlägt für Lage 2 vor: „Wir zahlen 6 000 statt 4 000 Euro. Dann werden noch mehr Anlagen gebaut.“ Prüfe, was die Erhöhung gegenüber dem bisherigen Zuschuss für Anlagenzahl, Beschäftigung und Anlagenpreise ändern kann.\n\n**C.** Eine Beraterin des Nachbarlands wundert sich: „Bei so vielen Arbeitslosen hätten die Betriebe doch leicht mehr Anlagen bauen können.“ Welche Erklärung legen die Daten dafür nahe, dass nicht mehr Anlagen gebaut wurden und der Preis stieg? Stütze sie auf mindestens eine Angabe. Erkläre auch, warum die hohe Arbeitslosenquote deiner Erklärung nicht widerspricht. Nenne außerdem eine Maßnahme, mit der dort mehr Anlagen gebaut werden könnten, und erkläre kurz, wie sie wirkt.\n\n**D.** Ein Abgeordneter sagt: „Das Programm schafft Arbeit und schützt das Klima. Es fördert also in jeder Lage alle Ziele zugleich.“ Erkläre, wie das Programm in Lage 2 auf den Umweltschutz und auf die gerechte Verteilung wirkt, und beurteile damit die Behauptung. Entscheide dann, ob das Modellland in Lage 2 sofort mit dem Programm beginnen oder zwei Jahre warten soll. Stelle einen Grund für den sofortigen Beginn und einen Grund für das Warten einander gegenüber. Stütze beide auf das Material und begründe, welcher schwerer wiegt. Schlage eine Änderung vor, die auch Mieterhaushalten Zugang zur Förderung gibt. Erkläre, unter welcher Bedingung sie zugleich mehr Emissionen vermeidet als das bisherige Programm."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31e6c35a-a397-5464-9e29-2254e6952c0f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31e6c35a-a397-5464-9e29-2254e6952c0f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bc3f895f-38d7-534b-998d-8d60fcbbb900"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ziele und Maßstäbe**\n\nPreise: stabiles Preisniveau. Arbeitslosenquote: hoher Beschäftigungsstand. Exporte minus Importe: außenwirtschaftliches Gleichgewicht. Reales BIP: stetiges und angemessenes Wirtschaftswachstum.\n\n*Lage 1*\n- Reales BIP: 807,84 / 1,02 = 792. Wachstum: (792 − 800) / 800 = **−1 %**, verfehlt.\n- Preise 2 %: erreicht.\n- Arbeitslosenquote 9 %: verfehlt.\n- Außenbeitrag: 250 − 240 = 10, und 10 / 807,84 = **1,24 %**, erreicht.\n\n*Lage 2*\n- Reales BIP: 977,85 / 1,06 = 922,5. Wachstum: 22,5 / 900 = **2,5 %**, erreicht.\n- Preise 6 %: verfehlt.\n- Arbeitslosenquote 3 %: erreicht.\n- Außenwirtschaft: 3 % von 977,85 sind rund 29,34. Die Importe dürften höchstens 290 + 29,34 = **319,34 Mrd. Euro** betragen (gerundet). Tatsächlich sind es 345, also rund 25,66 Mrd. zu viel: verfehlt. (Probe: −55 / 977,85 = −5,6 %.)\n\n**B. Bestellungen, Beschäftigung, Preise**\n\n- Lage 1: Frei sind 100 000 − 70 000 = 30 000. Alle **20 000** zusätzlichen Wünsche werden erfüllt, **0** bleiben offen. Gebaut werden 90 000 statt 70 000.\n- Lage 2: Frei sind 100 000 − 95 000 = 5 000. **5 000** werden erfüllt, **15 000** bleiben offen. Gebaut werden 100 000 statt 95 000.\n\nIn Lage 1 stellen die Betriebe für die 20 000 Anlagen zusätzliche Fachkräfte ein, die Beschäftigung im Solarbau steigt. Weil die Grenze nicht erreicht wird und Material da ist, gibt es wenig Grund für höhere Preise.\n\nIn Lage 2 steigt die Beschäftigung nur wenig, bis zur Grenze. Weil die Nachfrage größer ist als das, was gebaut werden kann, werden die Anlagen voraussichtlich teurer. Für das allgemeine Preisniveau folgt daraus nur ein *möglicher* Konflikt: Der Preis eines einzelnen Gutes ist nicht das Preisniveau. Wichtig wäre, wie groß der Anteil der Anlagen ist und ob höhere Löhne im Solarbau auf andere Branchen übergreifen. Bei schon 6 % Preisanstieg würde das aber in die falsche Richtung wirken.\n\n6 000 statt 4 000 Euro: Es gibt wahrscheinlich noch mehr Bestellwünsche (wie viele, steht nicht da), aber in diesem Jahr **nicht mehr Anlagen** als 100 000. Auch die Beschäftigung kann dadurch nicht weiter steigen. Die Preise können noch stärker steigen, dann landet ein Teil des Zuschusses bei den Betrieben. Die Ministerin hat also unrecht.\n\n**C. Nachbarland**\n\nIch vermute einen Fachkräftemangel. Die Bestellungen stiegen und Material war da, trotzdem blieb es bei 40 000 Anlagen. Die Löhne in den Solarberufen stiegen stark, was zeigt, dass die Betriebe um wenige passende Leute konkurrieren. Der Preis stieg von 18 000 auf 21 000 Euro (+16,7 %).\n\nDie 9 % Arbeitslosigkeit widersprechen dem nicht, weil sie für das ganze Land gelten. Die Arbeitslosen haben nicht unbedingt die passende Ausbildung oder wohnen vielleicht nicht dort, wo gebaut wird.\n\nMaßnahme: geförderte Umschulung von Arbeitslosen zu Solarfachkräften. Dadurch steigt die Jahresgrenze und mehr Bestellungen können ausgeführt werden. Das dauert aber eine Weile.\n\n**D. Behauptung und Entscheidung**\n\n*Umwelt:* In Lage 2 gibt es nur 5 000 zusätzliche Anlagen, also 5 000 · 2 = **10 000 Tonnen** weniger pro Jahr. Die Umwelt gewinnt, aber viel weniger als bei 20 000 Anlagen (40 000 Tonnen).\n\n*Verteilung:* Mieter zahlen über Steuern mit, können den Zuschuss aber nicht nutzen. Er geht an Eigentümer, die im Schnitt 5 000 statt 3 000 Euro im Monat haben. Der Maßstab ist verfehlt. Bekommen alle 100 000 Anlagen den Zuschuss, kostet das 400 Mio. Euro, davon 380 Mio. für Anlagen, die auch so bestellt worden wären.\n\nDie Behauptung ist also falsch: Klima und etwas Beschäftigung gewinnen, Verteilung und möglicherweise Preisstabilität leiden.\n\n*Sofort oder warten:* Für den sofortigen Beginn spricht, dass schon jetzt 10 000 Tonnen pro Jahr vermieden werden, in zwei Jahren zusammen etwa 20 000, wenn die Anlagen gleich laufen. Für das Warten spricht, dass fast keine freien Fachkräfte da sind: Für wenig zusätzliche Wirkung wird viel Geld ausgegeben und der Preisdruck steigt. **Ich würde zwei Jahre warten**, weil der Klimagewinn im Vergleich zu den Kosten und Nachteilen klein ist. Die Zeit sollte man aber für die Ausbildung von Fachkräften nutzen, denn vom Warten allein steigt die Grenze nicht.\n\n*Änderung:* Ein Teil des Geldes geht als Zuschuss an Mieterhaushalte für kleine Stecker-Solargeräte für den Balkon, die sie ohne Solarfachkraft anschließen können. Bedingung für mehr vermiedene Emissionen: Die Geräte müssen zusätzlich gekauft werden (nicht sowieso), lieferbar sein und zusammen mit den zusätzlichen Dachanlagen **mehr als 10 000 Tonnen** im Jahr vermeiden. Wird dafür der Dachzuschuss gekürzt, dürfen also nicht so viele Dachbestellungen wegfallen, dass dieser Verlust größer ist als der Gewinn durch die Balkongeräte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Ein Solarprogramm für zwei Lagen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Ziele richtig zugeordnet und beide Lagen richtig beurteilt. Du hast mit dem realen BIP gerechnet (−1 % und 2,5 %), dazu kommen der Außenbeitrag von 1,24 % und die Importgrenze von rund 319 Mrd. Euro. |\n| **B** | 3 / 3 | Die Wirkung hast du aus den freien Kapazitäten erklärt (20 000 erfüllt und 0 offen, 5 000 erfüllt und 15 000 offen). Den Preis eines Gutes hast du klar vom Preisniveau getrennt und den Vorschlag der Ministerin richtig widerlegt. |\n| **C** | 3 / 3 | Den Fachkräftemangel hast du mit Anlagenzahl, Löhnen und Preis belegt, die landesweite Arbeitslosenquote richtig eingeordnet und eine passende Maßnahme erklärt. |\n| **D** | 3 / 3 | Du hast Klima und Verteilung geprüft, beide Gründe gegeneinander abgewogen und eine Änderung mit klarer Bedingung vorgeschlagen. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Preisniveau (B):** Die Musterlösung schätzt das Gewicht der Anlagen ab. 100 000 · 18 000 Euro sind 1,8 Mrd. Euro, also nur rund 0,2 % des BIP. Teurere Anlagen allein heben das Preisniveau deshalb kaum. Du hattest diese Frage richtig gestellt, und mit der Zahl wäre dein Argument noch stärker.\n- **Sofort oder warten (D):** Auch die Musterlösung nennt als mögliches Urteil das Warten. „Sofort beginnen“ wäre gut begründet genauso richtig, weil Treibhausgase lange wirken und niemand weiß, ob später mehr Fachkräfte da sind.\n- **Stark von dir:** Du hast die Mitnahme berechnet (380 von 400 Mio. Euro für Anlagen, die ohnehin bestellt worden wären). Außerdem hast du erkannt, dass Warten allein die Jahresgrenze nicht erhöht.\n\nAls nächstes Ziel steht **„Einen Nachfrageausfall im Modell berechnen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 24
+   }
+  }
+ ]
+}

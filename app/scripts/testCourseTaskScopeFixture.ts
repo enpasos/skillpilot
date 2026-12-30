@@ -75,6 +75,14 @@ const own = new Set(subjectEntry.goals.map(goal => goal.id))
 const foreignTask = byId.get(expected.goals.aufgabeFremd)!
 assert.equal(courseOffersGoal(foreignTask, 'GK', id => byId.get(id), goal => own.has(goal.id)), true)
 assert.equal(courseOffersGoal(foreignTask, 'GK', id => byId.get(id), () => true), false, 'the foreign goal is LK only')
+// A course that takes the block of that goal as a whole decides its level: the goal belongs to the course, and so do its tasks.
+const foreignGoal = foreignEntry.goals.find(goal => foreignTask.requires?.includes(goal.id))!
+assert.equal(goalInCourse(foreignGoal, 'GK'), false, 'in its own subject the goal is LK only')
+const closing = { ...foreignTask, id: 'closing-task-of-the-block', requires: [foreignGoal.id], tags: ['LK'] }
+assert.ok(!tasksOutsideCourse(subjectEntry.goals, 'GK', [], [foreignGoal, closing]).has(closing.id))
+const ownGoal = { ...foreignTask, id: 'task-across-both', requires: [foreignGoal.id, expected.goals.nurLk] }
+assert.ok(tasksOutsideCourse([...subjectEntry.goals, ownGoal], 'GK', [], [foreignGoal, closing]).has(ownGoal.id),
+  'its own goals keep their level')
 // Decision E1: a required cluster is read as its atomic goals; one of them outside the course takes the task out.
 assert.equal(courseOffersGoal(byId.get(expected.goals.aufgabeBuendel)!, 'GK', id => byId.get(id), goal => own.has(goal.id)), false)
 // The course membership of a goal is the backend's (`matchesCourseFilter`): tags and release level, not applicability.
@@ -127,6 +135,7 @@ for (const [subjectName, counts] of [
   ['physik', { GK: 2, LK: 9 }],
   ['chemie', { GK: 0, LK: 0 }],
   ['biologie', { GK: 0, LK: 0 }],
+  ['wirtschaft', { GK: 0, LK: 0 }],
 ] as const) {
   const catalog = read(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${subjectName.toUpperCase()}.de.json`) as SkillLandscape
   const { blocks } = read(`scripts/config/canonical-course-${subjectName}.json`) as {
@@ -171,7 +180,7 @@ for (const [subjectName, counts] of [
     }
     for (const prefix of ['', 'sekii-']) {
       const file = subjectName === 'mathematik' ? `${prefix}${profile.toLowerCase()}`
-        : `gym-${prefix}${{ physik: 'physics', chemie: 'chemistry', biologie: 'biology' }[subjectName]}-${profile.toLowerCase()}`
+        : `gym-${prefix}${{ physik: 'physics', chemie: 'chemistry', biologie: 'biology', wirtschaft: 'economics' }[subjectName]}-${profile.toLowerCase()}`
       const view = read(`curricula/DE/Gymnasium/composition-views/${subjectName}/de-de-${file}.view.json`)
       const { learner } = projectSourceViewUnitsBoth(catalog, view, { materials: [], courseProfile: profile })
       const restored = Object.keys(learner.targetNodeIds).filter(id => excluded.has(id))

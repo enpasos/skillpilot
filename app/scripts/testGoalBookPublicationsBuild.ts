@@ -65,14 +65,14 @@ try {
   }), /font preflight failed.*fc-match unavailable.*fontconfig/u)
 
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ subject }) => subject), [
-    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics',
+    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics', 'physics', 'physics',
   ])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ edition }) => edition), [
-    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1', 'unit-chapters-v1',
-  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book, in two editions')
-  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de'])
+    ...Array(5).fill('curricular-atomic-v1'), ...Array(4).fill('unit-chapters-v1'),
+  ], 'the five Gymnasium books keep their edition; the two standalone courses are unit-chapters books, each in two editions')
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de', 'de', 'en'])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.filter((definition: GoalBookPublicationDefinition) => definition.listed === false).map(({ bookId }) => bookId),
-    [], 'both course editions are listed since the course\'s locale is German')
+    [], 'both editions of a course are listed')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
   assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
     'every registered book has model, original sources, PDF and render manifest')
@@ -173,8 +173,13 @@ try {
     import.meta.url,
   )), 'utf8')) as { decisions: Array<{ goalId: string; semanticKind: string }> }
   const economicsBook = (await loadGoalBookBuildInputs(economicsConfigPath, undefined, prerequisiteReductionContext)).model
+  // A goal that rests belongs to no course: it hangs in no cluster of the catalog and so has no page in the book.
+  const restingEconomicsIds = new Set((JSON.parse(await readFile(fileURLToPath(new URL(
+    `../../${economicsConfig.landscapePath}`, import.meta.url,
+  )), 'utf8')) as { goals: Array<{ id: string; extendedData?: { applicabilityProjection?: string } }> }).goals
+    .filter(({ extendedData }) => extendedData?.applicabilityProjection === 'excluded').map(({ id }) => id))
   const expectedEconomicsIds = economicsLedger.decisions
-    .filter(({ semanticKind }) => semanticKind === 'curricularAtomic')
+    .filter(({ goalId, semanticKind }) => semanticKind === 'curricularAtomic' && !restingEconomicsIds.has(goalId))
     .map(({ goalId }) => goalId).sort()
   assert.deepEqual(economicsBook.pages.map(({ goalId }) => goalId).sort(), expectedEconomicsIds,
     'the registered Economics book covers exactly the current curricular atoms, excluding orientation, memory and assessments')
@@ -189,13 +194,8 @@ try {
     'the catalog entry does not imply human release or completed Economics M7')
   assert.match(economicsBook.book.title, /Review-Ausgabe/u,
     'the Economics PDF cover must visibly identify the review edition')
-  const economicsEvidencePages = economicsBook.pages.filter(({ evidenceReview }) => evidenceReview)
-  assert.ok(economicsEvidencePages.length > 0, 'the book carries current positive-understanding v2 evidence')
-  for (const page of economicsEvidencePages) {
-    assert.equal(page.evidenceReview?.status, 'needs_human_review')
-    assert.equal(page.evidenceReview?.evidenceLevel, 'E1')
-    assert.equal(page.evidenceReview?.maximumClaimScope, 'G1')
-  }
+  assert.ok(economicsBook.pages.every(({ evidenceReview }) => !evidenceReview),
+    'like the other school subjects, the book carries no evidence: it stands in the central register')
   for (const { visualization } of economicsBook.pages) {
     if (visualization) assert.equal(visualization.approvedForPublication, false,
       'machine Economics image review must retain the separate human publication gate')
