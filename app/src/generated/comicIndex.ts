@@ -3486,6 +3486,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst Licht zündet die Kette! Radikalische Substitution",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/radikalkette",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.de.thumb.webp"
+      },
+      "en": {
+        "title": "Light Sparks the Chain! Radical Substitution",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/radikalkette/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im Dunkeln sofort entfärbt! Elektrophile Addition an der Doppelbindung",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/brom-addition",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.de.thumb.webp"
+      },
+      "en": {
+        "title": "Decolorized in the Dark! Electrophilic Addition at a Double Bond",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/brom-addition/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei Formeln für EIN Teilchen! Mesomerie verstehen",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/mesomerie",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Two Formulas for ONE Particle! Understanding Resonance",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/mesomerie/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Säure stoppt im Gleichgewicht, Lauge spaltet ganz! Esterreaktionen",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.thumb.webp"
+      },
+      "en": {
+        "title": "Acid Stops in Balance, Base Splits Completely! Ester Reactions",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Geladen und doch neutral! Zwitterionen und pH-Wert",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/zwitterionen-ph",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Charged Yet Neutral! Zwitterions and pH",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/zwitterionen-ph/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei Hände an jedem Baustein! Polykondensation zu Polyestern und Polyamiden",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/polykondensation",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Two Hands on Every Monomer! Polycondensation to Polyesters and Polyamides",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/polykondensation/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3918,6 +4026,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole",
       "en": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q1",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q1-reaktionen-und-makromolekuele",
+      "en": "/comics/chemie/q1-reaktionen-und-makromolekuele/en"
     },
     "coursePaths": {
       "de": "/comics/chemie",
