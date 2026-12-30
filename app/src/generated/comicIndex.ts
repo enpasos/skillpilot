@@ -3702,6 +3702,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ionen ganz ohne Säure! Autoprotolyse und Ionenprodukt",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/autoprotolyse",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Ions Without Any Acid! Autoprotolysis and Ionic Product",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/autoprotolyse/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Konzentration, anderer pH! Säurestärke und pKS-Wert",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/pks-werte",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Concentration, Different pH! Acid Strength and pKa",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/pks-werte/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elektronen im Draht, Ionen im Salz! Galvanische Zellen",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/galvanische-zelle",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.de.thumb.webp"
+      },
+      "en": {
+        "title": "Electrons in the Wire, Ions in the Salt! Galvanic Cells",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/galvanische-zelle/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Meeresspiegel Null Volt! Spannungsreihe und Zellspannung",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/spannungsreihe",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Volts as Sea Level! Electrochemical Series and Voltage",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/spannungsreihe/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Strom erzwingt die Umkehr! Elektrolyse und Poltausch",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/elektrolyse",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Forcing Redox in Reverse! Electrolysis and Polarity",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/elektrolyse/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kratzer im Lack, trotzdem kein Rost! Opferanode in Aktion",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/korrosionsschutz",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Scratched Coating, Zero Rust! Sacrificial Anodes in Action",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/korrosionsschutz/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4162,6 +4270,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/chemie/q2-energetik-kinetik-gleichgewicht",
       "en": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q3",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q3-saeure-base-und-elektrochemie",
+      "en": "/comics/chemie/q3-saeure-base-und-elektrochemie/en"
     },
     "coursePaths": {
       "de": "/comics/chemie",
