@@ -3378,6 +3378,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Summenformel, anderer Stoff! Homologe Reihe und Isomere",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/homologe-reihe-isomere",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Formula, Different Substance! Homologous Series and Isomers",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/homologe-reihe-isomere/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gas im Feuerzeug, fest als Kerze? Kräfte zwischen Molekülen",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/siedepunkt-und-kraefte",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.de.thumb.webp"
+      },
+      "en": {
+        "title": "Gas in a Lighter, Solid as Wax? Intermolecular Forces",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/siedepunkt-und-kraefte/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst sortieren, dann spalten! Destillationsturm und Cracken",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/fraktionierung-cracken",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.de.thumb.webp"
+      },
+      "en": {
+        "title": "First Sort, Then Split! Fractional Distillation and Cracking",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/fraktionierung-cracken/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mischt sich mit Wasser UND Benzin! Das zweiseitige Ethanol",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/ethanol-zwei-seiten",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "Mixes with Water AND Petrol! Two-Sided Ethanol",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/ethanol-zwei-seiten/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wein wird zu Essig — warum Propan-2-ol nicht? Alkanole oxidieren",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/oxidation-der-alkanole",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.de.thumb.webp"
+      },
+      "en": {
+        "title": "Wine Turns to Vinegar — Why Not Propan-2-ol? Oxidising Alcohols",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/oxidation-der-alkanole/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Silberspiegel oder Ziegelrot! Aldehyde von Ketonen trennen",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/silberspiegel-fehling",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.de.thumb.webp"
+      },
+      "en": {
+        "title": "Silver Mirror or Brick-Red! Telling Aldehydes from Ketones",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/silberspiegel-fehling/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3796,6 +3904,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/chemie/e1-stoffmenge-saeuren-redox",
       "en": "/comics/chemie/e1-stoffmenge-saeuren-redox/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-e2",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole",
+      "en": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/en"
     },
     "coursePaths": {
       "de": "/comics/chemie",
