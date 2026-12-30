@@ -28,5 +28,15 @@ export const comicCoursePathForLandscape = (landscapeId: string | undefined, lan
 export const comicCollectionPath = (language: string): string | undefined =>
   COMIC_COLLECTION_PATHS[language] ?? COMIC_COLLECTION_PATHS[COMIC_COLLECTION_DEFAULT_LANGUAGE]
 
+/** One comic per course, as a picture of what the collection holds. The courses added last stand for the others. */
+export const comicSamples = (language: string, count: number): readonly ComicPageLink[] => {
+  const firstOfCourse = new Map<string, ComicPageLink>()
+  for (const { pages } of COMICS) {
+    const page = pages[language], course = page?.path.split('/')[2]
+    if (page && course && !firstOfCourse.has(course)) firstOfCourse.set(course, page)
+  }
+  return [...firstOfCourse.values()].slice(-count)
+}
+
 export const isFirstPartyComicUrl = (url: string): boolean =>
   url.startsWith('https://skillpilot.com/comics/')

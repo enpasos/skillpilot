@@ -1,9 +1,9 @@
 import { useState, type CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { CourseLook, publicMapStart } from '../../utils/publicLearningMap'
-import { CourseArt } from './CourseArt'
-import { COURSE_SIGNS, LEVEL_SIGNS } from './courseSigns'
-import { readCourseFilter, writeCourseFilter, type CourseFilter } from './mapViewSettings'
+import { CourseBox } from '../courseBox/CourseBox'
+import { COURSE_SIGNS, LEVEL_SIGNS } from '../courseBox/courseSigns'
+import { readCourseFilter, writeCourseFilter, type CourseFilter } from '../../utils/courseFilter'
 
 /**
  * The start of „Lernkarte erkunden“: every finished course as a box of the same form, to be filtered by subject and by level.
@@ -44,19 +44,12 @@ export function CourseChoice({ start, language, onOpenHere }: {
       {group('level', label('Niveau', 'Level'), start.levels.map(level => ({ ...level, sign: LEVEL_SIGNS[level.id] })))}
     </div>
     <ul className="lum-course-list">{shown.map((course, index) => {
-      const Sign = COURSE_SIGNS[course.look], LevelSign = LEVEL_SIGNS[course.level]
       return <li key={course.path} style={{ '--place': index } as CSSProperties} data-row-start={(!filter.level && course.subject !== shown[index - 1]?.subject) || undefined}>
         <a className="lum-course" href={course.path} data-course={course.title} data-look={course.look} data-level={course.level} onClick={event => {
           if (course.here && !event.ctrlKey && !event.metaKey && !event.shiftKey && onOpenHere()) event.preventDefault()
         }}>
-          <CourseArt look={course.look} />
-          <span className="lum-course-sign"><Sign size={30} strokeWidth={1.8} aria-hidden="true" /></span>
-          <span className="lum-course-copy">
-            <small>{course.place}</small>
-            {/* A long compound breaks where its words meet. */}
-            <strong>{course.name.replace(/\Bwissenschaften$/u, '\u00adwissenschaften')}</strong>
-            <span className="lum-course-level"><LevelSign size={16} strokeWidth={2} aria-hidden="true" />{start.levels.find(({ id }) => id === course.level)?.title}</span>
-          </span>
+          <CourseBox look={course.look} place={course.place} name={course.name} levelSign={LEVEL_SIGNS[course.level]}
+            level={start.levels.find(({ id }) => id === course.level)?.title ?? ''} />
         </a>
       </li>
     })}</ul>

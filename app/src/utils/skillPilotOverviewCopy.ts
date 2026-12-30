@@ -16,11 +16,12 @@ export interface SkillPilotOverviewStatementCopy {
 export interface SkillPilotOverviewCopy {
   title: string
   description: string
-  cardDescription: string
+  /** The card on the start page. Its title is the tagline of the vision. */
+  card: { description: string; whitepaperAction: string; audioAction: string; contributeAction: string }
   formatsLabel: string
   formatNavigationLabel: string
-  disclosure: {
-    label: string
+  principles: {
+    title: string
     introduction: string
     vision: SkillPilotOverviewStatementCopy
     mission: SkillPilotOverviewStatementCopy
@@ -39,11 +40,16 @@ export const getSkillPilotOverviewCopy = (
     ? {
         title: 'SkillPilot at a glance',
         description: 'Discover the idea behind SkillPilot—listen, watch, or explore it in depth.',
-        cardDescription: 'The idea behind SkillPilot—listen, watch, or read.',
+        card: {
+          description: 'A curriculum becomes an open map of learning goals. An AI coach guides you through it, and SkillPilot remembers what you can do.',
+          whitepaperAction: 'Read the whitepaper',
+          audioAction: 'Listen · 6 min',
+          contributeAction: 'Get involved',
+        },
         formatsLabel: 'Available formats',
         formatNavigationLabel: 'Choose a format',
-        disclosure: {
-          label: 'Vision & Mission',
+        principles: {
+          title: 'Vision & Mission',
           introduction: 'Vision and mission describe our long-term goal and the path towards it.',
           vision: {
             heading: 'Our vision',
@@ -80,11 +86,16 @@ export const getSkillPilotOverviewCopy = (
     : {
         title: 'SkillPilot im Überblick',
         description: 'Lerne die Idee hinter SkillPilot kennen – zum Anhören, Ansehen oder vertieften Lesen.',
-        cardDescription: 'Die Idee hinter SkillPilot – anhören, ansehen oder lesen.',
+        card: {
+          description: 'Aus einem Lehrplan wird eine offene Karte aus Lernzielen. Ein KI-Coach begleitet dich, und SkillPilot merkt sich, was du kannst.',
+          whitepaperAction: 'Whitepaper lesen',
+          audioAction: 'Anhören · 6 Min.',
+          contributeAction: 'Mitmachen',
+        },
         formatsLabel: 'Verfügbare Formate',
         formatNavigationLabel: 'Format wählen',
-        disclosure: {
-          label: 'Vision & Mission',
+        principles: {
+          title: 'Vision & Mission',
           introduction: 'Vision und Mission beschreiben unser langfristiges Ziel und den Weg dorthin.',
           vision: {
             heading: 'Unsere Vision',

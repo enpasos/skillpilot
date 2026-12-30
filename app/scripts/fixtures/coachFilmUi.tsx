@@ -4,13 +4,12 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { PublicLandingPanels } from '../../src/components/PublicLandingPanels'
 import { LanguageProvider, useLanguage } from '../../src/contexts/LanguageContext'
 import { ThemeProvider } from '../../src/contexts/ThemeContext'
-import { useTranslation } from '../../src/hooks/useTranslation'
 import { PublicVideoView } from '../../src/views/PublicVideoView'
 import '../../src/index.css'
 
 function Home() {
-  const { language } = useLanguage(), { startPage } = useTranslation()
-  return <PublicLandingPanels language={language} accessBanner={startPage.banner} onStartLearning={() => { document.body.dataset.started = 'true' }} onOpenCoursePlanning={() => undefined} />
+  const { language } = useLanguage()
+  return <PublicLandingPanels language={language} onStartLearning={() => { document.body.dataset.started = 'true' }} onOpenCoursePlanning={() => undefined} />
 }
 function Address() { return <output data-testid="address" className="sr-only">{useLocation().pathname}</output> }
 

@@ -270,6 +270,19 @@ criteria stand in the
   (`check:goal-visualization-assets` compares them). Whatever is added to a
   page of SkillPilot for its looks carries information about the subject
   (Product Owner, 28 December 2026).
+- **The start page.** It answers in this order: what SkillPilot is (the story),
+  how learning with it feels (the film beside "Jetzt lernen"), what there is
+  to learn (the courses), what teachers find (comics, goal books, course
+  plans), and the idea behind it. Each link stands there once. The courses are
+  the boxes of the map with their colours and signs: a school subject opens
+  the choice of courses with this subject, a course outside the school opens
+  its map at once. A subject appears there as soon as one of its courses is
+  finished (`startPageCourses`). One sentence says what it costs and what a
+  learner needs, and names no lane that is only being tried out. A film, a
+  picture or a link that shows an older state leaves the page and keeps its
+  address. The picture that others see when a link to SkillPilot is shared
+  begins with the idea; it is `docs/readme/social-preview.png`, with a copy in
+  `app/public/images/` (Product Owner, 30 December 2026).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,
@@ -281,7 +294,7 @@ criteria stand in the
   and with reduced motion it waits for a click. After a change measure it in a
   real browser on Windows. `scripts/make_landing_story_pictures.py` renews the
   cards (Product Owner, 28 December 2026).
-- **The learning scene.** The scene "Coach" of the story opens a film of about
+- **The learning scene.** The button beside "Jetzt lernen" opens a film of about
   70 seconds, which `/coaching` shows on its own page. It has no video file:
   the browser draws it on the map of the story, and only the voices are loaded,
   after the click and below 500 KB per language. It follows a test conversation
@@ -311,8 +324,9 @@ criteria stand in the
   their own map. The address itself never says anything about a learner
   (27 December 2026). The server computes the path
   (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
-  and no catalog. The links named on the start page and in the map stand in
-  `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview
+  and no catalog. The links named in the choice of courses and on a path stand
+  in `goalPathExamples` (`app/src/utils/publicLearningMap.ts`), the start page
+  leads to one path through its story; the preview
   images come from `npm --prefix app run render:goal-path-previews`. A course
   still in progress says so on its paths. The path view replaced the
   technical requirement view of the Explorer; do not rebuild that view.

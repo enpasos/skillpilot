@@ -506,8 +506,8 @@ const App: React.FC = () => {
     const baseTitle = 'SkillPilot'
     const defaultDescription =
       language === 'en'
-        ? 'Your personal AI learning companion.'
-        : 'Dein personalisierter Lern-Navigator.'
+        ? 'SkillPilot turns a curriculum into an open map of learning goals, guides you through it with an AI coach and saves what you have mastered.'
+        : 'SkillPilot macht aus einem Lehrplan eine offene Karte aus Lernzielen. Ein KI-Coach begleitet dich, und SkillPilot merkt sich, was du kannst.'
 
     const privacyDescription =
       language === 'en'
@@ -671,7 +671,7 @@ const App: React.FC = () => {
         : path === '/lernziel-feedback'
           ? 'noindex, follow'
           : 'index, follow'
-    const imageUrl = `${window.location.origin}/favicon/web-app-manifest-512x512.png`
+    const imageUrl = `${window.location.origin}/images/social-preview.png`
 
     document.title = title
     document.documentElement.lang = metadataLanguage

@@ -37,6 +37,7 @@
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+@media (max-width: 479px) { .public-landing-eyebrow { font-size: 10.5px; letter-spacing: .05em; } }
 .public-landing-hero-title {
   position: relative;
   margin-top: 14px;
@@ -66,7 +67,22 @@
 }
 .public-landing-hero-primary svg { color: inherit; }
 .public-landing-hero-primary:hover { background: #d97706; color: #111827; }
-.public-landing-hero-access { position: relative; max-width: 400px; margin-top: 25px; }
+.public-landing-hero-film { min-height: 44px; padding: 10px 17px; border-color: #e3ddd0; background: rgb(255 255 255 / 92%); color: #26323d; font-size: 14px; font-weight: 600; text-align: left; }
+.public-landing-hero-film > svg { flex-shrink: 0; color: #b45309; }
+.public-landing-hero-film:hover { border-color: #f59e0b; background: #fff; color: #92400e; }
+.dark .public-landing-hero-film { border-color: #55636f; background: rgb(35 46 53 / 92%); color: #f1f5f9; }
+.dark .public-landing-hero-film > svg { color: #fbbf24; }
+.dark .public-landing-hero-film:hover { border-color: #d99a06; background: #2b3942; color: #fde68a; }
+.public-landing-hero-access { position: relative; max-width: 430px; margin-top: 18px; }
+/* Real comics as a fan of sheets. */
+.landing-comics { display: flex; flex: none; align-self: flex-start; padding: 4px 10px 8px 6px; }
+.landing-comics > img { width: 104px; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 3px 10px rgb(0 0 0 / 16%); transition: transform .25s ease; }
+.landing-comics > img + img { margin-left: -40px; }
+.landing-comics > :first-child { transform: rotate(-5deg); }
+.landing-comics > :last-child { transform: rotate(5deg); }
+.landing-comics:hover > :first-child { transform: rotate(-8deg) translateX(-5px); }
+.landing-comics:hover > :last-child { transform: rotate(8deg) translateX(5px); }
+@media (prefers-reduced-motion: reduce) { .landing-comics > img { transition: none; } }
 .dark .public-landing-page { background: #171e22; }
 .dark .public-landing-hero { background: #1d282d; }
 .dark .public-landing-eyebrow { color: #dec19f; }

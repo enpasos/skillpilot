@@ -54,8 +54,7 @@ try {
   await Promise.all([
     visit('/', {}, async (page, tracks) => {
       const story = page.getByTestId('public-landing-story')
-      await page.getByTestId('public-landing-story-coach').click()
-      const open = page.getByTestId('public-landing-story-film')
+      const open = page.getByTestId('public-landing-action-film')
       assert.equal(await open.innerText(), FILM_COPY.de.open)
       assert.deepEqual(tracks, [], 'nothing of the film is loaded before somebody asks for it')
       await open.click()
@@ -88,8 +87,7 @@ try {
     }),
 
     visit('/', {}, async page => {
-      await page.getByTestId('public-landing-story-coach').click()
-      await page.getByTestId('public-landing-story-film').click()
+      await page.getByTestId('public-landing-action-film').click()
       await goTo(page, 'de', 5)
       const end = page.getByTestId('coach-film-end')
       await end.waitFor()

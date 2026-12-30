@@ -26,6 +26,7 @@ import { getLearningScopeRelations } from './scopeRelations'
 import { getOutsideConnections } from './outsideConnections'
 import { OutsideConnectionRails } from './OutsideConnectionRails'
 import { comicPageForGoal } from '../../utils/comicLinks'
+import '../courseBox/courseBox.css'
 import './learningUnitMap.css'
 
 /** A box has the colour of its course. What another subject only prepares there does not change it. */

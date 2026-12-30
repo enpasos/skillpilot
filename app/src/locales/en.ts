@@ -1,6 +1,6 @@
 export const en = {
     startPage: {
-        subtitle: "Start in 5 minutes.",
+        subtitle: "Every learner has a next step.",
         cards: {
             whitepaper: {
                 title: "Concept",
@@ -183,10 +183,6 @@ export const en = {
                 title: "Stored locally",
                 text: "Course data stays on this device. Choose the curriculum when creating each course."
             }
-        },
-        banner: {
-            text: "**SkillPilot is free.** The learning beta runs with Claude Pro in your browser and the Claude app, including voice mode. The SkillPilot plugin for ChatGPT Desktop is also available as a beta. We are trying Gemini in controlled tests with a separately configured test connection; public access is not yet set up.",
-            linkLabel: "Compare access options"
         },
         links: {
             faq: "FAQ",

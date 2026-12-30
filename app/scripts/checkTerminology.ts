@@ -126,14 +126,6 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
   {
     ruleId: 'TRM-001',
     path: 'app/scripts/testPublicOverviewUi.tsx',
-    line: 59,
-    column: 78,
-    found: 'Wissenslandschaften',
-    lineSha256: '684fbf08d53b563eea7b2e73cf0e8151727f1eda5bc44c4ae45db270c4a5c2e3',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'app/scripts/testPublicOverviewUi.tsx',
     line: 96,
     column: 30,
     found: 'Wissenslandschaften',
@@ -142,7 +134,7 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
   {
     ruleId: 'TRM-001',
     path: 'app/src/utils/skillPilotOverviewCopy.ts',
-    line: 97,
+    line: 108,
     column: 47,
     found: 'Wissenslandschaften',
     lineSha256: '7bebb5107399a1b5f33a292f96816ed3694ef40ae3d4b5a8cf1b6dd9af8ef8c7',
