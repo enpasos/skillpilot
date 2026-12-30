@@ -49,7 +49,7 @@ const publicSitemap = readFileSync(
 )
 
 ensure(
-  /const PUBLIC_GOAL_BOOK_PROMOTION_ENABLED = true/u.test(publicLandingPanelsSource),
+  /<Link to="\/lernzielbuch" data-testid="public-landing-action-goal-book"/u.test(publicLandingPanelsSource),
   'the explicit product-owner decision must expose the read-only learning-goal book on the public start page',
 )
 ensure(
