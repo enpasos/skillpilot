@@ -712,6 +712,22 @@ test('a selection takes a half-year, a course level or named blocks, in the orde
     [{ blocks: 'an-unknown-gas,alchemy' }, /Unknown building block\(s\): alchemy/u], [{ blocks: 'burning,an-unknown-gas' }, /need separate walks/u]]) assert.throws(() => chooseBlocks(FILE, options), message)
 })
 
+test('a mixed term walks only its own blocks and restores what they need from a shared block', () => {
+  const { course, view } = school()
+  const file = { ...FILE, blocks: FILE.blocks.map(block => ['gas', 'basic'].includes(block.id) ? { ...block, from: 'wirtschaft' } : block) }
+  course.goals.get('y1').requires = ['g1']
+  for (const options of [{ term: 'E1' }, { blocks: 'purity-and-yield' }]) {
+    const chosen = chooseBlocks(file, options)
+    const plan = selectionPlan(selectedCourse(course, chosen), chosen, selectionFocus(view, chosen))
+    assert.deepEqual(plan.selection.focusIds, ['composition:view:structure:yield'])
+    assert.deepEqual(plan.targetGoalIds, ['y1', 'y2', 'ty'])
+    assert.deepEqual(seededGoalIds(course, plan.learner).sort(), ['g1', 'mole', 'opening-2'])
+  }
+  assert.throws(() => chooseBlocks(file, { blocks: 'purity-and-yield,an-unknown-gas' }), /an-unknown-gas is walked in wirtschaft/u)
+  assert.deepEqual(chooseBlocks(file, { term: 'Q1', level: 'GK' }).blocks, [])
+  assert.deepEqual(chooseBlocks(file, { term: 'Q1', level: 'LK' }).blocks.map(block => block.id), ['elevated'])
+})
+
 test('the deck of another folder may come due on the way; its card check saves it', () => {
   const recall = { source: 'skillpilot', name: 'record_skillpilot_verified_recall_results', input: {}, outcome: { ok: true } }
   const walked = (tools, courseDecks) => {
@@ -1015,6 +1031,7 @@ test('each confirmed block gets its evidence: its own turns, the walk it comes f
     // The records enter the register while the block is the walked one and the file is untouched.
     const { valid, changed } = walkedRecords(directory, cut.blocks)
     assert.deepEqual([valid.map(({ entry }) => entry.unitId), changed], [['gas'], []])
+    assert.deepEqual(walkedRecords(directory, cut.blocks.map(block => ({ ...block, from: 'wirtschaft' }))).valid, [])
     const edited = walkedRecords(directory, cut.blocks.map(block => ({ ...block, contentSha256: 'sha256:edited' })))
     assert.deepEqual([edited.valid, edited.changed.map(({ entry }) => entry.file)], [[], ['an-unknown-gas-chat-manual.json']])
     writeFileSync(join(directory, 'evidence', records[0].file), bytes.replace('confirmed', 'Confirmed'))
@@ -1094,6 +1111,20 @@ test('a part of the way names the seam of two terms of the course or its complet
   for (const wrong of [{ part: 'E1-Q1', level: 'GK' }, { part: '8-9', level: 'SekI' }, { part: 'exam', level: 'Q1' }, { part: 'exam' }]) assert.throws(() => choosePart(WAY_FILE, wrong))
   assert.deepEqual([walkArguments(['--course', 'chemie', '--part', 'E1-E2', '--level', 'GK', '--mode', 'both']).part, walkArguments(['--course', 'chemie', '--part', 'exam', '--level', 'SekI']).level], ['E1-E2', 'SekI'])
   for (const wrong of [['--part', 'exam', '--level', 'GK'], ['--course', 'chemie', '--part', 'exam'], ['--course', 'chemie', '--part', 'exam', '--level', 'GK', '--term', 'Q3'], ['--course', 'chemie', '--term', 'E1', '--level', 'SekI']]) assert.throws(() => walkArguments(wrong))
+})
+
+test('a seam keeps shared blocks on both sides and the exam restores both', () => {
+  const { course, view } = wayCourse()
+  const share = id => ['yield', 'later'].includes(id) ? { from: 'wirtschaft' } : {}
+  const file = { ...WAY_FILE, blocks: WAY_FILE.blocks.map(block => ({ ...block, ...share(block.id) })) }
+  course.blocks = course.blocks.map(block => ({ ...block, ...share(block.unitId) }))
+  const plan = part => partPlan(course, choosePart(file, { part, level: 'GK' }), view)
+  const seam = plan('E1-E2')
+  assert.deepEqual(seam.taskIds, ['ty'])
+  assert.deepEqual(seam.blocks[0].material, material('ty'))
+  assert.deepEqual(seam.part.nextGoalIds, ['l1', 'tl'])
+  assert.deepEqual(seam.learner.passedIds, ['g1', 'tg', 'y1', 'y2', 'extra', 'grade9', 'mole'])
+  assert.deepEqual(plan('exam').learner.passedIds.slice(0, 8), ['g1', 'tg', 'y1', 'y2', 'ty', 'l1', 'tl', 'b1'])
 })
 
 test('the learner of a seam has passed everything before it, the one of a paper every block', () => {

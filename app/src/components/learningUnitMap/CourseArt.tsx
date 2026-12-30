@@ -14,6 +14,12 @@ const hexagon = (cx: number, cy: number, r: number) => range(0, 5, 1).map(corner
 const RINGS = [hexagon(82, 62, 21), hexagon(82 + 21 * Math.sqrt(3), 62, 21)]
 /** The Planck curve with its peak at 44 to the right and 36 up. Hotter by the factor a it is a times as wide and a³ times as high. */
 const PLANCK = range(0, 132, 3).map((x, index) => `${index ? 'L' : 'M'}${x} ${round(-36 / 1.4214 * (x / 15.595) ** 3 / (Math.expm1(x / 15.595) || 1))}`).join('')
+/** A parliament from above. Neither side has a majority, so the small group in the middle decides. */
+const SEATS = [28, 44, 60, 76].flatMap(radius => {
+  const seats = Math.round(radius * Math.PI / 13.5)
+  return range(0, seats - 1, 1).map(seat => (seat + .5) / seats).map(share => ({
+    x: round(96 - radius * Math.cos(share * Math.PI)), y: round(102 - radius * Math.sin(share * Math.PI)), group: share < .42 ? 0 : share < .58 ? 1 : 2 }))
+})
 const closed = (points: { x: number; y: number }[]) => `M${points.map(({ x, y }) => `${x} ${y}`).join('L')}Z`
 
 const PICTURES: Readonly<Record<CourseLook, () => React.ReactNode>> = {
@@ -51,6 +57,11 @@ const PICTURES: Readonly<Record<CourseLook, () => React.ReactNode>> = {
     {ORBITS.map(entry => <circle key={entry.rx} r={entry.r} className="lum-art-solid lum-art-planet"
       style={{ offsetPath: `path("${orbit(entry)}")`, offsetDistance: `${entry.at}%`, '--at': `${entry.at}%`, '--turn': `${entry.rx / 9}s` } as React.CSSProperties} />)}
   </g>,
+  politics: () => <>
+    {[1, 1, .38].map((opacity, group) => <g key={group} className={`lum-art-solid${group === 1 ? ' lum-art-middle' : ''}`} opacity={opacity}>
+      {SEATS.filter(seat => seat.group === group).map(({ x, y }) => <circle key={`${x} ${y}`} cx={x} cy={y} r="4.6" />)}</g>)}
+    <path d="M84 109H108M89 109V100H103V109" strokeWidth="2.4" />
+  </>,
   'linear-algebra': () => <g className="lum-art-plane">
     <path d={`${range(-60, 180, 20).map(x => `M${x} -90V90`).join('')}${range(-80, 80, 20).map(y => `M-100 ${y}H200`).join('')}`} strokeWidth="1" opacity=".32" />
     <path d="M0 0H60V-40H0Z" className="lum-art-solid" stroke="none" opacity=".22" /><path d="M0 -40H60V0" strokeWidth="1.6" strokeDasharray="4 3" opacity=".7" />

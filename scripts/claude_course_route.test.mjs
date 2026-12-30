@@ -3,6 +3,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readSchoolCourse } from './claude_block_walkthrough.mjs'
 import {
   blocksOnTheWay, coachStep, findings, goalsOfAreas, leftOpenIds, nextArea, parseArguments, regularGoalIds, routeDocument, walkRoute, writeDocument,
 } from './claude_course_route.mjs'
@@ -127,6 +128,18 @@ test('a learner passes the whole course in both modes and comes past what stays 
     assert.deepEqual(JSON.parse(written), document)
     assert.ok(!/learner|session|token/u.test(written.replace(/a new learner|the tools/gu, '')), 'The evidence names no learner and no session')
   }
+})
+
+test('the route across grades 8 and 9 follows Politics and Economics through both shared blocks at the seam', () => {
+  const file = readSchoolCourse('politik-und-wirtschaft')
+  const lower = file.blocks.filter(block => block.level === 'I').map(block => ({ ...block, unitId: block.id }))
+  const seam = lower.findIndex(block => block.term === '9')
+  assert.deepEqual(lower.slice(seam - 1, seam + 1).map(block => block.from), ['wirtschaft', 'wirtschaft'])
+  const steps = lower.flatMap(block => [...block.goalIds, block.taskId].map(goalId => ({ goalId })))
+  const way = blocksOnTheWay(steps, lower)
+  assert.ok(way.every(block => block.closedByTask && block.title))
+  assert.deepEqual(way.map(block => block.unitId), lower.map(block => block.id))
+  assert.deepEqual(way.slice(seam - 1, seam + 1).map(block => block.term), ['8', '9'])
 })
 
 test('a way that ends too early is a finding', async () => {

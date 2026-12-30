@@ -30,6 +30,7 @@ import {
   UnitGraph, validateLearningUnits, validateOfferedScopes,
   type OfferedMembershipClass, type UnitFinding, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
+import { withLentGoals } from './lib/lendingSubjects'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { checkViewLearningUnits, type SourceCatalogWithoutView } from './lib/viewLearningUnits'
 import {
@@ -138,7 +139,10 @@ async function main(): Promise<number> {
     reviewRecordExists: (path) => existsSync(resolve(root, path)),
   })
   const findings: UnitFinding[] = [...result.findings, ...(offered ? validateOfferedScopes(result.catalogs, graph, offered) : [])]
-  const canonicalByLandscape = new Map(allLandscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
+  // A view also teaches the blocks its course takes from another subject, so its catalog is read with their goals.
+  const taught = allLandscapes.map((landscape) => withLentGoals(root, landscape as unknown as SkillLandscape))
+  const canonicalByLandscape = new Map(taught.map((landscape) => [landscape.landscapeId, landscape]))
+  const taughtGraph = new UnitGraph(taught as unknown as UnitGraphLandscape[])
   const materials = existsSync(resolve(root, 'curricula/unit-learning-materials.json')) ? readUnitMapMaterials(resolve(root, 'curricula')) : []
   // Each Gymnasium subject as delivered without a view; its name is the folder of its views, else its catalog's subject
   // in the folders' spelling (lower case, words joined by hyphens).
@@ -148,7 +152,7 @@ async function main(): Promise<number> {
       ?? String((landscape as { subject?: unknown }).subject ?? landscape.landscapeId).toLowerCase().split(/\s+/u).join('-'),
     landscape: landscape as unknown as SkillLandscape,
   }))
-  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph, undefined, { materials, catalogs })
+  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, taughtGraph, undefined, { materials, catalogs })
   for (const ledger of result.ledgers) {
     const open = ledger.unownedGoals
     console.log(`${ledger.landscapeId} (${ledger.completeness}): ${ledger.ownedGoals}/${ledger.atomicGoals} atomic goals owned;`
@@ -176,7 +180,7 @@ async function main(): Promise<number> {
       ...(typeof view.viewFormatVersion === 'string' ? { viewFormatVersion: view.viewFormatVersion } : {}) }
   })
   if (viewCheck.configurations.length) {
-    const report = buildViewUnitFindingsReport(viewCheck, reported, graph,
+    const report = buildViewUnitFindingsReport(viewCheck, reported, taughtGraph,
       new Map(catalogs.map(({ landscape }) => [landscape.landscapeId, catalogScopes(landscape.landscapeId, views)])))
     const reportPath = resolve(root, options.report)
     mkdirSync(dirname(reportPath), { recursive: true })

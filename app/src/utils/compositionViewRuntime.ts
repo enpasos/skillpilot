@@ -573,6 +573,7 @@ const createSyntheticStructureGoal = ({
   contains,
   treeOrder,
   isRoot,
+  sharedGoalIds = [],
 }: {
   entry: LandscapeEntry
   view: CompositionView
@@ -580,6 +581,7 @@ const createSyntheticStructureGoal = ({
   contains: string[]
   treeOrder: number
   isRoot: boolean
+  sharedGoalIds?: string[]
 }): UiGoal => ({
   id: `composition:${view.viewId}:structure:${node.id}`,
   landscapeId: entry.meta.landscapeId,
@@ -618,6 +620,8 @@ const createSyntheticStructureGoal = ({
     // composition endpoint, including native GK/LK merges. It is not inferred
     // from a label, canonical phase or the position of a support reference.
     ...(view.stagePlanProjection ? { stagePlanProjection: view.stagePlanProjection } : {}),
+    // Targets of another catalog: the course teaches a whole block of that subject, so here they count as its own.
+    ...(sharedGoalIds.length ? { compositionSharedGoalIds: sharedGoalIds } : {}),
   },
   type: 'cluster',
   nodeKind: 'tutor',
@@ -811,6 +815,8 @@ const buildSyntheticGoalsForNodes = (
       contains: childIds,
       treeOrder: siblingOrder,
       isRoot: false,
+      sharedGoalIds: node.children.flatMap((child) => child.kind === 'goalEntry' && childIds.includes(child.goalId)
+        && goalById.get(child.goalId)?.landscapeId !== entry.meta.landscapeId ? [child.goalId] : []),
     })
     syntheticGoals.push(syntheticGoal)
     return syntheticGoal.id
@@ -1078,10 +1084,12 @@ export const applyMatchedCompositionRouteGoalProjection = (
   })
 }
 
+/** @param deliveredEntries all catalogs at hand, also those of subjects that get no tree of their own */
 export const applyCompositionViewProjection = (
   entries: LandscapeEntry[],
   rawView: unknown,
   learnerLanguage = 'de',
+  deliveredEntries: LandscapeEntry[] = entries,
 ): LandscapeEntry[] => {
   if (!rawView) return entries
 
@@ -1097,20 +1105,28 @@ export const applyCompositionViewProjection = (
       return rootGoal ? [[entry.meta.landscapeId, rootGoal.id] as const] : []
     }),
   )
+  const referencedGoalIds = new Set<string>()
+  view.rootNodes.forEach((node) => collectReferencedGoalIds(node, referencedGoalIds, rootGoalIdByLandscapeId))
+  // A course can teach whole blocks of another subject. If that subject has no tree of its own here, because the
+  // learner did not choose it, the goals of these blocks join this course from the delivered catalogs. What the course
+  // only needs from another subject is no target of its view and stays a foundation.
+  const borrowedGoalById = new Map(deliveredEntries.flatMap((entry) => entry.goals)
+    .filter((goal) => referencedGoalIds.has(goal.id) && !goalByIdAcrossEntries.has(goal.id))
+    .map((goal) => [goal.id, goal] as const))
+  borrowedGoalById.forEach((goal, goalId) => goalByIdAcrossEntries.set(goalId, goal))
   const { prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(
     view.rootNodes,
     goalByIdAcrossEntries,
     rootGoalIdByLandscapeId,
   )
 
-  return entries.map((entry) => {
-    if (entry.meta.landscapeId !== view.landscapeId) {
-      return entry
+  return entries.map((listed) => {
+    if (listed.meta.landscapeId !== view.landscapeId) {
+      return listed
     }
+    const entry = borrowedGoalById.size > 0 ? { ...listed, goals: [...listed.goals, ...borrowedGoalById.values()] } : listed
 
-    const referencedGoalIds = new Set<string>()
     const presentationByGoalId = new Map<string, CanonicalSubtreePresentation>()
-    view.rootNodes.forEach((node) => collectReferencedGoalIds(node, referencedGoalIds, rootGoalIdByLandscapeId))
     collectCanonicalSubtreePresentation(view.rootNodes, presentationByGoalId, rootGoalIdByLandscapeId)
 
     const presentReferencedGoalIds = Array.from(referencedGoalIds).filter((goalId) => goalByIdAcrossEntries.has(goalId))

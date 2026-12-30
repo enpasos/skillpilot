@@ -74,7 +74,8 @@ export function buildUnitFlashcardActions(
   const filterTags = getSrsFilterTagsForGoal(memoryGoal)
   const allowedOrigins = UNIT_MAP_DECK_ORIGINS.find(rule =>
     rule.deckId === memoryId && rule.viewId === memoryGoal.extendedData?.compositionViewId)?.goalIds
-  const deckBoards = new Set(homePath.slice(0, -1))
+  const deckBoards = new Set([homePath, ...memoryEntry.places?.map(({ boardId }) => [...fixture.entryPaths?.[boardId] ?? [], memoryId]) ?? []]
+    .flatMap(path => path.slice(0, -1)))
   const contentGoals = new Map<string, string[]>()
   // Atomic content goals of the deck's subject; assessments, decks, orientations and preparation entries are none.
   const collect = (id: string): string[] => {

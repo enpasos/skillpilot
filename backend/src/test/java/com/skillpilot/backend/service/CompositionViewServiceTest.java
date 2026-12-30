@@ -111,6 +111,7 @@ class CompositionViewServiceTest {
     private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String CANONICAL_BIOLOGY_ID = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String CANONICAL_ECONOMICS_ID = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+    private static final String CANONICAL_POLITICS_ID = "51b60137-46e8-5498-973e-ea38bb32f327";
     private static final String CANONICAL_HISTORY_ID = "92406d94-e3c1-58ec-b7c6-12122278d25a";
     private static final List<String> LAENDER = List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH",
             "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH");
@@ -679,7 +680,7 @@ class CompositionViewServiceTest {
         CompositionViewService service = createService();
         Set<String> withoutView = new TreeSet<>();
         for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID,
-                CANONICAL_ECONOMICS_ID)) {
+                CANONICAL_ECONOMICS_ID, CANONICAL_POLITICS_ID)) {
             for (String land : LAENDER) {
                 for (String stage : List.of("SekI", "SekII", "CrossStage")) {
                     for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
@@ -724,7 +725,7 @@ class CompositionViewServiceTest {
 
     /**
      * Every Land took over the common course of Economics on 28 December 2026. The sections its earlier view had resolve
-     * by their address, name goals of the catalog and stay out of today's tree; other subjects have none. A package
+     * by their address, name goals of the catalog and stay out of today's tree. A package
      * holds its own views only.
      */
     @SuppressWarnings("unchecked")
@@ -767,6 +768,69 @@ class CompositionViewServiceTest {
         }
     }
 
+    /** The old view had no course dimension. Only an exact Land and stage supplied a section tree. */
+    @Test
+    void politicsReadsOneFormerTreeInBothCoursesAndTheCatalogWhereThereWasNoView() {
+        var service = createService();
+        for (String land : LAENDER) {
+            String prefix = land.toLowerCase(java.util.Locale.ROOT) + "-gym-";
+            String base = prefix + "politics-economics";
+            String gk = base + "-gk";
+            String lk = base + "-lk";
+            String both = "merged:" + lk + "+" + gk;
+            var noProfile = service.findLearnerScopeView(CANONICAL_POLITICS_ID,
+                    Map.of("schoolForm", "Gymnasium", "stage", "CrossStage", "jurisdiction", land));
+            assertThat(noProfile).containsEntry("viewId", both);
+            if ("DE-HE".equals(land)) {
+                String old = base + "-crossstage";
+                String node = old + "-memory";
+                var section = service.resolveStructureReference("composition:" + old + ":structure:" + node,
+                        Map.of(both, noProfile));
+                assertThat(section.syntheticGoalId()).isEqualTo("composition:" + both + ":structure:" + node);
+            }
+            var original = service.formerLandSections(gk);
+            assertThat(original.isEmpty()).as(land).isEqualTo("DE-BY".equals(land));
+            for (String view : List.of(lk, both)) {
+                var sections = service.formerLandSections(view);
+                assertThat(sections).hasSize(original.size());
+                original.forEach((address, goals) ->
+                        assertThat(sections.get(address.replace(":" + gk + ":", ":" + view + ":"))).isEqualTo(goals));
+            }
+            String lower = prefix + "seki-politics-economics";
+            assertThat(service.formerLandSections(lower).isEmpty()).as(lower)
+                    .isEqualTo(Set.of("DE-BY", "DE-NI", "DE-BW").contains(land));
+            for (String profile : List.of("gk", "lk")) {
+                String upper = prefix + "sekii-politics-economics-" + profile;
+                assertThat(service.formerLandSections(upper)).isEmpty();
+                assertThat(service.formerCourseGoals(Set.of(upper), CANONICAL_POLITICS_ID))
+                        .isNotEmpty().containsExactlyInAnyOrderElementsOf(NationalPlanHistory.formerTargets(upper));
+                assertThat(service.formerCourseGoals(Set.of(upper), CANONICAL_ECONOMICS_ID)).isEmpty();
+            }
+        }
+    }
+
+    /**
+     * A learner without a profile gets both courses of Politics and Economics together. That answer must not claim the
+     * duration it was asked for: the setup would otherwise ask every learner without a Land for G8 or G9.
+     */
+    @SuppressWarnings("unchecked")
+    @Test
+    void politicsWithoutAProfileOffersNoDuration() {
+        var service = createService();
+        for (String stage : List.of("CrossStage", "SekII")) {
+            for (String duration : List.of("G8", "G9")) {
+                for (Map<String, String> land : List.of(Map.<String, String>of(), Map.of("jurisdiction", "DE-HE"))) {
+                    var scope = new LinkedHashMap<>(Map.of("schoolForm", "Gymnasium", "stage", stage, "durationModel", duration));
+                    scope.putAll(land);
+                    var view = service.findLearnerScopeView(CANONICAL_POLITICS_ID, scope);
+                    assertThat((String) view.get("viewId")).as(scope.toString()).startsWith("merged:");
+                    assertThat((Map<String, Object>) view.get("scope")).as(scope.toString())
+                            .containsEntry("courseProfile", "GK+LK").doesNotContainKey("durationModel");
+                }
+            }
+        }
+    }
+
     /** A combined course merges its trees against the catalog. A changed catalog renews what is read from them as well. */
     @Test
     void theEarlierSectionsOfACombinedCourseAreReadAgainAfterAChangeOfTheCatalog() throws IOException {
@@ -790,19 +854,22 @@ class CompositionViewServiceTest {
     }
 
     /**
-     * A plan can name a goal directly that no topic of its earlier course named. Only Economics finds it by the goals the
-     * course lost, without a Land and in a Land. The other subjects read the earlier tree alone: the structure of DNA in
+     * The two subjects with replaced Land views find a directly selected goal even outside their earlier tree.
+     * The other subjects read the earlier tree alone. For example, the structure of DNA in
      * the lower stage of Biology had no place there.
      */
     @SuppressWarnings("unchecked")
     @Test
-    void onlyEconomicsFindsAnEarlierGoalThatItsTreeDidNotName() {
+    void onlySubjectsWithReplacedLandViewsFindEarlierGoalsOutsideTheirTrees() {
         CompositionViewService service = createService();
         for (String view : List.of("de-de-gym-seki-economics", "de-he-gym-seki-economics")) {
             Set<String> lost = NationalPlanHistory.formerTargets(view);
             assertThat(service.formerCourseGoals(Set.of(view), CANONICAL_ECONOMICS_ID)).as(view).containsAll(lost);
             assertThatThrownBy(lost::clear).isInstanceOf(UnsupportedOperationException.class);
         }
+        String politics = "de-de-gym-seki-politics-economics";
+        assertThat(service.formerCourseGoals(Set.of(politics), CANONICAL_POLITICS_ID))
+                .isNotEmpty().containsExactlyInAnyOrderElementsOf(NationalPlanHistory.formerTargets(politics));
         String structureOfDna = "0daa79f6-8f61-5506-98f9-65db83062ba8";
         assertThat(NationalPlanHistory.formerTargets("de-de-gym-seki-biology")).contains(structureOfDna);
         assertThat(service.formerCourseGoals(Set.of("de-de-gym-seki-biology"), CANONICAL_BIOLOGY_ID))

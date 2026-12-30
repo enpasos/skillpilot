@@ -28,6 +28,8 @@ import {
 } from './deterministicZip32'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { readPreparationEvidence } from './subjectExportPreparationEvidence'
+import { sharedBlockTargets, type SharedBlock, type SharedBlockEvidence } from './subjectExportSharedBlocks'
+import { lentBlocks } from './lib/lendingSubjects'
 import { collectCompositionProjectionRoleGoalIds, type CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   legacySubjectExportGoalVisualizationPath,
@@ -1892,6 +1894,7 @@ export const collectExternalCompositionGoalReferences = (
   externalIndex: ReadonlyMap<string, SubjectExportExternalGoalOwner>,
   errors: string[],
   preparationGraph?: ReadonlyMap<string, { requires?: readonly string[]; contains?: readonly string[] }>,
+  lent: { blocks: readonly SharedBlock[]; deckIds: ReadonlySet<string> } = { blocks: [], deckIds: new Set() },
 ): JsonValue[] => {
   const references: JsonValue[] = []
   let graph = preparationGraph
@@ -1921,16 +1924,23 @@ export const collectExternalCompositionGoalReferences = (
     if (!isJsonObject(data)) return
     assertSupportedCompositionViewFormat(data, path)
     const fromViewId = typeof data.viewId === 'string' ? data.viewId : data.id
+    let sharedTargets: ReadonlyMap<string, SharedBlockEvidence> | undefined
+    const sharedEvidence = (goalId: string) => (sharedTargets ??= sharedBlockTargets(
+      (Array.isArray(data.rootNodes) ? data.rootNodes : []) as unknown as CompositionViewNode[], graph ?? new Map(), {
+        blocks: lent.blocks, ownerOf: (id) => externalIndex.get(id)?.targetLandscapeId, isDeck: (id) => lent.deckIds.has(id),
+      })).get(goalId)
     const visit = (node: JsonValue) => {
       if (!isJsonObject(node)) return
       if (typeof node.goalId === 'string' && !localGoalIds.has(node.goalId)) {
         const owner = externalIndex.get(node.goalId)
         const preparation = node.projectionRole === 'target' ? preparationIsRequired(node, data) : null
+        const shared = !preparation && node.kind === 'goalEntry' && (node.projectionRole ?? 'target') === 'target'
+          ? sharedEvidence(node.goalId) : undefined
         if (!owner || !owner.targetLandscapeId || !owner.targetSubject || !owner.targetTitle) {
           errors.push(`Unresolved external composition reference from ${path} to ${node.goalId}`)
         } else if (typeof fromViewId !== 'string'
           || !['goalEntry', 'canonicalSubtree'].includes(String(node.kind))
-          || (node.projectionRole !== 'prerequisiteOnly' && !preparation)) {
+          || (node.projectionRole !== 'prerequisiteOnly' && !preparation && !shared)) {
           errors.push(`External composition reference needs an explicit prerequisite role or verified acquisition path in ${path}: ${node.goalId}`)
         } else {
           const { goalId, ...metadata } = owner
@@ -1938,10 +1948,11 @@ export const collectExternalCompositionGoalReferences = (
             fromViewId,
             fromViewPath: path,
             nodeKind: node.kind,
-            projectionRole: node.projectionRole,
+            projectionRole: shared ? 'target' : node.projectionRole,
             targetGoalId: goalId,
             ...metadata,
             ...(preparation ? { preparationEvidence: preparation } : {}),
+            ...(shared ? { sharedBlockEvidence: shared } : {}),
           })
         }
       }
@@ -2462,12 +2473,15 @@ const main = () => {
   }
   const memoryCardReviewAudits = selectMemoryCardReviewAudits(canonicalLandscapeId, errors)
   const externalGoalReferences = collectExternalGoalReferences(canonicalPath, canonicalData, errors)
+  const lent = lentBlocks(repoRoot, canonicalLandscapeId)
   const externalViewGoalReferences = collectExternalCompositionGoalReferences(
     compositionViews,
     new Set((Array.isArray(canonicalData.goals) ? canonicalData.goals : [])
       .filter(isJsonObject).flatMap((goal) => typeof goal.id === 'string' ? [goal.id] : [])),
     canonicalGoalIndex(canonicalPath),
     errors,
+    undefined,
+    lent,
   )
   const sourceOriginalUrlIssues = sourceExtractionJsonFiles.flatMap(sourceExtractionOriginalUrlIssues)
   errors.push(...sourceOriginalUrlIssues)
@@ -2565,6 +2579,7 @@ const main = () => {
       note: 'Cross-subject references and verified acquisition placements. Preparation graph excerpts verify all acquisition-path edges; they do not import learner results or make this package standalone.',
       references: externalGoalReferences,
       viewReferences: externalViewGoalReferences,
+      ...(lent.blocks.length ? { sharedBlocks: lent.blocks } : {}),
       preparationCanonicalGraphs: collectPreparationCanonicalGraphs(externalViewGoalReferences,
         new Set((Array.isArray(canonicalData.goals) ? canonicalData.goals : []).filter(isJsonObject).map(goal => String(goal.id)))),
     },

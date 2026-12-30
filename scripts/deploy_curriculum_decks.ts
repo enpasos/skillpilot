@@ -118,10 +118,15 @@ const HISTORY_DECK_FILES = [
 
 const POLITICS_ECONOMICS_DECK_FILES = [
   'de_gymnasium_politics_economics_flashcards_democracy_law.de.json',
+  'de_gymnasium_politics_economics_flashcards_democracy_law.en.json',
   'de_gymnasium_politics_economics_flashcards_participation_media.de.json',
+  'de_gymnasium_politics_economics_flashcards_participation_media.en.json',
   'de_gymnasium_politics_economics_flashcards_market_social_policy.de.json',
+  'de_gymnasium_politics_economics_flashcards_market_social_policy.en.json',
   'de_gymnasium_politics_economics_flashcards_global_security.de.json',
+  'de_gymnasium_politics_economics_flashcards_global_security.en.json',
   'de_gymnasium_politics_economics_flashcards_europe_integration.de.json',
+  'de_gymnasium_politics_economics_flashcards_europe_integration.en.json',
 ]
 
 const ECONOMICS_DECK_FILES = [

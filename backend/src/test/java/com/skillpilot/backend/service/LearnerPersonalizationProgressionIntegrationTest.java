@@ -145,6 +145,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                         "Biologie",
                         "Geschichte",
                         "Deutsch",
+                        "Politik und Wirtschaft",
                         "Wirtschaftswissenschaften");
         assertThat(subjectPlan.displayOptions())
                 .extracting(PersonalizationPlan.Option::landscapeLabel)

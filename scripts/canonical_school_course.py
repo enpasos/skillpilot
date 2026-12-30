@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/config'
 CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
 SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology', 'wirtschaft': 'economics',
-            'politik-und-wirtschaft': 'politics'}
+            'politik-und-wirtschaft': 'politics-economics'}
 LOWER = ('5', '6', '7', '8', '9', '10')
 UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
 
@@ -398,7 +398,7 @@ class Course:
                                   'Lower secondary' if lower else 'Upper secondary',
                                   children, zip(timed[1:], timed)))
         english = {'math': 'Mathematics', 'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology',
-                   'economics': 'Economics'}[self.subject]
+                   'economics': 'Economics', 'politics-economics': 'Politics and Economics'}[self.subject]
         top = section(root['id'], root['label'], root.get('labelEn', english),
                       stages, [(stages[1]['id'], stages[0]['id'])] if len(stages) == 2 else [])
         regular = list(members(top))
@@ -458,15 +458,19 @@ def course(subject):
     return Course(with_shared_blocks(course_file(subject), lru_cache(course_file)), goals)
 
 
+def subject_of(view_id):
+    """The subject whose word the view carries. `politics-economics` is a word of its own and not a view of Economics."""
+    return max((s for s, slug in SUBJECTS.items() if f'-{slug}-' in f'-{view_id}-'), key=lambda s: len(SUBJECTS[s]))
+
+
 def project(view):
-    subject, = [s for s, slug in SUBJECTS.items() if slug in view['viewId'].split('-')]
-    return course(subject).project(view)
+    return course(subject_of(view['viewId'])).project(view)
 
 
 if __name__ == '__main__':
-    # Writes the five views without a Land of Chemistry, Biology and Economics. Mathematics and Physics have generators
-    # with further steps.
-    for path in sorted(p for s in ('chemie', 'biologie', 'wirtschaft')
+    # Writes the five views without a Land of Chemistry, Biology, Economics, and Politics and Economics. Mathematics and
+    # Physics have generators with further steps.
+    for path in sorted(p for s in ('chemie', 'biologie', 'wirtschaft', 'politik-und-wirtschaft')
                        for p in (CATALOG.parent / 'composition-views' / s).glob('de-de-*.view.json')):
         path.write_text(json.dumps(project(read(path)), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         print(path.name)

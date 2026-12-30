@@ -745,7 +745,8 @@ export function useAppCore({
       .filter((entry): entry is (typeof graphSourceLandscapeEntries)[number] => !!entry)
 
     const compositionProjectedEntries = Object.values(effectiveMatchedCompositionViewsByLandscapeId).reduce(
-      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view, treeRole === 'learner' ? language : undefined),
+      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view, treeRole === 'learner' ? language : undefined,
+        graphSourceLandscapeEntries),
       orderedProjectedEntries,
     )
     if (treeRole !== 'learner') {

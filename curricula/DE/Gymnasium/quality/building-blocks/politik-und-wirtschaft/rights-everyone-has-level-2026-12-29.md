@@ -1,0 +1,8 @@
+Verdict: confirmed
+Edition: sha256:87043a35aa9a16621b50d66fdfda640cce7d9d58cd7b0a4bf5bfdd860868e9b1
+Closing task: The school newspaper investigates reports from a prison and two schools (fc2e7878-5b18-51e2-a8c9-08394e8b6a24)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:1e0b0cde44bf30c08b452134a0b39627eec607451eb68ce7830d398f2c3917b3, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: In both languages, the revised B prompt, model solution, rubric and indispensable performance agree on what the rescue argument must explain and how Articles 1 and 3 apply even if rescue is certain. The English school report now specifies that the anonymous questions concern guidance, matching the German report and leaving the comparison in D intact. Both pictures and their descriptions match the lesson cases, and the article numbers and German labels are accurate. Neither picture contains arrows or gives away a finished answer to an exercise or closing task.
+Position: at the measure.
+The closing task is at the expected demand for grade 9 under the supplied benchmark. A requires learners to infer how the state would use the man from the purpose and procedure of the display. B asks learners to give the strongest rescue argument and explain why it cannot override an absolute legal protection. C requires a comparison across all four cells of a simple table and a change that addresses a stated barrier. D asks learners to work backwards from the same outcome to two different procedures and support a judgement with evidence from each report.
+Must fix: none.

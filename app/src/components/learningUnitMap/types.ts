@@ -106,6 +106,9 @@ export interface LearningMapEntry {
   sourceSections?: { id: string; title: string; kind?: 'canonicalSubtree' }[]
   /** Unit map only: landscape IDs of the subjects whose goals the entry is or contains. */
   subjects?: string[]
+  /** Unit map only: a goal that the courses of two subjects teach stands on a board of each, here with the subject of
+   * that course. The first place is its home, which `entryPaths` names. Every other goal has one place and no list. */
+  places?: readonly { boardId: string; subject: string }[]
   /** Unit map only: a goal the prerequisite closure added from outside the plan. */
   preparation?: true
   /** Unit map only: which kind of unit (concept §3.1) a `unit` entry is; it names the unit in the map. */
@@ -122,6 +125,8 @@ export interface LearningMapFixture {
   scopeContext?: Record<string, Record<string, LearningMapRequirement[]>>
   contextGoalTitles?: Record<string, string>
   entryPaths?: Record<string, string[]>
+  /** Unit map only: landscape IDs of the subjects with a course of their own here. Any other subject only prepares: its goals stand in the units that need them. */
+  courseIds?: readonly string[]
   /** The board the map opens on until the learner navigates, a direct child of the root: the single
    * top-level declared unit of a course. Absent, the map opens at the root. */
   startScopeId?: string

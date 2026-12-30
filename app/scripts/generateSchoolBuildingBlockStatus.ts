@@ -46,12 +46,8 @@ const jsonFiles = (directory: string) => readdirSync(join(root, directory)).filt
 /** A course can be cut before its first exercise or lesson is written. */
 const materialFiles = (directory: string) => existsSync(join(root, directory)) ? jsonFiles(directory) : []
 
-/** A course is cut before its views without a Land follow the cut. Until then its map is empty and shows none of its blocks. */
-const cutWithoutViews: readonly string[] = ['politik-und-wirtschaft']
-
 /** The view that shows one course alone: its stage, without a Land. */
 export function courseView(subject: string, key: WholeCourseKey): CompositionView {
-  if (cutWithoutViews.includes(subject)) return { viewId: '', scope: {}, rootNodes: [] } as unknown as CompositionView
   const directory = `${gymnasium}/composition-views/${subject}`
   const views = readdirSync(join(root, directory)).filter(name => name.startsWith('de-de-') && name.endsWith('.view.json'))
     .map(name => need<CompositionView>(`${directory}/${name}`)).filter(view => !view.scope.jurisdiction

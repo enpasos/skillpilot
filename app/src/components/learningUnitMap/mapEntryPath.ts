@@ -1,7 +1,14 @@
 import type { LearningMapFixture } from './types'
 
-/** Follow the authored presentation hierarchy, never reverse prerequisite links. */
-export function mapEntryPath(fixture: LearningMapFixture, entryId: string): string[] | null {
+/**
+ * Follow the authored presentation hierarchy, never reverse prerequisite links. Of a goal with several places
+ * (`LearningMapEntry.places`), a reader on the board `fromBoardId` finds the one on this board, else the one in this course.
+ */
+export function mapEntryPath(fixture: LearningMapFixture, entryId: string, fromBoardId?: string): string[] | null {
+  const places = fromBoardId === undefined ? undefined : fixture.entries[entryId]?.places
+  const place = places?.find(({ boardId }) => boardId === fromBoardId)
+    ?? places?.find(({ subject }) => fixture.entries[fromBoardId!]?.subjects?.includes(subject))
+  if (place && fixture.entryPaths?.[place.boardId]) return [...fixture.entryPaths[place.boardId], entryId]
   if (fixture.entryPaths) return fixture.entryPaths[entryId] ?? null
   const queue: string[][] = [[fixture.rootId]]
   const visited = new Set<string>()

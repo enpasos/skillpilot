@@ -28,6 +28,12 @@ import { OutsideConnectionRails } from './OutsideConnectionRails'
 import { comicPageForGoal } from '../../utils/comicLinks'
 import './learningUnitMap.css'
 
+/** A box has the colour of its course. What another subject only prepares there does not change it. */
+const lookOf = ({ courseIds }: LearningMapFixture, subjects: readonly string[] = []) => {
+  const courses = subjects.filter(id => courseIds?.includes(id)), shown = courses.length ? courses : subjects
+  return shown.length === 1 ? courseLook(shown[0]) : undefined
+}
+
 const nodeTypes = { learningUnit: MapNode }
 const edgeTypes = { routed: ElkRoutedEdge }
 const NODE_SIZE: LearningBoxSize = { width: NODE_WIDTH, height: NODE_HEIGHT, titleLines: 3 }
@@ -267,7 +273,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   // A rail entry on another board: like a local selection, its host echo is acknowledged,
   // never routed again. It only changes the selection; it starts and writes nothing.
   const jumpTo = useCallback((id: string) => {
-    const path = fixture.entries[id] ? mapEntryPath(fixture, id) : null
+    const path = fixture.entries[id] ? mapEntryPath(fixture, id, nav.scopeId) : null
     if (!path || nav.isTransitioning) return
     const ownerId = path.length > 1 ? path[path.length - 2] : fixture.rootId
     const baselineKey = command ? `${command.nonce}:${command.entryId}` : null
@@ -325,7 +331,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const reveal = pendingReveal.current
     if (!reveal && lastCommand.current === key) return
     const targetId = reveal?.entryId ?? command.entryId
-    const targetPath = mapEntryPath(fixture, targetId)
+    const targetPath = mapEntryPath(fixture, targetId, nav.scopeId)
     // A temporarily hydrating projection may not contain the command yet.
     if (!targetPath) return
     const ownerId = targetPath.length > 1 ? targetPath[targetPath.length - 2] : fixture.rootId
@@ -411,6 +417,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const nodes = useMemo<LearningFlowNode[]>(() => activeLayout ? visibleIds.map(id => {
     const entry = fixture.entries[id]
     const goalAction = getGoalAction?.(nav.scopeId, id)
+    const subjects = entry.places?.filter(({ boardId }) => boardId === nav.scopeId).map(({ subject }) => subject) ?? entry.subjects
     const assessmentPeer = entry.kind === 'assessment' && inspected?.kind === 'assessment'
     // ReactFlow preserves measured handles across data updates when the fixed ELK dimensions stay set.
     return { id, type: 'learningUnit', position: activeLayout.positions[id],
@@ -418,7 +425,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
       data: { entry, childCount: entry.children?.length ?? 0, contentLabel: learnerProgress ? undefined : entryContentLabel(fixture, id, language),
         ports: activeLayout.ports[id], titleLines: nodeSize.titleLines + (namesShown && !contents?.get(id)?.topics.length ? 1 : 0), active: selectedId === id,
         progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, focusRegion: getFocusRegion?.(id),
-        unitEntry: id === scope.orientationGoalId, content: contents?.get(id), look: entry.subjects?.length === 1 ? courseLook(entry.subjects[0]) : undefined, language, hasComic: !!comicPageForGoal(id, language),
+        unitEntry: id === scope.orientationGoalId, content: contents?.get(id), look: lookOf(fixture, subjects), language, hasComic: !!comicPageForGoal(id, language),
         related: selectedId !== id && related.has(id), muted: !!selectedId && !related.has(id) && !goalAction && !assessmentPeer,
         goalAction,
         onSelect: selectOrOpen, onOpen: open, opensGoal: !!onGoalOpen } }
@@ -580,7 +587,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     </header>}
     {locationBarContainer === undefined ? locationBar : locationBarContainer && createPortal(locationBar, locationBarContainer)}
     <div className="lum-workspace">
-      <section className="lum-canvas" data-testid="learning-map-board" data-scope-id={nav.scopeId} data-look={scope.subjects?.length === 1 ? courseLook(scope.subjects[0]) : undefined}
+      <section className="lum-canvas" data-testid="learning-map-board" data-scope-id={nav.scopeId} data-look={lookOf(fixture, scope.subjects)}
         aria-label={`${label('Lernkarte', 'Learning map')}: ${scopeTitle}`} aria-busy={nav.isTransitioning}>
         {belowTop && !narrowScreen && <button type="button" className={`lum-up${headingMode === 'standard' ? ' lum-up--below-summary' : ''}`}
           data-testid="learning-map-up" onClick={goUp} title={upLabel} aria-label={upLabel}>

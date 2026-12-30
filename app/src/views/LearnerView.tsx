@@ -54,6 +54,7 @@ import { interpolateTemplate } from '../utils/interpolateTemplate'
 import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/goalFilters'
 import { normalizeJurisdictionCode } from '../utils/jurisdictionMetadata'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
+import { subjectDisplayName } from '../utils/subjectDisplayName'
 import {
   ABI26_CAMPAIGN_SLUG,
   ABI26_ROOT_CURRICULUM_ID,
@@ -243,13 +244,6 @@ type PersonalCurriculumConfig = Record<string, {
   stage?: string
 }>
 type LearnerStateLoadStatus = 'loading' | 'ready' | 'error'
-
-const cleanLearningPlanSubjectLabel = (title: string) => title
-  .replace(/^Kanonische\s+/iu, '')
-  .replace(/^Canonical\s+/iu, '')
-  .replace(/\s+Pilot\b/giu, '')
-  .replace(/\s*\(Gymnasium,\s*DE\)\s*$/iu, '')
-  .trim()
 
 type LearnerStateRefreshResult = {
   activeGoalId: string | null
@@ -657,7 +651,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const learningPlanSubjectLabels = useMemo(() => new Map(
     availableLandscapes.map((entry) => [
       entry.landscapeId,
-      cleanLearningPlanSubjectLabel(entry.title) || entry.title,
+      subjectDisplayName(entry.title),
     ]),
   ), [availableLandscapes])
   const visibleSessionLaunchCopy = getActiveVisibleSessionLaunchCopy(localizedLanguage)

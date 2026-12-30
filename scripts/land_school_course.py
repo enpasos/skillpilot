@@ -15,15 +15,21 @@ the block is a target.
   keeps them at their upper secondary place.
 - Extensions and goals outside the common course close the teaching time as further topics of the Land.
 - An earlier task stays where the Land has every goal it needs and targets one goal it assesses.
+- A block that the course takes from another subject follows the same rules. The rows of this subject decide where a Land
+  takes it, and a deck of the other subject comes along where one of its cards belongs to a goal of the view.
 """
 import json
+import re
 import sys
+from graphlib import CycleError, TopologicalSorter
 
-from canonical_school_course import (CATALOG, CONFIG, LOWER, SUBJECTS, UPPER, card_origins, course, deck_container, decks_together, members,
-                                     ordered, read, section, target, term_names)
+from canonical_school_course import (CATALOG, LOWER, SUBJECTS, UPPER, card_origins, catalog_path, course, course_file, deck_container,
+                                     decks_together, members, ordered, read, section, target, term_names)
 from generate_physics_partial_orders import partial_order
 
 GYMNASIUM = CATALOG.parent
+# The words the readings use for a row that holds for the basic and the advanced course.
+BOTH_COURSES = ('GK_LK', 'BOTH', 'SEKII', 'UNSPECIFIED')
 FIELDS = {'$schema': 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json',
           'viewFormatVersion': '1.2', 'language': 'de-DE'}
 
@@ -56,10 +62,12 @@ class LandCourses:
     def __init__(self, subject, catalog):
         self.course = course(subject)
         self.slug = SUBJECTS[subject]
-        self.goals = {goal['id']: goal for goal in catalog['goals']}
+        own = {goal['id']: goal for goal in catalog['goals']}
+        # The goals of every subject the course can need: its own, those of shared blocks and all prerequisites.
+        self.goals = self.course.goals
         # The order of the common course, then the order of the catalog.
         in_course = [g for b in self.course.data['blocks'] for g in b['goalIds']]
-        self.place = {g: i for i, g in enumerate(dict.fromkeys([*in_course, *self.goals]))}
+        self.place = {g: i for i, g in enumerate(dict.fromkeys([*in_course, *own, *self.goals]))}
         self.rows = official_rows(catalog['landscapeId'])
         root, = read(GYMNASIUM / f'composition-views/{subject}/de-de-gym-{self.slug}-lk.view.json')['rootNodes']
         self.names = root['label'], root['labelEn']
@@ -72,7 +80,9 @@ class LandCourses:
         own_tasks = {b.get('taskId') for b in data['blocks']} | {t for row in data['practice'] for t in row['taskIds']}
         self.earlier_tasks = [g['id'] for g in catalog['goals'] if g.get('examData') and g['id'] not in own_tasks
                               and (g.get('extendedData') or {}).get('applicabilityProjection') != 'excluded']
-        self.decks = [g for g in catalog['goals'] if (g.get('extendedData') or {}).get('vocabularySource')]
+        lenders = {b['from'] for b in data['blocks'] if 'from' in b}
+        self.decks = [g for goals in (catalog['goals'], *(read(catalog_path(s))['goals'] for s in sorted(lenders))) for g in goals
+                      if (g.get('extendedData') or {}).get('vocabularySource') and g['extendedData'].get('applicabilityProjection') != 'excluded']
         self.area = {child: g for g in catalog['goals'] for child in g.get('contains', ())}
         self.before = {}
         for bid, block in self.course.blocks.items():
@@ -89,7 +99,7 @@ class LandCourses:
             if row_stage == 'SekI':
                 if stage != 'SekII':
                     goals |= {g for g in named if self.level(g) == 'I'} or named
-            elif stage != 'SekI' and level in (track, 'GK_LK', 'UNSPECIFIED'):
+            elif stage != 'SekI' and level in (track, *BOTH_COURSES):
                 goals |= named
         if stage == 'SekI' and not any(row_stage == 'SekI' for row_stage, _, _ in rows):
             # This Land teaches the subject only in the upper stage and builds there on the common years 8 to 10.
@@ -276,23 +286,52 @@ class LandCourses:
         return {'viewId': name, 'landscapeId': view['landscapeId'], 'scope': scope, **FIELDS, 'rootNodes': [top]}
 
 
+def joint_order(basic, advanced):
+    """The server joins both courses of a Land for a learner without a fixed one. That fails where the two views put
+    the same sections in opposite orders (CourseProfileCompositionViewMerger.java)."""
+    needs = {}
+
+    def read_node(node):
+        parent = re.sub(r'(?<=-)(gk|lk)(?=-|$)', '*', node['id'])
+        for edge in node.get('childOrder', {}).get('after', ()):
+            unit, after = (re.sub(r'(?<=-)(gk|lk)(?=-|$)', '*', edge[key]) for key in ('unit', 'after'))
+            needs.setdefault(parent, {}).setdefault(unit, set()).add(after)
+        for child in node['children']:
+            if child['kind'] == 'structure':
+                read_node(child)
+
+    for view in (basic, advanced):
+        for node in view['rootNodes']:
+            read_node(node)
+    for parent, edges in needs.items():
+        try:
+            tuple(TopologicalSorter(edges).static_order())
+        except CycleError as error:
+            raise ValueError(f"{basic['viewId']} and {advanced['viewId']} order the sections of {parent} "
+                             f'against each other: {error.args[1]}') from None
+
+
 def views(subject):
     """All views of the Länder, new ones included, as (path, view)."""
-    catalog = read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{subject.upper()}.de.json')
+    catalog = read(catalog_path(subject))
     courses = LandCourses(subject, catalog)
     folder, slug = GYMNASIUM / 'composition-views' / subject, SUBJECTS[subject]
     for land in sorted(courses.rows):
         for stage, middle, tracks in (('SekI', 'seki-', ('',)), ('CrossStage', '', ('GK', 'LK')), ('SekII', 'sekii-', ('GK', 'LK'))):
+            compiled = []
             for track in tracks:
                 name = f"{land.lower()}-gym-{middle}{slug}{'-' + track.lower() if track else ''}"
                 path = folder / f'{name}.view.json'
                 scope = {'schoolForm': 'Gymnasium', 'jurisdiction': land, 'stage': stage, **({'courseProfile': track} if track else {})}
                 view = read(path) if path.exists() else {'viewId': name, 'landscapeId': catalog['landscapeId'], 'scope': scope}
-                yield path, courses.compile(view)
+                compiled.append(courses.compile(view))
+                if len(compiled) == 2:
+                    joint_order(*compiled)
+                yield path, compiled[-1]
 
 
 def main(subject):
-    if read(CONFIG / f'canonical-course-{subject}.json').get('landsTakeWholeBlocks') is not True:
+    if course_file(subject).get('landsTakeWholeBlocks') is not True:
         raise SystemExit(f'{subject}: the course does not say that a Land takes whole blocks')
     for path, view in views(subject):
         path.write_text(json.dumps(view, ensure_ascii=False, indent=2) + '\n', encoding='utf8')

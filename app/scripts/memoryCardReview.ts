@@ -8,6 +8,7 @@ import {
   type CompositionView,
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { admittedNationalGoalIds } from './lib/nationalCourseEndpoints'
+import { lendingSubjectGoalIds } from './lib/lendingSubjects'
 import { goalMatchesFilters } from '../src/utils/goalFilters'
 import { MEMORY_DECK_FORMAT_VERSION, legacyOriginGoalTagIds } from '../src/utils/memoryCardOrigins'
 
@@ -276,6 +277,7 @@ function collectCompositionViewVisibleGoalIds(
 ): { visibleGoalIds: Set<string>; errors: string[] } {
   const errors: string[] = []
   const visibleGoalIds = new Set<string>()
+  let lentGoalIds: ReadonlySet<string> = new Set()
   const absoluteViewPath = resolveRepoPath(viewPath)
   if (!existsSync(absoluteViewPath)) {
     return {
@@ -318,7 +320,7 @@ function collectCompositionViewVisibleGoalIds(
       if (typeof row.goalId === 'string' && row.goalId.trim()) {
         if (goalById.has(row.goalId)) {
           visibleGoalIds.add(row.goalId)
-        } else {
+        } else if (!lentGoalIds.has(row.goalId)) {
           errors.push(`${viewPath}: goalEntry references missing goal ${row.goalId}`)
         }
       } else {
@@ -337,6 +339,7 @@ function collectCompositionViewVisibleGoalIds(
       errors.push(`${viewPath}: rootNodes must be an array`)
       return { visibleGoalIds, errors }
     }
+    lentGoalIds = lendingSubjectGoalIds(repoRoot, parsed.landscapeId)
     // Retain missing-reference diagnostics, but resolve acquisition targets with
     // the same specificity rules as the authored learner projection.
     parsed.rootNodes.forEach(visitNode)

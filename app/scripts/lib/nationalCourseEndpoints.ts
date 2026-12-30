@@ -3,9 +3,10 @@ import reviewedTargets from '../../../backend/src/main/resources/curriculum-comp
 import withdrawnTasks from '../../../backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json'
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
-export type NationalSubject = 'mathematik' | 'physik' | 'chemie' | 'biologie' | 'wirtschaft'
+export type NationalSubject = 'mathematik' | 'physik' | 'chemie' | 'biologie' | 'wirtschaft' | 'politik-und-wirtschaft'
 const viewNames = {
   mathematik: 'math', physik: 'physics', chemie: 'chemistry', biologie: 'biology', wirtschaft: 'economics',
+  'politik-und-wirtschaft': 'politics-economics',
 } as const
 export interface NationalCourse {
   subject: NationalSubject

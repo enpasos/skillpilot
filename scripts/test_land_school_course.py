@@ -4,10 +4,10 @@
 import unittest
 from functools import cache
 
-from canonical_school_course import CATALOG, CONFIG, SUBJECTS, read
-from land_school_course import LandCourses, views
+from canonical_school_course import CATALOG, SUBJECTS, catalog_path, course_file, read, subject_of
+from land_school_course import BOTH_COURSES, LandCourses, joint_order, views
 
-COMPILED = [s for s in SUBJECTS if read(CONFIG / f'canonical-course-{s}.json').get('landsTakeWholeBlocks') is True]
+COMPILED = [s for s in SUBJECTS if course_file(s).get('landsTakeWholeBlocks') is True]
 
 
 def leaves(node, path=()):
@@ -20,7 +20,7 @@ def leaves(node, path=()):
 
 @cache
 def courses(subject):
-    return LandCourses(subject, read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{subject.upper()}.de.json'))
+    return LandCourses(subject, read(catalog_path(subject)))
 
 
 @cache
@@ -39,6 +39,11 @@ class LandSchoolCourseTest(unittest.TestCase):
     def test_a_subject_is_compiled(self):
         self.assertTrue(COMPILED)
 
+    def test_a_view_belongs_to_the_subject_with_the_longest_word(self):
+        self.assertEqual(subject_of('de-he-gym-economics-gk'), 'wirtschaft')
+        self.assertEqual(subject_of('de-he-gym-politics-economics-gk'), 'politik-und-wirtschaft')
+        self.assertEqual(subject_of('de-de-gym-seki-politics-economics'), 'politik-und-wirtschaft')
+
     def test_the_stored_courses_are_compiled_and_complete(self):
         for subject in COMPILED:
             stored = {p for p in (CATALOG.parent / 'composition-views' / subject).glob('*.view.json') if not p.name.startswith('de-de-')}
@@ -49,13 +54,24 @@ class LandSchoolCourseTest(unittest.TestCase):
 
         self.each_view(check)
 
+    def test_both_courses_of_a_land_can_be_joined(self):
+        def course(track, order):
+            sections = [{'kind': 'structure', 'id': key, 'children': []} for key in order]
+            return {'viewId': f'de-xx-gym-subject-{track}', 'rootNodes': [
+                {'kind': 'structure', 'id': f'subject-sekii-{track}', 'children': sections,
+                 'childOrder': {'after': [{'unit': order[1], 'after': order[0]}]}}]}
+
+        joint_order(course('gk', ('trade', 'money')), course('lk', ('trade', 'money')))
+        with self.assertRaisesRegex(ValueError, 'against each other'):
+            joint_order(course('gk', ('trade', 'money')), course('lk', ('money', 'trade')))
+
     def test_every_official_row_with_a_goal_has_a_target(self):
         def check(source, path, view, rows):
             scope = view['scope']
             targets = {g for g, (row, _) in rows.items() if row.get('projectionRole') != 'prerequisiteOnly'}
             for stage, level, named in source.rows[scope['jurisdiction']]:
                 here = (scope['stage'] != 'SekII' if stage == 'SekI' else scope['stage'] != 'SekI'
-                        and level in (scope['courseProfile'], 'GK_LK', 'UNSPECIFIED'))
+                        and level in (scope['courseProfile'], *BOTH_COURSES))
                 if here and named:
                     self.assertTrue(named & targets, sorted(named))
 

@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:bf66d69874556fc403be7502102a5e620765b65315ae466a2bf00b1be491d9ac
+Closing task: Literature in the Abitur (46fc9667-08e1-5b5c-aa39-5b421e80c40e)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:bf66d69874556fc403be7502102a5e620765b65315ae466a2bf00b1be491d9ac, Claude Sonnet 5.6 (claude-sonnet-5-6) the corrections made after it and the complete present edition.
+Corrections: After the first reading only texts of prior goals changed; parts A and B of the block are unchanged in both languages. The Article 71 sentence now attaches the Bavarian provision to introducing the bill from within the Landtag, which is correct and settles the first reader's remark. I also checked the reason given for staggered summer holidays, whose replacement of the former summary sentence leaves the point about agreement among the states intact, the word 'hier' limiting the description of the first reading to the case, and the rewritten packaging judgement, which is labelled as one possible judgement and names a reason on each side. These changes were checked in German, the edition in which they were supplied, and none disturbs what the block or the closing task relies on.
+Path:
+- Aufgaben von Bund und Ländern unterscheiden: Building on Article 70 and the prior work on federal lawmaking, the lesson teaches classification by legal subject, express authorisation and the difference between objection and consent, and both the citizenship example and the police exercise reach correct results.
+- Den Föderalismus beurteilen: Building on goal 1 and on prior work on factual and value judgements, coordination among the states and the eternity clause, the lesson teaches how to weigh the effects of divided powers and the procedure and limits of a transfer, and both the flood example and the school-transfer exercise apply this correctly.
+Closing task:
+- A: uses goal 1's classification by legal subject and its rule on express authorisation; new is separating school reading from copyright within the same subject.
+- B: uses goal 1 and the prior lessons on federal lawmaking and constitutional bodies; the police exercise practises naming a missing decision after mediation, and new is inferring an override from a maintained objection and an unchanged law.
+- C: uses goal 1's allocation of legislative powers and goal 2's amendment procedure and protection of substantial state powers; new is testing the member's claim and drafting a narrow entry on the pattern of the Article 73 list.
+- D: uses goal 2's comparison of shared and separate rules and the exercise's sequence of effects, values and reversal condition; new is weighing a transfer of power against coordination among the states under uncertainty about comparability.
+Must fix: none.

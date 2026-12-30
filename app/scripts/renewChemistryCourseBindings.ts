@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Renews the digests that bind the Chemistry, Biology or Economics catalog after reviewed edits of goals and closing
- * tasks: the semantic-kind ledger and the current offer receipt of the Physics arrow check, which lists every catalog. It
- * changes no decision and no text.
+ * Renews the digests that bind the catalog of Chemistry, Biology, Economics or Politics and Economics after reviewed
+ * edits of goals and closing tasks: the semantic-kind ledger and the current offer receipt of the Physics arrow check,
+ * which lists every catalog. It changes no decision and no text.
  *
- *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie|wirtschaft] [--goal <goalId> ...] [--write]
+ *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie|wirtschaft|politik-und-wirtschaft] [--goal <goalId> ...] [--write]
  *
  * Name every goal whose catalog entry changed. An entry that was not named stays as it is, and the graph check reports it.
  * Without a goal it renews the receipt only, which also names the bytes of the Physics catalog.
@@ -16,7 +16,7 @@ import { buildCurrentArrowWarningSuccessor } from '../../scripts/physics_arrow_a
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 
 const root = resolve(import.meta.dirname, '../..')
-const subjects = ['chemie', 'biologie', 'wirtschaft']
+const subjects = ['chemie', 'biologie', 'wirtschaft', 'politik-und-wirtschaft']
 const gymnasium = 'curricula/DE/Gymnasium/'
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const args = process.argv.slice(2)
@@ -28,10 +28,11 @@ while (args.length) {
   if (arg === '--write') write = true
   else if (arg === '--goal' && args[0]) named.push(args.shift()!)
   else if (arg === '--subject' && subjects.includes(args[0])) subject = args.shift()!
-  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie|wirtschaft] [--goal <goalId> ...] [--write]')
+  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie|wirtschaft|politik-und-wirtschaft] [--goal <goalId> ...] [--write]')
 }
 
-const catalog: SkillLandscape = read(gymnasium + `canonical/DE_DEU_S_GYM_CANONICAL_${subject.toUpperCase()}.de.json`)
+const catalogName = subject.replace('-und-', '').toUpperCase()
+const catalog: SkillLandscape = read(gymnasium + `canonical/DE_DEU_S_GYM_CANONICAL_${catalogName}.de.json`)
 const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))
 const ledgerPath = gymnasium + `quality/goal-book-publication/${subject}.semantic-kinds.json`
 const ledger = read(ledgerPath) as {

@@ -129,7 +129,8 @@ public class CompositionViewService {
 
     public CompositionStructureResolution resolveStructureReference(
             String syntheticGoalId, Map<String, Map<String, Object>> learnerViews) {
-        CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
+        CompositionStructureReference reference = parseStructureReference(
+                sectionOfSplitCourse(syntheticGoalId, learnerViews.keySet()));
         if (reference == null) {
             return null;
         }
@@ -253,10 +254,8 @@ public class CompositionViewService {
             "merged:de-de-gym-economics-lk+de-de-gym-economics-gk",
             "de-de-gym-sekii-economics-gk",
             "de-de-gym-sekii-economics-lk",
-            "merged:de-de-gym-sekii-economics-lk+de-de-gym-sekii-economics-gk");
-
-    // Politics and Economics has no earlier national tree to replay.
-    private static final Set<String> POLITICS_ECONOMICS_COURSES = Set.of(
+            "merged:de-de-gym-sekii-economics-lk+de-de-gym-sekii-economics-gk",
+            // Before 29 December 2026 learners without a Land chose from the filtered catalog.
             "de-de-gym-seki-politics-economics",
             "de-de-gym-politics-economics-gk",
             "de-de-gym-politics-economics-lk",
@@ -266,20 +265,24 @@ public class CompositionViewService {
             "merged:de-de-gym-sekii-politics-economics-lk+de-de-gym-sekii-politics-economics-gk");
 
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+    private static final String POLITICS_ECONOMICS = LearnerService.CANONICAL_POLITICS_ECONOMICS_ID;
 
-    /**
-     * On 28 December 2026 every Land took over the blocks of the common course of Economics, so nearly all sections of
-     * its earlier views went. Their trees stand in the same history as those of the course without a Land.
-     */
-    private static final Set<String> PREVIOUS_LAND_COURSES = Stream.of("bb", "be", "bw", "by", "hb", "he", "hh", "mv",
-            "ni", "nw", "rp", "sh", "sl", "sn", "st", "th").map(land -> "de-" + land + "-gym-").flatMap(land -> {
-                String gk = land + "economics-gk.view-current678-20261010-author-v1";
-                String lk = land + "economics-lk.view-current678-20261010-author-v1";
-                String upperGk = land + "sekii-economics-gk";
-                String upperLk = land + "sekii-economics-lk";
-                return Stream.of(land + "seki-economics", gk, lk, "merged:" + lk + "+" + gk,
-                        upperGk, upperLk, "merged:" + upperLk + "+" + upperGk);
-            }).collect(Collectors.toUnmodifiableSet());
+    /** Only these subjects also replaced their Land views with the common course. */
+    private static final Set<String> PREVIOUS_LAND_COURSES =
+            landCourses("economics", ".view-current678-20261010-author-v1");
+    private static final Set<String> POLITICS_LAND_COURSES = landCourses("politics-economics", "");
+
+    private static Set<String> landCourses(String subject, String suffix) {
+        return Stream.of("bb", "be", "bw", "by", "hb", "he", "hh", "mv", "ni", "nw", "rp", "sh", "sl", "sn", "st", "th")
+                .map(land -> "de-" + land + "-gym-").flatMap(land -> {
+                    String gk = land + subject + "-gk" + suffix;
+                    String lk = land + subject + "-lk" + suffix;
+                    String upperGk = land + "sekii-" + subject + "-gk";
+                    String upperLk = land + "sekii-" + subject + "-lk";
+                    return Stream.of(land + "seki-" + subject, gk, lk, "merged:" + lk + "+" + gk,
+                            upperGk, upperLk, "merged:" + upperLk + "+" + upperGk);
+                }).collect(Collectors.toUnmodifiableSet());
+    }
 
     /**
      * Two courses of Economics without a Land carried a date and a version in their view IDs from 10 October 2026 until
@@ -299,7 +302,34 @@ public class CompositionViewService {
                     .collect(Collectors.joining("+", "merged:", ""));
         }
         String current = RENAMED_VIEWS.get(viewId);
+        if (viewId.endsWith("-gym-politics-economics-seki")) {
+            String lower = viewId.replace("-gym-politics-economics-seki", "-gym-seki-politics-economics");
+            if (hasLandCourseHistory(lower) && formerCourseRoots(lower, POLITICS_ECONOMICS) instanceof List<?> roots
+                    && !roots.isEmpty()) current = lower;
+        }
         return current == null || findViewById(viewId) != null ? viewId : current;
+    }
+
+    static boolean isSplitCourseSection(String address) {
+        return address != null && address.contains("-gym-politics-economics-crossstage:structure:");
+    }
+
+    /** Until 29 December 2026 both profiles of a Land shared one CrossStage address. Keep the node ID
+     * verbatim, even when it contains the old view ID. A change of stage or Land is not a rename. */
+    String sectionOfSplitCourse(String address, Set<String> activeViews) {
+        if (packageState != null || !isSplitCourseSection(address)) return address;
+        var reference = parseStructureReference(address);
+        if (reference == null || !reference.viewId().endsWith("-gym-politics-economics-crossstage")
+                || activeViews.contains(reference.viewId())) return address;
+        String base = reference.viewId().substring(0, reference.viewId().length() - "-crossstage".length());
+        String gk = base + "-gk";
+        String lk = base + "-lk";
+        for (String view : List.of(gk, lk, "merged:" + lk + "+" + gk)) {
+            if (activeViews.contains(view) && POLITICS_LAND_COURSES.contains(view)) {
+                return COMPOSITION_SYNTHETIC_PREFIX + view + COMPOSITION_STRUCTURE_SEPARATOR + reference.nodeId();
+            }
+        }
+        return address;
     }
 
     /**
@@ -316,8 +346,7 @@ public class CompositionViewService {
 
     /** The active national course of this subject, including a course supplied by a package. */
     boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
-        if (viewId == null || !(PREVIOUS_NATIONAL_COURSES.contains(viewId)
-                || POLITICS_ECONOMICS_COURSES.contains(viewId))) return false;
+        if (viewId == null || !PREVIOUS_NATIONAL_COURSES.contains(viewId)) return false;
         // A repository merge would validate the entire tree again for each deck. Check its sources directly.
         if (packageState == null && viewId.startsWith("merged:")) {
             return Arrays.stream(viewId.substring(7).split("\\+")).allMatch(id -> isNationalCourse(id, landscapeId));
@@ -333,7 +362,13 @@ public class CompositionViewService {
 
     /** As {@link #hasNationalCourseHistory} for the view of a Land that took over the common course. */
     boolean hasLandCourseHistory(String viewId) {
-        return packageState == null && viewId != null && PREVIOUS_LAND_COURSES.contains(viewId);
+        return packageState == null && viewId != null
+                && (PREVIOUS_LAND_COURSES.contains(viewId) || POLITICS_LAND_COURSES.contains(viewId));
+    }
+
+    boolean hasLandCourseHistory(String viewId, String landscapeId) {
+        return hasLandCourseHistory(viewId) && (ECONOMICS.equals(landscapeId) && PREVIOUS_LAND_COURSES.contains(viewId)
+                || POLITICS_ECONOMICS.equals(landscapeId) && POLITICS_LAND_COURSES.contains(viewId));
     }
 
     private boolean hasCourseHistory(String viewId) {
@@ -347,7 +382,7 @@ public class CompositionViewService {
      */
     boolean leftOlderTasks(String viewId, String landscapeId) {
         return isNationalCourse(viewId, () -> landscapeId)
-                || ECONOMICS.equals(landscapeId) && hasLandCourseHistory(viewId);
+                || hasLandCourseHistory(viewId, landscapeId);
     }
 
     /** A goal the view of a Land planned before the common course and plans no more. */
@@ -435,8 +470,8 @@ public class CompositionViewService {
 
     /**
      * Direct and unfocused selections carry no section. Check the old course of the active subject and profile: what its
-     * tree named. In Economics a goal could also be planned as a requirement without a place in the tree, so there the
-     * goals the course lost count as well. The other subjects read their earlier plans by the tree alone.
+     * tree named. Where the common course also replaced the Land views, a goal could be planned as a requirement
+     * without a place in the tree. The other subjects read their earlier plans by the tree alone.
      */
     List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
         var ids = new LinkedHashSet<String>();
@@ -445,7 +480,7 @@ public class CompositionViewService {
             var roots = formerCourseRoots(viewId, landscapeId);
             if (roots == null) continue;
             for (var node : asNodeList(roots)) collectReferencedGoalIds(node, ids);
-            if (ECONOMICS.equals(landscapeId)) ids.addAll(NationalPlanHistory.formerTargets(viewId));
+            if (NationalPlanHistory.replacedLandCourses(landscapeId)) ids.addAll(NationalPlanHistory.formerTargets(viewId));
         }
         return List.copyOf(ids);
     }
@@ -468,7 +503,8 @@ public class CompositionViewService {
 
     /**
      * A stored plan can name a section before the national course was regrouped on 17 December 2026
-     * (Chemistry on 23 December, Biology on 25 December, Economics on 28 December 2026, there also in every Land).
+     * (Chemistry on 23 December, Biology on 25 December, Economics on 28 December and Politics and Economics
+     * on 29 December 2026, the last two also in every Land).
      * Resolve its address only in the same repository course. The old tree contributes no offerings,
      * learning places or new targets. LearnerService intersects the references with the current targets
      * and the plan keeps the atoms it actually captured. A combined course uses its original merge.
@@ -480,6 +516,7 @@ public class CompositionViewService {
             case "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0" -> "chemie-20261223";
             case "08a43a1b-d97e-522c-9dfa-c950a493364e" -> "biologie-20261225";
             case ECONOMICS -> "wirtschaft-20261228";
+            case POLITICS_ECONOMICS -> "politik-und-wirtschaft-20261229";
             default -> null;
         };
         if (history == null) return null;
@@ -493,6 +530,8 @@ public class CompositionViewService {
                 if (!sameCourse(current, old)) return null;
                 sources.add(old);
             }
+            // The old CrossStage tree served both profiles. Merging it with itself would rewrite its addresses.
+            if (POLITICS_ECONOMICS.equals(view.get("landscapeId"))) return sources.getFirst().get("rootNodes");
             return mergedRoots(sources);
         }
         var old = previous.get(view.get("viewId"));
@@ -1091,6 +1130,14 @@ public class CompositionViewService {
             return null;
         }
         if (packageState == null) {
+            // The former CrossStage view also served learners who never chose a profile.
+            if (POLITICS_ECONOMICS.equals(landscapeId)
+                    && Set.of(STAGE_CROSS, "SEKII").contains(normalizeValue(normalizedRequestedScope.get(STAGE_KEY)))
+                    && normalizedRequestedScope.putIfAbsent(COURSE_PROFILE_KEY, COURSE_PROFILE_COMBINED) == null) {
+                // A joint course repeats the scope it was asked for. No course of this subject depends on the duration,
+                // so the answer must not read as if G8 and G9 were on offer.
+                normalizedRequestedScope.remove("durationModel");
+            }
             return findRepositoryMatchingView(
                     landscapeId,
                     normalizedRequestedScope,

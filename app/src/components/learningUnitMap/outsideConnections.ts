@@ -59,7 +59,7 @@ export function outsideConnectionIndex(fixture: LearningMapFixture): ConnectionI
 export function getOutsideConnections(fixture: LearningMapFixture, scopeId: string, goalId: string): OutsideConnections {
   const index = outsideConnectionIndex(fixture)
   const board = new Set(fixture.entries[scopeId]?.children ?? [])
-  const pathOf = (id: string) => fixture.entries[id] ? mapEntryPath(fixture, id) : null
+  const pathOf = (id: string) => fixture.entries[id] ? mapEntryPath(fixture, id, scopeId) : null
   // The red mark of the unit arrow at the board where the two goals' paths part.
   const isBackward = (source: string, dependent: string) => {
     const from = pathOf(source), to = pathOf(dependent)

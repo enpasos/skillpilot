@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 /** What the image link of a goal said before, by goal: its English texts, null where it said nothing, and an earlier review status. */
 export type FormerEnglishTexts = ReadonlyMap<unknown, Record<string, string | null>>
 
-export const goalImageRegisters = ['biologie', 'chemie', 'mathematik', 'physik', 'wirtschaftswissenschaften']
+export const goalImageRegisters = ['biologie', 'chemie', 'mathematik', 'physik', 'politik-und-wirtschaft', 'wirtschaftswissenschaften']
   .map(subject => `curricula/DE/Gymnasium/quality/goal-image-editions/${subject}.json`)
 
 export function formerEnglishTexts(root: string, readText = (file: string) => readFileSync(file, 'utf8')): FormerEnglishTexts {

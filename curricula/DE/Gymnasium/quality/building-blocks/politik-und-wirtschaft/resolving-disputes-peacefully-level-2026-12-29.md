@@ -1,0 +1,8 @@
+Verdict: confirmed
+Edition: sha256:4bd520eb9494d6b1ed4f786d8a7cd18df714f7d1160d9dcdc88064d3f0ca324c
+Closing task: Two teams and one sports hall (80f4c454-783d-540c-a96a-921500a5e524)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:8b992427aa2963c9ca819ac5b479735147f9de712edb09056bc54ee340626ce8, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: The only additions are the two goal images and their descriptions in German and English. The first image shows the radio pupils’ demands and interests, the protection of Nika’s contribution and the subsequent mediation. The second shows both pupils working on a tricky puzzle with optional hints, as in the treasure hunt lesson. Both German drawings match their descriptions and lessons, and the English descriptions convey the same content using the supplied English labels. Neither drawing contains arrows or numerical labels, and both illustrate lesson cases distinct from the exercises and the closing task.
+Position: at the measure.
+The task is at the expected level for grade 8 on the supplied democracy-education benchmark. A requires an inference about group pressure from observed behaviour and applies it to the choice of a chair. B asks learners to see the same demand from two perspectives and explain what the different time requirements mean in practice. C requires a reasoned judgement about a proposed decision rule by weighing its benefit against unequal voting influence. D combines simple arithmetic with designing a workable agreement, explaining why each side might accept it and checking whether they do.
+Must fix: none.
