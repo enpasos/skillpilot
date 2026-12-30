@@ -3270,6 +3270,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Teilchenzahl, elfmal so schwer! Molare Masse und Stoffmenge",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Particle Count, Eleven Times Heavier! Molar Mass and Moles",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elffache Masse, gleicher Ballon! Das molare Volumen von Gasen",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molares-gasvolumen",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.de.thumb.webp"
+      },
+      "en": {
+        "title": "Eleven Times the Mass, Same Balloon! Molar Volume of Gases",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molares-gasvolumen/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "750 g Benzin ergeben 2,3 kg Abgas? Stoffumsätze über die Stoffmenge",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.thumb.webp"
+      },
+      "en": {
+        "title": "750 g of Petrol Makes 2.3 kg of Exhaust? Stoichiometry via Moles",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zehnfach verdünnt, pH nur plus eins! Konzentration und pH-Wert",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/konzentration-und-ph",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.de.thumb.webp"
+      },
+      "en": {
+        "title": "Diluted Tenfold, pH Up by Just One! Concentration and pH",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/konzentration-und-ph/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Nicht herausfischen, sondern Protonen zählen! Säure-Base-Titration",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/saeure-base-titration",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.de.thumb.webp"
+      },
+      "en": {
+        "title": "Count Protons Instead of Fishing It Out! Acid-Base Titration",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/saeure-base-titration/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Keine Ionen, trotzdem Elektronenfluss? Buchführung mit Oxidationszahlen",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/oxidationszahlen-redox",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.thumb.webp"
+      },
+      "en": {
+        "title": "No Ions Shown, Yet Electrons Move? Bookkeeping with Oxidation Numbers",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/oxidationszahlen-redox/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3678,6 +3786,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/physik",
       "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "chemistry-e1",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/e1-stoffmenge-saeuren-redox",
+      "en": "/comics/chemie/e1-stoffmenge-saeuren-redox/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
     }
   }
 ]
