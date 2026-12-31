@@ -123,6 +123,14 @@ try {
       await board(top.id).waitFor()
     }
     await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()
+    assert.equal(await page.getByTestId('guest-start-learning').getAttribute('href'), '/?start=coach', 'the way into learning stands on the map')
+    // Whoever leaves the choice has seen no course yet.
+    await page.getByTestId('learner-learning-map-close').click()
+    await page.getByTestId('public-landing-panels').waitFor()
+    assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, '/', 'closing the choice leads back to the start page')
+    await page.getByTestId('public-landing-action-explorer').click()
+    await choice.waitFor()
+    await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()
     await openCourse()
     assert.equal(new URL(page.url()).searchParams.get('map'), 'courses', 'the course that is loaded already opens without a new page')
     assert.equal(await choice.count(), 0, 'inside a course the choice gives way')

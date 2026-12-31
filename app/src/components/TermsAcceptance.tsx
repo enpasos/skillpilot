@@ -26,7 +26,7 @@ export function TermsAcceptance({ onAccepted }: { onAccepted: () => void }) {
       <div className="flex items-start gap-3">
         <ShieldCheck size={18} className="mt-1 shrink-0 text-amber-600 dark:text-amber-300" />
         <div className="min-w-0">
-          <div className="prose prose-sm max-w-none text-amber-950 dark:prose-invert dark:text-amber-100">
+          <div className="prose prose-sm max-w-none text-amber-950 dark:prose-invert dark:text-amber-100 prose-h1:mb-3 prose-h1:text-xl prose-h1:leading-snug">
             <ReactMarkdown>{legalCopy.summary}</ReactMarkdown>
           </div>
           <p className="mt-2 text-xs leading-relaxed">

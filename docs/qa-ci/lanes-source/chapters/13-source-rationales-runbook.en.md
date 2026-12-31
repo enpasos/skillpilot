@@ -21,7 +21,7 @@ Key CLI flags: `--landscape=<path>`, `--mapping-root=<path>`, `--output-json=<pa
 
 ### Runtime Public Index (Repository vs. Package Mode) & Deployment Smoke {#sec:qal-rationales-runtime}
 
-- **Repository mode:** The Explorer source-rationale button lazily fetches two compatibility indexes kept outside the JS bundle and service-worker precache: `/data/goal-source-rationales-math-public.json` (preferring `DE-BY` so aligned MEM/FWU examples stay visible) and `/data/goal-source-rationales-physics-public.json` (never intercepted by the generic deck route).
+- **Repository mode:** Exactly two compatibility indexes are kept outside the JS bundle and service-worker precache: `/data/goal-source-rationales-math-public.json` (preferring `DE-BY` so aligned MEM/FWU examples stay visible) and `/data/goal-source-rationales-physics-public.json` (never intercepted by the generic deck route). The Cockpit loads only the index of the subject a goal belongs to, and only once the card of the goal can be seen.
 - **Package mode:** `/data/**` is disabled; the UI discovers bindings via Catalog API 1.2 (`/api/ui/curriculum-catalog`) and fetches generation-bound per-goal evidence from `/api/ui/curriculum-source-evidence/packages/{packageId}/{packageVersion}/goals/{goalId}` with zero repository/classpath fallback.
 
 Regeneration, build-artifact verification, and live deployment smoke checks (invoked automatically by `./deploy_skillpilot.sh` after service restart, auto-detecting `404` repository mode vs. Catalog API `1.2` package mode):

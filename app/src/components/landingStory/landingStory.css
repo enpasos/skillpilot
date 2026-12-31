@@ -1,9 +1,10 @@
 /* The flight over the learning map on the start page. The time runs in storyFlight.ts, only what follows from a state moves here. */
-.story { position: relative; width: calc(100% + 48px); aspect-ratio: 4 / 3; margin: 0 -24px; overflow: hidden; touch-action: pan-y pinch-zoom; background: #f4f1e9; }
+.story { position: relative; width: calc(100% + 48px); max-height: 62svh; aspect-ratio: 16 / 9; margin: 0 -24px; overflow: hidden; touch-action: pan-y pinch-zoom; background: #f4f1e9; }
 .dark .story { background: #1d282d; }
 .story-stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: radial-gradient(90% 90% at 72% 40%, #fffdf8, #f4f1e9 70%); }
 .dark .story-stage { background: radial-gradient(90% 90% at 72% 40%, #26343c, #1a2429 72%); }
 .story-corner { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; }
+@media (min-width: 360px) { .story-corner > * { white-space: nowrap; } }
 .story-corner > .public-landing-image-caption { position: static; }
 .story-action { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 24px; color: #26323d; background: rgb(255 255 255 / 86%); box-shadow: 0 6px 20px -6px rgb(38 50 61 / 45%); font-weight: 600; font-size: 13.5px; animation: story-in .5s ease-out; }
 .story-action > svg { color: #b45309; transition: transform .2s; }
@@ -20,7 +21,7 @@
 .public-landing-hero-title .story-texts > * { clip-path: inset(-20% 100% -20% -5%); transition: opacity .3s, visibility .3s, clip-path 0s .3s; }
 .public-landing-hero-title .story-texts > [data-active="true"] { clip-path: inset(-20% -5% -20% -5%); transition: clip-path .9s cubic-bezier(.4, .1, .3, 1), opacity .1s, visibility 0s; }
 
-.story-controls { position: relative; display: flex; align-items: flex-start; gap: 10px; width: min(100%, 430px); margin: 14px 0 24px; }
+.story-controls { display: flex; align-items: flex-start; gap: 10px; width: min(100%, 460px); margin: 10px 0 12px; }
 .story-track { position: relative; flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .story-track > button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 52px; border-radius: 10px; color: #64707b; font-size: 11.5px; font-weight: 600; line-height: 1.3; cursor: pointer; touch-action: manipulation; }
 .story-track > button + button::before, .story-track > button + button::after { content: ''; position: absolute; right: calc(50% + 20px); top: 15px; width: calc(100% - 40px); height: 3px; border-radius: 3px; background: #d9d3c4; }
@@ -32,10 +33,12 @@
 .story-track > [aria-pressed="true"] { color: #8a3b0a; }
 .story-track > [aria-pressed="true"] .story-station { transform: scale(1.12); border-color: #f5a30b; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); box-shadow: 0 0 0 5px rgb(245 179 1 / 20%); }
 .story-track > button:hover { color: #8a3b0a; }
-.story-toggle { position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #64707b; cursor: pointer; }
+/* Above the text the button to pause lies on the picture, so that the stations have the whole width. */
+.story-toggle { position: absolute; top: 8px; right: 8px; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #45525e; background: rgb(255 255 255 / 78%); cursor: pointer; }
 .story-toggle::before { content: ''; position: absolute; inset: -5px; }
-.story-toggle:hover { color: #8a3b0a; background: rgb(0 0 0 / 5%); }
-.dark .story-track > button, .dark .story-toggle { color: #b4c0cb; }
+.story-toggle:hover { color: #8a3b0a; background: #fff; }
+.dark .story-track > button { color: #b4c0cb; }
+.dark .story-toggle { color: #d5dde4; background: rgb(35 46 53 / 82%); }
 .dark .story-track > button + button::before { background: #45525b; }
 .dark .story-station { border-color: #4b5963; color: #b4c0cb; background: #26333a; }
 .dark .story-track > [data-passed] .story-station { color: #fde68a; border-color: #d99a06; }
@@ -47,9 +50,13 @@
   .story-track > button { font-size: 10.5px; }
   .story-action { min-height: 36px; padding: 6px 13px; font-size: 12.5px; }
 }
+@media (min-width: 640px) { .story-controls { margin: 16px 0 24px; } }
 @media (min-width: 1024px) {
-  .story { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; }
-  .story-controls { position: absolute; left: 48px; bottom: 26px; max-width: 40%; margin: 0; }
+  .story { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-height: none; margin: 0; aspect-ratio: auto; }
+  .story-controls { position: absolute; left: 48px; bottom: 26px; width: min(100%, 430px); max-width: 40%; margin: 0; }
+  .story-toggle { position: relative; top: auto; right: auto; color: #64707b; background: none; }
+  .story-toggle:hover { background: rgb(0 0 0 / 5%); }
+  .dark .story-toggle { color: #b4c0cb; background: none; }
   .story-corner { right: 16px; bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
