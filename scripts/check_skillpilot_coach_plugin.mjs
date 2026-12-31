@@ -296,8 +296,10 @@ for (const [label, source] of [
   );
   assert.doesNotMatch(source, /Bloße Nichtnutzung löscht|Merely ceasing use does not delete/u);
 }
-assert.match(legalTermsCopy, /nach 365 Tagen zur automatischen Löschung fällig/u);
-assert.match(legalTermsCopy, /due for automatic deletion after 365 days/u);
+// The short form before the start names the deletion; the legal page, the privacy notice and the data management
+// above and below list every activity that counts.
+assert.match(legalTermsCopy, /Nach 365 Tagen ohne Nutzung löschen wir deinen Lernstand/u);
+assert.match(legalTermsCopy, /After 365 days without use, we delete your learning state/u);
 for (const summaryPattern of [
   /erfolgreiche ID-Erstellung/u,
   /successful ID creation/u,
@@ -312,7 +314,6 @@ for (const summaryPattern of [
   /gültiger Coach-\/MCP-Aufruf mit fachlich erfolgreichem Ergebnis/u,
   /valid Coach\/MCP call with a successful domain result/u,
 ]) {
-  assert.match(legalTermsCopy, summaryPattern);
   assert.match(learnerDataManagementCopy, summaryPattern);
 }
 for (const learnerCopyExclusionPattern of [
@@ -327,7 +328,6 @@ for (const learnerCopyExclusionPattern of [
   /vom Server nicht abgeschlossene oder fachlich abgewiesene Aktionen/u,
   /server operations that do not complete or are domain-rejected/u,
 ]) {
-  assert.match(legalTermsCopy, learnerCopyExclusionPattern);
   assert.match(learnerDataManagementCopy, learnerCopyExclusionPattern);
 }
 assert.match(submissionDossier, /erweitert keine Datenschutz-, Retention- oder Plattformzusage/u);

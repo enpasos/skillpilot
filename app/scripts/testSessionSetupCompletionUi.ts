@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 const CANONICAL_GYMNASIUM_MATH_ID = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+import { getLegalTermsCopy } from '../src/utils/legalTermsCopy'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
 import type {
   PersonalizationCompletedDecision,
@@ -317,7 +318,7 @@ try {
   )
   await termsPage.getByTestId('public-landing-action-learning').click()
   await termsPage.getByRole('heading', {
-    name: 'Bitte akzeptiere die Nutzungsbedingungen, um mit SkillPilot zu starten:',
+    name: 'Bevor du startest',
   }).waitFor()
   assert(
     await termsPage.getByLabel('Deine SkillPilot-ID').count() === 0,
@@ -332,6 +333,32 @@ try {
   )
   await termsContext.close()
 
+  // One accepts the full Terms behind the link. Only somebody who accepted an earlier version is told what is new.
+  for (const [lang, earlier] of [['de', ''], ['de', '1.0.0'], ['en', ''], ['en', '1.0.0']] as const) {
+    const shortTerms = getLegalTermsCopy(lang)
+    const shortTermsContext = await browser.newContext()
+    await shortTermsContext.addInitScript(([language, version]) => {
+      localStorage.setItem('skillpilot_lang', language)
+      if (version) localStorage.setItem('skillpilot_terms_accepted_version', version)
+    }, [lang, earlier])
+    const shortTermsPage = await shortTermsContext.newPage()
+    await installApi(shortTermsPage)
+    await shortTermsPage.goto(baseUrl)
+    await shortTermsPage.getByTestId('public-landing-action-learning').click()
+    const terms = shortTermsPage.getByRole('region', { name: shortTerms.title, exact: true })
+    await terms.waitFor()
+    assert(
+      await terms.getByText(shortTerms.changeNote, { exact: true }).count() === (earlier ? 1 : 0),
+      'only somebody who accepted an earlier version is told what is new',
+    )
+    assert(
+      await terms.locator('a[href="/legal"][target="_blank"]').count() === 1
+        && await terms.locator('a[href="/privacy"][target="_blank"]').count() === 1,
+      'the full Terms and the privacy notice open from the acceptance step',
+    )
+    await shortTermsContext.close()
+  }
+
   const trainerTermsContext = await browser.newContext({ locale: 'de-DE' })
   await trainerTermsContext.addInitScript(() => {
     localStorage.setItem('skillpilot_lang', 'de')
@@ -342,7 +369,7 @@ try {
   await trainerTermsPage.goto(baseUrl)
   await trainerTermsPage.getByTestId('public-landing-action-course-planning').click()
   await trainerTermsPage.getByRole('heading', {
-    name: 'Bitte akzeptiere die Nutzungsbedingungen, um mit SkillPilot zu starten:',
+    name: 'Bevor du startest',
   }).waitFor()
   assert(
     await trainerTermsPage.getByRole('heading', { name: 'Kurs vorbereiten' }).count() === 0,

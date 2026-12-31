@@ -1208,6 +1208,12 @@ try {
       const termsCheckbox = termsPage.locator('form input[type="checkbox"]')
       await termsCheckbox.waitFor()
       assert.equal(await termsPage.evaluate(() => window.scrollY), 0, `${language}: ${actionTestId} opens a view that begins at its top`)
+      const acceptanceEnd = await termsPage.getByRole('button', { name: /^(?:Akzeptieren & Fortfahren|Accept & Continue)$/u }).evaluate(async (button) => {
+        const entrances = document.getAnimations().filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+        await Promise.allSettled(entrances.map((animation) => animation.finished))
+        return button.getBoundingClientRect().bottom
+      })
+      assert(acceptanceEnd > 0 && acceptanceEnd <= 664, `${language}: a phone shows the short terms with checkbox and button without scrolling, not down to ${acceptanceEnd}`)
       assert.deepEqual(
         await termsPage.evaluate(() => (
           (window as Window & { __sessionSetupRoleProbe?: LandingRole[] })
