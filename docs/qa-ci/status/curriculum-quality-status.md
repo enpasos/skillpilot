@@ -61,7 +61,7 @@ Course coverage is still being established. M8 remains open.
 
 | Subject | Lower secondary | Basic course | Advanced course |
 | --- | --- | --- | --- |
-| Biologie | M9 | M9 | M9 |
+| Biologie | M9 | M8 | M8 |
 | Chemie | M9 | M8 | M8 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M9 | M9 | M9 |
