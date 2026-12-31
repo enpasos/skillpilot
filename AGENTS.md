@@ -608,12 +608,20 @@ Rules for every agent that adds or changes comics:
   question with its answer, the way on. What machines need goes into the head
   (JSON-LD `LearningResource`, `hreflang`, licence, Open Graph) and into the
   files (XMP), not onto the page.
+- **The collection is the choice of a course.** The Product Owner clicked
+  "Ideen-Comics" and landed at Linear Algebra, although other subjects have
+  comics too (31 December 2026). `/comics` shows one card per course and no
+  single comic; the courses of the visitor's own school system stand first.
 - **A trail leads up.** The Product Owner asked for breadcrumbs that explain
-  themselves (23 December 2026), because nothing led up from an overview. Every
-  page below the collection shows its way above the title, for example "Idea
-  comics › Linear Algebra › (the unit's title) › Comic 1 of 7". Each name is
-  the heading of the page it leads to, never a unit code. The page itself
-  stands last without a link, and no link leads to the page it stands on.
+  themselves (23 December 2026), because nothing led up from an overview, and a
+  way back to the start page that works (31 December 2026). Every page shows its
+  way above the title, for example "SkillPilot › Idea comics › Linear Algebra ›
+  (the unit's title) › Comic 1 of 7". Each name is the heading of the page it
+  leads to, never a unit code. The page itself stands last without a link, and
+  no link leads to the page it stands on. A step up leads to the place the
+  visitor came from: from the collection to the start page's box for teachers
+  (`/#teaching`), where the browser's back button ends as well, and from a unit
+  to its section in the course.
 - **The sheet pulls.** Page 1 is the comic and the invitation with the QR code
   that resolves Pilot's closing question; page 2 holds the notes for teachers.
   All content lies inside the area A4 and US Letter share.

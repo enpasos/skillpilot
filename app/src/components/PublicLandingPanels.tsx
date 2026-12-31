@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { BookOpen, BookOpenText, CircleHelp, ClipboardList, GraduationCap, Play, Timer } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { rememberPlace, useReturnToPlace } from '../hooks/useReturnToPlace'
 import type { LabelLanguage } from '../utils/filterLabels'
 import { comicCollectionPath, comicSamples } from '../utils/comicLinks'
 import { getPublicLandingCopy } from '../utils/publicLandingCopy'
@@ -35,6 +36,7 @@ export const PublicLandingPanels = ({ language, onStartLearning, onOpenCoursePla
   const [filmSound, setFilmSound] = useState<FilmSound | null>(null)
   const openFilm = () => { story.rest(true); setFilmSound(openFilmSound(language)) }
   const closeFilm = () => { filmSound?.close(); setFilmSound(null); story.rest(false) }
+  useReturnToPlace()
 
   return (
     <section
@@ -105,9 +107,11 @@ export const PublicLandingPanels = ({ language, onStartLearning, onOpenCoursePla
 
       <LandingCourses copy={copy.courses} language={language} />
 
+      {/* The comics lead back to this address (scripts/generate_comic_pages.py). */}
       <article
+        id="teaching"
         data-testid="public-landing-panel-teaching"
-        className="group relative flex flex-col-reverse justify-end gap-5 overflow-hidden rounded-xl border border-border-color bg-white/50 p-6 transition-all duration-300 hover:border-violet-400/70 hover:shadow-md focus-within:border-violet-500 focus-within:shadow-md min-[560px]:flex-row min-[560px]:justify-between dark:bg-slate-800/50 dark:hover:border-violet-500/60 dark:focus-within:border-violet-400"
+        className="group relative flex scroll-mt-6 flex-col-reverse justify-end gap-5 overflow-hidden rounded-xl border border-border-color bg-white/50 p-6 transition-all duration-300 hover:border-violet-400/70 hover:shadow-md focus-within:border-violet-500 focus-within:shadow-md min-[560px]:flex-row min-[560px]:justify-between dark:bg-slate-800/50 dark:hover:border-violet-500/60 dark:focus-within:border-violet-400"
       >
         <div className="min-w-0">
           <h2 className="text-xl font-bold text-text-primary transition-colors group-hover:text-violet-700 group-focus-within:text-violet-700 dark:group-hover:text-violet-300 dark:group-focus-within:text-violet-300">
@@ -118,7 +122,7 @@ export const PublicLandingPanels = ({ language, onStartLearning, onOpenCoursePla
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {publicEdition && <>
-              <a href={comicCollectionPath(language)} data-testid="public-landing-action-comics" className={landingPill.teaching}>
+              <a href={comicCollectionPath(language)} onClick={() => rememberPlace('teaching')} data-testid="public-landing-action-comics" className={landingPill.teaching}>
                 <BookOpen size={15} className="shrink-0 text-violet-600 dark:text-violet-300" aria-hidden="true" />
                 <span>{copy.teaching.comicsAction}</span>
               </a>
@@ -136,7 +140,7 @@ export const PublicLandingPanels = ({ language, onStartLearning, onOpenCoursePla
         </div>
         {comics.length > 0 && (
           // The picture leads where the first link leads, so screen readers and the keyboard meet it once.
-          <a href={comicCollectionPath(language)} aria-hidden="true" tabIndex={-1} data-testid="public-landing-comics" className="landing-comics">
+          <a href={comicCollectionPath(language)} onClick={() => rememberPlace('teaching')} aria-hidden="true" tabIndex={-1} data-testid="public-landing-comics" className="landing-comics">
             {comics.map(({ thumbPath }) => <img key={thumbPath} src={thumbPath} alt="" width={360} height={640} loading="lazy" decoding="async" />)}
           </a>
         )}
