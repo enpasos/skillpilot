@@ -6,6 +6,7 @@ import { MathText } from '../components/MathText'
 import { mathTextPreview } from '../utils/mathSegments'
 import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
+import { rememberPlace, useReturnToPlace } from '../hooks/useReturnToPlace'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { BadgeCheck, BookOpen } from 'lucide-react'
@@ -252,6 +253,8 @@ export const CurriculaView: React.FC = () => {
   useEffect(() => {
     loadData()
   }, [loadData])
+
+  useReturnToPlace(!loading)
 
   const championComicSrc = language === 'de' ? '/comic3/champion.de.png' : '/comic3/champion.en.png'
 
@@ -553,7 +556,8 @@ export const CurriculaView: React.FC = () => {
               {filteredCurricula.map((curriculum) => (
                 <div
                   key={curriculum.curriculumId}
-                  className={`min-w-0 rounded-2xl border border-border-color bg-white/40 p-5 dark:bg-slate-800/40 ${
+                  id={curriculum.curriculumId}
+                  className={`min-w-0 scroll-mt-6 rounded-2xl border border-border-color bg-white/40 p-5 dark:bg-slate-800/40 ${
                     isCanonicalGymnasiumOverview(curriculum) ? 'md:col-span-2' : ''
                   }`}
                   data-testid={isCanonicalGymnasiumOverview(curriculum)
@@ -602,6 +606,7 @@ export const CurriculaView: React.FC = () => {
                       {comicCoursePathForLandscape(curriculum.curriculumId, localizedLanguage) && (
                         <a
                           href={comicCoursePathForLandscape(curriculum.curriculumId, localizedLanguage)}
+                          onClick={() => rememberPlace(curriculum.curriculumId)}
                           data-testid="curriculum-comics-link"
                           className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-700 hover:bg-sky-500/20 dark:text-sky-300 transition-colors"
                         >

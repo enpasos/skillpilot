@@ -2,9 +2,9 @@
 """Generate the public pages of the idea comics as static files.
 
 Every comic edition gets one page the server delivers complete (no script is needed to read it),
-every unit, course and the whole collection get an overview, and the collection gets its sitemap
-and a machine-readable catalog. All of it is read from the comic manifests (`comic_sets.py`), so a
-further unit, course or language is a manifest and nothing here.
+every unit and every course gets an overview, and the collection is the choice of a course. It also
+gets its sitemap and a machine-readable catalog. All of it is read from the comic manifests
+(`comic_sets.py`), so a further unit, course or language is a manifest and nothing here.
 
 The visible page stays small on purpose: title, one sentence, the printable sheet, the comic,
 Pilot's question with its answer, and the way on. What search engines, directories of open
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+from itertools import zip_longest
 from pathlib import Path
 
 import comic_tex
@@ -34,6 +35,12 @@ LOCALES = {"de": "de_DE", "en": "en_US"}
 # The address without a language of its own, used where a visitor's language is unknown.
 DEFAULT_LANGUAGE = "en"
 DIGITAL_SOURCE = "https://schema.org/CompositeWithTrainedAlgorithmicMediaDigitalSource"
+# The box of the start page that offers the comics (`app/src/components/PublicLandingPanels.tsx`).
+COLLECTION_OFFER = "/#teaching"
+# The folder of a visitor's own school system below `curricula/`: its courses stand first in the choice.
+HOME_FOLDERS = {"de": "DE", "en": "US"}
+# How many comics a course shows of itself in the choice.
+FAN_SIZE = 3
 # KaTeX's stylesheet and fonts, copied below the comics as they ship (`comic_tex.copy_assets`).
 KATEX_FOLDER = "katex"
 KATEX_STYLESHEET = f"/comics/{KATEX_FOLDER}/katex.min.css"
@@ -42,6 +49,7 @@ TEXTS = {
     "de": {
         "collection": "Ideen-Comics",
         "collectionLead": "Eine Idee, ein Comic, ein Blatt zum Ausdrucken. Frei nutzbar im Unterricht.",
+        "comicCount": "{count} Comics",
         "comicOf": "Comic {index} von {total}",
         "pdf": "PDF zum Ausdrucken",
         "pdfNote": "2 Seiten: Comic und Hinweise für Lehrkräfte · A4 und US Letter · frei nutzbar (CC BY 4.0)",
@@ -69,6 +77,7 @@ TEXTS = {
     "en": {
         "collection": "Idea comics",
         "collectionLead": "One idea, one comic, one printable sheet. Free to use in class.",
+        "comicCount": "{count} comics",
         "comicOf": "Comic {index} of {total}",
         "pdf": "Printable PDF",
         "pdfNote": "2 pages: comic and notes for teachers · A4 and US Letter · free to use (CC BY 4.0)",
@@ -95,16 +104,19 @@ TEXTS = {
     },
 }
 
+DARK = "color-scheme:dark;--bg:#0b1220;--ink:#e2e8f0;--soft:#94a3b8;--line:#1e293b;--card:#111a2c;--link:#7dd3fc"
 CSS = """
-:root{color-scheme:light dark;--bg:#fff;--ink:#0f172a;--soft:#475569;--line:#e2e8f0;--card:#f8fafc;--link:#0369a1;--go:#f59e0b;--go-ink:#1c1917}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e2e8f0;--soft:#94a3b8;--line:#1e293b;--card:#111a2c;--link:#7dd3fc}}
+:root{color-scheme:light;--bg:#fff;--ink:#0f172a;--soft:#475569;--line:#e2e8f0;--card:#f8fafc;--link:#0369a1;--go:#f59e0b;--go-ink:#1c1917}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){DARK}}
+@media screen{:root[data-theme=dark]{DARK}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
 a{color:var(--link)}
-header,main,footer,.trail{max-width:44rem;margin:0 auto;padding:0 1.1rem}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:.9rem;padding-bottom:.9rem;font-size:.95rem}
-.brand{display:inline-flex;align-items:center;gap:.45rem;font-weight:650;color:var(--ink);text-decoration:none}
-.trail{margin-bottom:.7rem;color:var(--soft);font-size:.9rem;line-height:1.75}
+header,main,footer{max-width:44rem;margin:0 auto;padding:0 1.1rem}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;color:var(--soft);font-size:.92rem;line-height:1.75}
+header.stay{position:sticky;top:0;z-index:1;background:var(--bg)}
+.brand{white-space:nowrap;font-weight:650;color:var(--ink)}
+.brand svg{margin-right:.4rem;vertical-align:-.25em}
 .trail ol{margin:0;padding:0;list-style:none}
 .trail li{display:inline}
 .trail a{padding:.25rem 0}
@@ -130,9 +142,31 @@ nav.pager a:last-child{text-align:right}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1rem;margin:1rem 0 0;padding:0;list-style:none}
 .grid a{display:block;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.35}
 .grid img{display:block;width:100%;height:auto;margin-bottom:.4rem;border:1px solid var(--line);border-radius:.4rem;background:#fff}
+section[id]{scroll-margin-top:5.4rem}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.courses li{position:relative;display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--card)}
+.courses li:hover,.courses li:focus-within{border-color:var(--go)}
+.courses h2{margin:0;font-size:1.1rem}
+.courses a{color:var(--ink);text-decoration:none}
+.courses a::after{content:"";position:absolute;inset:0;border-radius:.9rem}
+.fan{--w:clamp(2.6rem,13.5vw,3.4rem);display:flex;flex:none;align-items:center;padding:0 .3rem}
+.fan img{width:var(--w);height:auto;border-radius:.25rem;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.22);transition:transform .25s}
+.fan img+img{margin-left:calc(var(--w)/-2)}
+.fan :first-child{transform:rotate(-7deg)}
+.fan :nth-child(2){z-index:1;width:calc(var(--w)*1.18)}
+.fan :nth-child(3){transform:rotate(7deg)}
+li:hover .fan :first-child{transform:rotate(-12deg) translateX(-.3rem)}
+li:hover .fan :nth-child(3){transform:rotate(12deg) translateX(.3rem)}
+@media (prefers-reduced-motion:reduce){.fan img{transition:none}}
 footer{margin-top:2.5rem;padding-top:1rem;padding-bottom:2rem;border-top:1px solid var(--line);color:var(--soft);font-size:.82rem}
 footer a{color:var(--soft)}
-""".strip()
+""".strip().replace("DARK", DARK)
+
+# Whoever chose a light or a dark page in the application finds the same here.
+THEME_SCRIPT = (
+    "try{var t=localStorage.getItem('skillpilot_theme');"
+    "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}"
+)
 
 # The printed sheet asks "Your answer to Pilot's question?" beside its QR code, so a visitor who
 # scans it lands on the answer. Without this line the page is complete all the same.
@@ -216,6 +250,7 @@ def head(*, lang: str, title: str, description: str, canonical: str, alternates:
     lines += [
         '<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">',
         '<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">',
+        f"<script>{THEME_SCRIPT}</script>",
         f"<style>{CSS}</style>",
         "</head>",
     ]
@@ -243,29 +278,46 @@ def social(*, lang: str, kind: str, title: str, description: str, url: str, imag
     return lines
 
 
-def top_bar(lang: str, switches: dict[str, str]) -> str:
-    links = " · ".join(
-        f'<a href="{esc(path)}" hreflang="{other}" lang="{other}">{esc(TEXTS[other]["languageName"])}</a>'
-        for other, path in switches.items() if other != lang
-    )
-    return f'<header><a class="brand" href="/">{LOGO}{PUBLISHER}</a><span>{links}</span></header>'
+def collection_steps(lang: str) -> list[tuple[str, str]]:
+    """The way to the collection: SkillPilot's start page and the collection, each as its name and its address."""
+    return [(PUBLISHER, "/"), (TEXTS[lang]["collection"], root_page_path(lang))]
 
 
 def overviews(comic_set: ComicSet, lang: str) -> list[tuple[str, str]]:
-    """The pages above a comic, from the collection down, each as its heading and its address."""
+    """The pages above a comic, from the start page down, each as its heading and its address."""
     manifest = comic_set.manifest
     return [
-        (TEXTS[lang]["collection"], root_page_path(lang)),
+        *collection_steps(lang),
         (manifest["courseTitle"][lang], course_page_path(comic_set, lang)),
         (manifest["unitTitle"][lang], comic_set.unit_page_path(lang)),
     ]
 
 
-def trail(lang: str, above: list[tuple[str, str]], here: str) -> str:
-    """The way up a visitor sees: every page above this one as a link, and this one as plain text."""
-    items = [f'<li><a href="{esc(address)}">{tex(name)}</a></li>' for name, address in above]
-    items.append(f'<li aria-current="page">{tex(here)}</li>')
-    return f'<nav class="trail" aria-label="{esc(TEXTS[lang]["youAreHere"])}"><ol>{" ".join(items)}</ol></nav>'
+def page_top(lang: str, switches: dict[str, str], above: list[tuple[str, str]], here: str = "", *,
+             unit: ComicSet | None = None, stay: bool = False) -> str:
+    """The line above every page: the way up to the start page, this page last as plain text, and the languages.
+
+    A step up leads to the place a visitor came from: from the collection to the box of the start page that offers
+    it, from a `unit` and its comics to that unit in the overview of the course. On a long page the line stays in
+    sight (`stay`).
+    """
+    start = COLLECTION_OFFER if len(above) == 1 else "/"
+    course = course_page_path(unit, lang) if unit else ""
+    items = [f'<li><a class="brand" href="{start}">{LOGO}{PUBLISHER}</a></li>']
+    for name, address in above[1:]:
+        place = f"#{unit.unit_slug}" if unit and address == course else ""
+        items.append(f'<li><a href="{esc(address + place)}">{tex(name)}</a></li>')
+    if here:
+        items.append(f'<li aria-current="page">{tex(here)}</li>')
+    links = " · ".join(
+        f'<a href="{esc(path)}" hreflang="{other}" lang="{other}">{esc(TEXTS[other]["languageName"])}</a>'
+        for other, path in switches.items() if other != lang
+    )
+    return (
+        ('<header class="stay">' if stay else "<header>")
+        + f'<nav class="trail" aria-label="{esc(TEXTS[lang]["youAreHere"])}"><ol>{" ".join(items)}</ol></nav>'
+        f"<span>{links}</span></header>"
+    )
 
 
 def breadcrumb_list(origin: str, steps: list[tuple[str, str]]) -> dict:
@@ -396,9 +448,9 @@ def render_comic_page(comic_set: ComicSet, comic: dict, lang: str, images: dict)
 
     body = [
         "<body>",
-        top_bar(lang, {other: comic_set.comic_page_path(comic, other) for other in langs}),
-        # The title is long and stands right below, so the trail ends with the place in the unit.
-        trail(lang, above, texts["comicOf"].format(index=position + 1, total=len(series)).replace(" ", "\u00a0")),
+        # The title is long and stands right below, so the way up ends with the place in the unit.
+        page_top(lang, {other: comic_set.comic_page_path(comic, other) for other in langs}, above,
+                 texts["comicOf"].format(index=position + 1, total=len(series)).replace(" ", "\u00a0"), unit=comic_set),
         "<main>",
         f"<h1>{tex(edition['title'])}</h1>",
         f'<p class="lead">{tex(edition["summary"])}</p>',
@@ -450,94 +502,133 @@ def course_page_path(comic_set: ComicSet, lang: str) -> str:
     return f"/comics/{comic_set.course_slug}{comic_set.language_suffix(set_language(comic_set, lang))}"
 
 
-def render_hub_page(*, lang: str, steps: list[tuple[str, str]], title: str, lead: str, switches: dict[str, str],
-                    x_default: str, sets: list[ComicSet], origin: str, images: dict[int, dict]) -> str:
-    """An overview of all comics, a course or a unit. `steps` is the way to it, the page itself last.
+def hub_page(*, lang: str, steps: list[tuple[str, str]], title: str, note: str, content: list[str], items: list[dict],
+             picture: tuple[str, str, dict] | None, license_url: str, switches: dict[str, str], x_default: str, origin: str,
+             unit: ComicSet | None = None, stay: bool = False) -> str:
+    """A page that leads to others. `steps` is the way to it from the start page, the page itself last.
 
-    The heading is the page's own name, because the trail above it names the levels it belongs to,
-    and a section below names only the levels the page itself does not.
+    The heading is the page's own name, because the line above it names the levels it belongs to.
     """
     texts = TEXTS[lang]
     *above, (heading, path) = steps
     url = origin + path
-    sections: list[str] = []
-    items: list[dict] = []
-    first_image: tuple[str, str, dict] | None = None
-    for comic_set in sets:
-        shown = set_language(comic_set, lang)
-        manifest = comic_set.manifest
-        cards: list[str] = []
-        for comic in comic_set.comics:
-            if not comic_set.has_edition(comic, shown):
-                continue
-            files = images[id(comic_set)][(comic["assetSlug"], shown)]
-            comic_path = comic_set.comic_page_path(comic, shown)
-            thumb = f"{comic_set.unit_path}/{files['thumb']['name']}"
-            if first_image is None:
-                first_image = (f"{comic_set.unit_path}/{files['og']['name']}", comic[shown]["altText"], files["og"])
-            cards.append(
-                f'<li><a href="{esc(comic_path)}"><img src="{esc(thumb)}" width="{files["thumb"]["width"]}" '
-                f'height="{files["thumb"]["height"]}" alt="" loading="lazy" decoding="async">'
-                f'{tex(comic[shown]["title"])}</a></li>'
-            )
-            items.append({
-                "@type": "ListItem",
-                "position": len(items) + 1,
-                "url": origin + comic_path,
-                "name": comic[shown]["title"],
-                "image": origin + thumb,
-            })
-        below = overviews(comic_set, shown)[len(steps):]
-        names = " · ".join(f'<a href="{esc(address)}">{tex(name)}</a>' for name, address in below)
-        sections.append(
-            f'<section lang="{shown}">'
-            + (f"<h2>{names}</h2>" if below else "")
-            + ("" if above else f'<p class="note">{esc(manifest["courseNote"][shown])}</p>')
-            + f'<ul class="grid">{"".join(cards)}</ul></section>'
-        )
     data = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "@id": f"{url}#series",
         "url": url,
         "name": title,
-        "description": lead,
+        "description": texts["collectionLead"],
         "inLanguage": lang,
         "isAccessibleForFree": True,
-        "license": sets[0].manifest["licenseUrl"],
+        "license": license_url,
         "publisher": organization(origin),
-        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
+            {"@type": "ListItem", "position": index + 1, **item} for index, item in enumerate(items)
+        ]},
+        "breadcrumb": breadcrumb_list(origin, steps),
     }
-    if above:
-        data["breadcrumb"] = breadcrumb_list(origin, steps)
-    extra = [f'<link rel="license" href="{esc(sets[0].manifest["licenseUrl"])}">']
-    if first_image:
-        extra += social(
-            lang=lang, kind="website", title=title, description=lead, url=url, image=origin + first_image[0],
-            image_alt=first_image[1], image_size=(first_image[2]["width"], first_image[2]["height"]),
-            other_languages=[other for other in switches if other != lang],
-        )
+    extra = [f'<link rel="license" href="{esc(license_url)}">']
+    if picture:
+        image, image_alt, size = picture
+        extra += social(lang=lang, kind="website", title=title, description=texts["collectionLead"], url=url,
+                        image=origin + image, image_alt=image_alt, image_size=(size["width"], size["height"]),
+                        other_languages=[other for other in switches if other != lang])
     extra.append(json_ld(data))
     body = [
         "<body>",
-        top_bar(lang, switches),
-        *([trail(lang, above, heading)] if above else []),
+        page_top(lang, switches, above, heading, unit=unit, stay=stay),
         "<main>",
         f"<h1>{tex(heading)}</h1>",
-        f'<p class="lead">{esc(lead)}</p>',
-        *([f'<p class="note">{esc(sets[0].manifest["courseNote"][lang])}</p>'] if above else []),
-        *sections,
+        f'<p class="lead">{esc(texts["collectionLead"])}</p>',
+        *([f'<p class="note">{esc(note)}</p>'] if note else []),
+        *content,
         "</main>",
         footer(lang, [esc(texts["license"])]),
         "</body>",
         "</html>",
     ]
     return "\n".join([
-        page_head(body, lang=lang, title=f"{title} | {PUBLISHER}", description=lead, canonical=url,
+        page_head(body, lang=lang, title=f"{title} | {PUBLISHER}", description=texts["collectionLead"], canonical=url,
                   alternates={other: origin + other_path for other, other_path in switches.items()},
                   x_default=origin + x_default, extra=extra),
         *body,
     ]) + "\n"
+
+
+def render_collection_page(*, lang: str, courses: list[list[ComicSet]], switches: dict[str, str], x_default: str,
+                           origin: str, images: dict[int, dict]) -> str:
+    """The way into the collection: a visitor chooses the subject, the courses of the own school system first."""
+    home = PROJECT_ROOT / "curricula" / HOME_FOLDERS.get(lang, "")
+    cards: list[str] = []
+    items: list[dict] = []
+    pictures: list[tuple[str, str, dict]] = []
+    for units in sorted(courses, key=lambda units: home not in units[0].manifest_path.parents):
+        course = units[0]
+        shown = set_language(course, lang)
+        name = course.manifest["courseTitle"][shown]
+        address = course_page_path(course, lang)
+        # The fan shows how far a course reaches: the first comic of every unit comes before any second one.
+        by_unit = [[(unit, comic) for comic in unit.comics if unit.has_edition(comic, shown)] for unit in units]
+        comics = [entry for row in zip_longest(*by_unit) for entry in row if entry]
+        if not comics:
+            continue
+        fan: list[str] = []
+        for unit, comic in comics[:FAN_SIZE]:
+            files = images[id(unit)][(comic["assetSlug"], shown)]
+            thumb = f"{unit.unit_path}/{files['thumb']['name']}"
+            if not fan:
+                items.append({"url": origin + address, "name": name, "image": origin + thumb})
+                pictures.append((f"{unit.unit_path}/{files['og']['name']}", comic[shown]["altText"], files["og"]))
+            fan.append(f'<img src="{esc(thumb)}" width="{files["thumb"]["width"]}" '
+                       f'height="{files["thumb"]["height"]}" alt="" decoding="async">')
+        count = TEXTS[shown]["comicCount"].format(count=len(comics))
+        cards.append(
+            f'<li lang="{shown}"><span class="fan">{"".join(fan)}</span><div>'
+            f'<h2><a href="{esc(address)}">{tex(name)}</a></h2>'
+            f'<p class="note">{esc(course.manifest["courseNote"][shown])}</p><p class="note">{esc(count)}</p></div></li>'
+        )
+    return hub_page(
+        lang=lang, steps=collection_steps(lang), title=TEXTS[lang]["collection"], note="",
+        content=[f'<ul class="courses">{"".join(cards)}</ul>'], items=items, picture=next(iter(pictures), None),
+        license_url=courses[0][0].manifest["licenseUrl"], switches=switches, x_default=x_default, origin=origin,
+    )
+
+
+def render_overview_page(*, lang: str, steps: list[tuple[str, str]], title: str, switches: dict[str, str],
+                         x_default: str, sets: list[ComicSet], origin: str, images: dict[int, dict]) -> str:
+    """Every comic of a course or a unit. Each unit is a section, and it names only what the page itself does not."""
+    of_unit = len(steps) == len(overviews(sets[0], lang))
+    sections: list[str] = []
+    items: list[dict] = []
+    pictures: list[tuple[str, str, dict]] = []
+    for comic_set in sets:
+        cards: list[str] = []
+        for comic in comic_set.comics:
+            if not comic_set.has_edition(comic, lang):
+                continue
+            files = images[id(comic_set)][(comic["assetSlug"], lang)]
+            comic_path = comic_set.comic_page_path(comic, lang)
+            thumb = f"{comic_set.unit_path}/{files['thumb']['name']}"
+            pictures.append((f"{comic_set.unit_path}/{files['og']['name']}", comic[lang]["altText"], files["og"]))
+            cards.append(
+                f'<li><a href="{esc(comic_path)}"><img src="{esc(thumb)}" width="{files["thumb"]["width"]}" '
+                f'height="{files["thumb"]["height"]}" alt="" loading="lazy" decoding="async">'
+                f'{tex(comic[lang]["title"])}</a></li>'
+            )
+            items.append({"url": origin + comic_path, "name": comic[lang]["title"], "image": origin + thumb})
+        below = overviews(comic_set, lang)[len(steps):]
+        names = " · ".join(f'<a href="{esc(address)}">{tex(name)}</a>' for name, address in below)
+        sections.append(
+            f'<section id="{comic_set.unit_slug}">'
+            + (f"<h2>{names}</h2>" if below else "")
+            + f'<ul class="grid">{"".join(cards)}</ul></section>'
+        )
+    return hub_page(
+        lang=lang, steps=steps, title=title, note=sets[0].manifest["courseNote"][lang], content=sections, items=items,
+        picture=next(iter(pictures), None), license_url=sets[0].manifest["licenseUrl"], switches=switches, x_default=x_default,
+        origin=origin, unit=sets[0] if of_unit else None, stay=not of_unit,
+    )
 
 
 def render_not_found(origin: str) -> str:
@@ -553,7 +644,7 @@ def render_not_found(origin: str) -> str:
              description=TEXTS[DEFAULT_LANGUAGE]["notFoundLead"], canonical="", alternates={}, x_default="",
              extra=[], robots="noindex"),
         "<body>",
-        top_bar(DEFAULT_LANGUAGE, {}),
+        page_top(DEFAULT_LANGUAGE, {}, []),
         f"<main>{blocks}</main>",
         footer(DEFAULT_LANGUAGE, []),
         "</body>",
@@ -581,34 +672,32 @@ def build_site(sets: list[ComicSet]) -> dict[str, str]:
             raise ValueError(f"two pages claim the address {path}")
         files[name] = text
 
+    courses: dict[str, list[ComicSet]] = {}
+    for comic_set in sets:
+        courses.setdefault(comic_set.course_slug, []).append(comic_set)
+
     # The whole collection.
     all_languages = sorted({lang for comic_set in sets for lang in comic_set.languages},
                            key=lambda lang: (lang != DEFAULT_LANGUAGE, lang))
     root_switches = {lang: root_page_path(lang) for lang in all_languages}
     newest = max(comic_set.manifest["modified"] for comic_set in sets)
     for lang in all_languages:
-        put(root_switches[lang], render_hub_page(
-            lang=lang, steps=[(TEXTS[lang]["collection"], root_switches[lang])], title=TEXTS[lang]["collection"],
-            lead=TEXTS[lang]["collectionLead"], switches=root_switches,
-            x_default=root_page_path(default_language(all_languages, all_languages[0])),
-            sets=sets, origin=origin, images=images,
+        put(root_switches[lang], render_collection_page(
+            lang=lang, courses=list(courses.values()), switches=root_switches,
+            x_default=root_page_path(default_language(all_languages, all_languages[0])), origin=origin, images=images,
         ))
         sitemap.append((origin + root_switches[lang], {o: origin + p for o, p in root_switches.items()}, newest, []))
 
     # Each course.
-    courses: dict[str, list[ComicSet]] = {}
-    for comic_set in sets:
-        courses.setdefault(comic_set.course_slug, []).append(comic_set)
     for course_slug, course_sets in courses.items():
         first = course_sets[0]
         if any(s.first_language != first.first_language or s.languages != first.languages for s in course_sets):
             raise ValueError(f"the units of course '{course_slug}' must share their languages")
         switches = {lang: f"/comics/{course_slug}{first.language_suffix(lang)}" for lang in first.languages}
         for lang in first.languages:
-            put(switches[lang], render_hub_page(
-                lang=lang, steps=overviews(first, lang)[:2],
-                title=f"{first.manifest['courseTitle'][lang]} – {TEXTS[lang]['collection']}",
-                lead=TEXTS[lang]["collectionLead"], switches=switches,
+            put(switches[lang], render_overview_page(
+                lang=lang, steps=overviews(first, lang)[:-1],
+                title=f"{first.manifest['courseTitle'][lang]} – {TEXTS[lang]['collection']}", switches=switches,
                 x_default=switches[default_language(first.languages, first.first_language)],
                 sets=course_sets, origin=origin, images=images,
             ))
@@ -620,10 +709,9 @@ def build_site(sets: list[ComicSet]) -> dict[str, str]:
         manifest = comic_set.manifest
         switches = {lang: comic_set.unit_page_path(lang) for lang in comic_set.languages}
         for lang in comic_set.languages:
-            put(switches[lang], render_hub_page(
+            put(switches[lang], render_overview_page(
                 lang=lang, steps=overviews(comic_set, lang),
-                title=f"{unit_heading(comic_set, lang)} – {TEXTS[lang]['collection']}",
-                lead=TEXTS[lang]["collectionLead"], switches=switches,
+                title=f"{unit_heading(comic_set, lang)} – {TEXTS[lang]['collection']}", switches=switches,
                 x_default=switches[default_language(comic_set.languages, comic_set.first_language)],
                 sets=[comic_set], origin=origin, images=images,
             ))
