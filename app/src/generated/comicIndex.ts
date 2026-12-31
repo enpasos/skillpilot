@@ -3810,6 +3810,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eigene DNA im Blattgrün? Die Endosymbiontentheorie",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/endosymbiontentheorie",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.de.thumb.webp"
+      },
+      "en": {
+        "title": "DNA Inside Leaf Granules? Endosymbiotic Theory",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/endosymbiontentheorie/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kein bloßes Sieb! Lipiddoppelschicht und selektive Durchlässigkeit",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/biomembran-modell",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.de.thumb.webp"
+      },
+      "en": {
+        "title": "Not a Simple Sieve! Lipid Bilayer and Selective Permeability",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/biomembran-modell/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Bergab frei, bergauf mit Antrieb! Passiver und aktiver Membrantransport",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/membrantransport",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.de.thumb.webp"
+      },
+      "en": {
+        "title": "Downhill Free, Uphill Powered! Passive and Active Membrane Transport",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/membrantransport/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fester Rahmen, schrumpfendes Rot! Osmose und Plasmolyse im Versuch",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/osmose-und-plasmolyse",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.de.thumb.webp"
+      },
+      "en": {
+        "title": "Rigid Frame, Shrinking Red Core! Osmosis and Plasmolysis in the Lab",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/osmose-und-plasmolyse/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Hürde tiefer, Enzym unverändert! Mechanismus der Enzymkatalyse",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymkatalyse",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.de.thumb.webp"
+      },
+      "en": {
+        "title": "Lower Barrier, Unchanged Enzyme! Mechanism of Enzyme Catalysis",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymkatalyse/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wettstreit am Zentrum oder Fernbremse? Kompetitive und allosterische Enzymhemmung",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymhemmung",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.de.thumb.webp"
+      },
+      "en": {
+        "title": "Active-Site Rivalry or Remote Brake? Competitive and Allosteric Inhibition",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymhemmung/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4288,6 +4396,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/chemie",
       "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "biology-e1",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/e1-zelle-membran-enzyme",
+      "en": "/comics/biologie/e1-zelle-membran-enzyme/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
     }
   }
 ]
