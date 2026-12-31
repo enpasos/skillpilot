@@ -161,6 +161,7 @@ export function publicMapStart(search: string, language: Language) {
 
 /** A box of the start page: a school subject with all its levels, or a course outside the school. */
 export interface StartPageCourse {
+  landscapeId: string
   path: string
   name: string
   place: string
@@ -180,11 +181,11 @@ export function startPageCourses(language: Language): StartPageCourse[] {
     const finished = FINISHED_SCHOOL_COURSES.filter(({ landscapeId }) => landscapeId === id)
     if (!finished.length) return []
     const upToAbitur = finished.some(({ course }) => SCHOOL_COURSES[course].stage === 'SekII')
-    return [{ path: PUBLIC_LEARNING_MAP_PATH, name: titles[language], place: 'Gymnasium', look: titles.look, level: 'school', subject: id,
+    return [{ landscapeId: id, path: PUBLIC_LEARNING_MAP_PATH, name: titles[language], place: 'Gymnasium', look: titles.look, level: 'school', subject: id,
       levelTitle: upToAbitur ? { de: 'Bis zum Abitur', en: 'Up to the Abitur' }[language] : SCHOOL_COURSES.seki.title[language] }]
   })
   const university = UNIVERSITY_COURSES.map(({ landscapeId, subject, look, title }): StartPageCourse => ({
-    path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, name: title[language], place: SCHOOL_SUBJECTS[subject][language], look,
+    landscapeId, path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, name: title[language], place: SCHOOL_SUBJECTS[subject][language], look,
     level: 'university', levelTitle: { de: 'Hochschule', en: 'University' }[language], subject: null }))
   return language === 'en' ? [...university, ...subjects] : [...subjects, ...university]
 }

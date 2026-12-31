@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser, type Page, type Route } from 'playwright'
-import { COMIC_UNITS } from '../src/generated/comicIndex'
+import { comicCoursePathForLandscape } from '../src/utils/comicLinks'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { goalBookDefinitionById, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
 import { startViteTestServer } from './viteTestServer'
@@ -21,9 +21,16 @@ const subjectMaturities = [
   ['Französisch', 'M0'],
   ['Latein', 'M0'],
   ['Geschichte', 'M6'],
-  ['Politik und Wirtschaft', 'M0'],
+  ['Politik und Wirtschaft', 'M7'],
   ['Wirtschaftswissenschaften', 'M7'],
 ] as const
+/** The goal books, the comics and the look of a subject depend on its landscape. */
+const landscapes: Record<string, string> = {
+  Mathematik: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', Physik: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a',
+  Chemie: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', Biologie: '08a43a1b-d97e-522c-9dfa-c950a493364e',
+  Wirtschaftswissenschaften: '605bdaf6-32d5-56fd-8d92-5a80c2fd2901', 'Politik und Wirtschaft': '51b60137-46e8-5498-973e-ea38bb32f327',
+}
+const LINEAR_ALGEBRA = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
 
 const systemFormula = String.raw`A\mathbf{x} = \mathbf{b}`
 
@@ -45,7 +52,7 @@ const curriculaPayload = {
     topLevelTopics: subjectMaturities.map(([subject]) => subject),
     subjectQuality: subjectMaturities.map(([subject, maturity]) => ({
       subject,
-      landscapeId: `fixture-${subject}`,
+      landscapeId: landscapes[subject] ?? `fixture-${subject}`,
       qualityStatus: subject === 'Physik' ? 'human_trial_in_progress' : maturity !== 'M0' ? 'machine_qa' : 'experimental',
       humanTrial: subject === 'Physik' ? {
         state: 'in_progress', scopeLabel: 'Physik Hessen Sek II', scopeCoverage: 'partial', requiredGoals: 20, practicedGoals: 3,
@@ -60,6 +67,11 @@ const curriculaPayload = {
         { course: 'gk', level: 'M8', buildingBlocks: { blocks: 52, awardedBlocks: 40 } },
         { course: 'lk', level: 'M8', buildingBlocks: { blocks: 107, awardedBlocks: 66 } },
       ] }),
+      ...(subject === 'Politik und Wirtschaft' && { buildingBlocks: { blocks: 281, awardedBlocks: 147 }, courses: [
+        { course: 'seki', level: 'M7', buildingBlocks: { blocks: 95, awardedBlocks: 49 } },
+        { course: 'gk', level: 'M7', buildingBlocks: { blocks: 115, awardedBlocks: 70 } },
+        { course: 'lk', level: 'M7', buildingBlocks: { blocks: 186, awardedBlocks: 96 } },
+      ] }),
     })),
     champions: [{
       id: 'fixture-champion',
@@ -72,13 +84,18 @@ const curriculaPayload = {
       pullRequestsCount: 80456,
     }],
   }, {
-    curriculumId: 'fixture-linear-algebra', title: 'Lineare Algebra', titleEn: 'Linear Algebra',
+    curriculumId: LINEAR_ALGEBRA, title: 'Lineare Algebra', titleEn: 'Linear Algebra',
     description: `Du löst Systeme $${systemFormula}$. Du stellst Gleichungssysteme als Matrix dar und deutest ihre Lösungsmenge geometrisch. Danach untersuchst du den Spaltenraum und den Nullraum, wählst eine Basis und bestimmst die Dimension. Zum Schluss prüfst du die Zerlegung $A = LU$ anhand von Beispielen. Es folgen Aufgaben zu Eigenwerten.`,
     descriptionEn: `You solve systems $${systemFormula}$. You write a system of equations as a matrix and interpret the geometry of its solutions. You then explore the column space and the null space, choose a basis and determine the dimension. Finally, you check the factorization $A = LU$ against worked examples. Exercises on eigenvalues follow.`,
     totalAtomicGoals: 189, totalMastered: 0,
-    champions: [{ id: 'algebra-champion', curriculumId: 'fixture-linear-algebra', githubId: 'algebra', masteredCount: 0, totalTopicGoals: 1 }],
+    champions: [{ id: 'algebra-champion', curriculumId: LINEAR_ALGEBRA, githubId: 'algebra', masteredCount: 0, totalTopicGoals: 1 }],
+  }, {
+    curriculumId: 'fixture-bachelor', title: 'Bachelor Physik', description: 'Ein Studiengang ohne Prüfstand.',
+    totalAtomicGoals: 164, totalMastered: 0, qualityStatus: 'experimental', champions: [],
   }],
 }
+/** Every subject of the Gymnasium and the course of its own stand on the stairs. */
+const STANDING = subjectMaturities.length + 1
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 const server = await startViteTestServer(
@@ -97,52 +114,41 @@ const configurePage = async (page: Page, theme = 'light', language = 'de') => {
   await page.route('**/api/ui/curricula', (route) => route.fulfill({ json: curriculaPayload }))
 }
 
-const checkCourseDescriptions = async (page: Page, language: 'de' | 'en') => {
-  const [start, end, more, less] = language === 'de'
-    ? ['Du löst Systeme', 'Es folgen Aufgaben zu Eigenwerten.', 'Mehr anzeigen', 'Weniger anzeigen']
-    : ['You solve systems', 'Exercises on eigenvalues follow.', 'Show more', 'Show less']
-  const overview = curriculaPayload.curricula[0]
-  const descriptions = page.getByTestId('curriculum-description')
-  const brief = page.getByTestId('curriculum-quality-overview-card').getByTestId('curriculum-description')
-  assert(await brief.innerText() === (language === 'de' ? overview.description : overview.descriptionEn) && await brief.getByRole('button').count() === 0,
-    `the short ${language} course description is complete without a toggle`)
-
-  const description = descriptions.filter({ hasText: start })
-  const expand = description.getByRole('button', { name: more, exact: true })
-  const collapse = description.getByRole('button', { name: less, exact: true })
-  assert(await expand.getAttribute('aria-expanded') === 'false' && !(await description.innerText()).includes(end),
-    `the long ${language} description starts with a preview omitting its last sentence`)
+/** What a course of its own is about opens right below its card, whole and with its formulas. */
+const checkCourseDescription = async (page: Page, language: 'de' | 'en') => {
+  const [start, end, name] = language === 'de'
+    ? ['Du löst Systeme', 'Es folgen Aufgaben zu Eigenwerten.', 'Über den Kurs']
+    : ['You solve systems', 'Exercises on eigenvalues follow.', 'About the course']
+  const card = page.locator(`[id="${LINEAR_ALGEBRA}"]`)
+  const toggle = card.getByRole('button', { name, exact: true })
+  const description = page.locator('#curricula-details').getByTestId('curriculum-description')
+  assert(await toggle.getAttribute('aria-expanded') === 'false' && await description.count() === 0, `the ${language} description waits until somebody asks for it`)
+  await toggle.click()
+  assert(await toggle.getAttribute('aria-expanded') === 'true', `the ${language} description opens`)
+  const text = await description.innerText()
+  assert(text.includes(start) && text.includes(end), `the ${language} description is there from its first to its last sentence`)
+  assert(!text.includes('$'), `the ${language} description does not leak math delimiters`)
   const formula = description.locator('.katex').filter({ has: page.locator('annotation', { hasText: systemFormula }) })
-  assert(await formula.locator('.katex-html').isVisible(), `the ${language} preview renders the inline equation`)
+  assert(await formula.locator('.katex-html').isVisible(), `the ${language} description renders the inline equation`)
   const boldVariables = await formula.locator('mi[mathvariant="bold"]').allTextContents()
   assert(boldVariables.join(',') === 'x,b', `the ${language} equation renders x and b as bold vectors`)
-  assert(!(await description.innerText()).includes('$'), `the ${language} preview does not leak math delimiters`)
-  const preview = await description.boundingBox()
-  await expand.click()
-  assert(await collapse.getAttribute('aria-expanded') === 'true', `the long ${language} description expands`)
-  assert((await description.innerText()).includes(end), `the last ${language} sentence is available in full`)
   const factorization = description.locator('.katex').filter({ has: page.locator('annotation', { hasText: 'A = LU' }) })
-  assert(await factorization.locator('.katex-html').isVisible(), `the full ${language} description typesets the later factorization`)
-  const full = await description.boundingBox()
-  assert(preview && full && full.height > preview.height, `expanding the ${language} description reveals more lines`)
+  assert(await factorization.locator('.katex-html').isVisible(), `the ${language} description typesets the later factorization`)
+  const [above, below] = [await card.boundingBox(), await page.locator('#curricula-details').boundingBox()]
+  assert(above && below && below.y >= above.y + above.height && below.y - above.y - above.height < 24, 'on a phone the description opens right below its card')
   assert(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth),
-    `the expanded ${language} course description fits the mobile viewport`)
-  await collapse.click()
-  assert(await expand.getAttribute('aria-expanded') === 'false' && !(await description.innerText()).includes(end),
-    `collapsing the ${language} course description restores the short preview`)
+    `the ${language} course description fits the mobile viewport`)
+  await toggle.click()
+  assert(await toggle.getAttribute('aria-expanded') === 'false' && await description.count() === 0, `the ${language} description closes again`)
 }
 
 /** The comics are pages of their own. The way back from them ends at the course the visitor left, not at the top of the directory. */
 const checkWayBackFromComics = async (browser: Browser, url: string) => {
   const page = await browser.newPage({ viewport: { width: 375, height: 664 } })
   await configurePage(page)
-  const [overview, course] = curriculaPayload.curricula
-  await page.route('**/api/ui/curricula', (route) => route.fulfill({
-    json: { ...curriculaPayload, curricula: [overview, { ...course, curriculumId: COMIC_UNITS[0].landscapeId }] },
-  }))
   await page.route('**/comics/**', (route) => route.fulfill({ contentType: 'text/html', body: '<h1>Comics</h1>' }))
   await page.goto(url)
-  const link = page.getByTestId('curriculum-comics-link')
+  const link = page.locator(`[id="${LINEAR_ALGEBRA}"]`).getByTestId('curriculum-comics-link')
   await link.click()
   await page.waitForURL('**/comics/**')
   await page.goBack()
@@ -212,7 +218,7 @@ const loadingCopy = {
 } as const
 
 const testLoadingFailures = async (browser: Browser) => {
-  for (const language of ['de', 'en'] as const) {
+  await Promise.all((['de', 'en'] as const).map(async (language) => {
     const copy = loadingCopy[language]
     // Cover every failure shape in German, then the production HTTP error and
     // successful recovery in English as well. Both use a narrow mobile viewport.
@@ -254,7 +260,7 @@ const testLoadingFailures = async (browser: Browser) => {
       const card = page.getByTestId('curriculum-quality-overview-card')
       await card.waitFor()
       assert(requestCount > requestsBeforeRetry, `${failure.name} retry makes a fresh API request`)
-      assert(await page.getByTestId('curriculum-quality-row').count() === subjectMaturities.length, `${failure.name} retry loads the existing complete curriculum fixture`)
+      assert(await page.getByTestId('curriculum-quality-row').count() === STANDING, `${failure.name} retry loads the existing complete curriculum fixture`)
       assert(await page.getByRole('alert').count() === 0, `${failure.name} successful retry removes the loading error`)
       assert(await page.getByRole('button', { name: copy.retry, exact: true }).count() === 0, `${failure.name} successful retry removes the retry action`)
       assert(pageErrors.length === 0, `${failure.name} recovery causes no uncaught errors: ${pageErrors.join('; ')}`)
@@ -277,7 +283,7 @@ const testLoadingFailures = async (browser: Browser) => {
     assert(await page.getByRole('button', { name: copy.retry, exact: true }).count() === 0, `a valid empty directory has no error retry in ${language}`)
     assert(pageErrors.length === 0, `a valid empty directory causes no uncaught errors: ${pageErrors.join('; ')}`)
     await page.close()
-  }
+  }))
 }
 
 let browser: Browser | null = null
@@ -296,132 +302,126 @@ try {
 
   await testLoadingFailures(browser)
 
-  for (const expected of [
+  const screens = [
     { width: 320, columns: 1, theme: 'light' },
     { width: 768, columns: 2, theme: 'light' },
     { width: 1024, columns: 3, theme: 'light' },
     { width: 320, columns: 1, theme: 'dark' },
-  ]) {
-    const page = await browser.newPage({
+  ]
+  const opened = browser
+  await Promise.all(screens.map(async (expected) => {
+    const page = await opened.newPage({
       locale: 'de-DE',
       viewport: { width: expected.width, height: 900 },
     })
+    page.setDefaultTimeout(10000)
     await configurePage(page, expected.theme)
     await page.goto(`${server.baseUrl}/scripts/fixtures/curriculaQualityLayoutUi.html`)
 
-    const card = page.getByTestId('curriculum-quality-overview-card')
-    await card.waitFor()
+    const levels = page.getByTestId('curriculum-quality-overview-card')
+    await levels.waitFor()
     const feedback = page.getByTestId('curricula-feedback-entry')
     assert(await feedback.isVisible(), 'anonymous visitors can reach goal feedback before Champion registration')
     assert(await page.locator('form').count() === 0, 'optional Champion registration stays closed initially')
-    assert(
-      await feedback.getByText('Öffentliches Lernziel-Feedback braucht weder ein GitHub-Konto noch eine Champion-Registrierung.', { exact: true }).count() === 1,
-      'goal feedback is clearly independent of GitHub and Champion registration',
-    )
+    assert(await page.getByText('Dafür brauchst du weder ein GitHub-Konto noch eine Champion-Rolle.', { exact: true }).count() === 1,
+      'goal feedback is clearly independent of GitHub and Champion registration')
+    const cards = feedback.getByTestId('curricula-subject')
+    const card = (subject: string) => cards.filter({ has: page.locator('strong').getByText(subject, { exact: true }) })
     const subjects = [
       ['Mathematik', 'de-gym-mathematik-bundesweit'],
       ['Physik', 'de-gym-physik-bundesweit'],
       ['Chemie', 'de-gym-chemie-bundesweit'],
       ['Biologie', 'de-gym-biologie-bundesweit'],
       ['Wirtschaftswissenschaften', 'de-gym-wirtschaftswissenschaften-bundesweit'],
+      ['Politik und Wirtschaft', null],
       ['Lineare Algebra', 'us-linear-algebra-mit-1806-aligned-de'],
-      ['Das Plancksche Strahlungsgesetz', 'planck-radiation-law-de'],
     ] as const
-    const feedbackCards = feedback.getByTestId('curricula-feedback-subject')
-    assert(await feedbackCards.count() === subjects.length, 'each subject has one feedback entry')
+    const names = (await cards.locator('strong').allInnerTexts()).map((name) => name.replaceAll('\u00ad', ''))
+    assert(JSON.stringify(names) === JSON.stringify(subjects.map(([subject]) => subject)),
+      `every subject with a goal book, courses or a Champion has one card, in the order of the start page: ${names.join(', ')}`)
     for (const [subject, bookId] of subjects) {
-      const subjectCard = feedback.getByTestId('curricula-feedback-subject').filter({ has: page.getByRole('heading', { name: subject, exact: true }) })
-      assert(goalBookDefinitionById(bookId), `${subject} has its book in the publication registry`)
-      const link = subjectCard.getByRole('link', { name: `${subject}: Lernziele öffnen`, exact: true })
-      assert(await link.getAttribute('href') === goalBookRoute(bookId), `${subject} opens its registered goal book, not an unbound feedback form`)
-      assert(await subjectCard.locator('p').count() === 0, `${subject} entry shows only the subject and opening action, without scope details`)
+      if (bookId) assert(goalBookDefinitionById(bookId), `${subject} has its book in the publication registry`)
+      const link = card(subject).getByRole('link', { name: `${subject}: ${bookId ? 'Lernziele öffnen' : 'Auf GitHub besprechen'}`, exact: true })
+      const href = bookId ? goalBookRoute(bookId) : 'https://github.com/enpasos/skillpilot/issues'
+      assert(await link.getAttribute('href') === href, `${subject} opens its registered goal book, and without one the honest way over GitHub`)
+      await card(subject).scrollIntoViewIfNeeded()
+      // What a click meets in the middle of the head of the card, and on the link to its comics.
+      const met = await card(subject).evaluate((element) => {
+        const box = element.getBoundingClientRect(), spot = element.querySelector('[data-testid="curriculum-comics-link"]')?.getBoundingClientRect()
+        return [[box.left + box.width / 2, box.top + 30], ...(spot ? [[spot.left + spot.width / 2, spot.top + spot.height / 2]] : [])]
+          .map(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('href'))
+      })
+      const comics = comicCoursePathForLandscape(landscapes[subject] ?? LINEAR_ALGEBRA, 'de')
+      assert(JSON.stringify(met) === JSON.stringify([href, ...(comics ? [comics] : [])]), `the whole card of ${subject} leads to its goals, and its comics keep their own link: ${met.join(', ')}`)
     }
-    const feedbackGeometry = await feedbackCards.evaluateAll((elements) => elements.map((element) => {
+    const geometry = await cards.evaluateAll((elements) => elements.map((element) => {
       const box = element.getBoundingClientRect()
       return {
-        left: Math.round(box.left),
-        contained: element.scrollWidth <= element.clientWidth
-          && Array.from(element.children).every((child) => {
-            const childBox = child.getBoundingClientRect()
-            return child.scrollWidth <= child.clientWidth
-              && childBox.left >= box.left && childBox.right <= box.right
-          }),
+        left: Math.round(box.left), top: Math.round(box.top),
+        outside: Array.from(element.querySelectorAll('.cur-body *, .cur-foot *')).filter((part) => {
+          const partBox = part.getBoundingClientRect()
+          return partBox.width > 0 && (partBox.left < box.left || partBox.right > box.right + .5)
+        }).map((part) => `${element.id}: ${part.outerHTML.slice(0, 120)}`),
+        lines: [element.querySelector('.cur-body')!.getBoundingClientRect().top, element.querySelector('.cur-foot')!.getBoundingClientRect().bottom].map(Math.round).join(),
       }
     }))
-    assert(feedbackGeometry.every(({ contained }) => contained),
-      `feedback headings and actions stay inside their cards at ${expected.width}px`)
-    const feedbackColumns = expected.width >= 1024 ? 3 : expected.width >= 640 ? 2 : 1
-    assert(new Set(feedbackGeometry.map(({ left }) => left)).size === feedbackColumns,
-      `feedback cards use ${feedbackColumns} readable columns at ${expected.width}px`)
-    assert(await feedback.getByText('Issues und Pull Requests sind dort möglich.', { exact: false }).count() === 1, 'GitHub copy states the available actions without migration wording')
-    assert(await feedback.getByText('Für weitere Curricula ohne direkten Feedbackeinstieg nutze ebenfalls GitHub und nenne das Curriculum und das Thema.', { exact: true }).count() === 1, 'other curricula retain an explicit and honest GitHub fallback')
-    assert(
-      await feedback.getByRole('link', { name: 'Größeres Thema auf GitHub besprechen', exact: true }).getAttribute('href') === 'https://github.com/enpasos/skillpilot/issues',
-      'GitHub remains available for larger and technical topics',
-    )
+    assert(geometry.every(({ outside }) => !outside.length), `names, levels and links stay inside their cards at ${expected.width}px: ${geometry.flatMap(({ outside }) => outside).join(' | ')}`)
+    assert(new Set(geometry.map(({ left }) => left)).size === expected.columns, `the cards use ${expected.columns} readable columns at ${expected.width}px`)
+    assert(geometry.every((one) => geometry.every((other) => one.top !== other.top || one.lines === other.lines)), 'the cards of a row share their lines')
+    assert(await feedback.getByText('Größere Ideen, technische Probleme und alle weiteren Curricula haben ihren Platz auf GitHub.', { exact: true }).count() === 1,
+      'other curricula retain an explicit and honest GitHub fallback')
+    assert(await feedback.getByRole('link', { name: 'Auf GitHub besprechen', exact: true }).getAttribute('href') === 'https://github.com/enpasos/skillpilot/issues',
+      'GitHub remains available for larger and technical topics')
     const bodyText = await page.locator('body').innerText()
     assert(!bodyText.includes('90123') && !bodyText.includes('80456'), 'API issue and pull-request counts must not become visible contribution metrics')
-    assert(await card.getByText('Lernfortschritt', { exact: true }).count() === 1, 'existing learning progress remains separate from feedback')
-    assert(await card.getByText('1 / 1', { exact: true }).count() === 1, 'the learning-progress value remains unchanged')
+    assert(await levels.getByText('Lernfortschritt: 1 / 1', { exact: true }).count() === 1, 'the learning progress of a Champion of the whole Gymnasium stays visible')
     const feedbackBeforeComic = await feedback.evaluate((element) => {
-      const comic = document.querySelector('img[src="/comic3/champion.de.png"]')
+      const comic = document.querySelector('img[src="/comic3/champion.de.jpg"]')
       return comic != null && (element.compareDocumentPosition(comic) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
     })
     assert(feedbackBeforeComic, 'the actionable feedback entry precedes the explanatory Champion comic')
-    const grid = page.getByTestId('curriculum-quality-grid')
-    const rows = page.getByTestId('curriculum-quality-row')
-    assert(await rows.count() === subjectMaturities.length, 'every subject has one quality row')
-    const subjectOrder = await rows.evaluateAll((elements) => elements.map((element) => (
-      element.firstElementChild?.firstChild?.textContent?.trim()
-    )))
-    assert(JSON.stringify(subjectOrder) === JSON.stringify([
-      'Physik', 'Biologie', 'Mathematik', 'Wirtschaftswissenschaften',
-      'Chemie', 'Geschichte',
-      'Deutsch', 'Englisch', 'Französisch', 'Informatik', 'Latein', 'Politik und Wirtschaft',
-    ]), 'subjects are ordered by descending level, then alphabetically, regardless of human trial status')
-    const physics = rows.filter({ hasText: 'Physik' })
-    assert(await physics.locator('[data-maturity]').first().getAttribute('data-maturity') === 'M8', 'a subject stands at the lowest level of its courses')
-    const courseLines = await physics.getByTestId('school-course-quality').locator('li').evaluateAll((lines) => lines.map((line) => line.textContent))
-    assert(JSON.stringify(courseLines) === JSON.stringify([
-      'Sekundarstufe IM960 von 60 Bausteinen auf M9', 'GrundkursM840 von 52 Bausteinen auf M9', 'LeistungskursM866 von 107 Bausteinen auf M9',
-    ]), `each course names its own level and building blocks: ${JSON.stringify(courseLines)}`)
-    assert(await physics.getByText('126 von 167', { exact: false }).count() === 0, 'the total of the subject gives way to its courses')
-    assert(await page.getByTestId('school-course-quality').count() === 1, 'a subject without courses keeps one line')
-    assert(await rows.filter({ hasText: 'Mathematik' }).getByText('Maschinelle QS', { exact: true }).isVisible(), 'the formerly hardcoded green subject follows server evidence')
-    assert(await rows.filter({ hasText: 'Physik' }).getByText('Menschliche QS läuft', { exact: true }).isVisible(), 'a confirmed active trial has a distinct label')
-    assert(await rows.filter({ hasText: 'Physik' }).getByText('Erprobungsumfang: Physik Hessen Sek II', { exact: true }).isVisible(), 'partial scope stays explicitly qualified')
-    assert(await card.getByText('Menschliche QS in 1 Fächern', { exact: true }).isVisible(), 'collection reports a count rather than inheriting a subject seal')
-    assert(await card.locator('.lucide-badge-check, .lucide-trophy').count() === 0, 'registration and 1/1 mastery alone create no completion seal')
 
-    const rowGeometry = await rows.evaluateAll((elements) => elements.map((element) => {
-      const row = element.getBoundingClientRect()
-      const content = Array.from(element.children).map((child) => {
-        const box = child.getBoundingClientRect()
-        return { left: box.left, right: box.right }
-      })
-      return {
-        left: row.left,
-        right: row.right,
-        scrollWidth: element.scrollWidth,
-        clientWidth: element.clientWidth,
-        content,
-      }
+    // The stairs: every subject stands on the step of its level, and the steps climb to M9.
+    assert(await page.getByTestId('curriculum-quality-row').count() === STANDING, 'every subject stands on the stairs once')
+    const steps = await levels.locator('[data-step]').evaluateAll((elements) => elements.map((element) => {
+      const tread = element.querySelector('dt')!.getBoundingClientRect()
+      return { level: element.getAttribute('data-step'), left: tread.left, right: Math.round(tread.right), top: tread.top,
+        subjects: Array.from(element.querySelectorAll('[data-testid="curriculum-quality-row"]'), (row) => row.getAttribute('title')?.split(' · ')[0]) }
     }))
-    assert(
-      rowGeometry.every((row) => (
-        row.scrollWidth <= row.clientWidth
-        && row.content.every((content) => content.left >= row.left - 0.5 && content.right <= row.right + 0.5)
-      )),
-      `quality labels must stay inside their subject row at ${expected.width}px`,
-    )
+    assert(JSON.stringify(steps.map(({ level, subjects }) => [level, ...subjects])) === JSON.stringify([
+      ['M9'], ['M8', 'Physik'], ['M7', 'Mathematik', 'Biologie', 'Wirtschaftswissenschaften', 'Politik und Wirtschaft'], ['M6', 'Chemie', 'Geschichte'],
+      ['M5'], ['M4'], ['M3'], ['M2'], ['M1'], ['M0', 'Deutsch', 'Englisch', 'Französisch', 'Informatik', 'Latein'],
+    ]), `a subject stands at the lowest level of its courses, regardless of human trial status: ${JSON.stringify(steps.map(({ level, subjects }) => [level, ...subjects]))}`)
+    assert(steps.every(({ left, right, top }, index) => !index || (left < steps[index - 1].left && right === steps[0].right && top > steps[index - 1].top)),
+      'the treads form stairs that climb to M9')
 
-    const gridColumns = await rows.evaluateAll((elements) => (
-      new Set(elements.map((element) => Math.round(element.getBoundingClientRect().left))).size
-    ))
-    assert(
-      gridColumns === expected.columns,
-      `quality grid should use ${expected.columns} columns at ${expected.width}px, got ${gridColumns}`,
-    )
+    const physics = card('Physik')
+    const courseLines = await physics.getByTestId('school-course-quality').locator('li').evaluateAll((lines) => lines.map((line) =>
+      [line.firstElementChild?.textContent, line.querySelector('[data-maturity]')?.textContent, line.querySelector('[data-testid="building-block-progress"]')?.getAttribute('aria-label')].join(' ')))
+    assert(JSON.stringify(courseLines) === JSON.stringify([
+      'Bis Klasse 10 M9 60 von 60 Bausteinen auf M9', 'Grundkurs M8 40 von 52 Bausteinen auf M9', 'Leistungskurs M8 66 von 107 Bausteinen auf M9',
+    ]), `each course names its own level and building blocks: ${JSON.stringify(courseLines)}`)
+    assert(await physics.getByText('126 / 167', { exact: false }).count() === 0, 'the total of the subject gives way to its courses')
+    assert(await page.getByTestId('school-course-quality').count() === 2, 'a subject without courses claims none')
+    assert(await card('Mathematik').getByText('Maschinelle QS', { exact: true }).isVisible(), 'the formerly hardcoded green subject follows server evidence')
+    assert(await physics.getByText('Menschliche QS läuft', { exact: true }).isVisible(), 'a confirmed active trial has a distinct label')
+    assert(await physics.getByText('Teilumfang', { exact: true }).isVisible(), 'partial scope stays explicitly qualified')
+    const scope = physics.getByText('Erprobungsumfang: Physik Hessen Sek II', { exact: true })
+    assert(!await scope.isVisible(), 'the scope of a trial waits for a click')
+    await physics.locator('summary').click()
+    assert(await scope.isVisible(), 'the scope of a trial is told in full')
+    const tested = await levels.getByTestId('curriculum-quality-row').filter({ has: page.getByRole('img', { name: 'Menschliche QS läuft', exact: true }) }).allInnerTexts()
+    assert(JSON.stringify(tested) === '["Physik"]', `a trial marks its own subject, never the whole Gymnasium: ${JSON.stringify(tested)}`)
+    assert(await page.locator('.lucide-badge-check, .lucide-trophy').count() === 0, 'registration and 1/1 mastery alone create no completion seal')
+
+    // Everything that stands on no level is listed, but out of the way.
+    const others = page.getByTestId('other-curricula')
+    const bachelor = others.getByText('Bachelor Physik', { exact: true })
+    assert(!await bachelor.isVisible(), 'curricula without a level do not lengthen the page')
+    await others.getByText('1 weiteres Curriculum', { exact: true }).click()
+    await bachelor.click()
+    assert(await others.getByText('Ein Studiengang ohne Prüfstand.', { exact: true }).isVisible() && await others.getByText('Experimentell', { exact: true }).isVisible(),
+      'each of them can be read, with its status')
 
     const pageWidth = await page.evaluate(() => ({
       client: document.documentElement.clientWidth,
@@ -432,40 +432,38 @@ try {
       `page must not overflow at ${expected.width}px (${pageWidth.scroll}px > ${pageWidth.client}px)`,
     )
 
-    if (expected.width >= 768) {
-      const cardBox = await card.boundingBox()
-      const gridBox = await grid.boundingBox()
-      assert(cardBox && gridBox, 'quality card and grid expose layout boxes')
-      assert(
-        cardBox.width >= expected.width - 64,
-        'the aggregate Gymnasium quality card spans the complete directory row',
-      )
-      assert(
-        gridBox.x >= cardBox.x && gridBox.x + gridBox.width <= cardBox.x + cardBox.width,
-        'the quality grid stays within the aggregate card',
-      )
-    }
-
-    if (expected.width === 320 && expected.theme === 'light') await checkCourseDescriptions(page, 'de')
+    if (expected.width === 320 && expected.theme === 'light') await checkCourseDescription(page, 'de')
 
     if (expected.width === 1024) {
+      // On a wide screen the description takes a row of its own below its card, and the row above stays full.
+      await card('Lineare Algebra').getByRole('button', { name: 'Über den Kurs', exact: true }).click()
+      // Places in the layout, not on the screen: a card under the mouse lifts a little.
+      const places = await page.evaluate((id) => [`[id="${id}"]`, '.cur-elsewhere', '#curricula-details'].map((selector) => {
+        const part = document.querySelector<HTMLElement>(selector)
+        return part && { top: part.offsetTop, bottom: part.offsetTop + part.offsetHeight, right: part.offsetLeft + part.offsetWidth, width: part.offsetWidth }
+      }), LINEAR_ALGEBRA)
+      const [algebra, tile, details] = places
+      assert(algebra && tile && details && tile.top === algebra.top && details.top >= algebra.bottom && details.width > 2 * algebra.width && Math.abs(tile.right - details.right) <= 1,
+        `the last tile fills the row of the card, and the description spans the page below: ${JSON.stringify(places)}`)
+
       assert(await page.getByRole('button', { name: 'Mit GitHub verbinden', exact: true }).isVisible(), 'the Champion roles keep their GitHub connection, visible without opening anything')
       await page.getByRole('button', { name: 'EN', exact: true }).click()
       await page.getByRole('heading', { name: 'Improve curricula together', exact: true }).waitFor()
-      assert(await feedback.getByText('Public goal feedback does not require a GitHub account or Champion registration.', { exact: true }).count() === 1, 'English copy preserves the public-feedback boundary')
-      assert(await feedback.getByTestId('curricula-feedback-subject').locator('p').count() === 0, 'English subject entries also omit scope details')
-      assert(await feedback.getByText('Issues and pull requests are available there.', { exact: false }).count() === 1, 'English GitHub copy also states the available actions')
+      assert(await page.getByText('You need neither a GitHub account nor a Champion role.', { exact: true }).count() === 1, 'English copy preserves the public-feedback boundary')
+      assert(await cards.locator('strong').first().innerText() === 'Linear Algebra', 'as on the start page, English begins with the courses that need no Gymnasium')
+      assert(await feedback.getByText('Larger ideas, technical problems and all other curricula have their place on GitHub.', { exact: true }).count() === 1, 'English GitHub copy names the same fallback')
       assert(await page.getByRole('button', { name: 'Connect with GitHub', exact: true }).isVisible(), 'English Champion registration keeps the same action')
-      assert(await card.getByText('Learning progress', { exact: true }).count() === 1, 'English learning progress remains visible')
+      assert(await levels.getByText('Learning progress: 1 / 1', { exact: true }).count() === 1, 'English learning progress remains visible')
       assert(await feedback.getByRole('link', { name: 'Mathematics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-mathematik-bundesweit'), 'English feedback uses the same actual mathematics book')
       assert(await feedback.getByRole('link', { name: 'Economics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-wirtschaftswissenschaften-bundesweit'), 'English feedback opens the registered Economics book')
       assert(await feedback.getByRole('link', { name: 'Linear Algebra: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('us-linear-algebra-mit-1806-aligned'), 'English feedback opens the English edition of Linear Algebra')
+      await page.locator(`[id="${LINEAR_ALGEBRA}"]`).getByRole('button', { name: 'About the course', exact: true }).click()
       await page.setViewportSize({ width: 320, height: 900 })
-      await checkCourseDescriptions(page, 'en')
+      await checkCourseDescription(page, 'en')
     }
 
     await page.close()
-  }
+  }))
 
   await checkWayBackFromComics(browser, `${server.baseUrl}/scripts/fixtures/curriculaQualityLayoutUi.html`)
 } finally {

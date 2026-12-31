@@ -6914,12 +6914,14 @@ explicit final confirmation required by **Human-tested**. See the binding
 **Quality status filter (Product Owner decision, 17 November 2026).** The
 statuses form a ladder: experimental, machine QA, human trial in progress,
 human-tested. The filter names a minimum and keeps the chosen step and every
-later one, in the learning start, the course organization and the curricula
-overview alike. The learning start presets machine QA; a curriculum without a
-status appears only under "All" and is never preselected merely because the
-filter leaves it as the only option. A category whose curricula carry no status
-shows all of them with the filter disabled. The backend reads the status file
-only under the rules version the generator writes
+later one, in the learning start, the course organization and the choice of a
+new Champion role alike. The overview on the curricula page has had no filter
+since 31 December 2026 (Product Owner decision), because its stairs already sort
+the subjects by their level. The learning start presets machine QA; a curriculum
+without a status appears only under "All" and is never preselected merely
+because the filter leaves it as the only option. A category whose curricula
+carry no status shows all of them with the filter disabled. The backend reads
+the status file only under the rules version the generator writes
 (`RepositoryCurriculumQualitySnapshotProvider.CURRENT_RULES_VERSION`, bound to
 the checked-in status file by a test): raise both together, otherwise every M7
 subject loses its public quality status.
@@ -6942,8 +6944,8 @@ fallback. The preset of the learning start is unchanged, so "Sprachen &
 Weiterbildung" offers its experimental curricula one step lower and says so.
 
 **Champion page milestone display (12 December 2026; M9 on 25 December
-2026).** The Gymnasium legend explains M0 to M9, and each subject with blocks
-says how many of them have M9. A course built with units can carry a
+2026).** The page explains M0 to M9, and each subject with blocks says how many
+of them have M9. A course built with units can carry a
 course-specific evidence profile for M1 through M7; the backend adds M8 and M9
 from the two central reports (`RepositoryLearningUnitQualityAwards`,
 `RepositoryBuildingBlockProgress`), M9 only on top of a valid M8. Linear
@@ -6951,6 +6953,19 @@ Algebra uses its university sources, published scope, learning paths,
 assessments and reviews. Show the highest consecutively verified course level
 and each stage’s evidence status. Champion progress remains a separate
 human-trial signal.
+
+**The curricula page looks like the start page (31 December 2026).** The
+Product Owner asked for a better look of `/curricula`. It begins with the way
+to a feedback. Then every subject with a goal book, courses or a Champion has
+one card (`SubjectCard`): the course box of the start page with sign, colour
+and picture, in the order of the start page, with the level of each course and
+its blocks on M9. The whole card opens the goals. The stairs (`LevelStairs`)
+are legend and table in one: each level from M0 to M9 names its question, and
+every subject stands on its own level. The scope of a trial, the evidence of a
+course and descriptions open on a click, and all curricula without a level wait
+folded below the stairs. `curriculaOverview` alone turns the answer of the
+server into these entries. Signs and colours of subjects without a finished
+course stand in `subjectSigns.ts`, by the colour rule under "Public map".
 
 **Champion roles are managed one at a time (3 December 2026).** The curricula
 page shows the roles of the signed-in GitHub account in one section ("Meine

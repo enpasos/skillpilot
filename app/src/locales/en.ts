@@ -338,69 +338,6 @@ export const en = {
         noData: {
             title: "No curricula available yet.",
         },
-        intro: {
-            title: "What is a Curriculum Champion?",
-            description: "Champions take responsibility for a curriculum and help it work in real practice.",
-            comicAlt: "Curriculum Champion comic",
-            panels: [
-                {
-                    title: "Commit",
-                    text: "Make the curriculum useful in the context you care about."
-                },
-                {
-                    title: "Learn",
-                    text: "Work through the curriculum yourself and collect points."
-                },
-                {
-                    title: "Improve",
-                    text: "Open issues and pull requests to refine content and tooling."
-                },
-                {
-                    title: "Connect",
-                    text: "Bring teachers, learners, and curriculum owners together."
-                }
-            ]
-        },
-        directory: {
-            title: "Curriculum Directory",
-            description: "Browse the available curricula and their progress snapshots.",
-            noDescription: "No description available.",
-            championsLabel: "Champions",
-            noChampions: "No champions registered yet.",
-            filters: {
-                championsLabel: "Champions",
-                categoryLabel: "Category",
-                champions: {
-                    with: "With champions",
-                    without: "Without champions",
-                    all: "All"
-                },
-                categories: {
-                    all: "All",
-                    school: "School",
-                    uni: "University",
-                    other: "Continuing Ed"
-                },
-                scopeLabel: "Topics",
-                empty: "No curricula match these filters."
-            }
-        },
-        stats: {
-            mastered: "Total mastered achievements in this curriculum:",
-            masteredShort: "Mastered",
-            goals: "Total goals"
-        },
-        leaderboard: {
-            title: "Champion Leaderboard",
-            description: "Champions who drive this curriculum forward.",
-            empty: "No champions registered for this curriculum yet."
-        },
-        table: {
-            skillpilotId: "SkillPilot ID",
-            achievements: "Achievements",
-            issues: "Issues",
-            prs: "PRs"
-        },
         loading: "Loading curricula..."
     },
     usersPage: {

@@ -14,6 +14,8 @@
   --lum-minimap-node: #d5e1ec; --lum-minimap-stroke: #9db2c4; --lum-minimap-mask: rgba(245, 247, 249, .75);
   /* The colours of the subjects. Rose belongs to all social sciences. Biology is green as in school; on the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
   --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --rose: #b0366f; --glow: 10%; --on-look: #fff;
+  /* Computer science, the languages, art and music. */
+  --teal: #0c7785; --gold: #876200; --brick: #a63c2e;
 }
 /* The board follows the dark mode of the Cockpit. */
 .dark :is(.lum-app, .lum-palette) {
@@ -24,14 +26,17 @@
   --lum-tag-bg: #3a2f1a; --lum-tag-line: #7a5f2c; --lum-tag-ink: #f3d39b; --lum-backward-ink: #f6866d;
   --lum-dots: #343a43; --lum-edge: #6f7b8a; --lum-edge-declared: #93a3b3; --lum-edge-highlight: #6cb4ec;
   --lum-edge-backward: #ef7b60; --lum-edge-backward-highlight: #ff9a80;
-  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --rose: #ff8fbd; --glow: 13%; --on-look: #101a26;
+  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --rose: #ff8fbd; --glow: 13%; --on-look: #101a26; --teal: #4fcbd8; --gold: #e4b84a; --brick: #ff9d8a;
   --lum-minimap-node: #3d4a58; --lum-minimap-stroke: #61758a; --lum-minimap-mask: rgba(31, 33, 37, .75);
 }
 :is(.lum-app, .lum-palette) :is([data-look="mathematics"], [data-look="linear-algebra"]) { --look: var(--blue); }
 :is(.lum-app, .lum-palette) :is([data-look="physics"], [data-look="radiation"]) { --look: var(--violet); }
 :is(.lum-app, .lum-palette) [data-look="chemistry"] { --look: var(--orange); }
 :is(.lum-app, .lum-palette) [data-look="biology"] { --look: var(--green); }
-:is(.lum-app, .lum-palette) :is([data-look="economics"], [data-look="politics"]) { --look: var(--rose); }
+:is(.lum-app, .lum-palette) :is([data-look="economics"], [data-look="politics"], [data-look="society"]) { --look: var(--rose); }
+:is(.lum-app, .lum-palette) [data-look="informatics"] { --look: var(--teal); }
+:is(.lum-app, .lum-palette) [data-look="languages"] { --look: var(--gold); }
+:is(.lum-app, .lum-palette) [data-look="arts"] { --look: var(--brick); }
 .lum-course { position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; height: 100%; min-height: 116px; padding: 14px 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--look) 30%, var(--lum-line)); border-radius: 16px; color: inherit; text-decoration: none;
   background: linear-gradient(105deg, var(--lum-surface) 30%, color-mix(in srgb, var(--look) 17%, var(--lum-surface))); box-shadow: 0 1px 3px var(--lum-shadow); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
 .lum-course:hover, .lum-course:focus-visible { transform: translateY(-3px); border-color: var(--look); box-shadow: 0 10px 26px color-mix(in srgb, var(--look) 26%, transparent); }
@@ -41,7 +46,7 @@
 .lum-course:hover > .lum-course-sign { transform: rotate(-6deg) scale(1.07); }
 .lum-course-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .lum-course-copy > small { font-size: 12.5px; color: var(--lum-meta); }
-.lum-course-copy > strong { font-size: 19px; line-height: 1.25; font-weight: 650; }
+.lum-course-copy > strong { font-size: 19px; line-height: 1.25; font-weight: 650; text-wrap: balance; }
 .lum-course-level { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 11px 3px 8px; border: 1px solid color-mix(in srgb, var(--look) 42%, transparent); border-radius: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--lum-surface); color: color-mix(in srgb, var(--look) 82%, var(--lum-ink)); }
 /* The higher the level, the stronger its sign. */
 .lum-course[data-level="gk"] .lum-course-level { background: color-mix(in srgb, var(--look) 20%, var(--lum-surface)); }

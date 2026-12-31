@@ -32,9 +32,9 @@
 
 **Rolle beenden:** Jede Rolle wird einzeln auf ihrer Karte beendet (**Rolle beenden**, dann eine Bestätigung an Ort und Stelle, die die Folgen nennt); die anderen Rollen des Kontos bleiben bestehen. Eine beendete Rolle erscheint nicht mehr im öffentlichen Verzeichnis; unvollendete Erprobungen enden als aktiv, während bereits gültig abgeschlossene Erprobungsnachweise und ihre Historie erhalten und sichtbar bleiben. Eine Rolle, deren Curriculum oder Bereich es nicht mehr gibt, ist als **Veraltet** markiert und bietet nur noch das Beenden an. Eine beendete Rolle kann wieder übernommen werden: mit demselben Lernstand wird sie fortgesetzt, mit einem anderen beginnt eine neue Rolle.
 
-Die zentrale **„Curricula“-Seite** gliedert sich in vier Bereiche:
+Die zentrale **„Curricula“-Seite** führt zuerst zum Feedback und zeigt dann, wie weit die Fächer sind. Sie hat vier Bereiche:
 
-1. **Visuelle Einführung:** Vier-Panel-Cartoon (*Nano Banana Pro*) zur Idee der Curriculum-Champions.
-2. **Meine Champion-Rollen:** Anmeldung über **„Mit GitHub verbinden“**, die eigenen Rollen mit ihrer Erprobung, **Rolle hinzufügen** und **Rolle beenden**.
-3. **Curriculum-Verzeichnis:** Übersicht aller verfügbaren Curricula samt Zahl atomarer Ziele, aggregierter gemeisterter Achievements, QS-Meilenstein (`M0`–`M7`, bei der Linearen Algebra `M8`) und Erprobungsstatus.
-4. **Champion-Leaderboard:** Pro Curriculum Liste der aktiven Champions (und beendeter Rollen mit bestätigter Erprobung) mit öffentlicher GitHub-ID, maskierter SkillPilot-ID sowie Anzahl ihrer GitHub-Issues und Pull Requests.
+1. **Fächer und Kurse:** Jedes Fach mit Lernzielbuch, Kursen oder Champions hat eine Karte im Aussehen der Startseite. Sie öffnet die Lernziele, an denen Feedback ohne GitHub-Konto und ohne Champion-Rolle möglich ist, und führt zu den Ideen-Comics. Sie zeigt die Stufe jedes Kurses, seine Bausteine auf M9, den Erprobungsstatus und auf Klick die aktiven Champions (und beendete Rollen mit bestätigter Erprobung) mit öffentlicher GitHub-ID, Lernfortschritt, Erprobungsumfang und maskierter SkillPilot-ID. Ein eigenständiger Kurs öffnet hier auch seine Nachweise und seine Beschreibung.
+2. **Treppe der Stufen:** Jede Stufe von M0 bis M9 nennt ihre Prüffrage, und jedes Fach steht auf seiner Stufe. Darunter stehen zugeklappt alle weiteren Curricula mit Status und Beschreibung.
+3. **Idee der Curriculum-Champions:** Vier-Panel-Cartoon (*Nano Banana Pro*) mit vier kurzen Erklärungen.
+4. **Meine Champion-Rollen:** Anmeldung über **„Mit GitHub verbinden“**, die eigenen Rollen mit ihrer Erprobung, **Rolle hinzufügen** und **Rolle beenden**.
