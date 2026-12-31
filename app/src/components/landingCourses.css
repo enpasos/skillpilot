@@ -11,11 +11,16 @@
 .landing-courses-all:focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
 @media (min-width: 1120px) {
   .landing-courses > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* The last box fills its row, however many courses there are. */
+  .landing-courses > ul > :last-child:nth-child(4n + 1) { grid-column: span 4; }
+  .landing-courses > ul > :last-child:nth-child(4n + 2) { grid-column: span 3; }
+  .landing-courses > ul > :last-child:nth-child(4n + 3) { grid-column: span 2; }
 }
 /* Two boxes side by side on a phone: the sign and the place in the first line, below them the name over the whole width. The sign and the
    name say enough there, only a university course keeps its level. */
 @media (max-width: 599px) {
   .landing-courses > ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr)); gap: 10px; }
+  .landing-courses > ul > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .landing-courses .lum-course { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 6px 8px; min-height: 84px; padding: 9px 10px; }
   .landing-courses .lum-course-sign { width: 32px; height: 32px; border-radius: 10px; }
   .landing-courses .lum-course-sign > svg { width: 19px; height: 19px; }

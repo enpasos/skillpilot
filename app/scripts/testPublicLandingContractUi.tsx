@@ -30,12 +30,12 @@ interface LanguageExpectation {
 
 const expectedByLanguage: Record<Language, LanguageExpectation> = {
   de: {
-    access: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (ab 18 Jahren) oder ChatGPT Desktop.',
+    access: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
     accessLink: 'Zugänge vergleichen',
     courses: ['Mathematik', 'Physik', 'Chemie', 'Biologie', 'Wirtschaftswissenschaften', 'Lineare Algebra', 'Das Plancksche Strahlungsgesetz'],
     footerLabels: ['Statistiken', 'Nutzungsbedingungen', 'Datenschutz', 'Impressum'],
     imageCaption: 'KI-generiert',
-    scenes: [['Karte', 'Mathematik, Physik, Chemie, Biologie, Wirtschaft: Auf der Lernkarte hat jedes Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
+    scenes: [['Karte', 'SkillPilot ist deine Lernkarte mit KI\u2011Coach: Du wählst ein Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
       ['Papier', 'Du rechnest selbst'], ['Coach', 'Im Gespräch oder im Chat'], ['Geschafft', 'Was du kannst, wird auf deiner Karte grün.']],
     landingPillLabels: ['Jetzt lernen', FILM_COPY.de.open, '5-Minuten-Quickstart', 'FAQ', 'Ideen-Comics', 'Lernzielbücher', 'Kurse planen', 'Whitepaper lesen', 'Anhören · 6 Min.', 'Mitmachen', 'Alle Kurse ansehen'],
     license: 'Offene Bildungsressourcen (OER) unter CC BY 4.0',
@@ -43,12 +43,12 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     removedHeroLine: 'So startest du in 5 Minuten',
   },
   en: {
-    access: 'SkillPilot is free and in beta. To learn, you need Claude Pro (18 and over) or ChatGPT Desktop.',
+    access: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
     accessLink: 'Compare access options',
-    courses: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics', 'Linear Algebra', 'Planck’s Radiation Law'],
+    courses: ['Linear Algebra', 'Planck’s Radiation Law', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics'],
     footerLabels: ['Statistics', 'Terms of Use', 'Privacy', 'Imprint'],
     imageCaption: 'AI-generated',
-    scenes: [['Map', 'Mathematics, physics, chemistry, biology, economics: every goal has its place'], ['Path', 'Every step builds on what you can already do.'],
+    scenes: [['Map', 'SkillPilot is your learning map with an AI coach: you pick a goal'], ['Path', 'Every step builds on what you can already do.'],
       ['Paper', 'You work it out yourself'], ['Coach', 'Talking or typing'], ['Done', 'What you can do turns green on your map.']],
     landingPillLabels: ['Learn now', FILM_COPY.en.open, '5-minute quickstart', 'FAQ', 'Idea comics', 'Learning goal books', 'Plan courses', 'Read the whitepaper', 'Listen · 6 min', 'Get involved', 'See all courses'],
     license: 'Open educational resources (OER) under CC BY 4.0',
@@ -744,9 +744,15 @@ const assertCourses = async (page: Page, language: Language, viewport: string) =
   assert.deepEqual(shown.map(({ name }) => name), expectedByLanguage[language].courses, `${label}: every finished subject and course has one box`)
   assert(shown.every(({ fits }) => fits), `${label}: every name fits its box: ${JSON.stringify(shown.filter(({ fits }) => !fits))}`)
   assert(shown.every(({ coloured }) => coloured), `${label}: the boxes carry the colours of their subjects`)
-  assert.deepEqual(shown.map(({ href }) => href), [...Array<string>(5).fill(COURSE_CHOICE),
-    '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1', '/explorer?l=aebed442-a0f3-593b-aaa4-8d8bd48c8218&map=1'],
-  `${label}: a subject opens the choice of its courses, a single course its map`)
+  const subjects = Array<string>(5).fill(COURSE_CHOICE)
+  const university = ['/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1', '/explorer?l=aebed442-a0f3-593b-aaa4-8d8bd48c8218&map=1']
+  assert.deepEqual(shown.map(({ href }) => href), language === 'en' ? [...university, ...subjects] : [...subjects, ...university],
+    `${label}: a subject opens the choice of its courses, a single course its map; in English the university stands first`)
+  const list = page.getByTestId('public-landing-panel-courses').locator('ul')
+  assert(await list.evaluate((element) => {
+    const last = element.lastElementChild!.getBoundingClientRect()
+    return Math.abs(last.right - element.getBoundingClientRect().right) <= 1
+  }), `${label}: the last box fills its row`)
 }
 
 /** The comics are shown, the licence is named, and neither asks another site for anything. */
@@ -931,7 +937,7 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
       `${language} ${viewport}: the stage has its own place in the document flow of a phone`,
     )
     assert(
-      Math.abs(imageLayout.width / imageLayout.height - 4 / 3) <= 0.01,
+      Math.abs(imageLayout.width / imageLayout.height - 16 / 9) <= 0.01,
       `${language} ${viewport}: phones and tablets keep the shape of the stage`,
     )
     assert(imageLayout.imageAboveTitle, `${language} ${viewport}: mobile title and actions are below the stage`)
@@ -1192,9 +1198,16 @@ try {
       await termsPage.goto(baseUrl)
       await termsPage.addStyleTag({ url: `${server.baseUrl}/src/index.css` })
       const initialUrl = termsPage.url()
+      await termsPage.setViewportSize({ width: 390, height: 664 })
+      if (actionTestId === 'public-landing-action-learning') {
+        const button = await termsPage.getByTestId(actionTestId).boundingBox()
+        assert(button!.y + button!.height <= 640, `${language}: a phone shows the way into learning without scrolling, not at ${button!.y}`)
+      }
+      await termsPage.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await termsPage.getByTestId(actionTestId).click()
       const termsCheckbox = termsPage.locator('form input[type="checkbox"]')
       await termsCheckbox.waitFor()
+      assert.equal(await termsPage.evaluate(() => window.scrollY), 0, `${language}: ${actionTestId} opens a view that begins at its top`)
       assert.deepEqual(
         await termsPage.evaluate(() => (
           (window as Window & { __sessionSetupRoleProbe?: LandingRole[] })

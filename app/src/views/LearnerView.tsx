@@ -18,7 +18,7 @@ import { UnitAssessmentEntry } from '../components/UnitAssessmentEntry'
 import { LearnerUnitAssignment } from '../components/LearnerUnitAssignment'
 import { StoredUnitAssignments } from '../components/StoredUnitAssignments'
 import { LearnerPlanManagement } from '../components/LearnerPlanManagement'
-import { Settings, Database, Menu, X, Send, MoveRight, BookOpen, ClipboardCheck, PanelLeftClose, PanelLeftOpen, Map as MapIcon, CircleDot } from 'lucide-react'
+import { Settings, Database, Menu, X, Send, MoveRight, BookOpen, ClipboardCheck, PanelLeftClose, PanelLeftOpen, Map as MapIcon, CircleDot, GraduationCap } from 'lucide-react'
 import { GoalMark } from '../components/GoalMark'
 import { resolveMarkState } from '../components/goalKindMarks'
 import { buildTreeCompletionProgressMap } from '../utils/treeCompletionProgress'
@@ -79,7 +79,7 @@ import {
   isLatestRequestForScope,
 } from '../utils/latestRequestSequence'
 import { getLearnerViewCopy } from '../utils/learnerViewCopy'
-import { CURRICULUM_CHOICE_PATH, opensLearningMapAtOnce, withoutOpenMapParameter } from '../utils/publicLearningMap'
+import { CURRICULUM_CHOICE_PATH, LEARNER_START_PATH, opensCourseChoice, opensLearningMapAtOnce, withoutOpenMapParameter } from '../utils/publicLearningMap'
 import {
   clearDeletedLearnerBrowserState,
   LearnerDataApiError,
@@ -199,6 +199,8 @@ export interface LearnerGoalNavigationMapProps {
   locationBarContainer?: HTMLElement | null
   /** The Cockpit without signing in: the map shows the course, no learner. */
   guest?: boolean
+  /** The choice of courses stands on the map, or no longer. */
+  onCourseChoice?: (shown: boolean) => void
 }
 
 /** Where focus goes after the full-window learning map closes. */
@@ -3714,6 +3716,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     setHasOpenedLearningMap(true)
     setIsLearningMapOpen(true)
   }
+  const atCourseChoiceRef = useRef(false)
+  const noteCourseChoice = useCallback((shown: boolean) => { atCourseChoiceRef.current = shown }, [])
   const opensMapAtOnce = useRef(opensLearningMapAtOnce(location.search))
   useEffect(() => {
     if (!opensMapAtOnce.current) return
@@ -3738,6 +3742,11 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const finishLearningMapSession = () => {
     if (learningMapDialogRef.current?.open) return
     setIsLearningMapOpen(false)
+    // Whoever leaves the choice without a course has not seen the course below it yet: back to the start page.
+    if (atCourseChoiceRef.current && opensCourseChoice(window.location.search)) {
+      navigate('/')
+      return
+    }
     // Two quick clicks select and open a goal before this view has rendered its address: read the address itself.
     const address = window.location
     if (opensLearningMapAtOnce(address.search)) {
@@ -4560,6 +4569,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           </div>
           {/* The map renders its path row here: title, path and controls share one row. */}
           <div ref={setLearningMapBarSlot} className="learner-learning-map-bar" data-testid="learner-learning-map-bar" />
+          {/* A visitor has seen what there is to learn. From here it goes on without the start page. */}
+          {guest && <Link to={LEARNER_START_PATH} className="learner-learning-map-start" data-testid="guest-start-learning">
+            <GraduationCap size={16} aria-hidden="true" />{localizedLanguage === 'en' ? 'Learn now' : 'Jetzt lernen'}</Link>}
           <button
             type="button"
             data-testid="learner-learning-map-close"
@@ -4618,6 +4630,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             onSelectGoal: selectMapGoal,
             onRequestUnitStudy: requestUnitStudy,
             guest,
+            onCourseChoice: guest ? noteCourseChoice : undefined,
             getFlashcardSource: guest ? undefined : getSrsSource,
             onPracticeFlashcards: request => {
               if (!visibleGoals.has(request.goalId) || !goalIndexAll.has(request.goalId)) return

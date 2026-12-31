@@ -240,23 +240,25 @@ criteria stand in the
   its block. The level, the chats and the walk of the whole course keep their
   evidence, because the coach gets the comics only when a learner selects them
   as a package (Product Owner, 23 December 2026).
-- **Public map.** A course appears under "Lernkarte erkunden" once it has
-  M8. M9 unlocks and disables nothing. Trials with real learners remain a
-  separate sign outside the ladder. The map opens in the Cockpit without
-  signing in (`/explorer?l=<landscape>`, a school course with `&course=`,
-  courses listed in `app/src/utils/publicLearningMap.ts`). It is the same
-  surface a learner knows and neither reads nor writes anything about a
-  learner. It starts with the choice of courses (`&map=courses`): every
-  finished course is a box of the same form, filtered by subject and by level,
-  and one click opens the course (Product Owner, 28 December 2026). The
-  address of a course with `&map=1` opens its map at once. In this choice the
-  sign and the name tell the subject, and the colour only helps, because
-  nobody tells more than about eight colours apart. Mathematics, computer
-  science and each natural science have a colour of their own. All other
-  subjects share one colour per field: languages, social sciences, art and
-  music. A foreign language has letters as its sign, for example "En" (Product
-  Owner, 28 December 2026). "Andere Curricula" leads to the choice of all
-  other curricula.
+- **Public map.** A course appears under "Lernkarte erkunden" once it has M8.
+  M9 unlocks and disables nothing. Trials with real learners remain a separate
+  sign outside the ladder. The map opens in the Cockpit without signing in
+  (`/explorer?l=<landscape>`, a school course with `&course=`, courses listed
+  in `app/src/utils/publicLearningMap.ts`). It is the same surface a learner
+  knows and neither reads nor writes anything about a learner. It starts with
+  the choice of courses (`&map=courses`): every finished course is a box of the
+  same form, filtered by subject and by level, and one click opens the course
+  (Product Owner, 28 December 2026). The address of a course with `&map=1`
+  opens its map at once. "Jetzt lernen" in the header leads from every map into
+  the setup, and closing the choice leads back to the start page, because no
+  course has been chosen yet (31 December 2026). In this choice the sign and
+  the name tell the subject, and the colour only helps, because nobody tells
+  more than about eight colours apart. Mathematics, computer science and each
+  natural science have a colour of their own. All other subjects share one
+  colour per field: languages, social sciences, art and music. A foreign
+  language has letters as its sign, for example "En" (Product Owner, 28
+  December 2026). "Andere Curricula" leads to the choice of all other
+  curricula.
 - **What a box of the map shows.** A box tells about its inside. A box that
   holds further units names them instead of only counting them. A goal shows
   its own picture, a unit the picture of one of its goals, and no two boxes
@@ -270,19 +272,34 @@ criteria stand in the
   (`check:goal-visualization-assets` compares them). Whatever is added to a
   page of SkillPilot for its looks carries information about the subject
   (Product Owner, 28 December 2026).
+- **What a map may load.** A visitor loads the chosen course and nothing else.
+  The catalogs of all subjects wait for the setup. The reasons of all goals,
+  more than 30 MB per subject, wait until a goal card of this subject can be
+  seen. The server compresses scripts, styles, vector images and the curriculum
+  data (`server.compression` and `CurriculumDataCompressionFilter`). The
+  answers of the coach endpoints, of OAuth and of the learning record stay as
+  they are. Without these rules the way from the start page to one course map
+  loaded 198 MB (31 December 2026).
 - **The start page.** It answers in this order: what SkillPilot is (the story),
-  how learning with it feels (the film beside "Jetzt lernen"), what there is
-  to learn (the courses), what teachers find (comics, goal books, course
-  plans), and the idea behind it. Each link stands there once. The courses are
-  the boxes of the map with their colours and signs: a school subject opens
+  how learning with it feels (the film beside "Jetzt lernen"), what there is to
+  learn (the courses), what teachers find (comics, goal books, course plans),
+  and the idea behind it. The first sentence of the story says what SkillPilot
+  is. A phone and a tablet show "Jetzt lernen" without scrolling, a flat laptop
+  window shows the stations of the story, and every view that opens from here
+  begins at its top (31 December 2026). Each link stands there once; only the
+  choice of courses is reached from the story and from the courses. The courses
+  are the boxes of the map with their colours and signs: a school subject opens
   the choice of courses with this subject, a course outside the school opens
   its map at once. A subject appears there as soon as one of its courses is
-  finished (`startPageCourses`). One sentence says what it costs and what a
-  learner needs, and names no lane that is only being tried out. A film, a
-  picture or a link that shows an older state leaves the page and keeps its
-  address. The picture that others see when a link to SkillPilot is shared
-  begins with the idea; it is `docs/readme/social-preview.png`, with a copy in
-  `app/public/images/` (Product Owner, 30 December 2026).
+  finished (`startPageCourses`). The English page begins with the courses
+  outside the school, because the Gymnasium belongs to the German-speaking
+  countries. One sentence says what it costs and what a learner needs, with the
+  subscription and Windows where they are needed, and names no lane that is
+  only being tried out. A film, a picture or a link that shows an older state
+  leaves the page and keeps its address. The picture that others see when a
+  link to SkillPilot is shared begins with the idea; it is
+  `docs/readme/social-preview.png`, with a copy in `app/public/images/`
+  (Product Owner, 30 December 2026).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,

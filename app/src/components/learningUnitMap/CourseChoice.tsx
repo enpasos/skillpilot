@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { CourseLook, publicMapStart } from '../../utils/publicLearningMap'
 import { CourseBox } from '../courseBox/CourseBox'
@@ -9,13 +9,16 @@ import { readCourseFilter, writeCourseFilter, type CourseFilter } from '../../ut
  * The start of „Lernkarte erkunden“: every finished course as a box of the same form, to be filtered by subject and by level.
  * Colour, sign and picture tell the subject, a second sign the level. The filters carry the same signs and explain them.
  */
-export function CourseChoice({ start, language, onOpenHere }: {
+export function CourseChoice({ start, language, onShown, onOpenHere }: {
   start: ReturnType<typeof publicMapStart>
   language: 'de' | 'en'
+  /** Tells the page around the map whether the choice stands there. */
+  onShown?: (shown: boolean) => void
   /** Opens the course that is loaded already. It returns false while the map is not ready, and the link leads there. */
   onOpenHere: () => boolean
 }) {
   const label = (de: string, en: string) => language === 'en' ? en : de
+  useEffect(() => { onShown?.(true); return () => onShown?.(false) }, [onShown])
   const matching = ({ subject, level }: CourseFilter) => start.courses.filter(course =>
     (!subject || course.subject === subject) && (!level || course.level === level))
   const [filter, setFilter] = useState<CourseFilter>(() => {

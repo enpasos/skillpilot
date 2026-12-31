@@ -246,7 +246,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     <div className="learner-goal-map-below" inert={!!pathGoalId}>
     <LearningUnitMap fixture={fixture} embedded active={props.active && !pathGoalId} headingMode="context"
       rootLabel={start ? english ? 'Courses' : 'Kurse' : english ? 'My learning goals' : 'Meine Lernziele'}
-      rootBoard={start && startScopeId ? openCourse => <CourseChoice start={start} language={language} onOpenHere={() => openCourse(startScopeId)} /> : undefined}
+      rootBoard={start && startScopeId ? openCourse => <CourseChoice start={start} language={language} onShown={props.onCourseChoice} onOpenHere={() => openCourse(startScopeId)} /> : undefined}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       initialScopeId={startsWithChoice ? fixture.rootId : undefined}
