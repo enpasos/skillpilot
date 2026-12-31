@@ -4026,6 +4026,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Enzym, eine Richtung — zwei gegenläufige Stränge! DNA-Replikation",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/dna-replikation",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Enzyme Direction, Two Opposite Strands! DNA Replication",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/dna-replikation/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Das Gen bleibt im Kern, das Protein entsteht draußen! Proteinbiosynthese",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/proteinbiosynthese",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.de.thumb.webp"
+      },
+      "en": {
+        "title": "Gene Inside the Nucleus, Protein Built Outside! Protein Biosynthesis",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/proteinbiosynthese/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eine Base getauscht oder das Raster verschoben? Genmutationen",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genmutationen",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Base Swapped or Reading Frame Shifted? Analyzing Gene Mutations",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genmutationen/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche DNA, völlig verschiedene Proteine! Genregulation in Zellen",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.thumb.webp"
+      },
+      "en": {
+        "title": "Identical DNA, Completely Different Proteins! Gene Regulation in Cells",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dominant oder rezessiv, Autosom oder X-Chromosom? Stammbäume knacken",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/stammbaumanalyse",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.de.thumb.webp"
+      },
+      "en": {
+        "title": "Dominant or Recessive, Autosome or X Chromosome? Cracking Pedigrees",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/stammbaumanalyse/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vom PCR-Abschnitt zum Bandenmuster! Gelelektrophorese auswerten",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/gelelektrophorese",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.de.thumb.webp"
+      },
+      "en": {
+        "title": "From PCR Amplicon to Gel Bands! Evaluating Gel Electrophoresis",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/gelelektrophorese/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4528,6 +4636,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/biologie/e2-zellteilung-entwicklung-quellen",
       "en": "/comics/biologie/e2-zellteilung-entwicklung-quellen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q1",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q1-molekulargenetik-und-gentechnik",
+      "en": "/comics/biologie/q1-molekulargenetik-und-gentechnik/en"
     },
     "coursePaths": {
       "de": "/comics/biologie",
