@@ -1,6 +1,6 @@
 # Planck's Radiation Law
 
-*Lecture by enpasos for the SkillPilot course of the same name · [Deutsche Ausgabe](lecture.de.md) · License [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
+*Lecture by enpasos for the SkillPilot course of the same name · Translated from German with AI · [Deutsche Ausgabe](lecture.de.md) · License [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
 
 <a id="sun"></a>
 

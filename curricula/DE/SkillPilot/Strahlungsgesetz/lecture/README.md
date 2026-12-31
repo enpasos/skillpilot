@@ -21,7 +21,7 @@ When the lecture changes, compare the course with it: the order of the argument,
 
 The published text differs from the version of the author in three places. Chapter 4 now says that the middle of the wavelength band lies at $5.5\,\mu\mathrm m$. In chapter 8 a photon at $55\,\mathrm{THz}$ carries $3.64\cdot10^{-20}\,\mathrm J$ instead of $3.65\cdot10^{-20}\,\mathrm J$. The two other factors of this example got one more digit, so that the product is still $79\,\mu\mathrm J$. Supplement C says “spectral energy density”, the name the other chapters use.
 
-The English edition is a translation. Claude Opus 5.6 made it, and a fresh reader compared it with the German text sentence by sentence.
+The English edition is a translation, and its first lines say that AI made it. Claude Opus 5.6 translated the text on 31 December 2026, and a second AI reader compared it with the German text sentence by sentence. No human has proofread it yet.
 
 ## Building the page and the pictures
 

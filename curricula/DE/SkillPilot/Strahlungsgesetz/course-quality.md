@@ -16,7 +16,7 @@ The course has two parts with 14 building blocks; the [README](README.md#structu
 
 Claude Opus 5.6 wrote the lessons, tasks, cards and pictures. Codex (GPT-6.2 Astra) built the tools and wrote the first version of the understanding profiles. Claude revised the profiles when the lessons changed and wrote those of the three goals on sunlight and the eye. Claude Sonnet 5.6 read the blocks. It took no part in the building, received only the printed material, and worked without tools. The [reading notes](reviews/building-blocks/README.md) describe every call.
 
-The Product Owner ordered the course and gave the [lecture](lecture/README.md) behind it. He approves samples and no single task. A fresh reader [compared the course with the lecture](reviews/lecture-fit.md) and found no contradiction.
+The Product Owner ordered the course and gave the [lecture](lecture/README.md) behind it. He approves samples and no single task. A fresh AI reader [compared the course with the lecture](reviews/lecture-fit.md) and found no contradiction.
 
 ## What is open
 
