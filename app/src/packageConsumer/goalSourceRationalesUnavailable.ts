@@ -3,10 +3,10 @@ import type { GoalSourceRationaleItem } from '../utils/sourceRationaleTypes'
 // Goal source evidence in package mode is served only through the verified
 // package endpoint. A repository payload fallback would violate source binding.
 export const loadRepositoryGoalSourceRationale = async (
-  goalId: string,
+  goal: { id: string; landscapeId?: string },
   activeFilter?: string,
 ): Promise<GoalSourceRationaleItem | null> => {
-  void goalId
+  void goal
   void activeFilter
   return null
 }

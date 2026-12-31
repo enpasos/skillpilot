@@ -1,5 +1,5 @@
 import { BookOpenText, HandHeart, Headphones } from 'lucide-react'
-import { useId } from 'react'
+import { Fragment, useId } from 'react'
 import { Link } from 'react-router-dom'
 import type { LabelLanguage } from '../utils/filterLabels'
 import { getSkillPilotOverviewCopy } from '../utils/skillPilotOverviewCopy'
@@ -23,11 +23,11 @@ export const SkillPilotOverviewCard = ({ language }: { language: LabelLanguage }
       <h2
         id={headingId}
         data-testid="skillpilot-overview-heading"
-        className="text-xl font-bold text-text-primary transition-colors group-hover:text-emerald-700 group-focus-within:text-emerald-700 dark:group-hover:text-emerald-300 dark:group-focus-within:text-emerald-300"
+        className="public-landing-idea-title text-text-primary transition-colors group-hover:text-emerald-700 group-focus-within:text-emerald-700 dark:group-hover:text-emerald-300 dark:group-focus-within:text-emerald-300"
       >
-        {principles.vision.tagline}
+        {principles.vision.tagline.match(/\S[^.]*\./gu)!.map((sentence, index) => <Fragment key={sentence}>{index > 0 && ' '}<span className="block">{sentence}</span></Fragment>)}
       </h2>
-      <p data-testid="skillpilot-overview-card-description" className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+      <p data-testid="skillpilot-overview-card-description" className="mt-2.5 text-sm leading-relaxed text-text-secondary">
         {card.description}
       </p>
       <ul aria-labelledby={headingId} data-testid="skillpilot-overview-actions" className="mt-4 flex flex-wrap items-center gap-2">

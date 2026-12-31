@@ -167,8 +167,8 @@ assert.doesNotMatch(
 )
 // The start page says in one sentence what a learner needs. What is only being tried out stands in the comparison of the accounts.
 for (const [language, access] of Object.entries({
-  de: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (ab 18 Jahren) oder ChatGPT Desktop.',
-  en: 'SkillPilot is free and in beta. To learn, you need Claude Pro (18 and over) or ChatGPT Desktop.',
+  de: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
+  en: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
 })) {
   assert.equal(getPublicLandingCopy(language as 'de' | 'en').learning.access.text, access, `${language}: the start page presents Claude access and the ChatGPT Desktop beta`)
 }

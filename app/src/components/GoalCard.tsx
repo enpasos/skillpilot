@@ -58,6 +58,8 @@ interface GoalCardProps {
   onRevealActive?: () => void
   nextCandidates?: Goal[]
   isFrontier?: boolean
+  /** The learning map covers the card. What only the card shows is loaded once it can be seen. */
+  covered?: boolean
 }
 
 import ReactMarkdown from 'react-markdown'
@@ -485,7 +487,8 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   onSetActive,
   onRevealActive,
   nextCandidates = [],
-  isFrontier = false
+  isFrontier = false,
+  covered = false
 }) => {
   const { language } = useLanguage()
   const runtimeCatalogState = useRuntimeCurriculumCatalog()
@@ -530,6 +533,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   const [isSourceRationaleOpen, setIsSourceRationaleOpen] = React.useState(false)
   const [isSourceRationaleLoading, setIsSourceRationaleLoading] = React.useState(false)
   const sourceRationaleLoadToken = React.useRef(0)
+  const { id: goalId, landscapeId: goalLandscapeId } = goal
   const packageSourceEvidenceRequest = React.useMemo(
     () => resolvePackageGoalSourceEvidenceRequest(runtimeCatalogState, goal, activeFilter),
     [activeFilter, goal, runtimeCatalogState],
@@ -583,9 +587,9 @@ export const GoalCard: React.FC<GoalCardProps> = ({
     setIsSourceRationaleOpen(false)
     setIsSourceRationaleLoading(false)
 
-    if (runtimeCatalogState.mode === 'repository') {
+    if (runtimeCatalogState.mode === 'repository' && !covered) {
       void import('../utils/repositoryGoalSourceRationales')
-        .then(({ loadRepositoryGoalSourceRationale }) => loadRepositoryGoalSourceRationale(goal.id, activeFilter))
+        .then(({ loadRepositoryGoalSourceRationale }) => loadRepositoryGoalSourceRationale({ id: goalId, landscapeId: goalLandscapeId }, activeFilter))
         .then((item) => {
           if (!cancelled) setSourceRationale(item)
         })
@@ -597,7 +601,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({
     return () => {
       cancelled = true
     }
-  }, [activeFilter, goal.id, runtimeCatalogState.mode])
+  }, [activeFilter, covered, goalId, goalLandscapeId, runtimeCatalogState.mode])
 
   const handleOpenSourceRationale = React.useCallback(() => {
     if (runtimeCatalogState.mode === 'repository') {

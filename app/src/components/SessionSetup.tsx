@@ -170,6 +170,13 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const navigate = useNavigate()
   const choosesCurriculum = asksForCurriculumChoice(location.search)
   const [showLogin, setShowLogin] = useState(isCoachEntry || choosesCurriculum);
+  // The start page and the way into learning are two views of one address. Each one begins at its top.
+  const shownLoginRef = React.useRef(showLogin)
+  React.useLayoutEffect(() => {
+    if (shownLoginRef.current === showLogin) return
+    shownLoginRef.current = showLogin
+    window.scrollTo(0, 0)
+  }, [showLogin])
   const [skillpilotIdFileStatus, setSkillpilotIdFileStatus] = useState<SkillpilotIdFileStatus>('idle')
   const [skillpilotIdFileDialogMode, setSkillpilotIdFileDialogMode] = useState<'save' | 'load' | null>(null)
   const [skillpilotIdFileDialogBusy, setSkillpilotIdFileDialogBusy] = useState(false)
@@ -1084,8 +1091,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   }, [choosesCurriculum, setRole])
 
   return (
-    <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative ${showLogin ? 'bg-chat-bg px-6 py-10' : 'public-landing-page px-4 py-5 sm:px-8 lg:px-10'}`}>
-      <div className={`w-full flex justify-between items-center mb-6 ${showLogin ? '' : 'gap-2 max-w-[1440px]'}`}>
+    <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative ${showLogin ? 'bg-chat-bg px-6 py-10' : 'public-landing-page px-4 pt-3 pb-5 sm:px-8 sm:pt-4 lg:px-10'}`}>
+      <div className={`w-full flex justify-between items-center ${showLogin ? 'mb-6' : 'mb-3 gap-2 max-w-[1440px] sm:mb-4'}`}>
         {showLogin ? <div /> : (
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <Send size={30} strokeWidth={2} className="h-6 w-6 sm:h-[30px] sm:w-[30px] text-amber-500" aria-hidden="true" />

@@ -607,7 +607,7 @@ try {
     await overviewEntry.waitFor()
     assert.equal(await overviewEntry.getAttribute('href'), null, `${language}: the card is not one enclosing link`)
     const vision = expected.principles.vision[1]
-    assert.equal(await page.getByTestId('skillpilot-overview-heading').innerText(), vision, `${language}: the vision is the title of the card and open to read`)
+    assert.equal((await page.getByTestId('skillpilot-overview-heading').innerText()).replace(/\s+/gu, ' ').trim(), vision, `${language}: the vision is the title of the card and open to read`)
     assert.equal(await page.getByTestId('skillpilot-overview-card-description').innerText(), expected.card.description)
     assert.equal(await page.locator('audio, video').count(), 0, 'the start page has no player of its own')
     const rootActions = page.getByTestId('skillpilot-overview-actions')

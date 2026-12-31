@@ -6,16 +6,20 @@ import type {
 } from './sourceRationaleTypes'
 
 type RepositoryPayloadSource = {
+  /** The subject whose goals the file describes. The files are large, so a goal asks only the one of its own subject. */
+  landscapeId: string
   publicPath: string
   statusPath?: string
 }
 
 const REPOSITORY_PAYLOAD_SOURCES: readonly RepositoryPayloadSource[] = [
   {
+    landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced',
     publicPath: '/data/goal-source-rationales-math-public.json',
     statusPath: 'docs/qa-ci/status/goal-source-rationales-mem-examples-plain.json',
   },
   {
+    landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a',
     publicPath: '/data/goal-source-rationales-physics-public.json',
   },
 ]
@@ -169,36 +173,37 @@ const loadRepositoryPayload = async (
   }
 }
 
-let repositoryIndexPromise: Promise<Map<string, GoalSourceRationaleItem>> | null = null
+const repositoryIndexes = new Map<string, Promise<Map<string, GoalSourceRationaleItem>>>()
 
-const loadRepositoryIndex = (): Promise<Map<string, GoalSourceRationaleItem>> => {
-  if (!repositoryIndexPromise) {
-    repositoryIndexPromise = Promise.all(REPOSITORY_PAYLOAD_SOURCES.map(loadRepositoryPayload))
-      .then((payloads) => {
-        const index = new Map<string, GoalSourceRationaleItem>()
-        payloads.forEach((payload) => {
-          const rawItems = Array.isArray(payload?.items) ? payload.items : []
-          rawItems.forEach((rawItem) => {
-            const item = normalizeSourceRationaleItem(rawItem)
-            if (item?.goal?.id && !index.has(item.goal.id)) index.set(item.goal.id, item)
-          })
-        })
-        return index
+const loadRepositoryIndex = (source: RepositoryPayloadSource): Promise<Map<string, GoalSourceRationaleItem>> => {
+  const loaded = repositoryIndexes.get(source.landscapeId)
+  if (loaded) return loaded
+  const loading = loadRepositoryPayload(source)
+    .then((payload) => {
+      const index = new Map<string, GoalSourceRationaleItem>()
+      const rawItems = Array.isArray(payload?.items) ? payload.items : []
+      rawItems.forEach((rawItem) => {
+        const item = normalizeSourceRationaleItem(rawItem)
+        if (item?.goal?.id && !index.has(item.goal.id)) index.set(item.goal.id, item)
       })
-      .catch(() => new Map())
-  }
-  return repositoryIndexPromise
+      return index
+    })
+    .catch(() => new Map<string, GoalSourceRationaleItem>())
+  repositoryIndexes.set(source.landscapeId, loading)
+  return loading
 }
 
 /** Repository compatibility only. Package mode must never import or invoke this loader. */
 export const loadRepositoryGoalSourceRationale = async (
-  goalId: string,
+  goal: { id: string; landscapeId?: string },
   activeFilter?: string,
 ): Promise<GoalSourceRationaleItem | null> => {
-  const index = await loadRepositoryIndex()
-  return selectSourceRationaleForFilter(index.get(goalId), activeFilter)
+  const source = REPOSITORY_PAYLOAD_SOURCES.find(({ landscapeId }) => landscapeId === goal.landscapeId)
+  if (!source) return null
+  const index = await loadRepositoryIndex(source)
+  return selectSourceRationaleForFilter(index.get(goal.id), activeFilter)
 }
 
 export const resetRepositoryGoalSourceRationaleCacheForTests = (): void => {
-  repositoryIndexPromise = null
+  repositoryIndexes.clear()
 }

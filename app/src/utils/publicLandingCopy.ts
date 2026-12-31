@@ -58,7 +58,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
         nextStep: 'Dein nächster Schritt',
         scenes: [
           { name: 'Karte', title: 'Dein Lernen.\nDein Tempo.', action: 'Lernkarte erkunden',
-            description: 'Mathematik, Physik, Chemie, Biologie, Wirtschaft: Auf der Lernkarte hat jedes Ziel seinen Platz. Du entscheidest, wohin die Reise geht.' },
+            description: 'SkillPilot ist deine Lernkarte mit KI\u2011Coach: Du wählst ein Ziel und kommst Schritt für Schritt dorthin.' },
           { name: 'Weg', title: 'Dein Ziel.\nDein Weg.', action: 'Diesen Weg ansehen',
             description: 'Jeder Schritt baut auf dem auf, was du schon kannst. So siehst du immer, was als Nächstes kommt.' },
           { name: 'Papier', title: 'Dein Stift.\nDein Papier.',
@@ -73,7 +73,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       quickstartAction: '5-Minuten-Quickstart',
       faqAction: 'FAQ',
       access: {
-        text: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (ab 18 Jahren) oder ChatGPT Desktop.',
+        text: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
         compareAction: 'Zugänge vergleichen',
       },
     },
@@ -111,7 +111,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
         bubble: 'Sure, let’s\nlook at this\ntogether!',
         scenes: [
           { name: 'Map', title: 'Your learning.\nYour pace.', action: 'Explore the learning map',
-            description: 'Mathematics, physics, chemistry, biology, economics: every goal has its place on the learning map. You decide where to go.' },
+            description: 'SkillPilot is your learning map with an AI coach: you pick a goal and get there step by step.' },
           { name: 'Path', title: 'Your goal.\nYour path.', action: 'See this path',
             description: 'Every step builds on what you can already do. So you always see what comes next.' },
           { name: 'Paper', title: 'Your pen.\nYour paper.',
@@ -126,7 +126,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       quickstartAction: '5-minute quickstart',
       faqAction: 'FAQ',
       access: {
-        text: 'SkillPilot is free and in beta. To learn, you need Claude Pro (18 and over) or ChatGPT Desktop.',
+        text: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
         compareAction: 'Compare access options',
       },
     },

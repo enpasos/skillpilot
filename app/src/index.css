@@ -37,10 +37,11 @@
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-@media (max-width: 479px) { .public-landing-eyebrow { font-size: 10.5px; letter-spacing: .05em; } }
+@media (max-width: 479px) { .public-landing-eyebrow { font-size: 10.5px; letter-spacing: .03em; } }
+@media (max-width: 374px) { .public-landing-eyebrow { font-size: 10px; letter-spacing: 0; } }
 .public-landing-hero-title {
   position: relative;
-  margin-top: 14px;
+  margin-top: 10px;
   font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   font-size: clamp(38px, 11vw, 72px);
   font-weight: 700;
@@ -50,12 +51,13 @@
 }
 .public-landing-hero-description {
   position: relative;
-  max-width: 370px;
-  margin-top: 22px;
+  max-width: 460px;
+  margin-top: 14px;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
-.public-landing-hero-actions { position: relative; margin-top: 26px; }
+.public-landing-hero-actions { position: relative; margin-top: 18px; }
 .public-landing-hero-primary {
   min-height: 44px;
   padding: 10px 17px;
@@ -69,11 +71,19 @@
 .public-landing-hero-primary:hover { background: #d97706; color: #111827; }
 .public-landing-hero-film { min-height: 44px; padding: 10px 17px; border-color: #e3ddd0; background: rgb(255 255 255 / 92%); color: #26323d; font-size: 14px; font-weight: 600; text-align: left; }
 .public-landing-hero-film > svg { flex-shrink: 0; color: #b45309; }
+@media (max-width: 479px) { .public-landing-hero .public-landing-hero-film { padding-inline: 13px; } }
 .public-landing-hero-film:hover { border-color: #f59e0b; background: #fff; color: #92400e; }
 .dark .public-landing-hero-film { border-color: #55636f; background: rgb(35 46 53 / 92%); color: #f1f5f9; }
 .dark .public-landing-hero-film > svg { color: #fbbf24; }
 .dark .public-landing-hero-film:hover { border-color: #d99a06; background: #2b3942; color: #fde68a; }
 .public-landing-hero-access { position: relative; max-width: 430px; margin-top: 18px; }
+/* The page ends in the handwriting it begins with: one sentence per line. */
+.public-landing-idea-title {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: clamp(32px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+}
 /* Real comics as a fan of sheets. */
 .landing-comics { display: flex; flex: none; align-self: flex-start; padding: 4px 10px 8px 6px; }
 .landing-comics > img { width: 104px; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 3px 10px rgb(0 0 0 / 16%); transition: transform .25s ease; }
@@ -96,14 +106,19 @@
     z-index: -1;
     background: linear-gradient(90deg, #f4f1e9 0%, #f4f1e9 25%, rgb(244 241 233 / 96%) 33%, rgb(244 241 233 / 72%) 42%, transparent 59%);
   }
-  .public-landing-hero-title { max-width: 44%; font-size: clamp(56px, 5vw, 72px); }
-  .public-landing-hero-description { max-width: 33%; }
-  .public-landing-hero-actions { max-width: max(470px, 38%); }
+  .public-landing-hero-title { max-width: 44%; margin-top: 14px; font-size: clamp(56px, 5vw, 72px); }
+  .public-landing-hero-description { max-width: 36%; margin-top: 20px; line-height: 1.7; }
+  .public-landing-hero-actions { max-width: max(470px, 38%); margin-top: 24px; }
   .public-landing-hero-access { max-width: 38%; }
   .public-landing-image-caption { top: auto; bottom: 14px; right: 16px; }
   .dark .public-landing-hero-veil {
     background: linear-gradient(90deg, #1d282d 0%, #1d282d 25%, rgb(29 40 45 / 97%) 33%, rgb(29 40 45 / 76%) 42%, transparent 59%);
   }
+}
+/* On a flat laptop window the stations of the story stay on the first screen. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .public-landing-hero { min-height: 540px; padding-top: 52px; padding-bottom: 100px; }
+  .public-landing-hero-title { font-size: clamp(52px, 4.4vw, 64px); }
 }
 @plugin "@tailwindcss/typography";
 
