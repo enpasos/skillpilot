@@ -203,13 +203,22 @@ Strahlungsgesetz vollständig zu verstehen. Der Boltzmann-Faktor ist quasi eine 
 muss." The course lies in `curricula/DE/SkillPilot/Strahlungsgesetz` ([README](curricula/DE/SkillPilot/Strahlungsgesetz/README.md)).
 Part I leads to the Boltzmann factor and Part II to the law. Both languages are bound by `bilingualCheck: "gate"`.
 
-- **The lecture notes are not public.** Name them as unpublished lecture notes of the Product Owner, and never copy a
-  passage, a picture or a file from them into the repository.
+- **The lecture is published with the course.** On 31 December 2026 the Product Owner released it: "ja, nimm die Vorlesung
+  unter CC BY 4.0 mit auf (Englisch und Deutsch)". Text and pictures lie in `lecture/` of the course folder, and
+  `app/scripts/deployLectures.ts` makes the page `/lectures/planck` from them. A block links its chapter. The lecture is an
+  offer: the course stays complete without it, and no goal, task or coach asks a learner to open it. A change of the text in
+  one language needs the same change in the other.
 - **No integrals.** Scaling gives the growth with the fourth power of the temperature and the displacement of the peak.
 - **Every picture is computed.** `render_figures.py` in the course folder draws them from the formulas of the course. A
   changed picture needs a new visual review.
-- **Scoring.** Each indispensable performance has one core step without points for less than the whole. It is worth more than
-  the points a passing paper may lose.
+- **Scoring.** Each indispensable performance has one core step. It earns nothing without its decisive idea, and its criterion
+  names the price of a smaller gap. It is worth more than the points a passing paper may lose. No lesson works the decisive
+  idea out in this form, because the coach practises what the lessons show.
+- **The course fits the lecture.** On 31 December 2026 the Product Owner asked for it: "bitte stelle sicher, dass der Kurs
+  zur Strahlungsphysik gut zu dieser Vorlesung passt." The three factors of the law now come in the order of the lecture
+  (count the modes, energy in portions, occupation of a mode), names, symbols and sample numbers agree, and the block *From
+  sunlight to sight* was added. When the lecture changes, compare the course with it again. The closing tasks kept their IDs:
+  a stored pass keeps the fingerprint of the edition that was taken.
 - **Tools.** Standalone courses are registered in `scripts/config/unit-courses.json`. The packet, evidence, understanding
   and walk scripts take the course with `--course planck`; without the option they work on Linear Algebra. A third course of
   this kind is one more entry there.

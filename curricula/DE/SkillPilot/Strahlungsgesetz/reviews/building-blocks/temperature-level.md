@@ -4,119 +4,146 @@
 |---|---|
 | Block | Woher die Temperatur kommt (`003f6cbe-afb2-55b6-ad8e-1446ebaa7f72`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:181a18b04307d2750bafb97a17d97fd4eb246d9d0726ccea87a70dcb191454ea` |
+| contentSha256 | `sha256:8f03404b3482af43fe313bde39db8313fa317d5c81c39f731711e8213a50a5e8` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
-| Method | Claude Code 2.1.332, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
+| Method | Claude Code 2.1.358, effort high, no tools, two fresh calls. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. After corrections of the block and its prior knowledge, a second fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. |
 
 The reader’s answers follow unedited.
 
-# Review: closing task "Woher die Temperatur kommt"
+## Call 1 · the block and the exams
 
-The course links no exam problem to this block. I checked all six papers for the same skills.
+# Level check: block 3, “Woher die Temperatur kommt”
 
-## 1. Skills
+I recomputed the task, and the model solution's results are correct:
 
-| # | Skill (task item) | Closest MIT problems |
-|---|---|---|
-| S1 | Justify and apply the exponential density in a potential (1a; density in 2) | 2003 Exam 3, Problem 1(b). More distant: 2004 Exam 3, Problems 3(a) and 4(b) |
-| S2 | Test the law on counts and infer β and k_B (1a check, 1b) | None |
-| S3 | Explain that the velocities do not change with height (1c) | None directly. 2003 Exam 3, Problem 1(a) with 1(b) is adjacent |
-| S4 | Derive β = 1/(k_BT) from two expressions for the pressure gradient (2) | None. Adjacent: 2003 Exam 3, Problem 1(d); 2013 Exam 2, Problem 2(d) |
-| S5 | Derive the probability ratio from the reservoir's entropy (3a) | None directly. Partial: 2013 Final, Problem 1(c), (d) |
-| S6 | Evaluate the remaining fraction and the temperature; judge hot against cold (3b, 3c) | 2004 Exam 3, Problem 2; a shared step in 2013 Final, Problem 1(d); 2003 Exam 3, Problem 3(b) |
+- **Item 1:** β = 2.46·10²⁰ J⁻¹ and k_B = 1.39·10⁻²³ J/K. Single count ratios give k_B between 1.33 and 1.43·10⁻²³ J/K, inside the accepted range.
+- **Item 2:** Rule 1 gives βk_BT = 1, and rule 2 gives βk_BT = 1 + βmgz.
+- **Item 3:** T = √(Uε)/k_B, and 0.23^(1/√2) = 0.354.
+- **Scoring:** the points add to 12.
 
-Other problems with level systems (for example 2013 Exam 2, Problem 2(a), or 2004 Exam 4, Problem 3) apply the Boltzmann factor to probabilities and averages. That belongs to earlier blocks, so I do not use them as comparators here.
+## 1. Skills and exam problems
+
+| Skill | Items | Exam problems | Kind of link |
+|---|---|---|---|
+| S1 Get the spatial dependence of a density from a position-dependent energy | 1a, 1c | S2003 Exam 3 P1b | Same skill: spatial density in a potential |
+| | | S2004 Exam 3 P4b; S2004 Exam 3 P3a | Needed as a step: Boltzmann weights for populations or densities |
+| S2 Get β and k_B from counted data | 1b | none | S2004 Exam 3 P4b runs the opposite way (energies to ratio) and uses no data |
+| S3 Compare two expressions for p′(z), reject a rule, get β = 1/(k_BT) | 2a–c | none | S2013 Exam 1 P3c and S2003 Exam 3 P1d derive a force or pressure, but not by force balance and not to identify β |
+| S4 Get the temperature from the entropy | 3a | S2013 Exam 1 P3b; S2013 Final P1c–d; S2004 Exam 2 P3c–d | Same skill |
+| S5 Derive the Boltzmann factor from the reservoir's entropy change | 3b | none | S2004 Exam 3 P2 uses a bath's entropy change as a step |
+| S6 Test a claim about reservoirs and explain it by ΔS | 3c | S2004 Exam 3 P2 | Related: judge entropy behaviour and justify it |
+| | | S2003 Exam 3 P3b | Entropy changes only as a weaker link (needs integration) |
 
 ## 2. Demand
 
-**S1.**
-- 2003 Exam 3, Problem 1(b) explicitly asks for a normalised position density of one gas particle in a confining potential. The Boltzmann factor is a necessary step, taken as known.
-- The task asks why the exponential law must hold (1a). This is a justification that the exam does not ask for.
-- It also applies the law to a position-dependent force (2). This is a modest transfer, without normalisation.
-- 2004 Exam 3, Problem 4(b) is a routine population ratio. Problem 3(a) is a density for other variables.
-
-**S2.**
-- This is a reverse question from data: check the law, then infer two constants.
-- The calculation is routine. No exam has a comparable data item.
-
-**S3.**
-- This is a short conceptual rebuttal.
-- 2003 Exam 3, Problem 1(a) and (b) ask for velocity and position densities separately. Their independence is not an explicit requirement. The task asks for no explicit velocity distribution.
-
-**S4.**
-- This is a two-route proof, transferred from gravity to a trap force. The learner has to set up the slice balance for a force that varies with position.
-- No exam asks for this. The exams use the temperature dependence of the Boltzmann factor as given.
-- 2003 Exam 3, Problem 1(d) asks for a force on a wall. A force balance on a gas slice is not required there.
-- 2013 Exam 2, Problem 2(d) asks for a pressure through thermodynamic relations, which is a different skill.
-
-**S5.**
-- This is a derivation, taught almost step for step in the third goal.
-- 2013 Final, Problem 1(c) explicitly asks for an entropy from a count of arrangements. Part (d) asks for the energy as a function of temperature in a new system. That is more transfer and more calculation than in the task.
-- The entropy route in (d) is one valid method, not the only one. A free-energy or canonical route also works.
-- The counting and large-number technique is not a goal of this block.
-
-**S6.**
-- 3b is routine: two one-line calculations. 3c adds a third calculation and a judgement of a false claim, which is a small transfer.
-- 2004 Exam 3, Problem 2 asks the learner to choose and justify the qualitative behaviour of a total entropy change. It is a comparable piece of reasoning, in a different setting.
-- 2003 Exam 3, Problem 3(b) uses the link between heat, temperature and entropy for bodies whose temperature changes. That goes beyond this block.
+| Skill | In the task | In the exams | Distance from the block's worked examples |
+|---|---|---|---|
+| S1 | New situation (force upward, sign reversed), justification by paired states, a short claim to judge | Routine to application: write the weight, normalise | Near. Goal 1's argument with one sign changed, and the method is named in the task |
+| S2 | Reverse question, routine arithmetic, a consistency check | none | Very near. Goal 1 already gets β from a halving height, and goal 2 compares it with k_BT |
+| S3 | Rule 1 and the force balance are reproduction. Rule 2 and the rejection are judging a given claim | none | Near for rule 1, moderate for rule 2 |
+| S4 | Routine: logarithm and one derivative, with Ω given | Routine calculus, but usually after building Ω, and partly with solving for E(T) | Goal 3 states that the slope is 1/T. Applying it to a formula is new but short |
+| S5 | Application: special Ω(U), approximation for ΔE ≪ U, identification with T | none | Moderate at most. The general derivation is in goal 3 |
+| S6 | New situation (two joined reservoirs), judging a claim, justification | Mostly short justifications | Moderate. The cold/hot reason is stated in goal 3 and on card 2, the two test cases are new |
 
 ## 3. Steps and workload
 
-There are about 20 elementary solution steps in 11 scoring steps.
+The minutes are my estimates for a learner of this course.
 
-| Item | Steps | Rationale | Estimated time |
-|---|---|---|---|
-| 1a | 4 | Written argument plus three ratios | 6–10 min |
-| 1b | 2 | Two substitutions with units and powers of ten | 4–6 min |
-| 1c | 1 | Short statement with a reason | 2–3 min |
-| 2 | 6 | Density, derivative, gas law, slice balance, limit, comparison | 10–15 min |
-| 3a | 3 | Known derivation with an explanation | 4–7 min |
-| 3b | 2 | Two calculations | 3–5 min |
-| 3c | 2 | One calculation and a judgement | 3–5 min |
-| **Total** | **20** | | **32–51 min** |
+| Item | Elementary steps | Minutes | Points in task | Closest exam part and its points (of 100 per exam) |
+|---|---|---|---|---|
+| 1a | 5 | 8 | 2.25, plus 0.25 for the check | S2003 Exam 3 P1b (share of a 45-point problem): 3–4 steps |
+| 1b | 4 | 5 | 0.5 for β, 0.5 for k_B | none |
+| 1c | 2 | 2 | 0.25 | none |
+| 2a | 4 | 6 | 0.5 | S2013 Exam 1 P3c (8 points): 3 steps, loose link |
+| 2b | 3 | 5 | 0.5 | none |
+| 2c | 4 | 6 | 2.25 | none |
+| 3a | 3 | 3 | 0.25 | S2013 Exam 1 P3b (8 points): 3–4 steps. S2013 Final P1c–d (share of 20 points): about 6 steps |
+| 3b | 5 | 10 | 2.25 | none |
+| 3c | 7 | 12 | 2.5 | S2004 Exam 3 P2 (10 points): 3–4 steps |
 
-Proportional times of the closest MIT comparators, from points (estimates only):
+In total this is about 37 steps and 55–60 minutes. The chains in items 2 and 3 are at least as long as those in the comparable exam parts. The single calculations are lighter.
 
-| Comparator | Points | Proportional time |
-|---|---|---|
-| 2003 Exam 3, Problem 1(b) | 45, shared by parts (a)–(e) | about 40.5 min for the group |
-| 2013 Final, Problem 1(c), (d) | 20, shared by parts (a)–(d) | about 36 min for the group (three-hour final) |
-| 2004 Exam 3, Problem 2 | 10 | about 9 min |
-| 2004 Exam 3, Problem 3(a) | 10 | about 9 min |
-| 2004 Exam 3, Problem 4(b) | 4 | about 3.6 min |
-| 2013 Exam 2, Problem 2(d) | 10 | about 9 min |
-| 2003 Exam 3, Problem 3(b) | 25, shared by parts (a)–(b) | about 22.5 min for the group |
+## 4. Judgement per skill
 
-The whole task is about as much work as one large MIT problem. With no time limit, the workload is fair.
-
-The scoring adds up to 12 points. Each of the three indispensable performances has a ceiling of 9.75, below the pass mark of 10. The numerical results in the model solution are correct.
-
-## 4. Judgement
-
-| Skill | Level | Why |
-|---|---|---|
-| S1 | Comparable | The exam asks for more technique (normalisation). The task asks for a justification and applies the law to a new force. |
-| S2 | Above | A reverse question from data that no exam asks. |
-| S3 | Comparable | A small conceptual demand, consistent with its use as an implicit step in the exam. |
-| S4 | Above | A full two-route derivation, where the exams take the result as given. |
-| S5 | Comparable | No exam asks for this derivation. The heavier Final chain rests on technique outside this block. |
-| S6 | Comparable | Routine calculation plus a short justified judgement, at the level of the entropy reasoning used in the exams. |
-
-Overall, the task asks for more justification than the exams and for less mathematical technique. No examined skill is clearly below the exam level.
+- **S1: comparable.** The exam part asks for more calculation (normalisation, which this course excludes), and the task asks for more justification.
+- **S2: comparable.** There is no exam counterpart. It is a short reverse calculation close to the worked example.
+- **S3: comparable.** There is no exam counterpart. Rejecting rule 2 for every β is a real argument of the kind a university exam could ask for.
+- **S4: comparable.** The differentiation matches the corresponding exam step. The exams' extra work is mainly building Ω, which is counting rather than this block's skill. Item 3a alone is light, but its result is carried through 3b and 3c.
+- **S5: comparable.** No exam asks for this derivation. The task applies it to a concrete reservoir. The scoring has a gap here (see Findings).
+- **S6: above.** It asks for more than the short justification parts in the exams: two cases, one of them new, a verdict and a reason.
 
 ## 5. Connecting block
 
-This is not a connecting block, so this check does not apply.
+This does not apply here.
 
 ## Findings
 
-- **listed (E)** · step `paired-states` · The criterion speaks of "denselben Faktor" without saying that it is the exponential Boltzmann factor in force times height, although item 1a asks why the law is exponential. · Reason for the label: it would not lead a careful grader to a wrong result, because the model solution names the factor explicitly and 1b needs the exponential form.
-- **note** · task items 1a, 1c, 3a, 3b, 3c · These items stay very close to the goal texts, with a new setting or new numbers at most. The clearest new work is in task 2 and in the data evaluation of 1b. · Reason for the label: this is a wish about transfer; the exams do not ask for these derivations, so no skill falls clearly below their level.
-- **note** · task item 3 · The task has no counterpart to the longer chain from a counted entropy to a temperature-dependent result in a new system (2013 Final, Problem 1(c), (d)). · Reason for the label: that chain needs counting technique that is not a goal of this block, so it is not the same skill at the same level.
-- **note** · task item 2 · The density is only required relative to its value in the central plane, while 2003 Exam 3, Problem 1(b) asks for a normalised density. · Reason for the label: normalising a continuous distribution is not a goal of this block, so this is a remark on demand and not a shortfall.
+- **blocking** · Part B, `factor-from-entropy`, rule for a difference of two roots · A script that stops at P₂/P₁ = exp[2√((U−ΔE)/ε) − 2√(U/ε)] and never reaches e^(−ΔE/(k_BT)) still gets 1.25 of 2.25, so with everything else right it has 11 of 12 and passes. This contradicts the stated ceiling of 9.75 for `entropy-and-options` and gives partial credit on a core step. A fix is to give this step no points unless the exponent linear in ΔE is reached. · Reason for the label: the task can be passed without showing the ability to derive the Boltzmann factor.
+- **note** · Item 3b and `factor-from-entropy` · The accepted route ΔS = −ΔE/T with T from 3a turns 3b into goal 3's derivation with one substitution, without working with ΔE ≪ U on Ω(U). · Reason for the label: the route is correct and still goes through the entropy, it only lowers the demand.
+- **note** · Items 1b, 2a (rule 1), 2b, 2c (rule 1) and the cold/hot reason in 3c · These closely repeat worked passages, and the new demand lies in the sign reversal, rule 2, the special Ω(U) and the two test cases. · Reason for the label: the new parts keep the task as a whole on level.
+- **note** · Item 2c · The learner knows beforehand that rule 1 wins, since it is the factor taught in the block and used in item 1. · Reason for the label: the scoring gives points only for the comparison, so knowing the winner earns nothing.
+- **note** · Item 1c · Once 1a is correctly written, 1c needs hardly any further thought. · Reason for the label: it carries only 0.25 points and does no harm.
 
 Overall level: comparable
+Verdict: not confirmed
 
+## One question on the corrections
+
+**Yes, the verdict changes to confirmed.** The one blocking finding is removed, and I find no new one in the changed passages.
+
+## 1. The blocking finding
+
+The script solves everything else correctly. In 3b it stops at P₂/P₁ = exp[2√((U−ΔE)/ε) − 2√(U/ε)].
+
+`factor-from-entropy` now gives no points when the change stays a difference of two roots. A bare −ΔE/T does not rescue it.
+
+| Step | Points |
+|---|---|
+| `paired-states`, `measured-beta`, `boltzmann-constant`, `energy-decides` | 2.25 + 0.75 + 0.5 + 0.25 |
+| `column-slopes`, `column-balance`, `slope-comparison` | 0.5 + 0.5 + 2.25 |
+| `reservoir-temperature`, `factor-from-entropy` | 0.25 + **0** |
+| `second-fraction`, `hot-loses-less` | 0.25 + 2.25 |
+| **Total** | **9.75, fail** |
+
+This matches the stated ceiling for `entropy-and-options`. The finding is **removed**.
+
+Two neighbouring scripts are also handled. Linearising the difference correctly still earns full credit. Jumping from the roots to e^(−ΔE/(k_BT)) without showing it falls under "merely stated".
+
+## 2. The changed passages
+
+**Ceilings.** All four indispensable performances still cap at 9.75. I find no changed rule that lets a script pass without one of them.
+
+**`factor-from-entropy`.** It is stricter. It asks only for what 3b already demands ("show that this is the Boltzmann factor"), using a derivative or a first-order approximation that the learner knows.
+
+**`paired-states`.** A sign slip with the energy correctly stated now costs 0.5. A script writing N(0)e^(−βFz), checking only that the ratios are all near 2, and answering c) correctly gets 11.5. This is more lenient, but agrees with the general rule on sign errors. If the script draws the wrong physical conclusion, it gets 9.75 at most.
+
+**`slope-comparison`.** The added reason is correct. p = nk_BT and p′ = −mgn give n′ = −(mg/(k_BT))n. Rule 2 would need β/(1+βmgz) = 1/(k_BT) at every height, which no positive β satisfies. The comparison with the force balance is still required.
+
+**`hot-loses-less`.** It is more lenient about how each case is justified, and about follow-through from an arithmetic slip. The general reason through the entropy change is still required.
+
+**Part A.** "w times as common" is better than "rarer by the factor w". The new sentence in goal 3 is correct. It makes 3a (0.25 points) a slightly more direct application, although the content was already there. The other wording changes alter nothing of substance.
+
+**Languages.** The German and English passages have the same meaning.
+
+**Level.** 3b's scoring now enforces the derivation the task asks for. The other changes move the demand only slightly, and none changes my view relative to the exam problems.
+
+## 3. The rest of the earlier answer
+
+I rechecked the main numbers:
+- β = 2.46·10²⁰ J⁻¹
+- k_B = 1.39·10⁻²³ J/K, with single ratios giving 1.33 to 1.43·10⁻²³ J/K
+- 0.23^(1/√2) = 0.354
+- the points add to 12
+
+I see no reason to doubt its level judgements or its notes.
+
+## Findings
+
+- **listed** · Part B, `paired-states` · "Wer daraus schließt oder in c) zustimmt, dass die Tröpfchen nach oben seltener werden" does not say sharply where a sign slip ends and a wrong conclusion begins. The formula e^(−βFz) already says the numbers fall, and the claim in c) is about what the Boltzmann factor would require. This matters, since the step is worth 1.75 or 0. · Reason for the label: a careful grader cannot count the bare formula as the conclusion, because the preceding 0.5 rule would then never apply. Agreeing with the claim in c) is recognisably what is meant.
+- **listed** · Part B, `paired-states`, both languages · "Fehlt dieser Schluss, kostet das 0,5" now follows the sentence about starting from the top layer, so "dieser Schluss" is separated from what it refers to. · Reason for the label: the criterion contains only one such conclusion ("Schließt daraus…"), so a grader still finds it.
+- **note** · Part B, `hot-loses-less` · "even if this fraction is wrong because of … an arithmetic slip" can give full credit to a verdict on the 2U case that supports the claim and sits uneasily with "cold loses more". · Reason for the label: this is ordinary follow-through, the other case must still refute the claim, and the entropy reason is still required.
+
+Overall level: comparable
 Verdict: confirmed

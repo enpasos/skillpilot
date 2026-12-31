@@ -4,153 +4,108 @@
 |---|---|
 | Block | Das ganze Gesetz (`23871615-35b1-5e18-b4b3-301e35f1f788`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:05822c91f685b4ba8393eeb95187743a7e9785621f2e464d8ca87b8d4de29b45` |
+| contentSha256 | `sha256:11550e616a25ded18e0e0ef451faa0477e1dd4b7a62f0dd00b369f494c066f5d` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `part-2-exam-path.md` `sha256:1f988c927895679268c4015cbe0d5891d3a0d476d61dcf341065ca4868d06a82`, `part-2-exam-level.md` `sha256:5443e5761020032876d3234ef2a2322040279912e7f7f8d188157b3b83676ed8`, `part-2-exam-chat-manual.json` `sha256:a07eee298ce4fe0da902bf04f7380fe711306087ab1d5eb801fffdc0a779ee36`, `part-2-exam-chat-autopilot.json` `sha256:7a1abb25559b3e03ff32448d5137026b572413eb3b69ec8a11aed53007c1d153` |
+| Method | Claude Code 2.1.358, effort high, no tools. One fresh call assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
+| Inputs | `part-2-exam-path.md` `sha256:7a100ea6eb5e262f7271d5371170978404aa0e9d2a383ef1c5d474537233fd4f`, `part-2-exam-level.md` `sha256:1a44c8bbd96df808025d2b1c2d8475420b928c150cd79d280394297f4b3c3976`, `part-2-exam-chat-manual.json` `sha256:369d3b5fbaa604bcb5363d5ca4613458d107b2ce9d1c2060084474c358b1604e`, `part-2-exam-chat-autopilot.json` `sha256:8348e276edf9f7c5f7d3240c5d975cc13a79946a32b0f7a0f7824c27c06ee405` |
 
 The reader’s answer follows unedited.
 
-# Independent M9 review: "The whole law" (part-2-exam)
-
-I found nothing blocking. The notes below are real weaknesses, but none lets a script without an indispensable performance pass, breaks a chat phase or separates the two editions.
-
 ## 1. One idea
 
-Yes. The idea is that Planck's law is a three-factor structure you can rebuild when an assumption changes and check when someone else has built it.
+Yes. The block treats Planck's law as three separable factors: goal 1 changes one, goal 2 finds which one is wrong. The path can be walked with the stated prior knowledge.
 
-- **Path.** Goal 1 answers the big question directly, with a change table, a full flat-world derivation, sound and dispersion. Goal 2 adds four checks and the difference between refuting and proving.
-- **Use.** Task item 1 tests goal 1 and item 3 tests goal 2. Item 2 is cumulative material, which is reasonable for a part exam.
-- **Knowledge.** No step relies on a topic reserved for a later goal. The closing-task-only goals are not needed to teach either goal.
+I recomputed the lessons' central results, and all are correct:
 
-The link between the two goals is thin. Goal 2 states its reference values for light in three dimensions without saying so. The dispersive example stops at Δr, and a finite set of modes at high temperature is never practised. Both can be inferred from secured knowledge.
+| Place | Result |
+|---|---|
+| Flat world | g = 2πf/c², total energy ∝ T³ |
+| Sound | 12πf²/v³ |
+| Deep-water basin | r = 2Lf²/K, g = 4πf³/K² |
+| At most one particle per mode | 1/(eˣ+1) |
+| Second case of goal 2 | one eighth of the correct law |
+| k_BT counterexample | ratio 1/x |
+| 1000 K | x = 0.048 with 2.4 % excess; x = 4.8 with factor 25 |
 
 ## 2. Both editions
 
-Both are correct and equivalent in what matters. Call 3 lists no divergence, so none needs resolving. My spot checks of the changed `repair` step, the model solution, the task text and the conditions in goals 1 and 2 agree.
-
-I recomputed the task by hand:
-
-| Item | Result |
-|---|---|
-| 1a | density of modes π/β |
-| 1b | x = 4.80, n̄ = 0.00829, 5.75·10⁻⁷ J/m² |
-| 1c | factor 4, against 16 for light |
-| 2 | 2.72 K and about 2990 K |
-| 3c | 1/(1−q) = 10.9, 1.62 and 1.0017 |
-
-All agree with the model solution within rounding.
+Both are correct and mean the same, in the goal texts, task, model solution and scoring. The one looser rendering (model solution 3b, "compares the number of ways … with the number before") still describes the same ratio.
 
 ## 3. Closing task
 
-The points add to 20 and the pass mark is 17. The declared ceilings of 16.75 hold.
+- **Question 1:** π/b, 2q/(1+2q), x = 0.960, 0.434 photons, 1.20·10⁻⁶ J/m², factor 4, s = 3, limits 2/3 and 2q, M = 4, ratio 2.
+- **Question 2:** 2.72 K and 2.99·10³ K.
+- **Question 3:** half the classical value; the counting errors ½ and 2 cancel; 0.496, 0.38 and about 1/123.
 
-### `rebuild` (core: own counting, `layer-law`)
+All official results hold. The steps sum to 20.
 
-**Counterexample.** The script puts c = λf = √(βf) into the flat-world density 2πf/c², gets 2π/β without counting, and is otherwise correct.
+| Performance | Best script lacking the core | Other valid method | Small slip, later work correct |
+|---|---|---|---|
+| `rebuild` | No own count, or a wrong joint occupation; `plane-law` 0: **16.75** | Per mode, 2π/b with q/(1+2q): 20 | ½ lost in the derivative of √f: 19.5 |
+| `temperature-law` | `plane-scaling` 0 (e.g. s missing): **16.75** | Integral with substitution, or counting modes: 20 | Arithmetic slip in 2a: 19.5 |
+| `examine` | `test-limits` 0 (e.g. no M): **16.75** | M from 0.80/0.20: 20 | Slip in one limit of the own formula: 19.5 |
+| `correct` | `repair` 0: **16.75** | (4) explained by the mode's energy rise only: 20 | Slip in the final law: at least 19.5 |
 
-| Step | Points |
-|---|---|
-| `layer-law` | 0 |
-| `layer-factors` | 1 |
-| `layer-energy` (own density) | 1 |
-| `layer-scaling` | 1.75 |
-| `layer-hot` | 1.25 |
-| `background-temperature` | 0.5 |
-| `background-stretch` | 2 |
-| `check-units`, `test-limits`, `repair`, `choose-measurement` | 9.25 |
-| **Total** | **16.75, fail** |
-
-If a grader also withholds `layer-factors`, the total is 15.75.
-
-- **Other method.** Counting a quarter disc in wave-number space and then differentiating earns 20.
-- **Slip.** A correct count with a factor-2 slip in the derivative loses 0.5 in `layer-law`. Follow-through is kept, giving 19.5.
-
-### `examine` (core: limits of (6), `test-limits`)
-
-**Counterexample.** The script checks units and only says that (6) differs from Planck's law by 8/(1−q), taking no limit. It answers 3c fully. It gets `check-units` 0.5, `test-limits` 0, `choose-measurement` 2.25 and 14 elsewhere: **16.75, fail**.
-
-- **Other method.** Evaluating that ratio at both ends (8/x and 8) is a real limit examination and earns full points.
-- **Slip.** Losing the square on k_BT at low frequency, while still rejecting the power of f, loses 0.5: 19.5.
-
-### `correct` (core: normalization, `repair`)
-
-**Counterexample.** The script repairs the eighth, quotes Planck's law from memory and never normalizes. It answers 3c with the ratio. It gets `repair` 0 and 16.75 elsewhere: **16.75, fail**.
-
-- **Other method.** n̄ = Σn·qⁿ / Σqⁿ, or summing the "at least k" probabilities qᵏ, earns 3.25.
-- **Slip.** A copying slip in the final law loses 0.25 to 0.5: 19.5 to 19.75.
-- **Partial work.** Normalizing but missing the eighth gives about 19 (18.75 if the wrong final law also costs 0.25). That passes, rightly, because the performance is not omitted.
-
-### Required methods and overstatement
-
-- "Count the modes yourself" is enforced.
-- "Without an integral" in 1c is not addressed by `layer-scaling`.
-- The proof in 2b can be shortened to the occupation alone.
-- `rebuild` lists two background steps that involve no counting. Its partial points treat them as earnable without the core, so the ceiling is not inflated.
+All four ceilings match the declared 16.75 and lie below 17.
 
 ## 4. Level
 
-Comparable. I cannot open the exams, so this rests on the level reading together with my own reading of the task.
-
-- The chain from counting to law to temperature dependence has direct counterparts (2004 Exam 4, Problem 1; 2013 Final, Problem 3).
-- The stretching proof, the error analysis and the choice of measurement demand justification beyond routine. Their benchmarks are inferred.
+The comparison supports "comparable", as far as it can be checked without the exams. Every skill it matches to an exam is rated comparable or above. The unmatched items (1b, 2a, 3a, 3d) are mostly routine and carry less than a quarter of the points. The second call relied on the first call's description of the exams, and its revised view of 1d is consistent with that description. For a learner who came through the chat, the distance on item 1 is smaller than the reading suggests (see remarks). That does not put it below the stated level.
 
 ## 5. Chat path
 
-Both modes are complete and I found no failure.
+**Without AutoPilot**
+- **Entry and instruction:** Both goals were saved after real work: a 1D world, a 2D dispersive basin with restricted occupation, and errors located in written steps.
+- **Pause and resumption:** These worked, and learning resumed at goal 2.
+- **Closing task and feedback:** No help or judgement came before the hand-in. 19.5 is right: the power-of-ten slip costs 0.5, the permitted maximum.
+- **Next step:** Handled properly.
 
-| Phase | AutoPilot off | AutoPilot on |
+**With AutoPilot**
+- **Entry and instruction:** Both goals were justified. The coach made three imprecise statements (see remarks).
+- **Pause and resumption:** Both correct.
+- **Closing task and feedback:** No help came before the hand-in, and 20 is right.
+- **Next step:** Handled, with a card-count mismatch.
+
+**Practice against the core steps**
+- **`plane-law`:** The 2D dispersive count was practised almost as asked. The joint three-state occupation of two modes was not, and the step scores zero without it.
+- **`plane-scaling`:** The forward scaling and the irrelevance of the cap were practised. The inverse step to s was not.
+- **`test-limits`:** Limits from equally likely states were practised. Joint states and the inference of M were not.
+- **`repair`:** Neither the double counting nor the two counting errors were practised.
+
+So no core step can be earned by repeating practised work with new numbers.
+
+## 6. Items of the readings
+
+| Item | State | Acceptable? |
 |---|---|---|
-| Entry | Goal 1 activated on a plain "continue" | Goal 1 chosen by the backend |
-| Instruction | Water waves (g ∝ f³, T⁵) correct; faulty n ≥ 1 derivation correctly diagnosed and repaired | Line world (T²) and capillary waves (T^{7/3}) correct; three checking cases correct |
-| Mastery | Saved only after learner work | Saved only after learner work |
-| Pause and resumption | Resumed at goal 2, nothing lost | Resumed at goal 2, nothing lost |
-| Assessment | Full task, no help or verdict before hand-in | Same |
-| Feedback | 19.5 | 20 |
-| Next step | Learner asked for a recommendation; area and goal set | Learner delegated the area; goal set |
-
-I scored both submissions independently.
-
-- **AutoPilot off:** 19.5 is right. The only error is the power of ten in the last line of 1b, costing 0.5 in `layer-energy`. Every other step is full.
-- **AutoPilot on:** 20 is right. The different argument in 1c (counting modes in matching bands) is validly credited.
-
-The remaining weaknesses are in the remarks.
-
-## 6. Fix items
-
-| Item | Status |
-|---|---|
-| Path, blocking: `repair` rejected placing the eighth in (3) | **Resolved** in both languages |
-| Level, blocking: "only carried on" earned no point | **Resolved** in both languages |
-| Path, listed: 3c could count as the large-frequency check | **Declined, accepted.** A comparison at one frequency takes no limit, and the step excludes a mere comparison with Planck's law. |
-| Path, listed: count without the quarter | **Declined, accepted.** It is a counting error rather than a calculation slip, and no script without a count passes. A grader spread remains. |
-| Path, listed: checks hold only for light in space | **Declined, accepted** on the reader's ground that 8π and c show the setting. The follow-up's grading-principle reason does not bear on a lesson text. |
-| Level, listed: zero-point energy not mentioned in the task | **Declined, accepted.** The course secures the convention, and 1c makes sense only with it. |
-| Level, listed: scope of "not even for the other factors" | **Declined, accepted.** A script without a count fails under either reading. |
-| English comparison | No divergences, nothing to resolve |
-| Chat finding: notation outside TeX (AutoPilot on) | **Declined, accepted.** The formulas remain readable. |
+| Path, blocking: averaging rule counts numbers, not states (also listed in call 2) | Settled: "every allowed state", equal energies count separately | Yes |
+| Path, blocking: pass without limit checks | Settled: zero rule in `test-limits` | Yes |
+| Path, blocking: "same portion" explanation of (4) | Settled: accepted statements named | Yes |
+| Level, blocking: "own factor" in scaling | Settled: must follow from the own density | Yes |
+| Path, listed: earlier goal demands k_BT per mode without condition | Left | Yes: 1d starts from the states |
+| Path, listed: does u(2f,2T) = 2u name the energy doubling? | Left | Yes: the factor can only come from hf |
+| Path, listed: "one of these statements" | Left | Yes: the list reading is natural, 0.5 at stake |
+| Path, listed: no price for a wrongly evaluated limit | Left | Yes: the slip rule applies |
+| Path, listed: literal zero for an arithmetic slip in scaling | Left | Yes: with the doublings written out, such a case is very unlikely |
+| Level, listed: "Ebenso wenig" | Settled by rewording | Yes |
+| Level, listed: only one end of own formula evaluated | Left | Yes: the three priced results cover the substance |
+| Level, listed: wrong explanation of (4) not priced | Left | Yes: a careful grader treats it as missing |
 
 ## Remarks
 
-- **note** · Check a radiation law and find the error in its derivation · The four checks use the values for light in three dimensions without saying so, so the correct flat-world law of goal 1 would fail them as worded and the two goals are not connected.
-- **note** · Transfer the derivation to other waves and other spaces · The dispersive example stops at Δr, and a finite number of modes at high temperature (needed in task item 1d) is never practised.
-- **note** · task item 3 · Scaling, which goal 2 names as one of its checks, is never required as a check on a given formula.
-- **note** · task item 1a · The task does not say that zero-point energy is left out, although the course's convention and item 1c make this inferable.
-- **note** · layer-law · For a count that drops the factor one quarter, one grader may deduct 0.5 (total 19.5) and another the whole step (total 16.75, fail).
-- **note** · layer-law · It is unclear whether "not even for the other factors" also removes `layer-factors`, although a script without a count fails either way.
-- **note** · test-limits · A careless grader could count the 200 THz comparison in 3c as the large-frequency examination and give 2 points to a script with no limit check in 3a.
-- **note** · layer-scaling · The task forbids an integral in 1c, but the step does not say how to score a correct justification that uses one.
-- **note** · background-stretch · Full points need only the occupation, not that the density of modes and the photon energy keep their form, although the requested proof needs this.
-- **note** · repair · The model solution's "the other steps only carry the errors on" is too broad, since step (1) is simply correct and so is (2) when the error is placed in (3).
-- **note** · repair · It is unclear whether a final law still containing the factor from the missed eighth also costs the 0.25 for a missing law.
-- **note** · general · The `rebuild` performance lists `background-temperature` and `background-stretch`, which involve no mode counting, though the ceiling is still correct.
-- **note** · chat entry (AutoPilot off) · The coach activated one of two offered goals without telling the learner there was a choice.
-- **note** · chat instruction (AutoPilot off) · The coach's first task repeated the goal card's worked example, and the second reused the card's r and Δr for water waves, so the mastery evidence for goal 1 is weaker than it looks.
-- **note** · chat instruction (AutoPilot on) · "Dein Fehler war ein reiner Zahlenfaktor" reads as if the learner had made the error that was in the given derivation.
-- **note** · chat instruction (AutoPilot on) · Several formulas were written as plain text with Unicode signs or carets instead of TeX.
-- **note** · chat assessment · The walkthroughs used only near-perfect scripts with one end-of-chain slip, so follow-through after an early error and feedback on a failing script were not exercised.
-- **note** · chat next step (both modes) · The introduction to Part I presents deriving the Boltzmann factor and applying it to a gas as still ahead, although this learner has already mastered those goals.
+- **listed** · without AutoPilot, turns 1–2 · The coach set a square basin with dispersion and "in jede Mode passt höchstens ein Teilchen", then stated that the cap changes "nicht die Potenz von \(T\)". This rehearses much of 1a and 1c. · Reason for the label: the core steps still need the joint states and the inverse step to s.
+- **listed** · with AutoPilot, turns 2–3 · "Angenommen, die Energie je Teilchen wäre \(2hf\) statt \(hf\)": the learner expanded e^{2x}−1 ≈ 2x, which is close to the limit checks of (6). · Reason for the label: it touches `both-ends` (1 point) and leaves the core of `repair` untouched.
+- **listed** · with AutoPilot, turn 6 · The coach asked whether a corrected formula passing all four checks makes the derivation "sicher fehlerfrei", nearly the closing judgement of 3c. · Reason for the label: only small deductions depend on it, and the goal text teaches the point anyway.
+- **listed** · both conversations (without: turn 6; with: turn 7) · The coach had the learner choose the frequency at which a measurement separates two laws, the pattern of 3d. · Reason for the label: it is a smaller step of `examine`, and the goal text shows the same pattern.
+- **listed** · with AutoPilot, turn 3 · "Die Gesamtenergie ist um \(1/8\) kleiner" is wrong: it is one eighth of the old value, so smaller by 7/8. · Reason for the label: the learner had just computed "1/8 des bisherigen Wertes" correctly.
+- **listed** · with AutoPilot, turn 7 · The learner wrote "Falsch ist Schritt 3 (zusammen mit der Zählung in Schritt 2)", although step 3 only carries step 2's error on. The coach answered "Alles richtig". · Reason for the label: the missing polarization was found and repaired, and turn 8 located a faulty step correctly.
+- **listed** · with AutoPilot, turn 8 · "also siehst du den Unterschied schon ab etwa \(x \approx 0{,}2\)": there the deviation only equals the 10 % uncertainty, while the goal text requires it to be "deutlich größer". · Reason for the label: the closing task uses clear-cut deviations, so the result is unaffected.
+- **listed** · without AutoPilot, turn 7 · The learner argued that steps 1–3 are right "denn der Vorfaktor … stimmt", and the coach called the answer "fehlerfrei". This is the inference that 3c rejects. · Reason for the label: those steps were in fact right, the goal text warns against the inference, and the learner rejected it in the exam.
+- **note** · with AutoPilot, turn 10 · The learner suggested that "eine andere Art von Messung" could expose the counting errors, and the feedback left this standing. · Reason for the label: it is a side remark after the correct answer.
+- **note** · with AutoPilot, turn 12 · The coach announced "32 Lernkarten", while the tool returned 10 due cards. · Reason for the label: this is outside the block's teaching.
+- **note** · both conversations · Some formulas use Unicode outside TeX. · Reason for the label: they remain readable.
+- **note** · big question · "wenn man eine seiner Annahmen ändert" announces goal 1 only. · Reason for the label: goal 2 rests on the same three factors.
 
 Verdict: approved

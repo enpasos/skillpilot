@@ -4,103 +4,154 @@
 |---|---|
 | Block | Was ein Spektrum zeigt (`c014ef0b-2ce4-5ac4-93ef-3d8acc97418a`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:7ab2be39ac3593f607d0c16c05ed06d24082704ba5345eaecff51b27dae695f0` |
+| contentSha256 | `sha256:d21d1e812cae8c644b0806c48342db808e3a85796716f24905aef6eab9fe139a` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `reading-spectra-path.md` `sha256:2c138b552264f4ab0d90c6e3e50775cacc912648a6194b28e5254fa36ca7cf86`, `reading-spectra-level.md` `sha256:c18b3960c9bf82bf7e182d2b6e78407345f6369ef0001c0fccb9c95c58844123`, `reading-spectra-chat-manual.json` `sha256:4def722f47738be6c9f649ff744a68310f09ecd72b0a5d82791072e705c3fda1`, `reading-spectra-chat-autopilot.json` `sha256:6189761882140d5cd1985f41df655c8c3260159e4a30db4a1edf1b6092e9da05` |
+| Method | Claude Code 2.1.358, effort high, no tools. Two fresh calls. Call 1 was the approval: it assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. After that, passages in earlier blocks changed, which are prior knowledge here. The block, the reading of its level and both conversations stayed exactly as they were. Call 2 got the approval, the changed passages in both languages, the answer of the path reader about them and the block, and gave the verdict again. |
+| Inputs of call 1 | `reading-spectra-path.md` `sha256:f95a2ae2a89c24f9fda73e765d1999e0c3aa7b775084cac6b3db5d7338953cb2`, `reading-spectra-level.md` `sha256:9abd3a0e8448b012b69967e483fcb31dc19a6228d4c04abc805bd6bb62b4587d`, `reading-spectra-chat-manual.json` `sha256:0b933ad65d9a7b1fade1bb1a004838f3ac201d3113d51e6b5dd70e813022c4df`, `reading-spectra-chat-autopilot.json` `sha256:1513644d2ac16a090b1c904364bc30abc5255ab5e7ef8840c2446ef27080613c` |
+| Inputs of call 2 | `reading-spectra-path.md` `sha256:97091d68819ef2f8b1cd14f1d9faf3e8778f75d2da169f608c2c91e5e61f878f`, `reading-spectra-level.md` `sha256:9abd3a0e8448b012b69967e483fcb31dc19a6228d4c04abc805bd6bb62b4587d`, `reading-spectra-chat-manual.json` `sha256:0b933ad65d9a7b1fade1bb1a004838f3ac201d3113d51e6b5dd70e813022c4df`, `reading-spectra-chat-autopilot.json` `sha256:1513644d2ac16a090b1c904364bc30abc5255ab5e7ef8840c2446ef27080613c` |
 
-The reader’s answer follows unedited.
+The answers follow unedited.
 
-I find nothing blocking. The notes below are real weaknesses, but none breaks one of the five M9 conditions. All arithmetic was checked by hand. I did not have the MIT papers, so the level judgement relies on the level reading.
+## Call 1 · the approval
 
 ## 1. One idea
 
-Yes. The block teaches how to read a spectrum:
+The block holds together. A spectrum is one curve $u_f(f,T)$. Goal 1 reads it, goal 2 shows why there is only one per temperature, goal 3 names its standard emitter, and goal 4 splits it into factors. The big question names only the first of these. The path can be walked with the prior knowledge: the second law is stated where it is needed.
 
-- The height is a density and the area is an energy.
-- The curve depends only on the temperature.
-- A small hole shows that curve.
-- The height splits into modes × mean occupation × photon energy.
+Recomputed from the Planck and mode formulas:
 
-Each step uses only what is available at that point: the secured speed-distribution idea, school physics, and the second law, which goal 2 states itself. No step rests on a later goal. Goals 2 and 3 form a second thread beside the height-and-area question, but they explain why there is one curve worth reading.
+- **1000 K:** $u_f$ is 7.72, 7.91 and 7.94 at 50, 55 and 60 THz. The peak is at 58.8 THz.
+- **1400 K:** $u_f$ is 18.40 at 55 THz.
+- **Hole:** $0.9^{50}=0.0052$, and the escaping share is 0.20 %.
+- **Three factors:** $8\pi f^2\Delta f/c^3=2.82\cdot10^{16}$, $\bar n=1/13.0=0.0769$, and the energy is 79 µJ/m³.
+
+All agree with the text.
 
 ## 2. Both editions
 
-Both are correct and equivalent. I found no difference in numbers, conditions, scoring rules or cards, and call 3 lists no divergence.
-
-The tabulated heights agree with Planck's law. The strip sum 513, the fraction 0.95¹⁰⁰ ≈ 0.0059, the mean occupation 0.30 and the step total of 12 are right.
+I found no physical error in the goal texts or cards, and no difference in meaning that changes learning or grading. "The accepted reason is" (`leaky-hole`) sounds narrower than "Als Begründung zählt", but the next sentence admits the second route.
 
 ## 3. Closing task
 
-In each omission script, everything not mentioned is correct.
+- **Table:** all seven heights match Planck's law at 1200 K.
+- **Item 1:** 40 and 80 THz; 513 µJ/m³ and 102.6 µJ; 87 and 131 µJ/m³; $3.75$ and $2.33\cdot10^{15}$ photons/m³; 6.8 and 17.4 µJ/m³.
+- **Item 2:** $0.65^{10}=0.0135$ and $0.65^{11}=0.0088$; 1.96 % escapes in c) and 25.0 % in d).
+- **Item 3:** $\bar n=0.30$; $1.5\cdot10^{-11}$ J/m². Both mode numbers fit a band of about 1.19 THz.
+- **Points:** they sum to 12. All four ceilings are 9.75.
 
-| Performance (ceiling) | Script without the core | Score | Different valid method | Small slip |
-|---|---|---|---|---|
-| `area-is-energy` (9.75) | 1a adds the four heights with no width, or gives a bare result. `strip-areas` 0, `density-not-energy` 0.5 | **9.75** | Mean height × 40 THz: 12 | Heights mis-added, then × 10: `strip-areas` 1.75, total 11.5 |
-| `only-temperature` (9.75) | Open tube, or filter followed by "so they are equal" with no contradiction. `two-ovens` 0 | **9.75** | A body absorbing only the disputed band, tried in both ovens: 12 by the equivalence rule | Warmer and colder oven swapped once, flow argument right: `two-ovens` 1.75, total 11.5 |
-| `black-hole` (9.75) | Bare 0.95¹⁰⁰ with no word on repeated loss, or "black because it emits only infrared". `hole-is-black` 0, `hole-glows` 0.5 | **9.75** | Logarithms plus one sentence on repeated loss: 12 | 0.06 instead of 0.006, explanation right: `hole-is-black` 1.75, total 11.5 |
-| `three-factors` (9.75) | Product explained, stops at 3.0·10¹⁴ photons, then correct 3b and 3c. `named-factors` 0.75, `photons-per-mode` 0, `mean-not-share` 0.5, `changed-factor` 0.75 | **9.75** | Energy per mode ÷ photon energy: 12 | Power-of-ten slip gives 3.0, carried into 3c: `photons-per-mode` 1.75, others full, total 11.5 |
+| Performance (core step) | Best script lacking the core | Another valid method | Slip, later work correct |
+|---|---|---|---|
+| Area (`strip-areas`) | adds heights without width: **9.75** | mean height × 40 THz × volume: **12** | 112.6 µJ: **11.75** (11.5 if 0.5 is taken) |
+| Temperature (`black-cup`) | no contradiction, or ovens connected: **9.75** | "absorbs = emits, else it would heat or cool by itself": **12** | writes 1200 K throughout: at least **11.5** |
+| Hole (`leaky-hole`) | 99.7 % comes back, or returned share taken as emission: **9.75** | balance inside the oven, 3/4, with the 1/4 stated: **12** | 1/3 back, so 2/3 emitted: **11.5** |
+| Factors (`flat-cavity`) | accepts $1.2\cdot10^{-11}$: **9.75** | rescales by 1.25, naming both equal factors: **12** | $1.5\cdot10^{-10}$: **11.5** |
 
-- The declared partial points (0.5, 0, 0.5 and 2) are true upper bounds. All ceilings lie below the pass mark of 10.
-- No other item supplies a missing core. The 3b toy example does not get from a band energy to an occupation.
-- The required methods (four strips, a thought experiment ending in a contradiction, a ten-mode example) are stated in the task itself.
+Every script lacking a core stays below 10, and the declared ceilings hold. The energy-per-mode route in 3b also ends at 9.75 although its value is right. The task demands the three factors one by one, and the criterion says so explicitly.
 
 ## 4. Level
 
-Comparable, as the level reading judges. The band-energy computation is the thinnest part. The justifications in 1b, 2 and 3b–c ask for more than the exams do, according to that reading.
+I could not check the exam problems. On the reading's own account, about 8 of the 12 points have a counterpart (skills A, C, F, G). D, E and H have none, and B only a loose one. For F and G the described overlap supports "comparable". For A it is weaker, because the exam part needs an integral. There "comparable" rests on the reader's judgement that the reverse step and strip selection make up for it. The closing task asks for more written justification, so I accept the overall verdict.
 
 ## 5. Chat path
 
-Both modes are complete and I find no phase failure.
-
-| Phase | AutoPilot off | AutoPilot on |
+| Phase | Without AutoPilot | With AutoPilot |
 |---|---|---|
-| Entry | Goal 1 opened on a plain request to continue | Backend chose goal 1 |
-| Instruction | Four goals saved, each after the learner's own correct work | Same |
-| Pause | After goal 2, state kept | At goal 3, state kept |
-| Resumption | New session, goal 3 | New session, goal 3 |
-| Assessment | Full task shown; no hint or verdict before hand-in | Same |
-| Feedback | My grade is 11.5; only `strip-areas` drops to 1.75 for the planned 503. The coach agrees | My grade is 12. The coach agrees |
-| Next step | Learner took the coach's recommendation | Learner chose the area; the next goal followed |
+| Entry | correct goal, clear first task | same |
+| Instruction | four goals saved after learner work; goal 2 after an unaided argument | four saved; goal 2 after a guided one |
+| Pause, resumption | two goals kept; resumed at goal 3 | same |
+| Closing task | complete, no solution, no help before hand-in | same |
+| Score | 11.75, correct for the planned slip | 12, correct |
+| Feedback | numbers right; one reversed sentence not mentioned | numbers right |
+| Next step | chosen and opened | follow-up answered correctly (0.2502); next goal opened |
 
-The weaknesses in single turns are listed as notes. The only recorded finding in either run is Unicode notation outside TeX. It stays readable, and I accept it for this block.
+**Saved goals.** No save is clearly unearned. The weakest are goals 2 and 3 with AutoPilot (see Remarks).
 
-## 6. Listed and fix items
+**Wrong statements by the coach.** One task could not be solved (four modes with $\bar n=0.20$), and the coach admitted it.
 
-The readings contain no blocking or fix items, and the English comparison contains no item at all. The six listed items are all unchanged in the content and were declined. I accept each decline:
+**Practice against the indispensable performances.** No core step could be earned by repeating practised work:
 
-| Listed item | Status | Why I accept it |
+- `strip-areas` still needs the energy-to-frequency limits and the volume.
+- `black-cup` needs one cup to compare two unconnected ovens. Neither conversation did that.
+- `leaky-hole` needs the loss ratio and the emitted share together. One conversation practised the ratio, the other the emission rule, on a piece of metal.
+- `flat-cavity` was not anticipated.
+
+## 6. Items of the readings
+
+| Item (reading) | State | My judgement |
 |---|---|---|
-| `strip-areas`: width named but not used | Declined, accepted | The zero rule for ignoring the width takes precedence over partial credit |
-| `two-ovens`: second law not named | Declined, accepted | Spontaneous warming at equal temperature is the second-law contradiction |
-| `hole-is-black`: how explicit the sentence must be | Declined, accepted | The step names the idea required |
-| `hole-glows`: two reasons in one quarter point | Declined, accepted | At most 0.25, no core affected |
-| `changed-factor`: "independent of temperature" as a reason | Declined, accepted | At most 0.5, no core affected |
-| `two-ovens` (level reading): small-body variant | Declined, accepted | The equivalence rule covers it |
+| Hole independent of oven without condition (path) | corrected | settled |
+| 99.7 % script passes (path) | corrected | settled |
+| Zero clause against slip rule in `flat-cavity` (path, level) | corrected | settled |
+| No rule for the escaping share (path) | corrected, "This ratio is the same on every path" | settled |
+| "Emits what it absorbs" not concluded (path) | corrected | settled |
+| Card 2 lacks condition (path) | corrected | settled |
+| Short contradiction in `black-cup` undecided (path) | corrected | settled |
+| Wrong share need not come from the loss ratio (path) | left | accept: only a self-contradicting script profits |
+| Energy per mode earns nothing (path, level) | left | accept: the task asks for three factors |
+| Short form drops "than the oven" (level) | left | accept: "by itself" at equal temperature suffices |
+| Filter in model 2d not said to reflect (level) | left | accept: not needed for grading |
+| 2a contrasts materials only (level) | left | accept: the cup argument ignores shape |
+| 3c argues from one snapshot (level) | left | accept: a counterexample is all that is asked |
 
 ## Remarks
-- **note** · general · Goals 2 and 3 do not answer the big question about height and area, so the block carries a second thread that the question does not announce.
-- **note** · general · A script with all four cores can omit 1b, the rejection in 2c, 3b and 3c and still pass with exactly 10 points, although these test parts of the goals.
-- **note** · general · The closing items stay very close to the lesson, and the coach practised near copies of 2c, 3b and 3c shortly before the task in at least one run.
-- **note** · general · The follow-up's blanket reason (equivalent methods, slip cap, follow-through) does not by itself settle the step-wording questions; my acceptance rests on the wording of each step.
-- **note** · strip-areas · The heights are given already read off and the four strips are prescribed, so the closing task never shows that the learner can read a spectral curve.
-- **note** · strip-areas · For a script that names the 10 THz width but only adds the heights, the 9.75 ceiling holds only if the grader applies the zero rule rather than the slip rule.
-- **note** · two-ovens · The step does not say whether the second law must be named; spontaneous warming and cooling at equal temperature is enough on a careful reading.
-- **note** · two-ovens · A valid variant with a band-selective body does not match the wording "this contradiction" (one oven warming, the other cooling) and depends on the grader applying the equivalence rule.
-- **note** · hole-is-black · How explicit the sentence on repeated losses beside the calculation must be is left to the grader.
-- **note** · hole-is-black · The 2.25 points are all or nothing, so a correct mechanism with 0.95¹⁰⁰ left unevaluated ends at 9.75 and fails.
-- **note** · hole-glows · It is open whether "black concerns only light from elsewhere" earns the second quarter point without "the glow is the oven's own".
-- **note** · changed-factor · It is open whether "neither depends on temperature" is a sufficient reason for the unchanged mode number and photon energy.
-- **note** · chat instruction (AutoPilot off) · Goal 1 was saved although the learner took every height from a table and never read one off a curve; I do not block, because reading a value from an axis is school knowledge.
-- **note** · chat instruction (AutoPilot on) · In the text plot every star sits one column to the right of its axis tick, so the learner had to assume which frequency was meant.
-- **note** · chat instruction (AutoPilot on) · The coach confirmed that the 130 µJ estimate was rather too high, but with the rounded readings it lies below the real 1000 K curve, which gives about 138 µJ; mastery did not rest on this aside.
-- **note** · chat instruction (AutoPilot on) · Goal 3 was saved after one first answer with no new case, and the coach stated the black-but-glowing distinction instead of asking for it.
-- **note** · chat instruction (AutoPilot off) · The coach never introduced mode density, the per-bandwidth product or E = hf (the AutoPilot-on run introduced only the mode density of these), although the block's card asks for the product with mode density.
-- **note** · chat resumption (AutoPilot off) · The coach activated goal 3 without offering the choice between two open goals; it was the goal announced before the pause.
-- **note** · chat assessment · Neither submission used a different method or produced a follow-on error, so those grading rules were not exercised in chat.
-- **note** · chat feedback (AutoPilot on) · The 2b answer says "practically no visible light" at room temperature without naming infrared; I count it as equivalent, so 12 points is right.
-- **note** · general · Both chats record that the coach wrote some mathematics in Unicode instead of TeX; no meaning was lost.
+
+- **listed** · Without AutoPilot, turn 7 · The coach posed nearly the claim of 2a: „Schwarze Wände strahlen viel stärker als Spiegel. Deshalb ist im schwarzen Ofen die Energiedichte bei 30 THz größer“. · Reason for the label: the practised answer connects the ovens, which earns nothing in 2a.
+- **listed** · With AutoPilot, turn 9 · The contradiction at a body in an oven, with filter, was practised: „Ein blankes Metallstück hängt in einem Ofen“. · Reason for the label: the core of 2a also needs the comparison of two ovens through one cup.
+- **listed** · Both conversations · Smaller steps were rehearsed (single frequency in 1c, 2c, 3a, 3c, 3d), for example „10 Moden“ with 2 photons for 3c. · Reason for the label: none is a core step.
+- **listed** · With AutoPilot, turns 4–5 · Goal 2 was saved after the coach supplied the apparatus and three guiding questions: „Nimm genau diese zwei Öfen“. · Reason for the label: the learner built the chain and later passed 2a unaided.
+- **listed** · With AutoPilot, turns 7–10 · The coach never stated the condition on the hole, said „Das stimmt sogar dann, wenn die Innenwände ziemlich blank sind“, and saved goal 3 without any comparison of hole and wall. · Reason for the label: the goal text carries the condition, and the learner handled 2d correctly.
+- **listed** · Without AutoPilot, turn 19 · The learner wrote „dass die Wand viel weniger verschlucken muss als das Loch entkommen lässt“, which is reversed. The coach gave full marks and did not mention it. · Reason for the label: the next sentence and the calculation are right; even a 0.5 deduction leaves a pass.
+- **listed** · Scoring `leaky-hole` · No rule covers a script that gives 3/4 from the inside balance but omits the returned share asked for by „Überlege zuerst, welcher Anteil“. · Reason for the label: 3/4 implies 1/4, so the equivalent-method rule leads a careful grader to full points.
+- **note** · Without AutoPilot, turn 15 · „aus vier Moden, das zu deinem n̄ passt“ is impossible. · Reason for the label: it was noticed and withdrawn.
+- **note** · Without AutoPilot, turns 20–21 · The learner linked 2d to cavity size, and the coach answered „Super, dass dir 2d und 3b jetzt klarer sind!“ · Reason for the label: the earlier feedback on 2d was correct.
+- **note** · Big question · „Was verrät die Höhe einer Spektralkurve, und was erst ihre Fläche?“ covers only goal 1. · Reason for the label: the title covers the rest.
+- **note** · Both conversations · The coach wrote mathematics in Unicode outside TeX. · Reason for the label: it stayed readable.
+
+Verdict: approved
+
+## Call 2 · one question on the changed prior knowledge
+
+**No, the approval does not have to change.**
+
+## 1. The changed passages
+
+I was given only the English before and now texts. There is no German version, so **I could not compare the editions directly**. Each English change keeps its meaning. If the German matched the old English and is unchanged or was edited equivalently, the editions still agree.
+
+- **Exponential function.** Only the label "$j/k$" is gone, and "two such fractions of a step" still refers to the fractions just treated. The argument holds: $w(E)$ never increases with $E$, so it is squeezed between its values at the neighbouring fractions, which both approach $(1/2)^{E/\varepsilon}$. Goal 4 uses only the result, the Boltzmann factor.
+- **Speed distribution, weighting.** "Lie less densely" became "are packed less densely". States are uniformly dense in velocity space, while the particle density there falls as $e^{-mv^2/2k_BT}$. Shell count times this factor gives $p(v)\propto v^2e^{-mv^2/2k_BT}$. Goal 1's distinction between height as density and area as share still rests on this.
+- **How it is built.** "To count" became "for this kind of counting". The peak follows from $2v-mv^3/k_BT=0$, so $v^2=2k_BT/m$. The comparison with the Sun agrees with this block: Planck's law has a factor $f^3$ and, at high frequency, a factor $e^{-hf/k_BT}$.
+
+Nothing this block relies on is lost, and I see no new contradiction. None of the three passages works through the strip areas with volume, the cup comparison, the leaky hole or the flat cavity.
+
+## 2. The answer about the path
+
+It raises nothing against the approval. It finds the three earlier blocking points removed, and its ceilings of 9.75 match my subtraction.
+
+Its two listed findings do not change the result:
+
+- **Energy per mode in `flat-cavity`:** the approval already judged this. The task asks for the three factors one by one, and the rule is explicit.
+- **Positive wording in `black-cup`:** the approval's remarks do not list this. I add it below as listed.
+
+It also mentions "höchstens die Hälfte" and a generalisation to $q$. Those passages are not among the three shown to me, so I have not checked them.
+
+## 3. Everything else
+
+I see no reason to doubt it. I spot-checked these:
+
+- The table value at 35 THz for 1200 K is 8.68, which agrees with 8.7.
+- The sensor band is 40 to 80 THz, and the energy is 102.6 µJ.
+- The returned shares in 2c and 2d are 1.96 % and 25.0 %.
+- The flat cavity's $2.5\cdot10^9$ modes/m² fits the oven's $10^{15}$ modes/m³ for one polarization and a band of about 1.19 THz. The result is $1.5\cdot10^{-11}$ J/m².
+
+On the practice question, goal 3 teaches both tools for 2d (loss ratio to share, and absorbed share to emitted share). It does not work through a hole that fails to be black. Goal 3 also shows a filtered contradiction on a body in an oven, but not one cup comparing two unconnected ovens. I therefore agree that neither core step is a mere repetition with new numbers.
+
+I did not have the conversations or the level reading. I cannot verify what the approval says about them, and nothing shown to me casts doubt on it.
+
+## Remarks
+
+- **listed** · Scoring `black-cup` · "wenn als Grund dasteht, dass er sonst von selbst wärmer oder kälter würde" does not expressly cover "the cup stays at 1250 K, so it absorbs what it emits" · Reason for the label: constant temperature is the same reason stated positively, so the rule for equivalent methods leads a careful grader to accept it.
+- **note** · Answer about the path · "**Yes, the earlier verdict has to change.**" stands beside "Verdict: confirmed" · Reason for the label: the body shows that the change is the removal of earlier blocking findings, so the substance is clear.
 
 Verdict: approved

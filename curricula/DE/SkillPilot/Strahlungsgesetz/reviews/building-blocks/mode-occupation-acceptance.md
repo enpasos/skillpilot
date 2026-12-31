@@ -1,143 +1,102 @@
-# Acceptance · Wie eine Mode besetzt ist
+# Acceptance · Faktor 3 · Wie eine Mode besetzt ist
 
 | | |
 |---|---|
-| Block | Wie eine Mode besetzt ist (`43a0aa0b-fbe1-5114-b2cc-70ab02c1831a`) |
+| Block | Faktor 3 · Wie eine Mode besetzt ist (`43a0aa0b-fbe1-5114-b2cc-70ab02c1831a`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:75971ee731c64f869be2bd5caca84394c0141f7072759451fedb39ea46c97bb4` |
+| contentSha256 | `sha256:5db00461107a93f74971c413feac6223bed2d38467f56723c24be05aac103591` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `mode-occupation-path.md` `sha256:7f4c6f34fd1d197c0aa0602caa91131e4953af2eba25e2561e3c88c04d7a2151`, `mode-occupation-level.md` `sha256:fdcf81ceb11f154d70a47dc5bd039eff5491780a792e399561e31e76db129171`, `mode-occupation-chat-manual.json` `sha256:3cc785a787170dde6791acae554c0dfa281fd33fcde610209ab69c7448f4b44a`, `mode-occupation-chat-autopilot.json` `sha256:bab69eb9eba2544722baaaf2102e34a45c96302c3664b844d34a679e12674ca6` |
+| Method | Claude Code 2.1.358, effort high, no tools. One fresh call assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
+| Inputs | `mode-occupation-path.md` `sha256:795b8b3312d9f8be91be34813b9c4d9512f8b15e5bdcef364bc2502296a05097`, `mode-occupation-level.md` `sha256:c755226abae7975ef721626a9b20567dc23587c95997a2e92231f25ca0de3305`, `mode-occupation-chat-manual.json` `sha256:cc5e68beedcbe78553190602c6e88ec23491e5d16cdb92ea872734294c2560cc`, `mode-occupation-chat-autopilot.json` `sha256:8eefa0d9ab3dfbc8255789229db22d53f56ece68dc436481cd31cfe28c8ea9b5` |
 
 The reader’s answer follows unedited.
 
-# Review: "How a mode is occupied" (mode-occupation), M9
-
 ## 1. One idea
 
-Yes. The block follows one idea: every further photon brings the same Boltzmann factor q, and there is no upper limit. Goal 1 turns this into P(n), goal 2 turns P(n) into the mean, and the closing task applies both and then changes the occupation rule.
+Yes. The block teaches how one mode is occupied. Equal Boltzmann steps give the distribution, and the same self-similarity gives the mean. The path can be walked with the prior knowledge. The only new tool the closing task needs is school probability: two independent modes.
 
-I checked each teaching step against what is available at that point:
+Recomputed:
+- At 20.8 THz and 1000 K, x = 0.999, q = 0.37 and the mode is empty in 63 %. Doubling f gives 0.14, and doubling T gives 0.61.
+- For q = ½ the values are 50, 25, 12.5 and 75 %.
+- At 55 THz, x = 2.64 and n̄ = 0.077.
+- At x = 0.05, n̄ = 19.5, and without the −1 it would be 0.95.
 
-- **Goal 1** needs only the Boltzmann factor, the energy steps of a mode, and the fact that probabilities add to 1. The normalisation needs no series formula.
-- **Goal 2** needs goal 1 and the tangent approximation of eˣ, which the text explains.
-- **Closing task:** item 4b uses weights divided by their sum, which is secured prior knowledge. Nothing relies on a later goal.
+All are correct.
 
 ## 2. Both editions
 
-Both are correct and equivalent. I compared the big question, both goals, the task, the model solution, all ten steps and both cards, and spot-checked the prior knowledge. Call 3 of the path reading lists no divergence, and I found none. The values I recomputed by hand agree with the texts.
+I found both correct and equal in meaning, including tasks, slip rule, exclusions, points and cards. The differences are matters of idiom.
 
 ## 3. Closing task
 
-**Numbers.** The steps sum to 10.
+Recomputed:
+- **1:** x = 0.960, q = 0.383, P(0) = 0.381, P(1) = 0.292, P(≥2) = 0.327, and 2q − q² = 0.619 against 2q = 0.766.
+- **2:** q = 0.1, f = 95.9 THz, mean 0.222. The wrong route gives 69 THz.
+- **3:** P(0) = 0.526, mean 1.18, 1.5 without the boundary cost, limit 50.
 
-- `distribution` covers 4.25 points, of which 2 can be earned without the core. The ceiling is 7.75.
-- `mean` covers 5.75 points, of which 3.5 can be earned without the core. The ceiling is 7.75.
+The points add to 10. The partial points are 3 and 2.5, and both ceilings are 7.75.
 
-Both ceilings are correct, attainable and below the pass mark of 8.
+| Performance (core step) | Best script without the core | Another valid method | Small slip, later work right |
+|:--|:--|:--|:--|
+| distribution (`both-modes`) | Quotes (1−q)qⁿ, derives it nowhere, adds the n+1 cases, all else right: **7.75** | Pair weights qⁿ, n+1 splits, quoted 1/(1−q)²; 1b as q²(3−2q): **10** | Wrong x in 1b, carried through: at least **9.5** |
+| mean (`mean-flipped`) | Right boundary weights and P(≥1)(1+m), but m = q/(1−q) only quoted: **7.75** | Σ P(≥k) with P(≥k) = q^(k+1)/((1−q)Z): **10** | 1.28 for 1.18: **9.75** (at worst 9.5) |
 
-**Counterexample without the distribution derivation.** The script quotes P(n)=(1−q)qⁿ without ratio, weights or normalisation, and gives P(1). It gets "at least two" as 1−P(0)−P(1). It derives the mean correctly and does everything else, using the restart wording in 4c rather than a series of weights.
-
-| Step | Points |
-|---|---|
-| `one-photon` | 0 |
-| `two-or-more` | 0.5 |
-| `mean-value` | 2.25 |
-| `from-empty` | 0.75 |
-| `mean-from-empty` | 0.5 |
-| `not-q` | 0.75 |
-| `in-pairs` | 1 |
-| `at-most-two` | 0.75 |
-| `why-minus-one` | 0.75 |
-| `hot-limit` | 0.5 |
-| **Total** | **7.75, fails** |
-
-The three weights in 4b do not yield the unlimited distribution. A bare "each further photon has probability q" does not derive anything from the Boltzmann factor.
-
-**Counterexample without the mean derivation.** 1a is complete. 1b and item 2 only quote 1/(eˣ−1). Item 3 explains multiple counting without summing anything. 4a substitutes q² into the quoted formula and doubles it. The rest is correct.
-
-| Step | Points |
-|---|---|
-| `one-photon` | 2.25 |
-| `two-or-more` | 0.5 |
-| `mean-value` | 0 |
-| `from-empty` | 0.75 |
-| `mean-from-empty` | 0.5 |
-| `not-q` | 0.75 |
-| `in-pairs` | 1 |
-| `at-most-two` | 0.75 |
-| `why-minus-one` | 0.75 |
-| `hot-limit` | 0.5 |
-| **Total** | **7.75, fails** |
-
-If such a script also wrote the mean as the sum of the "at least n" probabilities anywhere, it would have supplied the core and rightly get `mean-value`. The task expressly requires a derivation for the mean, not one particular method.
-
-**Other correct methods.**
-
-- For the distribution, weights divided by their geometric-series sum earn 10.
-- For the mean, the index shift, the derivative of the series, and the sum of tail probabilities each earn 10.
-
-**Small slips.**
-
-- A power-of-ten slip in k_BT in 1a costs at most 0.5 in `one-photon`. Later steps follow through, giving at least 9.5.
-- Solving n̄(1+q)=q costs at most 0.5 in `mean-value`. `mean-from-empty` now accepts the learner's own formula, giving at least 9.5. A strict reading of `hot-limit` after carrying this formula into 4a could cost 0.25 more. The script still passes.
+Both omissions stay below the pass mark of 8 and reach exactly the declared ceiling.
 
 ## 4. Level
 
-Comparable or above. I accept the level reading's comparison; I did not have the exams themselves. The unaided derivations of an unlimited distribution and its mean, plus the changed occupation rules in 4a and 4b, are not below what the compared 8.044 problems ask. Items 1 and 3 are largely reproduction, so the transfer rests on item 4.
+The comparison supports "comparable" where the weight lies. 1a, 3a and 3b (5.5 points) are set against named exam parts, with a plausible account of what is harder here: two modes, and a separate first step.
+
+It is weaker for the inverse inference, the transfer conditions and the role of the −1. By the reading's own account these have no direct or only a loose exam counterpart, so "comparable" is judgement there. These small parts could not turn the overall verdict. I could not check any exam content.
 
 ## 5. Chat path
 
-Both runs are complete and sound. Both record empty findings and failures.
+**Without AutoPilot**
+- **Entry, pause, resumption:** These work. The learner resumes at goal 2, with the due card offered first.
+- **Instruction:** Both goals were saved after the learner's own derivations and applications. The premise for "why the same factor" came from the coach first.
+- **Closing task:** It was shown completely, with no help before the hand-in.
+- **Score:** 9.75 is right. The 3b summation is terse but valid, and only the number 1.28 is wrong.
+- **Feedback and next step:** The feedback is correct. One later justification of the deduction is not in the scoring (see remarks). The next step was reached, although the coach first listed areas without recommending one.
 
-| Phase | AutoPilot off | AutoPilot on |
-|---|---|---|
-| Entry | Correct goal opened, open question asked | Backend goal presented, open question asked |
-| Instruction, goal 1 | Mastery saved after the learner derived P(n) and answered exactly, at least and at most | Same; numbers check out |
-| Pause | State kept | State kept, goal 2 still active |
-| Resumption | New session; due card, then goal 2 | Due card, then goal 2 |
-| Instruction, goal 2 | Mastery saved after series, restart, cap, limits and inversion | Mastery saved after series, restart, comparison and inversion |
-| Assessment | Full task shown, no help or verdict before hand-in | Same |
-| Feedback | 9.75, saved | 10, saved |
-| Next step | Learner delegated the choice; next goal started | Area chosen in chat, goal chosen by the backend; flawed recommendation, corrected |
+**With AutoPilot**
+- **Entry, pause, resumption:** These work.
+- **Instruction:** Both goals were saved after real work. The coach said one overstated thing about the −1.
+- **Closing task:** No help before the hand-in.
+- **Score:** 10 is right. I found no slip in the submission, so slip handling was exercised only in the other run.
+- **Feedback and next step:** The answer on quoted sum formulas matches the scoring. The next step works.
 
-**My own grading.**
+**Practice against the closing task**
+- The coach never treated two modes or counted n+1 splits, so the core of `both-modes` is untouched.
+- It never treated a first step with a different weight, so the core of `mean-flipped` is untouched. It did practise the restart argument, and in one run the conditioning on "at least one photon". The boundary, P(≥1) from new weights and the combination remain new.
+- Smaller steps were practised: the role of the −1 in both runs, and a capped mode in the AutoPilot run.
 
-- **AutoPilot off:** the only error is the value of q² in "at least two". Everything else earns full points. The rule caps the loss at 0.5, so 9.75 is defensible. The coach's sum check in the feedback is correct.
-- **AutoPilot on:** 10 is correct, including the index-shift route in 1b and the alternative form in 4b.
+## 6. Items of the readings
 
-**Follow-up claims.** The shown runs contain no notation finding, so there is nothing to accept or reject there. The explanation for the discarded first runs cannot be checked from this material.
-
-## 6. Fix items
-
-| Item | Status |
-|---|---|
-| Path reading, blocking: `hot-limit` gave no point for the comparison with photons | **Resolved** in both editions. A script with only the two limits now gets at most 0.25. |
-| Level reading, blocking: the same point | **Resolved**, same change |
-| Path reading, listed: does "grows without bound, like photons" count? | **Partly settled** for the comparison quarter. The rest is declined; I accept this, since at most 0.25 is at stake. |
-| Path reading, listed: `mean-from-empty` with a carried-over formula | **Resolved** |
-| Level reading, listed: quoted closed value of the series in `mean-value` | **Declined**, accepted. Setting up the sum of n·P(n) already shows the core, and evaluating it by a known formula is an equivalent method. |
-| English comparison | No divergences |
-| Chat findings | None recorded |
-
-Nothing blocks approval.
+| Item | Settled or left | My view |
+|:--|:--|:--|
+| Path and level, blocking: quoted one-mode law in 1a | Settled: task and criterion demand the derivation | Such a script now gets 7.75 |
+| Path, blocking: 1.5 required in `same-formula` | Settled | Agreed |
+| Level, listed: the same 1.5 | Settled | Agreed |
+| Path, listed: no cost for a missing number in `no-flip` | Settled: 0.25 | Agreed |
+| Path, listed: `why-minus-one` omits the lesson's reason | Settled: third route added | Agreed |
+| Path, listed: 1/(1−q) used but never stated | Model solution now derives it; lesson unchanged | Accept: it is 1/P(0), and both learners handled it |
+| Level, listed: quoting Σnqⁿ | Settled: must be derived | Agreed |
+| Path, listed (twice): `two-or-more` tied to one route | Left | Accept: a direct calculation is an equivalent method |
+| Path, listed: 0.25 for the missing hf reason | Left | Accept: writing e^(−hf/(k_BT)) per photon carries it, and only 0.25 is at stake |
+| Level, listed: the same borderline, with q printed in 1c | Left | Accept: the decisive count of n+1 is not printed anywhere |
 
 ## Remarks
-- **note** · two-or-more · The rules do not fix what an arithmetic slip costs here: the step names no partial credit, while "at most 0.5" allows anything from nothing to the whole step. The coach deducted 0.25, which is defensible.
-- **note** · hot-limit · The first quarter is loosely worded: "grows without limit" alone is not named as enough for a), while "proportional to T" would accept a wrong prefactor such as twice the photon value.
-- **note** · hot-limit · The model solution compares a) with photons explicitly but contrasts b) with them only implicitly; adding "unlike photons" in both editions would remove doubt for a grader.
-- **note** · mean-value · The step does not say whether a remembered closed value of the series counts as an evaluated sum; accepting it under the equivalent-methods rule is reasonable.
-- **note** · why-minus-one · Item 4c asks for a comparison using both a) and b), but either one earns the comparison quarter.
-- **note** · task item 4c · The argument that b) has only plus signs, so the −1 is absent, depends on how the result is written; learners in both chats also wrote it as a difference of two terms that each contain −1.
-- **note** · task item 4c · The model solution's "for pairs the same equation with q²" holds for the number of pairs, not for the particle mean defined in 4a, which obeys n̄ = q²(2+n̄).
-- **note** · Derive the probability of exactly $n$ photons in a mode · The "at most" questions named in the goal are practised in both chats but not asked in the closing task.
-- **note** · task item 1b · Items 1a, 1b and 3 largely reproduce the goal texts, and the second card gives the key justification for 1b, so real transfer rests mainly on item 4.
-- **note** · instruction · Before the closing task, the coach rehearsed close variants of it: a mode capped at one photon and the origin of the −1 in both runs, and nearly item 3 itself with AutoPilot on. This lowers the transfer demand for coached learners.
-- **note** · instruction · In both runs the coach supplied the reason for "one state per photon number", and the learner was never asked to argue it.
-- **note** · next step · With AutoPilot on, the coach recommended "counting modes" as the next thing the learner needed to find out, although those goals were already secured. It corrected this one turn later, before any work was done, and offered another choice.
-- **note** · general · The "above" rating for the distribution and the mean rests on an inferred benchmark, since no compared exam problem asks for these derivations directly; "comparable or above" is the safe reading.
-- **note** · general · The first chat runs that the test program did not recognise are not shown, so my judgement covers only the two confirmed runs.
+
+- **listed** · AutoPilot, turn 7, coach · "Mit der Normierung hat er aber nichts zu tun." As a general statement this is false: n̄ = q/(1−q) = q/P(0), so 1−q is the normalisation. In the capped case set in the same message, the denominator 1+q is visibly the normalisation too. · Reason for the label: this was the closest call. The restart equation itself uses no normalisation sum, the coach gave the lesson's correct reason right after, and the learner's 3d correctly tied the −1 to the unbounded sum Σqⁿ.
+- **listed** · Without AutoPilot, turn 0, coach · "Und jedes zusätzliche Photon kostet die Wand dieselbe Energie $hf$." This, with "one state per n", hands over the reason before asking for it. · Reason for the label: the learner still linked it to the Boltzmann factor and derived everything else alone.
+- **listed** · Both runs, teaching on the −1 · "Erkläre, welche Rolle die $-1$ im Nenner dabei spielt. Was würde ohne sie herauskommen?" This rehearses part of `why-minus-one`. · Reason for the label: it is a smaller step (0.75), and the lesson teaches it anyway.
+- **listed** · AutoPilot, turn 7, task 5 · "Angenommen, eine Mode dürfte **höchstens ein** Photon enthalten" This prepares the contrast in 3d between a capped and an uncapped system. · Reason for the label: it touches only smaller steps, and the high-temperature limit and the 101 states were not practised.
+- **listed** · Without AutoPilot, turn 9, coach · "Wenn du schon weißt, dass mindestens ein Photon da ist" This shows the conditioning step of the model route for 3b. · Reason for the label: the core still needs the boundary weights and a new P(≥1), so it is not a repeat with other numbers.
+- **listed** · Practice link at the closing task · "At low temperature the open links are distributed like the photons of a mode." This points towards the recognition asked in 3c. · Reason for the label: it concerns a smaller step, and according to the level reading the linked system has no boundary cost. I could not check the linked problem.
+- **note** · Without AutoPilot, turn 14 · "Ein falsch ausgerechneter Zahlenwert zählt in diesem Teil nicht weniger als ein fehlender" The scoring states no such rule: a missing number costs 0.25, and a slip costs at most 0.5. · Reason for the label: the awarded score is within the rule.
+- **note** · English scoring, `both-modes` · "If it is missing that every photon costs the same energy $hf$" is unidiomatic. · Reason for the label: the meaning is clear.
+- **note** · English practice link · "Problem 2 (a) and (b) · Problem 2 (a), (b)" repeats itself. · Reason for the label: cosmetic.
 
 Verdict: approved

@@ -4,104 +4,86 @@
 |---|---|
 | Block | Zwei Zustände im Vergleich (`aee28597-b45e-58d6-9a65-ecb0c91ea305`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:7b5e9b77aa711b7cf6f23fbed548fa3ac03f5fc03299ea43bf9e69e7727bc79c` |
+| contentSha256 | `sha256:0f9e24a360826497a653e3bf281f0741605418ebffe10f724fa950112a53f205` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
-| Method | Claude Code 2.1.332, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
+| Method | Claude Code 2.1.358, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
 
 The reader’s answers follow unedited.
 
-# Review: closing task "Zwei Zustände im Vergleich"
+# Review of the closing task, block 1, “Zwei Zustände im Vergleich”
 
-The task's mathematics and official solution are correct. The points add to 12, and each of the three indispensable performances, if missing, leaves at most 9.75. This is block 1 of 13, not a connecting block.
+I recomputed the model solution. The values are a factor of 0.554, a level ratio of 1.66, shares of 26.9 / 44.8 / 28.3 %, T = 21.5 K, ΔE = 0.575 k_BT and 2143 particles. The step points add to 12. I found no error in these or in the worked numbers of the three goal texts.
 
-## 1. Skills and exam comparators
+Exam labels: S03, S04 and S13 are the spring terms; E is the exam (F is the final); P is the problem.
 
-| Skill in the task (items) | Exam problems that examine it | Kind of link |
-|---|---|---|
-| S1: Boltzmann factor of a single state from the gap compared with k_BT (1a) | 2013 Exam 2, Problem 2(a); 2004 Exam 3, Problem 4(a), 4(b); 2004 Exam 4, Problem 3(a) | necessary intermediate step |
-| S2: counting the states or sites that share an energy (1a, 1b, 1c) | 2004 Exam 3, Problem 4(b); 2004 Exam 4, Problem 3(a); 2013 Exam 2, Problem 2(a) | 4(b) is the closest direct request; the others need it as a step |
-| S3: dividing weights by their sum (1b, 2b) | 2013 Exam 2, Problem 2(a); 2004 Exam 4, Problem 3(b), 3(c); 2013 Final, Problem 2(b) | necessary step towards an average |
-| S4: temperature from a given occupation condition (1c) | none | – |
-| S5: energy gap from observed counts (2a) | none | – |
-| S6: new ratio and count after a temperature change (2b) | none as such | – |
-| S7: why the upper state never becomes the likelier one (2c) | 2004 Exam 3, Problem 4(d), 4(e); 2013 Exam 2, Problem 2(b) | related limiting-temperature reasoning; none asks for this proof |
-| S8: judging someone else's flawed conclusion (1a, 2a) | none at this stage | – |
+## 1. Skills and exam problems
 
-Indirect links only:
-- 2003 Exam 3, Problem 1(a), 1(b) use Boltzmann weighting for continuous variables, which is a later stage.
-- 2004 Exam 3, Problem 3(b) asks for a quantitatively supported comparison of likelihoods, also in a continuous setting.
+| Skill | Items | Exam problems | Kind of link |
+|---|---|---|---|
+| A. Boltzmann factor of one state relative to another, from ΔE and T | 1a (first part), inside 1b | S13 E2 P2(a); S04 E3 P4(a), (b); S04 E4 P3(a); S13 F P2(a), (b) | Needed as a step |
+| B. Level = number of states × factor | 1a (claim), weights in 1b | S04 E3 P4(b); S13 E2 P2(a); S04 E4 P3(a) | Same skill in S04 E3 P4(b), otherwise a step |
+| C. Divide weights by their sum | 1b, end of 2b | S13 E2 P2(a); S04 E3 P4(a), (d); S04 E4 P3(a)–(c); S13 F P2(b) | Needed as a step |
+| D. Temperature from an observed level ratio | 1c | none | — |
+| E. Observed counts → state ratio → gap; find the error | 2a | none (S13 F P1(d) has an occupation ratio, but runs in the forward direction from entropy) | — |
+| F. Effect of doubling T on the factor | 2b | none; the exams use T-dependence through derivatives, which is a different skill | — |
+| G. Upper bound at high temperature, with reason | 2c | S04 E3 P4(d); S13 E2 P2(b); S04 E2 P3(e) | Same kind of limit reasoning in S04 E3 P4(d), related in the other two |
 
 ## 2. Demand
 
-| Skill | In the task | In the exams |
-|---|---|---|
-| S1 | Routine, numerical | Routine, in general symbols |
-| S2 | Routine calculation plus refuting the confusion of state and level; reused in reverse in 1c | Applied in a new physical setting, in general symbols |
-| S3 | Routine, three levels, numerical at one temperature | General expressions valid for any temperature, then carried on to an average; one case needs a limiting approximation |
-| S4 | Reverse question with multiplicity included | Not asked. I find no exam part that requires this inversion for populations |
-| S5 | Reverse question from data, after correcting a wrong ratio | Not asked, and not evident as a required step |
-| S6 | Near transfer: scaling the exponent, then converting back to a count | Not asked |
-| S7 | Short justification | Mostly the use or evaluation of limits |
-| S8 | Two judgements with reasons | No comparable request. 2013 Final, Problem 5(c) addresses a misconception, but in a much later topic, so I do not use it |
+| Skill | In the task | In the exams | Distance from the block's worked examples |
+|---|---|---|---|
+| A | Routine with real data | Routine step, symbolic | Very small (300 K example, CO example) |
+| B | Judging a given claim, with a calculation | Application in a new system, no claim to judge | Very small. The CO example at 10 K has the same structure and nearly the same numbers |
+| C | Application: three levels with 1, 3 and 5 states, method not prompted | Application: the learner sets up the sum of weights for a new system, then usually derives a further quantity | Small. It joins the three-state table with the CO level weights |
+| D | Reverse question | not examined | Small. It joins “solve for T” from goal 1 with the factor 3 from goal 3 |
+| E | Judging a claim, then a reverse question | not examined | Very small. Goal 2 works the same trap, goal 1 the same logarithm |
+| F | Application | not examined | Very small. Goal 1 works the doubling |
+| G | Justification | Mostly stating a limit | None. The last sentence of goal 1 states the answer |
 
-Transfer is near. Each item has a close model in the block:
-- 1a follows the carbon monoxide example.
-- 2a follows the reverse example in goal 2.
-- 2b follows the doubling rules in goal 1.
-- 2c follows the closing statement of goal 1.
-
-What is new is the third level, the different multiplicities and the combination of these steps with reverse questions.
+The task's contexts are new or generic, but its structures are mostly the rehearsed ones. The exam parts ask for more abstraction (general T, symbolic Δ). The task asks for more judging and more reverse reasoning.
 
 ## 3. Steps and workload
 
-There are about 18 elementary steps, collected in 10 scoring steps.
+The minutes are my estimates for a learner or student working alone.
 
-| Item | Steps | Rationale | Minutes |
-|---|---|---|---|
-| 1a | 5 | thermal energy, exponent, factor, multiplicity, written judgement | 3–5 |
-| 1b | 4 | second factor, its weight, sum, three shares | 3–5 |
-| 1c | 2 | set up the condition, solve with a logarithm | 2–3 |
-| 2a | 3 | name the error, correct ratio, logarithm | 2–4 |
-| 2b | 3 | new factor, share, count | 2–3 |
-| 2c | 1 | short argument | 1–3 |
-| **Total** | **18** | | **13–23** |
+| Item | Elementary steps | Minutes | Closest exam part | Its steps, minutes, points (of 100 per exam) |
+|---|---|---|---|---|
+| 1a | 6: k_BT, exponent, factor, count states, multiply, verdict | 5 | S04 E3 P4(b) | 2 steps, 2 min, 4 points |
+| 1b | 7: second exponent, factor, weight, sum, three shares | 6 | S13 E2 P2(a); S04 E3 P4(a) | 4 steps, 5 min, 10 points; 3 steps, 4 min, 7 points |
+| 1c | 3: condition, logarithm, T | 3 | none | — |
+| 2a | 4: name the error, 3200, ratio, logarithm | 4 | none | — |
+| 2b | 4: halve the exponent, square root, share, count | 4 | none | — |
+| 2c | 2: bound on the factor, conclusion | 2 | S04 E3 P4(d) | 1–2 steps, 1–2 min, 3 points |
+| **Total** | **26** | **about 24** | | |
 
-Closest exam parts, with time taken proportionally from points (estimates only):
-
-| Exam part | Points (of 100) | Approximate minutes |
-|---|---|---|
-| 2013 Exam 2, Problem 2(a) | 10 | 9 |
-| 2004 Exam 3, Problem 4(b) | 4 | 3.6 |
-| 2004 Exam 3, Problem 4(d) | 3 | 2.7 |
-| 2004 Exam 4, Problem 3(a)–(c), one shared mark | 30 | 27 |
-| 2013 Final, Problem 2(a)–(d), one shared mark (three-hour paper) | 20 | 36 |
-
-The time for a single step inside a shared mark is unknown. The task is broader than the short exam parts and lighter in algebra than the larger ones. Its workload is fair, and it sets no time limit.
+The task is longer than the related exam parts, mainly because of numerical work and the items with no exam counterpart.
 
 ## 4. Judgement per skill
 
-- **S1: comparable.** It is the same routine step. The task uses numbers where the exams use symbols, but also asks for solving and scaling in 2a and 2b.
-- **S2: comparable to above.** The core matches 2004 Exam 3, Problem 4(b). The task adds a refutation and a reverse use.
-- **S3: comparable, at the lower end.** The structure of weights, sum and quotient is the same. The exams ask for general expressions and go on to averages, which is more abstract, but not clearly a higher level for the normalising itself.
-- **S4, S5: above.** These reverse questions have no exam counterpart.
-- **S6: above.** It is a small transfer that no exam part requests.
-- **S7: comparable.** The argument is elementary, but it must be stated explicitly.
-- **S8: above.** The exams ask for nothing like it at this stage.
+| Skill | Level | Reason |
+|---|---|---|
+| A | comparable | The exams never ask for more than this as a step. The task also requires a number from physical data. |
+| B | comparable | It uses the same relation as S04 E3 P4(b). The task is numeric rather than symbolic but adds the judgement of a claim. Its closeness to the CO example keeps it from being above. |
+| C | comparable | The method is the same and unprompted, with more distinct weights than in S13 E2 P2(a). It is less abstract, and it stops before the average that some exam parts ask for. |
+| D | above | The exams do not examine it. The step itself is short. |
+| E | above | The exams do not examine it. The trap is rehearsed in goal 2. |
+| F | above | The exams do not examine it. It is a small step. |
+| G | comparable | The exam limit questions are equally short. The task asks for a reason, but the reason can be recalled. |
 
 ## 5. Connecting block
 
-This does not apply.
+This does not apply here.
 
 ## Findings
 
-- **note** · general · Transfer is near: every task item has a closely matching worked model or statement in the three goal texts. · Reason for the label: this concerns demand; combining three levels, multiplicities and reverse questions still keeps the task from falling clearly below the exam parts.
-- **note** · task item 1b · Shares are requested only as numbers at one temperature, while the closest exam parts ask for general expressions in temperature and energy gap. · Reason for the label: the normalising skill has the same structure in both, and items 2a and 2b include some symbolic work, so it is not clearly below.
-- **note** · Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen · The goal text teaches the mean energy, and the linked exam practice builds on it, but the closing task never asks for an average. · Reason for the label: averaging is not in the goal's ability statement and is not a skill the task examines; I cannot see whether a later block tests it.
-- **note** · step `new-count` · A script that treats the share of all particles in 2a as the Boltzmann factor, and is otherwise correct, still reaches exactly 10 points and passes, partly because the follow-through in this step gives full credit. · Reason for the label: this is a matter of point distribution; the rules are unambiguous, and normalising is still shown in 1b.
-- **listed (E)** · general · The text of the practice link speaks of finding the mean energy, while 2013 Exam 2, Problem 2(a) asks for the contribution of the whole set of impurities, not of one atom. · Reason for the label: a careful learner reads the original question and sees what is asked, and no score in the closing task depends on it.
+- **note** · 1a and goal 3 · The claim to be judged is resolved by the CO example with other numbers (three upper states; 0.57 → 1.7 there, 0.55 → 1.66 here), so the judgement is largely recognition. · Reason for the label: the calculation and the reason must still be produced alone, and the demand stays at the level of S04 E3 P4(b).
+- **note** · 2c and goal 1 · The last sentence of the goal text already states the answer, so the 0.5 points test recall more than reasoning. · Reason for the label: the related exam limit question is just as short, and nothing is wrong or ambiguous.
+- **note** · rubric for 2a and 2b, pass mark · A script that does 1a–1c and 2c correctly but takes 0.36 as the Boltzmann factor throughout passes with exactly 10.0: 8.5 (item 1) + 0 (`share-not-ratio`) + 0 (`gap-from-ratio`) + 0.25 (halved exponent) + 0.75 (`new-count` with its own factor 0.6, giving 1875) + 0.5 (2c). If this error should fail, `new-count` could exclude a factor that comes from it, which gives 9.25. · Reason for the label: the script still shows all three declared indispensable performances, including normalisation in 1b, and the rubric gives graders one result.
+- **listed** · grading instructions, learner's version against grader's version · The learner is told that follow-up steps using a wrong result get full points. The rubric also withholds them after a retained misconception, unless the criterion admits own values. · Reason for the label: the grader's version states which rule takes precedence, so careful graders agree, and a learner who solves correctly is not affected.
+- **listed** · practice link to S13 E2 P2(a) · The link text asks for the mean energy, while the original part asks for the contribution of all N impurities to the internal energy, which is N times that mean. · Reason for the label: a learner who finds the mean has done the substantive step and can see the factor N in the solution.
+- **note** · goal 2 and the closing task · Goal 2 teaches the mean energy with a worked example, but the task never asks for it. Only the optional practice link exercises it, although exam parts such as S13 E2 P2(a) and S04 E4 P3(b) ask for it. · Reason for the label: the goal statement covers probabilities only, so the task does not fail to prove a stated ability.
 
 Overall level: comparable
-
 Verdict: confirmed

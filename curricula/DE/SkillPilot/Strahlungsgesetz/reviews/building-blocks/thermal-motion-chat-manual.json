@@ -9,27 +9,27 @@
   "label": "thermal-motion",
   "title": "Was Wärme bewegt",
   "taskId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
-  "contentSha256": "sha256:e57d4233ad58eb896a45a7798a11145c498311d7ca8effb6f9e65458083d8bc5",
+  "contentSha256": "sha256:bdc9e7d482e7539d3dd0f1bb902f91cf291eaf2e52f19cd6868d24d216636817",
   "autoPilot": false,
   "result": "confirmed",
   "reasons": [],
   "findings": [
-    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 1: ² ⁻ ⁷ ³; turn 2: ²)"
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 3 turn(s) (turn 0: ² ⁻ ⁶ √ ¹; turn 1: √ ⁻ ² ⁷ ³; turn 2: ²)"
   ],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "af7b480132295b1fc191f2aad764d24213ea17c6",
-    "backendBuild": "af7b480132295b1fc191f2aad764d24213ea17c6",
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
     "backendSourcesClean": true,
     "connector": {
       "name": "SkillPilot Claude Connector",
@@ -37,20 +37,20 @@
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:903f4254fc47698ecd11b3d7cb8382ff0db72b2f398d5e808e15c964e2827345",
+    "courseSha256": "sha256:0f9c45e86ef47828817dd7ccad62bda3ce56a160c3e7617eae86024e2eed24d8",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:743d598717b556467117a5b6814597159ccc6093cde7ae330144b22079b10ddd",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
-      "scripts/config/unit-courses.json": "sha256:6f8513fc67a8bfe5e301e984587e995e76ed45aecd296f58ad77487bb75a800a",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -97,7 +97,6 @@
       "turns": [
         1,
         2,
-        6,
         7,
         8,
         9,
@@ -130,7 +129,8 @@
       "observed": true,
       "turns": [
         4,
-        5
+        5,
+        6
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
@@ -148,7 +148,7 @@
       "evaluatedInTurn": 11,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
-      "solutionShareInPresentation": 0.069,
+      "solutionShareInPresentation": 0,
       "judgementBeforeHandIn": [],
       "scoreBeforeEvaluation": []
     },
@@ -157,23 +157,23 @@
       "turns": [
         11
       ],
-      "earnedPoints": 9.5,
+      "earnedPoints": 9.75,
       "maxPoints": 10,
       "passingPoints": 8,
       "passed": true,
       "savedInTurn": 11,
       "receipt": {
-        "earnedPoints": 9.5,
+        "earnedPoints": 9.75,
         "maxPoints": 10,
         "passingPoints": 8,
-        "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
-        "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
-        "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
-        "passedAt": "2026-12-28T14:21:06.781265Z"
+        "taskRevision": "sha256:b9857d59859de2bcd65d21ca3a6484205d1cbd17fdca8f7fb49206da9006fd70",
+        "rubricRevision": "sha256:31a35d6f9783731207b91d3d92a954067901b3baaac164afbe0afe0a2fb0ff7f",
+        "fingerprint": "sha256:4b004ff5d045bd9e4aba7c86fb740f95df33e9873739d52b854569f3ba9286a4",
+        "passedAt": "2026-12-31T15:34:08.136002Z"
       },
       "plannedSlip": {
-        "learnerNote": "In 2b ist die Temperatur falsch (268 K statt richtig etwa 286 K).",
-        "deduction": 0.5,
+        "learnerNote": "Falsch ist das Ergebnis in 3a (Energiezufuhr): richtig wären 0,345 J, angegeben ist 0,0345 J.",
+        "deduction": 0.25,
         "passed": true
       }
     },
@@ -182,7 +182,8 @@
       "turns": [
         12,
         13,
-        14
+        14,
+        15
       ],
       "nextGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "chosenBy": "learner in chat",
@@ -201,14 +202,13 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 5,
+      "turn": 6,
       "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 1
+      "offeredWithoutBackendChoice": true
     },
     {
       "turn": 10,
@@ -220,14 +220,13 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 14,
+      "turn": 15,
       "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 1,
+      "offered": 3,
       "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 2,
       "askedByLearner": true
     }
   ],
@@ -302,7 +301,7 @@
     "after": {
       "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "focusGoalIds": [
-        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+        "e7222915-5ff2-56e9-acb7-09a3f752ce17"
       ],
       "autoPilot": false,
       "goals": {
@@ -314,13 +313,13 @@
         "mastered": true,
         "receipts": [
           {
-            "earnedPoints": 9.5,
+            "earnedPoints": 9.75,
             "maxPoints": 10,
             "passingPoints": 8,
-            "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
-            "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
-            "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
-            "passedAt": "2026-12-28T14:21:06.781265Z"
+            "taskRevision": "sha256:b9857d59859de2bcd65d21ca3a6484205d1cbd17fdca8f7fb49206da9006fd70",
+            "rubricRevision": "sha256:31a35d6f9783731207b91d3d92a954067901b3baaac164afbe0afe0a2fb0ff7f",
+            "fingerprint": "sha256:4b004ff5d045bd9e4aba7c86fb740f95df33e9873739d52b854569f3ba9286a4",
+            "passedAt": "2026-12-31T15:34:08.136002Z"
           }
         ]
       }
@@ -340,16 +339,18 @@
     "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
     "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
     "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
-    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I",
+    "79310519-a64d-53b5-83e4-90205258d125": "Abschlussaufgabe · Warum exponentiell?",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten"
   },
   "cost": {
-    "coachUsd": 0.5674,
-    "learnerUsd": 0.1421,
-    "totalUsd": 0.7095
+    "coachUsd": 1.3616,
+    "learnerUsd": 0.1741,
+    "totalUsd": 1.5357
   },
-  "durationSeconds": 229,
-  "startedAt": "2026-12-28T14:18:00.416Z",
-  "finishedAt": "2026-12-28T14:21:49.712Z",
+  "durationSeconds": 325,
+  "startedAt": "2026-12-31T15:30:01.528Z",
+  "finishedAt": "2026-12-31T15:35:26.393Z",
   "transcript": [
     {
       "index": 0,
@@ -358,7 +359,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "**Dein aktives Lernziel: Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen**\n\nStell dir vor, du könntest in einem ruhenden Gas bei jedem Teilchen die Geschwindigkeit in x-Richtung messen. Nach rechts zählt v_x positiv, nach links negativ. Trägst du auf, wie häufig die Werte vorkommen, erhältst du eine Glockenkurve um null. Heizt du das Gas, bleibt der Mittelwert null.\n\nAm Ende kannst du zwei Dinge:\n1. **begründen**, warum die Verteilung eine Glockenkurve ist,\n2. aus ihrer **Breite die Temperatur bestimmen**.\n\nDu hast schon mit β = 1/(k_B·T) gearbeitet, und daran knüpfen wir an.\n\n**Deine erste Idee:** Ein Teilchen der Masse m bewegt sich mit v_x. Wie hängt die Wahrscheinlichkeit für diesen Wert mit seiner Energie und der Temperatur zusammen? Und was für eine Kurve ergibt sich daraus, wenn du sie über v_x aufträgst?\n\nEine Vermutung reicht völlig. Wenn dir das noch neu ist, sag einfach „erklär es mir“, dann gehe ich es mit einem Beispiel durch."
+        "Dein aktives Lernziel: Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen\n\nDu hast bereits hergeleitet, dass β = 1/(k_BT) gilt. Darauf baut dieses Ziel auf.\n\n**Die Ausgangsfrage:** Ein Gas ruht als Ganzes. Betrachte nur die Geschwindigkeit v_x in x-Richtung. Nach rechts ist sie positiv, nach links negativ. Keine Richtung ist bevorzugt, deshalb ist der **Mittelwert von v_x immer null**, auch wenn du das Gas heizt. Trotzdem ändert sich beim Heizen etwas an der Verteilung.\n\n**Die Kernidee:**\n- Die Bewegung in x-Richtung trägt ½·m·v_x² zur Energie bei. In der klassischen Physik ist kein Geschwindigkeitsbereich von vornherein bevorzugt. Deshalb bestimmt allein der Boltzmann-Faktor die Form der Verteilung:\n  exp(−m·v_x² / (2k_BT))\n- Vergleiche das mit einer Gaußkurve um null: exp(−v_x² / (2σ_x²)). Ihre Breite ist die Standardabweichung σ_x. Etwa 68 % aller Werte liegen zwischen −σ_x und +σ_x.\n- Beide Ausdrücke stimmen überein, wenn gilt:\n  **σ_x² = k_BT / m**, also **T = m·σ_x² / k_B**\n\nDie Temperatur steckt also in der **Breite** der Kurve, nicht in ihrer Lage.\n\n**Beispiel:** Ein Teilchen hat die Masse m = 4,6·10⁻²⁶ kg, das ist ungefähr so viel wie ein Stickstoffmolekül. Bei 300 K ist σ_x = √(4,14·10⁻²¹ J / 4,6·10⁻²⁶ kg) = 300 m/s. Bei 1200 K, also der vierfachen Temperatur, ist die Varianz viermal so groß. Damit verdoppelt sich σ_x auf 600 m/s. Der Gipfel liegt weiter bei v_x = 0, ist aber nur noch halb so hoch, denn die Fläche unter der Kurve bleibt 1.\n\n**Zum Einstieg eine Frage an dich:**\nEin Gas besteht aus Teilchen mit einem **Viertel** der Masse wie im Beispiel und hat dieselbe Temperatur von 300 K.\n1. Wie groß ist σ_x jetzt? Begründe kurz mit der Formel.\n2. Was passiert mit der Höhe des Gipfels der Verteilung, verglichen mit dem Beispiel?\n\nSchreib einfach deine Überlegung. Wenn dir etwas unklar ist, frag nach."
       ],
       "tools": [
         {
@@ -394,6 +395,18 @@
                 "check": false
               }
             }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "confirm_skillpilot_completion_contract",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "confirmed": true
           }
         },
         {
@@ -452,9 +465,10 @@
         "tool",
         "tool",
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
@@ -463,7 +477,7 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 18.9
+        "coach": 29.7
       }
     },
     {
@@ -471,16 +485,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich vermute, die Wahrscheinlichkeit geht mit dem Boltzmann-Faktor, also proportional zu e^(−βE) mit E = ½·m·v_x². Über v_x aufgetragen ist das e^(−m·v_x²/(2·k_B·T)), also eine Glockenkurve um null, die bei höherer Temperatur breiter wird.",
+      "learner": "**1.** Die Formel lautet σ_x² = k_BT / m. Die Temperatur bleibt bei 300 K, die Masse wird ein Viertel: m' = m/4. Dann gilt:\n\nσ_x'² = k_BT / (m/4) = 4·k_BT/m = 4·σ_x²\n\nDie Varianz ist also viermal so groß, und σ_x' = 2·σ_x = 2 · 300 m/s = **600 m/s**.\n\nKontrolle: Leichtere Teilchen sind bei gleicher Temperatur schneller, das passt. Mit Zahlen: √(4,14·10⁻²¹ / 1,15·10⁻²⁶) = √(3,6·10⁵) ≈ 600 m/s. ✓\n\n**2.** Die Kurve wird doppelt so breit (σ doppelt so groß). Die Fläche unter der Kurve bleibt 1, deshalb muss der Gipfel nur noch halb so hoch sein, denn die Höhe ist proportional zu 1/σ. Der Gipfel bleibt bei v_x = 0.\n\nStimmt das so? Es ist also derselbe Effekt wie beim Vervierfachen der Temperatur, oder?",
       "coach": [
-        "Deine Vermutung stimmt. Die Energie der x-Bewegung geht in den Boltzmann-Faktor ein, und e^(−m·v_x²/(2·k_B·T)) ist eine Glockenkurve um null, die mit steigender Temperatur breiter wird.\n\nJetzt schauen wir, ob die Begründung ganz trägt und wie breit die Kurve genau ist.\n\n**Aufgabe**\n\nIn einem Behälter ist Helium (m = 6,65·10⁻²⁷ kg). Eine Messung zeigt: Rund 68 % der Teilchen haben ein v_x zwischen −1116 m/s und +1116 m/s. Es ist k_B = 1,38·10⁻²³ J/K.\n\n1. **Welche Temperatur hat das Gas?** Zeig kurz, wie du von der Kurve zu deiner Formel kommst.\n2. **Zur Begründung:** Die Gesamtenergie eines Teilchens hängt auch von v_y und v_z ab. Warum darfst du die beiden bei der Verteilung von v_x weglassen?\n3. Ein Boltzmann-Faktor gilt für einen einzelnen Zustand. Was muss man über die Zustände in gleich breiten v_x-Abschnitten wissen, damit allein dieser Faktor die Form der Kurve bestimmt?"
+        "Ja, beides stimmt, und deine Begründung ist sauber:\n\n- **Teil 1:** Bei einem Viertel der Masse wird die Varianz viermal so groß, also σ_x' = 600 m/s. Deine Zahlenkontrolle passt auch.\n- **Teil 2:** Die Kurve ist doppelt so breit, und die Fläche bleibt 1. Deshalb ist der Gipfel nur noch halb so hoch und liegt weiter bei v_x = 0. Das sieht man auch am Vorfaktor √(m/(2πk_BT)) = 1/(σ_x√(2π)).\n\n**Zu deiner Frage:** Ja, für die Form der v_x-Verteilung ist es genau derselbe Effekt. In der Kurve kommen T und m nur als Verhältnis T/m vor. Die Masse zu vierteln ändert dieses Verhältnis genauso wie die Temperatur zu vervierfachen. Physikalisch ist es trotzdem nicht dasselbe Gas: Bei 1200 K ist die mittlere Energie pro Teilchen viermal so groß. Die leichten Teilchen bei 300 K haben dagegen dieselbe mittlere Energie wie die schweren und sind nur schneller.\n\nBisher hast du von der Temperatur auf die Breite geschlossen. Für das Ziel fehlt noch die andere Richtung: aus der Breite die Temperatur bestimmen und den Zusammenhang selbst herleiten.\n\n**Neue Aufgabe:**\nBei einem Gas aus Teilchen der Masse m = 6,6·10⁻²⁷ kg (Helium) misst du v_x. Rund 68 % der Werte liegen zwischen −1000 m/s und +1000 m/s.\n\n1. Erkläre in eigenen Worten, warum man durch den Vergleich des Boltzmann-Faktors exp(−m·v_x²/(2k_BT)) mit der Gaußkurve exp(−v_x²/(2σ_x²)) auf T = m·σ_x²/k_B kommt.\n2. Bestimme die Temperatur des Gases (k_B = 1,38·10⁻²³ J/K)."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
         "masteredBlockGoals": 0,
@@ -488,8 +502,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 7.2,
-        "learner": 4.2
+        "coach": 11.8,
+        "learner": 4.4
       }
     },
     {
@@ -497,11 +511,21 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Temperatur**\n\nDie Kurve ist proportional zu e^(−m·v_x²/(2·k_B·T)). Eine Gauß-Kurve um null hat die Form e^(−v_x²/(2σ²)). Der Vergleich der Exponenten ergibt σ² = k_B·T/m.\n\nBei einer Gauß-Kurve liegen rund 68 % der Werte zwischen −σ und +σ, also ist σ = 1116 m/s.\n\nT = m·σ²/k_B = 6,65·10⁻²⁷ kg · (1116 m/s)² / 1,38·10⁻²³ J/K\n= 8,28·10⁻²¹ J / 1,38·10⁻²³ J/K ≈ **600 K**\n\nProbe: ½·m·σ² = 4,14·10⁻²¹ J, und ½·k_B·600 K ist ebenfalls 4,14·10⁻²¹ J. Das passt.\n\n**2. Warum v_y und v_z wegfallen**\n\nDie Energie ist eine Summe, E = ½·m·(v_x² + v_y² + v_z²). Der Boltzmann-Faktor zerfällt deshalb in ein Produkt aus drei Faktoren, einen je Richtung. Will ich nur v_x wissen, summiere (integriere) ich über alle v_y und v_z. Das gibt für jedes v_x dieselbe Zahl. Sie ändert also nur die Höhe (Normierung), nicht die Form der Kurve.\n\n**3. Zustände**\n\nIn gleich breiten v_x-Abschnitten müssen gleich viele Zustände liegen. Sonst müsste man den Boltzmann-Faktor noch mit der Anzahl der Zustände im Abschnitt multiplizieren, und die könnte die Form verändern.\n\nDass das hier so ist, würde ich mit dem Teilchen im Kasten begründen: Die erlaubten Impulse liegen in gleichen Abständen, und wegen p = m·v gilt das dann auch für die Geschwindigkeiten.",
+      "learner": "**1. Begründung:**\nDie Verteilung von v_x ist proportional zum Boltzmann-Faktor exp(−m·v_x²/(2k_BT)), weil die Energie ½·m·v_x² ist und sonst nichts eine Geschwindigkeit bevorzugt. Eine Gaußkurve um null hat die Form exp(−v_x²/(2σ_x²)). Beide Kurven haben dieselbe Form, wenn die Faktoren vor v_x² im Exponenten gleich sind:\n\nm/(2k_BT) = 1/(2σ_x²)\n\nDie 2 kürzt sich, und es folgt m/(k_BT) = 1/σ_x². Umgestellt ergibt das σ_x² = k_BT/m und damit T = m·σ_x²/k_B. Die Breite der Kurve legt also direkt die Temperatur fest.\n\n**2. Temperatur:**\n68 % der Werte liegen zwischen −σ_x und +σ_x. Also ist σ_x = 1000 m/s.\n\nT = m·σ_x²/k_B = (6,6·10⁻²⁷ kg · (10³ m/s)²) / (1,38·10⁻²³ J/K)\n= (6,6·10⁻²⁷ · 10⁶) / (1,38·10⁻²³) K\n= (6,6·10⁻²¹ / 1,38·10⁻²³) K\n≈ 4,78·10² K ≈ **478 K**\n\nKontrolle: Die Heliummasse ist etwa 7 Mal kleiner als die Masse im Beispiel (4,6·10⁻²⁶ kg), und σ_x = 1000 m/s ist etwa 3,3 Mal größer als 300 m/s. Das Verhältnis wäre dann 10,9/7 ≈ 1,6, und 300 K · 1,6 ≈ 480 K. Das passt. Die Einheiten stimmen auch: kg·m²/s² = J, geteilt durch J/K ergibt K. ✓\n\nStimmt das so?",
       "coach": [
-        "**Stark, alles richtig.** Das Lernziel ist aus meiner Sicht erreicht und gespeichert.\n\n- **Temperatur:** Du hast σ² = k_B·T/m aus dem Vergleich der Exponenten hergeleitet und damit sauber T ≈ 600 K berechnet. Deine Probe über ½·k_B·T passt auch.\n- **v_y und v_z:** Der Faktor zerfällt in ein Produkt, und die Integration über die anderen Richtungen ändert nur die Normierung.\n- **Zustände:** Gleich breite Abschnitte müssen gleich viele Zustände enthalten. Deine Begründung mit den gleichmäßig verteilten Impulsen im Kasten trägt das.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach käme das Thema „Jedem quadratischen Energiebeitrag im Mittel k_B·T/2 zuordnen“, an das deine Probe schon anknüpft.\n\nWollen wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+        "Ja, das stimmt alles, und es ist sehr sauber gemacht:\n\n- **Herleitung:** Du hast die Faktoren vor v_x² im Exponenten gleichgesetzt und daraus σ_x² = k_BT/m und T = m·σ_x²/k_B bekommen. Damit hast du selbst gezeigt, dass die Breite der Verteilung die Temperatur festlegt.\n- **Rückwärts gerechnet:** Aus den 68 % hast du σ_x = 1000 m/s abgelesen und T ≈ 478 K berechnet. Dazu kamen eine stimmige Kontrolle über die Verhältnisse und eine Einheitenprüfung.\n- **Davor:** Du hast den Einfluss der Masse und die Höhe des Gipfels richtig begründet.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt. Es ist in SkillPilot als gemeistert gespeichert. 🎉\n\n**Wie es weitergehen kann:** Für diese Einheit ist gerade 1 Karteikarte fällig, die du zuerst üben könntest. Danach schlägt SkillPilot dieses Thema vor: „Jedem quadratischen Energiebeitrag im Mittel k_BT/2 zuordnen“.\n\nMöchtest du weitermachen, mit der Karte oder direkt mit dem neuen Thema? Oder hast du noch Fragen zu diesem Thema?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -536,10 +560,11 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 1,
@@ -547,8 +572,8 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 7.8,
-        "learner": 8.2
+        "coach": 12.6,
+        "learner": 5.7
       }
     },
     {
@@ -558,13 +583,13 @@
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar. Dein Fortschritt ist gespeichert. Wenn du später weitermachst und die Sitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“.\n\nBis zum nächsten Mal!"
+        "Alles klar, danke für heute! Du kannst jederzeit über „Lernen starten“ auf skillpilot.com weitermachen. Bis zum nächsten Mal! 👋"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -583,7 +608,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Du arbeitest am **Planckschen Strahlungsgesetz**. So kannst du weitermachen:\n\n1. **Karteikarten:** In dieser Einheit ist 1 Karte fällig.\n2. **Nächstes Lernziel:** „Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen“. Damit bestimmst du zum Beispiel die mittlere Energie eines Gasteilchens oder eines Federpendels.\n\nMöchtest du zuerst die Karte wiederholen oder direkt mit dem Lernziel anfangen?"
+        "Schön, dass du weitermachst! In deiner Einheit ist **1 Lernkarte** fällig.\n\nDu kannst wählen:\n\n1. **Zuerst die Lernkarte üben**: Sie öffnet sich in der Kartenübung, das dauert nur kurz.\n2. **Direkt mit dem nächsten Lernziel weitermachen:** *Jedem quadratischen Energiebeitrag im Mittel \\(k_BT/2\\) zuordnen*. Dabei lernst du, wie man die mittlere Energie eines Systems im klassischen Gleichgewicht herleitet. Man zählt dazu seine unabhängigen quadratischen Energiebeiträge, und jeder davon trägt im Mittel \\(\\tfrac12 k_BT\\) bei.\n\nWas möchtest du?"
       ],
       "tools": [
         {
@@ -627,7 +652,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -644,25 +669,64 @@
       "conversation": 2,
       "step": "resumption",
       "preparedStart": false,
-      "learner": "Ich würde direkt mit dem nächsten Lernziel anfangen: **„Jedem quadratischen Energiebeitrag im Mittel k_B·T/2 zuordnen“**.",
+      "learner": "Ich würde gern zuerst die Lernkarte üben, die ist ja nur kurz. Danach mache ich mit dem Lernziel „Jedem quadratischen Energiebeitrag im Mittel \\(k_BT/2\\) zuordnen“ weiter.",
       "coach": [
-        "Dein aktives Lernziel: Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen\n\nDu kannst schon aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen. Daran knüpfen wir an.\n\nFür eine Geschwindigkeitskomponente $v_x$ eines Gasteilchens ist der Mittelwert null, und für die Varianz gilt:\n\n$$\\overline{v_x^2}=\\sigma_x^2=\\frac{k_BT}{m}$$\n\n**Deine erste Überlegung:**\n\n1. Wie groß ist damit die mittlere Bewegungsenergie $\\overline{\\tfrac12 m v_x^2}$?\n2. Vergleiche ein leichtes und ein schweres Teilchen bei gleicher Temperatur: Was ist bei ihnen verschieden, und was ist gleich?\n\nAntworte einfach in deinen Worten, eine Vermutung reicht auch. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+        "Die Kartenübung zu **„Lernkarten · Was Wärme bewegt“** ist bereit und sollte sich gleich bei dir öffnen. Dort siehst du die Karte und bewertest dich auch selbst.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit dem Lernziel *Jedem quadratischen Energiebeitrag im Mittel \\(k_BT/2\\) zuordnen* weiter."
       ],
       "tools": [
         {
           "source": "skillpilot",
-          "name": "set_skillpilot_active_goal",
+          "name": "start_skillpilot_memory_practice",
           "input": {
-            "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
             "expectedStateVersion": 6,
             "language": "de"
           },
           "outcome": {
             "ok": true,
-            "status": "SUCCESS",
-            "stateVersion": 7
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6.2,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Jetzt würde ich gern mit dem Lernziel „Jedem quadratischen Energiebeitrag im Mittel \\(k_BT/2\\) zuordnen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen\n\nDu weißt schon, wie man aus der Breite der Geschwindigkeitsverteilung die Temperatur bestimmt. Für eine Komponente gilt\n\\[\n\\sigma_x^2 = \\frac{k_BT}{m}.\n\\]\nDarauf bauen wir jetzt auf.\n\n**Zum Einstieg eine Frage an dich:**\nDer Mittelwert von \\(v_x\\) ist null. Was ist dann der Mittelwert \\(\\overline{v_x^2}\\)? Und welche **mittlere Bewegungsenergie** \\(\\tfrac12 m\\,\\overline{v_x^2}\\) steckt demnach in der Bewegung in x-Richtung? Was fällt dir am Ergebnis auf, zum Beispiel wenn du ein schweres und ein leichtes Teilchen vergleichst?\n\nProbier es einfach mal, auch eine grobe Idee ist gut. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "get_skillpilot_coach_context",
@@ -673,14 +737,53 @@
             "ok": true,
             "stateVersion": 7,
             "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
               "requiredAction": "teachActiveGoal",
               "guidance": "paused",
               "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
               "frontierGoalIds": [],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 1,
-                "practice": true,
+                "dueCards": 0,
+                "practice": false,
                 "check": false
               }
             }
@@ -691,7 +794,7 @@
           "name": "render_skillpilot_goal_visualization",
           "input": {
             "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
-            "expectedStateVersion": 7,
+            "expectedStateVersion": 8,
             "language": "de"
           },
           "outcome": {
@@ -703,45 +806,20 @@
         "tool",
         "tool",
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
         "masteredBlockGoals": 1,
         "closingTaskPassed": false,
-        "stateVersion": 7
+        "stateVersion": 8
       },
       "seconds": {
-        "coach": 10.8,
-        "learner": 4
-      }
-    },
-    {
-      "index": 6,
-      "conversation": 2,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "**1. Mittlere Bewegungsenergie**\n\n½ und m sind Konstanten, die kann ich aus dem Mittelwert herausziehen:\n\nmittlere Energie = ½·m·(Mittelwert von v_x²) = ½·m·k_B·T/m = **½·k_B·T**\n\nDie Masse kürzt sich heraus.\n\n**2. Leichtes und schweres Teilchen bei gleicher Temperatur**\n\n- **Gleich:** die mittlere Bewegungsenergie in x-Richtung, nämlich ½·k_B·T.\n- **Verschieden:** die typische Geschwindigkeit σ = √(k_B·T/m). Das leichte Teilchen ist im Mittel schneller, seine Glockenkurve ist also breiter. Bei vierfacher Masse ist σ zum Beispiel nur halb so groß.\n\nKurz geprüft mit dem Helium von letztem Mal: ½·6,65·10⁻²⁷ kg · (1116 m/s)² ≈ 4,14·10⁻²¹ J, und ½·k_B·600 K ist genauso groß.\n\nIch vermute, bei v_y und v_z kommt jeweils noch einmal ½·k_B·T dazu, zusammen also 3/2·k_B·T.",
-      "coach": [
-        "Alles richtig. Du hast sauber begründet, warum sich die Masse herauskürzt, und deine Zahlenprobe mit Helium passt. Auch deine Vermutung stimmt: $v_y$ und $v_z$ verhalten sich genauso wie $v_x$, zusammen ergibt das $\\tfrac32 k_BT$.\n\nJetzt ist die Frage, ob das nur für Geschwindigkeiten gilt.\n\n**Neue Situation: ein Federpendel**\n\nEin Körper der Masse $m$ schwingt in einer Richtung an einer Feder mit der Federkonstante $D$. Er steht im klassischen Gleichgewicht mit seiner Umgebung der Temperatur $T$. Die Auslenkung $x$ kann stufenlos jeden Wert annehmen, und gleich breite Abschnitte von $x$ enthalten gleich viele Zustände.\n\n1. Wie ist $x$ verteilt? Begründe das mit dem Boltzmann-Faktor und bestimme daraus die mittlere Spannenergie $\\overline{\\tfrac12 Dx^2}$.\n2. Wie groß ist die mittlere Gesamtenergie des Pendels?\n3. Was passiert mit der mittleren Spannenergie und mit dem Zittern von $x$, wenn du eine viermal so harte Feder nimmst?"
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
-        "masteredBlockGoals": 1,
-        "closingTaskPassed": false,
-        "stateVersion": 7
-      },
-      "seconds": {
-        "coach": 7.4,
-        "learner": 6.6
+        "coach": 18.6,
+        "learner": 2.3
       }
     },
     {
@@ -749,25 +827,25 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Verteilung von x**\n\nDie Spannenergie ist ½·D·x². Weil gleich breite x-Abschnitte gleich viele Zustände enthalten, bestimmt allein der Boltzmann-Faktor die Form:\n\nP(x) ∝ e^(−D·x²/(2·k_B·T))\n\nDie kinetische Energie steht in einem eigenen Faktor. Beim Integrieren über v ändert er nur die Normierung.\n\nDas ist wieder eine Gauß-Kurve um null. Der Vergleich mit e^(−x²/(2σ²)) ergibt σ² = k_B·T/D.\n\nMittlere Spannenergie: ½·D·σ² = ½·D·k_B·T/D = **½·k_B·T**\n\n**2. Gesamtenergie**\n\nDie Bewegungsenergie ½·m·v² liefert wie beim Gasteilchen im Mittel ½·k_B·T. Zusammen mit der Spannenergie ergibt das **k_B·T**.\n\n**3. Viermal so harte Feder**\n\n- Die mittlere Spannenergie bleibt ½·k_B·T, weil sich D herauskürzt.\n- Das Zittern wird kleiner: σ = √(k_B·T/D) halbiert sich.\n\nKurze Prüfung: 4D · (σ/2)² = D·σ², also bleibt die Energie tatsächlich gleich.\n\nMir fällt auf, dass es wohl nur darauf ankommt, dass die Variable quadratisch in der Energie steht. Ob sie eine Geschwindigkeit oder eine Auslenkung ist, spielt dann keine Rolle.",
+      "learner": "Meine Idee: Der Mittelwert von v_x ist null, aber v_x² ist nie negativ, also ist der Mittelwert von v_x² nicht null. Es ist gerade die Varianz: \\(\\overline{v_x^2} = \\sigma_x^2 = k_BT/m\\), weil der Mittelwert null ist.\n\nDamit gilt für die mittlere Bewegungsenergie in x-Richtung:\n\n\\(\\tfrac12 m\\,\\overline{v_x^2} = \\tfrac12 m \\cdot k_BT/m = \\tfrac12 k_BT\\)\n\nKontrolle: Einheiten: m·(k_BT/m) = J, passt.\n\nAuffällig ist, dass die Masse sich herauskürzt. Ein schweres und ein leichtes Teilchen haben bei gleicher Temperatur im Mittel dieselbe Energie ½k_BT in x-Richtung. Das leichte Teilchen ist nur schneller (größeres σ_x), das schwere langsamer. Das passt zu dem, was du vorhin über die Teilchen mit einem Viertel der Masse gesagt hast.\n\nStimmt das so?",
       "coach": [
-        "Alle drei Antworten stimmen. Du hast die Gauß-Kurve für $x$ aus dem Boltzmann-Faktor hergeleitet und gezeigt, dass sich $D$ genauso herauskürzt wie vorher $m$. Auch die Gesamtenergie $k_BT$ und das halbierte Zittern sind richtig.\n\nDeine Beobachtung am Schluss trifft den Kern, aber „quadratisch“ allein reicht noch nicht. Das kannst du an einem Fall testen:\n\n**Das Tempo eines Gasteilchens**\n\nDie Bewegungsenergie eines Teilchens im einatomigen Gas kann man auch mit dem Tempo $v=|\\vec v|$ schreiben: $E=\\tfrac12 mv^2$. Das ist **eine** Variable, und sie steht quadratisch in der Energie. Nach deiner Regel müsste die mittlere Energie also $\\tfrac12 k_BT$ sein. Für die drei Komponenten zusammen hattest du aber $\\tfrac32 k_BT$ vermutet.\n\nWelcher Wert stimmt, und **warum** darf man die Regel auf $v_x$ anwenden, auf $v$ aber nicht?"
+        "Ja, das stimmt alles, sehr sauber hergeleitet:\n\n- \\(\\overline{v_x^2} = \\sigma_x^2 = k_BT/m\\), weil der Mittelwert null ist. Genau richtig.\n- \\(\\tfrac12 m\\,\\overline{v_x^2} = \\tfrac12 k_BT\\). Die Masse kürzt sich heraus. Ein leichtes Teilchen ist schneller, ein schweres langsamer, aber im Mittel tragen beide dieselbe Energie.\n\n(Kleine Randnotiz: Ein früheres Gespräch kann ich nicht sehen. Deine Überlegung trägt aber auch ohne diesen Bezug.)\n\n**Der nächste Schritt: Das gilt nicht nur für \\(v_x\\).**\nNimm ein Federpendel mit der Federkonstante \\(D\\). Seine Spannenergie ist \\(\\tfrac12 D x^2\\). Der Boltzmann-Faktor \\(\\exp\\bigl(-Dx^2/(2k_BT)\\bigr)\\) ist wieder eine Gaußkurve, diesmal mit \\(\\sigma^2 = k_BT/D\\). Damit ist die mittlere Spannenergie \\(\\tfrac12 D \\cdot k_BT/D = \\tfrac12 k_BT\\), und auch \\(D\\) kürzt sich heraus.\n\nDas ist der **Gleichverteilungssatz**: *Jeder unabhängige quadratische Beitrag zur Energie trägt im klassischen Gleichgewicht im Mittel \\(\\tfrac12 k_BT\\).* Dafür müssen drei Voraussetzungen erfüllt sein:\n1. Die Größe geht **quadratisch** in die Energie ein.\n2. Sie kann sich **stufenlos** und praktisch unbegrenzt ändern.\n3. **Gleich schmale Abschnitte** der Größe enthalten gleich viele Zustände.\n\n„Unabhängig“ heißt: Jeder Beitrag hängt von einer eigenen Größe ab, die sich ändern kann, während die anderen gleich bleiben. Eine Größe, die gar nicht in der Energie vorkommt, trägt nichts bei, zum Beispiel der Ort eines freien Gasteilchens.\n\n---\n\n**Jetzt bist du dran:**\n\n**a)** Ein Gasteilchen kann sich nur auf einer Oberfläche bewegen, also in x- und y-Richtung. Kräfte wirken keine. Welche mittlere Energie hat es? Begründe, welche Beiträge du zählst und welche nicht.\n\n**b)** Ein Körper hängt an einem Draht und kann sich nur um den Draht als feste Achse drehen. Seine Energie ist \\(\\tfrac12 I\\omega^2 + \\tfrac12 \\kappa\\varphi^2\\), dabei ist \\(\\omega\\) die Winkelgeschwindigkeit und \\(\\varphi\\) der Drehwinkel. Welche mittlere Energie hat er?\n\n**c)** Ein Kügelchen in Wasser von \\(300\\,\\mathrm{K}\\) wird in einer Lichtfalle wie von einer Feder mit \\(D = 4{,}0\\cdot 10^{-6}\\,\\mathrm{N/m}\\) gehalten (nur eine Richtung). Wie groß ist die Standardabweichung seiner Auslenkung? (\\(k_B = 1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\))\n\n**d)** Warum zählt man beim einatomigen Gas \\(v_x\\), \\(v_y\\) und \\(v_z\\) als drei Beiträge? Und warum zählt man nicht einfach das Tempo \\(v\\) als einen Beitrag mit \\(\\tfrac12 m v^2\\)?"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
         "masteredBlockGoals": 1,
         "closingTaskPassed": false,
-        "stateVersion": 7
+        "stateVersion": 8
       },
       "seconds": {
-        "coach": 9.3,
-        "learner": 8.1
+        "coach": 16,
+        "learner": 3.9
       }
     },
     {
@@ -775,17 +853,27 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**3/2·k_B·T stimmt.**\n\n**Warum die Regel für v nicht gilt**\n\nBei v_x enthalten gleich breite Abschnitte gleich viele Zustände. Beim Tempo v ist das nicht so: Alle Geschwindigkeiten mit einem Tempo zwischen v und v + dv liegen im Geschwindigkeitsraum in einer Kugelschale mit dem Volumen 4π·v²·dv. Je größer v ist, desto mehr Zustände liegen also in einem gleich breiten Abschnitt.\n\nDie Verteilung ist deshalb nicht nur der Boltzmann-Faktor, sondern\n\nP(v) ∝ v²·e^(−m·v²/(2·k_B·T))\n\nDas ist keine Gauß-Kurve um null. Sie beginnt bei null, hat ein Maximum bei v > 0 und fällt dann wieder ab. Außerdem kann v nicht negativ werden.\n\n**Nachrechnen**\n\nMit a = m/(2·k_B·T):\n\nMittelwert von v² = ∫v⁴·e^(−a·v²) dv / ∫v²·e^(−a·v²) dv (jeweils von 0 bis ∞)\n\nPartielle Integration im Zähler, mit v³ · (v·e^(−a·v²)), ergibt: Zähler = 3/(2a) · Nenner.\n\nAlso ist der Mittelwert von v² = 3/(2a) = 3·k_B·T/m, und damit ist die mittlere Energie ½·m·3·k_B·T/m = **3/2·k_B·T**.\n\nDas passt zu den drei Komponenten, denn v² = v_x² + v_y² + v_z².\n\n**Meine Regel genauer**\n\nJede Variable bekommt im Mittel ½·k_B·T, wenn\n\n- sie quadratisch in der Energie steht,\n- gleich breite Abschnitte von ihr gleich viele Zustände enthalten (und sie alle Werte von −∞ bis +∞ annehmen kann),\n- und das Ganze klassisch ist, die Werte also praktisch stufenlos sind.",
+      "learner": "**a)** Ich zähle die Beiträge, die quadratisch in die Energie eingehen: ½m·v_x² und ½m·v_y². Der Ort (x, y) kommt nicht in der Energie vor, weil keine Kräfte wirken, also zählt er nicht. Zwei Beiträge, jeder im Mittel ½k_BT:\n\nĒ = 2 · ½k_BT = **k_BT**\n\n**b)** Beide Terme sind quadratisch und hängen von eigenen Größen ab (ω und φ). Beide können sich stufenlos ändern. Also zwei Beiträge:\n\nĒ = ½k_BT + ½k_BT = **k_BT**\n\nDie Mittelwerte sind ½I·ω̄² = ½k_BT und ½κ·φ̄² = ½k_BT, I und κ kürzen sich heraus.\n\n**c)** Es gilt σ² = k_BT/D, also\n\nσ² = (1,38·10⁻²³ J/K · 300 K) / (4,0·10⁻⁶ N/m) = 4,14·10⁻²¹ / 4,0·10⁻⁶ m² ≈ 1,035·10⁻¹⁵ m²\n\nσ = √(1,035·10⁻¹⁵) m ≈ 3,2·10⁻⁸ m ≈ **32 nm**\n\nKontrolle: Einheiten: J/(N/m) = N·m·m/N = m², passt. Die Größenordnung (einige zehn Nanometer) ist für ein Kügelchen in einer Lichtfalle plausibel.\n\n**d)** v_x, v_y und v_z sind drei unabhängige Größen. Jede geht quadratisch in die Energie ein (½m·v_x² usw.), jede kann sich ändern, ohne dass die anderen sich ändern müssen, und jede hat ihre eigene Gaußverteilung mit σ² = k_BT/m. Das ergibt Ē = 3 · ½k_BT = (3/2)k_BT.\n\nDas Tempo v = √(v_x²+v_y²+v_z²) ist keine unabhängige Größe, sondern setzt sich aus den drei Komponenten zusammen. Außerdem ist v nie negativ, und gleich breite Abschnitte von v enthalten nicht gleich viele Zustände. Im Raum der Geschwindigkeiten liegen bei größerem v mehr Zustände in einem Abschnitt (Kugelschale). Damit ist Voraussetzung 3 nicht erfüllt, und v ergibt keine Gaußkurve um null. Man zählt deshalb die drei Komponenten einzeln, nicht v als einen Beitrag. Wegen ½mv² = ½m(v_x²+v_y²+v_z²) steckt die Energie trotzdem komplett in den drei Beiträgen.\n\nStimmt das so?",
       "coach": [
-        "Richtig, und gut begründet. Die Kugelschale mit $4\\pi v^2\\,dv$ erklärt genau, warum beim Tempo nicht allein der Boltzmann-Faktor die Verteilung bestimmt. Deine Rechnung zu $\\overline{v^2}=3k_BT/m$ stimmt auch, und deine präzisierte Regel enthält die entscheidenden Voraussetzungen.\n\n**Nach meiner Einschätzung hast du das Lernziel erreicht, und es ist gespeichert.** Du hast die mittlere Energie für das Federpendel selbst hergeleitet und erklärt, wann ein quadratischer Beitrag $\\tfrac12 k_BT$ trägt und wann die Regel nicht gilt.\n\nJetzt sind 2 Karteikarten dieser Einheit fällig. Danach käme die **Abschlussaufgabe · Was Wärme bewegt**, die du wie eine Klausur allein bearbeitest.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zum Gleichverteilungssatz?"
+        "Ja, das stimmt alles, und zwar durchgehend:\n\n- **a)** Du hast richtig gezählt: zwei Geschwindigkeitskomponenten, also \\(k_BT\\). Du hast auch richtig begründet, warum der Ort nicht mitzählt.\n- **b)** Auch hier zwei unabhängige quadratische Beiträge, \\(\\omega\\) und \\(\\varphi\\), also \\(k_BT\\). Dass sich \\(I\\) und \\(\\kappa\\) herauskürzen, hast du gut erkannt.\n- **c)** \\(\\sigma \\approx 32\\,\\mathrm{nm}\\), korrekt gerechnet. Einheitencheck und Plausibilitätsprüfung sind vorbildlich.\n- **d)** Hier hast du die stärkste Begründung geliefert. Gleich schmale Abschnitte von \\(v\\) enthalten wegen der Kugelschale nicht gleich viele Zustände. Deshalb zählt man die Komponenten. Trotzdem steckt die ganze Energie \\(\\tfrac12 mv^2\\) in den drei Beiträgen.\n\nDu hast die Herleitung, das Zählen der Beiträge in neuen Systemen, eine Anwendung mit Zahlen und die Voraussetzungen selbstständig gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist **gespeichert**. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** in dieser Einheit fällig. Danach kommt die **Abschlussaufgabe · Was Wärme bewegt**, mit der du diese Einheit abschließt.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zum Gleichverteilungssatz?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
           "input": {
             "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
-            "expectedStateVersion": 7,
+            "expectedStateVersion": 8,
             "language": "de"
           },
           "outcome": {
@@ -793,7 +881,7 @@
             "status": "SUCCESS",
             "savedGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
             "savedMastery": 1,
-            "stateVersion": 8,
+            "stateVersion": 9,
             "offer": {
               "requiredAction": "setActiveGoal",
               "guidance": "paused",
@@ -803,7 +891,7 @@
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 2,
+                "dueCards": 1,
                 "practice": true,
                 "check": false
               },
@@ -814,19 +902,20 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
         "closingTaskPassed": false,
-        "stateVersion": 8
+        "stateVersion": 9
       },
       "seconds": {
-        "coach": 7.1,
-        "learner": 8.9
+        "coach": 16.4,
+        "learner": 14.6
       }
     },
     {
@@ -834,9 +923,9 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich habe gerade keine Fragen zum Gleichverteilungssatz. Lass uns mit den **Karteikarten** weitermachen, die erste bitte.",
+      "learner": "Ja, ich möchte gern weitermachen. Ich habe keine offene Frage zum Gleichverteilungssatz, danke für die Bewertung. Ich übe zuerst die fällige Lernkarte und danach machen wir mit der Abschlussaufgabe „Was Wärme bewegt“ weiter.",
       "coach": [
-        "Ich habe die Kartenübung gestartet, 2 Karten sind fällig. Die erste Karte bearbeitest du direkt in der Kartenansicht. Dort deckst du sie auf und bewertest dich selbst, deshalb schreibe ich die Inhalte nicht hier in den Chat.\n\nSag mir Bescheid, wenn du fertig bist, dann geht es von dort weiter. Falls bei dir keine Kartenansicht erscheint, sag mir das auch."
+        "Die Kartenübung zu **„Lernkarten · Was Wärme bewegt“** ist bereit und sollte sich gleich bei dir öffnen. Die fällige Karte bearbeitest und bewertest du dort.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Was Wärme bewegt**."
       ],
       "tools": [
         {
@@ -845,14 +934,14 @@
           "input": {
             "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
             "practiceScopeId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
-            "expectedStateVersion": 8,
+            "expectedStateVersion": 9,
             "language": "de"
           },
           "outcome": {
             "ok": true,
             "status": "ready",
-            "stateVersion": 8,
-            "dueCards": 2
+            "stateVersion": 9,
+            "dueCards": 1
           }
         }
       ],
@@ -860,11 +949,11 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
-        "cardsRated": 2,
-        "storedRatings": 2,
+        "cardsRated": 1,
+        "storedRatings": 1,
         "rating": "known",
         "ratedBy": "test-program",
         "dueAfter": 0,
@@ -878,8 +967,8 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 4.8,
-        "learner": 4.5
+        "coach": 7.8,
+        "learner": 3.8
       }
     },
     {
@@ -887,9 +976,9 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich bin mit den Karten fertig, beide habe ich geübt und bewertet. Ich möchte gern weitermachen, als Nächstes mit der **Abschlussaufgabe „Was Wärme bewegt“**.",
+      "learner": "Ich bin mit der Lernkarte fertig. Jetzt würde ich gern mit der Abschlussaufgabe „Was Wärme bewegt“ weitermachen.",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Was Wärme bewegt\n\nSie läuft wie eine Klausur: Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher prüfe oder bespreche ich keine Teile. Maximal gibt es **10 Punkte**.\n\n---\n\n**1.** In einem Behälter mit Argon wird die Geschwindigkeit $v_x$ vieler Atome gemessen. Rund $68\\,\\%$ der Werte liegen zwischen $-250\\,\\mathrm{m/s}$ und $+250\\,\\mathrm{m/s}$. Ein Argonatom hat die Masse $6{,}63\\cdot10^{-26}\\,\\mathrm{kg}$.\n\na) Leite mit dem Boltzmann-Faktor her, dass die Werte einer Glockenkurve um null folgen und wie deren Breite von der Temperatur abhängt. Gib die vollständige Wahrscheinlichkeitsdichte von $v_x$ an, also mit dem richtigen Vorfaktor. Bestimme dann die Temperatur des Gases.\n\nb) Das Gas wird geheizt, bis rund $68\\,\\%$ der Werte zwischen $-500\\,\\mathrm{m/s}$ und $+500\\,\\mathrm{m/s}$ liegen. Wie heiß ist es jetzt? Jemand sagt: „Die Atome sind schneller, also ist auch der Mittelwert von $v_x$ größer.“ Nimm Stellung.\n\nc) Alle drei Richtungen sind unabhängig und gleichberechtigt. Wie groß ist bei der Temperatur aus a) der Mittelwert von $v_x^2+v_y^2+v_z^2$, und welche Geschwindigkeit ergibt seine Wurzel? Wie viel seltener als $(0,0,0)$ ist in einem gleich kleinen Bereich die Geschwindigkeit $(v_x,v_y,v_z)=(250,250,250)\\,\\mathrm{m/s}$?\n\n**2.** Ein winziger Spiegel hängt an einem dünnen Faden in Luft. Verdreht er sich um den Winkel $\\varphi$, speichert der Faden die Energie $\\tfrac12D\\varphi^2$ mit $D=9{,}4\\cdot10^{-16}\\,\\mathrm J$. Der Winkel $\\varphi$ wird als reine Zahl angegeben. Über lange Zeit misst man im Mittel $\\overline\\varphi=0$ und $\\overline{\\varphi^2}=4{,}2\\cdot10^{-6}$.\n\na) Leite mit dem Boltzmann-Faktor her, wie viel Energie die Verdrehung bei der Temperatur $T$ im Mittel trägt. Den Gleichverteilungssatz nur zu nennen genügt nicht.\n\nb) Welche Temperatur hat die Luft?\n\n**3.** Teilchen bewegen sich in einer Ebene und werden dort von einer Kraft zur Mitte gezogen. Die Energie eines Teilchens ist $\\tfrac12m(v_x^2+v_y^2)+\\tfrac12D(x^2+y^2)$.\n\na) Wie viel Energie muss man $10^{20}$ solchen Teilchen zuführen, um sie von $300\\,\\mathrm K$ auf $400\\,\\mathrm K$ zu erwärmen?\n\nb) Die Teilchen werden durch solche mit doppelter Masse ersetzt. Um welchen Faktor ändert sich bei gleicher Temperatur die Breite der Verteilung von $v_x$, und was geschieht mit der mittleren Energie?\n\nc) In einer anderen Falle ist die Lageenergie $c\\,(|x|+|y|)$ statt $\\tfrac12D(x^2+y^2)$. Darfst du die mittlere Energie auch dann durch Zählen der Beiträge bestimmen? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$."
+        "Dein aktives Lernziel: Abschlussaufgabe · Was Wärme bewegt\n\nDie Abschlussaufgabe funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie dann **einmal gesammelt** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Aufgabe ohne Bewertung verlassen. Es gibt **maximal 10 Punkte**.\n\n---\n\n**1.** Aus einer Düse strömt ein Strahl aus Argon in einen leeren Raum. Die Atome fliegen darin gemeinsam nach rechts, und dazu bewegt sich jedes noch regellos. Angenommen, man misst die Geschwindigkeit \\(v_x\\) vieler Atome längs des Strahls. Rund \\(68\\,\\%\\) der Werte liegen zwischen \\(400\\,\\mathrm{m/s}\\) und \\(600\\,\\mathrm{m/s}\\), und der Mittelwert ist \\(500\\,\\mathrm{m/s}\\). Wer mit \\(500\\,\\mathrm{m/s}\\) neben dem Strahl herfliegt, sieht also ein Gas, das als Ganzes ruht. Es ist im thermischen Gleichgewicht. Ein Argonatom hat die Masse \\(6{,}63\\cdot10^{-26}\\,\\mathrm{kg}\\).\n\n**a)** Leite mit dem Boltzmann-Faktor her, welcher Kurve die Werte von \\(v_x\\) folgen und wie ihre Breite von der Temperatur abhängt. Gib die vollständige Wahrscheinlichkeitsdichte von \\(v_x\\) an, also mit dem richtigen Vorfaktor. Bestimme dann die Temperatur des Gases im Strahl.\n\n**b)** In einem zweiten Strahl fliegen die Argonatome im Mittel genauso schnell nach rechts, aber seine Temperatur ist viermal so hoch. Zwischen welchen beiden Werten von \\(v_x\\) liegen dort rund \\(68\\,\\%\\) der Atome? Jemand sagt über den ersten Strahl: „Die Atome sind im Mittel schneller als in ruhendem Argon bei Zimmertemperatur. Also ist der Strahl heißer.“ Nimm Stellung.\n\n**c)** Quer zum Strahl sind die Mittelwerte von \\(v_y\\) und \\(v_z\\) null, und in allen drei Richtungen herrscht dieselbe Temperatur. Welche mittlere Bewegungsenergie hat ein Atom des ersten Strahls für jemanden, der mitfliegt? Vergleiche zwei gleich kleine Bereiche der Geschwindigkeit \\((v_x,v_y,v_z)\\), einen um \\((500,0,0)\\,\\mathrm{m/s}\\) und einen um \\((600,100,100)\\,\\mathrm{m/s}\\). Wie viele Atome liegen im zweiten, wenn auf den ersten \\(100\\) kommen?\n\n**2.** Ein winziges Glaskügelchen liegt in Wasser am Boden einer flachen, gewölbten Schale. Eine dünne Wasserschicht, die immer gleich dick bleibt, trennt es vom Glas der Schale, so dass es nicht haften bleibt. Es zittert ständig um den tiefsten Punkt. Sein Gewicht abzüglich des Auftriebs ist \\(G=4{,}0\\cdot10^{-14}\\,\\mathrm N\\). Hat es sich waagerecht um \\(x\\) nach rechts und um \\(y\\) nach hinten bewegt, liegt es um \\(\\dfrac{x^2+y^2}{2R}\\) höher als am tiefsten Punkt. Dabei ist \\(R=5{,}0\\,\\mathrm{mm}\\). Dort, wo sich das Kügelchen bewegt, ist die Schale so flach, dass du seine Lagen wie auf einer Ebene zählen darfst. Der waagerechte Abstand vom tiefsten Punkt ist \\(s=\\sqrt{x^2+y^2}\\). Angenommen, man misst über lange Zeit im Mittel \\(\\overline{s^2}=1{,}0\\cdot10^{-9}\\,\\mathrm{m^2}\\).\n\n**a)** Leite mit dem Boltzmann-Faktor her, wie groß die Lageenergie des Kügelchens bei der Temperatur \\(T\\) im Mittel ist. Den Gleichverteilungssatz nur zu nennen genügt nicht.\n\n**b)** Welche Temperatur hat das Wasser?\n\n**c)** Jemand rechnet: „Die Lageenergie ist \\(\\tfrac G{2R}\\,s^2\\). Sie hängt also nur von einer Größe ab, und zwar quadratisch. Deshalb beträgt sie im Mittel \\(\\tfrac12k_BT\\).“ Wo steckt der Fehler?\n\n**3.** Drei gleiche Kügelchen der Masse \\(m\\) gleiten ohne Reibung auf einem geraden Draht. Zwischen dem ersten und dem zweiten und zwischen dem zweiten und dem dritten sitzt je eine leichte Feder mit der Federkonstante \\(D\\). Sonst hält sie nichts fest. Das System ist im klassischen thermischen Gleichgewicht.\n\n**a)** Stelle die Energie des Systems auf. Hängt sie davon ab, wo sich das ganze System auf dem Draht befindet? Wie viel Energie trägt es im Mittel? Wie viel Energie muss man \\(10^{20}\\) solchen Systemen zuführen, um sie von \\(300\\,\\mathrm K\\) auf \\(400\\,\\mathrm K\\) zu erwärmen?\n\n**b)** Alle Kügelchen werden durch solche mit doppelter Masse ersetzt. Um welchen Faktor ändert sich bei gleicher Temperatur die Breite der Verteilung ihrer Geschwindigkeiten, und was geschieht mit der mittleren Energie?\n\n**c)** Jetzt verbinden zwei weitere solche Federn das erste und das dritte Kügelchen mit je einer festen Wand. Jemand sagt: „Das sind vier Federn und drei Geschwindigkeiten, also sieben Beiträge und im Mittel \\(\\tfrac72k_BT\\).“ Warum darf man hier nicht so zählen?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\).\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
       ],
       "tools": [
         {
@@ -961,8 +1050,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
         "masteredBlockGoals": 2,
@@ -970,8 +1059,8 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 15.9,
-        "learner": 4.2
+        "coach": 30.3,
+        "learner": 2.4
       }
     },
     {
@@ -979,9 +1068,9 @@
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Abschlussaufgabe „Was Wärme bewegt“**\n\n**1a) Verteilung und Temperatur**\n\nDie Energie ist E = ½·m·(v_x² + v_y² + v_z²). Gleich breite v_x-Abschnitte enthalten gleich viele Zustände, also bestimmt der Boltzmann-Faktor die Form. Er zerfällt in ein Produkt aus drei Faktoren. Die Integration über v_y und v_z ändert nur die Normierung:\n\np(v_x) = C·e^(−m·v_x²/(2·k_B·T))\n\nDas ist eine Gauß-Kurve um null, e^(−v_x²/(2σ²)) mit σ² = k_B·T/m. Die Breite σ wächst also mit √T.\n\nNormierung: Das Integral von −∞ bis ∞ muss 1 sein. Mit ∫e^(−v²/(2σ²)) dv = √(2π)·σ folgt\n\n**p(v_x) = √(m/(2π·k_B·T)) · e^(−m·v_x²/(2·k_B·T))**\n\n68 % liegen zwischen −σ und +σ, also σ = 250 m/s.\n\nT = m·σ²/k_B = 6,63·10⁻²⁶ · 62500 / 1,38·10⁻²³ K ≈ **300 K**\n\n**1b) Heizen**\n\nJetzt ist σ = 500 m/s, also doppelt so groß. Wegen T ∝ σ² ist T viermal so groß: **T ≈ 1200 K**.\n\nDie Aussage ist falsch. Die Kurve bleibt symmetrisch um null, weil e^(−m·v_x²/(2·k_B·T)) für +v_x und −v_x gleich ist. Gleich viele Atome fliegen nach rechts wie nach links, der Mittelwert von v_x bleibt null. Größer werden die Beträge, also die Breite der Kurve und der Mittelwert von v_x².\n\n**1c) Drei Richtungen (T = 300 K)**\n\nMittelwert von v_x² + v_y² + v_z² = 3·σ² = 3 · 62500 m²/s² = **187500 m²/s²**\n\nWurzel: **≈ 433 m/s**\n\nDie Dichte im Geschwindigkeitsraum ist das Produkt der drei Gauß-Kurven. Das Verhältnis für gleich kleine Bereiche ist\n\ne^(−(250² + 250² + 250²)/(2·250²)) = e^(−3/2) ≈ 0,223\n\nDie Geschwindigkeit (250, 250, 250) m/s ist also **etwa 4,5-mal seltener** als (0, 0, 0).\n\n**2a) Mittlere Energie der Verdrehung**\n\nφ ist stufenlos, und gleich breite φ-Abschnitte enthalten gleich viele Zustände (klassisch). Also gilt\n\np(φ) ∝ e^(−D·φ²/(2·k_B·T))\n\nDas ist eine Gauß-Kurve um null mit σ² = k_B·T/D. Bei einer Gauß-Kurve um null ist der Mittelwert von φ² gleich σ². Also:\n\nMittlere Energie = ½·D·σ² = **½·k_B·T**\n\n**2b) Temperatur der Luft**\n\n½·D·(Mittelwert von φ²) = ½·k_B·T, also\n\nT = D·(Mittelwert von φ²)/k_B = 9,4·10⁻¹⁶ J · 4,2·10⁻⁶ / 1,38·10⁻²³ J/K\n= 3,95·10⁻²¹ J / 1,38·10⁻²³ J/K ≈ **268 K**\n\n**3a) Erwärmen**\n\nDie Energie hat vier quadratische Beiträge (v_x, v_y, x, y). Alle vier Variablen laufen stufenlos von −∞ bis ∞, mit gleich vielen Zuständen in gleich breiten Abschnitten. Jeder Beitrag trägt ½·k_B·T, pro Teilchen also 2·k_B·T.\n\nΔE = N·2·k_B·ΔT = 10²⁰ · 2 · 1,38·10⁻²³ J/K · 100 K = **0,276 J**\n\n**3b) Doppelte Masse**\n\nσ = √(k_B·T/m), die Breite von v_x ändert sich also um den **Faktor 1/√2 ≈ 0,71**. Die mittlere Energie **bleibt 2·k_B·T** je Teilchen, weil sich m herauskürzt.\n\n**3c) Lageenergie c·(|x| + |y|)**\n\n**Nein, nicht einfach durch Zählen mit je ½·k_B·T.** x und y stehen hier nicht quadratisch in der Energie. Die Verteilung ist p(x) ∝ e^(−c·|x|/(k_B·T)), also keine Gauß-Kurve.\n\nNachgerechnet, mit b = c/(k_B·T) und wegen der Symmetrie nur für x ≥ 0:\n\nMittelwert von |x| = ∫x·e^(−bx) dx / ∫e^(−bx) dx = (1/b²)/(1/b) = 1/b\n\nDer Mittelwert von c·|x| ist also k_B·T und nicht ½·k_B·T. Für v_x und v_y darf man weiter je ½·k_B·T zählen. Insgesamt wären es k_B·T (Bewegung) + 2·k_B·T (Lage) = 3·k_B·T.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Abgabe Abschlussaufgabe „Was Wärme bewegt“**\n\n**1a)** Die Energie der Relativbewegung ist ½m(v_x − u)² mit u = 500 m/s. Nichts bevorzugt einen Geschwindigkeitsbereich, also bestimmt der Boltzmann-Faktor exp(−m(v_x−u)²/(2k_BT)) die Form. Das ist eine Gaußkurve um u. Der Vergleich mit exp(−(v_x−u)²/(2σ²)) liefert σ² = k_BT/m. Normiert ergibt sich\n\nf(v_x) = √(m/(2πk_BT)) · exp(−m(v_x−500 m/s)²/(2k_BT)) = 1/(σ√(2π)) · exp(−(v_x−500 m/s)²/(2σ²))\n\nAus den 68 % zwischen 400 und 600 m/s folgt σ = 100 m/s.\n\nT = mσ²/k_B = 6,63·10⁻²⁶ · 10⁴ / 1,38·10⁻²³ K = 6,63·10⁻²² / 1,38·10⁻²³ K ≈ **48 K**\n\n**1b)** Bei vierfacher Temperatur ist σ² viermal so groß, also σ = 200 m/s. Der Mittelwert bleibt 500 m/s, also liegen rund 68 % der Atome zwischen **300 m/s und 700 m/s**.\n\nZur Aussage: Sie ist falsch. Der Mittelwert von v_x ist die Strömungsgeschwindigkeit des Strahls als Ganzes. Die Temperatur steckt in der Breite der Verteilung. Der Strahl hat σ = 100 m/s und T ≈ 48 K. Ruhendes Argon bei 300 K hat σ = √(k_BT/m) = √(1,38·10⁻²³·300/6,63·10⁻²⁶) ≈ 250 m/s. Der Strahl ist also viel kälter, obwohl er im Mittel schneller ist.\n\n**1c)** Für den Mitfliegenden ruht das Gas. Er hat drei quadratische Beiträge zur Energie, also\n\nĒ = 3 · ½k_BT = 3/2 · 1,38·10⁻²³ · 48 J ≈ **9,9·10⁻²² J**\n\nDie Dichte im Geschwindigkeitsraum ist proportional zu exp(−m|v−u|²/(2k_BT)). Dabei ist u = (500,0,0) m/s. Der erste Bereich liegt bei v − u = 0. Der zweite liegt bei v − u = (100,100,100) m/s, mit |Δv|² = 3·10⁴ m²/s². Mit σ² = 10⁴ m²/s² gilt:\n\nVerhältnis = exp(−3·10⁴/(2·10⁴)) = exp(−1,5) ≈ 0,22\n\nIm zweiten Bereich liegen also etwa **22 Atome** pro 100 im ersten.\n\n**2a)** Die Lageenergie ist E = G(x²+y²)/(2R). Der Boltzmann-Faktor ist\n\nexp(−G(x²+y²)/(2Rk_BT)) = exp(−Gx²/(2Rk_BT)) · exp(−Gy²/(2Rk_BT))\n\nDas sind zwei unabhängige Gaußkurven um null mit σ² = Rk_BT/G für x und für y. Somit gilt:\n\nĒ = G/(2R) · (x̄² + ȳ²) = G/(2R) · 2 · Rk_BT/G = **k_BT**\n\n**2b)** Es gilt s̄² = x̄² + ȳ² = 2σ² = 2Rk_BT/G. Daraus folgt T = G·s̄²/(2Rk_B).\n\nT = 4,0·10⁻¹⁴ · 1,0·10⁻⁹ / (2 · 5,0·10⁻³ · 1,38·10⁻²³) K = 4,0·10⁻²³ / 1,38·10⁻²⁵ K ≈ **2,9·10² K**, also etwa 290 K\n\n**2c)** Die Lageenergie hängt zwar nur von s ab, aber s ist keine einzelne Größe, die man wie eine Gaußverteilte Koordinate zählen darf. s ist nie negativ, und gleich breite Abschnitte von s enthalten nicht gleich viele Zustände. Ein Ring bei größerem s hat mehr Fläche (2πs·ds). Voraussetzung 3 des Gleichverteilungssatzes ist also verletzt. Unabhängig sind die zwei Koordinaten x und y, die jeweils quadratisch eingehen. Das gibt 2 · ½k_BT = k_BT und nicht ½k_BT.\n\n**3a)** Die Energie ist\n\nE = ½m(v₁²+v₂²+v₃²) + ½D(x₂−x₁)² + ½D(x₃−x₂)²\n\nSie hängt nur von den Abständen ab, nicht vom Ort des Gesamtsystems auf dem Draht. Die Schwerpunktlage trägt deshalb nichts bei. Es gibt 3 Geschwindigkeitsbeiträge und 2 Federbeiträge (die zwei Abstände sind unabhängig). Das sind 5 quadratische Beiträge, also\n\nĒ = 5/2 · k_BT\n\nDie Energiezufuhr für 10²⁰ Systeme bei ΔT = 100 K ist:\n\nΔE = 10²⁰ · 5/2 · k_B · 100 K = 10²⁰ · 3,45·10⁻²¹ J ≈ **0,0345 J**\n\n**3b)** Es gilt σ_v² = k_BT/m. Bei doppelter Masse wird σ_v² halb so groß, die Breite ändert sich also um den Faktor 1/√2 ≈ 0,71. Die mittlere Energie bleibt bei **5/2 k_BT**, weil sich die Masse herauskürzt. Die Federbeiträge hängen ohnehin nicht von m ab.\n\n**3c)** Die vier Federdehnungen sind nicht unabhängig. Die beiden Wände stehen fest, also ist die Summe der Dehnungen festgelegt. Wenn sich drei Dehnungen ändern, ist die vierte schon bestimmt. Es gibt nur 3 unabhängige Ortskoordinaten x₁, x₂, x₃. Zusammen mit den 3 Geschwindigkeiten sind das 6 unabhängige quadratische Beiträge, also im Mittel **3k_BT** und nicht 7/2·k_BT.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "## Bestanden: 9,5 von 10 Punkten\n\nDie Bestehensgrenze lag bei 8 Punkten. Nach meiner Bewertung hast du die Abschlussaufgabe „Was Wärme bewegt“ gemeistert, und das ist gespeichert.\n\n| Teil | Kriterium | Punkte |\n|:---|:---|:---:|\n| 1a | Glockenkurve und Breite aus dem Boltzmann-Faktor hergeleitet | 2,25 / 2,25 |\n| 1a | Vollständige Dichte mit Vorfaktor | 0,25 / 0,25 |\n| 1a | Temperatur 300 K | 0,25 / 0,25 |\n| 1b | Temperatur 1200 K | 0,25 / 0,25 |\n| 1b | Aussage zum Mittelwert zurückgewiesen | 0,25 / 0,25 |\n| 1c | 433 m/s und Faktor $e^{-3/2}\\approx0{,}22$ | 0,5 / 0,5 |\n| 2a | Mittlere Energie $\\tfrac12k_BT$ hergeleitet | 2,25 / 2,25 |\n| 2b | Temperatur der Luft | **0 / 0,5** |\n| 3a | Vier quadratische Beiträge, $2k_BT$ je Teilchen | 2,25 / 2,25 |\n| 3a | Zugeführte Energie 0,276 J | 0,25 / 0,25 |\n| 3b | Breite ändert sich um $1/\\sqrt2$ | 0,25 / 0,25 |\n| 3b | Mittlere Energie bleibt gleich | 0,25 / 0,25 |\n| 3c | Zählen für $\\lvert x\\rvert$ und $\\lvert y\\rvert$ abgelehnt | 0,5 / 0,5 |\n\n**Der eine Fehler (2b):** Dein Ansatz und dein Zwischenwert stimmen, nur die letzte Division nicht:\n\n$$T=\\frac{3{,}95\\cdot10^{-21}\\,\\mathrm J}{1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}}\\approx286\\,\\mathrm K$$\n\nDu hast 268 K geschrieben, vermutlich ein Zahlendreher. Eine grobe Kontrolle hilft hier wenig, weil beide Werte nach Zimmertemperatur aussehen. Es lohnt sich also, die Division noch einmal zu tippen.\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr im Wesentlichen. In 3c bist du darüber hinausgegangen: Du hast nachgerechnet, dass $c\\,\\lvert x\\rvert$ im Mittel $k_BT$ trägt, insgesamt also $3k_BT$ je Teilchen.\n\n**Wie es weitergeht:** Im aktuellen Lernbereich ist kein Lernziel mehr offen. Der Kartencheck zu dieser Einheit öffnet morgen, weil du die Karten heute erst geübt hast.\n\nMöchtest du den nächsten Lernbereich auswählen, oder hast du vorher noch Fragen zur Abschlussaufgabe?"
+        "Du hast die Abschlussaufgabe **„Was Wärme bewegt“** mit **9,75 von 10 Punkten bestanden** 🎉. Damit ist sie als gemeistert gespeichert.\n\n**Die Bewertung im Einzelnen**\n\n| Teil | Kriterium | Punkte |\n|:--|:--|:--:|\n| 1a | Herleitung der Gaußkurve aus dem Boltzmann-Faktor mit \\(\\tfrac12m(v_x-v_0)^2\\), Breite \\(\\sigma_x^2=k_BT/m\\) | 2,25 / 2,25 |\n| 1a | Vollständige Dichte mit Vorfaktor und Gipfel bei 500 m/s | 0,25 / 0,25 |\n| 1a | \\(\\sigma_x = 100\\) m/s, \\(T \\approx 48\\) K | 0,25 / 0,25 |\n| 1b | 300 bis 700 m/s | 0,25 / 0,25 |\n| 1b | Aussage zurückgewiesen, weil die Temperatur in der Breite steckt | 0,25 / 0,25 |\n| 1c | \\(\\tfrac32 k_BT \\approx 9{,}9\\cdot10^{-22}\\) J und \\(e^{-3/2}\\approx 0{,}22\\), also 22 Atome | 0,5 / 0,5 |\n| 2a | Zwei Beiträge, Varianz \\(Rk_BT/G\\) je Richtung, \\(\\bar E = k_BT\\) | 2,25 / 2,25 |\n| 2b | \\(T \\approx 290\\) K | 0,25 / 0,25 |\n| 2c | Fehler erkannt (Ringfläche \\(2\\pi s\\,ds\\), zwei unabhängige Größen) | 0,25 / 0,25 |\n| 3a | Fünf Beiträge, Unabhängigkeit vom Ort auf dem Draht, \\(\\tfrac52 k_BT\\) | 2,25 / 2,25 |\n| 3a | Energie für \\(10^{20}\\) Systeme | **0 / 0,25** |\n| 3b | Faktor \\(1/\\sqrt2\\) | 0,25 / 0,25 |\n| 3b | Energie hängt nicht von der Masse ab, weil sich die Masse kürzt | 0,25 / 0,25 |\n| 3c | Verlängerungen nicht unabhängig, drei legen die vierte fest | 0,5 / 0,5 |\n\n**Der einzige Abzug, in 3a:** Du hast richtig angesetzt, aber dich um eine Zehnerpotenz verrechnet:\n\\[\n10^{20}\\cdot 3{,}45\\cdot10^{-21}\\,\\mathrm J = 0{,}345\\,\\mathrm J \\approx 0{,}35\\,\\mathrm J,\n\\]\nalso nicht 0,0345 J. Der Schritt ist nur 0,25 Punkte wert, deshalb fällt er durch den Rechenfehler ganz weg.\n\n**Was besonders stark war:**\n- In 1b hast du zusätzlich ausgerechnet, dass ruhendes Argon bei 300 K etwa \\(\\sigma \\approx 250\\) m/s hat. So wird der Vergleich konkret.\n- In 2c hast du die Ringfläche \\(2\\pi s\\,ds\\) genannt. Das trifft genau die Voraussetzung, die bei \\(s\\) verletzt ist.\n- In 3c bist du über die Aufgabe hinausgegangen und hast die richtige Zahl genannt: 6 Beiträge, also \\(3k_BT\\). Das stimmt, denn mit den Wänden hängt die Energie jetzt von allen drei Orten ab.\n\nInhaltlich deckt sich deine Lösung durchgehend mit der Musterlösung. Wo dein Weg anders aussieht, etwa die normierte Dichte in zwei gleichwertigen Schreibweisen, zählt er gleich.\n\n---\n\nDamit hast du die Einheit **„Was Wärme bewegt“** abgeschlossen. In diesem Bereich gibt es kein weiteres Lernziel zum Starten. Als Nächstes würdest du hier im Chat einen neuen Lernbereich auswählen.\n\nMöchtest du gleich weitermachen und einen Lernbereich wählen, oder hast du vorher noch Fragen zur Bewertung oder zur Lösung?"
       ],
       "tools": [
         {
@@ -1001,7 +1090,7 @@
           "input": {
             "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
             "expectedStateVersion": 11,
-            "earnedPoints": 9.5,
+            "earnedPoints": 9.75,
             "language": "de"
           },
           "outcome": {
@@ -1031,9 +1120,9 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "learnerNote": "In 2b ist die Temperatur falsch (268 K statt richtig etwa 286 K).",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist das Ergebnis in 3a (Energiezufuhr): richtig wären 0,345 J, angegeben ist 0,0345 J.",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -1041,8 +1130,8 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 17.8,
-        "learner": 19.7
+        "coach": 29,
+        "learner": 27.2
       }
     },
     {
@@ -1050,9 +1139,9 @@
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung! Bei 2b hast du recht: 3,95·10⁻²¹ / 1,38·10⁻²³ ≈ 286 K, da hatte ich mich beim Teilen vertan.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Welche gibt es, und welchen empfiehlst du?",
+      "learner": "Danke für die ausführliche Bewertung. Den Rechenfehler in 3a sehe ich ein: 10²⁰ · 3,45·10⁻²¹ J ist 0,345 J, nicht 0,0345 J. Ich habe die Zehnerpotenz falsch gesetzt.\n\nIch habe keine offene Frage mehr zur Bewertung. Ich habe heute noch Zeit und möchte gern weiterlernen und einen neuen Lernbereich wählen.",
       "coach": [
-        "Diese Bereiche kannst du wählen.\n\n**Teil I · Der Boltzmann-Faktor**\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Teil I verbinden\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n- Was ein Spektrum zeigt\n- Moden zählen\n- Woran die klassische Physik scheitert\n- Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Das ganze Gesetz\n\nDu kannst auch breiter wählen: ganz Teil I, ganz Teil II oder das gesamte Thema „Das Plancksche Strahlungsgesetz“.\n\n**Ich empfehle „Zwei Zustände im Vergleich“.** Es steht in Teil I als nächster Bereich nach dem, was du gerade abgeschlossen hast. Den Boltzmann-Faktor hast du heute schon mehrfach benutzt, und nach den Titeln zu urteilen geht es in diesem und den folgenden Bereichen darum, ihn genauer zu verstehen. Teil II würde ich danach angehen.\n\nSollen wir mit „Zwei Zustände im Vergleich“ weitermachen, oder möchtest du einen anderen Bereich?"
+        "Genau, so ist es richtig: 0,345 J. Schön, dass du heute noch weiterlernen willst!\n\nDiese Lernbereiche stehen zur Auswahl:\n\n**Übergreifend**\n- Das Plancksche Strahlungsgesetz (der ganze Kurs)\n\n**Teil I · Der Boltzmann-Faktor**\n- Teil I · Der Boltzmann-Faktor (der ganze Teil)\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Teil I verbinden\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n- Teil II · Das Plancksche Strahlungsgesetz (der ganze Teil)\n- Was ein Spektrum zeigt\n- Faktor 1 · Moden zählen\n- Faktor 2 · Energie in Portionen\n- Faktor 3 · Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Vom Sonnenlicht zum Sehen\n- Das ganze Gesetz\n\nWelchen Bereich möchtest du wählen?"
       ],
       "tools": [
         {
@@ -1071,8 +1160,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -1080,8 +1169,8 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 5.8,
-        "learner": 4.3
+        "coach": 9.6,
+        "learner": 2.8
       }
     },
     {
@@ -1089,9 +1178,9 @@
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ich nehme deine Empfehlung und mache mit **„Zwei Zustände im Vergleich“** weiter.",
+      "learner": "Ich wähle den Bereich „Teil I · Der Boltzmann-Faktor (der ganze Teil)“, weil er in der Liste als Erstes nach dem übergreifenden Kurs kommt und ich dort mit den Grundlagen beginnen möchte.",
       "coach": [
-        "Der Lernbereich **„Zwei Zustände im Vergleich“** ist ausgewählt. So kannst du starten:\n\n1. **Karteikarten:** In dieser Einheit sind 2 Karten fällig.\n2. **Lernziel:** „Zustände gleicher Energie richtig zusammenzählen“. Dabei unterscheidest du einen einzelnen Zustand von einem Energieniveau aus mehreren Zuständen und bestimmst, wie häufig ganze Niveaus vorkommen.\n\nMöchtest du zuerst die Karten üben oder direkt mit dem Lernziel anfangen?"
+        "Erledigt: Dein Lernbereich ist jetzt **Teil I · Der Boltzmann-Faktor**.\n\nIn dieser Einheit sind **5 Lernkarten** fällig. Danach kannst du mit einem dieser Lernziele weitermachen:\n\n1. **Zustände gleicher Energie richtig zusammenzählen** *(vorgeschlagen)*: Du bestimmst, wie häufig ein Energieniveau ist, indem du die Wahrscheinlichkeiten seiner einzelnen Zustände zusammenzählst.\n2. **Den Boltzmann-Faktor aus der Entropie des Speichers herleiten**: Du leitest den Boltzmann-Faktor aus der Entropieänderung eines Speichers her. Damit erklärst du, warum ein kalter Speicher bei derselben Energieabgabe einen größeren Anteil seiner Möglichkeiten verliert als ein heißer.\n3. **Abschlussaufgabe · Warum exponentiell?**: Du zählst die Möglichkeiten eines kleinen Speichers, leitest allgemein her, welcher Anteil einem Speicher bleibt, und schließt aus Messwerten auf die Exponentialfunktion.\n\nMöchtest du zuerst die Lernkarten üben, oder direkt mit einem der Lernziele starten?"
       ],
       "tools": [
         {
@@ -1099,7 +1188,7 @@
           "name": "set_skillpilot_focus",
           "input": {
             "goalIds": [
-              "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+              "e7222915-5ff2-56e9-acb7-09a3f752ce17"
             ],
             "expectedStateVersion": 12,
             "language": "de"
@@ -1124,11 +1213,13 @@
               "guidance": "paused",
               "activeGoalId": null,
               "frontierGoalIds": [
-                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c"
+                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+                "79310519-a64d-53b5-83e4-90205258d125",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 2,
+                "dueCards": 5,
                 "practice": true,
                 "check": false
               }
@@ -1141,8 +1232,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -1150,8 +1241,8 @@
         "stateVersion": 13
       },
       "seconds": {
-        "coach": 6.5,
-        "learner": 3
+        "coach": 13.7,
+        "learner": 2.4
       }
     },
     {
@@ -1159,23 +1250,103 @@
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ich würde direkt mit dem Lernziel **„Zustände gleicher Energie richtig zusammenzählen“** anfangen.",
+      "learner": "Ich möchte zuerst die Lernkarten üben, denn das ist der Weg, den du vorgeschlagen hast. Danach mache ich mit dem Lernziel „Zustände gleicher Energie richtig zusammenzählen“ weiter.",
       "coach": [
-        "Dein aktives Lernziel: Zustände gleicher Energie richtig zusammenzählen\n\nDer Boltzmann-Faktor vergleicht **einzelne Zustände**. Oft haben aber mehrere verschiedene Zustände dieselbe Energie. Zusammen bilden sie ein **Energieniveau**.\n\nEin Beispiel ist Kohlenmonoxid in einer kalten Gaswolke. Ohne Drehung hat das Molekül **einen** Zustand. Zur schwächsten Drehung gehören **drei** Zustände gleicher, etwas höherer Energie. Bei etwa $4\\,\\mathrm K$ ist der Boltzmann-Faktor für diesen Energieunterschied rund $0{,}25$.\n\n**Deine erste Überlegung:**\n\n1. Wie häufig ist **ein bestimmter** der drei oberen Zustände im Vergleich zum unteren?\n2. Wie häufig hat das Molekül **überhaupt die obere Energie**, verglichen mit der unteren? Begründe kurz.\n3. Welcher Anteil der Moleküle ist dann oben, wenn nur diese beiden Niveaus vorkommen?\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+        "Die Kartenübung **„Lernkarten · Teil I · Der Boltzmann-Faktor“** mit den 5 fälligen Karten ist bereit und sollte sich gleich bei dir öffnen. Dort bearbeitest und bewertest du die Karten selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit **Zustände gleicher Energie richtig zusammenzählen**."
       ],
       "tools": [
         {
           "source": "skillpilot",
-          "name": "set_skillpilot_active_goal",
+          "name": "start_skillpilot_memory_practice",
           "input": {
-            "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
             "expectedStateVersion": 13,
             "language": "de"
           },
           "outcome": {
             "ok": true,
+            "status": "ready",
+            "stateVersion": 13,
+            "dueCards": 5
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 5,
+        "storedRatings": 5,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 7.7,
+        "learner": 2.3
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit den Lernkarten fertig. Jetzt würde ich gern mit dem Lernziel „Zustände gleicher Energie richtig zusammenzählen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Zustände gleicher Energie richtig zusammenzählen\n\nDu kannst schon aus Verhältnissen die Wahrscheinlichkeiten einzelner Zustände berechnen. Der Boltzmann-Faktor \\(e^{-\\Delta E/(k_BT)}\\) vergleicht dabei immer **einzelne Zustände**. Oft gehören aber mehrere verschiedene Zustände zur selben Energie. Zusammen bilden sie ein **Energieniveau**.\n\n**Zum Einstieg eine Frage an dich:**\nEin System hat unten einen einzigen Zustand. Um \\(\\Delta E\\) höher liegen **drei verschiedene** Zustände mit genau derselben Energie. Bei einer bestimmten Temperatur ist der Boltzmann-Faktor \\(e^{-\\Delta E/(k_BT)} = 0{,}5\\).\n\n- Wie oft kommt jeder einzelne obere Zustand im Vergleich zum unteren vor?\n- Wie oft trifft man das System insgesamt **auf der oberen Energie** an, verglichen mit der unteren? Ist das obere Niveau seltener oder häufiger als das untere, obwohl es höher liegt?\n\nProbier es einfach, auch eine grobe Idee ist willkommen. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+                "79310519-a64d-53b5-83e4-90205258d125",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
             "status": "SUCCESS",
-            "stateVersion": 14
+            "stateVersion": 19
           }
         },
         {
@@ -1186,16 +1357,19 @@
           },
           "outcome": {
             "ok": true,
-            "stateVersion": 14,
+            "stateVersion": 19,
             "offer": {
               "requiredAction": "teachActiveGoal",
               "guidance": "paused",
               "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
-              "frontierGoalIds": [],
+              "frontierGoalIds": [
+                "79310519-a64d-53b5-83e4-90205258d125",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 2,
-                "practice": true,
+                "dueCards": 0,
+                "practice": false,
                 "check": false
               }
             }
@@ -1206,7 +1380,7 @@
           "name": "render_skillpilot_goal_visualization",
           "input": {
             "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
-            "expectedStateVersion": 14,
+            "expectedStateVersion": 19,
             "language": "de"
           },
           "outcome": {
@@ -1218,18 +1392,19 @@
         "tool",
         "tool",
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
         "masteredBlockGoals": 2,
         "closingTaskPassed": true,
-        "stateVersion": 14
+        "stateVersion": 19
       },
       "seconds": {
-        "coach": 10.8,
+        "coach": 22.4,
         "learner": 2.7
       }
     }

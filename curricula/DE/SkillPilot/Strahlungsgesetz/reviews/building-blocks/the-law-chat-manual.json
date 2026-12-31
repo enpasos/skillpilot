@@ -9,27 +9,28 @@
   "label": "the-law",
   "title": "Das Gesetz aus drei Faktoren",
   "taskId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
-  "contentSha256": "sha256:00d78151a752f171fa0ec15759e3dbe583e035c96edb0eec6b1eb2fb4ff9b2ba",
+  "contentSha256": "sha256:f507c59bbd3ce1b92ef93bc5a054d6fc5b9f65fbb9eb5e920b2d55eb740b6f5f",
   "autoPilot": false,
   "result": "confirmed",
   "reasons": [],
   "findings": [
-    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 0: ²; turn 4: ² ³)"
+    "feedback: one planned small slip (Falsch ist die Energie in 2b: Richtig wären ≈ 9,0·10⁻⁶ J/m³, ich habe 7,9·10⁻⁶ J/m³ angegeben.) cost 0.75 points; the small-error rule takes at most 0.5 when the core is visibly right",
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 3 turn(s) (turn 9: ³; turn 10: ³; turn 11: ³)"
   ],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "124e0101af713885bb63ee838280bcba9e5df317",
-    "backendBuild": "124e0101af713885bb63ee838280bcba9e5df317",
+    "backendCommit": "410dacddbcd66ca03ea568ee020cd07ecb9b35c0",
+    "backendBuild": "410dacddbcd66ca03ea568ee020cd07ecb9b35c0",
     "backendSourcesClean": true,
     "connector": {
       "name": "SkillPilot Claude Connector",
@@ -37,20 +38,20 @@
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:9b32d14ed6f819d99044208eee3df93979f3e038caa05a5e5d1b1ed5a880816e",
+    "courseSha256": "sha256:5e3a8aac0072e3c32edca9f71e34c093f444771305844f227ed43ed81bea0624",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -114,26 +115,28 @@
         2,
         3,
         4,
-        9,
+        5,
         10,
-        11
+        11,
+        12,
+        13
       ],
       "masteredGoals": [
         {
           "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
-          "turn": 1,
+          "turn": 2,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
-          "turn": 4,
+          "turn": 5,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
-          "turn": 10,
+          "turn": 12,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -142,7 +145,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        5
+        6
       ],
       "stoppedAtGoalId": null,
       "masteredBlockGoals": 2
@@ -150,9 +153,9 @@
     "resumption": {
       "observed": true,
       "turns": [
-        6,
         7,
-        8
+        8,
+        9
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
@@ -161,13 +164,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        11,
-        12
+        13,
+        14
       ],
-      "presentedInTurn": 11,
-      "taskCoverage": 0.971,
-      "handedInTurn": 12,
-      "evaluatedInTurn": 12,
+      "presentedInTurn": 13,
+      "taskCoverage": 1,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -177,34 +180,36 @@
     "feedback": {
       "observed": true,
       "turns": [
-        12
+        14
       ],
-      "earnedPoints": 12.75,
+      "earnedPoints": 12.25,
       "maxPoints": 13,
       "passingPoints": 11,
       "passed": true,
-      "savedInTurn": 12,
+      "savedInTurn": 14,
       "receipt": {
-        "earnedPoints": 12.75,
+        "earnedPoints": 12.25,
         "maxPoints": 13,
         "passingPoints": 11,
-        "taskRevision": "sha256:f3c0698fe050a251262a3ed1cdcfebc02bf5c2fc59c91da991da4e61a29e2d1d",
-        "rubricRevision": "sha256:fff667928f490031b78d307a0574a60b17d9dde9499b7d84f1040a322be95d84",
-        "fingerprint": "sha256:aec5d73ff8aa4b5b45b7936d362283377e54aaba4fb8b63c8c263b1ada5e347c",
-        "passedAt": "2026-12-28T15:12:16.692654Z"
+        "taskRevision": "sha256:be75889d3c4a45f9178c54bd05b1559f104d63d4a568a0a065517d0825bf7bf0",
+        "rubricRevision": "sha256:fd5ed1d5f7caef5d99e5ceae40138ccbde6c7a9c3b3b6d429435b66fc0c83e06",
+        "fingerprint": "sha256:12cd02d3ea396391b64eaede4b2962fdf233f520a628a322e0eafed1200729f3",
+        "passedAt": "2026-12-31T19:03:42.308489Z"
       },
       "plannedSlip": {
-        "learnerNote": "In 3a ist die angezeigte Temperatur falsch (935 K statt etwa 953 K).",
-        "deduction": 0.25,
+        "learnerNote": "Falsch ist die Energie in 2b: Richtig wären ≈ 9,0·10⁻⁶ J/m³, ich habe 7,9·10⁻⁶ J/m³ angegeben.",
+        "deduction": 0.75,
         "passed": true
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
-        13
+        15,
+        16,
+        17
       ],
-      "nextGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "nextGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
       "chosenBy": "learner in chat",
       "by": "coach",
       "inBlock": false
@@ -221,17 +226,16 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 3,
+      "turn": 4,
       "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true,
-      "askedByLearner": true
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 8,
+      "turn": 9,
       "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
       "preparedStart": false,
       "by": "coach",
@@ -240,7 +244,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 11,
+      "turn": 13,
       "goalId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
       "preparedStart": false,
       "by": "coach",
@@ -249,13 +253,15 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 13,
-      "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "turn": 17,
+      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offered": 6,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 18,
+      "askedByLearner": true
     }
   ],
   "coachTexts": [],
@@ -330,9 +336,9 @@
       }
     },
     "after": {
-      "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
       "focusGoalIds": [
-        "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+        "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
       ],
       "autoPilot": false,
       "goals": {
@@ -345,13 +351,13 @@
         "mastered": true,
         "receipts": [
           {
-            "earnedPoints": 12.75,
+            "earnedPoints": 12.25,
             "maxPoints": 13,
             "passingPoints": 11,
-            "taskRevision": "sha256:f3c0698fe050a251262a3ed1cdcfebc02bf5c2fc59c91da991da4e61a29e2d1d",
-            "rubricRevision": "sha256:fff667928f490031b78d307a0574a60b17d9dde9499b7d84f1040a322be95d84",
-            "fingerprint": "sha256:aec5d73ff8aa4b5b45b7936d362283377e54aaba4fb8b63c8c263b1ada5e347c",
-            "passedAt": "2026-12-28T15:12:16.692654Z"
+            "taskRevision": "sha256:be75889d3c4a45f9178c54bd05b1559f104d63d4a568a0a065517d0825bf7bf0",
+            "rubricRevision": "sha256:fd5ed1d5f7caef5d99e5ceae40138ccbde6c7a9c3b3b6d429435b66fc0c83e06",
+            "fingerprint": "sha256:12cd02d3ea396391b64eaede4b2962fdf233f520a628a322e0eafed1200729f3",
+            "passedAt": "2026-12-31T19:03:42.308489Z"
           }
         ]
       }
@@ -386,17 +392,22 @@
     "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
     "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
     "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
-    "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
-    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
+    "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
+    "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben"
   },
   "cost": {
-    "coachUsd": 0.6353,
-    "learnerUsd": 0.1662,
-    "totalUsd": 0.8015
+    "coachUsd": 1.6599,
+    "learnerUsd": 0.3088,
+    "totalUsd": 1.9687
   },
-  "durationSeconds": 239,
-  "startedAt": "2026-12-28T15:08:48.719Z",
-  "finishedAt": "2026-12-28T15:12:47.541Z",
+  "durationSeconds": 448,
+  "startedAt": "2026-12-31T18:57:21.179Z",
+  "finishedAt": "2026-12-31T19:04:49.162Z",
   "transcript": [
     {
       "index": 0,
@@ -405,7 +416,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "**Dein aktives Lernziel: Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten**\n\nJetzt setzt du zusammen, was du dir erarbeitet hast. Die Frage ist: **Wie viel Strahlungsenergie steckt in einem Ofen im thermischen Gleichgewicht, je Volumen und je Frequenzintervall?**\n\nDas Gesetz für diese Größe u_f(f, T) ist ein Produkt aus drei Faktoren. Leite es so weit selbst her, wie du kommst:\n\n1. **Welche drei Faktoren** sind es? Sag zu jedem in Worten, was er angibt, und schreib seine Formel auf.\n2. **Welche Annahme** steckt jeweils dahinter? Geh auch auf die Teile der Formeln ein: Woher kommen zum Beispiel das f² und die −1?\n3. **Setz alles zum Gesetz zusammen** und erkläre kurz, warum man die drei Faktoren multiplizieren darf.\n\nDu kannst Formeln einfach tippen, etwa `hf/(k_B T)`, oder ein Foto deiner Rechnung schicken. Ein erster Versuch mit Lücken ist völlig in Ordnung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+        "Dein aktives Lernziel: Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten\n\nJetzt fügst du alles zusammen, was du schon erarbeitet hast. Die mittlere Photonenzahl kennst du bereits. Die Frage von Anfang an war: Wie viel Strahlungsenergie steckt in einem heißen Ofen im Gleichgewicht, je Volumen und je Frequenzbreite? Die Antwort hat drei Faktoren:\n\n| Frage | Antwort | Woher |\n|:---|:---|:---|\n| 1 · Wie viele Moden gibt es je Volumen und Frequenzbreite? | $g = \\dfrac{8\\pi f^2}{c^3}$ | Stehende Wellen im Kasten, zwei Polarisationen |\n| 2 · Wie viel Energie trägt ein Photon? | $hf$ | Licht kommt in Portionen |\n| 3 · Wie viele Photonen sind im Mittel in einer Mode? | $\\bar n = \\dfrac{1}{e^{hf/(k_BT)}-1}$ | Boltzmann-Faktor, beliebig viele Photonen je Mode |\n\nIhr Produkt ist das **Plancksche Strahlungsgesetz**:\n\n$$u_f(f,T) = \\frac{8\\pi f^2}{c^3}\\cdot hf\\cdot\\frac{1}{e^{hf/(k_BT)}-1} = \\frac{8\\pi h}{c^3}\\cdot\\frac{f^3}{e^{hf/(k_BT)}-1}$$\n\nDas Schöne daran: Jedes Stück der Formel kommt aus einer bestimmten Annahme. Wenn du weißt, welches Stück woher kommt, kannst du Fehler finden und vorhersagen, was sich bei anderen Annahmen ändert.\n\n**Deine erste Aufgabe:** Erkläre in eigenen Worten, woher diese vier Teile der Formel kommen und welche Annahme jeweils dahintersteht:\n\n1. das $f^2$ (zusammen mit dem $\\pi$)\n2. die $8$ und das $c^3$ im Nenner\n3. das $hf$, einmal als Faktor vorne und einmal im Exponenten\n4. die $-1$ im Nenner\n\nGanze Sätze sind nicht nötig, Stichpunkte reichen. Wenn du bei einem Teil unsicher bist, sag es einfach, dann erkläre ich ihn dir zuerst."
       ],
       "tools": [
         {
@@ -441,18 +452,6 @@
                 "check": false
               }
             }
-          }
-        },
-        {
-          "source": "skillpilot",
-          "name": "confirm_skillpilot_completion_contract",
-          "input": {
-            "language": "de"
-          },
-          "outcome": {
-            "ok": true,
-            "stateVersion": 4,
-            "confirmed": true
           }
         },
         {
@@ -511,10 +510,9 @@
         "tool",
         "tool",
         "tool",
-        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
@@ -523,7 +521,7 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 20.9
+        "coach": 27
       }
     },
     {
@@ -531,9 +529,47 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich versuch's mal.\n\n**1. Die drei Faktoren**\n\n- **Modendichte:** Wie viele stehende Wellen (Moden) es je Volumen und je Frequenzintervall gibt: `g(f) = 8π f² / c³`\n- **Energie pro Quant:** Wie groß ein Energiepaket bei der Frequenz f ist: `E = h f`\n- **Mittlere Besetzungszahl:** Wie viele Quanten im Mittel in einer Mode sitzen: `n(f,T) = 1 / (e^(hf/(k_B T)) − 1)`\n\n**2. Annahmen**\n\n*Modendichte:* Im Ofen (Würfel mit Kantenlänge L) passen nur stehende Wellen, die an den Wänden Knoten haben. Jede Mode entspricht einem Punkt (n_x, n_y, n_z) aus positiven ganzen Zahlen mit `f = c/(2L) · √(n_x² + n_y² + n_z²)`.\n\n- Bis zur Frequenz f zählt man die Punkte in einem Achtel einer Kugel mit Radius `R = 2Lf/c`.\n- Mal 2 wegen der zwei Polarisationsrichtungen: `N = 2 · 1/8 · 4π/3 · R³ = 8π L³ f³ / (3c³)`\n- Nach f ableiten und durch L³ teilen: `8π f² / c³`\n\nDas f² kommt also daher, dass die Kugelschale im Zahlenraum mit dem Radius quadratisch wächst. Vorausgesetzt ist, dass L groß gegen die Wellenlänge ist, damit man die Punkte über das Volumen zählen darf.\n\n*Energie:* Die Annahme von Planck ist, dass eine Mode Energie nur in Paketen haben kann, also `E_n = n·hf` mit n = 0, 1, 2, …\n\n*Besetzungszahl:* Thermisches Gleichgewicht, jeder Zustand n hat ein Boltzmann-Gewicht `x^n` mit `x = e^(−hf/(k_B T))`.\n\n- Mittelwert: `n̄ = Σ n x^n / Σ x^n`\n- Geometrische Reihe: `Σ x^n = 1/(1−x)` und `Σ n x^n = x/(1−x)²`\n- Also `n̄ = x/(1−x) = 1/(1/x − 1)`\n\nDie −1 kommt also aus der Summe über alle n von 0 bis unendlich.\n\n**3. Zusammensetzen**\n\n`u_f(f,T) = 8π f²/c³ · hf · 1/(e^(hf/(k_B T)) − 1) = (8π h f³ / c³) / (e^(hf/(k_B T)) − 1)`\n\nMan darf multiplizieren, weil (Moden je Volumen und Frequenzintervall) × (Quanten je Mode) × (Energie je Quant) gerade Energie je Volumen und Frequenzintervall ergibt. Alle Moden bei derselben Frequenz haben im Mittel dieselbe Besetzung.\n\n**Kurze Probe:** Die Einheit ist `1/(m³·Hz) · J = J·s/m³`, das passt. Für `hf ≪ k_B T` ist `n̄ ≈ k_B T/(hf)`, also `u_f ≈ 8π f² k_B T / c³`. Das ist das Rayleigh-Jeans-Gesetz.",
+      "learner": "Meine Zuordnung, bei 1 und 2 bin ich nicht ganz sicher, ob sie vollständig ist:\n\n**1. $f^2$ mit $\\pi$**\n- Stehende Wellen im Kasten haben erlaubte Wellenvektoren $\\vec k$ in einem Gitter mit Abstand $\\pi/L$.\n- Die Moden zwischen $k$ und $k+dk$ liegen in einer Kugelschale mit Volumen $4\\pi k^2\\,dk$. Daher kommt das $k^2$, und mit $k = 2\\pi f/c$ wird daraus $f^2$.\n- Das $\\pi$ stammt aus dem Kugelvolumen bzw. der Kugeloberfläche $4\\pi k^2$ (und aus $k=2\\pi f/c$).\n- Annahme: Der Kasten ist groß, die Moden liegen dicht, und die Dispersion ist linear ($\\omega = ck$).\n\n**2. Die $8$ und $c^3$**\n- Rechnung je Volumen: Nur der Oktant mit positiven $k$-Komponenten zählt, also $\\tfrac18 \\cdot 4\\pi k^2\\,dk$. Geteilt durch das Gittervolumen $(\\pi/L)^3$ ergibt das $\\dfrac{k^2\\,dk}{2\\pi^2}$ je Volumen.\n- Mit $k^2\\,dk = 8\\pi^3 f^2\\,df/c^3$ folgt $\\dfrac{4\\pi f^2}{c^3}$ je Polarisation.\n- Mal 2 Polarisationen ergibt $8\\pi f^2/c^3$. Die 8 ist also $2\\cdot 4$, nämlich zwei Polarisationen mal die $4$ aus $4\\pi$.\n- Das $c^3$ kommt von $k=2\\pi f/c$, das dreimal vorkommt, weil der Raum dreidimensional ist.\n- Annahme: Licht ist transversal mit 2 Polarisationen, und die Ausbreitung erfolgt mit der Geschwindigkeit $c$.\n\n**3. $hf$**\n- Als Faktor vorne ist $hf$ die Energie eines Photons, denn Licht kommt in Portionen (Quantisierung).\n- Im Exponenten steht $hf$ im Boltzmann-Faktor $e^{-E/(k_BT)}$ für den Zustand mit einem Photon mehr. Das Verhältnis $hf/(k_BT)$ vergleicht die Photonenenergie mit der thermischen Energie.\n- Annahme: Die Energie einer Mode ist $n\\,hf$ mit ganzzahligem $n$, und die Mode steht im thermischen Gleichgewicht mit Temperatur $T$.\n\n**4. Die $-1$**\n- Sie kommt aus der Summe über alle Photonenzahlen $n=0,1,2,\\dots$ bis unendlich. Das ist eine geometrische Reihe, $Z = \\dfrac{1}{1-e^{-x}}$ mit $x=hf/(k_BT)$.\n- Der Mittelwert von $n$ ist dann $\\dfrac{1}{e^x-1}$.\n- Annahme: Beliebig viele Photonen passen in dieselbe Mode (Bosonen). Wäre nur 0 oder 1 erlaubt, hätte ich $+1$ statt $-1$.\n- Plausibilitätscheck: Für kleines $x$ ist $e^x-1\\approx x$, also $\\bar n\\approx k_BT/(hf)$. Das ergibt die klassische Rayleigh-Jeans-Form.\n\nIst das so richtig, vor allem bei Punkt 2?",
       "coach": [
-        "**Richtig und vollständig: Das Lernziel ist gemeistert und gespeichert.** 🎉\n\n- **Herleitung:** Du hast alle drei Faktoren selbst begründet. Das Abzählen im Achtel der Kugel mit zwei Polarisationen und die Summe der geometrischen Reihe stimmen.\n- **Annahmen:** Stehende Wellen in einem großen Kasten, Energie nur in Paketen `n·hf` und Boltzmann-Gewichte im Gleichgewicht sind klar zugeordnet. Entscheidend für die −1 ist, dass n unbegrenzt ist, also beliebig viele Quanten in eine Mode passen.\n- **Proben:** Einheit und Rayleigh-Jeans-Grenzfall hast du von dir aus geprüft, sehr gut.\n\nEine kleine Ergänzung: Quantenmechanisch hat eine Mode auch ohne Photonen die Nullpunktsenergie `½hf`. Deine Formel zählt nur die Energie darüber, also die, die der Ofen abgeben kann.\n\n**1 Karteikarte dieser Einheit ist fällig.** Danach ginge es mit „Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“ weiter. Dein Rayleigh-Jeans-Grenzfall ist dafür schon ein guter Anfang.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Herleitung?"
+        "Deine Zuordnung ist richtig, auch bei Punkt 2. Die Rechnung stimmt: $\\tfrac18\\cdot 4\\pi k^2\\,dk \\,/\\,(\\pi/L)^3$ ergibt je Volumen $k^2\\,dk/(2\\pi^2)$. Mit $k = 2\\pi f/c$ kommst du auf $4\\pi f^2/c^3$ je Polarisation, mal 2 also $8\\pi f^2/c^3$.\n\n**Zu 1 und 2, damit es vollständig ist:**\n- **Woher die Zahlen kommen:** Man kann die Faktoren unterschiedlich gruppieren, die Physik dahinter ist immer dieselbe. Es gibt ×2 für die Polarisationen, ×1/8 für den Oktanten, $4\\pi$ für die Kugelschale und dreimal den Umrechnungsfaktor von $k$ (oder von der Halbwellenzahl $r$) in $f$. In deiner Rechnung hebt sich das $\\tfrac18$ gegen das $2^3$ aus $(2\\pi/c)^3$ weg. Rechnest du mit Halbwellenzahlen $r = 2Lf/c$, sieht es so aus: $2\\cdot\\tfrac18\\cdot 4\\pi = \\pi$ gibt das $\\pi$, und dreimal $2/c$ gibt das $8/c^3$. Beides ist richtig, nur anders sortiert.\n- **Ein kleines Detail zur Annahme \"großer Kasten\":** Gitterpunkte, bei denen eine $k$-Komponente null ist, haben nur eine Mode statt zwei. Sind zwei Komponenten null, gibt es gar keine Mode. In einer großen Kugelschale sind das so wenige, dass man sie vernachlässigen kann.\n- **Zu 3, noch etwas genauer:** $hf$ steht im Exponenten, weil die Wand für *jedes weitere* Photon genau diese Energie abgeben muss. Deshalb multipliziert jedes zusätzliche Photon das Gewicht des Zustands mit demselben Faktor $e^{-hf/(k_BT)}$. Genau so entsteht die geometrische Reihe aus deinem Punkt 4.\n\nDer Vergleich von $+1$ und $-1$ und der Rayleigh-Jeans-Grenzfall sind stark. Daran sieht man, dass du die Annahmen wirklich verstanden hast.\n\n**Diese Aufgabe** hast du also gelöst. Bisher hast du die Formel aber zerlegt. Was noch fehlt: dass du sie selbst aus den drei Faktoren zusammenbaust. Dazu ein Gedankenexperiment:\n\n**Aufgabe 2:** Stell dir eine erfundene \"Strahlung\" vor, die sich in zwei Punkten von Licht unterscheidet:\n- Sie hat nur **eine** Polarisation.\n- In jede Mode passt **höchstens ein** Teilchen.\n\nAlles andere bleibt wie beim Licht: großer Kasten, Ausbreitung mit $c$, Energie $hf$ je Teilchen, thermisches Gleichgewicht bei $T$.\n\na) Stell die drei Faktoren für diese Strahlung auf und leite daraus $u_f(f,T)$ her. Gib bei jedem Faktor an, ob er sich gegenüber Planck ändert und welche Annahme das bewirkt.\n\nb) Wie verhält sich dein Ergebnis für $hf \\ll k_BT$? Vergleiche mit Planck: Was bleibt im klassischen Grenzfall von der Rayleigh-Jeans-Form übrig, und warum?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 32.3,
+        "learner": 15.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 2, a)**\n\nGesucht ist $u_f = g\\cdot hf\\cdot \\bar n$.\n\n**Faktor 1, Modendichte:** Eine Polarisation statt zwei, also nur der Faktor 2 fällt weg:\n$g' = \\dfrac{4\\pi f^2}{c^3}$.\nDas ändert sich gegenüber Planck (halb so viel), Ursache ist die Annahme „nur eine Polarisation\". Der Rest (Oktant, Kugelschale, $k=2\\pi f/c$) bleibt, weil Kasten und Ausbreitung mit $c$ gleich sind.\n\n**Faktor 2, Energie je Teilchen:** $hf$. Das ändert sich nicht, denn die Energie je Teilchen ist gleich.\n\n**Faktor 3, mittlere Teilchenzahl:** Nur $n=0$ oder $n=1$ erlaubt. Mit $x = hf/(k_BT)$:\n$Z = 1 + e^{-x}$,\n$\\bar n = \\dfrac{0\\cdot 1 + 1\\cdot e^{-x}}{1+e^{-x}} = \\dfrac{1}{e^{x}+1}$.\nDas ändert sich (aus $-1$ wird $+1$), weil höchstens ein Teilchen je Mode passt, die Reihe bricht also nach zwei Gliedern ab.\n\n**Produkt:**\n$$u_f = \\frac{4\\pi f^2}{c^3}\\cdot hf\\cdot\\frac{1}{e^{hf/(k_BT)}+1} = \\frac{4\\pi h}{c^3}\\cdot\\frac{f^3}{e^{hf/(k_BT)}+1}$$\n\nCheck: Für $f\\to\\infty$ geht $u_f\\to 0$, gut. Für $f\\to 0$ ist $\\bar n\\to 1/2$ und nicht divergent.\n\n**b) Grenzfall $hf\\ll k_BT$**\n\nHier ist $x\\ll1$, also $e^x+1\\approx 2$ und $\\bar n\\approx \\tfrac12$. Damit gilt\n$$u_f \\approx \\frac{4\\pi f^2}{c^3}\\cdot hf\\cdot\\frac12 = \\frac{2\\pi h f^3}{c^3}.$$\n\nDas wächst mit $f^3$ und enthält noch $h$. Es ist also **nicht** die Rayleigh-Jeans-Form $\\dfrac{8\\pi f^2 k_BT}{c^3}$, die $h$ nicht enthält und proportional zu $T$ ist. Bei Planck gilt dagegen $\\bar n\\approx k_BT/(hf)$, das $hf$ kürzt sich weg, und es bleibt $8\\pi f^2 k_BT/c^3$.\n\nWarum der Unterschied: Bei Planck kann $\\bar n$ beliebig groß werden, sobald die thermische Energie viel größer als $hf$ ist, und viele Photonen je Mode ergeben ein klassisches Feld mit $k_BT$ je Mode. Mit höchstens einem Teilchen je Mode sättigt $\\bar n$ bei $1/2$. Die Energie je Mode kann nicht mit $T$ wachsen, und der klassische Grenzfall (Gleichverteilung) kommt nicht heraus. Der Grenzfall ist also von der Annahme „beliebig viele Teilchen je Mode\" abhängig.\n\nDas ist meine vollständige Abgabe für Aufgabe 2.",
+      "coach": [
+        "Alles richtig, auch beide Teile von Aufgabe 2.\n\n**Was du gezeigt hast:**\n- **a)** Du hast die Formel selbst aus den drei Faktoren zusammengebaut und bei jedem Faktor die zuständige Annahme benannt. Die eine Polarisation halbiert nur $g$. Das $hf$ bleibt gleich. Die Höchstzahl von einem Teilchen pro Mode macht aus der geometrischen Reihe eine Summe mit zwei Gliedern, und so wird aus $-1$ ein $+1$. Deine Rechnung für $\\bar n = 1/(e^x+1)$ stimmt, und das Endergebnis $\\dfrac{4\\pi h}{c^3}\\dfrac{f^3}{e^{hf/(k_BT)}+1}$ auch.\n- **b)** Deine Erklärung trifft den Kern: $\\bar n$ bleibt bei $\\tfrac12$ stehen, darum kann die Energie je Mode nicht mit $T$ wachsen. Das $h$ kürzt sich nicht weg, und es entsteht keine Rayleigh-Jeans-Form. Daran sieht man: Der klassische Grenzfall kommt nur heraus, wenn beliebig viele Teilchen in eine Mode passen.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** („Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten“). Es ist als gemeistert gespeichert.\n\n**Wie es weitergehen kann:** Zuerst ist 1 Karteikarte aus dieser Einheit zum Wiederholen fällig. Danach schlägt dein Lernpfad als nächstes Thema vor: „Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“. Möchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -573,8 +609,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 1,
@@ -582,18 +618,18 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 11.2,
-        "learner": 10.5
+        "coach": 13.1,
+        "learner": 9
       }
     },
     {
-      "index": 2,
+      "index": 3,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Gern, machen wir mit der Karte weiter.",
+      "learner": "Danke, das war eine hilfreiche Rückmeldung. Ich habe heute noch Zeit und möchte gern weiterlernen. Dann machen wir zuerst die fällige Karteikarte und danach mit dem nächsten Thema „Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“ weiter.",
       "coach": [
-        "Die Karte zum Thema „Das Gesetz aus drei Faktoren“ ist bereit. Bearbeite sie direkt in der Lernkarten-Ansicht: erst selbst antworten, dann aufdecken und dich bewerten.\n\nSag mir Bescheid, wenn du fertig bist, dann machen wir weiter. Falls bei dir keine Karte erscheint, sag mir das auch."
+        "Gern, wir machen genau in dieser Reihenfolge weiter.\n\nDie Karteikarte zu „Lernkarten · Das Gesetz aus drei Faktoren“ ist jetzt im Karteikarten-Fenster geöffnet. Beantworte und bewerte sie dort selbst. Den Inhalt der Karte sehe ich bewusst nicht.\n\nWenn du fertig bist, schreib mir kurz „fertig“. Dann starten wir mit dem nächsten Thema „Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“."
       ],
       "tools": [
         {
@@ -617,8 +653,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -635,18 +671,18 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 4.2,
-        "learner": 2.5
+        "coach": 7.5,
+        "learner": 3.2
       }
     },
     {
-      "index": 3,
+      "index": 4,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich bin mit der Karte fertig, ich habe sie beantwortet und bewertet. Von mir aus können wir mit dem nächsten Lernziel weitermachen, „Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“.",
+      "learner": "fertig",
       "coach": [
-        "**Dein aktives Lernziel: Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären**\n\nDie Planck-Kurve steigt mit der Frequenz an, erreicht einen Gipfel und fällt dann wieder. Warum das so ist, kannst du an den beiden Enden der Kurve ablesen. Als Abkürzung dient `x = hf/(k_B T)`.\n\nDas eine Ende hast du schon fast: In deiner Probe kam für `hf ≪ k_B T` das Rayleigh-Jeans-Gesetz heraus. Jetzt bist du wieder dran:\n\n1. **Kleines x:** Zeig kurz den Schritt, den du dabei übersprungen hast: Wie vereinfacht sich der Nenner, und warum?\n2. **Großes x:** Vereinfache das Plancksche Gesetz für `hf ≫ k_B T` und begründe, was du dabei vernachlässigst.\n3. **Der Gipfel:** Erkläre mit deinen beiden Näherungen, warum die Kurve bei fester Temperatur einen Gipfel haben muss. Wie verhält sie sich links davon, wie rechts davon, und warum setzt sich dort das eine gegen das andere durch?\n\nDie genaue Lage des Gipfels musst du nicht ausrechnen. Wenn du irgendwo hängst, frag einfach."
+        "Dein aktives Lernziel: Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären\n\nDie Planck-Kurve fängt bei null an, steigt bis zu einem Gipfel und fällt danach wieder ab. In diesem Thema geht es darum, *warum* sie so aussieht. Dafür schaust du dir die Formel an ihren beiden Enden an, also für kleines und für großes\n\n$$x = \\frac{hf}{k_BT},$$\n\nund vereinfachst sie dort jeweils.\n\nEin Stück davon kennst du schon: In der letzten Aufgabe hast du für kleines $x$ den Ansatz $\\bar n \\approx k_BT/(hf)$ verwendet. Jetzt geht es um das ganze Bild:\n\n- Was bleibt für **kleines** $x$ übrig?\n- Was bleibt für **großes** $x$ übrig?\n- Wie entsteht aus diesen beiden Enden zusammen der **Gipfel**?\n\n**Aufgabe 1:** Du startest bei\n$$u_f(f,T) = \\frac{8\\pi f^2}{c^3}\\cdot\\frac{hf}{e^{x}-1}.$$\n\na) Vereinfache die mittlere Energie einer Mode, $\\overline E = hf/(e^x-1)$, für $x \\ll 1$. Was erhältst du für $u_f$? Wie heißt dieses Gesetz, und was bedeutet das Ergebnis physikalisch?\n\nb) Vereinfache $u_f$ für $x \\gg 1$. Welcher Faktor bestimmt hier das Verhalten? Was sagt das darüber, wie oft eine Mode mehr als ein Photon enthält?\n\nc) Erkläre mit a) und b), warum die Kurve einen Gipfel hat. Benenne dabei, welche Größe mit der Frequenz wächst und welche fällt.\n\nSchreib deine Überlegungen in eigenen Worten auf. Wenn du irgendwo hängst, frag mich einfach, dann erkläre ich dir den Schritt."
       ],
       "tools": [
         {
@@ -734,8 +770,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
         "masteredBlockGoals": 1,
@@ -743,18 +779,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 12.9,
-        "learner": 3.9
+        "coach": 23.5,
+        "learner": 2
       }
     },
     {
-      "index": 4,
+      "index": 5,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Kleines x**\n\nFür x ≪ 1 gilt die Reihe `e^x = 1 + x + x²/2 + …`. Die höheren Glieder sind viel kleiner als x, also ist `e^x − 1 ≈ x`. Die 1 hebt sich weg, deshalb braucht man das lineare Glied und darf nicht einfach `e^x ≈ 1` setzen.\n\n`u_f ≈ 8πhf³/c³ · k_B T/(hf) = 8π f² k_B T / c³`\n\n**2. Großes x**\n\nFür x ≫ 1 ist `e^x ≫ 1`, also kann man die −1 im Nenner vernachlässigen (bei x = 5 ist e^x ≈ 148, der Fehler also unter 1 %):\n\n`u_f ≈ (8πhf³/c³) · e^(−hf/(k_B T))`\n\n**3. Gipfel**\n\n- **Links:** u_f wächst wie f² und geht für f → 0 gegen null. Jede Mode hat im Mittel etwa die Energie k_B T, und die Zahl der Moden wächst mit f².\n- **Rechts:** `f³ · e^(−hf/(k_B T))` geht gegen null, weil die Exponentialfunktion schneller fällt, als jede Potenz wächst. Es gibt zwar immer mehr Moden, aber ein Quant hf ist viel teurer als k_B T, sodass die Moden fast nie angeregt sind.\n\nDie Kurve ist stetig und positiv, steigt am Anfang von null an und fällt am Ende wieder gegen null. Also muss sie dazwischen ein Maximum haben. Es liegt ungefähr dort, wo keine der beiden Näherungen mehr gut ist, also bei hf in der Größenordnung von k_B T.\n\nDass es *genau ein* Gipfel ist, folgt aus den beiden Grenzfällen allein aber noch nicht, oder?",
+      "learner": "**Aufgabe 1**\n\n**a) Kleines x (x ≪ 1)**\nEs gilt $e^x \\approx 1 + x$, also $e^x - 1 \\approx x$. Damit:\n$$\\overline E = \\frac{hf}{e^x-1} \\approx \\frac{hf}{x} = \\frac{hf\\,k_BT}{hf} = k_BT$$\nDas $hf$ kürzt sich weg. Eingesetzt:\n$$u_f \\approx \\frac{8\\pi f^2}{c^3}\\,k_BT$$\nDas ist das **Rayleigh-Jeans-Gesetz**. Physikalisch heißt das: Jede Mode trägt im Mittel $k_BT$ (Gleichverteilungssatz, klassisch), und die Zahl der Moden wächst mit $f^2$. Es steckt kein $h$ mehr drin, die Quantelung spielt hier keine Rolle, weil $hf \\ll k_BT$ ist und sehr viele Photonen je Mode vorkommen. Bei großen $f$ würde das immer weiter ansteigen (UV-Katastrophe), das passt also nur für kleine $f$.\n\n**b) Großes x (x ≫ 1)**\nDann ist $e^x \\gg 1$, also $e^x - 1 \\approx e^x$:\n$$u_f \\approx \\frac{8\\pi f^2}{c^3}\\,hf\\,e^{-x} = \\frac{8\\pi h}{c^3}\\,f^3\\,e^{-hf/(k_BT)}$$\nDas ist das Wiensche Gesetz. Das Verhalten bestimmt der Faktor $e^{-hf/(k_BT)}$, der exponentiell fällt und das Potenzgesetz $f^3$ klar übertrumpft. Hier ist $\\bar n \\approx e^{-x} \\ll 1$. Eine Mode enthält fast immer 0 Photonen, ein Photon ist selten, und mehr als eines kommt noch viel seltener vor (etwa mit $e^{-2x}$). Ein Photon der Energie $hf$ ist für die thermische Energie $k_BT$ einfach zu teuer.\n\n**c) Warum es einen Gipfel gibt**\n- Mit der Frequenz **wächst** die Zahl der Moden, $g \\propto f^2$ (und im Bereich kleiner $x$ damit $u_f \\propto f^2$). Es gibt also immer mehr Plätze für Energie.\n- Mit der Frequenz **fällt** die Besetzung: $\\bar n$ geht von sehr groß ($\\approx k_BT/hf$) für kleines $x$ auf $e^{-x}$ für großes $x$. Die mittlere Energie je Mode sinkt von $k_BT$ auf praktisch null.\n- Bei kleinem $f$ gewinnt das Wachstum der Modenzahl ($f^2$), bei großem $f$ gewinnt der exponentielle Abfall. Dazwischen liegt ein Maximum, und zwar etwa bei $x$ von der Größenordnung 1 bis 3, also $hf \\sim$ ein paar $k_BT$. Die Kurve startet bei 0 (wegen $f^2$), steigt, erreicht den Gipfel und fällt dann exponentiell ab.\n- Rechnerisch ist $u_f \\propto x^3/(e^x-1)$: Für kleines $x$ ist das $\\approx x^2$, für großes $x$ ist es $\\approx x^3e^{-x}$.\n\nEine Frage zu c): Stimmt es, dass das Maximum bei $x \\approx 3$ liegt (aus $3(1-e^{-x}) = x$), oder ist das für diese Aufgabe noch zu früh?",
       "coach": [
-        "**Alles richtig: Dieses Lernziel ist gemeistert und gespeichert.** 🎉\n\n- Beide Näherungen stimmen und sind begründet. Gut gesehen, dass `e^x ≈ 1` nicht reicht.\n- Den Gipfel erklärst du schlüssig: Links wächst die Kurve wie f², rechts gewinnt die Exponentialfunktion gegen f³, also liegt dazwischen ein Maximum.\n\n**Zu deiner Frage: Ja, genau.** Die beiden Grenzfälle garantieren nur *mindestens* ein Maximum. Dazwischen könnte die Kurve im Prinzip mehrere Höcker haben. Für die Eindeutigkeit muss man die ganze Funktion ansehen. Bei fester Temperatur ist `u_f ∝ x³/(e^x − 1)`, und die Ableitung ist genau dann null, wenn\n\n`3 (1 − e^(−x)) = x`\n\nDie linke Seite startet bei 0 mit der Steigung 3, ist nach unten gekrümmt und nähert sich 3. Die Gerade x schneidet eine solche Kurve für x > 0 genau einmal. Also gibt es **genau einen Gipfel**, bei `x ≈ 2,82`. Das passt zu deiner Einschätzung `hf ~ k_B T`. Daraus folgt auch, dass sich die Gipfelfrequenz proportional zu T verschiebt.\n\n**1 Karteikarte dieser Einheit ist fällig.** Danach ginge es mit „Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen“ weiter.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Gipfel?"
+        "Alles richtig. Damit hast du **dieses Lernziel** („Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären“) gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **a)** Aus $e^x-1\\approx x$ folgt $\\overline E\\approx k_BT$, und daraus das Rayleigh-Jeans-Gesetz. Deine Erklärung stimmt: Es gibt viele Photonen je Mode, jedes trägt wenig Energie, darum spielt die Quantelung hier keine Rolle.\n- **b)** Wiensches Gesetz mit dem Boltzmann-Faktor $e^{-hf/(k_BT)}$. Gut war auch deine Abschätzung, dass zwei Photonen in einer Mode etwa mit $e^{-2x}$ vorkommen, also noch viel seltener als eines.\n- **c)** Du hast den Gipfel richtig erklärt: Die Modenzahl wächst mit $f^2$, die mittlere Energie je Mode fällt von $k_BT$ fast auf null. Die kompakte Form $u_f\\propto x^3/(e^x-1)$ zeigt beide Enden auf einen Blick.\n\n**Zu deiner Frage:** Ja, das stimmt. Leitest du $x^3/(e^x-1)$ nach $x$ ab und setzt die Ableitung null, erhältst du $3(1-e^{-x}) = x$. Die Lösung ist $x \\approx 2{,}82$, also $hf_{\\max} \\approx 2{,}82\\,k_BT$. Das ist das Wiensche Verschiebungsgesetz in der Frequenzdarstellung. Bei $1000\\,\\mathrm K$ liegt der Gipfel damit bei etwa $58{,}8\\,\\mathrm{THz}$.\n\nWichtig dabei: Diese Zahl gilt nur für die Darstellung *je Frequenzbreite*. Trägst du die Kurve stattdessen *je Wellenlängenbreite* auf, liegt das Maximum bei $x \\approx 4{,}97$. Die zwei Darstellungen haben ihren Gipfel also an verschiedenen Stellen. Daran sieht man, dass der Gipfel keine feste Eigenschaft der Strahlung ist. Er hängt davon ab, nach welcher Größe man aufträgt.\n\n**Wie es weitergehen kann:** Zuerst ist wieder 1 Karteikarte aus dieser Einheit fällig. Danach schlägt dein Lernpfad als nächstes Thema vor: „Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen“. Möchtest du so weitermachen, oder hast du erst noch Fragen?"
       ],
       "tools": [
         {
@@ -793,8 +829,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -802,24 +838,24 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 9.9,
-        "learner": 8.8
+        "coach": 16.8,
+        "learner": 10.2
       }
     },
     {
-      "index": 5,
+      "index": 6,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar. Deine beiden gemeisterten Lernziele sind gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald! 👋"
+        "Danke, dass du heute so konzentriert dabei warst. Bis zum nächsten Mal!"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -832,13 +868,13 @@
       }
     },
     {
-      "index": 6,
+      "index": 7,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "In dieser Einheit ist **1 Lernkarte fällig**. Möchtest du damit anfangen?\n\nDanach oder stattdessen geht es weiter mit **„Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen“**.\n\nSag einfach **„Karte“** oder **„weiter“**."
+        "Schön, dass du weitermachst! Eine Karteikarte aus dieser Einheit ist heute fällig.\n\nWie möchtest du starten?\n\n1. **Erst die fällige Karteikarte üben.** Das geht kurz, danach machen wir mit dem nächsten Thema weiter.\n2. **Direkt zum nächsten Lernziel:** *Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen.* Hier rechnest du für ein schmales Wellenlängenband Temperatur, Photonenzahl pro Volumen und Energie pro Volumen ineinander um.\n\nSag einfach „Karte“ oder „weiter“."
       ],
       "tools": [
         {
@@ -882,7 +918,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -891,17 +927,17 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 8.5
+        "coach": 10.1
       }
     },
     {
-      "index": 7,
+      "index": 8,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": false,
       "learner": "Karte",
       "coach": [
-        "Deine Lernkarte ist in der Kartenansicht bereit. Decke sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit dem nächsten Ziel los. Wird die Karte bei dir nicht angezeigt, sag mir Bescheid."
+        "Die Übung ist offen: **Lernkarten · Das Gesetz aus drei Faktoren**. Deine fällige Karte findest du im Kartenfenster. Dort deckst du sie auf und bewertest dich selbst.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit dem Planckschen Gesetz weiter: Energie, Photonenzahl und Temperatur berechnen."
       ],
       "tools": [
         {
@@ -925,8 +961,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -943,18 +979,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 3.7,
-        "learner": 2.9
+        "coach": 6.1,
+        "learner": 2.1
       }
     },
     {
-      "index": 8,
+      "index": 9,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": false,
       "learner": "weiter",
       "coach": [
-        "Dein aktives Lernziel: Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen\n\nDu hast das Gesetz schon aus drei Faktoren hergeleitet:\n\n$$u_f = \\underbrace{\\frac{8\\pi f^2}{c^3}}_{\\text{Modendichte } g}\\cdot\\underbrace{hf}_{\\text{Energie je Photon}}\\cdot\\underbrace{\\frac{1}{e^{hf/(k_BT)}-1}}_{\\text{Besetzung }\\bar n}$$\n\nJetzt rechnest du damit. Ein Ofen hat $1000\\,\\mathrm K$, und dich interessiert nur das schmale Frequenzband von $50$ bis $60\\,\\mathrm{THz}$.\n\n**Wie würdest du vorgehen, um herauszufinden, wie viele Photonen pro Kubikmeter in diesem Band stecken und wie viel Energie sie tragen?** Eine grobe Reihenfolge der Schritte genügt, du musst noch nichts ausrechnen.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach **„erklär es mir“**."
+        "**Dein aktives Lernziel: Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen**\n\nDie Formel kennst du schon aus der Herleitung. Jetzt geht es darum, mit ihr zu rechnen: Wie viel Strahlungsenergie und wie viele Photonen stecken in einem schmalen Frequenzband? Und umgekehrt: Wie heiß ist ein Ofen, wenn du die Energie gemessen hast?\n\n**Am besten rechnest du in Schritten statt alles in die ganze Formel einzusetzen.** Jeder Zwischenwert hat eine eigene Bedeutung. Wenn einer unsinnig ist, fällt es dir sofort auf. Du rechnest dabei mit der Bandmitte \\(f\\):\n\n1. **Vergleichen:** \\(x = \\dfrac{hf}{k_BT}\\). Das Ergebnis hat keine Einheit. Steht bei dir eine Einheit, ist beim Einsetzen etwas schiefgegangen.\n2. **Besetzen:** \\(\\bar n = \\dfrac{1}{e^x - 1}\\) gibt an, wie viele Photonen im Mittel in einer Mode sitzen.\n3. **Moden zählen:** Die Modendichte ist \\(g = \\dfrac{8\\pi f^2}{c^3}\\). Mit der Bandbreite multipliziert ergibt \\(g\\,\\Delta f\\) die Zahl der Moden pro Kubikmeter.\n4. **Photonen:** Moden mal Besetzung ergibt die Photonen pro Kubikmeter.\n5. **Energie:** Photonen mal \\(hf\\) ergibt die Energie pro Kubikmeter.\n\nEin Beispiel: Im Band von 50 bis 60 THz bei 1000 K kommt \\(x = 2{,}64\\) heraus und \\(\\bar n \\approx 0{,}077\\). Das ergibt etwa \\(2{,}2\\cdot10^{15}\\) Photonen pro m³ und rund \\(79\\,\\mu\\mathrm{J/m^3}\\).\n\n---\n\n**Jetzt du:** Ein Hohlraum hat die Temperatur \\(T = 1500\\,\\mathrm K\\). Betrachte das Band von **30 bis 32 THz** und rechne mit der Bandmitte.\n\na) Bestimme \\(x\\) und \\(\\bar n\\).\nb) Wie viele Photonen pro Kubikmeter befinden sich in diesem Band?\nc) Wie groß ist die Energie pro Kubikmeter in diesem Band?\n\nKonstanten: \\(h = 6{,}626\\cdot10^{-34}\\,\\mathrm{Js}\\), \\(k_B = 1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\nSchreib bitte deine Zwischenergebnisse mit auf. Wenn du irgendwo hängst, frag einfach."
       ],
       "tools": [
         {
@@ -1039,8 +1075,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
         "masteredBlockGoals": 2,
@@ -1048,34 +1084,8 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 12.8,
-        "learner": 2.8
-      }
-    },
-    {
-      "index": 9,
-      "conversation": 2,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "Meine Reihenfolge wäre:\n\n1. **x = hf/(k_B T) prüfen**, in der Bandmitte bei 55 THz. Grob ist `x ≈ 6,6·10⁻³⁴ · 5,5·10¹³ / (1,38·10⁻²³ · 1000) ≈ 2,6`. Das ist weder klein noch sehr groß, also nehme ich das volle Plancksche Gesetz und keine der beiden Näherungen.\n2. **Photonenzahl:** Modendichte mal Besetzung, `g(f) · n̄(f,T)`, ergibt Photonen je m³ und je Hz. Das müsste man von 50 bis 60 THz integrieren. Weil das Band schmal ist, würde ich den Wert bei 55 THz nehmen und mit `Δf = 10 THz = 10¹³ Hz` multiplizieren.\n3. **Energie:** genauso mit `u_f(55 THz) · Δf`, oder einfach Photonenzahl mal `h · 55 THz`.\n\nKurz prüfen würde ich die Einheiten: Es muss 1/m³ für die Anzahl und J/m³ für die Energie herauskommen.",
-      "coach": [
-        "Dein Plan stimmt. Du hast zuerst $x$ geprüft, beachtet, dass $g\\cdot\\bar n$ noch „je Hertz“ ist und mit $\\Delta f$ multipliziert werden muss, und mit der Einheitenkontrolle eine gute Probe eingebaut.\n\nJetzt rechne es selbst durch, mit neuen Zahlen. Betrachte das Band von **$20$ bis $22\\,\\mathrm{THz}$**.\n\n**a)** Ein Ofen hat $600\\,\\mathrm K$. Wie viele Photonen pro Kubikmeter stecken in diesem Band, und wie viel Energie pro Kubikmeter tragen sie?\n\n**b)** In einem anderen Ofen misst du im selben Band die Energiedichte $5{,}55\\,\\mathrm{\\mu J/m^3}$. Wie heiß ist er?\n\n**c)** Vergleiche das Verhältnis der beiden Energien mit dem der beiden Temperaturen. Was fällt dir auf, und woran liegt das?\n\nKonstanten:\n- $h = 6{,}626\\cdot10^{-34}\\,\\mathrm{Js}$\n- $k_B = 1{,}381\\cdot10^{-23}\\,\\mathrm{J/K}$\n- $c = 2{,}998\\cdot10^{8}\\,\\mathrm{m/s}$\n\nSchreib deine Zwischenwerte mit auf."
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
-        "masteredBlockGoals": 2,
-        "closingTaskPassed": false,
-        "stateVersion": 11
-      },
-      "seconds": {
-        "coach": 9.2,
-        "learner": 6.4
+        "coach": 26.4,
+        "learner": 2
       }
     },
     {
@@ -1083,9 +1093,73 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**Vorbereitung** (Bandmitte f = 21 THz, Δf = 2·10¹² Hz)\n\n- `hf = 6,626·10⁻³⁴ · 2,1·10¹³ = 1,391·10⁻²⁰ J`\n- Moden im Band: `8π f²/c³ · Δf = 411,3 · 2·10¹² = 8,23·10¹⁴ m⁻³`\n\n**a) 600 K**\n\n- `x = 1,391·10⁻²⁰ / (1,381·10⁻²³ · 600) = 1,679`\n- `n̄ = 1/(e^1,679 − 1) = 1/(5,362 − 1) = 0,229`\n- Photonenzahl: `N = 8,23·10¹⁴ · 0,229 = 1,89·10¹⁴ m⁻³`\n- Energie: `U = N · hf = 2,62·10⁻⁶ J/m³ = 2,62 µJ/m³`\n\n**b) Temperatur bei 5,55 µJ/m³**\n\n- Bei voller Besetzung mit einem Photon je Mode wären es `8,23·10¹⁴ · hf = 11,45 µJ/m³`.\n- `n̄ = 5,55 / 11,45 = 0,485`\n- Umstellen: `e^x = 1 + 1/n̄ = 3,062`, also `x = 1,119`\n- `T = hf/(k_B x) = 1007,6 K / 1,119 ≈ 900 K`\n\n**c) Vergleich**\n\nDie Temperatur steigt um den Faktor 1,5, die Energie aber um 5,55/2,62 ≈ 2,11. Die Energie wächst hier also stärker als proportional zu T.\n\nDas liegt an der Besetzungszahl, denn Modenzahl und hf hängen nicht von T ab. Bei x zwischen 1,1 und 1,7 gilt Rayleigh-Jeans (`n̄ ≈ k_B T/(hf)`, also proportional zu T) noch nicht. Die Moden sind teilweise „eingefroren“ und werden beim Heizen überproportional stärker angeregt. Erst für `k_B T ≫ hf` würde das Verhältnis gegen 1,5 gehen.\n\n**Probe:** Die Einheiten passen (m⁻³ und J/m³). Die RJ-Werte wären n̄ = 0,60 bzw. 0,89 und liegen damit wie erwartet über den Planck-Werten.",
+      "learner": "**a) x und n̄**\n\n- Bandmitte: f = 31 THz = 3,1·10¹³ Hz\n- hf = 6,626·10⁻³⁴ Js · 3,1·10¹³ Hz = 2,054·10⁻²⁰ J\n- k_BT = 1,38·10⁻²³ J/K · 1500 K = 2,07·10⁻²⁰ J\n- x = 2,054·10⁻²⁰ / 2,07·10⁻²⁰ ≈ **0,992** (ohne Einheit, passt)\n- eˣ = e^0,992 ≈ 2,697, also eˣ − 1 ≈ 1,697\n- n̄ = 1/1,697 ≈ **0,589**\n\n**b) Photonen pro m³**\n\n- f² = 9,61·10²⁶ Hz²\n- g = 8π f²/c³ = 25,13 · 9,61·10²⁶ / (2,70·10²⁵) ≈ 8,95·10² s/m³\n- Moden im Band: g·Δf = 8,95·10² · 2·10¹² ≈ 1,79·10¹⁵ Moden/m³\n- Photonen: 1,79·10¹⁵ · 0,589 ≈ **1,05·10¹⁵ Photonen/m³**\n\n**c) Energie pro m³**\n\n- E/V = 1,05·10¹⁵ · 2,054·10⁻²⁰ J ≈ 2,16·10⁻⁵ J/m³, also ca. **22 µJ/m³**\n\n**Check:** Mit x ≈ 1 ist n̄ knapp unter 1, das passt zu eˣ − 1 ≈ 1,7. Im Vergleich zum Beispiel (50–60 THz bei 1000 K) liegen Photonenzahl und Energie hier niedriger, weil das Band schmaler (2 statt 10 THz) und f kleiner ist. Die Größenordnungen wirken plausibel. Die Näherung mit der Bandmitte ist bei nur 2 THz Breite vertretbar.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
       "coach": [
-        "**Alles richtig.** Damit ist „Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen“ aus meiner Sicht gemeistert und gespeichert.\n\n- **a)** $N = 1{,}89\\cdot10^{14}\\,\\mathrm{m^{-3}}$ und $U = 2{,}63\\,\\mathrm{\\mu J/m^3}$ stimmen. Deine $2{,}62$ weichen nur durch Rundung ab.\n- **b)** $T \\approx 900\\,\\mathrm K$ stimmt. Der Weg über die Energie bei $\\bar n = 1$ ist eine elegante Abkürzung.\n- **c)** Du hast erkannt, dass nur $\\bar n$ von $T$ abhängt und hier stärker als proportional wächst. Die Rayleigh-Jeans-Werte als Probe passen auch.\n\nAls Nächstes steht die **„Abschlussaufgabe · Das Gesetz aus drei Faktoren“** an. Sie ist eine Prüfungsaufgabe zur ganzen Einheit, die du allein bearbeitest und einmal vollständig abgibst.\n\n**Ist es in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?**"
+        "Sehr sauber gerechnet! Alle Werte stimmen:\n\n- **a)** \\(x \\approx 0{,}992\\), \\(\\bar n \\approx 0{,}589\\) ✔\n- **b)** \\(g \\approx 8{,}95\\cdot10^2\\,\\mathrm{s/m^3}\\), etwa \\(1{,}79\\cdot10^{15}\\) Moden pro m³, also etwa \\(1{,}05\\cdot10^{15}\\) Photonen pro m³ ✔\n- **c)** etwa \\(2{,}2\\cdot10^{-5}\\,\\mathrm{J/m^3} \\approx 22\\,\\mu\\mathrm{J/m^3}\\) ✔\n\nBesonders gut: Du hast geprüft, dass \\(x\\) keine Einheit hat, und die Größenordnungen kritisch eingeordnet. Zu deinem Vergleich noch eine kleine Ergänzung: Die höhere Temperatur wirkt hier sogar *in die andere Richtung*. Die Besetzung \\(\\bar n\\) ist mit 0,589 statt 0,077 fast achtmal so groß. Dass am Ende trotzdem weniger herauskommt, liegt an den viel weniger Moden: Das Band ist schmaler, und wegen \\(f^2\\) ist die Modendichte kleiner.\n\nDamit ist **diese Aufgabe** abgeschlossen: Die Vorwärtsrechnung von der Temperatur über die Photonenzahl zur Energie beherrschst du. Für das ganze Lernziel fehlt noch die **Rückwärtsrichtung**: aus einer gemessenen Energie oder Photonenzahl die Temperatur bestimmen, also den Hohlraum als „Thermometer“ benutzen. Dazu kommt die Frage, wie Energie und Temperatur zusammenhängen.\n\nSollen wir mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns mit einer Aufgabe zur Rückwärtsrichtung weitermachen. Danke auch für die Ergänzung: Dass die höhere Temperatur die Besetzung erhöht, aber die geringere Modenzahl am Ende trotzdem weniger Energie ergibt, hatte ich so noch nicht bedacht.",
+      "coach": [
+        "Gern! Du kannst deine Zwischenwerte aus dem Band von **30 bis 32 THz** (Bandmitte 31 THz) weiterverwenden:\n\\(hf = 2{,}054\\cdot10^{-20}\\,\\mathrm J\\) und \\(g\\,\\Delta f \\approx 1{,}79\\cdot10^{15}\\) Moden pro m³.\n\n**Aufgabe: Der Hohlraum als Thermometer**\n\na) In einem anderen Ofen misst du in diesem Band eine Energie von **\\(40\\,\\mu\\mathrm{J/m^3}\\)**. Wie hoch ist die Temperatur des Ofens?\n\nb) Vergleiche mit deinem Ergebnis von vorhin (1500 K, etwa \\(22\\,\\mu\\mathrm{J/m^3}\\)): Um welchen Faktor ist die Energie größer und um welchen die Temperatur? Erkläre kurz, warum die beiden Faktoren nicht gleich sind.\n\nc) In einem dritten Ofen kennst du statt der Energie die Photonenzahl: **\\(5{,}0\\cdot10^{14}\\) Photonen pro m³** im selben Band. Wie heiß ist dieser Ofen?\n\nSchreib bitte auch hier deine Zwischenschritte mit auf."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 10,
+        "learner": 7
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Temperatur aus der Energie**\n\n- Photonen: N = (E/V)/(hf) = 40·10⁻⁶ J/m³ / 2,054·10⁻²⁰ J ≈ 1,95·10¹⁵ pro m³\n- Besetzung: n̄ = N/(g·Δf) = 1,95·10¹⁵ / 1,79·10¹⁵ ≈ 1,088\n- Umkehren von n̄ = 1/(eˣ − 1): eˣ = 1 + 1/n̄ = 1 + 0,919 = 1,919, also x = ln 1,919 ≈ 0,652\n- T = hf/(k_B·x) = 2,054·10⁻²⁰ / (1,38·10⁻²³ · 0,652) ≈ **2,28·10³ K**, also etwa 2280 K.\n- Check: Mit x ≈ 0,65 ist n̄ knapp über 1, das passt. Die Temperatur liegt über 1500 K, und die Energie ist größer als vorhin, also passt auch das.\n\n**b) Vergleich mit 1500 K**\n\n- Energiefaktor: 40/21,6 ≈ **1,85**. Das entspricht dem Verhältnis der Besetzungen 1,088/0,589 ≈ 1,85, weil Moden und hf gleich bleiben.\n- Temperaturfaktor: 2283/1500 ≈ **1,52**\n- Die Faktoren sind verschieden, weil E nicht proportional zu T ist. Nur im klassischen Grenzfall x ≪ 1 gilt n̄ ≈ k_BT/(hf), also E ∝ T. Hier ist x ≈ 1. Dann ist n̄ ≈ k_BT/(hf) − ½, und es fehlt der Anteil −½. Diese Korrektur wirkt bei kleinerer Temperatur stärker, deshalb wächst n̄ und damit E prozentual schneller als T. Auf der Wien-Seite ist der Effekt noch größer, weil dort n̄ ≈ e^(−hf/(k_BT)) exponentiell von T abhängt.\n\n**c) Temperatur aus der Photonenzahl**\n\n- n̄ = 5,0·10¹⁴ / 1,79·10¹⁵ ≈ 0,279\n- eˣ = 1 + 1/0,279 = 1 + 3,58 = 4,58, also x = ln 4,58 ≈ 1,522\n- T = 2,054·10⁻²⁰ / (1,38·10⁻²³ · 1,522) = 2,054·10⁻²⁰ / 2,10·10⁻²³ ≈ **978 K**, also etwa 980 K.\n- Check: Die Energie wäre 5,0·10¹⁴ · 2,054·10⁻²⁰ J ≈ 10 µJ/m³. Das ist weniger als die 22 µJ/m³ bei 1500 K, und die Temperatur liegt auch darunter, das passt. Mit x ≈ 1,5 ist n̄ ≈ 0,28 < 1, also liegt dieser Ofen schon etwas auf der Wien-Seite.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Hervorragend! Alles ist richtig gerechnet, und deine Erklärung geht sogar über das Verlangte hinaus.\n\n- **a)** Du hast den Weg richtig umgedreht: Energie → Photonenzahl → Besetzung \\(\\bar n \\approx 1{,}09\\) → \\(x \\approx 0{,}652\\) → **\\(T \\approx 2280\\,\\mathrm K\\)** ✔\n- **b)** Die Energie wächst um den Faktor 1,85, die Temperatur nur um den Faktor 1,52. Deine Begründung über \\(\\bar n \\approx \\frac{k_BT}{hf} - \\frac12\\) ist genau der Punkt: Nur für \\(x \\ll 1\\) wäre die Energie proportional zur Temperatur. Bei \\(x \\approx 1\\) gilt das nicht mehr, und auf der Wien-Seite wird der Unterschied noch extremer. ✔\n- **c)** Bei der Photonenzahl hast du richtig erkannt, dass du nur durch die Modenzahl teilen musst: **\\(T \\approx 980\\,\\mathrm K\\)** ✔ Gut war auch dein Check über die Energie von etwa \\(10\\,\\mu\\mathrm{J/m^3}\\).\n\nDamit hast du alle Teile allein gezeigt: die Vorwärtsrechnung, die Rückwärtsrechnung aus der Energie und aus der Photonenzahl, und dass Energie und Temperatur nicht proportional sind. Ich bewerte **dieses Lernziel** deshalb als gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes steht die **Abschlussaufgabe · Das Gesetz aus drei Faktoren** an. Sie läuft wie eine schriftliche Prüfung und fasst die ganze Einheit zusammen.\n\nMöchtest du mit ihr weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -1124,8 +1198,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1133,18 +1207,18 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 8.2,
-        "learner": 11.4
+        "coach": 12.2,
+        "learner": 14.2
       }
     },
     {
-      "index": 11,
+      "index": 13,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, das ist in Ordnung, machen wir mit der Abschlussaufgabe weiter.",
+      "learner": "Ja, gern, ich möchte mit der Abschlussaufgabe „Das Gesetz aus drei Faktoren“ weitermachen. Ich habe zu diesem Thema im Moment keine offenen Fragen. Danke für die Rückmeldung!",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Das Gesetz aus drei Faktoren\n\nMaximal **13 Punkte**. Du arbeitest allein und gibst alles **einmal vollständig** ab. Vorher prüfe ich keine Teile und gebe keine Hinweise.\n\n---\n\n### Aufgabe 1\n\nIn einem alten Skript steht als Strahlungsgesetz für einen leeren Ofen\n\n$$u_f=\\frac{4\\pi f^2}{c^3}\\cdot\\frac{hf}{e^{hf/(k_BT)}+1}$$\n\n**a)** Die Formel hat zwei Fehler. Nenne zu jedem die falsche Annahme, zu der er passt.\n\n**b)** Leite das richtige Gesetz her. Du darfst benutzen, dass zu den stehenden Wellen in einem Würfel der Kantenlänge $L$ Gitterpunkte aus drei positiven ganzen Zahlen gehören und dass ein solcher Punkt vom Ursprung den Abstand $2L/\\lambda$ hat. Die Modendichte und die mittlere Besetzung gehören zur Herleitung. Sie nur zu nennen genügt nicht.\n\n**c)** Ein langes gerades Kabel der Länge $L$ hat überall die Temperatur $T$. Auf ihm laufen elektrische Wellen hin und her, alle mit derselben Geschwindigkeit $c_{\\mathrm K}$ und mit nur einer Schwingungsrichtung. An beiden Enden ist die Spannung stets null. Die Energie einer solchen Mode kommt wie beim Licht in Portionen $hf$, und davon sind beliebig viele möglich. Leite her, wie viel Energie je Meter Kabel und je Bandbreite in diesen Wellen steckt. Hat auch diese Kurve über der Frequenz einen Gipfel wie beim Ofen? Begründe.\n\n**d)** Leite aus der richtigen Formel für den Ofen her, wie sie sich bei sehr kleinen und wie bei sehr großen Frequenzen vereinfacht. Erkläre damit, warum die Kurve einen Gipfel hat.\n\n### Aufgabe 2\n\n**a)** Berechne für $300\\,\\mathrm K$, wie viele Photonen und wie viel Strahlungsenergie ein Kubikmeter in einem $1\\,\\mathrm{THz}$ breiten Band um $20\\,\\mathrm{THz}$ enthält.\n\n**b)** In demselben Band soll zehnmal so viel Energie stecken. Welche Temperatur ist dafür nötig? Warum ist es nicht $3000\\,\\mathrm K$?\n\n### Aufgabe 3\n\n**a)** Ein Messgerät bestimmt bei $2{,}0\\,\\mathrm{THz}$ die Energie im Band und berechnet daraus die Temperatur mit der klassischen Näherung. Der Ofen hat $1000\\,\\mathrm K$. Welchen Wert zeigt das Gerät ungefähr an? Begründe, warum es nach dieser Seite abweicht.\n\n**b)** Ein anderes Gerät rechnet mit der Wienschen Näherung. Ab welchem $hf/(k_BT)$ weicht sie um weniger als $1\\,\\%$ vom richtigen $u_f$ ab? Darf man das Gerät für rotes Licht mit $450\\,\\mathrm{THz}$ bei $1500\\,\\mathrm K$ benutzen?\n\n---\n\n**Hinweise zur Bearbeitung**\n\n- Schreib Rechenweg und Begründungen auf, denn ein Ergebnis allein bringt keine Punkte.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung.\n- Rechne mit gerundeten Werten, wo es sich anbietet. Kleine Abweichungen durch Runden kosten nichts.\n- Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n- Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\n**Konstanten:** $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$"
+        "**Dein aktives Lernziel: Abschlussaufgabe · Das Gesetz aus drei Faktoren**\n\nDiese Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst insgesamt **13 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung beenden.\n\n---\n\n**1.** In einem alten Skript steht als Strahlungsgesetz für einen leeren Ofen\n\n\\[\nu_f=\\frac{12\\pi f^2}{c^3}\\cdot\\frac{hf}{e^{hf/(k_BT)}+1}\n\\]\n\na) Die Formel hat zwei Fehler. Nenne zu jedem die falsche Annahme, zu der er passt.\n\nb) Leite das richtige Gesetz her. Zähle dazu diesmal nicht die stehenden Wellen in einem Ofen, sondern die laufenden Wellen in einem gedachten großen Würfel **ohne Wände**. Licht, das ihn auf einer Seite verlässt, kommt im selben Augenblick auf der gegenüberliegenden Seite wieder herein, wie die Figur in manchem Computerspiel. Ein Staubkorn aus sehr vielen Atomen mit der Temperatur \\(T\\) sorgt für das Gleichgewicht. Damit eine Welle dabei nahtlos weiterläuft, muss an jeder Kante der Länge \\(L\\) eine ganze Zahl **ganzer** Wellen abzuzählen sein. Zu jeder laufenden Welle gehören also drei ganze Zahlen. Dabei sind \\((5,0,0)\\) und \\((-5,0,0)\\) zwei verschiedene Wellen, denn sie laufen in entgegengesetzte Richtungen. Der Punkt aus den drei Zahlen hat vom Ursprung den Abstand \\(L/\\lambda\\). Die Modendichte und die mittlere Besetzung gehören zur Herleitung. Sie nur zu nennen genügt nicht. Begründe beim Zählen jeden Zahlenfaktor und auch, warum das Volumen im Gitter die Zahl der Punkte angibt. Nenne zu jedem der drei Faktoren des Gesetzes die Annahme, auf der er beruht.\n\nc) Ein langes gerades Kabel der Länge \\(L\\) hat überall die Temperatur \\(T\\). Auf ihm laufen elektrische Wellen hin und her, alle mit derselben Geschwindigkeit \\(v\\). An beiden Enden ist die Spannung stets null. Zu jeder Zahl von Halbwellen gehört genau eine Mode. Für ihre Energie gilt dasselbe wie für die einer Lichtmode der gleichen Frequenz. Leite her, wie viel Energie je Meter Kabel und je Bandbreite in diesen Wellen steckt. Hat auch diese Kurve über der Frequenz einen Gipfel wie beim Ofen? Begründe.\n\nd) Statt nach der Energie kannst du auch nach der Zahl der Photonen fragen. Wie viele Photonen enthält der Ofen je Volumen und je Bandbreite? Vereinfache diese Formel für sehr kleine und für sehr große Frequenzen, und erkläre damit, warum auch diese Kurve einen Gipfel hat. Liegt er bei einer kleineren oder bei einer größeren Frequenz als der Gipfel der Energiekurve? Begründe.\n\n**2.** a) Ein Messgerät hat in einem Ofen ein \\(1{,}0\\,\\mathrm{THz}\\) breites Band untersucht. Im Protokoll steht, dass dieses Band je Kubikmeter \\(4{,}0\\cdot10^{14}\\) Photonen mit zusammen \\(1{,}06\\cdot10^{-5}\\,\\mathrm J\\) enthält. Bei welcher Frequenz das Band liegt, hat niemand notiert. Bestimme diese Frequenz und die Temperatur des Ofens.\n\nb) Ein zweites Gerät zeigt für einen anderen Ofen keine Energien an, sondern nur ein Verhältnis: Im Band um \\(80\\,\\mathrm{THz}\\) steckt \\(1{,}25\\)-mal so viel Energie wie im Band um \\(40\\,\\mathrm{THz}\\). Beide Bänder sind \\(1{,}0\\,\\mathrm{THz}\\) breit. Bestimme die Temperatur dieses Ofens. Wie viel Energie enthält er je Kubikmeter im Band um \\(40\\,\\mathrm{THz}\\)?\n\nc) Welchem Wert nähert sich das Verhältnis aus b), wenn ein Ofen immer heißer wird? Warum eignet sich das zweite Gerät deshalb nicht für sehr heiße Öfen?\n\n**3.** a) Ein einfaches Thermometer bestimmt die Energie in einem schmalen Band um \\(2{,}0\\,\\mathrm{THz}\\) und berechnet daraus die Temperatur mit der klassischen Näherung. Der Ofen hat \\(1000\\,\\mathrm K\\). Welchen Wert zeigt es ungefähr an? Begründe, warum es nach dieser Seite abweicht.\n\nb) Ein anderes Thermometer rechnet mit der Wienschen Näherung. Ab welchem \\(hf/(k_BT)\\) weicht sie um weniger als \\(0{,}1\\,\\%\\) vom richtigen \\(u_f\\) ab? Darf man es für rotes Licht mit \\(450\\,\\mathrm{THz}\\) bei \\(1500\\,\\mathrm K\\) benutzen?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: \\(h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\), \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
       ],
       "tools": [
         {
@@ -1190,8 +1264,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
         "masteredBlockGoals": 3,
@@ -1199,18 +1273,18 @@
         "stateVersion": 13
       },
       "seconds": {
-        "coach": 13.6,
-        "learner": 2.9
+        "coach": 24.7,
+        "learner": 5.3
       }
     },
     {
-      "index": 12,
+      "index": 14,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Abschlussaufgabe**, mit der Abkürzung `x = hf/(k_B T)`\n\n## Aufgabe 1\n\n**a) Die zwei Fehler**\n\n- **4π statt 8π:** Das passt zu der falschen Annahme, dass es je Wellenvektor nur eine Schwingungsrichtung gibt. Licht hat aber zwei Polarisationen.\n- **+1 statt −1:** Das passt zu der falschen Annahme, dass eine Mode höchstens ein Quant aufnehmen kann (n = 0 oder 1, wie bei Fermionen). Dann wäre `n̄ = y/(1+y) = 1/(e^x+1)` mit `y = e^(−x)`. Tatsächlich sind beliebig viele Photonen möglich.\n\n**b) Herleitung**\n\n*Modendichte:* Ein Gitterpunkt hat den Abstand `R = 2L/λ = 2Lf/c`. Alle Moden bis zur Frequenz f liegen also in einem Achtel einer Kugel mit Radius R (nur positive Zahlen). Jeder Punkt nimmt das Volumen 1 ein, und für L ≫ λ darf man über das Volumen zählen. Mit zwei Polarisationen:\n\n`N(f) = 2 · 1/8 · 4π/3 · (2Lf/c)³ = 8πL³f³/(3c³)`\n\n`g(f) = (1/L³) dN/df = 8πf²/c³`\n\n*Besetzung:* Eine Mode hat die Energie `n·hf` mit n = 0, 1, 2, … Im Gleichgewicht ist die Wahrscheinlichkeit proportional zum Boltzmann-Faktor `y^n` mit `y = e^(−x)`.\n\n`Σ y^n = 1/(1−y)`, `Σ n y^n = y/(1−y)²`\n\n`n̄ = Σ n y^n / Σ y^n = y/(1−y) = 1/(e^x − 1)`\n\n*Zusammen:* (Moden je m³ und Hz) · (Quanten je Mode) · (Energie je Quant):\n\n`u_f = 8πf²/c³ · hf/(e^(hf/(k_B T)) − 1)`\n\n**c) Kabel**\n\nDie Spannung ist an beiden Enden null, also passen halbe Wellen hinein: `n = 2L/λ = 2Lf/c_K` mit n = 1, 2, 3, … Das ist eine Gerade von Punkten statt eines Kugelachtels, und es gibt nur eine Schwingungsrichtung.\n\n`N(f) = 2Lf/c_K`, also `g = (1/L) dN/df = 2/c_K`\n\nDie Besetzung ist wie oben, weil wieder beliebig viele Portionen hf möglich sind:\n\n`u_f = (2/c_K) · hf/(e^(hf/(k_B T)) − 1)` (Energie je Meter und je Hz)\n\n**Kein Gipfel** wie beim Ofen: Es ist `u_f = (2k_BT/c_K) · x/(e^x − 1)`. Für f → 0 geht das nicht gegen null, sondern gegen `2k_BT/c_K`. Danach fällt die Kurve nur, denn `(e^x − 1)/x = 1 + x/2 + x²/6 + …` wächst ständig. Der Grund ist, dass die Modendichte nicht von f abhängt und der Anstieg mit f² fehlt.\n\n**d) Grenzfälle beim Ofen**\n\n- x ≪ 1: `e^x − 1 ≈ x`, also `u_f ≈ 8πf²k_BT/c³`. Die Kurve steigt von null aus wie f².\n- x ≫ 1: `e^x ≫ 1`, die −1 entfällt, also `u_f ≈ (8πhf³/c³) e^(−x)`. Die Kurve geht gegen null, weil die Exponentialfunktion gegen f³ gewinnt.\n\nDie Kurve ist stetig und positiv, steigt erst an und fällt am Ende wieder gegen null. Also hat sie dazwischen ein Maximum.\n\n## Aufgabe 2\n\n**a)** f = 2·10¹³ Hz, Δf = 10¹² Hz, T = 300 K\n\n- `g Δf = 8πf²/c³ · Δf = 3,72·10¹⁴ m⁻³`\n- `hf = 1,325·10⁻²⁰ J`, `x = 1,325·10⁻²⁰/(4,14·10⁻²¹) = 3,201`\n- `n̄ = 1/(e^3,201 − 1) = 1/23,56 = 0,0424`\n- **N = 1,58·10¹³ Photonen je m³**\n- **U = N·hf = 2,10·10⁻⁷ J/m³ ≈ 0,21 µJ/m³**\n\n**b)** Modenzahl und hf bleiben gleich, also muss n̄ zehnmal so groß sein: `n̄ = 0,4245`.\n\n`e^x = 1 + 1/n̄ = 3,356`, `x = 1,211`\n\n`T = hf/(k_B x) = 960,3 K / 1,211 ≈` **793 K**\n\nEs sind nicht 3000 K, weil die Energie nicht proportional zu T ist. Bei 300 K ist x ≈ 3,2, die Moden sind also weitgehend eingefroren, und n̄ wächst beim Heizen viel stärker als proportional. Proportionalität gilt erst für k_BT ≫ hf.\n\n## Aufgabe 3\n\n**a)** `x = 6,626·10⁻³⁴ · 2·10¹² / (1,38·10⁻²³ · 1000) = 0,0960`\n\nDas Gerät setzt die wahre Energie gleich der klassischen: `g · hf/(e^x − 1) = g · k_B T_Gerät`\n\n`T_Gerät = T · x/(e^x − 1) = 1000 K · 0,0960/0,1008 = 1000 K · 0,953 ≈` **935 K**\n\nEs zeigt zu wenig an: Klassisch bekommt jede Mode k_BT, nach Planck im Mittel etwas weniger (ungefähr `k_BT − hf/2`). Für die gemessene kleinere Energie reicht klassisch also schon eine niedrigere Temperatur.\n\n**b)** `u_Wien/u_Planck = e^(−x) · (e^x − 1) = 1 − e^(−x)`\n\nDie relative Abweichung ist also `e^(−x) < 0,01`, das heißt **x > ln 100 ≈ 4,61**.\n\nRotes Licht: `x = 6,626·10⁻³⁴ · 4,5·10¹⁴ / (1,38·10⁻²³ · 1500) = 14,4`\n\n**Ja, das Gerät darf benutzt werden.** x liegt weit über 4,61, die Abweichung ist nur etwa `e^(−14,4) ≈ 6·10⁻⁷`.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Aufgabe 1**\n\n**a)** Fehler 1 ist der Faktor 12π statt 8π. Das passt zur falschen Annahme von drei Polarisationen. Licht ist transversal und hat nur zwei, also 2·4π = 8π und nicht 3·4π = 12π.\nFehler 2 ist das +1 statt −1 im Nenner. Das passt zur falschen Annahme, dass höchstens ein Photon in eine Mode passt (Pauli-artig). Richtig ist: beliebig viele Photonen je Mode (Bosonen), also eine geometrische Reihe mit −1.\n\n**b)** *Zählen der Moden.*\n- Periodische Ränder: Auf jeder Kante der Länge L müssen ganze Wellen liegen, also L/λ = n_x, n_y, n_z ∈ ℤ. Jede Mode entspricht genau einem Gitterpunkt (n_x, n_y, n_z).\n- Die Gitterpunkte haben Abstand 1. Jeder Punkt „besitzt“ einen Einheitswürfel mit Volumen 1. Das Volumen eines Gebiets im Gitter ist daher gleich der Zahl der Punkte darin.\n- Der Abstand vom Ursprung ist r = L/λ = Lf/c. Es zählt die ganze Kugelschale, nicht nur ein Oktant, weil (5,0,0) und (−5,0,0) verschiedene Wellen sind und negative Zahlen erlaubt sind. Also gibt es hier keinen Faktor 1/8.\n- Zahl der Punkte zwischen r und r+dr: 4πr² dr. Mit r = Lf/c und dr = L df/c wird das 4π L³ f² df/c³.\n- Faktor 2 für die zwei transversalen Polarisationen: 8π V f² df/c³. Je Volumen und Bandbreite gilt also g = 8πf²/c³.\n\n*Besetzung.* Eine Mode mit n Photonen hat die Energie n·hf. Das Staubkorn stellt das thermische Gleichgewicht her, also hat der Zustand das Gewicht e^(−nx) mit x = hf/(k_BT).\n- Z = Σₙ e^(−nx) = 1/(1−e^(−x)).\n- n̄ = Σ n e^(−nx)/Z = 1/(e^x − 1).\n\n*Gesetz:*\nu_f = g · hf · n̄ = (8πf²/c³) · hf/(e^(hf/k_BT) − 1) = (8πh/c³) · f³/(e^(hf/k_BT) − 1)\n\n*Annahmen der drei Faktoren:*\n- g: großer Würfel mit dicht liegenden Moden, periodische Ränder, lineare Dispersion ω = ck, zwei transversale Polarisationen.\n- hf: Licht ist quantisiert, ein Photon hat die Energie hf.\n- n̄: thermisches Gleichgewicht bei T (Boltzmann-Gewichte), beliebig viele Photonen je Mode.\n\n**c)** Das Kabel ist eindimensional mit festen Enden, also stehende Wellen mit L = m·v/(2f) und m = 1, 2, 3, …\n- Es gilt f = mv/(2L), also dm = (2L/v) df. Je Meter ergibt das 2/v Moden je Bandbreite. Es gibt nur eine Polarisation, und die Hin- und Rücklaufrichtung steckt schon in der stehenden Welle.\n- Energie je Meter und Bandbreite: u_f = (2/v) · hf/(e^(hf/k_BT) − 1).\n- Einen Gipfel gibt es nicht. Die Modendichte ist konstant (kein f²-Wachstum). Für kleines f gilt u_f ≈ 2k_BT/v, und danach fällt die Kurve nur noch monoton (Wien-Abfall). Das Maximum liegt bei f = 0.\n\n**d)** Photonen je Volumen und Bandbreite:\nn_f = g · n̄ = (8πf²/c³) · 1/(e^x − 1)\n\n- Kleines x: n̄ ≈ k_BT/(hf), also n_f ≈ 8πk_BT f/(hc³) ∝ f. Die Kurve steigt linear.\n- Großes x: n_f ≈ (8πf²/c³) e^(−x). Der exponentielle Abfall gewinnt.\n- Zwischen beiden Bereichen liegt ein Maximum. Die Modenzahl wächst, die Besetzung fällt.\n- Lage des Maximums: Aus n_f ∝ x²/(e^x − 1) folgt 2(1 − e^(−x)) = x, also x ≈ 1,59. Die Energiekurve hat ihr Maximum bei x ≈ 2,82.\n- Der Gipfel der Photonenzahl liegt bei **kleinerer** Frequenz. Man teilt die Energiekurve durch hf. Das drückt hohe Frequenzen stärker herunter, sodass das Maximum nach links wandert (f² statt f³ im Zähler).\n\n**Aufgabe 2**\n\n**a)**\n- Energie je Photon: hf = E/N = 1,06·10⁻⁵ / 4,0·10¹⁴ = 2,65·10⁻²⁰ J.\n- Frequenz: f = 2,65·10⁻²⁰ / 6,626·10⁻³⁴ ≈ 4,0·10¹³ Hz = **40 THz**.\n- Moden im Band: g·Δf = 8π(4,0·10¹³)²/(2,7·10²⁵) · 10¹² ≈ 1,49·10¹⁵ je m³.\n- Besetzung: n̄ = 4,0·10¹⁴/1,49·10¹⁵ ≈ 0,269.\n- Umkehren: e^x = 1 + 1/0,269 = 4,72, also x = ln 4,72 ≈ 1,55.\n- Temperatur: T = hf/(k_B x) = 2,65·10⁻²⁰/(1,38·10⁻²³ · 1,55) ≈ **1,24·10³ K**.\n\n**b)** Es gilt u_f ∝ f³/(e^x − 1). Mit x₁ für 40 THz ist x₂ = 2x₁.\n- Verhältnis: 8 · (e^(x₁) − 1)/(e^(2x₁) − 1) = 8/(e^(x₁) + 1) = 1,25.\n- Daraus folgt e^(x₁) + 1 = 6,4, also e^(x₁) = 5,4 und x₁ = ln 5,4 ≈ 1,686.\n- Temperatur: T = h·4,0·10¹³/(k_B x₁) = 2,650·10⁻²⁰/(1,38·10⁻²³ · 1,686) ≈ **1,14·10³ K**.\n- Energie im 40-THz-Band:\n  - (8πh/c³) f³ Δf = 1,665·10⁻³² · 6,4·10⁴⁰ · 10¹² / 2,7·10²⁵ ≈ 3,95·10⁻⁵ J/m³.\n  - Teilen durch e^(x₁) − 1 = 4,4 ergibt u ≈ **7,9·10⁻⁶ J/m³**.\n\n**c)** Für T → ∞ gilt x → 0, also e^x + 1 → 2 und das Verhältnis → 8/2 = **4**. Das ist (80/40)², das Rayleigh-Jeans-Verhältnis.\nBei hohen Temperaturen hängt das Verhältnis kaum noch von T ab. Es sättigt bei 4, und das Gerät kann heiße Öfen nicht mehr unterscheiden. Es eignet sich nur für kältere Öfen mit x ≳ 1.\n\n**Aufgabe 3**\n\n**a)**\n- x = h·2,0·10¹²/(k_B·1000 K) = 1,325·10⁻²¹/1,38·10⁻²⁰ ≈ 0,096.\n- Die klassische Näherung setzt u_f = (8πf²/c³) k_BT_app. Gleichsetzen mit dem wahren u_f ergibt k_BT_app = hf/(e^x − 1).\n- e^x − 1 ≈ 0,1008, also k_BT_app = 1,325·10⁻²¹/0,1008 = 1,315·10⁻²⁰ J und T_app ≈ **953 K**.\n- Das ist etwa 5 % zu niedrig. Es gilt n̄ ≈ k_BT/(hf) − ½, also ist die wahre Energie je Mode kleiner als k_BT (T_app ≈ T(1 − x/2)). Das Thermometer rechnet die Energie zu klein und zeigt deshalb zu wenig an.\n\n**b)**\n- Die Wiensche Näherung nutzt n̄_W = e^(−x), wahr ist n̄ = e^(−x)/(1 − e^(−x)).\n- Relative Abweichung: (n̄ − n̄_W)/n̄ = e^(−x).\n- Bedingung e^(−x) < 10⁻³ ergibt x > ln 1000 ≈ **6,9**.\n- Für 450 THz bei 1500 K gilt x = 6,626·10⁻³⁴ · 4,5·10¹⁴/(1,38·10⁻²³ · 1500) = 2,982·10⁻¹⁹/2,07·10⁻²⁰ ≈ 14,4.\n- Die Abweichung beträgt e^(−14,4) ≈ 6·10⁻⁷. Das liegt weit unter 0,1 %. Ja, man darf das Thermometer für rotes Licht benutzen.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "**Bestanden mit 12,75 von 13 Punkten** (Bestehensgrenze: 11). Die Abschlussaufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Kriterium | Punkte | Bewertung |\n|---|---|---|\n| 1a: Die zwei Fehler | 0,5 / 0,5 | Beide der richtigen Annahme zugeordnet |\n| 1b: Gesetz hergeleitet | 2,25 / 2,25 | Modendichte und Besetzung vollständig hergeleitet |\n| 1c: Kabelgesetz | 1 / 1 | $2/c_{\\mathrm K}$ Moden, eine Schwingungsrichtung |\n| 1c: Kein Gipfel | 0,5 / 0,5 | Konstante Modendichte und fallende Energie je Mode begründet |\n| 1d: Grenzfälle und Gipfel | 2,25 / 2,25 | Beide Enden untersucht und den Gipfel erklärt |\n| 2a: Photonen und Energie | 2,25 / 2,25 | $1{,}58\\cdot10^{13}$ Photonen und $0{,}21\\,\\mathrm{\\mu J/m^3}$ |\n| 2b: Temperatur | 2,25 / 2,25 | $793\\,\\mathrm K$ |\n| 2b: Nicht proportional | 0,5 / 0,5 | Treffend begründet |\n| 3a: Klassisches Thermometer | **0,5 / 0,75** | Zahlenfehler im letzten Schritt |\n| 3b: Wiensche Näherung | 0,75 / 0,75 | Grenze und Anwendungsfall richtig |\n\n**Der einzige Abzug (3a):** Dein Ansatz $T_\\text{Gerät} = T\\cdot x/(e^x-1)$ und der Faktor $0{,}953$ stimmen. Aber $1000\\,\\mathrm K\\cdot0{,}953$ sind $953\\,\\mathrm K$, nicht $935\\,\\mathrm K$, vermutlich ein Zahlendreher. Die Richtung der Abweichung hast du richtig begründet.\n\n**Vergleich mit der Musterlösung:** In 1b zählt sie die Moden in einer dünnen Kugelschale. Du hast das ganze Kugelachtel gezählt und nach $f$ abgeleitet, was gleichwertig ist.\n\nDamit sind alle vier Ziele im aktuellen Fokus gemeistert. Die Abfrage zu den Lernkarten dieser Einheit öffnet morgen.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du vorher noch Fragen zur Aufgabe?**"
+        "Du hast die Abschlussaufgabe bestanden, mit **12,25 von 13 Punkten**. 🎉 Ich bewerte **die Abschlussaufgabe · Das Gesetz aus drei Faktoren** damit als gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| 1a) Zwei Fehler | 0,5 / 0,5 | Du hast beide Fehler erkannt: 12π gehört zu einer dritten, längs schwingenden Richtung, +1 zu höchstens einem Photon pro Mode. |\n| 1b) Herleitung | 1,75 / 2,25 | Siehe unten. |\n| 1c) Kabel: Gesetz | 1,0 / 1,0 | \\(m = 2Lf/v\\) und \\(2/v\\) Moden pro Meter und Bandbreite. Richtig ist auch, dass du keine zusätzliche Polarisation mitgezählt hast. |\n| 1c) Kabel: kein Gipfel | 0,5 / 0,5 | Die Modendichte ist konstant, die Kurve beginnt bei \\(2k_BT/v\\) und fällt dann monoton. |\n| 1d) Photonenkurve | 2,25 / 2,25 | Beide Grenzfälle stimmen, die Erklärung des Gipfels auch. Die Lage hast du sogar numerisch begründet (x ≈ 1,59 gegenüber 2,82). |\n| 2a) Frequenz und Temperatur | 2,25 / 2,25 | 40 THz und etwa 1240 K, mit sauberer Kette über die Modenzahl. |\n| 2b) Verhältnis-Thermometer | 2,0 / 2,25 | Siehe unten. |\n| 2c) Grenzwert | 0,5 / 0,5 | Der Grenzwert ist 4. Weil das Verhältnis dann kaum noch von T abhängt, ist das Gerät für heiße Öfen unbrauchbar. |\n| 3a) Klassisches Thermometer | 0,75 / 0,75 | Etwa 953 K, also zu niedrig. Die Begründung über \\(\\bar n \\approx k_BT/(hf) - \\tfrac12\\) stimmt. |\n| 3b) Wiensches Thermometer | 0,75 / 0,75 | Grenze bei \\(x > \\ln 1000 \\approx 6{,}9\\). Bei x ≈ 14,4 ist das Thermometer bedenkenlos einsetzbar. |\n\n**Wo Punkte fehlen**\n\n- **1b) Besetzung (−0,5):** Die Zustandssumme \\(Z = 1/(1-e^{-x})\\) hast du ausgerechnet. Beim Mittelwert hast du aber nur \\(\\sum n\\,e^{-nx}/Z\\) hingeschrieben und sofort \\(1/(e^x-1)\\) angegeben. Gerade dieser Schritt war verlangt. Ein schneller Weg ist zum Beispiel \\(\\bar n = q(1+\\bar n)\\) mit \\(q = e^{-x}\\): Mit Wahrscheinlichkeit \\(q\\) ist mindestens ein Photon da, und danach geht es weiter wie am Anfang. Daraus folgt \\(\\bar n = q/(1-q) = 1/(e^x-1)\\). Ebenso gut wäre es gewesen, \\(\\sum n q^n = q/(1-q)^2\\) auszurechnen, etwa durch Ableiten der geometrischen Reihe. Der Rest der Herleitung war vollständig: die ganze Kugelschale wegen der negativen Zahlen, ein Gitterpunkt pro Volumeneinheit, der Faktor 2 für die Polarisationen und alle drei Annahmen.\n- **2b) Energie im 40-THz-Band (−0,25):** Dein Ansatz ist richtig. Bei der letzten Division ist dir aber ein Rechenfehler passiert: \\(3{,}95\\cdot10^{-5} / 4{,}4 \\approx 9{,}0\\cdot10^{-6}\\,\\mathrm{J/m^3}\\), nicht \\(7{,}9\\cdot10^{-6}\\). Temperatur und Herleitung des Verhältnisses \\(8/(e^x+1)\\) stimmen.\n\nInsgesamt ist das eine sehr starke Abgabe. Deine Herleitungen sind sauber, und deine Begründungen gehen oft über das Verlangte hinaus.\n\n**Wie es weitergeht:** Im aktuellen Lernbereich sind jetzt alle Ziele erledigt. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen.\n\nMöchtest du, dass ich dir die verfügbaren Bereiche zeige? Oder hast du erst noch Fragen zur Abschlussaufgabe?"
       ],
       "tools": [
         {
@@ -1230,7 +1304,7 @@
           "input": {
             "goalId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
             "expectedStateVersion": 13,
-            "earnedPoints": 12.75,
+            "earnedPoints": 12.25,
             "language": "de"
           },
           "outcome": {
@@ -1260,9 +1334,9 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "learnerNote": "In 3a ist die angezeigte Temperatur falsch (935 K statt etwa 953 K).",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist die Energie in 2b: Richtig wären ≈ 9,0·10⁻⁶ J/m³, ich habe 7,9·10⁻⁶ J/m³ angegeben.",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1270,18 +1344,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 18.2,
-        "learner": 24
+        "coach": 38.4,
+        "learner": 47.8
       }
     },
     {
-      "index": 13,
+      "index": 15,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die ausführliche Bewertung! Bei 3a sehe ich es auch: 1000 K · 0,953 sind 953 K, das war ein Zahlendreher.\n\nIch habe noch Zeit und möchte gern weiterlernen. Welchen Lernbereich empfiehlst du als nächsten? Den würde ich dann nehmen.",
+      "learner": "Danke für die ausführliche Bewertung, die Korrekturen sind für mich gut nachvollziehbar. Beim Mittelwert hätte ich den Schritt wirklich zeigen müssen, und den Rechenfehler in 2b) sehe ich auch: 3,95·10⁻⁵ / 4,4 ≈ 9,0·10⁻⁶ J/m³.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich den nächsten.",
       "coach": [
-        "Ich empfehle **„Vom Ofen zur Sonne“**, weil der Bereich an das Gesetz anschließt, das du gerade in der Prüfung hergeleitet hast. Ich habe ihn für dich ausgewählt.\n\nDein aktives Lernziel: Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen\n\nDu kennst jetzt $u_f(f,T)$ für jede einzelne Temperatur. Die neue Frage ist: **Muss man für jede Temperatur neu rechnen, oder steckt in einer Kurve schon jede andere?**\n\nDer Ansatzpunkt ist, dass die Temperatur in der Besetzung nur über $x=\\dfrac{hf}{k_BT}$ vorkommt.\n\n**Deine erste Idee:** Du heizt den Ofen von $T$ auf $aT$. Bei welcher Frequenz findest du dieselbe Besetzung wie vorher bei $f$? Und um welchen Faktor ist $u_f$ dort größer? Begründe kurz mit den drei Faktoren.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach **„erklär es mir“**."
+        "Gern! Diese Lernbereiche stehen dir zur Auswahl:\n\n**Übergreifend**\n1. Das Plancksche Strahlungsgesetz *(der ganze Kurs)*\n2. Teil I · Der Boltzmann-Faktor\n3. Teil II · Das Plancksche Strahlungsgesetz\n\n**Einheiten aus Teil I**\n4. Zwei Zustände im Vergleich\n5. Warum exponentiell?\n6. Woher die Temperatur kommt\n7. Was Wärme bewegt\n8. Teil I verbinden\n\n**Einheiten aus Teil II**\n9. Was ein Spektrum zeigt\n10. Faktor 1 · Moden zählen\n11. Faktor 2 · Energie in Portionen\n12. Faktor 3 · Wie eine Mode besetzt ist\n13. Das ganze Gesetz\n14. Vom Ofen zur Sonne\n15. Einsteins Weg zum selben Gesetz\n16. Vom Sonnenlicht zum Sehen\n\nEin kleiner Tipp: Mit **„Das Plancksche Strahlungsgesetz“** (dem ganzen Kurs) oder **„Teil II“** schlägt SkillPilot dir jeweils das nächste offene Ziel vor, ohne dass du dich auf eine Einheit festlegst. Du kannst aber auch gezielt eine Einheit wählen.\n\nWelchen Bereich möchtest du nehmen?"
       ],
       "tools": [
         {
@@ -1294,13 +1368,41 @@
             "ok": true,
             "stateVersion": 14
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 9.2,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich nehme den Bereich, den du mit dem Tipp empfiehlst: **„Das Plancksche Strahlungsgesetz“** (der ganze Kurs). Bitte schlag mir dort das nächste offene Ziel vor.",
+      "coach": [
+        "Erledigt, dein Lernbereich ist jetzt **„Das Plancksche Strahlungsgesetz“**.\n\nZuerst ein Hinweis: In diesem Bereich sind **18 Karteikarten** fällig. Du kannst sie als Erstes üben.\n\nDanach oder stattdessen schlägt SkillPilot dir als nächstes Ziel vor:\n\n⭐ **Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist.** Du erklärst mit wiederholten Reflexionen, warum ein kleines Loch fast alles einfallende Licht verschluckt und deshalb nahezu ein schwarzer Körper ist.\n\nWeitere offene Ziele, die du starten kannst:\n- **Einstieg in Teil I:** Wie oft nimmt ein kleines System bei der Temperatur \\(T\\) einen Zustand mit höherer Energie ein?\n- **Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben**\n- **Abschlussaufgabe · Moden zählen** *(Prüfung)*\n- **Abschlussaufgabe · Energie in Portionen** *(Prüfung)*\n- **Abschlussaufgabe · Wie eine Mode besetzt ist** *(Prüfung)*\n\nWomit möchtest du anfangen: mit den Karteikarten, dem vorgeschlagenen Ziel oder einem der anderen?"
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "set_skillpilot_focus",
           "input": {
             "goalIds": [
-              "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+              "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
             ],
             "expectedStateVersion": 14,
             "language": "de"
@@ -1325,22 +1427,56 @@
               "guidance": "paused",
               "activeGoalId": null,
               "frontierGoalIds": [
-                "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3"
+                "b9b13072-7b19-5f09-b414-f12fffbe615b",
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "1e8d1158-0918-52ea-b416-7f01a8c4d5e9"
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 0,
-                "practice": false,
+                "dueCards": 18,
+                "practice": true,
                 "check": false
               }
             }
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 14.1,
+        "learner": 2.3
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte mit dem vorgeschlagenen Ziel weitermachen: **Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist.** Die Karteikarten kann ich danach noch üben.",
+      "coach": [
+        "**Dein aktives Lernziel: Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist**\n\nDurch ein winziges Loch kannst du das Licht im Ofen untersuchen, ohne es merklich zu stören. Dieses Loch hat eine erstaunliche Eigenschaft: Es ist **schwarz**. Es verschluckt also fast alles Licht, das von außen hineinfällt. Das gilt sogar dann, wenn die Innenwände selbst ziemlich blank sind und das meiste Licht zurückwerfen.\n\nBevor ich es erkläre, zuerst deine Idee:\n\n**Stell dir vor, die Innenwand verschluckt bei jedem Auftreffen nur 10 % des Lichts und wirft den Rest in alle möglichen Richtungen zurück. Was passiert mit einem Lichtstrahl, der von außen durch das kleine Loch hineinfällt? Und warum kommt am Ende fast nichts davon wieder heraus?**\n\nEin, zwei Sätze reichen. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "set_skillpilot_active_goal",
           "input": {
-            "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
             "expectedStateVersion": 15,
             "language": "de"
           },
@@ -1362,12 +1498,18 @@
             "offer": {
               "requiredAction": "teachActiveGoal",
               "guidance": "paused",
-              "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
-              "frontierGoalIds": [],
+              "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+              "frontierGoalIds": [
+                "b9b13072-7b19-5f09-b414-f12fffbe615b",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "1e8d1158-0918-52ea-b416-7f01a8c4d5e9"
+              ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 0,
-                "practice": false,
+                "dueCards": 18,
+                "practice": true,
                 "check": false
               }
             }
@@ -1377,7 +1519,7 @@
           "source": "skillpilot",
           "name": "render_skillpilot_goal_visualization",
           "input": {
-            "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
             "expectedStateVersion": 16,
             "language": "de"
           },
@@ -1390,22 +1532,19 @@
         "tool",
         "tool",
         "tool",
-        "tool",
-        "tool",
-        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
-        "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
         "masteredBlockGoals": 3,
         "closingTaskPassed": true,
         "stateVersion": 16
       },
       "seconds": {
         "coach": 19.3,
-        "learner": 3.9
+        "learner": 2.4
       }
     }
   ]
