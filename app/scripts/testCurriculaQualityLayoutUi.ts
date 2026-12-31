@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser, type Page, type Route } from 'playwright'
+import { COMIC_UNITS } from '../src/generated/comicIndex'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { goalBookDefinitionById, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
 import { startViteTestServer } from './viteTestServer'
@@ -129,6 +130,27 @@ const checkCourseDescriptions = async (page: Page, language: 'de' | 'en') => {
   await collapse.click()
   assert(await expand.getAttribute('aria-expanded') === 'false' && !(await description.innerText()).includes(end),
     `collapsing the ${language} course description restores the short preview`)
+}
+
+/** The comics are pages of their own. The way back from them ends at the course the visitor left, not at the top of the directory. */
+const checkWayBackFromComics = async (browser: Browser, url: string) => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 664 } })
+  await configurePage(page)
+  const [overview, course] = curriculaPayload.curricula
+  await page.route('**/api/ui/curricula', (route) => route.fulfill({
+    json: { ...curriculaPayload, curricula: [overview, { ...course, curriculumId: COMIC_UNITS[0].landscapeId }] },
+  }))
+  await page.route('**/comics/**', (route) => route.fulfill({ contentType: 'text/html', body: '<h1>Comics</h1>' }))
+  await page.goto(url)
+  const link = page.getByTestId('curriculum-comics-link')
+  await link.click()
+  await page.waitForURL('**/comics/**')
+  await page.goBack()
+  await link.waitFor()
+  await page.waitForLoadState('networkidle')
+  const box = await link.boundingBox()
+  assert(box && box.y >= 0 && box.y + box.height <= 664, `the way back from the comics ends at their course, not at ${box?.y}`)
+  await page.close()
 }
 
 const loadFailureCases: { name: string; respond: (route: Route) => Promise<void> }[] = [
@@ -444,6 +466,8 @@ try {
 
     await page.close()
   }
+
+  await checkWayBackFromComics(browser, `${server.baseUrl}/scripts/fixtures/curriculaQualityLayoutUi.html`)
 } finally {
   try {
     await browser?.close()

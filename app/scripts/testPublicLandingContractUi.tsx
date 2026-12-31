@@ -1109,6 +1109,45 @@ async function assertFirstVisitLanguage(browser: Browser, baseUrl: string) {
   }
 }
 
+/** The comics are pages of their own. Every way back from them ends at the box that offers them, not at the top of the start page. */
+async function assertWayBackFromComics(browser: Browser, baseUrl: string) {
+  const startPage = new URL(baseUrl).pathname
+  await Promise.all([{ width: 1_280, height: 768 }, { width: 375, height: 664 }].map(async (viewport) => {
+    const context = await browser.newContext({ locale: 'de-DE', viewport })
+    try {
+      const page = await context.newPage()
+      page.setDefaultTimeout(10_000)
+      // As in a build, the styles are there before the page is drawn.
+      await page.route((url) => url.pathname === startPage, async (route) => {
+        const response = await route.fetch()
+        await route.fulfill({ response, body: (await response.text()).replace('</head>', '<link rel="stylesheet" href="/src/index.css"></head>') })
+      })
+      await page.route('**/comics/de', (route) => route.fulfill({ contentType: 'text/html', body: `<a href="${startPage}#teaching">SkillPilot</a>` }))
+      const box = page.getByTestId('public-landing-panel-teaching')
+      const assertBoxInSight = async (way: string) => {
+        await box.waitFor()
+        await page.waitForLoadState('networkidle')
+        const { top, bottom } = await box.evaluate((element) => element.getBoundingClientRect().toJSON() as DOMRect)
+        assert(top >= 0 && bottom <= viewport.height, `${viewport.width} px, ${way}: the box for teachers is in sight, not at ${top} to ${bottom}`)
+      }
+
+      await page.goto(baseUrl)
+      await box.waitFor()
+      assert.equal(await page.evaluate(() => window.scrollY), 0, 'a first visit begins at the top')
+      await page.getByTestId('public-landing-action-comics').click()
+      await page.waitForURL('**/comics/de')
+      await page.goBack()
+      await assertBoxInSight('back button')
+      await page.getByTestId('public-landing-comics').click()
+      await page.waitForURL('**/comics/de')
+      await page.getByRole('link', { name: 'SkillPilot' }).click()
+      await assertBoxInSight('link of the comics')
+    } finally {
+      await context.close()
+    }
+  }))
+}
+
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 // Whoever shares a link shows the idea: the page names one picture for both previews, and it is the one of the repository.
 const file = (path: string) => readFileSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)))
@@ -1140,6 +1179,7 @@ try {
 
   await assertStaticLayoutStylesCancelRunningTransitions(browser)
   await assertFirstVisitLanguage(browser, baseUrl)
+  await assertWayBackFromComics(browser, baseUrl)
 
   for (const language of ['de', 'en'] as const) {
     for (const viewport of [
