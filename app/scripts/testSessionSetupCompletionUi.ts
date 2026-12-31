@@ -146,6 +146,8 @@ const installApi = async (page: Page) => {
     deletionRequests: 0,
     lastDeletionConfirmation: '',
   }
+  // The previews of the comics come from the build and are missing in a fresh checkout.
+  await page.route('**/comics/**/*.thumb.webp', (route) => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640"/>' }))
   await page.route('**/api/ui/**', async (route) => {
     const request = route.request()
     const url = new URL(request.url())

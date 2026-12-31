@@ -222,7 +222,8 @@ const overTheMap = (width: number) => visit(width, 'learner', async page => {
 
 const fromStartPage = () => visit(1440, 'learner', async page => {
   await page.goto(`${origin}/`)
-  assert.equal(await page.getByTestId('public-landing-action-goal-path').getAttribute('href'), '/weg/induktionsgesetz-und-lenzsche-regel-eb1ea150')
+  await page.getByTestId('public-landing-story-path').click()
+  assert.equal(await page.getByTestId('public-landing-story-action').getAttribute('href'), '/weg/nullstellen-linearer-funktionen-berechnen-4acca6ef')
 })
 
 try {

@@ -193,7 +193,9 @@ try {
   webp(nextStep, repositoryPath('docs/readme/next-step.en.webp'), '-lossless', '1', '-compression_level', '6')
   console.log('docs/readme/next-step.en.webp')
   await (await openPage(browser, 'repository-preview', 1280, 1000, 1)).locator('#preview').screenshot({ path: repositoryPath('docs/readme/social-preview.png') })
-  console.log('docs/readme/social-preview.png')
+  // The website shows the same picture when somebody shares a link to it.
+  await copyFile(repositoryPath('docs/readme/social-preview.png'), repositoryPath('app/public/images/social-preview.png'))
+  console.log('docs/readme/social-preview.png, app/public/images/social-preview.png')
 } finally {
   await browser.close()
   await rm(scratch, { recursive: true, force: true })

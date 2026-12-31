@@ -69,8 +69,8 @@ class GoalPathControllerTest {
                 .andExpect(content().string(containsString("<link rel=\"canonical\" href=\"https://skillpilot.com/weg/induktion-44444444\"")))
                 .andExpect(content().string(containsString("<meta property=\"og:url\" content=\"https://skillpilot.com/weg/induktion-44444444\"")))
                 .andExpect(content().string(containsString("content=\"https://skillpilot.com/path-previews/44444444.de.jpg\"")))
-                .andExpect(content().string(not(containsString("web-app-manifest-512x512"))))
-                .andExpect(content().string(not(containsString("AI Learning Companion"))))
+                .andExpect(content().string(not(containsString("social-preview"))))
+                .andExpect(content().string(not(containsString("Every learner has a next step"))))
                 .andExpect(content().string(containsString("<div id=\"root\"></div>")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         org.assertj.core.api.Assertions.assertThat(html.split("1 Lernziel führt hierher", -1)).hasSize(4);

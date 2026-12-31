@@ -135,11 +135,6 @@ assert(
     < activeClaudeUiSource.indexOf('data-testid="claude-plugin-start"'),
   'the one-time plugin setup action is presented before the everyday Claude start',
 )
-assert.match(
-  sessionSetupSource,
-  /<PublicLandingPanels[\s\S]*accessBanner=\{t\.startPage\.banner\}/u,
-  'the public landing receives the unchanged provider-access banner from SessionSetup',
-)
 const accessLinkTestIdIndex = publicLandingPanelsSource.indexOf(
   'data-testid="public-landing-access-link"',
 )
@@ -153,11 +148,7 @@ assert.match(
   /to="\/faq\/coach-setup"/u,
   'the visible provider-access action keeps the access-comparison route after component extraction',
 )
-assert.match(germanLocaleSource, /\*\*SkillPilot ist kostenlos\.\*\*/u)
-assert.match(germanLocaleSource, /linkLabel: "Zugänge vergleichen"/u)
 assert.doesNotMatch(germanLocaleSource, /nur einen ChatGPT-Account/u)
-assert.match(englishLocaleSource, /\*\*SkillPilot is free\.\*\*/u)
-assert.match(englishLocaleSource, /linkLabel: "Compare access options"/u)
 assert.doesNotMatch(englishLocaleSource, /only need a ChatGPT account/u)
 
 assert.match(claudeAdapterSource, /requestClaudeV1Start\(\{/u)

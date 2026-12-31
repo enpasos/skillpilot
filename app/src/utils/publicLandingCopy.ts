@@ -2,7 +2,6 @@ import type { LabelLanguage } from './filterLabels'
 
 export interface PublicLandingCopy {
   sectionLabel: string
-  opensInNewTab: string
   learning: {
     title: string
     eyebrow: string
@@ -20,26 +19,22 @@ export interface PublicLandingCopy {
     primaryAction: string
     quickstartAction: string
     faqAction: string
-    accessSummary: string
+    /** What a learner needs, in one sentence. What is still being tried out stands in the comparison. */
+    access: { text: string; compareAction: string }
+  }
+  courses: {
+    title: string
+    allAction: string
   }
   teaching: {
     title: string
     description: string
-    primaryAction: string
-  }
-  curricula: {
-    title: string
-    description: string
-    mapVideoAction: string
-    explorerAction: string
-    goalPathAction: string
-    goalBookAction: string
+    /** An edition without the public comics and books only plans courses. */
+    planningDescription: string
     comicsAction: string
-    championsAction: string
-  }
-  oer: {
-    logoAlt: string
-    licensingAction: string
+    goalBookAction: string
+    planningAction: string
+    license: string
   }
   footer: {
     statistics: string
@@ -52,10 +47,9 @@ export interface PublicLandingCopy {
 const COPY: Record<LabelLanguage, PublicLandingCopy> = {
   de: {
     sectionLabel: 'Einstiege nach Anliegen',
-    opensInNewTab: 'Öffnet in einem neuen Tab',
     learning: {
       title: 'Dein Lernen.\nDein Tempo.',
-      eyebrow: 'Verstehen. Üben. Weiterkommen.',
+      eyebrow: 'Du hast immer einen nächsten Schritt.',
       imageCaption: 'KI-generiert',
       story: {
         label: 'So lernst du mit SkillPilot, in fünf Bildern',
@@ -78,26 +72,23 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       primaryAction: 'Jetzt lernen',
       quickstartAction: '5-Minuten-Quickstart',
       faqAction: 'FAQ',
-      accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
+      access: {
+        text: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (ab 18 Jahren) oder ChatGPT Desktop.',
+        compareAction: 'Zugänge vergleichen',
+      },
+    },
+    courses: {
+      title: 'Was möchtest du lernen?',
+      allAction: 'Alle Kurse ansehen',
     },
     teaching: {
-      title: 'Kurse planen',
-      description: 'Organisiere lokale Kurse und Lernpläne für deine Lernenden.',
-      primaryAction: 'Kursorganisation öffnen',
-    },
-    curricula: {
-      title: 'Curricula & Lernziele',
-      description: 'Erkunde Lernkarten und Lernzielbücher oder hilf mit, Curricula praxistauglich zu machen.',
-      mapVideoAction: 'Physik-Lernkarte ansehen · 1 Min.',
-      explorerAction: 'Lernkarte erkunden',
-      goalPathAction: 'Ganzer Weg zum',
-      goalBookAction: 'Lernzielbuch',
+      title: 'Für den Unterricht',
+      description: 'Ideen-Comics zum Ausdrucken, Lernzielbücher als PDF und Lernpläne für deine Kurse. Comics und Bücher öffnest du ohne Anmeldung.',
+      planningDescription: 'Organisiere lokale Kurse und Lernpläne für deine Lernenden.',
       comicsAction: 'Ideen-Comics',
-      championsAction: 'Curriculum-Champion werden',
-    },
-    oer: {
-      logoAlt: 'Globales Logo für Open Educational Resources (OER)',
-      licensingAction: 'Logo & Lizenz',
+      goalBookAction: 'Lernzielbücher',
+      planningAction: 'Kurse planen',
+      license: 'Offene Bildungsressourcen (OER) unter CC BY 4.0',
     },
     footer: {
       statistics: 'Statistiken',
@@ -108,10 +99,9 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
   },
   en: {
     sectionLabel: 'Entry points by need',
-    opensInNewTab: 'Opens in a new tab',
     learning: {
       title: 'Your learning.\nYour pace.',
-      eyebrow: 'Understand. Practise. Progress.',
+      eyebrow: 'Every learner has a next step.',
       imageCaption: 'AI-generated',
       story: {
         label: 'Learning with SkillPilot in five pictures',
@@ -135,26 +125,23 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       primaryAction: 'Learn now',
       quickstartAction: '5-minute quickstart',
       faqAction: 'FAQ',
-      accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',
+      access: {
+        text: 'SkillPilot is free and in beta. To learn, you need Claude Pro (18 and over) or ChatGPT Desktop.',
+        compareAction: 'Compare access options',
+      },
+    },
+    courses: {
+      title: 'What would you like to learn?',
+      allAction: 'See all courses',
     },
     teaching: {
-      title: 'Plan courses',
-      description: 'Organize local courses and learning plans for your learners.',
-      primaryAction: 'Open course organization',
-    },
-    curricula: {
-      title: 'Curricula & learning goals',
-      description: 'Explore learning maps and learning goal books, or help make curricula work in practice.',
-      mapVideoAction: 'Watch the physics map tour · 1 min',
-      explorerAction: 'Explore the learning map',
-      goalPathAction: 'Whole path to the',
-      goalBookAction: 'Learning goal book',
+      title: 'For teaching',
+      description: 'Idea comics to print, learning goal books as PDF and learning plans for your courses. Comics and books open without an account.',
+      planningDescription: 'Organize local courses and learning plans for your learners.',
       comicsAction: 'Idea comics',
-      championsAction: 'Become a Curriculum Champion',
-    },
-    oer: {
-      logoAlt: 'Global Open Educational Resources (OER) logo',
-      licensingAction: 'Logo & license',
+      goalBookAction: 'Learning goal books',
+      planningAction: 'Plan courses',
+      license: 'Open educational resources (OER) under CC BY 4.0',
     },
     footer: {
       statistics: 'Statistics',

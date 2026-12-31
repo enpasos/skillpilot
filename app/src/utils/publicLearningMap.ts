@@ -157,6 +157,32 @@ export function publicMapStart(search: string, language: Language) {
   }
 }
 
+/** A box of the start page: a school subject with all its levels, or a course outside the school. */
+export interface StartPageCourse {
+  path: string
+  name: string
+  place: string
+  look: CourseLook
+  level: 'school' | 'university'
+  levelTitle: string
+  /** The subject by which the choice of courses is filtered. A single course opens its map at once. */
+  subject: string | null
+}
+
+/** The courses of the start page. A subject stands there as soon as one of its courses is finished. */
+export function startPageCourses(language: Language): StartPageCourse[] {
+  const subjects = Object.entries(SCHOOL_SUBJECTS).flatMap(([id, titles]): StartPageCourse[] => {
+    const finished = FINISHED_SCHOOL_COURSES.filter(({ landscapeId }) => landscapeId === id)
+    if (!finished.length) return []
+    const upToAbitur = finished.some(({ course }) => SCHOOL_COURSES[course].stage === 'SekII')
+    return [{ path: PUBLIC_LEARNING_MAP_PATH, name: titles[language], place: 'Gymnasium', look: titles.look, level: 'school', subject: id,
+      levelTitle: upToAbitur ? { de: 'Bis zum Abitur', en: 'Up to the Abitur' }[language] : SCHOOL_COURSES.seki.title[language] }]
+  })
+  return [...subjects, ...UNIVERSITY_COURSES.map(({ landscapeId, subject, look, title }): StartPageCourse => ({
+    path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, name: title[language], place: SCHOOL_SUBJECTS[subject][language], look,
+    level: 'university', levelTitle: { de: 'Hochschule', en: 'University' }[language], subject: null }))]
+}
+
 export const opensCourseChoice = (search: string) => new URLSearchParams(search).get(OPEN_MAP_PARAMETER) === COURSE_CHOICE
 export const opensLearningMapAtOnce = (search: string) => new URLSearchParams(search).get(OPEN_MAP_PARAMETER) === '1' || opensCourseChoice(search)
 

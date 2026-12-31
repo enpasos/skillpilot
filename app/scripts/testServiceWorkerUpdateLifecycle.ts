@@ -127,7 +127,8 @@ const server = createServer(async (request, response) => {
       response.end(currentVersion.index)
       return
     }
-    if (pathname.startsWith('/comics/')) {
+    // Only the page of a comic counts. The start page shows small previews of some comics, and they are ordinary files.
+    if (pathname.startsWith('/comics/') && !pathname.endsWith('.webp')) {
       comicRequests += 1
       response.writeHead(200, {
         'cache-control': 'no-store',

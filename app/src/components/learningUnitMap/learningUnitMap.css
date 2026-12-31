@@ -1,30 +1,8 @@
+/* The colours stand in ../courseBox/courseBox.css. */
 .lum-app {
-  --lum-ink: #26323d; --lum-muted: #78838e; --lum-line: #e2e6ea; --lum-blue: #286fa8;
-  /* The board's surfaces and lines; the dark mode below redefines them. The goal marks read --mark-* (index.css). */
-  --lum-bg: #fff; --lum-surface: #fff; --lum-surface-alt: #fafbfc; --lum-hover: #f0f5f9; --lum-control-line: #dfe4e8;
-  --lum-node-line: #cfd7de; --lum-node-hover: #88a5bb; --lum-node-focus: #3a7fb5; --lum-node-focus-bg: #f5faff; --lum-node-related: #9ebbd1;
-  --lum-meta: #62778b; --lum-faint: #8c98a3; --lum-heading: #5d7184; --lum-overlay: #fffffff2; --lum-shadow: #1d354614;
-  --lum-tag-bg: #fdf5e6; --lum-tag-line: #e3c68d; --lum-tag-ink: #7f5410; --lum-backward-ink: #b42318;
-  --lum-dots: #e3e6e9; --lum-edge: #9aa4ae; --lum-edge-declared: #6f8193; --lum-edge-highlight: #2870b0;
-  --lum-edge-backward: #d4553a; --lum-edge-backward-highlight: #b42318;
-  --lum-minimap-node: #d5e1ec; --lum-minimap-stroke: #9db2c4; --lum-minimap-mask: rgba(245, 247, 249, .75);
   width: 100%; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
-  /* The colours of the subjects. Rose belongs to all social sciences. Biology is green as in school; on the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
-  --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --rose: #b0366f; --glow: 10%; --on-look: #fff;
   color: var(--lum-ink); background: var(--lum-bg); font: 13px/1.4 'Segoe UI', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-/* The board follows the dark mode of the Cockpit. */
-.dark .lum-app {
-  --lum-ink: #e8ecf1; --lum-muted: #a8b3c0; --lum-line: #343a43; --lum-blue: #7cb8e8;
-  --lum-bg: #1f2125; --lum-surface: #282c33; --lum-surface-alt: #23262b; --lum-hover: #313740; --lum-control-line: #3b424d;
-  --lum-node-line: #3b424d; --lum-node-hover: #64788c; --lum-node-focus: #5aa3da; --lum-node-focus-bg: #1d3347; --lum-node-related: #4f6b85;
-  --lum-meta: #a8b3c0; --lum-faint: #8d99a7; --lum-heading: #b4c0cc; --lum-overlay: #282c33f2; --lum-shadow: #00000059;
-  --lum-tag-bg: #3a2f1a; --lum-tag-line: #7a5f2c; --lum-tag-ink: #f3d39b; --lum-backward-ink: #f6866d;
-  --lum-dots: #343a43; --lum-edge: #6f7b8a; --lum-edge-declared: #93a3b3; --lum-edge-highlight: #6cb4ec;
-  --lum-edge-backward: #ef7b60; --lum-edge-backward-highlight: #ff9a80;
-  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --rose: #ff8fbd; --glow: 13%; --on-look: #101a26;
-  --lum-minimap-node: #3d4a58; --lum-minimap-stroke: #61758a; --lum-minimap-mask: rgba(31, 33, 37, .75);
 }
 .lum-app *, .lum-app *::before, .lum-app *::after { box-sizing: border-box; }
 .lum-app--embedded { height: 100%; }
@@ -212,11 +190,6 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   position: absolute; z-index: 5; inset: 0; overflow-y: auto; padding: 8px 24px 32px; touch-action: pan-y; background:
   radial-gradient(46% 42% at 6% 0%, color-mix(in srgb, var(--green) var(--glow), transparent), transparent), radial-gradient(44% 46% at 96% 4%, color-mix(in srgb, var(--violet) var(--glow), transparent), transparent),
   radial-gradient(50% 44% at 90% 100%, color-mix(in srgb, var(--blue) var(--glow), transparent), transparent), radial-gradient(46% 40% at 4% 100%, color-mix(in srgb, var(--orange) var(--glow), transparent), transparent), var(--lum-bg); }
-.lum-app [data-look="mathematics"], .lum-app [data-look="linear-algebra"] { --look: var(--blue); }
-.lum-app [data-look="physics"], .lum-app [data-look="radiation"] { --look: var(--violet); }
-.lum-app [data-look="chemistry"] { --look: var(--orange); }
-.lum-app [data-look="biology"] { --look: var(--green); }
-.lum-app [data-look="economics"], .lum-app [data-look="politics"] { --look: var(--rose); }
 .lum-course-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin: 12px 0 24px; }
 .lum-course-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
 .lum-course-filter > span { margin-right: 4px; color: var(--lum-meta); }
@@ -227,65 +200,6 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-course-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: 16px; max-width: 1280px; margin: 0 auto 28px; padding: 0; list-style: none; }
 .lum-course-list > li { animation: lum-course-in 420ms cubic-bezier(.2, .8, .3, 1.15) both; animation-delay: calc(var(--place) * 28ms); }
 @keyframes lum-course-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
-.lum-course { position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; height: 100%; min-height: 116px; padding: 14px 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--look) 30%, var(--lum-line)); border-radius: 16px; color: inherit; text-decoration: none;
-  background: linear-gradient(105deg, var(--lum-surface) 30%, color-mix(in srgb, var(--look) 17%, var(--lum-surface))); box-shadow: 0 1px 3px var(--lum-shadow); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
-.lum-course:hover, .lum-course:focus-visible { transform: translateY(-3px); border-color: var(--look); box-shadow: 0 10px 26px color-mix(in srgb, var(--look) 26%, transparent); }
-.lum-course:active { transform: translateY(-1px); }
-.lum-course:focus-visible { outline: 2px solid var(--look); outline-offset: 3px; }
-.lum-course-sign { flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px; color: var(--on-look); background: linear-gradient(140deg, color-mix(in srgb, var(--look) 74%, #fff), var(--look) 62%); box-shadow: 0 5px 14px color-mix(in srgb, var(--look) 34%, transparent); transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
-.lum-course:hover > .lum-course-sign { transform: rotate(-6deg) scale(1.07); }
-.lum-course-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.lum-course-copy > small { font-size: 12.5px; color: var(--lum-meta); }
-.lum-course-copy > strong { font-size: 19px; line-height: 1.25; font-weight: 650; }
-.lum-course-level { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 11px 3px 8px; border: 1px solid color-mix(in srgb, var(--look) 42%, transparent); border-radius: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--lum-surface); color: color-mix(in srgb, var(--look) 82%, var(--lum-ink)); }
-/* The higher the level, the stronger its sign. */
-.lum-course[data-level="gk"] .lum-course-level { background: color-mix(in srgb, var(--look) 20%, var(--lum-surface)); }
-.lum-course[data-level="lk"] .lum-course-level, .lum-course[data-level="university"] .lum-course-level { border-color: transparent; background: var(--look); color: var(--on-look); }
-.lum-course[data-level="university"] .lum-course-level { background: #14304f; color: #fff; }
-.lum-course[data-level="university"] .lum-course-level > svg { color: #ffd166; }
-/* The picture behind the box moves while the box is pointed at. */
-.lum-course-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 62%; height: 100%; color: var(--look); opacity: .42; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 62%); mask-image: linear-gradient(90deg, transparent 4%, #000 62%); transition: opacity 200ms; }
-.lum-course:hover > .lum-course-art, .lum-course:focus-visible > .lum-course-art { opacity: .78; }
-.lum-art-solid { fill: currentColor; stroke: none; }
-.lum-art-sparks { fill: #f5b301; stroke: none; }
-.lum-art-sparks path { opacity: .55; transform: scale(.7); }
-.lum-art-tangent { offset-distance: 58%; }
-.lum-art-plane { transform: translate(82px, 82px) matrix(1, -.16, .42, 1, 0, 0); }
-/* The scales are a and a³ for a = 1.2, 1 and 1.35: Planck curves for three temperatures. */
-.lum-art-planck { transform: scale(1.2, 1.728); }
-.lum-art-peak { transform: translate(52.8px, -62.2px); }
-.lum-art-molecule { transform-origin: 100px 62px; }
-.lum-art-bubbles > circle { opacity: .5; }
-.lum-course:is(:hover, :focus-visible) {
-  .lum-art-helix { animation: lum-art-helix 3.2s linear infinite; }
-  .lum-art-tangent { animation: lum-art-tangent 3s ease-in-out infinite alternate; }
-  .lum-art-planet { animation: lum-art-planet var(--turn) linear infinite; }
-  .lum-art-plane { animation: lum-art-plane 2.2s ease-in-out infinite alternate; }
-  .lum-art-planck { animation: lum-art-planck 2.4s ease-in-out infinite alternate; }
-  .lum-art-peak { animation: lum-art-peak 2.4s ease-in-out infinite alternate; }
-  .lum-art-molecule { animation: lum-art-molecule 2.4s ease-in-out infinite alternate; }
-  .lum-art-demand { animation: lum-art-demand 2.4s ease-in-out infinite alternate; }
-  .lum-art-equilibrium { animation: lum-art-equilibrium 2.4s ease-in-out infinite alternate; }
-  .lum-art-middle { animation: lum-art-middle 1.8s ease-in-out infinite alternate; }
-  .lum-art-bubbles > circle { animation: lum-art-bubble 2.2s ease-in infinite; }
-  .lum-art-bubbles > :nth-child(2n) { animation-delay: -.8s; }
-  .lum-art-bubbles > :nth-child(3n) { animation-delay: -1.5s; }
-  .lum-art-sparks path { animation: lum-art-spark 1.3s ease-in-out infinite; }
-  .lum-art-sparks > :nth-child(2) path { animation-delay: -.45s; }
-  .lum-art-sparks > :nth-child(3) path { animation-delay: -.9s; }
-}
-@keyframes lum-art-helix { to { transform: translateX(-80px); } }
-@keyframes lum-art-tangent { from { offset-distance: 58%; } to { offset-distance: 88%; } }
-@keyframes lum-art-planet { from { offset-distance: var(--at); } to { offset-distance: calc(var(--at) + 100%); } }
-@keyframes lum-art-plane { to { transform: translate(82px, 82px) matrix(1, .1, -.3, 1.06, 0, 0); } }
-@keyframes lum-art-planck { from { transform: scale(1); } 55% { transform: scale(1.2, 1.728); } to { transform: scale(1.35, 2.46); } }
-@keyframes lum-art-peak { from { transform: translate(44px, -36px); } 55% { transform: translate(52.8px, -62.2px); } to { transform: translate(59.4px, -88.6px); } }
-@keyframes lum-art-molecule { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
-@keyframes lum-art-demand { to { transform: translateX(20px); } }
-@keyframes lum-art-equilibrium { to { transform: translate(10px, -7px); } }
-@keyframes lum-art-middle { to { opacity: .38; } }
-@keyframes lum-art-bubble { from { transform: translateY(6px); opacity: 0; } 30% { opacity: .75; } to { transform: translateY(-96px); opacity: 0; } }
-@keyframes lum-art-spark { 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
 /* Four boxes in a row hold the levels of one subject, so each subject begins a row of its own. */
 @media (min-width: 1120px) {
   .lum-course-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }

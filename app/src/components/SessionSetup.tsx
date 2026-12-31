@@ -1125,7 +1125,6 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
             <div className="w-full space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
               <PublicLandingPanels
                 language={language === 'en' ? 'en' : 'de'}
-                accessBanner={t.startPage.banner}
                 onStartLearning={openLearnerStart}
                 onOpenCoursePlanning={openTrainerStart}
               />
