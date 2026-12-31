@@ -18,7 +18,7 @@ connector and the Gemini beta is therefore built after Anthropic's decision,
 and the four insertions go online with its deployment, together with the
 approved update sentence of the terms summary ("This version explains when
 using the coach restarts the inactivity period."). The ChatGPT submission does
-not wait for it. The fourteen directory replacements are reserved for
+not wait for it. The directory replacements are reserved for
 observed publication in OpenAI’s public directory (step 8).
 
 The same day he chose the reviewer access route: a review login on
@@ -365,7 +365,7 @@ learning state, and the session receipt. [1.2.3 release notes](https://github.co
    export is available, audit it strictly locally against the comparison draft.
 8. Submit only upon explicit authorization. **Publish** is a separate action
    after OpenAI approval. Once the public directory shows SkillPilot Coach,
-   apply the fourteen replacements with a new terms version and effective date.
+   apply the approved replacements with a new terms version and effective date.
    [Approved German and English directory wording](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
 
 The initial review requirement of exactly five positive and three negative cases as well as

@@ -1091,15 +1091,14 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   }, [choosesCurriculum, setRole])
 
   return (
-    <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative ${showLogin ? 'bg-chat-bg px-6 py-10' : 'public-landing-page px-4 pt-3 pb-5 sm:px-8 sm:pt-4 lg:px-10'}`}>
-      <div className={`w-full flex justify-between items-center ${showLogin ? 'mb-6' : 'mb-3 gap-2 max-w-[1440px] sm:mb-4'}`}>
-        {showLogin ? <div /> : (
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-            <Send size={30} strokeWidth={2} className="h-6 w-6 sm:h-[30px] sm:w-[30px] text-amber-500" aria-hidden="true" />
-            <h1 className="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-text-primary">SkillPilot</h1>
-          </div>
-        )}
-        <div className={`flex items-center ${showLogin ? 'gap-4' : 'gap-2 sm:gap-4'}`}>
+    <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative ${showLogin ? 'bg-chat-bg px-4 pt-3 pb-10 sm:px-6 sm:pt-10' : 'public-landing-page px-4 pt-3 pb-5 sm:px-8 sm:pt-4 lg:px-10'}`}>
+      <div className={`w-full flex justify-between items-center ${showLogin ? 'mb-3 gap-2 sm:mb-6' : 'mb-3 gap-2 max-w-[1440px] sm:mb-4'}`}>
+        {/* The steps before learning begins carry this small name on a phone and the large one below on wider screens. */}
+        <div className={`flex shrink-0 items-center gap-1.5 sm:gap-2.5 ${showLogin ? 'sm:invisible' : ''}`}>
+          <Send size={30} strokeWidth={2} className="h-6 w-6 sm:h-[30px] sm:w-[30px] text-amber-500" aria-hidden="true" />
+          <h1 className="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-text-primary">SkillPilot</h1>
+        </div>
+        <div className="flex items-center gap-2 sm:gap-4">
           <a
             href="https://github.com/enpasos/skillpilot"
             target="_blank"
@@ -1116,7 +1115,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
 
       <div className={`flex-grow flex flex-col items-center w-full ${showLogin ? 'justify-center max-w-2xl' : 'max-w-[1440px]'}`}>
         {/* 0. Logo & Title */}
-        {showLogin && <div className="flex flex-col items-center mb-10 animate-in fade-in zoom-in duration-500">
+        {showLogin && <div className="hidden flex-col items-center mb-10 animate-in fade-in zoom-in duration-500 sm:flex">
           <div className="flex items-center gap-4 mb-2">
             <div className="text-amber-500">
               <Send size={48} strokeWidth={2} />
@@ -1139,7 +1138,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
           ) : ( // ACTUAL MATCH TARGET BELOW
             <div className="w-full animate-in slide-in-from-bottom-4 duration-300">
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="mb-6">
+                <div className="mb-3 sm:mb-6">
                   <button
                     type="button"
                     onClick={() => {

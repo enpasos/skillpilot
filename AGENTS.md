@@ -300,6 +300,17 @@ criteria stand in the
   link to SkillPilot is shared begins with the idea; it is
   `docs/readme/social-preview.png`, with a copy in `app/public/images/`
   (Product Owner, 30 December 2026).
+- **The terms before the start.** One accepts the full Terms under `/legal`.
+  The step before the start shows only their short form, for everybody who
+  begins: free of charge, the ID is the only key, deletion after 365 days
+  without use, the coach runs with the AI provider under its rules and prices
+  and from 18 with Claude, AI makes mistakes. It names what could surprise a
+  learner, in the words of a learner, and leads to the full text and to the
+  privacy notice. Every further detail belongs into the full text. The checkbox
+  and the button stand on the first phone screen, and
+  `testPublicLandingContractUi.tsx` keeps them there. Only somebody who accepted
+  an earlier version is told what is new. A shorter or clearer short form is no
+  new version of the Terms and asks nobody again (31 December 2026).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,
@@ -1924,11 +1935,12 @@ notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
 publisher "enpasos" and has listing and picker texts in a learner's words;
 the Product Owner approved these texts and the eight portal cases on
 8 December 2026, together with the privacy and terms wording in two parts:
-the sentences on the inactivity period (held, see above) and the fourteen
+the sentences on the inactivity period (held, see above) and the
 sentences that call the plugin available in OpenAI's public directory, which
 are true only from the publication on and wait in
 `submission/approved-directory-wording.md` for that day, with a new terms
-version. The review suite has five positive and three negative portal
+version (fourteen then, ten since the short form of the Terms of
+31 December 2026). The review suite has five positive and three negative portal
 cases and eleven internal ones. The three negatives call no SkillPilot tool
 (an unrelated question, permanent credentials offered in chat, a change of
 the Personal Curriculum asked for in chat) and the earlier ones continue as
