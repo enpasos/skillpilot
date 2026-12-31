@@ -1,6 +1,7 @@
 import {
   acceptCurrentTerms,
   hasAcceptedCurrentTerms,
+  hasAcceptedEarlierTerms,
   TERMS_ACCEPTANCE_STORAGE_KEY,
 } from './legalTermsAcceptance'
 import { CURRENT_TERMS_VERSION } from './legalTermsVersion'
@@ -29,6 +30,7 @@ const storage = {
 }
 
 assert.equal(hasAcceptedCurrentTerms(storage), false)
+assert.equal(hasAcceptedEarlierTerms(storage), false, 'a newcomer has no earlier version')
 
 assert.equal(String(CURRENT_TERMS_VERSION) !== '1.0.0', true, 'the material update must not reuse the previous acceptance version')
 values.set(TERMS_ACCEPTANCE_STORAGE_KEY, '1.0.0')
@@ -37,6 +39,7 @@ assert.equal(
   false,
   'accepting the previous published terms does not accept the September update',
 )
+assert.equal(hasAcceptedEarlierTerms(storage), true, 'somebody who accepted an earlier version is told what is new')
 
 values.set(TERMS_ACCEPTANCE_STORAGE_KEY, 'not-current')
 assert.equal(
@@ -48,6 +51,7 @@ assert.equal(
 acceptCurrentTerms(storage)
 assert.equal(values.get(TERMS_ACCEPTANCE_STORAGE_KEY), CURRENT_TERMS_VERSION)
 assert.equal(hasAcceptedCurrentTerms(storage), true)
+assert.equal(hasAcceptedEarlierTerms(storage), false)
 
 assert.throws(
   () => acceptCurrentTerms({ setItem: () => { throw new Error('storage blocked') } }),
