@@ -3918,6 +3918,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Doppelte DNA, gleiche Chromosomenzahl! Zellzyklus und Mitose",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/zellzyklus-und-mitose",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.de.thumb.webp"
+      },
+      "en": {
+        "title": "Doubled DNA, Same Chromosome Count! Cell Cycle and Mitosis",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/zellzyklus-und-mitose/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vier Spermien, aber nur eine Eizelle! Meiose im Vergleich",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/meiose-im-vergleich",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Four Sperm, Yet Only One Egg! Sex-Specific Meiosis Compared",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/meiose-im-vergleich/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "22711af8-1184-584c-9707-1192799bfa22",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Chromosom mehr oder ein ganzer Satz? Karyogramme deuten",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/karyogramme-deuten",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Extra Chromosome or a Whole Extra Set? Reading Karyograms",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/karyogramme-deuten/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mehr Zellen ohne Größenzuwachs? Frühe Entwicklung und empfindliche Phasen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/fruehe-entwicklung",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.de.thumb.webp"
+      },
+      "en": {
+        "title": "More Cells Without Growing Bigger? Early Development and Sensitive Windows",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/fruehe-entwicklung/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "40 % oder 24 % bei derselben Klinik? Quellen und Bezugsgruppen prüfen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/quellen-bezugsgruppen",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.de.thumb.webp"
+      },
+      "en": {
+        "title": "40% or 24% at the Same Clinic? Checking Sources and Reference Groups",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/quellen-bezugsgruppen/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Von 100 begonnenen Versuchen bis zur Geburt! Flussdiagramme lesen und bauen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/flussdiagramme",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.de.thumb.webp"
+      },
+      "en": {
+        "title": "From 100 Started Cycles to Birth! Building Clear Flow Charts",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/flussdiagramme/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4406,6 +4514,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/biologie/e1-zelle-membran-enzyme",
       "en": "/comics/biologie/e1-zelle-membran-enzyme/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-e2",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/e2-zellteilung-entwicklung-quellen",
+      "en": "/comics/biologie/e2-zellteilung-entwicklung-quellen/en"
     },
     "coursePaths": {
       "de": "/comics/biologie",
