@@ -4303,6 +4303,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                       isFrontier={backendFrontierIds.has(currentGoal.id) || currentGoalHasOpenIntroduction}
                       useRawGoalTitles={currentLandscapeHasMatchedCompositionView}
                       activeFilter={effectiveActiveFilter}
+                      covered={isLearningMapOpen || (!hasOpenedLearningMap && opensLearningMapAtOnce(location.search))}
                     />
                   )}
 

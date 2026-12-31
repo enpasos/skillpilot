@@ -21,7 +21,7 @@ Wichtige CLI-Optionen: `--landscape=<path>`, `--mapping-root=<path>`, `--output-
 
 ### Öffentlicher Laufzeitindex (Repository- vs. Paketmodus) & Deployment-Smoke {#sec:qal-rationales-runtime}
 
-- **Repository-Modus:** Der Explorer lädt bei Bedarf genau zwei Kompatibilitätsindizes außerhalb von JS-Bundle und Service-Worker-Precache nach: `/data/goal-source-rationales-math-public.json` (bevorzugt `DE-BY` für sichtbaren MEM/FWU-Abgleich) und `/data/goal-source-rationales-physics-public.json` (die generische Deck-Route darf sie nicht abfangen).
+- **Repository-Modus:** Es gibt genau zwei Kompatibilitätsindizes außerhalb von JS-Bundle und Service-Worker-Precache: `/data/goal-source-rationales-math-public.json` (bevorzugt `DE-BY` für sichtbaren MEM/FWU-Abgleich) und `/data/goal-source-rationales-physics-public.json` (die generische Deck-Route darf sie nicht abfangen). Das Cockpit lädt nur den Index des Fachs, zu dem ein Ziel gehört, und erst, wenn die Karte des Ziels zu sehen ist.
 - **Paketmodus:** `/data/**` ist gesperrt; das UI ermittelt die Bindungen über Catalog API 1.2 (`/api/ui/curriculum-catalog`) und lädt Einzelziele generationsgebunden über `/api/ui/curriculum-source-evidence/packages/{packageId}/{packageVersion}/goals/{goalId}` ohne Repository-/Classpath-Fallback.
 
 Erzeugung, Build-Artefaktprüfung und Live-Deployment-Smoke (automatisch im Deploy-Skript nach Service-Neustart ausgeführt; erkennt anhand von `/api/ui/curriculum-catalog` `404` vs. `1.2` den aktiven Modus):

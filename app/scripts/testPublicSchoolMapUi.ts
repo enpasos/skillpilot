@@ -50,6 +50,9 @@ try {
     assert.match(await choice.getByRole('link', { name: algebra }).getAttribute('href') ?? '', /^\/explorer\?l=.*&map=1$/u, 'the course in linear algebra is one click away')
     assert.deepEqual(errors, [])
     assert.deepEqual(requests.filter(request => !request.startsWith('GET ') || /learners|updates/u.test(request)), [], 'nothing about a learner is read or written')
+    assert.deepEqual(requests.filter(request => request.includes('/closure')).map(request => /landscapes\/([^/]+)\/closure/u.exec(request)![1]).filter(id => id !== maps.landscapeId(here.subject)), [],
+      'a visitor loads the course, not every subject of the school')
+    assert.deepEqual(requests.filter(request => request.includes('goal-source-rationales')), [], 'the reasons of all goals wait until a goal card can be seen')
   }
 
   const { page } = german

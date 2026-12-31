@@ -329,8 +329,10 @@ const App: React.FC = () => {
           ? CANONICAL_GYMNASIUM_ROOT_ID
           : undefined
       )
+  // Only the setup dialog offers every subject of the Gymnasium. A visitor has no such dialog and loads only the course.
   const needsSetupLandscapeClosure = Boolean(
-    setupClosureRootLandscapeId
+    !isGuestCockpit
+    && setupClosureRootLandscapeId
     && core.selectedLandscapeId !== setupClosureRootLandscapeId,
   )
   const {
