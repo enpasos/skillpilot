@@ -1,3 +1,4 @@
+import type { CourseWish } from './courseWish'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 
 /**
@@ -33,8 +34,15 @@ const SCHOOL_COURSES = {
   gk: { stage: 'SekII', filterId: 'GK', title: { de: 'Grundkurs', en: 'Basic course' } },
   lk: { stage: 'SekII', filterId: 'LK', title: { de: 'Leistungskurs', en: 'Advanced course' } },
 } as const
-export type CourseLevel = keyof typeof SCHOOL_COURSES | 'university'
-type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
+export type SchoolLevel = keyof typeof SCHOOL_COURSES
+export type CourseLevel = SchoolLevel | 'university'
+type SchoolCourse = { landscapeId: string; course: SchoolLevel }
+
+/** The name of a subject that has a course here. */
+export const schoolSubjectTitle = (landscapeId: string, language: Language): string | undefined => SCHOOL_SUBJECTS[landscapeId]?.[language]
+/** The levels of a school subject, each as the setup stores it. */
+export const schoolLevels = (language: Language) => (Object.keys(SCHOOL_COURSES) as SchoolLevel[])
+  .map(id => ({ id, title: SCHOOL_COURSES[id].title[language] as string, stage: SCHOOL_COURSES[id].stage as string, profile: SCHOOL_COURSES[id].filterId as string | undefined }))
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
 export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
@@ -87,6 +95,24 @@ export const learnerMapAddress = (goalId: string) => `/learner/${goalId}?${OPEN_
 export const CURRICULUM_CHOICE_PATH = '/?choose=explorer'
 /** The way into learning, which „Jetzt lernen“ opens on the start page. */
 export const LEARNER_START_PATH = '/?start=coach'
+
+/** „Jetzt lernen“ on a map. The course of the map comes along, so nobody chooses it twice. */
+export function learnerStartPath(mapSearch: string) {
+  if (!hasPublicLearningMap(mapSearch) || opensCourseChoice(mapSearch)) return LEARNER_START_PATH
+  const map = new URLSearchParams(mapSearch), course = schoolCourse(mapSearch)?.course
+  return `${LEARNER_START_PATH}&l=${map.get('l')}${course ? `&course=${course}` : ''}`
+}
+
+/** The course that an address brings along, as the setup knows it. */
+export function courseOfAddress(search: string): CourseWish | undefined {
+  const school = schoolCourse(search)
+  if (school) {
+    const { stage, filterId } = SCHOOL_COURSES[school.course]
+    return { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, subjects: [{ id: school.landscapeId, profile: filterId }], stage }
+  }
+  const landscapeId = new URLSearchParams(search).get('l')
+  return landscapeId && UNIVERSITY_COURSES.some(course => course.landscapeId === landscapeId) ? { curriculumId: landscapeId } : undefined
+}
 
 export const PUBLIC_LEARNING_MAP_PATH = UNIVERSITY_COURSES.length
   ? `/explorer?l=${UNIVERSITY_COURSES[0].landscapeId}&${OPEN_MAP_PARAMETER}=${COURSE_CHOICE}` : CURRICULUM_CHOICE_PATH

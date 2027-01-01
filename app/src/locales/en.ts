@@ -29,14 +29,8 @@ export const en = {
                 trainer: "Teachers",
                 explorer: "Explore"
             },
-            loginTitle: "Set your SkillPilot ID",
-            loginText: "It opens your personal learning state.",
-            newLoginTitle: "No SkillPilot ID yet?",
             directIdTitle: "Your SkillPilot ID",
-            idFieldHint: "Enter an existing ID or fill the field using one of the options below.",
             idLabel: "Enter an existing SkillPilot ID",
-            idSourceExisting: "Existing ID",
-            idSourceGenerated: "Newly generated ID",
             idSourceFile: "Loaded from file",
             idConfirmed: "SkillPilot ID confirmed",
             idRetention: {
@@ -48,7 +42,6 @@ export const en = {
                 secureSummary: "Secure: this tab only",
                 convenientSummary: "Convenient: remembered in the browser"
             },
-            fileLoginTitle: "Have a protected ID file?",
             loadIdFromFile: "Choose protected file",
             loadingIdFromFile: "Loading ID file …",
             saveIdToFile: "Save SkillPilot ID securely",
@@ -79,10 +72,6 @@ export const en = {
                 decrypting: "Opening file …",
                 close: "Close dialog"
             },
-            requestNewId: "Create a new SkillPilot ID",
-            creatingNewId: "Creating SkillPilot ID …",
-            idWarning: "Keep this newly generated SkillPilot ID safe.",
-            checkButton: "Continue to step 2: Choose curriculum",
             checking: "Checking SkillPilot ID …",
             idNotFound: "This SkillPilot ID was not found. It may have been deleted or may be incorrect.",
             resumeFailed: "SkillPilot could not confirm that activity for this ID was saved. Please try again.",
@@ -148,25 +137,9 @@ export const en = {
             claudeOpenApp: "Open Claude Web",
             claudeInstallFallback: "Open installation page",
             claudeFailed: "Claude could not be prepared. Please try the web start again.",
-            dashboardButton: "Open Cockpit",
-            curriculumStepTitle: "Choose curriculum",
-            curriculumStepText: "Choose what you want to learn with.",
-            curriculumSaving: "Saving curriculum…",
             curriculumSaveFailed: "The curriculum could not be saved. Please try again.",
             personalCurriculumStepTitle: "Set your personal curriculum",
             personalCurriculumStepText: "Choose your lasting learning framework. You can change the concrete focus at any time later.",
-            completedSetup: {
-                step: "Step",
-                confirmed: "Confirmed",
-                selected: "Selected",
-                configured: "Configured",
-                change: "Change",
-                close: "Collapse",
-                noAdditionalChoices: "No additional choices required."
-            },
-            trainerCurriculumStepTitle: "Prepare course",
-            trainerCurriculumStepText: "Choose the curriculum for your course view.",
-            trainerDashboardButton: "Open course organization",
             explorerCurriculumStepTitle: "Explore curriculum",
             explorerCurriculumStepText: "Choose a curriculum and view learning goals and relationships.",
             explorerDashboardButton: "Open explorer",
@@ -177,7 +150,6 @@ export const en = {
             aiCoachNotice: "The learning coach is an AI assistant and can make mistakes. Check important answers.",
             curriculumLabel: {
                 select: "Choose curriculum",
-                yours: "Your curriculum"
             },
             trainerInfo: {
                 title: "Stored locally",

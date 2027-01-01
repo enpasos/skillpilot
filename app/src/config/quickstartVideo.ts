@@ -26,11 +26,11 @@ export const QUICKSTART_VIDEOS: Record<LabelLanguage, QuickstartVideo | null> = 
   },
   // Silent walkthrough: the captions give the written steps and the lesson as text.
   en: {
-    url: '/media/quickstart/learning/2026-12-26/en/sha256-9478b30da9784d55b01f6d8a6c317f8a35c928ff0dedd7c6e6fde7a08c37145d.mp4',
-    poster: '/media/quickstart/learning/2026-12-26/en/sha256-2cbd553d701f83c84389567ccf7ed3b916c7958815715ff2a03ccef70b888f44.webp',
+    url: '/media/quickstart/learning/2027-01-01/en/sha256-e329fac4ab69d70f28e262edb785b6068497340f7c1eef4547fae0184045b6ea.mp4',
+    poster: '/media/quickstart/learning/2027-01-01/en/sha256-2cbd553d701f83c84389567ccf7ed3b916c7958815715ff2a03ccef70b888f44.webp',
     tracks: [
       {
-        src: '/media/quickstart/learning/2026-12-26/en/sha256-398071cb7371f5da59f30c1954d30c811195d20978a11b79e3234814d5cdb692.vtt',
+        src: '/media/quickstart/learning/2027-01-01/en/sha256-7d566963a86339b271cef1eb46696f67456e19c8179896de196fea636283fc46.vtt',
         srcLang: 'en',
         label: 'English',
         kind: 'captions',

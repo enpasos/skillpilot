@@ -126,7 +126,7 @@ Bei eingeschaltetem **Nach Plan lernen** im Cockpit den **Lernplan** öffnen. Un
 
 ### Einen Prüfungsversuch vor der Abgabe verlassen
 
-1. Das Cockpit mit den beiden bestandenen Teilen öffnen und **Direkt zur Prüfung** wählen. In der **Einheitenprüfung** sind zwei von vier Teilen bestanden. Bei „Wann überquert der Wagen die rote Linie?“ (A) **Direkt versuchen** wählen. Falls auf der Startseite **Weiter zu Schritt 2: Curriculum wählen** erscheint, diesen Schritt öffnen. Dann **Schritt 2: Mit Claude starten** anklicken. [G8 mit C und D](http://localhost:5177/auftraege/G8/CD) · [G9 mit C und D](http://localhost:5177/auftraege/G9/CD)
+1. Das Cockpit mit den beiden bestandenen Teilen öffnen und **Direkt zur Prüfung** wählen. In der **Einheitenprüfung** sind zwei von vier Teilen bestanden. Bei „Wann überquert der Wagen die rote Linie?“ (A) **Direkt versuchen** wählen. Falls unter **Jetzt lernen** die ID im Feld steht, **Weiterlernen** wählen. Dann **Lernen mit Claude starten** anklicken. [G8 mit C und D](http://localhost:5177/auftraege/G8/CD) · [G9 mit C und D](http://localhost:5177/auftraege/G9/CD)
 2. Vor der Abgabe denselben Cockpit-Link erneut öffnen. Bei der laufenden Prüfung **Zur normalen Lernansicht** wählen und mit **Prüfung beenden und wechseln** bestätigen.
 3. Über **Direkt zur Prüfung** die **Einheitenprüfung** wieder öffnen. A und B zeigen **Offen**, C und D jeweils **Beleg vorhanden**. Der Auftrag steht weiter bei zwei von vier bestandenen Teilen.
 

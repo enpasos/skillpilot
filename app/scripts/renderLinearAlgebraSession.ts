@@ -54,10 +54,10 @@ interface Scene {
 
 const steps: Scene[] = [
   { seconds: 3.5, step: { title: 'From “Learn now”<br>to your first problem', lead: 'Linear Algebra with Claude as your coach', text: 'You need a Claude Pro account and must be at least 18', note: 'This video has no sound' } },
-  { seconds: 4.5, step: { number: 1, text: 'Open skillpilot.com and select Learn now', note: 'Read and accept the terms of use', image: picture('home'), width: 745, marks: [[0.0445, 0.3236, 0.1101, 0.04]] } },
-  { seconds: 7, step: { number: 1, text: 'Create a SkillPilot ID and save it securely', note: 'The ID opens your learning record. The protected copy brings you back to it later.', image: picture('start'), width: 462 } },
-  { seconds: 7.5, step: { number: 2, text: 'Select University & Higher Ed, then Linear Algebra', note: 'One choice is enough. Your curriculum is set up.', image: picture('curriculum'), width: 640, marks: [[0.3509, 0.163, 0.2983, 0.0409], [0.0336, 0.3129, 0.9327, 0.0541]] } },
-  { seconds: 5.5, step: { number: 3, text: 'Keep the Claude learning coach and select Set up plugin', note: 'You do this once', image: picture('provider'), width: 545, marks: [[0.7687, 0.3363, 0.186, 0.0595]] } },
+  { seconds: 4.5, step: { number: 1, text: 'Open skillpilot.com and select Learn now', note: 'Read and accept the terms of use', image: picture('home'), width: 745, marks: [[0.0445, 0.295, 0.1133, 0.04]] } },
+  { seconds: 6, step: { number: 2, text: 'Choose Linear Algebra and select Continue', note: 'That’s all the course needs', image: picture('curriculum'), width: 880, marks: [[0.0141, 0.1735, 0.2701, 0.0954], [0.861, 0.3952, 0.1249, 0.0424]] } },
+  { seconds: 7.5, step: { number: 2, text: 'Keep your SkillPilot ID and save it protected', note: 'Only this ID brings you back to your learning record later', image: picture('start'), width: 665, marks: [[0.2928, 0.2614, 0.2032, 0.0559]] } },
+  { seconds: 5.5, step: { number: 3, text: 'Keep the Claude learning coach and select Set up plugin', note: 'You do this once', image: picture('provider'), width: 760, marks: [[0.7375, 0.2514, 0.1916, 0.0572]] } },
   { seconds: 8, step: { number: 3, text: 'In Claude: Settings → Plugins → Add marketplace', note: `Enter enpasos/skillpilot-claude-marketplace and select Sync${host}`, image: picture('claude-marketplace'), width: 770, marks: [[0.8786, 0.4744, 0.0783, 0.0447]] } },
   { seconds: 5.5, step: { number: 3, text: 'Add SkillPilot Coach and connect it', note: `You are ready when it says Connected${host}`, image: picture('claude-connector'), width: 980 } },
   { seconds: 6.5, step: { number: 4, text: 'Select Start learning with Claude and send the message', note: `Keep the message private. The session ID is hidden here.${host}`, image: picture('claude-start-message'), width: 1000, marks: [[0.9207, 0.2646, 0.0494, 0.0494]] } },

@@ -48,7 +48,7 @@ export const getMarkdownDocumentViewCopy = (
         de: {
           eyebrow: 'Quickstart-Video',
           title: 'Der Lernstart im Video',
-          description: 'Rund 3 Min. · SkillPilot-Oberfläche mit Demodaten und Beispielchat. KI-Stimme und deutsche Untertitel.',
+          description: 'Rund 3 Min. · SkillPilot-Oberfläche mit Demodaten und Beispielchat. KI-Stimme und deutsche Untertitel. Die Kurswahl ist seit dem Video vom November 2026 einfacher geworden, es gelten die Schritte unten.',
         },
       }
 
