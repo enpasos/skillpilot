@@ -4086,13 +4086,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Gleiche DNA, völlig verschiedene Proteine! Genregulation in Zellen",
+        "title": "Gleiche DNA, andere Proteinmengen! Genregulation in Zellen",
         "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation",
         "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.oer.pdf",
         "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.thumb.webp"
       },
       "en": {
-        "title": "Identical DNA, Completely Different Proteins! Gene Regulation in Cells",
+        "title": "Identical DNA, Different Protein Levels! Gene Regulation in Cells",
         "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation/en",
         "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.oer.pdf",
         "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.thumb.webp"
@@ -4248,13 +4248,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Volles Licht, aber undichte Säckchen — kein ATP! Chemiosmose",
+        "title": "Volles Licht, aber undichte Säckchen — kaum ATP! Chemiosmose",
         "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose",
         "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.oer.pdf",
         "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.thumb.webp"
       },
       "en": {
-        "title": "Bright Light, Leaky Sacs — Zero ATP! How Chemiosmosis Works",
+        "title": "Bright Light, Leaky Sacs — Near-Zero ATP! How Chemiosmosis Works",
         "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose/en",
         "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.oer.pdf",
         "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.thumb.webp"
@@ -4302,13 +4302,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Allein überlebensfähig — mit Konkurrent verschwunden! Toleranzkurven",
+        "title": "Allein gedeiht sie — fehlt sie wegen Konkurrenz? Toleranzkurven",
         "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven",
         "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.oer.pdf",
         "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.thumb.webp"
       },
       "en": {
-        "title": "Thriving Alone — Missing Under Competition! Reading Tolerance Curves",
+        "title": "Thriving Alone — Missing Due to Competition? Reading Tolerance Curves",
         "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven/en",
         "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.oer.pdf",
         "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.thumb.webp"
