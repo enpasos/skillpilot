@@ -2,10 +2,10 @@ import React from 'react'
 import { BadgeCheck, CircleDashed, FlaskConical } from 'lucide-react'
 import {
   getCurriculumQualityCopy, isQualityLevel, maturityClass, maturityCopy, maturityOrder,
-  buildingBlockProgressText, courseMaturityCopy, qualityStatusBadgeClass, schoolCourseTitles, type CurriculumQualityStatus,
+  buildingBlockProgressText, courseMaturityCopy, qualityStatusBadgeClass, type CurriculumQualityStatus,
 } from '../utils/curriculumQualityPresentation'
 import {
-  getBuildingBlockProgress, getVerifiedCourseMaturity, type BuildingBlockProgress, type CourseQualityProfile, type SchoolCourseQuality,
+  getBuildingBlockProgress, getVerifiedCourseMaturity, type BuildingBlockProgress, type CourseQualityProfile,
 } from '../utils/curriculumQualityStatus'
 
 const maturityBadgeClass = (level: keyof typeof maturityClass) =>
@@ -41,17 +41,6 @@ export const BuildingBlockProgressLine = ({ progress, language = 'de' }: {
 }): React.ReactElement => <span data-testid="building-block-progress" className="text-text-secondary">
   {buildingBlockProgressText(progress, language)}
 </span>
-
-/** Each course of a school subject with its own level and the building blocks that carry M9. */
-export const SchoolCourseLines = ({ courses, language = 'de' }: {
-  courses: readonly SchoolCourseQuality[]; language?: 'de' | 'en'
-}): React.ReactElement => <ul className="col-span-full grid min-w-0 gap-1 text-text-secondary" data-testid="school-course-quality">
-  {courses.map(({ course, level, buildingBlocks }) => <li key={course} data-course={course} className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-    <span className="min-w-24">{schoolCourseTitles[language][course]}</span>
-    <MaturityBadge level={level} language={language} />
-    {buildingBlocks && <BuildingBlockProgressLine progress={buildingBlocks} language={language} />}
-  </li>)}
-</ul>
 
 export const QualityLegend = ({ language = 'de' }: { language?: 'de' | 'en' }): React.ReactElement => (
   <div>

@@ -4,523 +4,532 @@
 |---|---|
 | Block | Das ganze Gesetz (`23871615-35b1-5e18-b4b3-301e35f1f788`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:05822c91f685b4ba8393eeb95187743a7e9785621f2e464d8ca87b8d4de29b45` |
-| priorKnowledgeSha256 | `sha256:8a22671b3888cbab17c082aa192e51628e1040c59a862614b92fb11bc7818df9` |
+| contentSha256 | `sha256:11550e616a25ded18e0e0ef451faa0477e1dd4b7a62f0dd00b369f494c066f5d` |
+| priorKnowledgeSha256 | `sha256:425bf254a3f35c5ae4e095f1083ad23ecd7a01e745ae1c8d30a8e677bab36f08` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Part 1 · The path
+**Bottom line:** the calculations in the two goal texts are correct. I find one gap I would call blocking: the rule for rebuilding the mean occupation is worded in a way that gives a wrong result in closing task 1a. The other gaps are minor.
 
-**Big question.** "What remains of Planck's law when one of its assumptions is changed?" The learner starts with the three-factor form u = g · n̄ · E, the shell counting, the occupation number and the scaling argument, all from earlier blocks.
+## The path
 
-## Goal 1: transfer the derivation to other waves and spaces
+### Goal 1: transfer the derivation to other waves and spaces
 
-**What it teaches**
-- Ask first which of the three factors a change affects (table).
-- Recount the modes, keep the other factors if their assumptions still hold, then read off the classical limit and the temperature dependence by scaling.
+**What it teaches.** First ask which of the three factors a change affects. Then redo only that factor. Variants covered: flat world, sound in a crystal, wavelength–frequency laws other than λ = c/f, another energy per particle, another occupation rule.
 
-**What carries it**
-- A complete worked example, flat-world light: quarter ring, g₂ = 2πf/c², u₂, small-x limit, T³ by scaling.
-- An explanation of the 4 in T⁴: three from the directions because f ∝ r, one from hf.
-- A short sound example (three polarisations, speed v).
-- A partial example for dispersive waves: start from r = 2L/λ, insert λ(f), take Δr from the slope.
+**What carries it.**
+- A table assigning each change to a factor.
+- A fully worked 2D example: count, carry over, draw consequences (small x, scaling, T³).
+- The explanation of the 4 in T⁴: three powers from the three directions, one from hf.
+- Sound, as a second case argued in words.
+- The water-wave law λ = K/f², to show that one must start from r = 2L/λ.
+- The goal image (spherical shell beside annulus).
 
-**What the learner can do afterwards.** Recount modes in another dimension, with another number of polarisations or another speed. Set up the count for a nonlinear dispersion. Obtain the T-power by scaling, using the prior scaling goal.
+**Recomputation.**
+- 2D count: ¼·2πrΔr with r = 2Lf/c gives 2πfL²Δf/c². Correct.
+- u₂D starts as (2πf/c²)k_BT. Height scales as a², area as a³. Correct.
+- Sound: three directions give 3·4πf²/v³ = 12πf²/v³. Correct.
+- Water waves: r = 2Lf²/K and Δr ≈ 4LfΔf/K. Correct.
+- At most one particle: q/(1+q) = 1/(eˣ+1). Correct.
 
-**Is the step to the general method explicit?** Largely. The table and the sequence "recount, take over, what follows" give a usable method.
+**What a learner can do afterwards.** Count modes in a square, swap the wave speed, start a count with a non-constant speed, and read off a T-power by scaling.
 
-**Weaknesses**
-- The dispersive case stops at r and Δr. There is no ΔN, no g(f), no u and no T-dependence. So the learner never sees a nonlinear dispersion change the power of f in g, and with it the exponent of T. The sentence "f is proportional to the radius" points to this, but the consequence of dropping it is not worked through.
-- The sound paragraph says the result and T⁴ hold "only" at low temperature. It does not say what happens otherwise. A finite number of modes and the high-temperature behaviour are not treated.
-- The goal is dense: 2D light, scaling, the origin of T⁴, crystal sound, dispersion and a different occupation rule.
-- The occupation-rule remark (1/(eˣ+1)) and the third table row are side material. The goal text itself says it is about the first row. The condition "particles created and destroyed freely like photons" has no contrasting case, so the learner cannot tell what it excludes.
+**Is the step to the general method explicit?** Largely yes for counting: the table, the question "which factor?", and "begin one step earlier". It is weaker in two places:
+- The non-constant-speed example stops at r and Δr. It never reaches a mode density or a total energy, although the goal promises the whole chain.
+- The third table row gets a recipe and a one-line example, with no limits and no consequences.
 
-## Goal 2: test a radiation law and find the error
+**Anything before it is explained?** No. The annulus area and the slope of a function are school mathematics.
 
-**What it teaches**
-- Four checks: units, small x, large x, scaling.
-- A failed check refutes a formula; a passed one does not prove it.
-- A labelled approximation is not an error.
-- A measurement detects an error only where the deviation exceeds its precision.
+### Goal 2: test a radiation law and find the error
 
-**What carries it**
-- Case 1: f² instead of f³, caught by units and scaling.
-- Case 2: a missing factor 8, caught by the small-x limit and traced to mode counting.
-- A numerical example with the classical law and 5 % precision.
+**What it teaches.** Four checks (units, small x, large x, scaling), then localisation: a pure number points to counting, x-dependence with correct units and scaling points to occupation. It also covers the logic of testing and where a measurement can discriminate.
 
-**What the learner can do afterwards.** Check a final formula, narrow down the type of error, and judge which measurement would expose it.
+**What carries it.** Three worked faulty cases, a counterexample to the localisation rule (k_BT in place of hf), and a numerical measurement example.
 
-**Is the step to the general method explicit?** Yes for checking a result. Only partly for the rest of the goal statement ("determine the faulty step and correct it").
+**Recomputation.**
+- Case 1: hf²/c³ has units J s²/m³, so one factor 1/s is missing. Scaling gives a². Correct.
+- Case 2: with r = Lf/c the result is πf²/c³ modes, one eighth of the true value. Correct.
+- Case 3: the energy per mode tends to hf instead of k_BT. Correct.
+- Counterexample: the ratio to Planck is 1/x, with correct units and scaling. Correct.
+- 1000 K, 1 THz: x = 0.0480, and classical/Planck = 1.0244 (2.4 %). Correct.
+- 1000 K, 100 THz: x = 4.80, and the ratio is 25.1. Correct.
 
-**Weaknesses**
-- No example goes through a derivation line by line. Separating the step where an error is made from steps that only carry it forward is never shown.
-- Both cases are a wrong power or a constant factor. There is no case with a wrong dimensionless function (a wrong occupation number), and none with two errors at once.
-- The checks use the reference values of 3D light in vacuum (8πf²k_BT/c³, 8πhf³/c³, a³, energy per volume), and the text does not say they are specific to it. It also says a failed check "surely refutes" a formula as a general law. The correct flat-world law from goal 1 fails checks 1 to 4 as worded. A learner coming straight from goal 1 could be confused. Nothing says that the reference values must be rebuilt for another system.
+**What a learner can do afterwards.** Screen a formula for light in space, narrow down the faulty step, show it, and choose a frequency at which a measurement decides.
 
-## Order
+**Is the step to the general method explicit?** Yes, clearly. The limits of the method are also stated, except for the two points under Gaps (changed worlds, cancelling errors). Nothing appears before it is explained.
 
-Goal 2 does not depend on goal 1. The order transfer then checking is workable: task 1 needs goal 1 and task 3 needs goal 2. But the two goals are not connected. The laws derived in goal 1 are never checked with the tools of goal 2. That link would have shown which parts of the checks are general (units, limits, scaling as methods) and which are special (the numbers and powers).
+**Order.** It helps. Goal 1 makes the learner separate the three factors, and goal 2 uses that separation to localise errors. The big question of the block is answered by goal 1 alone.
 
-# Part 2 · Solution of the closing task
+### Closest model for each closing-task item
 
-## 1. The fluttering layer
+| Item | Closest model | What is new |
+|---|---|---|
+| 1a, counting | Goal 1: 2D example and water waves | Both changes together. The law is f = b/λ², not λ = K/f². Two directions in 2D. The count must be finished for a non-constant speed. |
+| 1a, occupation | Goal 1: "at most one", 1/(eˣ+1) | The limit is shared by two modes, so two different states contain one photon. |
+| 1b | Prior knowledge: band calculation (closing-task knowledge) | Own formula, energy per area. |
+| 1c, factor | Goal 1: T³ by scaling | Mode density independent of f. One must see that the cap does not affect the factor. |
+| 1c, find s | Goal 1: "the 4 in T⁴" | Inverse problem with an unknown exponent. |
+| 1d | Goal 1: small x in 2D. Goal 2: check 2 and case 3 | A failed k_BT check is correct here. The check's validity must be judged. |
+| 2a | Prior knowledge: displacement law | Nothing. |
+| 2b | Prior knowledge: scaling of the Planck curve | Expansion with fixed photon numbers, inferring an earlier temperature. No model in this block. |
+| 3a | Goal 2: four checks, "where to look" | The error sits in the exponent. |
+| 3b | Goal 2: localisation. Prior knowledge: same factor per photon | A new misconception: counting the wall's loss and the mode's gain. |
+| 3c | Goal 2: case 2, "a passed check does not prove the formula" | Two errors cancel. A correct result with wrong steps. |
+| 3d | Goal 2: measurement paragraph | The rival is "2 × (6)", not the classical law. Also: can data reveal a derivation error? |
 
-### a) Derivation
+I did not check the linked MIT practice problem, as I only have its description.
 
-**Counting.** The edge displacement is zero, so a whole number of half-waves fits along each edge. A mode is a pair (m_x, m_y) of positive integers, with r = √(m_x² + m_y²) = 2L/λ.
+## Your own solution
 
-From f = β/λ² follows λ = √(β/f), so r = 2L·√(f/β).
+Throughout, x = hf/(k_BT) and q = e⁻ˣ.
 
-The band width in r is Δr ≈ r′(f)·Δf = L·Δf/√(βf).
+### 1a
 
-The points lie in a quarter ring (both numbers positive), with one oscillation direction:
+**Grid points.** The box condition r = 2L/λ only counts half waves, so it still holds. With λ = √(b/f):
 
-ΔN ≈ ¼ · 2πr · Δr = (π/2) · 2L√(f/β) · L/√(βf) · Δf = (π/β) · L² · Δf
+r = 2L·√(f/b), Δr = L·Δf/√(bf)
 
-Per area and bandwidth: **g = π/β**, independent of f.
+Both half-wave numbers are positive, so we take a quarter annulus:
 
-**The three factors**
-- **Mode density changes:** two spatial directions instead of three, one polarisation instead of two, and f ∝ 1/λ² instead of f = c/λ. The result is π/β instead of 8πf²/c³.
-- **Mean occupation is unchanged:** any number of quanta per mode, each further one costing hf. So n̄ = 1/(e^{hf/(k_BT)} − 1).
-- **Energy per quantum is unchanged:** hf.
+ΔN_points = ¼·2πr·Δr = (π/b)·L²·Δf
 
-**u(f,T) = (π/β) · hf/(e^{hf/(k_BT)} − 1)**
+So there are π/b grid points, or **2π/b modes**, per area and per hertz.
 
-The unit of π/β is s/m². Times J this gives J/(m²·Hz), as required.
+**Photons per grid point.** At most one photon is allowed in the two modes together. There are three states:
 
-### b) Band 0.95 to 1.05 THz at 10 K
+| State | Weight |
+|---|---|
+| empty | 1 |
+| one photon, direction 1 | q |
+| one photon, direction 2 | q |
 
-I use the band middle, f = 1.00·10¹² Hz, with Δf = 1.0·10¹¹ Hz.
+The mean is 2q/(1+2q) = 2/(eˣ+2) per point, or 1/(eˣ+2) per mode.
 
-- hf = 6.626·10⁻²² J
+**Law.**
+
+u_f = (2π/b) · hf · 1/(e^(hf/k_BT) + 2)
+
+The units are (s/m²)·J = J s/m², which is energy per area and bandwidth.
+
+**The three factors.**
+- **Mode density changes** to 2π/b, independent of f. There are two dimensions and a different f–λ law. The number of oscillation directions (two) is as in our world.
+- **Photon energy is unchanged**, hf, as given.
+- **Occupation changes** to 1/(eˣ+2), because of the shared cap. The Boltzmann factor per photon is unchanged.
+
+### 1b
+
+At mid-band, f = 0.20 THz:
+- hf = 1.325·10⁻²² J
 - k_BT = 1.38·10⁻²² J
-- x = 4.80
-- n̄ = 1/(e^{4.80} − 1) = 1/120.7 = 8.29·10⁻³
-- g·Δf = (π/3.0·10⁻⁶)·1.0·10¹¹ = 1.047·10¹⁷ m⁻²
-- Number of quanta: 8.68·10¹⁴ m⁻²
+- x = 0.960, eˣ = 2.612
+- photons per grid point: 2/4.612 = 0.4336
+- grid points: (π/b)·Δf = 1.047·10⁶ · 2·10¹⁰ = 2.094·10¹⁶ m⁻²
+- photons: 9.08·10¹⁵ m⁻²
 
-**Energy ≈ 8.68·10¹⁴ · 6.626·10⁻²² J = 5.7·10⁻⁷ J/m²** (about 0.57 µJ/m²)
+**E/A = 1.20·10⁻⁶ J/m².**
 
-The curve changes by roughly ±20 % across the band, almost linearly. The midpoint value is therefore good to better than 1 %.
+The mid-band value is adequate. A three-point (Simpson) estimate differs by about 0.04 %.
 
-### c) From 10 K to 20 K
+### 1c
 
-Heat to aT and look at af. Then x, and so n̄, is unchanged. g does not depend on f, and hf grows by a. So u(af, aT) = a·u(f,T).
+At a-fold f and a-fold T, x is unchanged, so u_f(af, aT) = a·u_f(f, T). The curve is a times as high and a times as wide, so the area grows as a². For 10 K → 20 K the energy grows **fourfold**.
 
-The curve becomes a times higher and a times wider, so the area grows by a². For a = 2 the **total energy is 4 times as large**.
+The cap does not affect this factor. The occupation still depends only on x. The cap changes the height of the curve, not its scaling.
 
-For light in a cavity the factor is a⁴ = 16. There f ∝ r in three directions, so the number of modes up to f grows like f³. Here r ∝ √f in two directions, so the number grows like r² ∝ f, only one power. In both cases one more factor comes from hf.
+**Second world.** r = 2L·(f/B)^(1/s), and the number of points inside radius r grows as r³ ∝ f^(3/s). So g ∝ f^(3/s − 1). With hf and unchanged occupation as a function of x, the height scales as a^(3/s) and the area as a^(3/s+1). Setting 2^(3/s+1) = 2² gives **s = 3**.
 
-### d) Very high temperature
+### 1d
 
-λ cannot be smaller than about 2d, where d is the atomic spacing. So r = 2L/λ ≤ L/d. There are only finitely many modes, of order (L/d)², roughly the number of atoms. The highest frequency is about β/(4d²).
+**Small f** (eˣ → 1):
 
-If k_BT is much larger than h·f_max, every mode has small x. Then n̄ ≈ k_BT/(hf), and each mode holds about k_BT. So **E ≈ N_modes · k_BT ∝ T**.
+u_f ≈ 2πhf/(3b)
 
-**There is no catastrophe.** The classical catastrophe arises because infinitely many modes each receive k_BT. Here a finite number of modes each receive a finite energy.
+Each mode holds hf/3 on average and each grid point 2hf/3. This goes to zero and is not k_BT. It must be so: the three states become equally likely, two of them hold one photon, and there can never be more than hf per grid point, with hf ≪ k_BT.
 
-## 2. Light from the early universe
+**Large f:**
 
-### a)
+u_f ≈ (2πhf/b)·e⁻ˣ
 
-T = f_max / (5.88·10¹⁰ Hz/K) = 1.60·10¹¹ / 5.88·10¹⁰ K = **2.72 K**
+Each mode holds hf·e⁻ˣ. Photons are so rare that the cap is practically never reached, so this is the same as without a cap.
 
-### b)
+**The demand is wrong for this world.** k_BT per mode comes from a mode being able to take very many cheap photons. That is excluded here. Failing this check does not indicate an error.
 
-All wavelengths were 1100 times smaller, so a mode now at f had the frequency f′ = 1100 f. It held the same mean number of photons:
+### 2a
 
-n̄_then(f′) = 1/(e^{hf/(k_BT₀)} − 1) = 1/(e^{hf′/(k_B·1100 T₀)} − 1)
+T = 1.60·10¹¹ Hz / (5.88·10¹⁰ Hz/K) = **2.72 K**.
 
-This is the Planck occupation at T₁ = 1100 T₀, and it holds for every mode. The mode density 8πf′²/c³ is independent of the size of the space, and each photon carried hf′. So u_then(f′) = 8πf′²/c³ · hf′/(e^{hf′/(k_BT₁)} − 1), which is a **Planck spectrum with T₁ = 1100 · 2.72 K ≈ 3.0·10³ K**.
+### 2b
 
-## 3. The faulty derivation
+Back then every wavelength was 1100 times smaller, so every frequency was 1100 times higher: f' = 1100 f. Each mode kept its photons, so its mean occupation was the same:
 
-### a) Checking result (6) only
+n̄ = 1/(e^(hf/k_BT) − 1) = 1/(e^(hf'/(k_B·1100T)) − 1)
 
-**Units.** hf³/c³ gives J·s/m³, which is energy per volume and frequency, and the exponent is dimensionless. The check passes. It says nothing about pure numbers or about the form of the dimensionless function.
+This holds for every mode with one common temperature T' = 1100 T. The mode density 8πf'²/c³ and the photon energy hf' hold in any large volume. The product is therefore a Planck spectrum with **T' = 1100 · 2.72 K ≈ 3.0·10³ K**.
 
-**Very small f.** q ≈ 1 − x and 1 − q ≈ x, so q/(1−q)² ≈ 1/x². Then u ≈ 64π f (k_BT)²/(h c³). The correct value is 8πf²k_BT/c³. The result is too large by 8/x: it has the wrong power of f and of T, and h does not cancel. So the occupation part is wrong for small x.
+### 3a
 
-**Very large f.** q/(1−q)² ≈ q, so u ≈ (64πhf³/c³)·e^{−x}. The exponential fall is right, but the prefactor is 8 times too large. This reveals a pure number factor, pointing to the mode counting. The error in the occupation is invisible here.
+| Check | Result for (6) | What it shows |
+|---|---|---|
+| Units | J s/m³, exponent dimensionless: passes | The 2 is a pure number and is invisible here. |
+| Scaling | a³: passes | Likewise. |
+| Small f | u ≈ 4πf²k_BT/c³: fails | Half the classical value, k_BT/2 per mode. |
+| Large f | u ≈ (8πhf³/c³)·e^(−2x): fails | Falls too fast, short by a factor e⁻ˣ. |
 
-### b) The steps
+The ratio to Planck's law is 1/(eˣ+1). It depends on x while units and scaling are right, so I would look at the occupation first.
 
-**(1)** is correct.
+### 3b
 
-**(2)** is **an error**. The half-wave numbers are positive, so only one octant of the shell counts: ⅛·4πr²Δr = (π/2)r²Δr.
+**Step (4) is wrong.** The wall's loss of hf and the mode's gain of hf are the same portion seen from two sides. The Boltzmann factor compares two states of the mode, which differ by hf. It already expresses what the loss of hf costs the wall in possibilities. So q = e⁻ˣ, n̄ = 1/(eˣ−1), and
 
-**(3)** only carries the error forward. Two polarisations are right and the conversion is right. Correctly it gives g = 8πf²/c³.
+u_f = (8πhf³/c³) · 1/(e^(hf/k_BT) − 1)
 
-**(4)** is **an error**. qⁿ is only the weight, relative to the empty mode. The probabilities must add to 1, but 1 + q + q² + … = 1/(1−q). Correctly P(n) = (1−q)qⁿ.
+### 3c
 
-**(5)** only carries the error forward, since the sum itself is right.
+- **(1) is correct.**
+- **(2) is wrong.** All three numbers must be positive, which leaves one eighth, not one quarter. That gives (π/2)r²Δr points.
+- **(3) is wrong.** Each grid point has two modes (two polarisations), not one.
 
-**(6)** hf per photon is right; the result inherits both errors.
+The errors are a factor 2 and a factor ½, and they cancel. **The conclusion is false.** Checks on the result test only the result, not each step.
 
-**Correct mean photon number.** n̄ = Σ n(1−q)qⁿ = (1−q) · q/(1−q)² = q/(1−q) = 1/(e^{hf/(k_BT)} − 1)
+### 3d
 
-**Correct law.** u_f = (8πf²/c³) · hf/(e^{hf/(k_BT)} − 1)
+Planck divided by (6) is eˣ+1:
 
-### c) Measurements at 1500 K
+| f | x | Planck / (6) | Planck / [2·(6)] |
+|---|---|---|---|
+| 1 THz | 0.0160 | 2.016 | 1.008 |
+| 30 THz | 0.480 | 2.62 | 1.31 |
+| 300 THz | 4.80 | 123 | 61 |
 
-Here k_BT = 2.07·10⁻²⁰ J. The wrong formula divided by the correct one is 8/(1−q).
+At 1 THz the measured value is about twice (6). The remaining 0.8 % is hidden by the 5 % accuracy, hence "only a factor 2 is missing".
 
-| f | x | q | factor from (4), 1/(1−q) | total factor |
-|---|---|---|---|---|
-| 3 THz | 0.096 | 0.908 | 10.9 | about 87 |
-| 30 THz | 0.96 | 0.383 | 1.62 | about 13 |
-| 200 THz | 6.40 | 0.0017 | 1.0017 | about 8.0 |
+I would measure at **300 THz**, where the discrepancy (a factor of about 61) is far beyond any measurement error. 30 THz would also decide it, since 31 % is much more than 5 %. The marking should accept it with that reason.
 
-The value at 200 THz **reveals the error in step (2)**, a factor 8 with 2 % precision. It **does not reveal the error in step (4)**, because 0.17 % is far below 2 %.
+**No spectrum measurement can reveal the errors found in c).** They cancel exactly, so the result equals Planck's law at every frequency.
 
-**Next measurement: 3 THz.** There x is small and the normalisation error is largest (factor about 11). It also tests the classical limit. 30 THz would detect it too (62 %), but less strongly.
+### Where I needed or preferred something else
 
-## Methods
+- **1a:** the goal 1 recipe was not enough. I had to use the earlier rule that states of equal energy are each counted.
+- **1b:** I used the mid-band method from the closing-task prior knowledge.
+- **Everything else:** the path and the listed prior knowledge sufficed.
 
-I needed nothing beyond the block, the listed priors and school mathematics. The band calculation in 1b follows the stepwise method of the closing-task-only goal on computing with Planck's law. The other places where a specialist might use an integral or a density of states are covered by scaling and ring counting.
+## Gaps
 
-# Part 3 · Gaps
+### Blocking
 
-**Blocking gaps: none.** I found no item that needs knowledge outside this block, the listed prior knowledge and school mathematics and physics.
+**1. The averaging rule counts particle numbers instead of states (goal 1; hits 1a, then 1b and 1d).**
 
-**Minor points.** These are inferences the path does not rehearse; the ingredients are all available.
+The text says to multiply "jede erlaubte Teilchenzahl mit ihrem Boltzmann-Faktor" (every allowed number of particles by its Boltzmann factor) and to divide by the sum of the factors. This is right only if each number belongs to exactly one state.
 
-1. **Task 1d: finite number of modes and E ∝ T.**
-   - The learner must turn a shortest wavelength into a largest r, hence finitely many modes, then apply k_BT per mode.
-   - r = 2L/λ and the small-x limit are available, and the catastrophe goal supplies the contrast.
-   - Neither learning goal of this block teaches a cut-off or the high-temperature behaviour of a finite system. The sound paragraph only says where its result stops being valid.
-   - Severity: minor, but this is the least prepared item.
+In 1a the number 1 belongs to two states. A learner who follows the wording has two natural wrong routes:
 
-2. **Task 3b: separating original errors from carried-over ones.**
-   - Goal 2 promises finding the faulty step but shows no line-by-line example and no case with two errors.
-   - The content needed (octant, normalisation of P(n)) is solid prior knowledge.
-   - Severity: minor.
+| Route | Photons per grid point | Value in 1b (correct: 0.434) |
+|---|---|---|
+| Numbers 0 and 1 for the grid point | 1/(eˣ+1) | 0.277 |
+| "At most one" for each of the two modes separately | 2/(eˣ+1) | 0.554 |
 
-3. **Task 1a to c: completing the dispersive case.**
-   - Goal 1 stops at Δr. The learner must finish g, notice that it no longer depends on f, and scale.
-   - The prior scaling goal explicitly covers a different power of f.
-   - Severity: minor; this is reasonable transfer.
+The table also files "number of oscillation directions" under mode density only, which invites the second route.
 
-4. **Task 2b: using scaling in reverse.**
-   - Here the occupation is held fixed and the temperature is inferred. The learner also has to carry a mode through a growing space.
-   - The task states the key assumption, and the mode density is known to be independent of size.
-   - Severity: minor.
+The tool for the correct answer exists in the prior knowledge ("number of states times Boltzmann factor"), so a strong learner gets through. I still rate this blocking, because the block's own rule points the wrong way on a core idea, with 17 of 20 needed to pass.
 
-**Observation on coverage.** Task 2 rests almost entirely on earlier blocks (displacement law and scaling) and exercises neither of this block's two goals directly. The linked practice, MIT 8.044 Exam 4 (2004), Problem 1, was not assessed.
+**Fix:** say "every allowed **state**", and add that several states can have the same particle number and each then counts. An example other than the one in the task would keep 1a a transfer.
+
+### Minor
+
+**2. The limit checks are never carried over to a changed world (1d).**
+- Goal 2 limits its formulas to light in space, but says that a failed check surely refutes a law.
+- The earlier limit-case goal says without condition that k_BT per mode must remain.
+- The "at most one" example in goal 1 is never examined at small or large x.
+
+A learner can still argue from "many cheap photons" in the earlier occupation goal. One sentence would close this: k_BT at small x presupposes unlimited photon numbers. Before applying a check to a changed law, ask which assumption the check rests on.
+
+**3. Cancelling errors are not mentioned (3c).** Goal 2 says that a passed check does not prove the formula, and that there may be several errors. It does not say that a correct formula can come from wrong steps. The task's instruction to examine each step separately makes this manageable.
+
+**4. The non-constant-speed variant is not finished (1a, 1c).** It ends at Δr, with no mode density and no total-energy scaling. The pieces exist elsewhere (the 2D example and the earlier scaling goal), but they are never combined. One closing line for the water waves would do it.
+
+**5. Emphasis does not match the closing task.** Goal 1 says its focus is the first table row (mode density). Yet 1a and 1d depend heavily on the third row (occupation rule), which gets only a short treatment. Fixing gaps 1 and 2 would largely settle this.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# 1. Comparison with the official solution
+# Independent review, block 14, “Das ganze Gesetz”
 
-| Item | My solution | Official solution | Judgement |
+## 1. Comparison
+
+With x = hf/(k_BT) and q = e⁻ˣ:
+
+| Item | My first answer | Official answer | Verdict |
 |---|---|---|---|
-| 1a count | Quarter ring, Δr from the slope, g = π/β | Quarter disc up to f, N = πL²f/β, g = π/β | Both right. The disc route is shorter. |
-| 1a factors and law | Same | Same | Agree |
-| 1b | 5.7·10⁻⁷ J/m² | 5.8·10⁻⁷ J/m² | Agree within rounding. The unrounded mid-band value is 5.75·10⁻⁷, and the band integral is about 5.78·10⁻⁷. |
-| 1c | ×4, light ×16, argued by the growth of the mode number | ×4, light ×16, argued by the growth of the mode density | Equivalent |
-| 1d | Finitely many modes, E ∝ T, no catastrophe | Same | Agree |
-| 2a | 2.72 K | 2.7 K | Agree |
-| 2b | Occupation at 1100 f gives T₁ ≈ 3.0·10³ K | Same | Agree |
-| 3a | Units pass; small f gives 64πf(k_BT)²/(hc³); large f is 8 times too large | Same | Agree |
-| 3b | Errors in (2) and (4) | Same | Agree on substance. For the placing of the octant error, see section 3a. |
-| 3c | 200 THz shows the factor 8 but not (4); measure at 3 THz | Same | Agree |
+| 1a grid points | π/b per area and Hz | π/b | agree |
+| 1a occupation | weights 1, q, q, giving 2q/(1+2q) | same | agree |
+| 1a law | (2π/b)·hf/(eˣ+2) | same | agree |
+| 1a three factors | density changes, occupation changes, hf unchanged | same | agree |
+| 1b | x = 0.960, 0.434 photons per point, 1.20·10⁻⁶ J/m² | 0.96, 0.43, 1.2·10⁻⁶ J/m² | agree |
+| 1c factor | 4, by scaling | 4 | agree |
+| 1c cap | no influence, occupation depends only on x | same | agree |
+| 1c exponent | 2^(3/s+1) = 4, s = 3 | s = 3 | agree |
+| 1d small f | 2πhf/(3b); at most hf per point, so k_BT is impossible | same | agree |
+| 1d large f | (2πhf/b)·e⁻ˣ; cap irrelevant | same | agree |
+| 1d demand | wrong for this world | same | agree |
+| 2a | 2.72 K | 2.7 K | agree |
+| 2b | Planck spectrum, about 3.0·10³ K | same | agree |
+| 3a units, scaling | both pass | same | agree |
+| 3a limits | half the classical value; falls as e⁻²ˣ; error depends on x | same | agree |
+| 3b | step (4), one portion counted twice | same | agree |
+| 3c | (1) right, (2) and (3) wrong, errors cancel, conclusion false | same | agree |
+| 3d why “factor 2” | x = 0.016, true/(6) = 2.016 | (6)/true = 0.496 | agree (reciprocals) |
+| 3d next measurement | 300 THz, 30 THz also decides | same (38 % instead of 50 % at 30 THz) | agree |
+| 3d can it reveal c)? | no | no | agree |
 
-I found no mathematical or physical error in the official solution or the scoring steps. They fit the task text.
+There is no disagreement. I recomputed the model solution's numbers, and they are correct.
 
-# 2. Grade of my first solution
+## 2. Grade of my own solution
 
-| Step | Earned |
-|---|---|
-| `layer-law` | 3.25 / 3.25 |
-| `layer-factors` | 1 / 1 |
-| `layer-energy` | 1 / 1 |
-| `layer-scaling` | 1.75 / 1.75 |
-| `layer-hot` | 1.25 / 1.25 |
-| `background-temperature` | 0.5 / 0.5 |
-| `background-stretch` | 2 / 2 |
-| `check-units` | 0.5 / 0.5 |
-| `test-limits` | 3.25 / 3.25 |
-| `repair` | 3.25 / 3.25 |
-| `choose-measurement` | 2.25 / 2.25 |
-| **Total** | **20 / 20** |
-
-A learner who followed the path and worked this way would pass.
-
-# 3. Fair grading
-
-## (a) Other correct methods
-
-These get full credit, either by the step text or by the equivalence clause:
-- **Counting:** ring or disc, or counting first in terms of wavelength.
-- **Mean photon number:** Σn·qⁿ/Σqⁿ, the sum of the "at least n" probabilities, or Einstein's balance.
-- **Small-frequency check:** showing that the energy per mode is (k_BT)²/(hf) instead of k_BT.
-- **2b:** scaling the energy density by 1100³.
-
-**One fair alternative can lose points.** Statement (2) speaks of "Gitterpunkte" in the shell. The course's own counting lesson first equates the points with the volume of the whole shell, and only then applies the factor ⅛. A learner can therefore write: "(2) is true for the whole lattice. The error is in (3), which gives two polarisations to every point, although only positive triples are modes."
-
-`repair` demands that (2) be named as wrong. This script loses 1 point. It may lose another 0.25 for treating a carried-over step as its own error. It then gets 2.0 to 2.25 on `repair`, and 18.75 to 19 in total.
-
-## (b) Small errors
-
-| Slip | Loss | Total |
+| Step | Points | Remark |
 |---|---|---|
-| Factor 2 in the derivative, g = 2π/β, carried into 1b and 1c | 0.5 in `layer-law` | 19.5 |
-| k_BT off by a power of ten in 1b | 0.5 in `layer-energy` | 19.5 |
-| Square on k_BT dropped in the small-f limit, still judged wrong by the power of f | 0.5 in `test-limits` | 19.5 |
-| x = 0.64 instead of 6.4 at 200 THz, conclusion drawn consistently | at most 0.5 in `choose-measurement` | 19.5 |
-| Copying slip in the final law of 3b | 0.25 to 0.5 in `repair` | 19.5 to 19.75 |
+| `plane-law` | 3.25 / 3.25 | own count, three states, hf |
+| `plane-factors` | 0.75 / 0.75 | |
+| `plane-energy` | 0.75 / 0.75 | |
+| `plane-scaling` | 3.25 / 3.25 | In 1c I wrote u_f(af, aT) = a·u_f(f, T) without naming the photon energy again. I count it, because the factor a visibly comes from hf in my law. |
+| `test-limits` | 3.25 / 3.25 | |
+| `background-temperature` | 0.5 / 0.5 | |
+| `background-stretch` | 1.5 / 1.5 | |
+| `check-units` | 0.5 / 0.5 | brief but sufficient |
+| `both-ends` | 1 / 1 | |
+| `repair` | 3.25 / 3.25 | |
+| `choose-measurement` | 2 / 2 | “A pure factor 2 would hold at every frequency” is only implicit, in my column Planck/[2·(6)]. A strict grader would give 1.75. |
 
-Small errors are cheap. One borderline case is a count that silently omits the quarter (g = 4π/β). `layer-law` names no partial points.
-- Read as a small slip, the script gets 19.5.
-- Read as a maintained misconception, `layer-law` gets 0 and the script gets 16.75. The own density still counts in `layer-energy`.
+**Total: 20 of 20** (19.75 on the strict reading). Passed.
 
-## (c) Omission probes
+## 3. Fair grading
 
-**`rebuild` (declared: 7.5 partial points, ceiling 16.75)**
-- The script writes "β is in m²/s, so g = π/β", does no counting, and is right everywhere else.
+### (a) Other correct methods
 
-| Step | Earned |
+| Method | Gets the points? |
 |---|---|
-| `layer-law` | 0 |
-| `layer-factors` | 1 |
-| `layer-energy` | 1 (own density counts) |
-| `layer-scaling` | 1.75 |
-| `layer-hot` | 1.25 |
-| `background-temperature` | 0.5 |
-| `background-stretch` | 2 |
-| `check-units`, `test-limits`, `repair`, `choose-measurement` | 9.25 |
-| **Total** | **16.75, fail** |
+| Count per mode, 2π/b with q/(1+2q) | yes, named |
+| Weights 1 and 2q (states of equal energy taken together) | yes, equivalent |
+| Difference of two quarter circles instead of a ring with a derivative | yes |
+| Total energy by number of modes or by integral | yes, named |
+| s from “the height must double too”, 2^(3/s) = 2 | yes, the path is shown |
+| 2b via u_then(1100f) = 1100³·u_now(f) and Planck scaling | yes, as an equivalent route; the split into 0.75 and 0.25 needs a little judgement |
+| 3b: “it is one and the same portion, so count it once”, with nothing about what the Boltzmann factor counts | **unclear**, see Findings |
 
-- With no work at all on the seven listed steps, the total is 9.25.
-- The ceiling is correct and attainable. A bare π/β does not get around `layer-law`.
+### (b) Small slips
 
-**`examine` (declared: 2.75 partial points, ceiling 16.75)**
-- The script checks units, does no limit check in 3a, and answers 3c fully.
-- `check-units` 0.5, `test-limits` 0, `choose-measurement` 2.25, other steps 14. Total **16.75, fail**.
-- With no work on all three steps, the total is 14.
-- The inverse direction needs care. In 3c the script may say that at 200 THz formula (6) is 8 times too large. A grader could take this as the large-frequency check. `test-limits` would then get 3.25 − 1.25 = 2.0, and the total would be 18.75.
-- The wording excludes this, because it is a mere comparison with the finished Planck law. Under that reading the ceiling holds.
+| Slip | Cost |
+|---|---|
+| hf forgotten in 1a; per point and per mode mixed | 0.5 |
+| factor ½ missing in the derivative of √f; width taken over with c = √(bf) | 0.5 |
+| quarter forgotten, or L/λ instead of 2L/λ | 1 (the specific criterion governs) |
+| arithmetic slip in 1b or 2a | at most 0.5, with follow-through |
+| small-f limit wrong in 1d | 0.5 |
+| one of the two counting errors in 3c missed | 1 |
 
-**`correct` (declared: 0 partial points, ceiling 16.75)**
-- The script names (2), states Planck's law from memory and calls the denominator in (6) wrong. It neither addresses the normalisation nor derives n̄.
-- `repair` gets 0 and everything else 16.75. In 3c it can still use the ratio 8/(1−q) between (6) and Planck's law. Total **16.75, fail**.
-- The ceiling is correct and attainable.
+These are workable.
 
-No script that entirely omits one of these three can pass. Goal 1 has `rebuild`, and goal 2 has `examine` and `correct`, so every goal has a performance whose omission fails. Some further parts can be missed by a passing script; they are listed as notes below.
+### (c) Omission probes
 
-# 4. Gaps again
+| Missing performance | Best script without it | Total | Declared ceiling |
+|---|---|---|---|
+| `rebuild` | No own count (mode density taken from elsewhere), three-state occupation right. `plane-law` 0, `plane-factors` 0.75, `plane-energy` 0.75, the rest consistent with its own density. | **16.75** | 16.75, holds |
+| `temperature-law` | `plane-scaling` 0, both background steps full | **16.75** | 16.75, holds |
+| `correct` | `repair` 0 | **16.75** | 16.75, holds |
+| `examine`, whole of 1d missing | `test-limits` 0 | 16.75 | 16.75 |
+| `examine`, no limit of the own formula | see below | **18.5, passes** | **does not hold** |
+| `examine`, no limit of any formula | see below | **17.5, passes** | **does not hold** |
 
-Neither the official solution nor the rubric uses anything beyond what is taught, listed as prior knowledge, or school mathematics and physics.
+**The script for 18.5.** In 1d it writes only: “The demand is wrong. At most one photon fits into both modes, so a mode never holds more than hf, which at small f is far below k_BT.” This is the accepted reason. It puts nothing into its own formula and says nothing about large f. It loses 0.5 and 1, so `test-limits` gives 1.75.
 
-Changes to my first gap list:
-- **1d:** stays. It is still the least prepared item.
-- **Separating original from carried-over errors (3b):** stays. The rubric scores this distinction.
-- **Completing the dispersive case:** stays as a minor point. The official disc route is not shown in goal 1, but the ring route is explicitly credited.
-- **Scaling in reverse (2b):** withdrawn. Reading the occupation at 1100 f is enough.
+**The script for 17.5.** It also skips both limit checks of (6) in 3a. It loses all of `both-ends` (1 point). It still earns `choose-measurement` in full, by evaluating (6) and the correct law numerically at 1 THz and 300 THz. If it also remarks in 3d that the deviation depends on frequency, it reaches 18.
 
-# 5. Cards
+**Further parts a passing script can miss:**
 
-The block has no cards, so there is nothing to check.
+| Missing part | Total |
+|---|---|
+| the cap judgement in 1c | 19.5 |
+| `plane-factors` or `plane-energy` | 19.25 |
+| 3a entirely | 18.5 |
+| task 2 entirely, or 3d entirely | 18 |
+| 3d together with `both-ends` | 17.0 |
+
+## 4. Gaps
+
+**Do my step-1 gaps stand?**
+
+1. **Averaging rule in goal 1.** It stands as an imprecision, but I withdraw “blocking”. The sentence is about filling *one mode*, where each photon number is exactly one state, so it is correct there. The task's pair of modes needs “count states”, which is secured prior knowledge. Seeing this is a fair transfer. Now **listed**.
+2. **Limit checks in a changed world.** It stands in weakened form. The unconditional sentence is in an earlier block, and the material to overrule it is there too (“Gäbe es eine Höchstzahl, ginge das nicht”). **Listed.**
+3. **Cancelling errors not mentioned.** It stands as a **note**. The task asks for each step to be examined separately.
+4. **Water-wave variant not finished.** It stands as a **note**. The 2D example and the scaling block supply the rest.
+5. **Emphasis on the first table row.** This is an observation only, and I raise no finding.
+
+**Untaught material in the solution or scoring?** None found. The integral appears only as an optional route.
+
+**Demands the task does not make?** None of weight. The 0.25 for “what would have to hold if only a factor 2 were missing” is a fair part of the asked “why”, though easy to leave implicit.
+
+## 5. Cards
+
+The block has no cards, so there is nothing to check. By the course convention this is not a remark.
 
 ## Findings
 
-- **blocking (C)** · step `repair` · A script that calls (2) true for the full lattice and places the missing factor ⅛ in (3) loses 1 to 1.25 points, although it finds and corrects the error. The course's own lesson counts the whole shell first and applies ⅛ afterwards. · Reason for the label: a fair alternative that rests on the taught route can lose points.
-- **listed (E)** · step `test-limits` · The remark in 3c that (6) is 8 times too large at 200 THz could be read as the large-frequency check, giving 18.75 to a script that did no limit check in 3a. · Reason for the label: the clause excluding a mere comparison with the finished Planck law covers this case, so a careful grader gives 0.
-- **listed (E)** · step `layer-law` · The step has no partial points and does not say whether a count without the quarter is a small slip (19.5) or a misconception (16.75). · Reason for the label: the general rule on maintained misconceptions lets a careful grader treat a wrong count as more than a calculation slip, and neither reading lets a script without any counting pass.
-- **listed (F)** · Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden · The reference values of the four checks hold only for light in three dimensions, and this is not said. The correct flat-world law from the first goal would fail them as worded. · Reason for the label: the constants 8π and c make the setting recognisable, and no item of the closing task is led to a wrong result.
-- **note** · Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden · No worked example goes through a derivation to locate the faulty step and separate it from steps that only carry the error on. · Reason for the label: the prior knowledge on the octant and on normalisation is enough to do this.
-- **note** · Die Herleitung auf andere Wellen und andere Räume übertragen · The example with wavelength-dependent speed stops at r and Δr and never reaches the mode density or the temperature dependence. · Reason for the label: the learner can finish it with the taught counting and the prior scaling goal.
-- **note** · task item 1d · The path never practises a shortest wavelength, a finite number of modes or the high-temperature limit of such a system. · Reason for the label: r = 2L/λ, the small-x limit and the catastrophe goal are enough for the inference.
-- **note** · step `layer-scaling` · A script can skip the temperature dependence, which is part of the first goal, and still pass with 18.25. · Reason for the label: it is a further part of the goal that is asked and scored, not the core of its performance.
-- **note** · step `test-limits` · A script can skip one of the two limits, including the small-frequency end that exposes the occupation error, and still pass with 18.75. · Reason for the label: the performance is not omitted entirely.
-- **note** · task item 3 · The scaling check taught in the second goal is not asked anywhere in the faulty-derivation task. · Reason for the label: an unasked part of a lesson does not affect whether the indispensable performances are proven.
-- **note** · Die Herleitung auf andere Wellen und andere Räume übertragen · The part on a different occupation rule is not asked in the closing task. · Reason for the label: the core of the goal, recounting modes for other waves, is tested.
-- **note** · step `background-stretch` · The task asks to show a Planck spectrum, but full points need only the occupation and the temperature, not the mode density or the photon energy. · Reason for the label: the asked result is scored, and only a supporting part of the argument carries no points of its own.
-- **note** · general · The two background steps are listed under `rebuild` although they involve no mode counting, and task 2 rests mainly on earlier blocks. · Reason for the label: the declared partial points already give these steps in full, so the ceiling stays correct.
+- **blocking** · scoring `test-limits` and indispensable performance `examine` · A script that never takes a limit of its own formula passes with 18.5 (17.5 with no limit of any formula), against the declared “ceiling 16.75”, because “Ist der Grenzwert bei kleinen Frequenzen falsch berechnet oder fehlt er, kostet das $0{,}5$” and “Fehlt das Ende bei großen Frequenzen oder ist es falsch, kostet das $1$” remain small deductions even when both apply. · Reason for the label: the task does not prove the ability to check a result at limiting cases; one remedy is no points for `test-limits` when neither end of the own formula is examined.
+- **blocking** · scoring `repair` · For the answer “it is the same portion, it must not be counted twice”, the exclusion “aber nicht, warum man den Verlust der Wand und den Gewinn der Mode nicht addieren darf” seems satisfied, while “Als Erklärung zählt auch der Weg über die Mode, wenn beides dasteht” and the model explanation suggest that it is only half, since what the Boltzmann factor counts is not said. · Reason for the label: two careful graders can give 3.25 or 0, which here means 20 or 16.75; the criterion should say whether that sentence alone is enough.
+- **listed** · goal 1 · “Multipliziere dafür jede erlaubte Teilchenzahl mit ihrem Boltzmann-Faktor, addiere diese Produkte und teile durch die Summe der Boltzmann-Faktoren.” holds only when each number belongs to one state; “jeden erlaubten Zustand” would be safe. · Reason for the label: the sentence is scoped to a single mode, and counting states of equal energy is secured prior knowledge.
+- **listed** · prior goal “Aus den Grenzfällen …” · “Bei kleinem $x$ muss $k_BT$ je Mode übrig bleiben, bei großem $hf\,e^{-x}$. Stimmt eines davon nicht, steckt ein Fehler darin.” omits the condition of unlimited photon number. · Reason for the label: a careful learner can derive the exception from the occupation block, and 1d tests exactly that.
+- **listed** · scoring `plane-scaling` · “wenn ohne Integral eine der beiden Verdopplungen fehlt: die der Energie je Photon oder die der Breite der Kurve” does not say whether u(2f, 2T) = 2u(f, T), derived from the own law, counts as naming the energy doubling. · Reason for the label: with constant mode density and occupation the factor 2 can only come from hf, so a careful grader accepts it.
+- **note** · scoring `plane-scaling` · “Keine Punkte gibt es, wenn der Schluss auf $s$ fehlt” also removes a complete derivation of the factor 4, so a script lacking only s ends at 16.75. · Reason for the label: the rule is unambiguous and may be intended, but it is severe.
+- **note** · goal 1, water waves · The example ends at “hier $\Delta r\approx4Lf\,\Delta f/K$”, without mode density or total energy. · Reason for the label: one closing line would complete the chain the goal promises.
+- **note** · goal 2 · “Es können auch mehrere Fehler sein.” does not mention that errors can cancel and leave a correct result. · Reason for the label: 3c is solvable without it, and the sentence would be a useful addition.
 
-Verdict before the correction: not confirmed
+**Verdict: not confirmed**
 
-## One question on the correction
+## One question on the corrections
 
-The author worked the blocking finding into the scoring. A fresh session of the same reader got the answer above, the changed passages in both languages and the current block.
+# Does the earlier verdict have to change?
 
-## Step `repair`, German, now (3.25 points)
+**Yes. Both blocking findings are removed, and I found no new one.**
 
-Erkennt, dass die Wahrscheinlichkeiten $q^n$ in (4) zusammen nicht $1$ ergeben, und leitet $\bar n$ richtig her, mit $P(n)=(1-q)\,q^n$ und der Summe aus (5) oder über $\bar n=q\,(1+\bar n)$. Findet das fehlende Achtel der Schale in (2) oder (3) und berichtigt es. Gibt das richtige Gesetz an. Bleibt das fehlende Achtel unbemerkt, kostet das $1$. Je $0{,}25$ kostet es, wenn das Gesetz am Ende fehlt und wenn offenbleibt, dass die übrigen Schritte nur weiterrechnen. Wird die fehlende Normierung nicht erkannt und mit eigener Herleitung berichtigt, gibt es keine Punkte.
+## 1. The blocking findings
 
-## Model solution of 3 b), German, now
+**(1) A script could pass without checking limits: removed.** The old "demand" question is gone, so I transferred the scripts to today's 1d.
 
-b) Schritt (2) ist falsch. Die Halbwellenzahlen sind positiv, deshalb zählt nur ein Achtel der Kugelschale, $\tfrac18\cdot4\pi r^2\,\Delta r$. Mit den zwei Polarisationen sind es $8\pi f^2/c^3$ Moden. Wer (2) auf alle Gitterpunkte bezieht, nennt den Schritt richtig und findet denselben Fehler in (3). Schritt (4) ist falsch. $q^n$ ist nur das Verhältnis zur leeren Mode, $P(n)/P(0)$. Als Wahrscheinlichkeiten ergäben $1+q+q^2+\ldots$ zusammen mehr als $1$, und die Mode wäre schon mit der Wahrscheinlichkeit $1$ leer. Die Wahrscheinlichkeiten ab einem Photon ergeben zusammen $q$-mal die Summe aller, also ist $P(0)=1-q$ und $P(n)=(1-q)\,q^n$. Mit diesem Faktor wird aus der Summe in (5) $\bar n=(1-q)\cdot\dfrac q{(1-q)^2}=\dfrac q{1-q}=\dfrac1{e^{hf/(k_BT)}-1}$. Dasselbe folgt aus $\bar n=q\,(1+\bar n)$. Die übrigen Schritte rechnen mit den Fehlern nur weiter. Richtig ist $u_f=\dfrac{8\pi f^2}{c^3}\cdot\dfrac{hf}{e^{hf/(k_BT)}-1}$.
+| Script (everything else complete) | Deductions | Total |
+|---|---|---|
+| Old 18.5 script: only the low-frequency end from the states; no large end, no own formula, no third world | `test-limits` 0 (M missing) | **16.75**, fails |
+| Old 17.5 script: in addition, no limits of (6) | `test-limits` 0, `both-ends` 0 | **15.75**, at most 16.25 if the dependence on x is credited from 3d; fails |
+| No formula evaluated at any end, but state arguments and M = 4 complete | `test-limits` 0, `both-ends` 0 | **15.75**, fails |
+| Limits of (6) done in 3a, own formula never evaluated, rest of 1d complete | 0.25 | 19.75, passes |
 
-## Step `repair`, English, now (3.25 points)
+The last script passes legitimately: it has checked a law at both limits and inferred a rule from a limit, which is what `examine` now names. The ceiling of 16.75 holds.
 
-Recognizes that the probabilities $q^n$ in (4) do not add up to $1$, and derives $\bar n$ correctly, with $P(n)=(1-q)\,q^n$ and the sum from (5) or through $\bar n=q\,(1+\bar n)$. Finds the missing eighth of the shell in (2) or (3) and corrects it. States the correct law. If the missing eighth goes unnoticed, that costs $1$. It costs $0.25$ each if the law at the end is missing and if it remains open that the other steps only carry the errors on. If the missing normalization is not recognized and corrected with the learner's own derivation, there are no points.
+**(2) "It is the same portion, don't count it twice": removed.** The criterion now accepts "Beides ist dieselbe Energie" as an explanation, so the script gets 3.25 (total 20). Even a grader who reads that sentence as a mere comment deducts only 0.5 (19.5), where it was 3.25 before.
 
-## Model solution of 3 b), English, now
+## 2. The changed passages
 
-b) Step (2) is wrong. The half-wave numbers are positive, so only one eighth of the spherical shell counts, $\tfrac18\cdot4\pi r^2\,\Delta r$. With the two polarizations there are $8\pi f^2/c^3$ modes. Anyone who relates (2) to all lattice points calls the step correct and finds the same error in (3). Step (4) is wrong. $q^n$ is only the ratio to the empty mode, $P(n)/P(0)$. As probabilities, $1+q+q^2+\ldots$ would add up to more than $1$, and the mode would already be empty with the probability $1$. The probabilities from one photon upward add up to $q$ times the sum of all of them, so $P(0)=1-q$ and $P(n)=(1-q)\,q^n$. With this factor, the sum in (5) becomes $\bar n=(1-q)\cdot\dfrac q{(1-q)^2}=\dfrac q{1-q}=\dfrac1{e^{hf/(k_BT)}-1}$. The same follows from $\bar n=q\,(1+\bar n)$. The other steps only carry the errors on. The correct law is $u_f=\dfrac{8\pi f^2}{c^3}\cdot\dfrac{hf}{e^{hf/(k_BT)}-1}$.
+**Recomputed, all correct:**
+- Step (2) gives ¼πr²Δr, and four modes per point restore πr²Δr, so the two errors cancel.
+- The water-wave density is 4πf³/K².
+- In the k_BT example, units and scaling pass and the ratio is 1/x.
+- M/(M+1) = 0.80 gives M = 4, and at high frequencies 4q against 2q.
 
-## Answer to the question
+**Ceilings:**
+- `rebuild`, `temperature-law` and `correct` still cap at 16.75.
+- `correct` no longer requires the explanation of (4). A bare "hf, not 2hf" costs 0.5, which fits a performance named "find and correct".
+- An unexplained pair of counting errors still gets 0 on `repair`.
 
-**Blocking finding of the earlier answer**
+**Taught and asked:** The third world needs state weights, q → 1 and solving for M, all of which the learner has. The two counting errors can be explained from the prior knowledge on distinct patterns and standing waves. Task 1d and 3c now ask for what is scored.
 
-There was one, on step `repair`: a script that calls (2) true for the whole lattice and places the missing eighth in (3) lost 1 to 1.25 points.
+**Languages:** German and English have the same meaning in all changed passages.
 
-It is resolved in both languages. The step now accepts "(2) oder (3)" / "(2) or (3)", and model solution 3 b) describes this reading. Such a script, otherwise correct, gets 3.25 on `repair`. It also no longer risks losing 0.25 for treating a carried-over step as an error, because on this reading (3) is where the error is made.
+The remaining imprecisions are listed below.
 
-**Changed passages**
+## 3. The rest of the earlier answer
 
-Correctness: 4πr²Δr with r = 2Lf/c and two polarizations gives 64πf²/c³ per volume and bandwidth, and the eighth gives 8πf²/c³. Statement (2) is true if it refers to all lattice points, so both placements are defensible. P(n) = (1−q)qⁿ, n̄ = q/(1−q), the alternative n̄ = q(1+n̄) and the final law are also correct.
+I see no reason to doubt the recomputations or the other omission probes. The 1b result of 1.2·10⁻⁶ J/m² checks out.
 
-Grading: the accepted places for the eighth, the deductions and the zero-point condition are clear enough for two careful graders to agree.
+- The averaging rule in goal 1 is repaired.
+- The note on cancelling errors is settled by the new sentences in goal 2.
+- The water-wave example now reaches the mode density.
+- The remaining older points appear below.
 
-Equivalence: the German and English versions of both the step and model solution 3 b) say the same.
+## Findings
 
-**Points and indispensable performances**
+- **listed** · scoring `repair` · "Als Erklärung genügt dort eine dieser Aussagen:" is followed by three sentences, and the third, "Beides ist dieselbe Energie.", can be read as a comment on the other two. · Reason for the label: the list reading is the natural one, and "eine dieser drei Aussagen" would settle it.
+- **listed** · scoring `test-limits` · "Ist die eigene Formel an keinem der beiden Enden ausgewertet, kostet das einmal $0{,}25$." names no price for an own formula evaluated wrongly. · Reason for the label: the general rule caps a calculation slip at 0.5, and with a correct law from a) the evaluation is one line.
+- **listed** · scoring `plane-scaling` · "Keine Punkte gibt es, wenn der Faktor der flachen Welt weder zur richtigen noch zur eigenen Modendichte passt" taken literally also zeroes a pure arithmetic slip, against the general limit of 0.5. · Reason for the label: with two factors of 2, a wrong product almost always means a wrong idea, as in the example the criterion gives.
+- **listed** · scoring `plane-scaling` · "wenn ohne Integral eine der beiden Verdopplungen fehlt" does not say whether u(2f, 2T) = 2u(f, T), derived from the own law, names the energy doubling. · Reason for the label: with constant mode density and occupation, the factor can only come from hf.
+- **listed** · prior goal "Aus den Grenzfällen …" · "Bei kleinem $x$ muss $k_BT$ je Mode übrig bleiben" omits the condition of unlimited photon number. · Reason for the label: 1d now asks the learner to start from the states, so a careful learner gets the right value.
+- **note** · indispensable performance `examine` · It names only the goal "Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden", while the third-world inference draws on goal 1 ("andere Regeln für die Besetzung"). · Reason for the label: both goals are in this block, so nothing untaught is demanded.
+- **note** · scoring `plane-scaling` · "wenn der Schluss auf $s$ fehlt" also removes a complete derivation of the factor 4. · Reason for the label: the rule is unambiguous but severe.
 
-The steps still add up to 20, with 3.25 for `repair`.
-
-- `rebuild`: without own mode counting, `layer-law` gives 0, so the maximum is 16.75.
-- `examine`: without any limit check in 3a, `test-limits` gives 0, so the maximum is 16.75.
-- `correct`: without recognizing and correcting the normalization, `repair` gives 0, so the maximum is 16.75. This holds even if the script finds the missing eighth.
-
-All three stay below the pass mark of 17. A script that corrects the normalization but misses the eighth can reach 19. It still finds and corrects an error with its own derivation, so it does not lack the performance.
-
-**Notes**
-
-- note: The German model solution 3 c) still says "Der Faktor 8 aus (2)", although the error may now be placed in (3). `choose-measurement` names no step, so no score changes. "aus (2) oder (3)" would be consistent. I was not given the English 3 c), so check it too.
-- note: "If the missing eighth goes unnoticed" could be tied more explicitly to the sentence before it, for a script that writes the correct 8π law without saying where the eighth was lost. Read together with "Finds the missing eighth of the shell in (2) or (3)", that script has not found it there. "If the eighth is not found in (2) or (3)" would remove any doubt, with the matching change in German.
-- note: "The other steps only carry the errors on" is slightly loose, since (1) is simply correct, and so is (2) when the error is placed in (3). The intended meaning, the steps that calculate with an error, is still recognizable.
-
-Verdict: confirmed
+**Verdict: confirmed**
 
 ## Call 3 · English edition
 
-# Audit
+# Comparison of the German and English editions: block 14
 
-I compared the two editions item by item. I found no divergence in meaning, numbers, formulas, conditions or scoring.
+I compared the texts as supplied. The goal images are available only as titles and descriptions, so I did not check the pictures themselves.
 
-## Frame
+## Goal texts and framing
 
-- **Big question:** Both ask what remains of Planck's law when one assumption changes.
-- **Images:** "Only one factor changes" has the same two routes, shell versus ring, and the same unchanged occupation and photon energy. "Four quick checks" has the same four checks and the same note under each.
-- **Prior-knowledge lists:** Both have the same 28 secured goals and 7 task-only goals, with matching IDs and order.
-- **Linked practice (MIT 8.044 Exam 4 of 2004, Problem 1):** Same parts, same angular-frequency warning, same "try it first" instruction, same source and licence.
-
-## Block goals
-
-**Transfer the derivation**
-- The goal statement and all three table rows match.
-- The at-most-one example gives the same weights and the same mean occupation, with the plus sign in the denominator.
-- The flat-world count matches: quarter ring, one vibration direction, g₂ = 2πf/c². By hand, (π/2)(2Lf/c)(2L/c) = 2πfL²/c².
-- The linear low-frequency behaviour and T³ growth match.
-- The sound case matches: 12πf²/v³, and validity only at low temperature.
-- The dispersion case matches: λ = K/f², r = 2Lf²/K, Δr ≈ 4LfΔf/K, with the same wavelength condition.
-
-**Check a radiation law**
-- The goal statement and the four checks match.
-- Both worked faulty formulas match, including the missing frequency, the factor of one eighth and the r = Lf/c example.
-- The statements on what passing or failing a check proves, and on omitting the −1, have the same logical direction.
-- The measurement example has the same values and conclusions.
-
-## Prior-knowledge goals
-
-Each was compared for statement, formulas, numbers, conditions and negations.
-
-| Goal (English title) | Result |
-|:---|:---|
-| Boltzmann factor comparison | Same ratios, scaling cases and limits |
-| Probabilities from ratios | Same table, mean energy and fraction-ratio caution |
-| States of equal energy | Same degeneracy rule and carbon monoxide values |
-| Counting reservoir ways | Same setup, counts and assumption |
-| Large reservoir | Same giver/taker rule, fractions and model limit |
-| Exponential function | Same functional equation and check values |
-| Gas density with height | Same argument, β and numbers |
-| β = 1/(k_BT) | Same two routes and signs |
-| Velocity distribution width | Same Gaussian, σ values and reverse calculation |
-| k_BT/2 per quadratic term | Same conditions, table and example |
-| Speed distribution | Same geometry factor and band comparison |
-| Most probable speed | Same derivative and interpretation |
-| Speed-curve scaling | Same scaling law and example |
-| Energy in a band | Same height/area distinction and values |
-| Oven spectrum depends on temperature | Same thought experiment and negations |
-| Hole as black body | Same reflection estimate and emission statement |
-| Three factors | Same product and mean-occupation example. "gerade" and "At a given moment" agree |
-| Standing waves in a cube | Same derivation and example |
-| Counting with a shell | Same boundary rule, factors and example |
-| Density of modes | Same derivation and values |
-| Classical prediction | Same law and table |
-| Infinite energy | Same factor of eight and convergence caveat |
-| Energy steps of a mode | Same x cases and frozen modes |
-| Probability of n photons | Same distribution and "at least / at most" results |
-| Mean number of photons | Same derivation and limits |
-| Planck's law from three factors | Same assumptions and zero-point remark |
-| Peak from limiting cases | Same table and error directions. The "not either-or" remark and the classical-limit check carry the same meaning |
-| Planck-curve scaling | Same a³ and a⁴ results, displacement law, σ and fallacies |
-| Energy, photon number, temperature (task only) | Same steps and inverse calculation |
-| Temperature from the peak (task only) | Same method, accuracy and presuppositions |
-| Effective temperature (task only) | Same formula, gray body and star example |
-| Frequency to wavelength (task only) | Same conversion, table and two displacement laws |
-| Absorption and emission balance (task only) | Same balance and argument |
-| Planck's law from the balance (task only) | Same coefficient conditions and results |
-| Amplification (task only) | Same inversion condition, its one-state restriction and pumping |
-
-## Task items
-
-The instructions match on the work requirement, equivalent methods, rounding, the 0.5-point slip cap, follow-through, calculator use, the absence of a time limit, and the constants.
-
-| Item | Question and solution | Hand check (holds for both) |
+| Place | What I compared | Result |
 |:---|:---|:---|
-| 1a | Match | Quarter circle gives a density of π/β |
-| 1b | Match | x = 4.80, mean occupation ≈ 0.0083, energy ≈ 5.8·10⁻⁷ J/m² |
-| 1c | Match | 2 × 2 = 4, compared with 16 for light |
-| 1d | Match | Finite number of modes, energy proportional to T |
-| 2a | Match | 1.60·10¹¹ / 5.88·10¹⁰ ≈ 2.72 K |
-| 2b | Match | 1100 × 2.72 ≈ 3.0·10³ K |
-| 3a | Match | Units pass, low-frequency limit fails, high-frequency prefactor is 8 times too large |
-| 3b | Match | Errors in (2) and (4); (3), (5) and (6) only carry them on |
-| 3c | Match | q ≈ 0.0017 at 200 THz; 1/(1−q) ≈ 11 at 3 THz and ≈ 1.6 at 30 THz |
+| Block title, course, part, big question | Wording and position (14 of 14, Part II) | Match |
+| Goal 1: title, statement, introduction | Claims and scope (waves, spaces, occupation rules, modes to total energy) | Match |
+| Goal 1: table "Change / Factor affected" | All three rows, both columns | Match |
+| Goal 1: rule for the mean | Weighting, division by the sum, degenerate states, one-particle case $1/(e^{x}+1)$ | Match |
+| Goal 1: flat world | Set-up, quarter ring, one direction of vibration, $g_{2\mathrm D}$, $u_{2\mathrm D}$ | Match |
+| Goal 1: consequences and "$T^4$" | Linear start, $a^2$ height, $a$ width, $T^3$, three plus one factors | Match |
+| Goal 1: sound | Three directions, common speed as a named simplification, $12\pi f^2/v^3$, range of validity of $T^4$ | Match |
+| Goal 1: dispersion | $r=2L/\lambda$, two-centimeter condition, $\Delta r$, $4\pi f^3/K^2$ | Match |
+| Goal 2: title, statement, four questions | Each question, including the prefactors | Match |
+| Goal 2: first to third case | Every step (1) to (4), factors 8 and $2^3$, $q$ against $q/(1-q)$ | Match |
+| Goal 2: condition and direction of inference | "Probable, not certain", ratio $1/x$, several errors | Match |
+| Goal 2: measurement paragraph | 1000 K, 5 %, 1 and 100 THz, 2.4 %, factor 25 | Match |
+| Both goal images | Titles and descriptions | Match |
+| "Builds directly on" (both goals) | Named prior goals | Match |
+| Prior knowledge, both lists | Titles one by one, and IDs in the first list | Match |
+| Cards | 0 in each edition | Match |
 
-## Scoring rules
+## Closing task
 
-**General rules:** Both give credit for evidence anywhere and allow partial credit only where named. Both give nothing for bare or copied results. The precedence of "no points" conditions, the treatment of maintained misconceptions and the own-values exception also match.
-
-| Step | Points in both | Criteria, partial credit and exclusions |
+| Place | What I compared | Result |
 |:---|:---|:---|
-| `layer-law` | 3.25 | Match, including zero without the learner's own count |
-| `layer-factors` | 1 | 0.5 + 0.25 + 0.25, two of three reasons suffice |
-| `layer-energy` | 1 | 0.5 + 0.5, own density counts in full |
-| `layer-scaling` | 1.75 | 1.25 + 0.5, mode-counting alternative accepted |
-| `layer-hot` | 1.25 | 0.5 + 0.5 + 0.25 |
-| `background-temperature` | 0.5 | Match |
-| `background-stretch` | 2 | 1 + 0.5 + 0.5 |
-| `check-units` | 0.5 | Match |
-| `test-limits` | 3.25 | Missing one end costs 1.25; examining neither end earns 0 |
-| `repair` | 3.25 | Same deductions (1; 0.25 each) and same zero condition |
-| `choose-measurement` | 2.25 | 0.5 + 0.75 + 1 |
+| 1, set-up | $f=b/\lambda^2$, $b$, boundary condition, size of $L$, two modes with at most one photon together | Match |
+| 1 a, b | Demands, 10 K, band 0.19 to 0.21 THz | Match |
+| 1 c | Temperatures, "no integral needed", second world, unknown $s$ | Match |
+| 1 d | Both ends, third world, 0.80, comparison at equal $f$ and $T$ | Match |
+| 2 a, b | 160 GHz, constant, factor 1100, photons kept | Match |
+| 3, quoted derivation (1) to (6) | Each step, including the errors built into it | Match |
+| 3 a to d | Demands, 3000 K, three frequencies, 5 % | Match |
+| Instructions and constants | Partial credit, slips, calculator, time limit, $h$, $k_B$, $c$ | Match |
+| Practice link | Parts (c) and (d), angular frequency, license | Match |
+| Catalog description | Content and pass mark | Match |
 
-The steps add to 20 points and the pass mark is 17 in both.
+## Model solution
 
-## Performances and ceilings
+| Place | What I compared or recomputed | Result |
+|:---|:---|:---|
+| Grading principle | All sentences, including override and misconception rules | Match |
+| 1 a | $r^2=4L^2f/b$, $\pi/b$, $2q/(1+2q)$, $2/(e^{x}+2)$ | Correct in both |
+| 1 b | $x=0.96$, $q=0.38$, 0.43, $2.1\cdot10^{16}$, $1.2\cdot10^{-6}\,\mathrm{J/m^2}$ | Correct in both |
+| 1 c | Factor 4, $s=3$, $2^{3/s+1}$, factor 16 | Correct in both |
+| 1 d | $2/3$, $2q$, $M=4$, factor 2 | Correct in both |
+| 2 a, b | 2.7 K, $\approx3.0\cdot10^3$ K | Correct in both |
+| 3 a to c | $4\pi f^2k_BT/c^3$, ratio tending to zero, the two counting errors cancelling | Correct in both |
+| 3 d | $x=0.016$, 0.48, 4.8; ratios 0.496 and 38 %; factor about 120 | Correct in both |
 
-| Performance | Ceiling check (identical in both) |
-|:---|:---|
-| `rebuild` | Its steps total 10.75. Without `layer-law`, 7.5 remain. 20 − 10.75 + 7.5 = 16.75 |
-| `examine` | Its steps total 6. Without `test-limits`, 2.75 remain. 20 − 6 + 2.75 = 16.75 |
-| `correct` | `repair` is worth 3.25 with 0 partial points. 20 − 3.25 = 16.75 |
+## Scoring
 
-All three ceilings are below 17, and each performance is linked to the same goal in both editions.
+| Step or item | Points | What I compared | Result |
+|:---|---:|:---|:---|
+| `plane-law` | 3.25 | Deductions of 0.5 and 1, numerical-factor width error, all zero conditions | Match |
+| `plane-factors` | 0.75 | Three parts of 0.25 | Match |
+| `plane-energy` | 0.75 | 0.25 + 0.5, own values, one-formula case | Match |
+| `plane-scaling` | 3.25 | Equivalent routes, own density of modes, deduction of 0.5, zero conditions | Match |
+| `test-limits` | 3.25 | Three results at 0.5 or 0.25, single 0.25, zero conditions including the link to 3 a | Match |
+| `background-temperature` | 0.5 | Value | Match |
+| `background-stretch` | 1.5 | 0.75 + 0.25 + 0.5, reverse route | Match |
+| `check-units` | 0.5 | 0.25 + 0.25 | Match |
+| `both-ends` | 1 | 0.25 + 0.25 + 0.5, credit from b or d, ratio route | Match |
+| `repair` | 3.25 | Deductions of 1, 0.5 and 0.25, accepted explanations, zero conditions | Match |
+| `choose-measurement` | 2 | 0.5 + 0.25 + 0.75 + 0.5, 30 THz counts in full | Match |
+| Total and pass mark | 20 / 17 | Sum of the steps | 20 in both |
+| Four indispensable performances | Ceiling 16.75 each | Names, steps, goals, partial points; ceilings recomputed | Match |
 
-**Cards:** Neither edition has any.
+I found no case in which the same script would get different points in the two editions.
 
 ## Divergences
-None.
+
+- **note** · Model solution 3 b · "Der Boltzmann-Faktor sagt, welcher Anteil ihrer Möglichkeiten der Wand bleibt, wenn sie Energie abgibt." · "The Boltzmann factor compares the number of ways open to the wall after it has given off energy with the number before." · The German says that the factor is the fraction that remains, while the English only says that two numbers are compared. Proposed: "The Boltzmann factor says what fraction of its ways remains open to the wall when it gives off energy."
+- **note** · Model solution 3 c · "Die hin- und zurücklaufenden Wellen ergeben erst zusammen die stehende Welle." · "The waves traveling back and forth make up the standing wave only together." · The meaning is the same, but the English word order is awkward. Proposed: "Only together do the waves traveling back and forth make up the standing wave."
+- **note** · Scoring, `repair` · "Je 0,25 kostet es, wenn das richtige Gesetz fehlt, …" · "It costs 0.25 each if the correct law is missing, …" · The meaning is the same, but "It costs … each" is unidiomatic. Proposed: "Each of the following costs 0.25: the correct law is missing; the correct step (1) is declared wrong; both counting errors are found but it is not said that they cancel; the conclusion is not rejected."
 
 English edition: equivalent

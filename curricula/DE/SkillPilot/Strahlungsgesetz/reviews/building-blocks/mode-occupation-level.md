@@ -1,161 +1,155 @@
-# Reading of the level · Wie eine Mode besetzt ist
+# Reading of the level · Faktor 3 · Wie eine Mode besetzt ist
 
 | | |
 |---|---|
-| Block | Wie eine Mode besetzt ist (`43a0aa0b-fbe1-5114-b2cc-70ab02c1831a`) |
+| Block | Faktor 3 · Wie eine Mode besetzt ist (`43a0aa0b-fbe1-5114-b2cc-70ab02c1831a`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:75971ee731c64f869be2bd5caca84394c0141f7072759451fedb39ea46c97bb4` |
+| contentSha256 | `sha256:5db00461107a93f74971c413feac6223bed2d38467f56723c24be05aac103591` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
-| Method | Claude Code 2.1.332, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
+| Method | Claude Code 2.1.358, effort high, no tools, two fresh calls. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. After corrections of the block and its prior knowledge, a second fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. |
 
 The reader’s answers follow unedited.
 
-# Review: closing task "Wie eine Mode besetzt ist"
+## Call 1 · the block and the exams
 
-I checked the model solution by hand, and I found no mathematical error:
+# Level comparison: block 9, “Faktor 3 · Wie eine Mode besetzt ist”
 
-- **Item 1:** q ≈ 0.383, P(1) ≈ 0.236, P(at least 2) ≈ 0.147, mean ≈ 0.62.
-- **Item 2:** q = 0.1, mean ≈ 0.111, f ≈ 95.9 THz.
-- **Item 4:** all closed forms and high-temperature limits are correct.
-- **Rubric:** the points sum to 10, and both stated ceilings of 7.75 follow from the entries.
+I recomputed the model solution, and all its numbers and formulas are correct:
 
-## 1. Skills
+- **Item 1:** q = 0.383, P(≥2) = 32.7 %, 2q − q² = 0.619.
+- **Item 2:** q = 0.1, f = 95.9 THz, mean photon number 0.22.
+- **Item 3:** P(0) = 0.526, mean 1.18, mean without boundary cost 1.5, high-temperature limit 50.
 
-| Skill (task item) | Exam problems that examine it, or come closest |
-|---|---|
-| S1 Derive the photon-number distribution (1a) | No direct item. Nearest: 2013 Final 2(a); 2004 Exam 3, 4(a); 2004 Exam 4, 3(a); 2013 Exam 2, 2(a) (as a necessary step) |
-| S2 Probability of "exactly" and "at least" (1a) | No direct item. Nearest: 2004 Exam 3, 4(b) and 4(d) |
-| S3 Derive and evaluate the mean number (1b) | No direct derivation of the exact result. Nearest: 2013 Final 2(b), 2(d). Used as a step: 2013 Final 3(c), 5(a); 2004 Exam 4, 1(c) |
-| S4 Infer mean and frequency from an observation (2) | None |
-| S5 Tell mean from probability and give the validity condition (3) | No direct item. Nearest: 2013 Final 2(b) (limit); short justifications in 2003 Exam 4, 3(d) and 2013 Final 3(d) |
-| S6 Carry the derivation over to other occupancy rules (4a, 4b) | 2013 Exam 2, 2(a); 2004 Exam 4, 3(b), 3(c); 2013 Final 2(a), 2(b) (new setting) |
-| S7 Explain where the −1 comes from (4c) | No direct item. Nearest: 2004 Exam 3, 4(f); 2013 Final 3(d) |
-| S8 High-temperature behaviour (4d) | 2013 Exam 2, 2(b), 2(c); 2004 Exam 3, 4(d), 4(e); 2003 Exam 4, 3(c); 2013 Final 2(d) |
+The problem I found is in the scoring of 1a.
 
-The information sheets of 2013 Exam 2, the 2013 Final and 2004 Exam 4 supply the oscillator's distribution and mean. On those papers, the core results of this block are given facts.
+Exams are abbreviated below as, for example, “S13 Final P2(a)” (Spring 2013, Final Exam, Problem 2a). E1 to E4 are the term exams.
 
-2003 Exam 3 has only a distant relative (1(b), a probability density from a Boltzmann weight). 2004 Exam 4, Problem 2 does not test these skills.
+## 1. Skills and exam problems
+
+| Skill | Items | Exam problems | Kind of link |
+|---|---|---|---|
+| A. Set up Boltzmann weights and normalise them | 1a, 3a | S13 Final P2(a); S13 E2 P2(a); S04 E3 P4(a), (b), (d); S04 E4 P3(a) | Same skill on other systems. P2(a) is the direct parent of item 3. |
+| B. Count the ways a total arises from two units | 1a | S03 E1 P1(d); S13 Final P1(a), (b); S04 E2 P3(b) | Same skill. S03 E1 P1(d) is closest (probability of a total). |
+| C. Combine independent events (at least two; overlap) | 1b, 1c | S04 E1 P3(a); S13 E1 P1(b) | Same idea, with continuous variables and integrals |
+| D. Infer q and the frequency from an observed probability | 2 | S13 Final P1(d) | Needed only as algebraic inversion. No exam examines this inference. |
+| E. Derive a mean number from the distribution | 3b (formula applied in 2) | S13 Final P2(b), (d); S13 E2 P2(a); S03 E4 P3(a), (b); S04 E4 P3(b) | Same skill. The mean of an oscillator mode is supplied on information sheets and used as a step (S04 E4 P1(c), S13 Final P3(c)). |
+| F. Carry the model to another system and name its conditions | 3c | S04 E4 P1 | Loose link (transfer of a radiation derivation). No exam asks for the conditions. |
+| G. High-temperature limit of a system with finitely many states | 3d | S13 E2 P2(b); S04 E3 P4(d), (e); S04 E2 P3(e) | Same skill |
+| H. Explain what a term in a formula does (the −1) | 3d | S13 Final P3(d); S04 E3 P4(f) | Related justification. No direct counterpart. |
 
 ## 2. Demand
 
-| Skill | Kind of demand in the task | Comparison with the exams |
-|---|---|---|
-| S1 | Derivation, taught in the goal text | The exams ask learners to set up normalisation sums, mostly over a few levels. 2013 Final 2(a) leaves its sum unevaluated. The task asks for the normalised distribution of an unbounded ladder. |
-| S2 | Routine computation plus a short argument | The exams ask for population ratios or single-level probabilities. None asks for a tail probability. |
-| S3 | Derivation with justification, then a number | The exams supply this result. 2013 Final 2(b) and 2(d) ask only for limiting regimes. |
-| S4 | Reverse question, short | No reverse inference of this kind appears. |
-| S5 | Diagnosing a misconception, plus a condition | The exams' "explain" parts are similarly short. 2013 Final 5(c) and 5(d) ask for proofs, but on later topics, so I do not use them as a benchmark. |
-| S6 | Transfer to changed rules | 4b matches the finite-level means on the exams. 2004 Exam 4, Problem 3 is somewhat heavier (degenerate levels, more than one mean). No exam asks for an exact mean on an altered unbounded ladder, as 4a does. |
-| S7 | Justification by contrasting cases | This goes further than the exams' short qualitative explanations. |
-| S8 | Leading-order limits and comparison | This is similar to the exams' limit questions. 2013 Exam 2, 2(c) and 2003 Exam 4, 3(c) also require sketches covering both temperature ends. |
+| Skill | In the closing task | In the exams | Distance from the block's worked examples |
+|---|---|---|---|
+| A | Application in a new situation; derivation | Mostly routine; S13 Final P2(a) allows the sum to stay unevaluated | 1a: moderate (two modes). 3a: clear (extra boundary cost). |
+| B | Application in a new situation | Application | New; the block treats one mode only |
+| C | 1b application; 1c judging a given claim | Application with derivation | New. The block's q² for one mode is a tempting wrong answer in 1b. |
+| D | Reverse question | Not examined | Moderate; the block reads the mean backwards, not P(0) of two modes |
+| E | Derivation in a new situation | Routine, limiting case or given formula | Near to moderate: the restart argument is in the block, the boundary is new |
+| F | Justification | Rarely examined | 3c is near: the goal text states the conditions almost completely |
+| G | Application, then comparison | Routine or application | Moderate; the block mentions a maximum number but not its limit |
+| H | Justification | Justification | Near |
 
 ## 3. Steps and workload
 
-The task has about 25 small solution steps. The times below are estimates for a well-prepared school-leaver working by hand with a calculator.
+The minutes are my estimates for a prepared learner. The exams as given state no duration, so I compare by points out of 100 per exam.
 
-| Item | Steps | Rationale | Minutes |
+| Item (points) | Elementary steps | Minutes | Closest exam parts (points) |
 |---|---|---|---|
-| 1a | 6 | Rehearsed derivation, one exponential, two probabilities, writing | 7–10 |
-| 1b | 3 | Rehearsed first-step argument or series, one number | 4–6 |
-| 2 | 4 | Two short inversions and unit handling | 3–5 |
-| 3 | 2 | Two or three sentences | 2–4 |
-| 4a | 3 | Substitution idea, factor for pairs, rewriting | 4–6 |
-| 4b | 2 | Three weights and a weighted mean | 2–4 |
-| 4c | 2 | Written explanation with comparison | 3–5 |
-| 4d | 3 | Two limits and the comparison with photons | 3–6 |
-| **Total** | **25** | | **28–46** |
+| 1a (2.25) | 5: weight, count, one-mode sum, two-mode sum, result | 8–12 | S03 E1 P1(d) (part of 35); S13 Final P1(a), (b) (part of 20) |
+| 1b (0.5) | 5: x, q, P(0), P(1), remainder | 5 | S04 E3 P4(b) (4) |
+| 1c (0.75) | 3: overlap, its size, condition | 4 | S13 E1 P1(b) (15, heavier) |
+| 2, frequency (0.75) | 4: equation, q, x, f | 5 | S13 Final P1(d) (part of 20) |
+| 2, mean (0.5) | 2: one mode, doubled | 2 | S13 E2 P2(a) (10, heavier) |
+| 3a (1.0) | 5: states, weights, sum, P(0), number | 7 | S13 Final P2(a) (part of 20, lighter) |
+| 3b (2.25) | 6: P(≥1), restart equation, solve, combine, simplify, number | 10–12 | S13 Final P2(b) (part of 20, lighter) |
+| 3c (0.75) | 3: mean, one state per number and equal steps, no maximum | 4 | No close part |
+| 3d (1.25) | 5: q → 1, equal weights, 50, unbounded mean, role of −1 | 6–8 | S13 E2 P2(b) (10); S04 E3 P4(d), (e) (3 + 3) |
 
-The MIT times below are proportional to points, so they are estimates too. Term exams run at about 0.9 min per point and the final at about 1.8 min per point.
+The total is about 38 steps and 50–60 minutes. This is a substantial test for a single block.
 
-| MIT comparator | Mark | Proportional time |
+## 4. Judgement per skill
+
+| Skill | Judgement | Reason |
 |---|---|---|
-| 2013 Exam 2, 2(a), 2(b), 2(c) | 10 each | about 9 min each |
-| 2004 Exam 3, 4(a) / 4(b) / 4(d) | 7 / 4 / 3 | about 6 / 4 / 3 min |
-| 2004 Exam 4, Problem 3 (parts share the mark) | 30 | about 27 min |
-| 2003 Exam 4, Problem 3 (parts share the mark) | 30 | about 27 min |
-| 2013 Final, Problem 2, (a)–(d) share the mark | 20 | about 36 min |
-
-The task equals roughly a third to a half of a 90-minute term paper. That is a large single problem, but SkillPilot sets no time limit, so the workload is fair.
-
-## 4. Judgement
-
-| Skill | Level | Why |
-|---|---|---|
-| S1 | Above | The exact distribution must be derived, not taken from a sheet. It is rehearsed, though. |
-| S2 | Above | No exam asks for a tail probability. |
-| S3 | Above | No exam asks for this derivation. This is an inferred benchmark, based on how the exams use the result. |
-| S4 | Above | No exam counterpart, although the step is short. |
-| S5 | Comparable | The length and depth match the exams' short justifications. |
-| S6 | Comparable to above | 4b is comparable, and 4a adds a variation the exams do not ask for. |
-| S7 | Above | It traces a feature of a formula back to an assumption. |
-| S8 | Comparable | The limits are of the same kind. No sketch is asked. |
-
-No skill is clearly below the exam level. The problem found is in the scoring of 4d, not in the level of the task.
+| A | **Comparable** | 3a demands a closed form where S13 Final P2(a) accepts a sum. The systems are otherwise of similar difficulty. |
+| B | **Comparable** | The count n+1 is easier than the exam binomials, but the learner must find it and build it into a normalised distribution. |
+| C | **Comparable** | 1b and 1c alone are lighter than the minimum and maximum problems. Together with the sum of two modes in 1a, the demand matches. |
+| D | **Comparable** | This is a short but real reverse question. There is no direct exam counterpart. |
+| E | **Above** | 3b requires an exact mean with a modified ground state. S13 Final P2(b) asks only for a low-temperature approximation, and (d) uses an integral. |
+| F | **Comparable** | The answer is close to the goal text, but no examined exam skill is undercut. |
+| G | **Comparable** | It has the same equal-probability idea, plus a comparison with the unbounded mode. |
+| H | **Comparable** | It is a short justification of the kind the exams ask for. |
 
 ## 5. Connecting block
 
-This does not apply. The block is an ordinary building block (9 of 13), not a part exam.
+This does not apply here.
 
 ## Findings
 
-- **blocking (D)** · step `hot-limit` · Item 4d explicitly asks for both cases to be compared with photons, but a script giving only the two high-temperature results, without saying anything about photons, can earn the full 0.5. The contrast between the capped case and photons appears in no criterion. · Reason for the label: A requested result carries no point and can be left out at no cost, which is more than a wish about point distribution.
-- **listed (E)** · step `mean-value` · The criterion accepts the "evaluated sum" over all photon numbers but does not say whether quoting the closed value of that series from memory counts as evaluating it. · Reason for the label: A careful grader would accept it as an evaluated sum under the rule on equivalent routes, and the task's ban concerns only quoting the final formula.
-- **note** · step `why-minus-one` · Item 4c asks for a comparison using both the a) and b) results, but the comparison credit is given for either one. · Reason for the label: The requested explanation and a comparison are both scored, and the two cases are the prescribed route to one result rather than separate results.
-- **note** · task item 4c · The model solution's remark that the capped case has only plus signs in its denominator depends on how the sum is written. The sturdier reason is that a cap removes the unbounded growth that comes with the −1. · Reason for the label: The statement is true for the form shown, and the scoring does not depend on it.
-- **note** · task item 1a · Items 1a and 1b reproduce derivations given almost line by line in the two goal texts, and the second card gives the key justification for 1b. Real transfer therefore rests mainly on item 4. · Reason for the label: This concerns emphasis, and the exams ask even less here because they supply these results.
-- **note** · task item 4a · Item 4 hands over the allowed states, whereas 2013 Final 2(a) asks the learner to set them up from a physical description. · Reason for the label: Identifying states is mainly an earlier skill, and the task's other demands make up for it.
-- **note** · task item 4d · No sketch of the temperature dependence is asked, unlike 2013 Exam 2, 2(c) and 2003 Exam 4, 3(c). · Reason for the label: Sketching is not a goal of this block, and both temperature ends are still touched through items 3 and 4d.
-- **note** · general · No exam item directly asks for the exact distribution or mean of a photon mode, so the "above" rating for these rests on an inferred benchmark. · Reason for the label: This is a limit of the evidence, not a defect of the task.
-- **note** · general · The linked 2013 Final 2(a) is phrased in partition-function language, which these learners are not assumed to know. I could not see whether the linked page explains it. · Reason for the label: It is a possible weak prerequisite in optional practice and does not affect scoring.
-- **note** · general · The description of the practice link already gives the learner the key analogy for 2013 Final 2(b). · Reason for the label: It reduces the challenge of the practice but leaves the closing task untouched.
+- **blocking** · Item 1a, criterion `both-modes` (2.25 P) · The criterion does not say what a script earns if it quotes the one-mode law (1−q)qⁿ and then correctly adds the n+1 products. The equivalent route is worded as *deriving* that law first, so one grader can give 0. Another can give 2.25, because the asked two-mode formula is derived and only 3b tells the learner to derive a quoted formula. With everything else correct, this is 7.75 against 10, so it decides pass or fail. Stating the requirement in 1a and in the criterion would close the gap. · Reason for the label: two careful graders would reach different results.
+- **listed** · Criterion `same-formula` · It names the value 1.5, but the task asks for numbers only in a) and b). · Reason for the label: the task wording is explicit, so a careful grader should give the 0.25 for q/(1−q) without the number.
+- **listed** · Criterion `mean-flipped`, direct-sum route · It asks for the sum to be worked out but does not say whether quoting Σn·qⁿ = q/(1−q)² from a formula collection is enough. · Reason for the label: the series is not developed in the block, and the criterion's demand for a derivation points a careful grader to rejecting a bare quotation.
+- **note** · Item 3d · With all 100 magnets flipped there is no next magnet pointing up, so by the task's own wording there is no boundary cost in that state. · Reason for the label: as q → 1 all 101 weights tend to 1 either way, so the answer of 50 is unaffected.
+- **note** · Item 3c · The conditions to be named (one state per number, equal cost per step, no maximum) are largely stated in the goal texts, so this part is close to recall. · Reason for the label: it is a small part, and the transfer demand of 3a and 3b carries item 3.
 
-Overall level: above
+Overall level: comparable
+Verdict: not confirmed
 
-Verdict before the correction: not confirmed
+## One question on the corrections
 
-## One question on the correction
+# Check of the correction: block 9, “Faktor 3 · Wie eine Mode besetzt ist”
 
-The author worked the blocking finding into the scoring. A fresh session of the same reader got the answer above, the changed passages in both languages and the current block.
+**Yes, the verdict has to change, to “confirmed”.** The one blocking finding is removed, and I find no new blocking problem.
 
-## Step `mean-from-empty`
+## 1. The blocking finding (item 1a, `both-modes`)
 
-German, now (0.5 points): Erhält mit $\bar n=q/(1-q)$ oder der eigenen Formel aus 1 b) aus dem eigenen Wert von $q$ die mittlere Photonenzahl, richtig rund $0{,}11$.
+**The script:** it quotes (1−q)qⁿ without deriving it anywhere, correctly adds the n+1 products, and has everything else right.
 
-English, now (0.5 points): Uses $\bar n=q/(1-q)$ or the learner's own formula from 1 b) to obtain the mean number of photons from the learner's own value of $q$, correctly about $0.11$.
+**Today's rules:** `both-modes` now says that this also earns nothing when the one-mode law “nur zitiert und nirgends in der Abgabe hergeleitet ist”. Task 1a announces the requirement.
 
-## Step `hot-limit`
+**Points:** `both-modes` 0, `two-or-more` 0.5, `counted-twice` 0.75, `from-empty` 0.75, `mean-from-empty` 0.5, `no-flip` 1, `mean-flipped` 2.25, `same-formula` 0.75, `finite-row` 0.5, `why-minus-one` 0.75. The total is **7.75, a fail**, for both graders. **The finding is removed.**
 
-German, now (0.5 points): Erhält für die Paare bei sehr hoher Temperatur rund $k_BT/E$ oder ein Wachstum proportional zu $T$ und in b) mit $q\to1$ den Wert $1$ ($0{,}25$). Vergleicht beide mit Photonen: Die Zahl der Teilchen in Paaren wächst wie die der Photonen ohne Grenze, in b) dagegen nicht ($0{,}25$).
+## 2. The changed passages
 
-English, now (0.5 points): For the pairs at very high temperature, obtains about $k_BT/E$ or growth in proportion to $T$ and, in b), the value $1$ with $q\to1$ ($0.25$). Compares both with photons: the number of particles in pairs grows without limit like the number of photons, but in b) it does not ($0.25$).
+**Recomputation.** The criteria still add to 10.
+- **`distribution`:** without its core, at most 0.5 + 0.75 + 0.75 + 1 = 3 partial points remain, so the ceiling is 7.75.
+- **`mean`:** at most 0.5 + 0.75 + 0.5 + 0.75 = 2.5 remain, so the ceiling is 7.75.
 
-## Answer to the question
+Both indispensable performances still fail a script that lacks them.
 
-**The earlier blocking finding**
+**The new allowances**
+- Taking 1/(1−q), 1/(1−q)² and P(0) = 1−q as known does not remove the core of 1a. The script still needs the Boltzmann step and, for two modes, the count.
+- In 3b, getting Σn·qⁿ from the two known sums is a real, if short, derivation.
+- The third route in `why-minus-one` is correct and is taught (“beliebig viele”).
 
-The earlier answer had one blocking finding: in step hot-limit, the comparison with photons requested in 4d carried no point. **It is resolved in both German and English.** The comparison now has its own 0.25 and covers both cases: the pairs grow without limit like photons, and case b) does not. A script with only the two limits now gets at most 0.25 of the 0.5.
+**Model solution.** The new argument S − 1 = qS gives S = 1/(1−q). It is correct, and so is the product for two modes.
 
-**The changed passages**
+**The three small repairs** work:
+- The value 1.5 is no longer required in 3c.
+- A missing number in 3a now has a price.
+- The stuck magnet gives a boundary in all states from 1 to 100. There are 101 states and the mean still tends to 50.
 
-*hot-limit:* The physics is correct. The pairs' mean 2q²/(1−q²) tends to about k_BT/E, and the mean in b) tends to (1+2)/3 = 1. The first 0.25 needs both results (for the pairs, either of the two accepted forms). The second 0.25 needs the comparison with photons. The German and English versions set the same requirements and the same split.
+**Taught and asked.** The equal energy hf per photon is in the goal text and belongs to a derivation “from the Boltzmann factor”. The new demands on quoted formulas are stated in 1a and 3b.
 
-*mean-from-empty:* The reference value is correct (0.1/0.9 ≈ 0.11). The learner's own formula from 1 b) and own value of q are both explicitly allowed. With the general rule on own values, two graders should therefore award the 0.5 for a correct continuation from either one. "Correctly about 0.11" gives the reference result and does not override that allowance. The two editions are equivalent.
+**Languages.** The German and English passages have the same meaning.
 
-**Points and indispensable performances**
+**Difficulty.** It is practically unchanged. “Do not influence each other” states independence a little more plainly. The explicit derivation demands are a little stricter than exams that supply such formulas. Neither shifts the level.
 
-The steps add up to 2.25 + 0.5 + 2.25 + 0.75 + 0.5 + 0.75 + 1 + 0.75 + 0.75 + 0.5 = 10, and the two parts of hot-limit add up to 0.5.
+## 3. The rest of the earlier answer
 
-For the distribution, a script without one-photon can reach at most 10 − 2.25 = 7.75. For the mean, a script without mean-value can also reach at most 7.75. Both are below the pass mark of 8. These ceilings already include full marks for mean-from-empty through the learner's own formula.
+I recomputed q = 0.383, 32.7 %, 0.619, 96 THz, 0.22, 0.53, 1.18, 1.5 and 50. All hold.
 
-**Notes**
+I do not have the exam texts, so I did not verify the exam comparisons.
 
-1. Note: The model solution for 4d compares the pairs with photons explicitly, but leaves the contrast for b) implicit ("tends to 1"). The criterion says "compares both". Adding "unlike photons" / "anders als bei Photonen" to the b) sentence in both editions would help with a script that gives the value 1 and never relates it to photons. I do not rate this blocking, because the model solution shows that this juxtaposition is meant to earn the point.
-2. Note: The words "growth in proportion to T" also accept a wrong prefactor for the pairs. A script claiming twice as many particles as photons could still earn both quarters. The criterion is nevertheless clear, and it scores the qualitative behaviour.
-3. Note: A learner who used n̄ = q in 1 b) earns the 0.5 in mean-from-empty for 0.1. This follows from the allowance for own formulas and cannot lift a script without the mean derivation to a pass.
-4. Note: The earlier "listed" point on mean-value (quoting a known series value) was not labelled blocking, and that passage is unchanged.
+One qualification: the closing task links S13 Final P2 (a), (b) as practice, which the earlier answer calls the direct parent of item 3. A learner who has done it has seen the system without the boundary cost. The boundary in 3a and 3b still has to be handled independently, so I would not change the overall level.
 
-I found no new blocking problem in the changed passages.
+## Findings
 
+- **listed** · `both-modes`, new deduction · “Fehlt, dass jedes Photon dieselbe Energie $hf$ kostet” leaves a borderline case: task 1c already prints q = e^(−hf/(k_BT)), so a script may work with q in 1a and barely mention the energy. · Reason for the label: a script that gives e^(−hf/(k_BT)) as the factor per photon has stated it, and the goal text leads a careful learner to say so.
+- **note** · Item 3c · “Erkläre, warum hier dieselbe Formel herauskommt wie für die Photonen in einer Mode” is still largely answered by the goal texts, as the earlier answer observed. · Reason for the label: it is a small part, and 3a and 3b carry the transfer.
+
+Overall level: comparable
 Verdict: confirmed

@@ -40,6 +40,8 @@ const atomicityConfig = { landscapeId, reviewId: definition.shortKeyPrefix + 'at
 
 interface Source {
   shortKey: string
+  /** Author of the profile, 'Codex' if absent. */
+  reviewer?: string
   reviewedAt: string
   reason: string
   atomicity: string
@@ -78,7 +80,7 @@ function buildRecords(source: Source, goal: LearningGoal, batch: string) {
     reviewInputFingerprint: fingerprintPositiveGoalEvidenceReviewInput(goal, reviewCriteriaFingerprint, images),
     profileFingerprint: fingerprintPositiveGoalEvidenceProfile(profile),
     status: 'needs_human_review', reviewAuthority: 'ai_candidate', reviewedAt: source.reviewedAt,
-    reviewer: 'Codex', reason: source.reason, evidenceLevel: 'E1', maximumClaimScope: 'G1',
+    reviewer: source.reviewer ?? 'Codex', reason: source.reason, evidenceLevel: 'E1', maximumClaimScope: 'G1',
     reviewRunIds: [], dissent: [], profile,
   }
   parseGoalBookEvidenceReviewRecord(positive, source.shortKey)

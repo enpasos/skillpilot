@@ -4434,18 +4434,18 @@
     {
       "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
       "awardedM8": true,
-      "mapEvidenceSha256": "sha256:16793d610ce0ca8f01b5cab4bcbd9227520696ea73d331d347531507a6ec17fb",
+      "mapEvidenceSha256": "sha256:35ea802266f720c8dd3a6043db85736348f93ab3e8f746e9e9f0812a891b6c67",
       "awardedM9": true,
-      "blocks": 13,
-      "awardedBlocks": 13,
+      "blocks": 14,
+      "awardedBlocks": 14,
       "metPerCriterion": {
-        "path": 13,
-        "closing": 13,
-        "level": 13,
-        "chat": 13,
-        "acceptance": 13
+        "path": 14,
+        "closing": 14,
+        "level": 14,
+        "chat": 14,
+        "acceptance": 14
       },
-      "courseSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066",
+      "courseSha256": "sha256:759ab8bd4253c978e6fbc623d96f02e80fba32b5f4a8ebffd955a19bdce09e7b",
       "walk": {
         "met": true,
         "findings": []
@@ -4466,7 +4466,7 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:7b5e9b77aa711b7cf6f23fbed548fa3ac03f5fc03299ea43bf9e69e7727bc79c",
+          "contentSha256": "sha256:0f9e24a360826497a653e3bf281f0741605418ebffe10f724fa950112a53f205",
           "priorKnowledgeSha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "comicsSha256": null,
           "performances": [
@@ -4556,10 +4556,10 @@
             "7080cf10-938e-57fd-838a-7a83225b6c5e",
             "1e4efb0d-2228-5436-8329-3f014d4d331f"
           ],
-          "maxPoints": 12,
-          "passingPoints": 10,
-          "contentSha256": "sha256:b6db20223a86188eb80d2186c86e906fe3676f1c7d99d3a9782e6ddda4cf7b0d",
-          "priorKnowledgeSha256": "sha256:e85ac7eb201906b1296af6167627ddc5ffebbb8e9a2e07f52904b9dab8e8dd54",
+          "maxPoints": 13,
+          "passingPoints": 11,
+          "contentSha256": "sha256:c4efa915e8035f81a389a39ff08feb5c8f06d7272928f64ed2fa991b43e9c3c0",
+          "priorKnowledgeSha256": "sha256:0f91626b369ceadcab6c1e7493873f03c913855b8c198556e40a0a192a36034c",
           "comicsSha256": null,
           "performances": [
             {
@@ -4567,14 +4567,27 @@
               "goalIds": [
                 "d215208f-6352-55ad-a038-5f918fe490d9"
               ],
-              "label": "Die Möglichkeiten des Speichers zählen und daraus die Wahrscheinlichkeiten gewinnen",
-              "labelEn": "Count the ways of the reservoir and obtain the probabilities from them",
+              "label": "Zu jedem Zustand die Möglichkeiten des Speichers zählen und daraus die Wahrscheinlichkeiten gewinnen",
+              "labelEn": "For every state, count the ways open to the reservoir and obtain the probabilities from them",
               "steps": [
-                "equal-likelihood",
-                "no-preference"
+                "equal-likelihood"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 9.75,
+              "partialPoints": 0,
+              "ceiling": 10.75,
+              "holds": true
+            },
+            {
+              "id": "why-rarer",
+              "goalIds": [
+                "d215208f-6352-55ad-a038-5f918fe490d9"
+              ],
+              "label": "Mit den Möglichkeiten des Speichers erklären, warum ein Zustand mit höherer Energie seltener ist und wann nicht",
+              "labelEn": "Use the ways open to the reservoir to explain why a state of higher energy is rarer, and when it is not",
+              "steps": [
+                "why-rarer"
+              ],
+              "partialPoints": 0,
+              "ceiling": 10.75,
               "holds": true
             },
             {
@@ -4582,15 +4595,16 @@
               "goalIds": [
                 "7080cf10-938e-57fd-838a-7a83225b6c5e"
               ],
-              "label": "Den verbleibenden Anteil aus Gebern und Abnehmern bestimmen",
-              "labelEn": "Determine the remaining fraction from givers and takers",
+              "label": "Den verbleibenden Anteil durch Zählen der Übergänge von beiden Seiten allgemein herleiten",
+              "labelEn": "Derive the remaining fraction in general by counting the transitions from both sides",
               "steps": [
-                "givers-takers",
+                "count-transitions",
+                "two-at-once",
                 "excited-share",
                 "top-state"
               ],
-              "partialPoints": 1,
-              "ceiling": 9.75,
+              "partialPoints": 0.75,
+              "ceiling": 10.75,
               "holds": true
             },
             {
@@ -4601,11 +4615,10 @@
               "label": "Begründen, warum bei einem großen Speicher jeder Schritt fast denselben Anteil übrig lässt",
               "labelEn": "Explain why every step leaves almost the same fraction for a large reservoir",
               "steps": [
-                "small-reservoir",
                 "size-of-reservoir"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 9.75,
+              "partialPoints": 0,
+              "ceiling": 10.75,
               "holds": true
             },
             {
@@ -4613,16 +4626,16 @@
               "goalIds": [
                 "1e4efb0d-2228-5436-8329-3f014d4d331f"
               ],
-              "label": "Aus der Regel für zwei Schritte die Exponentialfunktion herleiten",
-              "labelEn": "Derive the exponential function from the rule for two steps",
+              "label": "Aus der Regel für zwei Schritte die Exponentialfunktion herleiten und einen Gegenvorschlag widerlegen",
+              "labelEn": "Derive the exponential function from the rule for two steps and refute a rival proposal",
               "steps": [
+                "two-step-rule",
                 "product-check",
-                "beta-value",
                 "every-energy",
-                "reject-line"
+                "beta-value"
               ],
-              "partialPoints": 1.5,
-              "ceiling": 9.75,
+              "partialPoints": 1,
+              "ceiling": 10.75,
               "holds": true
             }
           ],
@@ -4665,8 +4678,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:181a18b04307d2750bafb97a17d97fd4eb246d9d0726ccea87a70dcb191454ea",
-          "priorKnowledgeSha256": "sha256:778bec9b4b62af578f9cee2a77c48c48620f9f63af9cc9457321b6c205ded365",
+          "contentSha256": "sha256:8f03404b3482af43fe313bde39db8313fa317d5c81c39f731711e8213a50a5e8",
+          "priorKnowledgeSha256": "sha256:ef00a55b52d3fa0ce3c6ee15623dc6616b748e8e56172c5acdace7e1b9e67fdf",
           "comicsSha256": null,
           "performances": [
             {
@@ -4674,15 +4687,14 @@
               "goalIds": [
                 "4012f1a6-3415-5b4b-9065-90e8f0a5be01"
               ],
-              "label": "Mit Zuständen gleicher Geschwindigkeit begründen, wie die Dichte abnimmt",
-              "labelEn": "Use states of equal velocity to explain how the density decreases",
+              "label": "Mit Zuständen gleicher Geschwindigkeit herleiten, wie die Dichte vom Ort abhängt, wenn die Energie vom Ort abhängt",
+              "labelEn": "Use states of equal velocity to derive how the density depends on position when the energy does",
               "steps": [
                 "paired-states",
                 "measured-beta",
-                "same-speeds",
-                "trap-density"
+                "energy-decides"
               ],
-              "partialPoints": 1.75,
+              "partialPoints": 1,
               "ceiling": 9.75,
               "holds": true
             },
@@ -4691,15 +4703,15 @@
               "goalIds": [
                 "32a618cf-a1c5-588c-9913-128f3f7d7ef3"
               ],
-              "label": "Aus dem Vergleich zweier Ausdrücke für die Steigung des Drucks $\\beta=1/(k_BT)$ gewinnen",
-              "labelEn": "Obtain $\\beta=1/(k_BT)$ from comparing two expressions for the slope of the pressure",
+              "label": "Durch den Vergleich zweier Ausdrücke für die Steigung des Drucks eine falsche Regel erkennen und $\\beta=1/(k_BT)$ gewinnen",
+              "labelEn": "Compare two expressions for the slope of the pressure to recognize a wrong rule and obtain $\\beta=1/(k_BT)$",
               "steps": [
                 "boltzmann-constant",
-                "trap-pressure",
-                "trap-balance",
-                "trap-comparison"
+                "column-slopes",
+                "column-balance",
+                "slope-comparison"
               ],
-              "partialPoints": 1.75,
+              "partialPoints": 1.5,
               "ceiling": 9.75,
               "holds": true
             },
@@ -4711,11 +4723,25 @@
               "label": "Den Boltzmann-Faktor aus der Änderung der Entropie des Speichers herleiten",
               "labelEn": "Derive the Boltzmann factor from the change in the entropy of the reservoir",
               "steps": [
-                "factor-from-entropy",
-                "remaining-options",
-                "hotter-reservoir"
+                "reservoir-temperature",
+                "factor-from-entropy"
               ],
-              "partialPoints": 1.75,
+              "partialPoints": 0.25,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "cold-loses-more",
+              "goalIds": [
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
+              "label": "Mit der Änderung der Entropie erklären, warum ein kalter Speicher einen größeren Anteil seiner Möglichkeiten verliert",
+              "labelEn": "Use the change in entropy to explain why a cold reservoir loses a larger fraction of its ways",
+              "steps": [
+                "second-fraction",
+                "hot-loses-less"
+              ],
+              "partialPoints": 0.25,
               "ceiling": 9.75,
               "holds": true
             }
@@ -4758,8 +4784,8 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:e57d4233ad58eb896a45a7798a11145c498311d7ca8effb6f9e65458083d8bc5",
-          "priorKnowledgeSha256": "sha256:4befe366edd2bc76bde64c31d73c8921469e2b9bee67a9cd1ebc69ceba2b80fc",
+          "contentSha256": "sha256:bdc9e7d482e7539d3dd0f1bb902f91cf291eaf2e52f19cd6868d24d216636817",
+          "priorKnowledgeSha256": "sha256:cfef3bd3e6fe19c8644189a48a9477db3b53077112e6a4c3082872085a6a3c54",
           "comicsSha256": null,
           "performances": [
             {
@@ -4774,7 +4800,7 @@
                 "full-density",
                 "gas-temperature",
                 "hotter-gas",
-                "zero-mean",
+                "common-motion",
                 "three-directions",
                 "double-mass"
               ],
@@ -4787,11 +4813,12 @@
               "goalIds": [
                 "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
               ],
-              "label": "Aus dem Boltzmann-Faktor eines quadratischen Beitrags seine mittlere Energie $\\tfrac12k_BT$ herleiten",
-              "labelEn": "Derive the mean energy $\\tfrac12k_BT$ of a quadratic term from its Boltzmann factor",
+              "label": "Aus dem Boltzmann-Faktor quadratischer Beiträge ihre mittlere Energie herleiten, $\\tfrac12k_BT$ für jeden",
+              "labelEn": "Derive the mean energy of quadratic terms from their Boltzmann factor, $\\tfrac12k_BT$ for each",
               "steps": [
-                "mirror-idea",
-                "mirror-temperature"
+                "dish-idea",
+                "dish-temperature",
+                "one-variable"
               ],
               "partialPoints": 0.5,
               "ceiling": 7.75,
@@ -4808,7 +4835,7 @@
                 "count-terms",
                 "heating-energy",
                 "same-energy",
-                "not-quadratic"
+                "not-independent"
               ],
               "partialPoints": 1,
               "ceiling": 7.75,
@@ -4854,8 +4881,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:9b86f34835c50b93adbc3783c57f27ff7dbe71af77185463f921a77129a88bf8",
-          "priorKnowledgeSha256": "sha256:f59685d01ee41e5516a0dac7890a3afb0071b61b2f441e993ed59bb2ac079b6e",
+          "contentSha256": "sha256:cefd364a674019a91147cf08ab74f8abc2dbff68219b102423f405008eaf085f",
+          "priorKnowledgeSha256": "sha256:1f01474a78d09f7bd8e079990701c792a60a9c4fa3e40a80c4e1c149372ded31",
           "comicsSha256": null,
           "performances": [
             {
@@ -4866,11 +4893,12 @@
               "label": "Eine Verteilung in einer neuen Lage aus Geometrie und Boltzmann-Faktor aufbauen",
               "labelEn": "Build a distribution in a new situation from geometry and the Boltzmann factor",
               "steps": [
-                "ring-geometry",
-                "ring-weight",
-                "two-bands"
+                "funnel-geometry",
+                "funnel-weight",
+                "two-layers",
+                "funnel-or-tube"
               ],
-              "partialPoints": 1.5,
+              "partialPoints": 2.25,
               "ceiling": 16.75,
               "holds": true
             },
@@ -4879,13 +4907,13 @@
               "goalIds": [
                 "2ed1e119-7e0f-592c-bc27-c886d2b161e2"
               ],
-              "label": "Den Gipfel einer solchen Verteilung herleiten und seine Lage deuten",
-              "labelEn": "Derive the peak of such a distribution and interpret its position",
+              "label": "Den Gipfel einer solchen Verteilung herleiten",
+              "labelEn": "Derive the peak of such a distribution",
               "steps": [
-                "distance-peak",
-                "empty-centre"
+                "height-peak",
+                "empty-tip"
               ],
-              "partialPoints": 1,
+              "partialPoints": 0.5,
               "ceiling": 16.75,
               "holds": true
             },
@@ -4901,7 +4929,7 @@
                 "scaled-share",
                 "speed-factor"
               ],
-              "partialPoints": 1.25,
+              "partialPoints": 1,
               "ceiling": 16.75,
               "holds": true
             }
@@ -4946,8 +4974,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:7ab2be39ac3593f607d0c16c05ed06d24082704ba5345eaecff51b27dae695f0",
-          "priorKnowledgeSha256": "sha256:b1edc9e6257fa7063c835d6b4885ea52e2d53a8c872d87e227392e981f7f9396",
+          "contentSha256": "sha256:d21d1e812cae8c644b0806c48342db808e3a85796716f24905aef6eab9fe139a",
+          "priorKnowledgeSha256": "sha256:09d08e6b765a48097b2fb4252b1bc9e78313c034b2b410f74601fbb539cf55ed",
           "comicsSha256": null,
           "performances": [
             {
@@ -4959,9 +4987,10 @@
               "labelEn": "Find energy as the area over a band",
               "steps": [
                 "strip-areas",
+                "more-photons",
                 "density-not-energy"
               ],
-              "partialPoints": 0.5,
+              "partialPoints": 1,
               "ceiling": 9.75,
               "holds": true
             },
@@ -4971,9 +5000,9 @@
                 "d6acf597-2b98-590a-808a-62e58ea94032"
               ],
               "label": "Mit einem Widerspruch zum zweiten Hauptsatz begründen, dass nur die Temperatur zählt",
-              "labelEn": "Use a contradiction to the second law of thermodynamics to show that only the temperature matters",
+              "labelEn": "Use a contradiction with the second law of thermodynamics to show that only the temperature matters",
               "steps": [
-                "two-ovens"
+                "black-cup"
               ],
               "partialPoints": 0,
               "ceiling": 9.75,
@@ -4984,11 +5013,11 @@
               "goalIds": [
                 "715e5c17-9ee8-517e-9bab-2aceefc02c65"
               ],
-              "label": "Mit wiederholten Reflexionen erklären, warum das Loch ein schwarzer Körper ist",
-              "labelEn": "Use repeated reflections to explain why the hole is a black body",
+              "label": "Aus Verschlucken und Entkommen beurteilen, wie schwarz ein Loch ist und wie stark es deshalb strahlt",
+              "labelEn": "Use absorption and escape to judge how black a hole is and how strongly it therefore radiates",
               "steps": [
-                "hole-is-black",
-                "hole-glows"
+                "razor-stack",
+                "leaky-hole"
               ],
               "partialPoints": 0.5,
               "ceiling": 9.75,
@@ -4999,15 +5028,15 @@
               "goalIds": [
                 "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
               ],
-              "label": "Aus der Energie eines Bandes die mittlere Besetzung seiner Moden bestimmen",
-              "labelEn": "Find the mean occupation of the modes from the energy of a band",
+              "label": "Die Energie eines Bandes aus Modenzahl, Photonenenergie und mittlerer Besetzung zusammensetzen und erkennen, welcher Faktor sich ändert",
+              "labelEn": "Build up the energy of a band from the number of modes, the photon energy and the mean occupation, and recognize which factor changes",
               "steps": [
-                "named-factors",
                 "photons-per-mode",
+                "flat-cavity",
                 "mean-not-share",
                 "changed-factor"
               ],
-              "partialPoints": 2,
+              "partialPoints": 1.5,
               "ceiling": 9.75,
               "holds": true
             }
@@ -5038,8 +5067,8 @@
         },
         {
           "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b",
-          "title": "Moden zählen",
-          "titleEn": "Counting modes",
+          "title": "Faktor 1 · Moden zählen",
+          "titleEn": "Factor 1 · Counting modes",
           "promise": "Wie viele stehende Lichtwellen eines Frequenzbandes passen in einen Kasten?",
           "promiseEn": "How many standing light waves of one frequency band fit into a box?",
           "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
@@ -5051,8 +5080,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:ebb81fa502cdce2244f3de270411cf8eb8075cc2b0f51b5113c83a40183517ae",
-          "priorKnowledgeSha256": "sha256:ef2fe7e5eca22bf63f62ed2673d746c4ddceeb512413e70394f7927ab09d922f",
+          "contentSha256": "sha256:f1031a8e519d407d43bf2326d4ef2a465b9614eb7b55453195cb92dce39e04df",
+          "priorKnowledgeSha256": "sha256:14b569c08fbc75314dd0416e5038cbd3421bb398ffdc260b48fabb74894f161e",
           "comicsSha256": null,
           "performances": [
             {
@@ -5060,8 +5089,8 @@
               "goalIds": [
                 "8da24f2a-4f45-5934-8cd9-f44f2a2474aa"
               ],
-              "label": "Ein Muster durch drei Halbwellenzahlen beschreiben und Wellenlänge und Frequenz daraus begründen",
-              "labelEn": "Describe a pattern by three half-wave numbers and use them to justify wavelength and frequency",
+              "label": "Ein Muster durch drei Halbwellenzahlen beschreiben und Wellenlänge und Frequenz daraus bestimmen",
+              "labelEn": "Describe a pattern by three numbers of half waves and use them to find wavelength and frequency",
               "steps": [
                 "pattern-frequency",
                 "projection",
@@ -5091,8 +5120,8 @@
               "goalIds": [
                 "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f"
               ],
-              "label": "Die Modendichte in einer neuen Lage herleiten, anwenden und ihre Grenze kennen",
-              "labelEn": "Derive the density of modes in a new situation, apply it and know its limits",
+              "label": "Die Modendichte in einer neuen Lage herleiten",
+              "labelEn": "Derive the density of modes in a new situation",
               "steps": [
                 "box-density",
                 "same-density",
@@ -5130,8 +5159,8 @@
         },
         {
           "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
-          "title": "Woran die klassische Physik scheitert",
-          "titleEn": "Where classical physics fails",
+          "title": "Faktor 2 · Energie in Portionen",
+          "titleEn": "Factor 2 · Energy in portions",
           "promise": "Warum kann nicht jede Lichtwelle im Ofen gleich viel Energie haben?",
           "promiseEn": "Why can't every light wave in the oven have the same energy?",
           "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
@@ -5141,10 +5170,10 @@
             "52dcab3f-ea36-5201-9103-cbf161553836",
             "f67b2462-607f-50e1-939d-988b05d38a97"
           ],
-          "maxPoints": 10,
-          "passingPoints": 8,
-          "contentSha256": "sha256:4a6a33a462cdfe6b7f6a31b472a90e250a28f169fe6f5bfad78012da0b7dceb6",
-          "priorKnowledgeSha256": "sha256:538004963a79285fc3ee9cf1ea7e91cec1e6eb1d9ba2401d04768a3599451e89",
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "contentSha256": "sha256:076e96663baec2dd07b181e982a46e7fce45d4ce5351c9cffb4e6bae06800046",
+          "priorKnowledgeSha256": "sha256:0139fd3d50e6a93f833d141823c8533aaf8b993f72ac1ca4044c1dbf32e31b2e",
           "comicsSha256": null,
           "performances": [
             {
@@ -5155,11 +5184,10 @@
               "label": "Das klassische Gesetz aus gleicher Energie je Mode gewinnen",
               "labelEn": "Obtain the classical law from equal energy per mode",
               "steps": [
-                "equal-share",
-                "refute-a"
+                "equal-share"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 7.75,
+              "partialPoints": 0,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -5174,7 +5202,23 @@
                 "bright-room"
               ],
               "partialPoints": 0.5,
-              "ceiling": 7.75,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "judge-mode",
+              "goalIds": [
+                "f67b2462-607f-50e1-939d-988b05d38a97"
+              ],
+              "label": "Am Vergleich von $hf$ mit $k_BT$ beurteilen, ob sich eine Schwingung klassisch verhält, eingefroren ist oder dazwischen liegt",
+              "labelEn": "Compare $hf$ with $k_BT$ to judge whether a vibration behaves classically, is frozen out or lies in between",
+              "steps": [
+                "judge-modes",
+                "step-ratio",
+                "matching-temperature"
+              ],
+              "partialPoints": 1,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -5182,18 +5226,14 @@
               "goalIds": [
                 "f67b2462-607f-50e1-939d-988b05d38a97"
               ],
-              "label": "Aus dem Vergleich der Energiestufen mit $k_BT$ erklären, warum Moden hoher Frequenz leer bleiben",
-              "labelEn": "Compare the energy steps with $k_BT$ to explain why modes of high frequency remain empty",
+              "label": "Mit ganzen Energieportionen erklären, warum Moden hoher Frequenz leer bleiben",
+              "labelEn": "Use whole portions of energy to explain why modes of high frequency remain empty",
               "steps": [
-                "step-ratio",
-                "radio-mode",
-                "matching-temperature",
-                "refute-b",
                 "frozen-modes",
                 "decay-beats-growth"
               ],
-              "partialPoints": 2.5,
-              "ceiling": 7.75,
+              "partialPoints": 1.5,
+              "ceiling": 9.75,
               "holds": true
             }
           ],
@@ -5223,8 +5263,8 @@
         },
         {
           "unitId": "43a0aa0b-fbe1-5114-b2cc-70ab02c1831a",
-          "title": "Wie eine Mode besetzt ist",
-          "titleEn": "How a mode is occupied",
+          "title": "Faktor 3 · Wie eine Mode besetzt ist",
+          "titleEn": "Factor 3 · How a mode is occupied",
           "promise": "Wie viele Photonen enthält eine Lichtwelle im Mittel?",
           "promiseEn": "How many photons does a light wave contain on average?",
           "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
@@ -5235,8 +5275,8 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:75971ee731c64f869be2bd5caca84394c0141f7072759451fedb39ea46c97bb4",
-          "priorKnowledgeSha256": "sha256:ff70ffd4da6976ff903cbde661d4cbe66c36d8641cf6f7535e3d684562c448e2",
+          "contentSha256": "sha256:5db00461107a93f74971c413feac6223bed2d38467f56723c24be05aac103591",
+          "priorKnowledgeSha256": "sha256:cd2e8690097b9e0c2f89006d0e4688ba28709e8870a8ac992909a4e1ff355d8c",
           "comicsSha256": null,
           "performances": [
             {
@@ -5247,12 +5287,13 @@
               "label": "Die Verteilung der Photonenzahl aus gleichen Boltzmann-Schritten herleiten",
               "labelEn": "Derive the distribution of the number of photons from equal Boltzmann steps",
               "steps": [
-                "one-photon",
+                "both-modes",
                 "two-or-more",
+                "counted-twice",
                 "from-empty",
-                "at-most-two"
+                "no-flip"
               ],
-              "partialPoints": 2,
+              "partialPoints": 3,
               "ceiling": 7.75,
               "holds": true
             },
@@ -5264,14 +5305,13 @@
               "label": "Die mittlere Photonenzahl einer Mode herleiten",
               "labelEn": "Derive the mean number of photons in a mode",
               "steps": [
-                "mean-value",
                 "mean-from-empty",
-                "not-q",
-                "in-pairs",
-                "why-minus-one",
-                "hot-limit"
+                "mean-flipped",
+                "same-formula",
+                "finite-row",
+                "why-minus-one"
               ],
-              "partialPoints": 3.5,
+              "partialPoints": 2.5,
               "ceiling": 7.75,
               "holds": true
             }
@@ -5315,8 +5355,8 @@
           ],
           "maxPoints": 13,
           "passingPoints": 11,
-          "contentSha256": "sha256:00d78151a752f171fa0ec15759e3dbe583e035c96edb0eec6b1eb2fb4ff9b2ba",
-          "priorKnowledgeSha256": "sha256:2ba170adef762715955745d05c2ee320e6abaef927d8637ef0656cfef45c018b",
+          "contentSha256": "sha256:f507c59bbd3ce1b92ef93bc5a054d6fc5b9f65fbb9eb5e920b2d55eb740b6f5f",
+          "priorKnowledgeSha256": "sha256:93686f229a629f86021ac74d04d2e3d89a51adfe5413544ebdb40a3a6bc0287b",
           "comicsSha256": null,
           "performances": [
             {
@@ -5324,8 +5364,8 @@
               "goalIds": [
                 "b1e269bc-bf33-5e37-82da-2229a4fb81ec"
               ],
-              "label": "Das Strahlungsgesetz aus Modendichte, Besetzung und Photonenenergie herleiten",
-              "labelEn": "Derive the radiation law from the density of modes, the occupation and the photon energy",
+              "label": "Das Strahlungsgesetz aus Modendichte, Photonenenergie und Besetzung herleiten",
+              "labelEn": "Derive the radiation law from the density of modes, the photon energy and the occupation",
               "steps": [
                 "two-errors",
                 "correct-law",
@@ -5341,8 +5381,8 @@
               "goalIds": [
                 "b74c0d3f-49e2-5dee-9122-47a992140fdb"
               ],
-              "label": "Das Gesetz an beiden Enden vereinfachen und damit den Gipfel erklären",
-              "labelEn": "Simplify the law at both ends and use this to explain the peak",
+              "label": "Eine Formel an beiden Enden vereinfachen und damit erklären, warum die Kurve einen Gipfel hat und wo er gegenüber einem anderen liegt",
+              "labelEn": "Simplify a formula at both ends and use this to explain why the curve has a peak and where it lies relative to another one",
               "steps": [
                 "two-ends",
                 "classical-thermometer",
@@ -5357,13 +5397,12 @@
               "goalIds": [
                 "341d7ade-4d3a-56c9-b5b9-71263971bd01"
               ],
-              "label": "Photonenzahl und Energie in einem Band aus der Temperatur berechnen",
-              "labelEn": "Calculate the photon number and the energy in a band from the temperature",
+              "label": "Photonenzahl, Energie und Temperatur in einem Band über die drei Faktoren verknüpfen",
+              "labelEn": "Link photon number, energy and temperature in a band through the three factors",
               "steps": [
-                "band-energy",
-                "not-proportional"
+                "band-readings"
               ],
-              "partialPoints": 0.5,
+              "partialPoints": 0,
               "ceiling": 10.75,
               "holds": true
             },
@@ -5372,12 +5411,13 @@
               "goalIds": [
                 "341d7ade-4d3a-56c9-b5b9-71263971bd01"
               ],
-              "label": "Das Gesetz nach der Temperatur auflösen, die zu einer Energie im Band gehört",
-              "labelEn": "Solve the law for the temperature that belongs to an energy in the band",
+              "label": "Das Gesetz nach der Temperatur auflösen, wenn nur ein Verhältnis zweier Energien bekannt ist",
+              "labelEn": "Solve the law for the temperature when only the ratio of two energies is known",
               "steps": [
-                "back-to-temperature"
+                "ratio-thermometer",
+                "hot-limit"
               ],
-              "partialPoints": 0,
+              "partialPoints": 0.5,
               "ceiling": 10.75,
               "holds": true
             }
@@ -5422,8 +5462,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:3904657d154fd162920ef92b8e7070520723c2d0f25476364177a6a9027cf2fe",
-          "priorKnowledgeSha256": "sha256:0c38ffb5dbc381cf0ec18e7310dbf683d63c92fd6b492e8c1cbf5793ba48394b",
+          "contentSha256": "sha256:c22a0c96ffb8ba47b0ef34bd9cd6673078abf61b6a4e62ebfd5851440a7ec0c4",
+          "priorKnowledgeSha256": "sha256:f42ac447b32b515797974d2a478fdb7133095e199ac9c238eaee154413c0de93",
           "comicsSha256": null,
           "performances": [
             {
@@ -5434,11 +5474,10 @@
               "label": "Eine Strahlungskurve durch Skalieren von einer Temperatur auf eine andere übertragen",
               "labelEn": "Transfer a radiation curve from one temperature to another by scaling",
               "steps": [
-                "dust-scaling",
-                "dust-power"
+                "dust-scaling"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 9.75,
+              "partialPoints": 0,
+              "ceiling": 9.25,
               "holds": true
             },
             {
@@ -5446,16 +5485,16 @@
               "goalIds": [
                 "88229e29-7d6c-54c8-9d61-3a81b7344dcf"
               ],
-              "label": "Die Temperatur aus dem Gipfel des Spektrums bestimmen",
-              "labelEn": "Determine the temperature from the peak of the spectrum",
+              "label": "Die Temperatur aus dem Gipfel des Spektrums bestimmen und ihre Genauigkeit begründen",
+              "labelEn": "Determine the temperature from the peak of the spectrum and justify its accuracy",
               "steps": [
                 "peak-temperature",
-                "peak-range",
+                "flat-peak",
                 "distance",
                 "dust-peak"
               ],
-              "partialPoints": 1,
-              "ceiling": 9.5,
+              "partialPoints": 1.25,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -5466,7 +5505,7 @@
               "label": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
               "labelEn": "Determine the effective temperature from radiated power and surface area",
               "steps": [
-                "gray-body",
+                "spotted-star",
                 "star-radius"
               ],
               "partialPoints": 0.75,
@@ -5478,14 +5517,13 @@
               "goalIds": [
                 "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
               ],
-              "label": "Energiedichten je Frequenz in Energiedichten je Wellenlänge umrechnen",
-              "labelEn": "Convert energy densities per frequency into energy densities per wavelength",
+              "label": "Energiedichten auf die Wellenlänge umrechnen und mit den Breiten der Bänder erklären, wo der Gipfel liegt",
+              "labelEn": "Convert energy densities to wavelength and use the widths of the bands to explain where the peak lies",
               "steps": [
-                "convert-density",
-                "two-questions"
+                "band-widths"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 9.75,
+              "partialPoints": 0,
+              "ceiling": 9.25,
               "holds": true
             }
           ],
@@ -5528,8 +5566,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:705a688c804a5bdd0e2ae2e049d7e7f84791d55a752c54eef4fc000c39cbc4aa",
-          "priorKnowledgeSha256": "sha256:6baa33c6788d7b5b310613ebadb9d5755603ca990eea02f37e5d49f0837d9ad1",
+          "contentSha256": "sha256:fbb48a42cfdcd249cb92c141c6c3e1f853a418b4f0979ed40dd0f1ee50f5cd18",
+          "priorKnowledgeSha256": "sha256:5492ff6e3251083f4306959126e311d05c07d95eefc14f78d3e059b5e415305a",
           "comicsSha256": null,
           "performances": [
             {
@@ -5538,13 +5576,12 @@
                 "1e8d1158-0918-52ea-b416-7f01a8c4d5e9"
               ],
               "label": "Die Bilanz aus Absorption und spontaner Emission allein aufstellen und ihre Folgerungen ziehen",
-              "labelEn": "Draw up the balance of absorption and spontaneous emission alone and draw its conclusions",
+              "labelEn": "Set up the balance of absorption and spontaneous emission alone and draw conclusions from it",
               "steps": [
-                "transitions-count",
                 "without-stimulation",
-                "hot-balance"
+                "transitions-count"
               ],
-              "partialPoints": 1.5,
+              "partialPoints": 0.5,
               "ceiling": 9.75,
               "holds": true
             },
@@ -5553,15 +5590,29 @@
               "goalIds": [
                 "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
               ],
-              "label": "Aus der Bilanz mit allen drei Vorgängen das Verhältnis der Koeffizienten herleiten",
-              "labelEn": "Derive the ratio of the coefficients from the balance with all three processes",
+              "label": "Aus der Bilanz mit allen drei Vorgängen die mittlere Photonenzahl herleiten",
+              "labelEn": "Derive the mean number of photons from the balance with all three processes",
               "steps": [
+                "both-rates",
                 "upper-share",
-                "three-upper-states",
+                "minus-one"
+              ],
+              "partialPoints": 1,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "prefactor",
+              "goalIds": [
+                "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
+              ],
+              "label": "Den Vorfaktor aus dem klassischen Grenzfall bestimmen und so das ganze Gesetz erhalten",
+              "labelEn": "Determine the prefactor from the classical limiting case and so obtain the whole law",
+              "steps": [
                 "full-law",
                 "same-law"
               ],
-              "partialPoints": 2.25,
+              "partialPoints": 0.25,
               "ceiling": 9.75,
               "holds": true
             },
@@ -5574,12 +5625,114 @@
               "labelEn": "Use the gain and loss of photons to explain when light is amplified",
               "steps": [
                 "net-count",
-                "net-number",
-                "no-heating",
-                "no-bright-light"
+                "warm-gas",
+                "steady-beam"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 9.75,
+              "holds": true
+            }
+          ],
+          "criteria": {
+            "path": {
+              "met": true,
+              "findings": []
+            },
+            "closing": {
+              "met": true,
+              "findings": []
+            },
+            "level": {
+              "met": true,
+              "findings": []
+            },
+            "chat": {
+              "met": true,
+              "findings": []
+            },
+            "acceptance": {
+              "met": true,
+              "findings": []
+            }
+          },
+          "awardedM9": true
+        },
+        {
+          "unitId": "51af4a3c-d316-544b-83f1-978852219c41",
+          "title": "Vom Sonnenlicht zum Sehen",
+          "titleEn": "From sunlight to sight",
+          "promise": "Welcher Teil des Sonnenlichts kommt bei uns an, und welchen davon sehen wir?",
+          "promiseEn": "Which part of sunlight reaches us, and which part of that do we see?",
+          "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+          "taskId": "935abead-38e1-51df-988b-0ed78038f02c",
+          "goalIds": [
+            "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+            "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+            "ac83fd0c-d57b-5326-bfd6-7493b98d94fa"
+          ],
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "contentSha256": "sha256:6a10108762ffb7a59c72f48a3435ab8cb2f736537478609d59a8f0f6d4ff345a",
+          "priorKnowledgeSha256": "sha256:49756ff335d1a96ac78f1587016facba1afd108f1a4a5d7ff6a9bb6f8c9b2bd7",
+          "comicsSha256": null,
+          "performances": [
+            {
+              "id": "cooler-layer",
+              "goalIds": [
+                "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+              ],
+              "label": "Eine Lücke im Spektrum mit kühlerem Gas erklären, das selbst strahlt",
+              "labelEn": "Explain a gap in a spectrum with cooler gas that itself radiates",
+              "steps": [
+                "cooler-layer",
+                "reversed"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "layer-temperature",
+              "goalIds": [
+                "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+              ],
+              "label": "Aus der gemessenen Strahlung bei einer Frequenz mit dem Planckschen Gesetz die Temperatur eines Gases bestimmen, das selbst strahlt",
+              "labelEn": "From the radiation measured at one frequency, use Planck's law to find the temperature of a gas that itself radiates",
+              "steps": [
+                "layer-temperature"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "band-share",
+              "goalIds": [
+                "e2a0a02e-4c7f-5b22-a339-370aa17b025f"
+              ],
+              "label": "Den Anteil eines Bandes aus Flächen bestimmen",
+              "labelEn": "Find the share of a band from areas",
+              "steps": [
+                "band-share",
+                "humid-air"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "photon-by-photon",
+              "goalIds": [
+                "ac83fd0c-d57b-5326-bfd6-7493b98d94fa"
+              ],
+              "label": "Mit der Energie des einzelnen Photons und der Durchlässigkeit des Auges erklären, was ein Auge sieht und was nicht",
+              "labelEn": "Use the energy of a single photon and what the eye lets through to explain what an eye sees and what it does not",
+              "steps": [
+                "other-eyes",
+                "dark-sand"
               ],
               "partialPoints": 1,
-              "ceiling": 9.25,
+              "ceiling": 9.75,
               "holds": true
             }
           ],
@@ -5621,8 +5774,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:05822c91f685b4ba8393eeb95187743a7e9785621f2e464d8ca87b8d4de29b45",
-          "priorKnowledgeSha256": "sha256:8a22671b3888cbab17c082aa192e51628e1040c59a862614b92fb11bc7818df9",
+          "contentSha256": "sha256:11550e616a25ded18e0e0ef451faa0477e1dd4b7a62f0dd00b369f494c066f5d",
+          "priorKnowledgeSha256": "sha256:425bf254a3f35c5ae4e095f1083ad23ecd7a01e745ae1c8d30a8e677bab36f08",
           "comicsSha256": null,
           "performances": [
             {
@@ -5630,18 +5783,30 @@
               "goalIds": [
                 "e31bcec5-6c39-5b12-ba92-b3102654cc56"
               ],
-              "label": "Das Strahlungsgesetz durch eigenes Zählen auf andere Wellen übertragen",
-              "labelEn": "Transfer the radiation law to other waves by the learner's own counting",
+              "label": "Das Strahlungsgesetz durch eigenes Zählen auf eine andere Welt übertragen",
+              "labelEn": "Transfer the radiation law to another world by doing the counting oneself",
               "steps": [
-                "layer-law",
-                "layer-factors",
-                "layer-energy",
-                "layer-scaling",
-                "layer-hot",
+                "plane-law",
+                "plane-factors",
+                "plane-energy"
+              ],
+              "partialPoints": 1.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "temperature-law",
+              "goalIds": [
+                "e31bcec5-6c39-5b12-ba92-b3102654cc56"
+              ],
+              "label": "Durch Skalieren herleiten, wie Spektrum und gesamte Energie von der Temperatur abhängen",
+              "labelEn": "Derive by scaling how the spectrum and the total energy depend on the temperature",
+              "steps": [
+                "plane-scaling",
                 "background-temperature",
                 "background-stretch"
               ],
-              "partialPoints": 7.5,
+              "partialPoints": 2,
               "ceiling": 16.75,
               "holds": true
             },
@@ -5650,14 +5815,15 @@
               "goalIds": [
                 "47eb7a41-ff9b-51d1-a000-a90e703d1f76"
               ],
-              "label": "Ein Ergebnis an Grenzfällen prüfen",
-              "labelEn": "Check a result in limiting cases",
+              "label": "Ein Gesetz an seinen Grenzfällen prüfen und aus einem Grenzfall auf die Regel dahinter schließen",
+              "labelEn": "Check a law in its limiting cases and infer the rule behind it from a limiting case",
               "steps": [
-                "check-units",
                 "test-limits",
+                "check-units",
+                "both-ends",
                 "choose-measurement"
               ],
-              "partialPoints": 2.75,
+              "partialPoints": 3.5,
               "ceiling": 16.75,
               "holds": true
             },
@@ -5711,80 +5877,85 @@
         "app/scripts/lib/unitCourses.ts": "sha256:2f2e1e986c5c16e4060f167bb0d31e1a7d6e599a5fdbb3bcdc5b62f33c39a5a0",
         "app/src/utils/catalogLearningUnits.ts": "sha256:bc42178e862108477965c9ea1b0ec200ea7de96df1dae93a3744a296ed9cec02",
         "app/src/utils/resourceLinkLanguage.ts": "sha256:c90a36dcd03a9d7687513b7f8bedff74f3040081ed44def42d9d713488844eff",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/indispensable-performances.json": "sha256:328d15ad467c3dd406faef011d4dc664be8667583af580584c20ffe5a9879912",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/json/DE_DEU_U_SKILLPILOT_STRAHLUNGSGESETZ.de.json": "sha256:e17b0c29adbcc5a79e321dba31d2cbf93692e43716190e2373ce18c7fadddd9e",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part1_deck.de.json": "sha256:34b45488257cc313e02ea011908b72a5f0d6aada073fee257c5c3b4848260c9e",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part1_deck.en.json": "sha256:288f7679fb247f2d400700ad6adee741de01148ff938bcb28ab12cd291bb7d59",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part2_deck.de.json": "sha256:57da9937118688069ba456e90c3e319dc6066d2f00e23e2ec43638833cbfd35a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part2_deck.en.json": "sha256:10b2caf9bb72e36dde5e6832a78266a34cb88ed40098bec782bf0cc5423ca431",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-acceptance.md": "sha256:202ee495b4894233477634679cbc82003aeb6efc9e3ad4237078e6296d52de85",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-chat-autopilot.json": "sha256:6202f0e556204a787bce32f7ef917b3e6e3e626b4a88055296fb842c8e8cf52a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-chat-manual.json": "sha256:f70fc8657ec83eb60a2c042d6d178447df087828692a470013975d4134295cb1",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-level.md": "sha256:8f0886d586a24b6265455f1b3d9504d44f9c8be94144548ae76f2e067890e092",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-path.md": "sha256:79bef0b41bab122d54fa16ad4729b2bbe40bed21eceb171716bfdd4e75e56024",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-acceptance.md": "sha256:c7a4ae7681a02f6a0143fcaa247c4c35741e1587b48f089236138d5ca9e0aa86",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-chat-autopilot.json": "sha256:819451de165d2d430142ddfe66022822125e1034c3cd190fe458dab3b83054e6",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-chat-manual.json": "sha256:33c2bafc7216719984066c675370d54034a68ab46eb168a92b50f414da7e495c",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-level.md": "sha256:0f22e799e665f00df5af65207d7ba79ff50b3b6a1ca4687ec50e9c6a3ed34701",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-path.md": "sha256:103223811bd0d19d7b1d1fddc0a2e4397aed28f56aff0814a64ecb608303047e",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-acceptance.md": "sha256:1ce9e1704f2ad248743fdd86334374004e7e099f05660bd0be526492ffccfe26",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-chat-autopilot.json": "sha256:8b2c6922ed0a7960d13d898296c59021e8f98419bf40c57cc1161132483b3617",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-chat-manual.json": "sha256:0977a77ea83ab39a7602f06718289c3b7535891f03af3748a106d94fabaa2ae1",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-level.md": "sha256:40fbe4fd984be5fc29cb5752d5826f0b4c0f1a10637b05c3815b32a4229bba57",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-path.md": "sha256:aaa70d03b12cbdc6ae97c1e3b724a41a567805283d8e1e5f4d15b43246027535",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-acceptance.md": "sha256:e82a0d2125fdaba1f5ddc62bfcff0cc80a9261f0a7b0d1265d22cf790113c7cb",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-chat-autopilot.json": "sha256:bab69eb9eba2544722baaaf2102e34a45c96302c3664b844d34a679e12674ca6",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-chat-manual.json": "sha256:3cc785a787170dde6791acae554c0dfa281fd33fcde610209ab69c7448f4b44a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-level.md": "sha256:fdcf81ceb11f154d70a47dc5bd039eff5491780a792e399561e31e76db129171",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-path.md": "sha256:7f4c6f34fd1d197c0aa0602caa91131e4953af2eba25e2561e3c88c04d7a2151",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-acceptance.md": "sha256:ccf0c734a6a75df8c089f5992b6996ed9d1e4ec6f5094db5b8a2b95d459cedeb",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-chat-autopilot.json": "sha256:a0ce1e1f5ba42d669222f5cc4269aaee79445978e81baddc03d67a6c0c2a359b",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-chat-manual.json": "sha256:77d8076c4a6682def3d5710cdc61ffe0a46fb1c5ece3ac1fd95a806e3175e0e6",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-level.md": "sha256:3bc2ba8af500f35133964ed33bbd3869c84fef77b77e7b3794b3d6a683cea75a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-path.md": "sha256:71092f3593312c3b82fb6ef1c91014a6184c5ec2b98a6f8e825efb34cd9d9db2",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-acceptance.md": "sha256:e152ebb077294de061ab351fb04917ff7d135c57c303fefb11ccb636992e9901",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-chat-autopilot.json": "sha256:f98e234c056449b249fac730a7716ce7323211c80b58da9d28982303b0b2f89d",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-chat-manual.json": "sha256:9e706d546398b3bbbabf7a6a552d7971da6cd66f4a27702a72c75c9ab518b0ef",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-level.md": "sha256:c2bbed00bad7f7d7602619e2f198457d964890291228abe432778a250d1c13b6",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-path.md": "sha256:9f80cdfdf75670f4680de2988f7449b2dac83aed33b565ef1a3f867fe5f4cc02",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-acceptance.md": "sha256:89eb1dc789f20abe8d5eb3fed86b389d52f150b31dab5552e931f42560a64f0d",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-chat-autopilot.json": "sha256:7a1abb25559b3e03ff32448d5137026b572413eb3b69ec8a11aed53007c1d153",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-chat-manual.json": "sha256:a07eee298ce4fe0da902bf04f7380fe711306087ab1d5eb801fffdc0a779ee36",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-level.md": "sha256:5443e5761020032876d3234ef2a2322040279912e7f7f8d188157b3b83676ed8",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-path.md": "sha256:1f988c927895679268c4015cbe0d5891d3a0d476d61dcf341065ca4868d06a82",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-acceptance.md": "sha256:6a61fa8e666f873ead39a41852b24b6f04c6e94f2495e5378340fa2a558f8f4a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-chat-autopilot.json": "sha256:6189761882140d5cd1985f41df655c8c3260159e4a30db4a1edf1b6092e9da05",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-chat-manual.json": "sha256:4def722f47738be6c9f649ff744a68310f09ecd72b0a5d82791072e705c3fda1",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-level.md": "sha256:c18b3960c9bf82bf7e182d2b6e78407345f6369ef0001c0fccb9c95c58844123",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-path.md": "sha256:2c138b552264f4ab0d90c6e3e50775cacc912648a6194b28e5254fa36ca7cf86",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/review.json": "sha256:9e02151be3b601b837feb8ba200fc452d4bd6ae47e89dc00e750238d6da61fbf",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-acceptance.md": "sha256:f296c4318100356941bf4600d0e5bd47cd82c418173cd7e0914bfb045aad4125",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-chat-autopilot.json": "sha256:d9f0f03bf246ee3525422e589db6cd57e11f9e4fe56ebbc6a9fd659f72f59442",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-chat-manual.json": "sha256:656b03e909acf42c70c9d0a4d8ff74cd48551fddf9fa387b5696ce850bd5a5f5",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-level.md": "sha256:42941e7591ec6751dc1a644cfc21d1454120158adb38c8bab22c2a48238fb27b",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-path.md": "sha256:564d2fbdeec38a88a4e7b3e101b8d8f930aa719fe8981a44d1bea411cfa59694",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-acceptance.md": "sha256:43c6bc0764fdeeebcd3961d52d59180f9b69dfb435a45bd7dfe02e2643772905",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-chat-autopilot.json": "sha256:d115df7bda8b7b819972818a73e3a81f2a89cc325ca643df3a43ec428c3d43d2",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-chat-manual.json": "sha256:0692add3e1f6a09cdb320214d3d38f4d07fd24722122c88271c882c4091080a8",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-level.md": "sha256:6c4f353e41f985b075611c1b96690d42e5cae042b4bb5e0661840941a9085f9b",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-path.md": "sha256:a56e20ab3bb056d840e473506cb6d1efa17d574356ade6cba324c9b3f814f648",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-acceptance.md": "sha256:e743df229d7c260dbd3579eb4408c0df69bab2d60923aec43dedec4788830646",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-chat-autopilot.json": "sha256:00e08bc3abc53927f516dde390e2b6332d33f64402fa403a1b60aa3eeec36ef1",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-chat-manual.json": "sha256:d09546603a5e64860843d0b7c04cb6d641a99de05d2c9eda41c7d5627e4c96ba",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-level.md": "sha256:62369c318b38289de46fdef1f88cb7e2e356948cea6d9ec1b2ec9b1ef27f6011",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-path.md": "sha256:f25629cc5d628c6892ecf274f23e6fb817389f3fe2a1ba0a914816d330a3f371",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-acceptance.md": "sha256:f7a6a8705e31e8ab2ce09cd3ae967fc295deafdbc00ca27d9aed9d83156374b2",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-chat-autopilot.json": "sha256:b3b334fc8cd6fae45c490a39c7c2e01b8d596581b6365e9411516f763acd34be",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-chat-manual.json": "sha256:f547e45997f68ed904eb5824e86192c4a6fa459c1c7fdcaad7790b3f2db9b75b",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-level.md": "sha256:27582a1f86519b3a3d1880f4f8805e4e8ce8ce71375b84375a17bbd873579c1d",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-path.md": "sha256:475dcbed5de5b7ca78f32646414ea8d2ebd15d352db12273d0f86d944701b303",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/walk-autopilot.json": "sha256:50c7632246797f6be808ee22f16d453ec375d23ff7c10d89bbeefb77db96418c",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/walk-manual.json": "sha256:43b0e88e6b14db816ae918a359deb43f49f5f55a9c33ab3a0aa696ff36d3baad",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-acceptance.md": "sha256:996f4cca8e3860266b91724c92386383ce29b5c5ff4d86bda1280ee5dc1b86c4",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-chat-autopilot.json": "sha256:eb527f2ef65d0d06b340ada38a4f737024359b04b0abde87ab7589af6b009d8a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-chat-manual.json": "sha256:b3bb588244962b3ad4b78988de9fc717f546ca08ce620ad1a632d8d75c48ae3a",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-level.md": "sha256:052cecd1da19cdee8bcafea61749413eb996ceef40fd78afe5b182d2a3861d23",
-        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-path.md": "sha256:587b9ed1202938a376d4000df1840a9c8a32d20e1b7af49dc7cde27d2e47c747",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/indispensable-performances.json": "sha256:1a808bf2233ef11fa7e85a4bb2689b32bc17914d88f531e3bca315560ff331a1",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/json/DE_DEU_U_SKILLPILOT_STRAHLUNGSGESETZ.de.json": "sha256:fe9b3ad15eed904433f75263e62601492b5b7d5fe92add55eb41606576e8cf3b",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part1_deck.de.json": "sha256:93c3beeb7fed30d49acb195e848a78534ed42da72aac5034c6f07f9af883a232",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part1_deck.en.json": "sha256:2ad2f9f7a526a31361b04bbc47f8273dbeeff2a6d0a4f08f7dd15dfe454593c1",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part2_deck.de.json": "sha256:1c442d55cd8c628f58e1098ed53e7b19c3bce600ade52d34ff648da018b27079",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/json/skillpilot_planck_part2_deck.en.json": "sha256:a5693b496ac0805ac1b2e179aaaab09f404aeb92c0a12c06993c56c9c24b9a93",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-acceptance.md": "sha256:ea68052c30384120906f99d90509582aa83e8f76e9c55bd32c4b120263af67c9",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-chat-autopilot.json": "sha256:d06ac20d1bca13807a5d205078354356d5d7ebafb129de46df0f3cfc79190fc5",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-chat-manual.json": "sha256:dc1cc41e2eb152201b08ed74334e030cc72801f109446bcf824ceb821ca6832c",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-level.md": "sha256:9e59b62b9bc0f3a4647efea296e2dc01da3b9cccfd0703b9124d2698b646b9d9",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/classical-failure-path.md": "sha256:53c40e5367de01c9f1abb944a4005178443f36423d1e169a4f56efe662e6f538",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-acceptance.md": "sha256:5de8ddb694d37d4595cc06b5e94db664b026ac38e1de229eb8c60fe0424f4c8b",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-chat-autopilot.json": "sha256:d01c39f4a2088334234f2404ed00723653d5c82df03e0048fedbc9e34136748e",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-chat-manual.json": "sha256:0b1f7287aa26b70816f694be50dcb46eb8fefc681cedcda428fc81061c4bac16",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-level.md": "sha256:e62797e848ce1718131448db024c6fa02980a1bd87ff86c40973f8f998f2c60d",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/counting-modes-path.md": "sha256:e221af16470f64a445ffa17a6b1c3c26e863916423dae30bcc96cfc8dcdefefd",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-acceptance.md": "sha256:5d3ff8c5861f8a86b1ab6f601bb6c8085321ee643dc83d16c8c10afeaf8de09b",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-chat-autopilot.json": "sha256:9a056362f529b13f56ffde352cd08d75097727e9e0cfa976582b5f0011955883",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-chat-manual.json": "sha256:b0b7b04555205d64a0911837e4014c9b0fb18779ccc67080ac8e8e0535ee6b99",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-level.md": "sha256:3ff17fc10b5cac0c64e55fe063c58ab866ba36acd08dd5072f0a56018a4e5847",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/einstein-path.md": "sha256:078de005bd5a1af56ab507aa7b554cd7c231d46574dc4546b0094b19099146e7",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-acceptance.md": "sha256:ff165e0f382941e2b99288118be6fc1441dedcf23f21f56dba650c0044127f5a",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-chat-autopilot.json": "sha256:8eefa0d9ab3dfbc8255789229db22d53f56ece68dc436481cd31cfe28c8ea9b5",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-chat-manual.json": "sha256:cc5e68beedcbe78553190602c6e88ec23491e5d16cdb92ea872734294c2560cc",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-level.md": "sha256:c755226abae7975ef721626a9b20567dc23587c95997a2e92231f25ca0de3305",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/mode-occupation-path.md": "sha256:795b8b3312d9f8be91be34813b9c4d9512f8b15e5bdcef364bc2502296a05097",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-acceptance.md": "sha256:15616418c03c9ef47ae6e0c878e997e5a614a841886deeaa1cc0346ebf83ffd6",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-chat-autopilot.json": "sha256:997a1508721ec723fe410450562ac5b2b00a2fc3472c0e6f001e16a1f1be78c8",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-chat-manual.json": "sha256:90ebd5c597850754b61b111c601c8e2029268fe1fb0d480c1042cb09bbc5fb4f",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-level.md": "sha256:17ce0130f970ee41e35481629ea48e3d2777d2dcd14f899fe3f53b33fefdf776",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/oven-to-sun-path.md": "sha256:358846ffb479599ba41ea38e1aa325762ab8f253c0b39ec6cf96762f4572ec1a",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-acceptance.md": "sha256:35c31d6f1d594c6719eb062a9362c3118f5181956b0511b4f139ed0dcea4b94a",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-chat-autopilot.json": "sha256:f29097dbdf2865b3c88fd45758d544be3d53208873e83c95e37587abc9737ad6",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-chat-manual.json": "sha256:ec3b34aefd0918d1162609386e5c2116e3ac596154e7c2b664b1fe34482deabf",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-level.md": "sha256:9a4af45d6d55d6d343fcb683fa9198245e2f0e9c2a32eed8dd36678cc7b73538",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-1-exam-path.md": "sha256:387c303e8e9390a975b722882d8c88a62194ddefd1f49c85a92e021c4fe5376d",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-acceptance.md": "sha256:cb310a15d2b47ad3ac1ebf18e3197f25e5739f31b5fdf60293048b31bd8e760d",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-chat-autopilot.json": "sha256:8348e276edf9f7c5f7d3240c5d975cc13a79946a32b0f7a0f7824c27c06ee405",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-chat-manual.json": "sha256:369d3b5fbaa604bcb5363d5ca4613458d107b2ce9d1c2060084474c358b1604e",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-level.md": "sha256:1a44c8bbd96df808025d2b1c2d8475420b928c150cd79d280394297f4b3c3976",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/part-2-exam-path.md": "sha256:7a100ea6eb5e262f7271d5371170978404aa0e9d2a383ef1c5d474537233fd4f",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-acceptance.md": "sha256:252b69507bd469c7351ac1743050727d9e6e04b545f21332fbdb6eb3a8de9a15",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-chat-autopilot.json": "sha256:1513644d2ac16a090b1c904364bc30abc5255ab5e7ef8840c2446ef27080613c",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-chat-manual.json": "sha256:0b933ad65d9a7b1fade1bb1a004838f3ac201d3113d51e6b5dd70e813022c4df",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-level.md": "sha256:9abd3a0e8448b012b69967e483fcb31dc19a6228d4c04abc805bd6bb62b4587d",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/reading-spectra-path.md": "sha256:97091d68819ef2f8b1cd14f1d9faf3e8778f75d2da169f608c2c91e5e61f878f",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/review.json": "sha256:83702e619b674f7927640268cfd5bda68ce4b4b6c4da764706308d825e830423",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/sunlight-to-sight-acceptance.md": "sha256:e501d435137809aa578c578daa27f30df3ee03802ee52ea798c97a42720003e4",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/sunlight-to-sight-chat-autopilot.json": "sha256:6434fc6576f1eeb00c452837662800c9d505eabb3eaa4d8d86e52f1b6dde802c",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/sunlight-to-sight-chat-manual.json": "sha256:cd6e6c3310cf0e5db12bebff3ba0864b46d4826fba975640b8fe76997e41ee50",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/sunlight-to-sight-level.md": "sha256:d4ac65e23fa1c5c751b520a15fadc396f46d19cbada4a2b8c2e09a8a55e0067a",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/sunlight-to-sight-path.md": "sha256:3bbe319f3ccf7ef662c18e6d050dcd431a0f965d01efde80be4b39de26619384",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-acceptance.md": "sha256:af72a6497b87ab94b94aa7f4271f4236b2748a16949d034895858fe187d0d3f0",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-chat-autopilot.json": "sha256:b737be43d53a221c3c9d8a08e4bda62f2864f879c5744283d2d58ee196aa6f11",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-chat-manual.json": "sha256:9bc7d0259c9bcbd2e105c3339d9f9fb76e686c7c286048af3149d207076184d4",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-level.md": "sha256:ee1a7678c3f2a0727d949c6c02a0253f779df802fe2b34123933542bc21e79da",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/temperature-path.md": "sha256:2d8fe62df31983817b5fe30811702299c8ba40547ba1f65fdd048aa2503d406f",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-acceptance.md": "sha256:4d3fc7184837db143f40bd5b6819088662f28f6c94b659ffc49e33cadf2b6fc4",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-chat-autopilot.json": "sha256:97cb2e9bbf15b155368418584e6a68cea5f9966cdb960f1af7dc414327fb00bd",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-chat-manual.json": "sha256:0acd3598a7436f4daa02d18b772cbff7403fab8903f661ad2d7ba77446cafd99",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-level.md": "sha256:6a2aa4b450d48c494ed958ca5ce32c6eb321a7d4f4e2e05804f356ead6ed2134",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/the-law-path.md": "sha256:7658fd4724512ebf1bfc107bbea563897ea157e2cc87bc406b862f41ec3213db",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-acceptance.md": "sha256:e065d14d26df6467534c44342b003a70b3f9a1730a0ac8d5ae765225b24a01f5",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-chat-autopilot.json": "sha256:5bb33d23cdbb8ee7b66102612c44e992ac40caeab433dc3c4f7fe15b374d2ceb",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-chat-manual.json": "sha256:040679ac6c1a3350f7c06d0f41b848d27683bc3e210066cc05b9c702430c14e2",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-level.md": "sha256:cc53b8ac5043b591951afbe98035656bc163be936b2746601b7e389675782fa8",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/thermal-motion-path.md": "sha256:2dfd9bd11b2ef26c403482006ca15f4d67df2e52884739d4cae6e98af25d0653",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-acceptance.md": "sha256:19c3a2b18325b05294d550b6d187429ee2cc4e1af7ed2169f4e987e1631d78d2",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-chat-autopilot.json": "sha256:d0781deafa8580a0f51dc91a7fe18f49f986b00e0b0a15dcd0baf26a9e52ea0e",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-chat-manual.json": "sha256:e1034a6c78ec266b025f0595e86f33195a4ec5f41bdd5005047360695312aecc",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-level.md": "sha256:d31cc71bd750050b02390c06aba77540ba61bbc92002de6e586f45d10002e060",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/two-states-path.md": "sha256:1a0d2576fdb26134f802e0391c30ac47554ab5cbc31596fcd6decaa057fe021e",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/walk-autopilot.json": "sha256:e990e0bf0af1d209313bbe6d776fe34b8af1097dbcc796ebdfabddf6fcaf6fd8",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/walk-manual.json": "sha256:541e725c53a2e5f34101e5a45b959c819bd61876907f48f72fadccaf1a23f910",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-acceptance.md": "sha256:d63d421b3728936a69fad0b73811893966e3505f7a2f73a74de3e37834e7cc23",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-chat-autopilot.json": "sha256:9fd2a389228d7e4e87e9468e15251c13879d753db6619cf8f0ab4b861c79eb90",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-chat-manual.json": "sha256:785b74b86f7f510e426debe9af13e08889d8a371094427697d36f629c5204868",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-level.md": "sha256:e801da20db8075d76616f84d6eff727d006b5dacac195b0c6a025f8d53a0a333",
+        "curricula/DE/SkillPilot/Strahlungsgesetz/reviews/building-blocks/why-exponential-path.md": "sha256:86c87dbc557cb979e66d2d36931cce7dec3b7edf0ca81810fec437266b09645d",
         "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e"
       }
     }

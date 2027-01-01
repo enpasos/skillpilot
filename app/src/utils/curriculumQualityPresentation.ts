@@ -83,8 +83,8 @@ export const maturityCopy = {
 export const buildingBlockProgressText = ({ blocks, awardedBlocks }: BuildingBlockProgress, language: 'de' | 'en') =>
   language === 'de' ? `${awardedBlocks} von ${blocks} Bausteinen auf M9` : `${awardedBlocks} of ${blocks} building blocks on M9`
 export const schoolCourseTitles: Record<'de' | 'en', Record<SchoolCourse, string>> = {
-  de: { seki: 'Sekundarstufe I', gk: 'Grundkurs', lk: 'Leistungskurs' },
-  en: { seki: 'Lower secondary', gk: 'Basic course', lk: 'Advanced course' },
+  de: { seki: 'Bis Klasse 10', gk: 'Grundkurs', lk: 'Leistungskurs' },
+  en: { seki: 'Up to grade 10', gk: 'Basic course', lk: 'Advanced course' },
 }
 export const courseMaturityOrder = courseQualityMaturityLevels
 export const courseMaturityCopy = {

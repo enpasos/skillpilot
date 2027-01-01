@@ -381,7 +381,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search)
     if (params.get('auth_success') && window.location.pathname.startsWith('/curricula')) {
       // Force a navigation to ensure React Router is in sync with the actual URL
-      navigate('/curricula', { replace: true })
+      navigate('/curricula#champion-roles', { replace: true })
     }
   }, [navigate])
 

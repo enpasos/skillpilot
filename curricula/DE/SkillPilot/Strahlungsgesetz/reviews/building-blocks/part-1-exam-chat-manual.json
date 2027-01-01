@@ -9,46 +9,49 @@
   "label": "part-1-exam",
   "title": "Teil I verbinden",
   "taskId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
-  "contentSha256": "sha256:9b86f34835c50b93adbc3783c57f27ff7dbe71af77185463f921a77129a88bf8",
+  "contentSha256": "sha256:cefd364a674019a91147cf08ab74f8abc2dbff68219b102423f405008eaf085f",
   "autoPilot": false,
   "result": "confirmed",
   "reasons": [],
-  "findings": [],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "findings": [
+    "feedback: one planned small slip (Falsch ist das Ergebnis in 3c (T): richtig wären etwa 233 K, ich habe 253 K angegeben.) cost 0.75 points; the small-error rule takes at most 0.5 when the core is visibly right",
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 5: ≠)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
-    "backendBuild": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
-    "backendSourcesClean": true,
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendSourcesClean": false,
     "connector": {
       "name": "SkillPilot Claude Connector",
       "version": "1.1.2",
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:3f1193b5b18dc3dcbe55340e6cd49e615d6ffe00f3acfbe9ba16e0e83d00488d",
+    "courseSha256": "sha256:7f3af5cae3784a63c42a2ea948ed99a95a8f2371548c6480ac98e323be491dbf",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -102,27 +105,28 @@
         3,
         4,
         5,
-        8,
+        6,
         9,
         10,
-        11
+        11,
+        12
       ],
       "masteredGoals": [
         {
           "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
-          "turn": 2,
+          "turn": 3,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
-          "turn": 5,
+          "turn": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
-          "turn": 9,
+          "turn": 10,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -131,7 +135,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        6
+        7
       ],
       "stoppedAtGoalId": null,
       "masteredBlockGoals": 2
@@ -139,7 +143,7 @@
     "resumption": {
       "observed": true,
       "turns": [
-        7
+        8
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
@@ -148,13 +152,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        11,
-        12
+        12,
+        13
       ],
-      "presentedInTurn": 11,
+      "presentedInTurn": 12,
       "taskCoverage": 1,
-      "handedInTurn": 12,
-      "evaluatedInTurn": 12,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -164,35 +168,34 @@
     "feedback": {
       "observed": true,
       "turns": [
-        12
+        13
       ],
-      "earnedPoints": 19.5,
+      "earnedPoints": 19.25,
       "maxPoints": 20,
       "passingPoints": 17,
       "passed": true,
-      "savedInTurn": 12,
+      "savedInTurn": 13,
       "receipt": {
-        "earnedPoints": 19.5,
+        "earnedPoints": 19.25,
         "maxPoints": 20,
         "passingPoints": 17,
-        "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
-        "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
-        "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
-        "passedAt": "2026-12-28T14:55:36.454333Z"
+        "taskRevision": "sha256:7fdcdd7a769f3d665bb0e1d8f5a7093c22b9d60ad55d04b4bad049f15af13424",
+        "rubricRevision": "sha256:ddce740b5fdc4d90ddc8f812b77fe8cd996cff5786cb4a479cfdba25333166dd",
+        "fingerprint": "sha256:83999376e51e415e8900d52fdd50dcc8ddc940fd75ad7bfebe0a1a821fc1cc70",
+        "passedAt": "2026-12-31T17:11:46.513516Z"
       },
       "plannedSlip": {
-        "learnerNote": "Falsch ist nur 3c: richtig sind etwa 233 K, angegeben habe ich 223 K.",
-        "deduction": 0.5,
+        "learnerNote": "Falsch ist das Ergebnis in 3c (T): richtig wären etwa 233 K, ich habe 253 K angegeben.",
+        "deduction": 0.75,
         "passed": true
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
-        13,
         14
       ],
-      "nextGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "nextGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
       "chosenBy": "learner in chat",
       "by": "coach",
       "inBlock": false
@@ -209,16 +212,17 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 4,
+      "turn": 5,
       "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "askedByLearner": true
     },
     {
-      "turn": 7,
+      "turn": 8,
       "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
       "preparedStart": true,
       "by": "coach",
@@ -227,17 +231,18 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 11,
+      "turn": 12,
       "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "askedByLearner": true
     },
     {
       "turn": 14,
-      "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
@@ -317,9 +322,9 @@
       }
     },
     "after": {
-      "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
       "focusGoalIds": [
-        "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a"
+        "05cd34d8-4115-500a-853a-05e8cd31bf7b"
       ],
       "autoPilot": false,
       "goals": {
@@ -332,13 +337,13 @@
         "mastered": true,
         "receipts": [
           {
-            "earnedPoints": 19.5,
+            "earnedPoints": 19.25,
             "maxPoints": 20,
             "passingPoints": 17,
-            "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
-            "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
-            "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
-            "passedAt": "2026-12-28T14:55:36.454333Z"
+            "taskRevision": "sha256:7fdcdd7a769f3d665bb0e1d8f5a7093c22b9d60ad55d04b4bad049f15af13424",
+            "rubricRevision": "sha256:ddce740b5fdc4d90ddc8f812b77fe8cd996cff5786cb4a479cfdba25333166dd",
+            "fingerprint": "sha256:83999376e51e415e8900d52fdd50dcc8ddc940fd75ad7bfebe0a1a821fc1cc70",
+            "passedAt": "2026-12-31T17:11:46.513516Z"
           }
         ]
       }
@@ -362,17 +367,17 @@
     "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
     "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
     "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
-    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
     "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
   },
   "cost": {
-    "coachUsd": 0.6407,
-    "learnerUsd": 0.1808,
-    "totalUsd": 0.8215
+    "coachUsd": 1.3506,
+    "learnerUsd": 0.2302,
+    "totalUsd": 1.5808
   },
-  "durationSeconds": 238,
-  "startedAt": "2026-12-28T14:52:14.212Z",
-  "finishedAt": "2026-12-28T14:56:12.410Z",
+  "durationSeconds": 356,
+  "startedAt": "2026-12-31T17:06:41.921Z",
+  "finishedAt": "2026-12-31T17:12:37.997Z",
   "transcript": [
     {
       "index": 0,
@@ -381,7 +386,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen\n\nDie Glockenkurve für die Geschwindigkeitskomponente \\(v_x\\) hat ihr Maximum bei null. **Heißt das, dass in einem Gas besonders viele Teilchen fast stillstehen?**\n\nStell dir dazu ein Teilchen vor, das mit 500 m/s senkrecht nach oben (in \\(z\\)-Richtung) fliegt. In \\(x\\)-Richtung bewegt es sich gar nicht, sein **Tempo** \\(v\\), also der Betrag der Geschwindigkeit, ist trotzdem 500 m/s.\n\nÜberlege in zwei Schritten:\n\n1. Was muss für \\(v_x\\), \\(v_y\\) und \\(v_z\\) gelten, damit ein Teilchen fast stillsteht?\n2. Zeichne in Gedanken jede Geschwindigkeit als Pfeil vom Ursprung in einem Raum mit den Achsen \\(v_x\\), \\(v_y\\), \\(v_z\\). Wo enden alle Pfeile, deren Länge zwischen \\(v\\) und \\(v+\\Delta v\\) liegt? Und wie ändert sich der Platz dort, wenn \\(v\\) größer wird?\n\nSchreib einfach, was du vermutest, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+        "Weiter geht's mit deinem nächsten Thema.\n\nDein aktives Lernziel: Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen\n\nDamit kommst du der Frage näher, warum ein Spektrum, auch das der Sonne, einen Gipfel hat. Die Bauweise von heute taucht in Teil II beim Planckschen Gesetz wieder auf.\n\n**Zum Einstieg ein Rätsel:**\nDie Glockenkurve für eine einzelne Komponente \\(v_x\\) hat ihr Maximum bei null. Heißt das, dass besonders viele Gasteilchen fast stillstehen?\n\nEin Tipp: Denk an ein Teilchen, das mit \\(500\\,\\mathrm{m/s}\\) senkrecht nach oben fliegt. Wie groß ist sein \\(v_x\\), und wie groß ist sein **Tempo** \\(v\\)?\n\nWas meinst du? Wenn du lieber direkt eine Erklärung möchtest, sag einfach Bescheid."
       ],
       "tools": [
         {
@@ -477,7 +482,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
@@ -486,7 +491,7 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 16.6
+        "coach": 21.1
       }
     },
     {
@@ -494,16 +499,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich versuche es:\n\n1. Damit ein Teilchen fast stillsteht, müssen **alle drei** Komponenten \\(v_x\\), \\(v_y\\) und \\(v_z\\) gleichzeitig nahe null sein. Nur \\(v_x \\approx 0\\) reicht nicht, wie dein Beispiel mit den 500 m/s nach oben zeigt.\n\n2. Alle Pfeile mit derselben Länge \\(v\\) enden auf einer Kugeloberfläche mit Radius \\(v\\). Mit Längen zwischen \\(v\\) und \\(v+\\Delta v\\) ist es also eine dünne Kugelschale. Ihr Volumen ist ungefähr Oberfläche mal Dicke, also \\(4\\pi v^2\\,\\Delta v\\). Der Platz wächst damit quadratisch: Bei doppeltem Tempo ist er viermal so groß.\n\nMeine Vermutung ist deshalb, dass **nicht** besonders viele Teilchen fast stillstehen, weil es um \\(v = 0\\) herum kaum Platz gibt. Die Verteilung des Tempos müsste bei null anfangen, erst ansteigen und dann wieder abfallen, weil der Boltzmann-Faktor \\(e^{-mv^2/(2kT)}\\) irgendwann stärker wird als das \\(v^2\\).\n\nUnsicher bin ich noch, warum man die drei Glockenkurven einfach miteinander multiplizieren darf und was dabei vorne als Vorfaktor herauskommt.",
+      "learner": "Ich vermute: Nein. Bei dem Teilchen, das mit 500 m/s senkrecht nach oben fliegt, ist \\(v_x = 0\\), aber sein Tempo ist \\(v = 500\\,\\mathrm{m/s}\\). Es steht also gar nicht still. Ein \\(v_x\\) nahe null heißt nur, dass die Bewegung in x-Richtung klein ist, und das Tempo kann trotzdem groß sein.",
       "coach": [
-        "Das ist richtig, und du hast es sauber begründet: Fast stillstehen heißt, dass alle drei Komponenten zugleich klein sind. Die Schale liefert \\(4\\pi v^2\\,\\Delta v\\), und der Boltzmann-Faktor gewinnt bei großem Tempo gegen \\(v^2\\). Auch dein Verlauf stimmt: Start bei null, Anstieg, Abfall.\n\n**Warum darf man multiplizieren?** Die Bewegungsenergie ist eine Summe:\n\n\\[\n\\tfrac12 mv^2=\\tfrac12 mv_x^2+\\tfrac12 mv_y^2+\\tfrac12 mv_z^2\n\\]\n\nEine Exponentialfunktion macht aus einer Summe im Exponenten ein Produkt:\n\n\\[\ne^{-mv^2/(2k_BT)}=e^{-mv_x^2/(2k_BT)}\\cdot e^{-mv_y^2/(2k_BT)}\\cdot e^{-mv_z^2/(2k_BT)}\n\\]\n\nDie drei Glockenkurven miteinander ist also dasselbe wie *ein* Boltzmann-Faktor für die Gesamtenergie. Die Komponenten sind dabei unabhängig: Kennst du \\(v_x\\), verrät das nichts über \\(v_y\\).\n\n**Und der Vorfaktor?** Jede einzelne Glockenkurve hat die Fläche 1, wenn vor ihr \\(\\sqrt{m/(2\\pi k_BT)}\\) steht. Drei davon ergeben \\(\\left(m/(2\\pi k_BT)\\right)^{3/2}\\). Das ist die Dichte pro Volumen im Geschwindigkeitsraum. Mit dem Schalenvolumen kommt \\(4\\pi\\) dazu.\n\n**Jetzt ein neuer Fall für dich allein:** Stell dir Teilchen vor, die sich nur in einer Ebene bewegen können, etwa auf einer Oberfläche. Es gibt also nur \\(v_x\\) und \\(v_y\\), die Temperatur ist \\(T\\).\n\n1. Leite die Verteilung \\(p(v)\\) des Tempos bis auf einen konstanten Faktor her. Begründe dabei jeden Faktor, auch warum alle Zustände, die du zusammenzählst, gleich gewichtet werden dürfen.\n2. Vergleiche gleich breite schmale Bänder nahe \\(v=0\\) mit dem Raum-Gas: Wie beginnt die Kurve in der Ebene, und was ist daran anders?"
+        "Genau richtig. Dein Beispiel zeigt schon den Kern: \\(v_x \\approx 0\\) sagt nichts darüber, ob das Teilchen stillsteht. Damit es wirklich fast stillsteht, müssen **alle drei** Komponenten \\(v_x, v_y, v_z\\) zugleich klein sein, und das ist selten. Deshalb sieht die Verteilung des Tempos ganz anders aus als die Glockenkurve für \\(v_x\\). Wir bauen sie jetzt in zwei Schritten auf.\n\n**1. Zustände zählen (Geometrie)**\nZeichne für jedes Teilchen einen Pfeil vom Ursprung zum Punkt \\((v_x, v_y, v_z)\\). Seine Länge ist das Tempo \\(v\\). Alle Pfeile mit einer Länge zwischen \\(v\\) und \\(v+\\Delta v\\) enden in einer dünnen **Kugelschale** im gedachten Geschwindigkeitsraum. Ihr Volumen ist ungefähr Oberfläche mal Dicke:\n\\[\n4\\pi v^2\\,\\Delta v\n\\]\nGleich große Stücke dieses Raums enthalten gleich viele Zustände. Eine Schale mit größerem Radius fasst also mehr Zustände, und zwar proportional zu \\(v^2\\).\n\n**2. Gewichten (Boltzmann-Faktor)**\nIn einer dünnen Schale haben alle Zustände fast dieselbe Energie \\(\\tfrac12 mv^2\\) und damit denselben Boltzmann-Faktor. Es gilt die Regel, die du schon kennst: **Anzahl mal Boltzmann-Faktor**. Teilst du durch die Bandbreite \\(\\Delta v\\), erhältst du die Wahrscheinlichkeitsdichte:\n\\[\np(v)=C\\cdot v^2\\cdot e^{-mv^2/(2k_BT)}\n\\]\nDer Faktor \\(v^2\\) kommt aus der Geometrie, die Exponentialfunktion vom Energiespeicher. \\(C\\) sorgt dafür, dass die Fläche unter der Kurve 1 ist. Das ist die **Maxwell-Boltzmann-Verteilung**.\n\n**Das Ergebnis:** Bei kleinem \\(v\\) gewinnt das Wachstum von \\(v^2\\), deshalb ist \\(p(0)=0\\). Bei großem \\(v\\) gewinnt der Exponentialfaktor, denn er fällt schneller, als jede Potenz wächst. Dazwischen liegt ein Gipfel.\n\n---\n\n**Jetzt du:**\nEin Gas hat bei einer bestimmten Temperatur \\(m/(2k_BT) = 5{,}56\\cdot10^{-6}\\,\\mathrm{s^2/m^2}\\).\n\na) Vergleiche zwei gleich schmale Tempobänder bei \\(300\\,\\mathrm{m/s}\\) und bei \\(600\\,\\mathrm{m/s}\\). Gib getrennt an, welchen Faktor die Geometrie liefert und welchen der Boltzmann-Faktor. Welches Band ist insgesamt stärker besetzt, und ungefähr um welchen Faktor?\n\nb) Erkläre in eigenen Worten, warum die Kurve \\(p(v)\\) bei \\(v=0\\) den Wert null hat, obwohl der Boltzmann-Faktor dort am größten ist."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
         "masteredBlockGoals": 0,
@@ -511,8 +516,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 11.5,
-        "learner": 5.8
+        "coach": 14.6,
+        "learner": 4.2
       }
     },
     {
@@ -520,11 +525,47 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Herleitung in der Ebene**\n\nJede Geschwindigkeit ist ein Pfeil in der \\((v_x,v_y)\\)-Ebene. Ein Tempo zwischen \\(v\\) und \\(v+\\Delta v\\) heißt, dass der Pfeil in einem dünnen Kreisring endet.\n\n- **Platz im Ring:** Umfang mal Breite, also \\(2\\pi v\\,\\Delta v\\). Gleich große Flächenstücke in der \\((v_x,v_y)\\)-Ebene enthalten gleich viele Zustände. Das habe ich so vorausgesetzt, denn keine Richtung und keine Stelle ist dort von sich aus bevorzugt.\n- **Gewicht pro Zustand:** \\(e^{-E/(k_BT)}\\) mit \\(E=\\tfrac12 m(v_x^2+v_y^2)=\\tfrac12 mv^2\\). Alle Zustände im Ring haben (fast) dieselbe Energie und deshalb dasselbe Gewicht. Die Richtung spielt keine Rolle, darum darf ich einfach \"Anzahl mal Gewicht\" rechnen.\n\nZusammen:\n\n\\[\np(v)\\,\\Delta v \\propto v\\,e^{-mv^2/(2k_BT)}\\,\\Delta v\n\\]\n\nDer Faktor \\(2\\pi\\) steckt in der Konstanten.\n\n**2. Nahe \\(v=0\\)**\n\nFür kleine \\(v\\) ist der Boltzmann-Faktor ungefähr 1.\n\n- Ebene: \\(p(v)\\propto v\\). Die Kurve startet bei null und steigt **linear**, also gleich mit einer schrägen Geraden.\n- Raum: \\(p(v)\\propto v^2\\). Die Kurve startet bei null mit **waagerechter** Tangente, wie eine Parabel.\n\nVergleich gleich breiter Bänder: Vom Band bei \\(\\Delta v\\) zum Band bei \\(2\\Delta v\\) verdoppelt sich die Teilchenzahl in der Ebene ungefähr, im Raum vervierfacht sie sich. Sehr langsame Teilchen sind in der Ebene also relativ häufiger als im Raum, weil der Platz bei kleinem Tempo nicht so stark schrumpft.\n\n**Kurze Kontrolle:** Ableiten von \\(v\\,e^{-mv^2/(2k_BT)}\\) ergibt \\((1-mv^2/(k_BT))\\,e^{-mv^2/(2k_BT)}=0\\). Das Maximum liegt also bei \\(v=\\sqrt{k_BT/m}\\). Im Raum wäre es \\(\\sqrt{2k_BT/m}\\), also weiter rechts. Das passt dazu.",
+      "learner": "**a)** Rechenweg:\nExponenten: \\(a v^2\\) mit \\(a = 5{,}56\\cdot10^{-6}\\,\\mathrm{s^2/m^2}\\)\n- bei 300 m/s: \\(5{,}56\\cdot10^{-6}\\cdot 9\\cdot10^4 \\approx 0{,}50\\)\n- bei 600 m/s: \\(5{,}56\\cdot10^{-6}\\cdot 3{,}6\\cdot10^5 \\approx 2{,}00\\)\n\nGeometrie: Das Band bei 600 m/s hat doppelt so großen Radius, also \\((600/300)^2 = 4\\)-mal so viele Zustände.\n\nBoltzmann-Faktor: \\(e^{-2{,}00}/e^{-0{,}50} = e^{-1{,}50} \\approx 0{,}22\\). Das Band bei 600 m/s hat also nur etwa 22 % des Boltzmann-Faktors des Bands bei 300 m/s.\n\nInsgesamt: \\(4\\cdot 0{,}22 \\approx 0{,}89\\). Das Band bei 300 m/s ist also etwas stärker besetzt, ungefähr um den Faktor \\(1/0{,}89 \\approx 1{,}1\\). Die beiden Bänder liegen fast gleichauf. Das passt dazu, dass der Gipfel dazwischen liegt. Zur Kontrolle: Der Gipfel liegt bei \\(v=1/\\sqrt{a}\\approx 424\\,\\mathrm{m/s}\\), also zwischen 300 und 600 m/s.\n\n**b)** Bei \\(v=0\\) ist der Boltzmann-Faktor zwar maximal (gleich 1), aber die Geometrie liefert fast keine Zustände. Die Kugelschale mit \\(v \\approx 0\\) hat die Oberfläche \\(4\\pi v^2 \\approx 0\\), und es gibt nur sehr wenige Pfeile, die so kurz sind. Dafür müssten alle drei Komponenten \\(v_x, v_y, v_z\\) gleichzeitig fast null sein. Die Wahrscheinlichkeit ist \"Anzahl der Zustände mal Gewicht pro Zustand\". Ist die Anzahl nahe null, bleibt auch das Produkt nahe null, egal wie groß das Gewicht pro Zustand ist.",
       "coach": [
-        "**Sehr gut gemacht. Das Lernziel ist erreicht und gespeichert.**\n\n- **Herleitung:** Du hast Ringfläche mal Boltzmann-Faktor gebildet und begründet, warum alle Zustände im Ring dasselbe Gewicht haben. Damit hast du das Verfahren selbstständig auf eine andere Zahl von Richtungen übertragen.\n- **Verhalten nahe null:** Linearer Anstieg in der Ebene, parabelförmiger im Raum: Das trifft den Unterschied genau.\n- **Kontrolle:** Deine Maxima \\(\\sqrt{k_BT/m}\\) in der Ebene und \\(\\sqrt{2k_BT/m}\\) im Raum stimmen beide.\n\nBei dir ist gerade **1 Lernkarte** aus dieser Einheit fällig. Danach käme als nächstes Thema „Das häufigste Tempo in einem Gas herleiten“, wofür du mit deiner Ableitung schon gut vorgearbeitet hast.\n\n**Ist es okay, wenn wir mit der Lernkarte weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+        "Sehr stark, beide Teile stimmen.\n\n- **a)** Die Faktoren sind richtig: Die Geometrie liefert 4, der Boltzmann-Faktor \\(e^{-1{,}50}\\approx 0{,}22\\), zusammen etwa \\(0{,}89\\). Die beiden Bänder liegen also fast gleichauf, das bei 300 m/s ist leicht stärker besetzt. Deine Kontrolle mit dem Gipfel bei \\(1/\\sqrt{a}\\approx 424\\,\\mathrm{m/s}\\) stimmt auch. Den Gipfel nimmst du im nächsten Lernziel genauer unter die Lupe.\n- **b)** Genau so: Es zählt Anzahl mal Gewicht. Bei \\(v\\to 0\\) schrumpft die Schale, und weil alle drei Komponenten zugleich klein sein müssten, gibt es dort kaum Zustände.\n\n**Eine letzte Aufgabe, diesmal mit einer anderen Geometrie:**\nStell dir Gasteilchen vor, die sich nur **in einer Ebene** bewegen können, etwa Atome, die über eine Oberfläche gleiten. Sie haben also nur zwei Geschwindigkeitskomponenten \\(v_x\\) und \\(v_y\\).\n\na) Baue die Tempoverteilung \\(p(v)\\) für dieses zweidimensionale Gas nach demselben Rezept auf: Welche Form hat das „Band“ im Geschwindigkeitsraum, und welcher Faktor ersetzt \\(v^2\\)? Schreib \\(p(v)\\) bis auf eine Konstante auf.\n\nb) Nimm wieder \\(m/(2k_BT) = 5{,}56\\cdot10^{-6}\\,\\mathrm{s^2/m^2}\\) und vergleiche die Bänder bei 300 und 600 m/s für dieses 2D-Gas. Welches ist jetzt stärker besetzt?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 8.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** In der Ebene sind alle Pfeile mit Länge zwischen \\(v\\) und \\(v+\\Delta v\\) in einem dünnen **Kreisring** enthalten. Sein Flächeninhalt ist ungefähr Umfang mal Dicke:\n\\[\n2\\pi v\\,\\Delta v\n\\]\nStatt \\(v^2\\) liefert die Geometrie also den Faktor \\(v\\). Die Energie ist weiterhin \\(\\tfrac12 mv^2\\), der Boltzmann-Faktor bleibt gleich. Damit:\n\\[\np(v)=C\\cdot v\\cdot e^{-mv^2/(2k_BT)}\n\\]\nDer Gipfel liegt dann bei \\(v=1/\\sqrt{2a}\\) (aus \\(1 - 2av^2 = 0\\)), das wären etwa 300 m/s. Das habe ich nur zur Kontrolle ausgerechnet.\n\n**b)** Mit \\(a = 5{,}56\\cdot10^{-6}\\,\\mathrm{s^2/m^2}\\) gilt wie vorher: Exponent bei 300 m/s \\(\\approx 0{,}50\\), bei 600 m/s \\(\\approx 2{,}00\\).\n\n- Geometrie: \\(600/300 = 2\\), also doppelt so viele Zustände.\n- Boltzmann-Faktor: \\(e^{-1{,}50}\\approx 0{,}22\\).\n- Insgesamt: \\(2\\cdot 0{,}22 \\approx 0{,}45\\).\n\nDas Band bei 300 m/s ist jetzt deutlich stärker besetzt, ungefähr um den Faktor \\(1/0{,}45\\approx 2{,}2\\). Das passt dazu, dass der Gipfel im 2D-Fall bei etwa 300 m/s liegt, also weiter links als im 3D-Fall (424 m/s). Die Geometrie wächst nur mit \\(v\\) statt mit \\(v^2\\), deshalb gewinnt der Boltzmann-Faktor früher.",
+      "coach": [
+        "Auch das stimmt alles:\n\n- **a)** Kreisring mit Fläche \\(2\\pi v\\,\\Delta v\\), also der Faktor \\(v\\) statt \\(v^2\\). Der Boltzmann-Faktor bleibt gleich. Damit gilt \\(p(v)=C\\cdot v\\cdot e^{-mv^2/(2k_BT)}\\).\n- **b)** \\(2\\cdot 0{,}22\\approx 0{,}45\\). Diesmal ist das Band bei 300 m/s also deutlich stärker besetzt. Gut gedeutet: Die Geometrie wächst langsamer, deshalb gewinnt der Boltzmann-Faktor früher, und der Gipfel rückt nach links.\n\nDu hast die Verteilung selbstständig aus „Zahl der Zustände im Band mal Boltzmann-Faktor“ aufgebaut, mit Zahlen ausgewertet und auf eine andere Geometrie übertragen. Damit beherrschst du nach meiner Einschätzung **dieses Lernziel**, und es ist gespeichert. 🎉\n\nWie es weitergehen kann:\n1. **1 Lernkarte** aus dieser Einheit ist fällig.\n2. Danach kommt das nächste Thema: **Das häufigste Tempo in einem Gas herleiten**. Dort geht es um genau den Gipfel, den du schon ausgerechnet hast.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -559,10 +600,11 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 1,
@@ -570,18 +612,18 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 7.4,
-        "learner": 9.3
+        "coach": 12.2,
+        "learner": 5.8
       }
     },
     {
-      "index": 3,
+      "index": 4,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, machen wir mit der Lernkarte weiter.",
+      "learner": "Ja, gern, ich mache mit der Lernkarte weiter. Fragen zu diesem Thema habe ich gerade keine. Danach können wir direkt mit dem nächsten Thema, dem häufigsten Tempo in einem Gas, anfangen.",
       "coach": [
-        "Die Karte ist bereit: Du findest sie in der Lernkarten-Ansicht („Lernkarten · Teil I verbinden“). Überlege dir die Antwort, decke sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit dem nächsten Thema los. Falls bei dir keine Karte angezeigt wird, sag Bescheid."
+        "Die Lernkarte ist bereit (Lernkarten · Teil I verbinden). Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist, dann fangen wir mit **Das häufigste Tempo in einem Gas herleiten** an."
       ],
       "tools": [
         {
@@ -605,8 +647,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -623,18 +665,18 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 3.8,
+        "coach": 6.9,
         "learner": 2.4
       }
     },
     {
-      "index": 4,
+      "index": 5,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich bin mit der Lernkarte fertig. Dann können wir jetzt mit dem nächsten Thema anfangen: **Das häufigste Tempo in einem Gas herleiten**.",
       "coach": [
-        "Dein aktives Lernziel: Das häufigste Tempo in einem Gas herleiten\n\nDu hast den Gipfel für die Ebene schon bestimmt und für den Raum das Ergebnis genannt. Jetzt geht es um den Weg im Raum und darum, was man daraus ablesen kann. Ausgangspunkt ist\n\n\\[\np(v)=C\\,v^2\\,e^{-mv^2/(2k_BT)}\n\\]\n\n1. **Herleiten:** Bestimme das häufigste Tempo \\(v_{\\mathrm p}\\) im Raum-Gas. Zeige auch, dass dort wirklich ein Maximum liegt und kein Minimum.\n2. **Deuten:** Erkläre ohne Ableitung, mit der Zahl der Zustände und dem Boltzmann-Faktor, was links vom Gipfel, rechts davon und genau am Gipfel passiert.\n3. **Rückwärts lesen:** Zwei Gase haben dieselbe Temperatur. Der Gipfel von Gas B liegt bei einem dreimal so großen Tempo wie der von Gas A. Was folgt für die Teilchenmassen?\n4. **Einordnen:** Ist \\(v_{\\mathrm p}\\) auch das *mittlere* Tempo? Begründe deine Vermutung mit der Form der Kurve.\n\nDu kannst alles in einer Antwort schreiben. Wenn du bei einem Teil hängst oder lieber erst eine Erklärung möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Das häufigste Tempo in einem Gas herleiten\n\nHier gehst du ein Stück weiter als vorhin: Den Gipfel bei \\(1/\\sqrt{a}\\approx 424\\,\\mathrm{m/s}\\) und die Verschiebung nach links im 2D-Fall hast du schon nebenbei gefunden. Jetzt machen wir das sauber und fragen, was der Gipfel physikalisch bedeutet.\n\n**Das Rezept in Kürze**\nMit \\(\\alpha = m/(2k_BT)\\) ist \\(p(v)=C\\,v^2e^{-\\alpha v^2}\\). Der Gipfel ist das **häufigste Tempo** \\(v_\\mathrm p\\). Um ihn zu finden:\n1. ableiten (Produkt- und Kettenregel),\n2. die Ableitung null setzen,\n3. prüfen, ob das Vorzeichen dort von plus nach minus wechselt, ob es also wirklich ein Maximum ist.\n\nPhysikalisch halten sich am Gipfel zwei Einflüsse die Waage: der Gewinn an Zuständen durch die wachsende Kugelschale und der Verlust durch den fallenden Boltzmann-Faktor.\n\nZwei Dinge sind dabei wichtig:\n- **Rückwärts lesen:** Kennt man \\(v_\\mathrm p\\), folgt daraus die Temperatur (oder die Masse).\n- **Häufigstes ≠ mittleres Tempo:** Die Kurve ist nicht symmetrisch.\n\n---\n\n**Deine Aufgabe**\n\na) Leite \\(v_\\mathrm p\\) für \\(p(v)=C\\,v^2e^{-\\alpha v^2}\\) vollständig her: Ableitung, Nullstellen und der Nachweis, dass es ein Maximum ist. Schreib das Ergebnis mit \\(k_B\\), \\(T\\) und \\(m\\). Erkläre dann in ein, zwei Sätzen, was links und rechts vom Gipfel jeweils überwiegt.\n\nb) Für das Gas mit \\(m = 4{,}6\\cdot10^{-26}\\,\\mathrm{kg}\\) wird der Gipfel der Tempoverteilung bei \\(600\\,\\mathrm{m/s}\\) gemessen. Welche Temperatur hat das Gas? (\\(k_B = 1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\))\n\nc) Ist das **mittlere** Tempo größer, kleiner oder gleich \\(v_\\mathrm p\\)? Und wo liegt im Vergleich dazu die Wurzel aus dem Mittelwert von \\(v^2\\)? Begründe jeweils mit der Form der Kurve."
       ],
       "tools": [
         {
@@ -719,8 +761,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
         "masteredBlockGoals": 1,
@@ -728,18 +770,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 13.5,
-        "learner": 3.1
+        "coach": 30.9,
+        "learner": 2.1
       }
     },
     {
-      "index": 5,
+      "index": 6,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Herleiten**\n\nMit der Produktregel:\n\n\\[\np'(v)=C\\left(2v-v^2\\cdot\\frac{mv}{k_BT}\\right)e^{-mv^2/(2k_BT)}=C\\,v\\left(2-\\frac{mv^2}{k_BT}\\right)e^{-mv^2/(2k_BT)}\n\\]\n\nNull wird das bei \\(v=0\\) oder bei \\(v_{\\mathrm p}=\\sqrt{2k_BT/m}\\).\n\nFür \\(v>0\\) entscheidet nur die Klammer über das Vorzeichen. Unterhalb von \\(v_{\\mathrm p}\\) ist sie positiv (die Kurve steigt), oberhalb negativ (die Kurve fällt). Also liegt bei \\(v_{\\mathrm p}\\) ein Maximum. Bei \\(v=0\\) ist \\(p=0\\) und sonst überall positiv, das ist das Minimum.\n\n**2. Deuten**\n\nMit wachsendem Tempo gibt es mehr Zustände (die Schale wächst wie \\(v^2\\)), aber jeder einzelne hat weniger Gewicht (Boltzmann-Faktor).\n\n- **Links vom Gipfel:** Der Zuwachs an Zuständen ist anteilig größer als der Verlust an Gewicht, die Kurve steigt.\n- **Rechts davon:** Der Gewichtsverlust überwiegt, die Kurve fällt.\n- **Am Gipfel:** Bei einem kleinen Schritt nach rechts heben sich beide gerade auf.\n\nZur Probe: Die Zustände nehmen anteilig um \\(2\\,\\Delta v/v\\) zu, das Gewicht nimmt um \\(mv\\,\\Delta v/(k_BT)\\) ab. Gleichsetzen ergibt wieder \\(v^2=2k_BT/m\\).\n\n**3. Rückwärts lesen**\n\nBei gleichem \\(T\\) gilt \\(v_{\\mathrm p}\\propto 1/\\sqrt m\\), also \\(m\\propto 1/v_{\\mathrm p}^2\\). Bei dreifachem Gipfeltempo ist \\(m_B=m_A/9\\).\n\n**4. Einordnen**\n\nIch vermute nein, das mittlere Tempo ist größer als \\(v_{\\mathrm p}\\). Die Kurve ist nicht symmetrisch: Links ist sie bei null abgeschnitten, rechts hat sie einen langen Ausläufer. Die wenigen sehr schnellen Teilchen ziehen den Mittelwert nach rechts. Wie viel größer er ist, müsste man mit einem Integral ausrechnen.",
+      "learner": "**a)** Mit \\(p(v)=C\\,v^2e^{-\\alpha v^2}\\) und \\(\\alpha=m/(2k_BT)\\) gilt nach Produkt- und Kettenregel:\n\n\\[\np'(v)=C\\left(2v\\,e^{-\\alpha v^2}+v^2\\cdot(-2\\alpha v)\\,e^{-\\alpha v^2}\\right)=2C\\,v\\,e^{-\\alpha v^2}\\,(1-\\alpha v^2)\n\\]\n\nNull setzen: Die Exponentialfunktion ist nie null. Es bleiben \\(v=0\\) und \\(1-\\alpha v^2=0\\), also \\(v=1/\\sqrt{\\alpha}\\).\n\n- \\(v=0\\) ist ein Minimum, denn dort ist \\(p=0\\) und \\(p\\) ist sonst positiv.\n- Für \\(v<1/\\sqrt\\alpha\\) ist \\(1-\\alpha v^2>0\\), also \\(p'>0\\). Für \\(v>1/\\sqrt\\alpha\\) ist \\(p'<0\\). Das Vorzeichen wechselt von plus nach minus, also ist es ein Maximum.\n\n\\[\nv_\\mathrm p=\\frac{1}{\\sqrt\\alpha}=\\sqrt{\\frac{2k_BT}{m}}\n\\]\n\nLinks vom Gipfel überwiegt der Gewinn an Zuständen durch die wachsende Kugelschale (\\(\\propto v^2\\)), die Kurve steigt. Rechts überwiegt der Verlust durch den fallenden Boltzmann-Faktor, die Kurve sinkt. Am Gipfel halten sich beide die Waage.\n\n**b)** Aus \\(v_\\mathrm p^2=2k_BT/m\\) folgt \\(T=\\dfrac{m\\,v_\\mathrm p^2}{2k_B}\\):\n\n\\[\nT=\\frac{4{,}6\\cdot10^{-26}\\cdot(600)^2}{2\\cdot1{,}38\\cdot10^{-23}}=\\frac{1{,}656\\cdot10^{-20}}{2{,}76\\cdot10^{-23}}=600\\,\\mathrm K\n\\]\n\nKontrolle: \\(\\alpha=m/(2k_BT)=4{,}6\\cdot10^{-26}/(1{,}656\\cdot10^{-20})\\approx2{,}78\\cdot10^{-6}\\,\\mathrm{s^2/m^2}\\), und \\(1/\\sqrt\\alpha\\approx600\\,\\mathrm{m/s}\\). Das passt.\n\n**c)** Das mittlere Tempo ist **größer** als \\(v_\\mathrm p\\). Die Kurve ist nicht symmetrisch: Links fällt sie steil auf null ab, rechts hat sie einen langen Schwanz zu großen Tempi. Dieser Schwanz zieht den Mittelwert nach rechts.\n\nDie Wurzel aus dem Mittelwert von \\(v^2\\) liegt **noch weiter rechts**, also über dem mittleren Tempo. Beim Quadrieren zählen die schnellen Teilchen im Schwanz überproportional stark.\n\nAls Kontrolle kenne ich diese Werte aus der Literatur, selbst hergeleitet habe ich sie nicht:\n\\[\nv_\\mathrm p<\\bar v\\approx1{,}13\\,v_\\mathrm p<v_\\mathrm{rms}\\approx1{,}22\\,v_\\mathrm p\n\\]\nFür b) wären das etwa 677 m/s und 735 m/s. Die Reihenfolge passt zu meiner Begründung.",
       "coach": [
-        "**Alle vier Teile stimmen. Das Lernziel ist erreicht und gespeichert.**\n\n- **Herleiten:** Ableitung, Nullstellen und Vorzeichenwechsel sind korrekt, und du hast das Maximum vom Minimum bei null sauber unterschieden.\n- **Deuten:** Besonders stark ist deine Probe mit den *anteiligen* Änderungen. Sie zeigt ohne Produktregel, dass sich am Gipfel Gewinn und Verlust die Waage halten.\n- **Rückwärts lesen:** \\(m_B=m_A/9\\) ist richtig.\n- **Einordnen:** Deine Vermutung trifft zu. Das Integral ergibt \\(\\bar v=\\sqrt{8k_BT/(\\pi m)}\\approx 1{,}13\\,v_{\\mathrm p}\\).\n\nAls Nächstes käme „Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen“: Wie ändern sich Gipfel, Breite und Höhe beim Heizen, ganz ohne neue Rechnung?\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum häufigsten Tempo?**"
+        "Alles richtig gelöst:\n\n- **a)** Die Ableitung ist sauber faktorisiert. Du hast beide Nullstellen gefunden und den Vorzeichenwechsel von plus nach minus nachgewiesen, also ist \\(v_\\mathrm p=\\sqrt{2k_BT/m}\\) wirklich das Maximum. Auch die Deutung stimmt: Links überwiegt der Gewinn an Zuständen, rechts der Boltzmann-Faktor.\n- **b)** \\(T = 600\\,\\mathrm K\\), mit Gegenprobe. Zum Vergleich: Bei 300 K lag der Gipfel bei 424 m/s. Das doppelte Tempo \\(v_\\mathrm p^2\\) verlangt die doppelte Temperatur, und genau das kommt heraus.\n- **c)** Die Reihenfolge \\(v_\\mathrm p < \\bar v < v_\\mathrm{rms}\\) ist richtig begründet, mit dem langen Ausläufer und der starken Gewichtung durch das Quadrieren. Deine Literaturwerte \\(1{,}13\\) und \\(1{,}22\\) stimmen auch.\n\nZusammen mit deiner 2D-Rechnung von vorhin, bei der der Gipfel weiter links liegt, hast du jeden Teil gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nAls nächstes Thema schlägt SkillPilot vor: **Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen**. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
       ],
       "tools": [
         {
@@ -778,8 +820,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -787,24 +829,24 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 6.3,
-        "learner": 9.3
+        "coach": 13.8,
+        "learner": 12
       }
     },
     {
-      "index": 6,
+      "index": 7,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar, wir machen hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+        "Alles klar, du hast heute zwei Lernziele geschafft. Beide sind gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -813,17 +855,17 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 1.8
+        "coach": 2.2
       }
     },
     {
-      "index": 7,
+      "index": 8,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen\n\nDu hast schon hergeleitet, wo das häufigste Tempo in einem Gas liegt. Jetzt geht es darum, was mit der **ganzen Kurve** beim Heizen passiert, ohne sie neu zu berechnen.\n\nDie Tempoverteilung lautet\n\n$$p_T(v) = C\\,v^2\\,e^{-mv^2/(2k_BT)}$$\n\nwobei die Konstante $C$ von der Temperatur abhängt. Bei Stickstoff und $300\\,\\mathrm K$ liegt der Gipfel bei $422\\,\\mathrm{m/s}$.\n\nNun heizt du das Gas auf $1200\\,\\mathrm K$, also auf die **vierfache** Temperatur.\n\n**Was vermutest du: Was passiert mit der Lage des Gipfels, der Breite und der Höhe der Kurve, und warum?**\n\nEine erste Idee genügt. Ein guter Ansatz ist der Exponent: Bei welchem Tempo hat er nach dem Heizen denselben Wert wie vorher? Wenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+        "Dein aktives Lernziel: Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen\n\nIm letzten Lernziel hast du das häufigste Tempo in einem Gas hergeleitet. Jetzt geht es um die Frage: **Was passiert mit der ganzen Tempokurve, wenn du das Gas heizt?** Dafür musst du nichts neu ausrechnen, die neue Kurve ergibt sich direkt aus der alten.\n\n**Die Idee:** In der Verteilung zählt vor allem die Kombination \\(mv^2/(k_BT)\\). Vervierfachst du die Temperatur und schaust beim doppelten Tempo nach, ändert sich diese Kombination nicht. Daraus folgt:\n\n- **Gipfel:** Jeder Punkt der Kurve rückt zum doppelten Tempo. Bei 300 K liegt der Gipfel bei etwa 424 m/s, bei 1200 K bei etwa 849 m/s.\n- **Breite:** Die Kurve wird doppelt so breit.\n- **Höhe:** Die Fläche unter der Kurve bleibt 1, denn jedes Teilchen hat irgendein Tempo. Deshalb wird die Kurve halb so hoch.\n- **Anteile:** Bei 300 K sind 43 % der Teilchen langsamer als 424 m/s. Bei 1200 K sind ebenfalls 43 % langsamer als 849 m/s.\n\n**Allgemein:** Bei der \\(a^2\\)-fachen Temperatur gilt\n\n\\[\np_{a^2T}(av)=\\frac{p_T(v)}{a}\n\\]\n\nDas Tempo wird also \\(a\\)-mal so groß und die Höhe durch \\(a\\) geteilt.\n\n**Jetzt du.** Ein Gas hat bei 400 K seinen Gipfel bei 500 m/s.\n\n1. Du heizt es auf 3600 K. Wo liegt jetzt der Gipfel, und wie ändern sich Breite und Höhe der Kurve?\n2. Bei 400 K sind 43 % der Teilchen langsamer als 500 m/s. Welche Aussage dieser Art gilt bei 3600 K?\n\nSchreib mir deine Überlegungen, gern auch nur einen ersten Ansatz. Wenn etwas unklar ist, frag einfach."
       ],
       "tools": [
         {
@@ -919,7 +961,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
@@ -928,33 +970,7 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 16.6
-      }
-    },
-    {
-      "index": 8,
-      "conversation": 2,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "Ich vermute: Der Exponent hat bei vierfacher Temperatur denselben Wert beim doppelten Tempo, also rückt der Gipfel auf 844 m/s und die ganze Kurve wird doppelt so breit. Weil die Fläche unter der Kurve 1 bleiben muss (es sind ja gleich viele Teilchen), ist sie dann nur noch halb so hoch, also \\(p_{1200}(v)=\\tfrac12\\,p_{300}(v/2)\\).",
-      "coach": [
-        "Das stimmt: Gipfel bei 844 m/s, doppelte Breite, halbe Höhe. Deine Formel $p_{1200}(v)=\\tfrac12\\,p_{300}(v/2)$ fasst das genau zusammen.\n\nEin Glied kannst du in der Begründung noch ergänzen. Der Exponent allein legt die Form nicht fest. Beim doppelten Tempo ist auch $v^2$ viermal so groß, und $C$ ändert sich. Beide Faktoren sind aber **für alle Tempi gleich**. Sie ändern also nur die Höhe, und diese folgt dann aus deinem Flächenargument.\n\nJetzt eine neue Situation. Neon hat bei $300\\,\\mathrm K$ seinen Gipfel bei etwa $498\\,\\mathrm{m/s}$, und etwa $32\\,\\%$ der Atome sind zwischen $400$ und $600\\,\\mathrm{m/s}$ schnell.\n\nDu veränderst die Temperatur, bis der Gipfel bei $332\\,\\mathrm{m/s}$ liegt.\n\n1. Welche Temperatur hat das Gas dann?\n2. Wie ändern sich Breite und Höhe der Kurve?\n3. In welchem Tempobereich liegen jetzt diese $32\\,\\%$ der Atome, und warum?"
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
-        "masteredBlockGoals": 2,
-        "closingTaskPassed": false,
-        "stateVersion": 10
-      },
-      "seconds": {
-        "coach": 8.3,
-        "learner": 5.3
+        "coach": 23.2
       }
     },
     {
@@ -962,11 +978,47 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Temperatur**\n\nDer Gipfel liegt bei \\(v_{\\mathrm p}=\\sqrt{2k_BT/m}\\). Bei gleichem Gas gilt also \\(v_{\\mathrm p}\\propto\\sqrt T\\), bzw. \\(T\\propto v_{\\mathrm p}^2\\).\n\nDer Faktor beim Gipfel ist \\(332/498=2/3\\). Damit ist\n\\[\nT=300\\,\\mathrm K\\cdot\\left(\\tfrac23\\right)^2=300\\,\\mathrm K\\cdot\\tfrac49\\approx 133\\,\\mathrm K\n\\]\n\n**2. Breite und Höhe**\n\nAlle Tempi werden mit \\(2/3\\) skaliert, die Kurve wird also **2/3-mal so breit**. Die Fläche muss 1 bleiben, deshalb ist sie **3/2-mal so hoch**:\n\\[\np_{133}(v)=\\tfrac32\\,p_{300}\\!\\left(\\tfrac32 v\\right)\n\\]\n\n**3. Bereich der 32 %**\n\nDie Grenzen skalieren mit: \\(400\\cdot\\frac23\\approx 267\\,\\mathrm{m/s}\\) und \\(600\\cdot\\frac23=400\\,\\mathrm{m/s}\\). Die 32 % liegen jetzt also zwischen etwa **267 und 400 m/s**.\n\nDer Grund ist, dass jeder Streifen der alten Kurve auf einen Streifen abgebildet wird, der 2/3-mal so breit und 3/2-mal so hoch ist. Seine Fläche, also der Anteil der Atome, bleibt gleich.\n\nKontrolle: Der neue Bereich ist rund 133 m/s breit statt 200 m/s, und der Gipfel bei 332 m/s liegt darin, so wie vorher 498 m/s im alten Bereich lag.",
+      "learner": "**1.** Von 400 K auf 3600 K ist der Faktor 9, also \\(a^2 = 9\\) und \\(a = 3\\). Das Tempo wird dreimal so groß.\n\n- Gipfel: \\(v_\\mathrm p \\propto \\sqrt{T}\\), also \\(3\\cdot 500 = 1500\\,\\mathrm{m/s}\\).\n- Breite: dreimal so breit.\n- Höhe: durch 3 geteilt, also nur noch ein Drittel der alten Höhe. Das passt dazu, dass die Fläche 1 bleiben muss (3-fach breit mal 1/3 hoch).\n\nKontrolle mit der Formel: \\(v_\\mathrm p = \\sqrt{2k_BT/m}\\). Bei 9-facher Temperatur wird die Wurzel 3-mal so groß. Das stimmt.\n\n**2.** Dieselbe Kombination \\(mv^2/(k_BT)\\) ergibt sich, wenn ich bei 3600 K beim dreifachen Tempo nachschaue: \\(3\\cdot 500 = 1500\\,\\mathrm{m/s}\\). Also gilt: Bei 3600 K sind ebenfalls 43 % der Teilchen langsamer als 1500 m/s, nämlich genau beim neuen Gipfeltempo. Der Anteil bleibt gleich, weil die Kurve nur gestreckt wird und die Fläche links vom entsprechenden Punkt dabei unverändert bleibt.\n\nFrage zur Kontrolle: Gilt das auch für jedes andere Tempo, zum Beispiel: Anteil unter 1000 m/s bei 400 K ist derselbe wie unter 3000 m/s bei 3600 K?",
       "coach": [
-        "Alle drei Antworten stimmen: rund $133\\,\\mathrm K$, die Kurve 2/3-mal so breit und 3/2-mal so hoch, die $32\\,\\%$ zwischen etwa $267$ und $400\\,\\mathrm{m/s}$. Du hast das Skalieren auf eine neue Situation übertragen, diesmal rückwärts und beim Abkühlen. Besonders gut ist dein Streifenargument: Es erklärt, warum die Anteile erhalten bleiben.\n\n**Das Lernziel ist damit gemeistert und gespeichert.**\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt die **Prüfung zu Teil I**.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Skalieren?**"
+        "Alles richtig, und gut begründet. Bei Teil 1 hast du sogar über \\(v_\\mathrm p=\\sqrt{2k_BT/m}\\) gegengeprüft. Bei Teil 2 hast du nicht nur das Ergebnis genannt, sondern auch den Grund: Die Kurve wird gestreckt, und die Fläche links vom mitgewanderten Punkt bleibt gleich.\n\n**Zu deiner Frage: Ja, das gilt für jedes Tempo.** Der Anteil unter 1000 m/s bei 400 K ist genau derselbe wie der Anteil unter 3000 m/s bei 3600 K. Der Grund: Jeder Streifen unter der alten Kurve zwischen \\(v\\) und \\(v+\\Delta v\\) wird zu einem Streifen zwischen \\(3v\\) und \\(3(v+\\Delta v)\\). Der neue Streifen ist dreimal so breit und ein Drittel so hoch, hat also dieselbe Fläche. Zählt man alle Streifen links von 1000 m/s zusammen, ergeben sie dieselbe Fläche wie alle Streifen links von 3000 m/s. Das Gipfeltempo ist nur ein Sonderfall davon.\n\n**Noch eine kurze Aufgabe**, diesmal andersherum:\n\nEin Gas hat bei 250 K seinen Gipfel bei 400 m/s.\n\n1. Auf welche Temperatur musst du es bringen, damit der Gipfel bei 1000 m/s liegt? Auf welchen Bruchteil seiner alten Höhe sinkt der Gipfel dabei?\n2. Ein Mitschüler sagt: „Beim Heizen wandert auch der Gipfel der Glockenkurve für \\(v_x\\) nach rechts, genau wie bei der Tempokurve.“ Stimmt das? Erklär kurz, warum die beiden Kurven sich hier unterschiedlich verhalten."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 5.7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Es gilt \\(v_\\mathrm p=\\sqrt{2k_BT/m}\\), also \\(T\\propto v_\\mathrm p^2\\).\n\nFaktor beim Tempo: \\(1000/400 = 2{,}5 = a\\). Die Temperatur wächst dann um \\(a^2 = 6{,}25\\):\n\\[\nT = 6{,}25\\cdot 250\\,\\mathrm K = 1562{,}5\\,\\mathrm K \\approx 1560\\,\\mathrm K\n\\]\nHöhe: Sie wird durch \\(a = 2{,}5\\) geteilt, der Gipfel sinkt also auf \\(1/2{,}5 = 0{,}4\\), das sind 40 % der alten Höhe. Die Kurve ist dabei 2,5-mal so breit, und die Fläche bleibt 1 (2,5 · 0,4 = 1).\n\n**2.** Nein, das stimmt nicht. Der Gipfel der \\(v_x\\)-Kurve liegt immer bei \\(v_x = 0\\), egal wie heiß das Gas ist. Die Kurve \\(\\propto e^{-m v_x^2/(2k_BT)}\\) hat dort ihr Maximum, weil der Boltzmann-Faktor bei \\(v_x=0\\) am größten ist und es keine Geometrie gibt, die etwas anderes gewichtet. Beim Heizen wird die \\(v_x\\)-Kurve nur breiter und, weil die Fläche 1 bleibt, niedriger. Der Gipfel bleibt an derselben Stelle.\n\nDie Tempokurve hat dagegen den Faktor \\(v^2\\) aus der Kugelschale. Er drückt die Kurve bei \\(v=0\\) auf null und schafft den Gipfel bei \\(v_\\mathrm p=\\sqrt{2k_BT/m}\\). Weil dieser Gipfel aus dem Zusammenspiel von \\(v^2\\) und dem Boltzmann-Faktor entsteht, wandert er mit \\(\\sqrt{T}\\) nach rechts.\n\nRichtig wäre also: Beim Heizen werden beide Kurven breiter, aber nur der Gipfel der Tempokurve wandert nach rechts.",
+      "coach": [
+        "Alles richtig. Du hast:\n\n- **die Rechnung umgedreht:** vom Tempofaktor 2,5 auf den Temperaturfaktor 6,25 geschlossen (≈ 1560 K) und dann richtig gefolgert, dass die Höhe auf 40 % sinkt. Mit 2,5 · 0,4 = 1 hast du auch geprüft, dass die Fläche gleich bleibt.\n- **die beiden Kurven sauber getrennt:** Der Gipfel der \\(v_x\\)-Kurve bleibt bei null, weil dort der Boltzmann-Faktor am größten ist. Der Gipfel der Tempokurve entsteht erst durch den Faktor \\(v^2\\) aus der Kugelschale und wandert deshalb mit \\(\\sqrt{T}\\) nach rechts. Dein Satz am Ende („beide werden breiter, nur der Tempo-Gipfel wandert“) trifft den Kern.\n\nZusammen mit der ersten Aufgabe und deiner Frage nach beliebigen Tempi hast du gezeigt, dass du Gipfel, Breite, Höhe und Anteile beim Heizen vorhersagen kannst, ohne neu zu rechnen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\n**Wie es weitergehen kann:**\n1. Zuerst ist **1 Lernkarte** aus dieser Einheit fällig.\n2. Danach kommt die **Prüfung zu Teil I**.\n\nMöchtest du weitermachen, oder hast du noch Fragen zum Skalieren?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -1001,10 +1053,11 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1012,18 +1065,18 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 5.8,
-        "learner": 6.6
+        "coach": 13.1,
+        "learner": 6.1
       }
     },
     {
-      "index": 10,
+      "index": 11,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, machen wir mit der Lernkarte weiter.",
+      "learner": "Ja, gern, ich mache zuerst mit der Lernkarte weiter. Fragen zum Skalieren habe ich keine, das ist mir jetzt klar. Danach können wir direkt mit der Prüfung zu Teil I anfangen.",
       "coach": [
-        "Die Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht. Sag mir Bescheid, wenn du fertig bist, dann geht es weiter."
+        "Die Lernkarte ist bereit und erscheint im eigenen Lernkarten-Fenster. Dort deckst du sie auf und bewertest dich selbst.\n\nWenn du fertig bist, schreib mir kurz, zum Beispiel „fertig“. Dann starten wir die **Prüfung zu Teil I**."
       ],
       "tools": [
         {
@@ -1047,8 +1100,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1065,18 +1118,18 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 3.6,
-        "learner": 3.1
+        "coach": 6.1,
+        "learner": 2.1
       }
     },
     {
-      "index": 11,
+      "index": 12,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Fertig, die Lernkarte ist bewertet. Dann können wir jetzt mit der Prüfung zu Teil I anfangen.",
       "coach": [
-        "Dein aktives Lernziel: Prüfung zu Teil I\n\nDie Prüfung läuft wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst **einmal vollständig** ab, im Chat oder als gut lesbares Foto. Bis dahin prüfe und bespreche ich keine Teile. Maximal erreichbar sind **20 Punkte**.\n\n---\n\n**Kalte Atome in einer Falle.** Ein flacher Laserstrahl hält Rubidiumatome im Vakuum in einer waagerechten Ebene. In dieser Ebene zieht ein Magnetfeld jedes Atom zu einem Mittelpunkt hin, und zwar überall mit derselben Kraft $F=4{,}6\\cdot10^{-24}\\,\\mathrm N$. Ein Atom im Abstand $r$ vom Mittelpunkt hat deshalb die Energie $E=Fr$ mehr als eines in der Mitte. Die Atome stoßen miteinander und sind im thermischen Gleichgewicht bei $1{,}0\\cdot10^{-4}\\,\\mathrm K$. Für jedes Atom sind die vielen anderen der Speicher. Seine Geschwindigkeit hängt nicht davon ab, wo es ist.\n\n**1.**\n\n**a)** Leite her, wie die Verteilung $p(r)$ des Abstands vom Mittelpunkt von $r$ abhängt. Eine Konstante darf offenbleiben. Erkläre, woher jeder Faktor kommt.\n\n**b)** Leite aus deiner Verteilung den häufigsten Abstand her und berechne ihn.\n\n**c)** Ein Foto der Falle zeigt: Auf gleich großen Flächenstücken sitzen in der Mitte die meisten Atome. Warum ist der häufigste Abstand trotzdem nicht null? Beschreibe, was beim Tempo der Teilchen eines gewöhnlichen Gases genauso ist.\n\n**d)** Die Atome werden geheizt, bis der häufigste Abstand doppelt so groß ist. Wie heiß sind sie jetzt? Zeige durch Skalieren, also ohne die Konstante auszurechnen und ohne zu integrieren, wie sich Breite und Höhe der Kurve $p(r)$ geändert haben.\n\n**e)** Vor dem Heizen sind $26\\,\\%$ der Atome näher am Mittelpunkt als der häufigste Abstand. Wie viel Prozent sind nach dem Heizen näher als das Doppelte dieses Abstands? Begründe. Auf das Wievielfache ist beim Heizen das häufigste Tempo der Atome gewachsen? Erkläre, warum es ein anderer Faktor ist als beim Abstand.\n\n**2.** Vergleiche bei $1{,}0\\cdot10^{-4}\\,\\mathrm K$ zwei schmale, gleich breite Ringe um den Mittelpunkt, einen beim Abstand $0{,}15\\,\\mathrm{mm}$, den anderen bei $0{,}75\\,\\mathrm{mm}$. In welchem sind mehr Atome, und um welchen Faktor?\n\n**3. Atome an einer Stufe.** Auf einer glatten Kristallfläche können sich Argonatome frei bewegen. Am Rand der Fläche liegt eine Stufe, an der sie haften können. Der Kristall ist ein großer Wärmespeicher mit $300\\,\\mathrm K$. Rechne mit einem einfachen Modell, in dem nur die Bindung zählt: Zu jedem Zustand an der Stufe gibt es auf der Fläche $500$ Zustände, und jeder von ihnen liegt um $2{,}0\\cdot10^{-20}\\,\\mathrm J$ höher als der Zustand an der Stufe. Es sind so wenige Atome da, dass sie einander nicht stören.\n\n**a)** Wie viele Atome sind bei $300\\,\\mathrm K$ auf der Fläche, wenn an der Stufe gerade $1000$ sitzen?\n\n**b)** Löst sich ein Atom von der Stufe, muss der Kristall die Energie liefern. Berechne, um wie viel seine Entropie dabei sinkt. Leite daraus her, um welchen Faktor ein einzelner Zustand auf der Fläche seltener ist als ein Zustand an der Stufe. Erkläre dann, warum trotzdem die meisten Atome auf der Fläche sind.\n\n**c)** Bei welcher Temperatur sind an der Stufe und auf der Fläche gleich viele Atome?\n\n**4.** Jemand sagt: „In gewöhnlichem Argongas ist die mittlere Bewegungsenergie eines Atoms $\\tfrac12mv_{\\mathrm p}^2$, wobei $v_{\\mathrm p}$ das häufigste Tempo ist.“ Vergleiche bei $300\\,\\mathrm K$ mit der mittleren Bewegungsenergie, die du aus der Zahl der Beiträge erhältst, und erkläre den Unterschied. Welche mittlere Energie hat ein Argonatom, das sich auf der Kristallfläche in zwei Richtungen frei bewegt und senkrecht dazu wie an einer Feder schwingt?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$."
+        "Dein aktives Lernziel: Prüfung zu Teil I\n\nDie Prüfung läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst einmal ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen. Es gibt höchstens **20 Punkte**.\n\n---\n\n**Kalte Atome in einem Trichter aus Licht.** Laserlicht bildet im Vakuum die Wände eines Trichters, dessen Spitze nach unten zeigt. Er hat die Form eines Kegels, und Atome prallen an seinen Wänden ab. Jedes Rubidiumatom darin wird von seinem Gewicht \\(F=1{,}4\\cdot10^{-24}\\,\\mathrm N\\) nach unten gezogen. Ein Atom in der Höhe \\(z\\) über der Spitze hat deshalb die Energie \\(E=Fz\\) mehr als eines an der Spitze. Die Atome stoßen miteinander und sind im thermischen Gleichgewicht bei \\(1{,}0\\cdot10^{-4}\\,\\mathrm K\\). Für jedes Atom sind die vielen anderen der Speicher. Wie seine Geschwindigkeit verteilt ist, hängt nicht davon ab, wo es ist. Der Trichter ist so hoch, dass praktisch kein Atom oben herauskommt.\n\n1. a) Leite her, wie die Verteilung \\(p(z)\\) der Höhe über der Spitze von \\(z\\) abhängt. Eine Konstante darf offenbleiben. Erkläre, woher jeder Faktor kommt.\n   b) Leite aus deiner Verteilung die häufigste Höhe her und berechne sie.\n   c) An der Spitze sitzen die Atome am dichtesten. Warum ist die häufigste Höhe trotzdem nicht null?\n   d) Die Atome werden geheizt, bis die häufigste Höhe doppelt so groß ist. Wie heiß sind sie jetzt? Zeige durch Skalieren, also ohne die Konstante auszurechnen und ohne zu integrieren, wie viel breiter die Kurve \\(p(z)\\) geworden ist und um welchen Faktor sich ihr größter Wert geändert hat.\n   e) Vor dem Heizen sind \\(32\\,\\%\\) der Atome tiefer als die häufigste Höhe. Wie viel Prozent sind nach dem Heizen tiefer als das Doppelte dieser Höhe? Begründe.\n   f) Dieselben Atome kommen nun in ein senkrechtes Rohr, das überall gleich weit und unten geschlossen ist. Miss \\(z\\) jetzt von seinem Boden aus. Wie hängt \\(p(z)\\) dort von \\(z\\) ab? In der Verteilung \\(p(v)\\) des Tempos steht vor dem Boltzmann-Faktor der Faktor \\(v^2\\). Woher kommt er, und ändert er sich im Rohr? Auf das Wievielfache ist das häufigste Tempo beim Heizen in d) gewachsen? Erkläre, warum das ein anderer Faktor ist als bei der Höhe.\n\n2. Vergleiche bei \\(1{,}0\\cdot10^{-4}\\,\\mathrm K\\) zwei schmale, gleich dicke Schichten im Trichter, eine in der Höhe \\(1{,}0\\,\\mathrm{mm}\\), die andere in der Höhe \\(5{,}0\\,\\mathrm{mm}\\). In welcher sind mehr Atome, und um welchen Faktor?\n\n3. **Atome an einer Stufe.** Auf einer glatten Kristallfläche können sich Argonatome frei bewegen. Am Rand der Fläche liegt eine Stufe, an der sie haften können. Der Kristall ist ein großer Wärmespeicher mit \\(300\\,\\mathrm K\\). Rechne mit einem einfachen Modell, in dem nur die Bindung zählt: Zu jedem Zustand an der Stufe gibt es auf der Fläche \\(500\\) Zustände, und jeder von ihnen liegt um \\(2{,}0\\cdot10^{-20}\\,\\mathrm J\\) höher als der Zustand an der Stufe. Es sind so wenige Atome da, dass sie einander nicht stören.\n   a) Bei \\(300\\,\\mathrm K\\) sitzen im Mittel \\(1000\\) Atome an der Stufe. Wie viele sind im Mittel auf der Fläche?\n   b) Löst sich ein Atom von der Stufe, muss der Kristall die Energie liefern. Berechne, um wie viel seine Entropie dabei sinkt. Leite daraus her, wie sich die Wahrscheinlichkeit eines einzelnen Zustands auf der Fläche zu der eines Zustands an der Stufe verhält. Erkläre dann, warum trotzdem die meisten Atome auf der Fläche sind.\n   c) Bei welcher Temperatur sind an der Stufe und auf der Fläche gleich viele Atome?\n\n4. Jemand sagt: „In gewöhnlichem Argongas ist die mittlere Bewegungsenergie eines Atoms \\(\\tfrac12mv_{\\mathrm p}^2\\), wobei \\(v_{\\mathrm p}\\) das häufigste Tempo ist.“ Vergleiche bei \\(300\\,\\mathrm K\\) mit der mittleren Bewegungsenergie, die du aus der Zahl der quadratischen Beiträge erhältst, und erkläre den Unterschied. Welche mittlere Energie hat ein Argonatom, das sich auf der Kristallfläche in zwei Richtungen frei bewegt und senkrecht dazu wie an einer Feder schwingt? Behandle die Schwingung klassisch und miss die Energie vom Minimum der Lageenergie aus.\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\).\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
       ],
       "tools": [
         {
@@ -1148,8 +1201,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
         "masteredBlockGoals": 3,
@@ -1157,18 +1210,18 @@
         "stateVersion": 13
       },
       "seconds": {
-        "coach": 18.1,
-        "learner": 3
+        "coach": 28.8,
+        "learner": 1.8
       }
     },
     {
-      "index": 12,
+      "index": 13,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Meine Abgabe zur Prüfung zu Teil I**\n\n**1a)** Ich zähle die Atome in einem dünnen Ring mit Abstand zwischen \\(r\\) und \\(r+\\Delta r\\).\n\n- **Platz:** Die Ringfläche ist \\(2\\pi r\\,\\Delta r\\). Gleich große Flächenstücke enthalten gleich viele Ortszustände.\n- **Gewicht:** Die vielen anderen Atome sind der Speicher, deshalb hat jeder Zustand das Gewicht \\(e^{-E_\\text{ges}/(k_BT)}\\) mit \\(E_\\text{ges}=E_\\text{kin}+Fr\\).\n- **Geschwindigkeit:** Sie hängt nicht vom Ort ab. Der Faktor \\(e^{-E_\\text{kin}/(k_BT)}\\), über alle Geschwindigkeiten summiert, ist also an jedem Ort gleich und steckt in der Konstanten.\n\nAlle Zustände im Ring haben fast dasselbe \\(r\\) und damit dasselbe Gewicht, also Anzahl mal Gewicht:\n\\[p(r)=C\\,r\\,e^{-Fr/(k_BT)}\\]\n\n**1b)** \\(p'(r)=C\\left(1-\\frac{Fr}{k_BT}\\right)e^{-Fr/(k_BT)}=0\\), also \\(r_m=k_BT/F\\). Davor ist die Ableitung positiv, danach negativ, es ist also ein Maximum.\n\\[r_m=\\frac{1{,}38\\cdot10^{-23}\\cdot1{,}0\\cdot10^{-4}}{4{,}6\\cdot10^{-24}}\\,\\mathrm m=3{,}0\\cdot10^{-4}\\,\\mathrm m=0{,}30\\,\\mathrm{mm}\\]\n\n**1c)** Das Foto zeigt Atome pro Fläche, und das ist in der Mitte am größten. \\(p(r)\\) zählt aber die Atome in einem ganzen Ring, und dessen Fläche geht bei \\(r\\to0\\) gegen null. Beim Gas ist es genauso: Die Dichte im Geschwindigkeitsraum ist bei \\(\\vec v=0\\) am größten, aber die Kugelschale \\(4\\pi v^2\\Delta v\\) hat dort fast kein Volumen. Deshalb ist das häufigste Tempo nicht null.\n\n**1d)** \\(r_m\\propto T\\), für den doppelten Abstand also \\(T=2{,}0\\cdot10^{-4}\\,\\mathrm K\\).\n\nDer Exponent bei \\(2T\\) und \\(r\\) ist derselbe wie bei \\(T\\) und \\(r/2\\). Der Vorfaktor \\(r\\) und die neue Konstante ändern sich dabei nur um Faktoren, die für alle \\(r\\) gleich sind. Die Form bleibt also, und die Kurve wird doppelt so breit. Weil die Fläche 1 bleiben muss, ist sie halb so hoch:\n\\[p_{2T}(r)=\\tfrac12\\,p_T(r/2)\\]\n\n**1e)** Es sind wieder **26 %**. Jeder Streifen der alten Kurve wird doppelt so breit und halb so hoch, seine Fläche bleibt gleich. Der Bereich von 0 bis \\(r_m\\) wird zum Bereich von 0 bis \\(2r_m\\).\n\nDas häufigste Tempo wächst auf das **\\(\\sqrt2\\approx1{,}41\\)-Fache**, weil \\(v_p\\propto\\sqrt{T}\\) ist. Der Grund für den Unterschied: Die Bewegungsenergie wächst mit \\(v^2\\), die Lageenergie hier nur linear mit \\(r\\). Bei doppelter Temperatur passt derselbe Exponent also zum doppelten Abstand, aber nur zum \\(\\sqrt2\\)-fachen Tempo.\n\n**2)** \\[\\frac{p(0{,}15)}{p(0{,}75)}=\\frac{0{,}15}{0{,}75}\\cdot e^{(0{,}75-0{,}15)/0{,}30}=0{,}2\\cdot e^{2}\\approx1{,}48\\]\nIm **inneren Ring (0,15 mm)** sind etwa 1,48-mal so viele Atome.\n\n**3a)** \\(k_BT=4{,}14\\cdot10^{-21}\\,\\mathrm J\\) und \\(\\Delta E/(k_BT)=4{,}83\\).\n\\[\\frac{N_F}{N_S}=500\\cdot e^{-4{,}83}=500\\cdot0{,}0080\\approx4{,}0\\]\nAuf der Fläche sind also etwa **4000 Atome**.\n\n**3b)** Der Kristall gibt \\(\\Delta E\\) ab:\n\\[\\Delta S=-\\frac{\\Delta E}{T}=-\\frac{2{,}0\\cdot10^{-20}}{300}\\,\\mathrm{J/K}=-6{,}7\\cdot10^{-23}\\,\\mathrm{J/K}\\]\nEr sinkt also um \\(6{,}7\\cdot10^{-23}\\,\\mathrm{J/K}\\). Wegen \\(S=k_B\\ln\\Omega\\) sinkt die Zahl seiner Zustände auf den Bruchteil \\(e^{\\Delta S/k_B}=e^{-4{,}83}\\approx1/125\\). Alle Gesamtzustände sind gleich wahrscheinlich, deshalb ist ein einzelner Zustand auf der Fläche etwa **125-mal seltener** als einer an der Stufe. Es gibt aber 500-mal so viele davon, und \\(500/125=4\\). Darum sind die meisten Atome auf der Fläche.\n\n**3c)** Gleich viele bedeutet \\(500\\,e^{-\\Delta E/(k_BT)}=1\\):\n\\[T=\\frac{\\Delta E}{k_B\\ln500}=\\frac{2{,}0\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot6{,}21}\\,\\mathrm K\\approx223\\,\\mathrm K\\]\n\n**4)** Mit \\(v_p=\\sqrt{2k_BT/m}\\) ist \\(\\tfrac12mv_p^2=k_BT=4{,}14\\cdot10^{-21}\\,\\mathrm J\\).\n\nGezählt nach Beiträgen hat Argongas drei quadratische Beiträge (\\(v_x,v_y,v_z\\)) zu je \\(\\tfrac12k_BT\\), also \\(\\tfrac32k_BT=6{,}21\\cdot10^{-21}\\,\\mathrm J\\). Die Aussage ist also falsch. Die mittlere Energie braucht den Mittelwert von \\(v^2\\), nicht das häufigste Tempo. Die Kurve ist unsymmetrisch mit langem Ausläufer, und die schnellen Atome zählen im Quadrat besonders stark. Deshalb ist \\(\\overline{v^2}=\\tfrac32v_p^2\\).\n\nAuf der Fläche gibt es vier quadratische Beiträge: zwei Bewegungsrichtungen, die Bewegungsenergie der Schwingung und die Federenergie. Das ergibt \\(4\\cdot\\tfrac12k_BT=2k_BT=8{,}3\\cdot10^{-21}\\,\\mathrm J\\). Das gilt, solange man die Schwingung klassisch behandeln darf.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Aufgabe 1**\n\n**a)** Im Trichter hängt der Querschnitt in der Höhe \\(z\\) von \\(z\\) ab: Der Radius wächst mit \\(z\\), also ist \\(A(z)\\propto z^2\\). Eine dünne Schicht der Dicke \\(\\Delta z\\) hat das Volumen \\(A\\,\\Delta z\\propto z^2\\Delta z\\). Das ist die Zahl der Plätze, und sie liefert den Faktor \\(z^2\\).\n\nDie Energie ist \\(E=Fz\\). Die anderen Atome sind der Speicher, und die Geschwindigkeitsverteilung hängt nicht vom Ort ab. Der Gewichtsfaktor ist also der Boltzmann-Faktor \\(e^{-Fz/(k_BT)}\\). Es gilt \"Anzahl mal Boltzmann-Faktor\":\n\\[\np(z)=C\\,z^2\\,e^{-z/L},\\qquad L=\\frac{k_BT}{F}=\\frac{1{,}38\\cdot10^{-23}\\cdot1{,}0\\cdot10^{-4}}{1{,}4\\cdot10^{-24}}\\,\\mathrm m\\approx0{,}986\\,\\mathrm{mm}\n\\]\n\n**b)**\n\\[\np'(z)=C\\,e^{-z/L}\\left(2z-\\frac{z^2}{L}\\right)=C\\,z\\,e^{-z/L}\\left(2-\\frac zL\\right)\n\\]\nDie Nullstellen sind \\(z=0\\) (dort ist \\(p=0\\), ein Minimum) und \\(z=2L\\). Für \\(z<2L\\) ist \\(p'>0\\), für \\(z>2L\\) ist \\(p'<0\\). Das Vorzeichen wechselt von plus nach minus, also ist es ein Maximum.\n\\[\nz_p=2L=\\frac{2k_BT}{F}\\approx1{,}97\\,\\mathrm{mm}\n\\]\n\n**c)** Die Dichte pro Platz ist an der Spitze am größten, denn dort ist der Boltzmann-Faktor 1. Aber die Schicht an der Spitze hat fast kein Volumen und damit kaum Plätze. Die Wahrscheinlichkeit ist \"Plätze mal Gewicht pro Platz\". Das wachsende \\(z^2\\) gewinnt zunächst gegen den fallenden Exponentialfaktor, deshalb liegt der Gipfel bei \\(2L\\) und nicht bei 0.\n\n**d)** Es gilt \\(z_p=2k_BT/F\\), also \\(z_p\\propto T\\). Für den doppelten Wert von \\(z_p\\) braucht man die doppelte Temperatur: \\(T=2{,}0\\cdot10^{-4}\\,\\mathrm K\\).\n\nSkalieren: Die Kombination \\(z/L\\) bleibt gleich, wenn \\(L\\) und \\(z\\) verdoppelt werden. Jeder Punkt der Kurve rückt also auf das Doppelte, die Kurve wird **2-mal so breit**. Die Fläche bleibt 1, daher gilt \\(p_{2T}(2z)=p_T(z)/2\\). Der größte Wert sinkt auf **die Hälfte**, also um den Faktor \\(0{,}5\\).\n\n**e)** Der Anteil unter \\(z_p\\) ist \\(1-e^{-2}(1+2+2)=1-5e^{-2}\\approx0{,}32\\). Das passt zu den 32 %. Das Doppelte der alten häufigsten Höhe ist die neue häufigste Höhe. Beim Skalieren wandert der Punkt \\(z_p\\) nach \\(2z_p\\), und die Fläche links davon bleibt gleich. Nach dem Heizen sind also **32 %** der Atome tiefer als diese Höhe.\n\n**f)** Im Rohr ist der Querschnitt konstant. Die Zahl der Plätze pro Schicht ist daher proportional zu \\(\\Delta z\\), und der Faktor \\(z^2\\) fällt weg:\n\\[\np(z)=C\\,e^{-z/L}\n\\]\nDie Kurve ist eine reine Exponentialfunktion mit dem Maximum am Boden bei \\(z=0\\).\n\nDer Faktor \\(v^2\\) im Tempo kommt aus der Kugelschale im Geschwindigkeitsraum (\\(4\\pi v^2\\Delta v\\)). Das ist Geometrie der Geschwindigkeiten und hat nichts mit dem Ort zu tun. Er **ändert sich im Rohr nicht**.\n\nDas häufigste Tempo \\(v_p=\\sqrt{2k_BT/m}\\) wächst bei doppelter Temperatur auf das \\(\\sqrt2\\approx1{,}41\\)-Fache. Bei der Höhe gilt \\(z_p\\propto T\\), also der Faktor 2. Der Grund: Die Lageenergie \\(Fz\\) ist linear in \\(z\\), die Bewegungsenergie \\(\\tfrac12mv^2\\) ist quadratisch in \\(v\\). Deshalb geht bei der Höhe \\(T\\) direkt ein, beim Tempo nur \\(\\sqrt T\\).\n\n**Aufgabe 2**\n\nDas Verhältnis der Schichten (5 mm zu 1 mm) ist Geometrie mal Boltzmann-Faktor:\n- Geometrie: \\((5/1)^2=25\\).\n- Boltzmann-Faktor: \\(e^{-F\\cdot4\\,\\mathrm{mm}/(k_BT)}=e^{-4{,}0\\,\\mathrm{mm}/0{,}986\\,\\mathrm{mm}}=e^{-4{,}06}\\approx0{,}0173\\).\n- Zusammen: \\(25\\cdot0{,}0173\\approx0{,}43\\).\n\nIn der Schicht bei **1 mm** sind mehr Atome, und zwar um den Faktor \\(1/0{,}43\\approx2{,}3\\).\n\n**Aufgabe 3**\n\n**a)** Es ist \\(\\Delta E/(k_BT)=\\dfrac{2{,}0\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot300}=\\dfrac{2{,}0\\cdot10^{-20}}{4{,}14\\cdot10^{-21}}=4{,}83\\).\n\\[\n\\frac{N_\\text{Fläche}}{N_\\text{Stufe}}=500\\,e^{-4{,}83}=500\\cdot0{,}00798\\approx3{,}99\n\\]\nAuf der Fläche sind im Mittel etwa **4000 Atome**.\n\n**b)** Der Kristall gibt die Energie \\(\\Delta E\\) ab, seine Entropie ändert sich um\n\\[\n\\Delta S=-\\frac{\\Delta E}{T}=-\\frac{2{,}0\\cdot10^{-20}}{300}\\,\\mathrm{J/K}=-6{,}7\\cdot10^{-23}\\,\\mathrm{J/K}\n\\]\nDie Entropie sinkt also um \\(6{,}7\\cdot10^{-23}\\,\\mathrm{J/K}\\).\n\nDie Wahrscheinlichkeit eines Zustands ist proportional zur Zahl der Zustände des Speichers, also zu \\(e^{S/k_B}\\). Daraus folgt\n\\[\n\\frac{P_\\text{Fläche, einzeln}}{P_\\text{Stufe, einzeln}}=e^{\\Delta S/k_B}=e^{-4{,}83}\\approx0{,}008\n\\]\nEin einzelner Zustand auf der Fläche ist also etwa 125-mal unwahrscheinlicher. Es gibt aber 500-mal so viele Zustände. Die Anzahl gewinnt: \\(500\\cdot0{,}008\\approx4\\), daher sind die meisten Atome auf der Fläche.\n\n**c)** Gleich viele Atome heißt \\(500\\,e^{-\\Delta E/(k_BT)}=1\\), also \\(\\Delta E/(k_BT)=\\ln500=6{,}215\\):\n\\[\nT=\\frac{\\Delta E}{k_B\\ln500}=\\frac{2{,}0\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot6{,}215}=\\frac{2{,}0\\cdot10^{-20}}{8{,}58\\cdot10^{-23}}\\approx253\\,\\mathrm K\n\\]\n\n**Aufgabe 4**\n\nAus \\(v_p^2=2k_BT/m\\) folgt \\(\\tfrac12mv_p^2=k_BT=4{,}14\\cdot10^{-21}\\,\\mathrm J\\) bei 300 K.\n\nDie mittlere Bewegungsenergie hat drei quadratische Beiträge (\\(v_x,v_y,v_z\\)) mit je \\(\\tfrac12k_BT\\):\n\\[\n\\langle E_\\text{kin}\\rangle=\\tfrac32k_BT=6{,}21\\cdot10^{-21}\\,\\mathrm J\n\\]\nDie Aussage ist also falsch. Der Unterschied ist ein Faktor \\(1{,}5\\). \\(v_p\\) ist nur der Gipfel der Kurve. Der Mittelwert von \\(v^2\\) liegt wegen des langen Ausläufers zu hohen Tempi höher, nämlich \\(\\langle v^2\\rangle=\\tfrac32v_p^2\\).\n\nAtom auf der Fläche: Es hat 2 quadratische Beiträge für die freie Bewegung, 1 für die kinetische Energie der Schwingung und 1 für die Federenergie, zusammen 4:\n\\[\n\\langle E\\rangle=4\\cdot\\tfrac12k_BT=2k_BT=8{,}28\\cdot10^{-21}\\,\\mathrm J\n\\]\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "**Prüfung bestanden: 19,5 von 20 Punkten** (Bestehensgrenze: 17). Nach meiner Bewertung ist sie damit gemeistert und gespeichert. Eine sehr starke Arbeit.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | Faktor $r$ aus der Ringfläche | 3,25 / 3,25 |\n| 1a | Boltzmann-Faktor und $p(r)$ | 0,5 / 0,5 |\n| 1b | Häufigster Abstand mit Maximumnachweis | 3,25 / 3,25 |\n| 1c | Leere Mitte und Vergleich mit dem Tempo | 1 / 1 |\n| 1d | Skalieren: Breite und Höhe | 3,25 / 3,25 |\n| 1d, e | Temperatur und 26 % | 0,75 / 0,75 |\n| 1e | Faktor $\\sqrt2$ beim Tempo | 0,5 / 0,5 |\n| 2 | Vergleich der beiden Ringe | 1 / 1 |\n| 3a | Atome auf der Fläche | 1,5 / 1,5 |\n| 3b | Entropie und Zahl der Zustände | 1,75 / 1,75 |\n| 3c | Gleichgewichtstemperatur | **0,5 / 1** |\n| 4 | Mittlere Energie in Argongas | 1,75 / 1,75 |\n| 4 | Mittlere Energie auf der Fläche | 0,5 / 0,5 |\n\n**Der einzige Abzug (3c):** Dein Ansatz und deine umgestellte Formel stimmen, nur das Ausrechnen nicht:\n\n$$T=\\frac{2{,}0\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot6{,}21}\\,\\mathrm K\\approx233\\,\\mathrm K\\quad(\\text{nicht }223\\,\\mathrm K)$$\n\n**Zum Vergleich mit der Musterlösung:** Deine übrigen Ergebnisse und Wege stimmen mit ihr überein. Besonders gelungen sind zwei Stellen:\n- In **1c** hast du die Ringfläche sauber auf die Kugelschale im Geschwindigkeitsraum übertragen.\n- In **1e** hast du klar begründet, warum der Abstand mit $T$ wächst, das Tempo aber nur mit $\\sqrt T$.\n\nIn diesem Lernbereich ist jetzt kein Ziel mehr offen. Als Nächstes kannst du hier im Chat den nächsten Bereich wählen.\n\n**Möchtest du weitergehen und dir die Bereiche ansehen, oder hast du noch Fragen zur Prüfung?**"
+        "Du hast die **Prüfung zu Teil I bestanden: 19,25 von 20 Punkten**. 🎉 Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n**Bewertung Schritt für Schritt**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| 1a) Faktor \\(z^2\\) aus der Kegelform | 3,25 / 3,25 | Radius wächst mit \\(z\\), also Schichtfläche \\(\\propto z^2\\). Sauber begründet. |\n| 1a) Boltzmann-Faktor, \\(p(z)=Cz^2e^{-Fz/(k_BT)}\\) | 0,5 / 0,5 | ✓ |\n| 1b) Häufigste Höhe | 3,25 / 3,25 | Produktregel, Nullstelle, Vorzeichenwechsel, 1,97 mm ≈ 2,0 mm. |\n| 1c) Warum nicht null | 0,5 / 0,5 | „Kaum Plätze an der Spitze“ trifft es genau. |\n| 1d) Skalieren | 3,0 / 3,25 | Begründet, dass \\(z/L\\) und damit der Boltzmann-Faktor gleich bleibt; doppelte Breite und halbe Höhe über die Fläche ✓. **−0,25**, weil nicht gesagt wird, dass auch der Faktor \\(z^2\\) überall auf dasselbe Vielfache (×4) wächst. Erst damit ist klar, dass sich die Form wirklich nicht ändert. |\n| 1d/e) \\(2{,}0\\cdot10^{-4}\\) K und 32 % | 0,75 / 0,75 | Gut, dass du die 32 % mit \\(1-5e^{-2}\\) sogar nachgerechnet hast. |\n| 1f) Rohr und Faktor \\(v^2\\) | 0,75 / 0,75 | ✓ |\n| 1f) Faktor \\(\\sqrt2\\) beim Tempo | 0,25 / 0,25 | Treffend erklärt: Lageenergie linear, Bewegungsenergie quadratisch. |\n| 2) Zwei Schichten | 1,0 / 1,0 | 25 · 0,017 ≈ 0,43, also 2,3-mal mehr Atome unten ✓ |\n| 3a) Atome auf der Fläche | 1,5 / 1,5 | ≈ 4000 ✓ |\n| 3b) Entropie und Zustandswahrscheinlichkeit | 1,75 / 1,75 | \\(e^{\\Delta S/k_B}\\approx 1:125\\), dagegen 500-mal mehr Zustände ✓ |\n| 3c) Gleichgewichtstemperatur | 0,5 / 1,0 | Ansatz \\(500\\,e^{-\\Delta E/(k_BT)}=1\\) richtig. **Rechenfehler am Ende**: \\(2{,}0\\cdot10^{-20}/8{,}58\\cdot10^{-23}\\approx \\mathbf{233\\,K}\\), nicht 253 K. |\n| 4) Mittlere Energie gegen \\(\\tfrac12mv_p^2\\) | 1,75 / 1,75 | \\(\\tfrac32k_BT\\) gegen \\(k_BT\\). Erklärung über den Ausläufer zu hohen Tempi ✓ |\n| 4) Atom auf der Kristallfläche | 0,5 / 0,5 | Vier quadratische Beiträge, \\(2k_BT\\) ✓ |\n\n**Zum Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht in allen Teilen der Musterlösung. Abgezogen wurden nur zwei kleine Punkte:\n- In 1d) argumentiert die Musterlösung ausdrücklich mit beiden Faktoren: Der Boltzmann-Faktor ist in doppelter Höhe gleich, und \\(z^2\\) wächst überall um denselben Faktor 4. Ein gemeinsamer Faktor ändert nur die Höhe der Kurve, nicht ihre Form.\n- In 3c) war es nur ein Tippfehler beim Dividieren.\n\nInteressant ist eine Folge aus 3c): Bei 300 K sind schon viermal so viele Atome auf der Fläche wie an der Stufe. Die Gleichheit liegt also *unterhalb* von 300 K. 233 K passt dazu, 253 K hätte auch noch gepasst. Ein solcher Plausibilitätscheck findet so einen Fehler also nicht immer.\n\n**Damit ist dieser Lernbereich abgeschlossen.** Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen, zum Beispiel Teil II. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
       ],
       "tools": [
         {
@@ -1188,7 +1241,7 @@
           "input": {
             "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
             "expectedStateVersion": 13,
-            "earnedPoints": 19.5,
+            "earnedPoints": 19.25,
             "language": "de"
           },
           "outcome": {
@@ -1218,9 +1271,9 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "learnerNote": "Falsch ist nur 3c: richtig sind etwa 233 K, angegeben habe ich 223 K.",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist das Ergebnis in 3c (T): richtig wären etwa 233 K, ich habe 253 K angegeben.",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1228,18 +1281,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 17.1,
-        "learner": 24.8
+        "coach": 36.4,
+        "learner": 35.7
       }
     },
     {
-      "index": 13,
+      "index": 14,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung! Bei 3c habe ich nachgerechnet: \\(1{,}38\\cdot10^{-23}\\cdot6{,}21\\approx8{,}57\\cdot10^{-23}\\), also \\(T\\approx233\\,\\mathrm K\\). Da hatte ich mich verrechnet.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die Bereiche.",
+      "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch zu 1d): Du schreibst, dass ich nicht gesagt habe, dass der Faktor \\(z^2\\) überall auf dasselbe Vielfache wächst. Heißt das, ich hätte ausdrücklich zeigen müssen, dass \\(p_T(z)\\) und \\(p_{2T}(2z)\\) bis auf einen konstanten Faktor gleich sind, weil \\((2z)^2=4z^2\\) gilt und der Boltzmann-Faktor sich nicht ändert?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen, also mit Teil II.",
       "coach": [
-        "Ja, mit $233\\,\\mathrm K$ passt 3c. Schön, dass du weitermachst. Diese Bereiche stehen zur Wahl:\n\n**Teil I · Der Boltzmann-Faktor** (hier hast du gerade die Prüfung bestanden)\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n- Was ein Spektrum zeigt\n- Moden zählen\n- Woran die klassische Physik scheitert\n- Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Das ganze Gesetz\n\nDu kannst auch **den ganzen Kurs** „Das Plancksche Strahlungsgesetz“ als Bereich wählen.\n\nIch empfehle **Was ein Spektrum zeigt**, den ersten Abschnitt von Teil II. Damit beginnst du das neue Thema, und dein Skalieren brauchst du dort im weiteren Verlauf wieder.\n\n**Mit welchem Bereich möchtest du weitermachen?**"
+        "**Zu deiner Frage zu 1d):** Ja, genau das hat gefehlt. Damit die Kurve ihre Form behält, müssen *alle* Faktoren, die von \\(z\\) abhängen, beim Übergang \\(z\\to 2z\\), \\(T\\to 2T\\) zusammen höchstens um eine Konstante wachsen:\n\n\\[\np_{2T}(2z)=C'\\,(2z)^2\\,e^{-F\\cdot 2z/(k_B\\cdot 2T)} = 4\\,C'\\,z^2\\,e^{-Fz/(k_BT)} = \\frac{4C'}{C}\\,p_T(z)\n\\]\n\nDu hast gezeigt, dass der Boltzmann-Faktor gleich bleibt. Würde aber zum Beispiel ein Faktor wie \\(z^2+z\\) davorstehen, würde er beim Verdoppeln nicht überall um denselben Faktor wachsen, und die Form würde sich ändern. Erst \\((2z)^2=4z^2\\) macht den gesamten Unterschied zu einem konstanten Faktor. Diesen Faktor legt dann die Fläche fest: \\(4C'/C = \\tfrac12\\). Das hast du implizit richtig benutzt, nur nicht ausgesprochen. Deshalb gab es nur 0,25 Punkte Abzug.\n\n---\n\nTeil II ist jetzt dein Lernbereich.\n\nDein aktives Lernziel: Einstieg in Teil II\n\n**Worum geht es?** In Teil II geht es um eine einzige große Frage: *Wie viel Energie steckt in jedem Frequenzband der Wärmestrahlung, und warum gerade so viel?*\n\nSo kommst du dorthin:\n\n- **Zuerst** liest du ein Spektrum und zerlegst die Frage in drei kleinere. Eine stammt aus der Elektrodynamik, eine aus der Quantenmechanik und eine aus der Thermodynamik. Jede liefert einen Faktor:\n  - **Faktor 1:** Du zählst die stehenden Lichtwellen.\n  - **Faktor 2:** Du siehst, woran die klassische Physik scheitert und wie viel Energie ein Photon trägt.\n  - **Faktor 3:** Mit dem Boltzmann-Faktor bestimmst du, wie viele Photonen eine Welle im Mittel enthält.\n- Das **Produkt** der drei Faktoren ist das Plancksche Gesetz. Du prüfst es an Grenzfällen, liest am Sonnenlicht die Temperatur der Sonne ab und leitest das Gesetz auf Einsteins Weg ein zweites Mal her.\n- Danach verfolgst du das **Sonnenlicht durch die Luft bis ins Auge**.\n- Im letzten Baustein **änderst du die Annahmen** des Gesetzes und suchst Fehler in fremden Herleitungen. Am Ende steht die **Prüfung zu Teil II**.\n\nDas Skalieren, das du gerade geübt hast, kommt dort wieder vor: Aus einer einzigen Strahlungskurve gewinnst du die Kurven aller anderen Temperaturen.\n\nWas reizt dich daran am meisten? Die Zerlegung in drei Faktoren, der Blick auf die Sonne oder eher die Frage, warum die klassische Physik hier scheitert? Oder kommt dir an diesem Fahrplan etwas überraschend vor?"
       ],
       "tools": [
         {
@@ -1252,41 +1305,13 @@
             "ok": true,
             "stateVersion": 14
           }
-        }
-      ],
-      "order": [
-        "tool",
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": null,
-        "masteredBlockGoals": 3,
-        "closingTaskPassed": true,
-        "stateVersion": 14
-      },
-      "seconds": {
-        "coach": 7,
-        "learner": 3.9
-      }
-    },
-    {
-      "index": 14,
-      "conversation": 2,
-      "step": "nextStep",
-      "preparedStart": false,
-      "learner": "Ich nehme deine Empfehlung: **Was ein Spektrum zeigt**.",
-      "coach": [
-        "Dein aktives Lernziel: Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen\n\nDamit beginnt Teil II. In einem heißen Ofen ist auch der leere Raum voller Licht, meist unsichtbarem Infrarot. Ein **Spektrum** zeigt, wie sich dessen Energie auf die Frequenzen verteilt.\n\nAuf der waagerechten Achse der Kurve steht die Frequenz $f$ in Terahertz ($1\\,\\mathrm{THz}=10^{12}\\,\\mathrm{Hz}$), auf der senkrechten die **spektrale Energiedichte** $u_f$ in $\\mathrm{\\mu J/(m^3\\,THz)}$.\n\nFür einen Ofen bei $1000\\,\\mathrm K$ liest man aus der Kurve ab:\n\n| Frequenz $f$ | Höhe $u_f$ |\n|---|---|\n| $50\\,\\mathrm{THz}$ | $7{,}7\\,\\mathrm{\\mu J/(m^3\\,THz)}$ |\n| $55\\,\\mathrm{THz}$ | $7{,}9\\,\\mathrm{\\mu J/(m^3\\,THz)}$ |\n| $60\\,\\mathrm{THz}$ | $7{,}9\\,\\mathrm{\\mu J/(m^3\\,THz)}$ |\n\nDu kennst schon Verteilungskurven von den Gasteilchen. Probiere es damit:\n\n1. **Wie viel Lichtenergie steckt in einem Kubikmeter zwischen $50$ und $60\\,\\mathrm{THz}$?**\n2. Jemand sagt: „Bei genau $55\\,\\mathrm{THz}$ stecken $7{,}9\\,\\mathrm{\\mu J}$ in jedem Kubikmeter.“ **Was hältst du davon, und warum?**\n\nEine erste Idee genügt. Wenn du lieber erst eine Erklärung möchtest, sag es."
-      ],
-      "tools": [
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_focus",
           "input": {
             "goalIds": [
-              "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a"
+              "05cd34d8-4115-500a-853a-05e8cd31bf7b"
             ],
             "expectedStateVersion": 14,
             "language": "de"
@@ -1311,7 +1336,7 @@
               "guidance": "paused",
               "activeGoalId": null,
               "frontierGoalIds": [
-                "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d"
+                "01bb2f51-9af2-5a8d-a05e-374be82b1775"
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
@@ -1326,7 +1351,7 @@
           "source": "skillpilot",
           "name": "set_skillpilot_active_goal",
           "input": {
-            "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+            "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
             "expectedStateVersion": 15,
             "language": "de"
           },
@@ -1346,9 +1371,9 @@
             "ok": true,
             "stateVersion": 16,
             "offer": {
-              "requiredAction": "teachActiveGoal",
+              "requiredAction": "orientActiveGoal",
               "guidance": "paused",
-              "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+              "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
               "frontierGoalIds": [],
               "autopilotChoiceGoalId": null,
               "cardStep": {
@@ -1357,18 +1382,6 @@
                 "check": false
               }
             }
-          }
-        },
-        {
-          "source": "skillpilot",
-          "name": "render_skillpilot_goal_visualization",
-          "input": {
-            "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
-            "expectedStateVersion": 16,
-            "language": "de"
-          },
-          "outcome": {
-            "ok": true
           }
         }
       ],
@@ -1380,17 +1393,17 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
-        "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+        "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
         "masteredBlockGoals": 3,
         "closingTaskPassed": true,
         "stateVersion": 16
       },
       "seconds": {
-        "coach": 14.5,
-        "learner": 2.7
+        "coach": 31.9,
+        "learner": 3.4
       }
     }
   ]

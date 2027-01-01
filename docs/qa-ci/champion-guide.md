@@ -32,9 +32,9 @@
 
 **Ending a role:** Each role is ended on its own card (**End role**, then one confirmation in place that names the consequences); the other roles of the account stay. An ended role no longer appears in the public directory; unfinished trials cease to be active while completed practical evidence and its history remain intact and visible. A role whose curriculum or scope no longer exists is marked **Outdated** and offers only ending it. An ended role can be taken on again: the same learning record continues it, another one begins a new role.
 
-The **"Curricula" page** comprises four sections:
+The **"Curricula" page** first leads to feedback and then shows how far the subjects have come. It has four sections:
 
-1. **Visual introduction:** Four-panel *Nano Banana Pro* cartoon explaining the Curriculum Champion concept.
-2. **My Champion roles:** sign-in via **"Connect with GitHub"**, the account's roles with their trials, **Add a role** and **End role**.
-3. **Curriculum directory:** Full catalog of available curricula with total atomic goals, aggregated mastered achievements, QA milestone (`M0`–`M7`, for Linear Algebra `M8`), and human-trial badge.
-4. **Champion leaderboard:** Per-curriculum roster of the active Champions (and of ended roles with a confirmed trial) displaying public GitHub ID, masked SkillPilot ID, and GitHub Issue / Pull Request contribution counts.
+1. **Subjects and courses:** Every subject with a goal book, courses or Champions has a card in the look of the start page. It opens the learning goals, where feedback needs neither a GitHub account nor a Champion role, and leads to the idea comics. It shows the level of each course, its building blocks on M9, the trial status and, on a click, the active Champions (and ended roles with a confirmed trial) with public GitHub ID, learning progress, trial scope and masked SkillPilot ID. A standalone course also opens its evidence and its description here.
+2. **Stairs of the levels:** Each level from M0 to M9 names the question it answers, and every subject stands on its level. Below, folded, are all other curricula with status and description.
+3. **Idea of the Curriculum Champions:** Four-panel *Nano Banana Pro* cartoon with four short explanations.
+4. **My Champion roles:** sign-in via **"Connect with GitHub"**, the account's roles with their trials, **Add a role** and **End role**.

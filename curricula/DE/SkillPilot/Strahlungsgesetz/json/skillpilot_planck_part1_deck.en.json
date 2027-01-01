@@ -6,7 +6,7 @@
   "cards": [
     {
       "id": "198e6bae-1696-5ad7-a2dc-bc9f6d58efe2",
-      "front": "State $2$ lies higher than state $1$ by $\\Delta E$. What is the ratio of their probabilities in equilibrium?",
+      "front": "A single state $2$ lies higher than a single state $1$ by $\\Delta E$. What is the ratio of their probabilities in equilibrium?",
       "back": "$\\dfrac{P_2}{P_1}=e^{-\\Delta E/(k_BT)}$. All that matters is how large $\\Delta E$ is compared with $k_BT$.",
       "originGoalIds": [
         "8511d8ca-287d-51c2-9c09-47652aa7c9b1"
@@ -17,8 +17,8 @@
     },
     {
       "id": "86ec2f46-4edd-547b-a19e-86f8ae34d1e4",
-      "front": "A system has only two states. The Boltzmann factor of the upper state relative to the lower one is $\\tfrac12$. How probable is the upper state?",
-      "back": "$P_2=\\tfrac13$. For every observation in the upper state there are two in the lower state.",
+      "front": "How do you turn Boltzmann factors into probabilities, and what do you get for two states with the factor $\\tfrac12$?",
+      "back": "Give the state of lowest energy the weight $1$ and every other state its Boltzmann factor relative to this state. Divide each weight by the sum of all weights. The weights $1$ and $\\tfrac12$ become $\\tfrac23$ and $\\tfrac13$.",
       "originGoalIds": [
         "81229b00-3f12-51e6-afd5-d42f48164dd0"
       ],
@@ -28,8 +28,8 @@
     },
     {
       "id": "ac7c1eed-7100-5aa7-a66e-61ab05630052",
-      "front": "A level with $g_2$ states lies higher than a level with $g_1$ states by $\\Delta E$. How many times as common is it in equilibrium?",
-      "back": "$\\dfrac{g_2}{g_1}\\,e^{-\\Delta E/(k_BT)}$. The Boltzmann factor applies to single states. States of equal energy are added up.",
+      "front": "A level with $g_2$ states lies higher than a level with $g_1$ states by $\\Delta E$. How many times as common as the lower level is it in equilibrium?",
+      "back": "$\\dfrac{g_2}{g_1}\\,e^{-\\Delta E/(k_BT)}$. The Boltzmann factor applies to individual states. States of equal energy are added up.",
       "originGoalIds": [
         "12451cc6-ed43-514b-8c5b-3d5e766d2b6c"
       ],
@@ -39,8 +39,8 @@
     },
     {
       "id": "3897e1aa-980b-5547-b818-2e0fe520c185",
-      "front": "Why is a state of higher energy rarer, although the atom does not prefer any state?",
-      "back": "In equilibrium, every exact distribution of the total energy over the atom and the single parts of its reservoir is equally likely. When the atom takes up energy, its reservoir has less. An ordinary reservoir is then left with fewer ways to distribute the remaining energy. For two single states, $\\dfrac{P_2}{P_1}=\\dfrac{\\Omega_2}{\\Omega_1}$. Here $\\Omega$ counts the ways left to the reservoir.",
+      "front": "With an ordinary reservoir, why is a single state of higher energy rarer, although the atom does not prefer any state?",
+      "back": "At a fixed total energy, every distribution is equally likely in equilibrium, that is, every exact state of atom and reservoir together. When the atom takes up energy, its reservoir has less, and an ordinary reservoir is then left with fewer ways. For two individual states, $\\dfrac{P_2}{P_1}=\\dfrac{\\Omega_2}{\\Omega_1}$. Here $\\Omega$ counts the ways left to the reservoir.",
       "originGoalIds": [
         "d215208f-6352-55ad-a038-5f918fe490d9"
       ],
@@ -50,8 +50,8 @@
     },
     {
       "id": "035a5684-b4a1-5d7c-854d-714d22bc03d5",
-      "front": "A large reservoir gives off the energy $E$. The fraction $w(E)$ of its ways remains. Which rule for $w(E)$ leads to the exponential function?",
-      "back": "$w(a+b)=w(a)\\,w(b)$. Equal steps always leave the same fraction. The continuous curve for this is $w(E)=e^{-\\beta E}$.",
+      "front": "An ideal heat reservoir gives off the energy $E$. The fraction $w(E)$ of its ways remains. Which rule for $w(E)$ leads to the exponential function?",
+      "back": "$w(a+b)=w(a)\\,w(b)$. Equal steps always leave the same fraction. In addition, an ordinary reservoir never keeps a larger fraction when it gives off more energy. Together this gives $w(E)=e^{-\\beta E}$ for every energy.",
       "originGoalIds": [
         "1e4efb0d-2228-5436-8329-3f014d4d331f"
       ],
@@ -73,7 +73,7 @@
     {
       "id": "971436f0-1d62-54c2-8f41-3bd0e4b75d85",
       "front": "By how much does the entropy of a large reservoir at the temperature $T$ change when it gives off the energy $\\Delta E$ as heat, and what follows for its ways?",
-      "back": "$\\Delta S=-\\dfrac{\\Delta E}{T}=k_B\\ln\\dfrac{\\Omega_2}{\\Omega_1}$ with $\\Omega_1$ ways before and $\\Omega_2$ after giving off the heat. The colder the reservoir, the smaller the fraction of its ways that it keeps.",
+      "back": "$\\Delta S=-\\dfrac{\\Delta E}{T}=k_B\\ln\\dfrac{\\Omega_2}{\\Omega_1}$ with $\\Omega_1$ ways before and $\\Omega_2$ after giving off the heat, so $\\dfrac{\\Omega_2}{\\Omega_1}=e^{-\\Delta E/(k_BT)}$. The colder the reservoir, the smaller this fraction when it gives off the same energy.",
       "originGoalIds": [
         "18d3f608-e729-507a-b6ca-ecf191be436e"
       ],
@@ -95,7 +95,7 @@
     {
       "id": "ec8f58cd-8a72-5299-8a7e-9b34b8cd6a8b",
       "front": "What does the equipartition theorem say, and when does it hold?",
-      "back": "In classical equilibrium, each independent quadratic term in the energy carries $\\tfrac12k_BT$ on average. The quantity that enters quadratically must be able to vary continuously and practically without limit, and equally narrow intervals must contain equally many states. If the energy comes only in portions, the theorem holds only approximately, and even that only if the portions are much smaller than $k_BT$.",
+      "back": "In classical equilibrium, each independent quadratic term in the energy carries $\\tfrac12k_BT$ on average. Independent means that each term depends on a quantity of its own and that each of these quantities can change while all the others stay the same. The theorem holds if these quantities can take on any value, continuously and practically without limit, and if equally narrow intervals contain equally many states. If the energy comes only in portions, the theorem holds only approximately, and even then only if the portions are much smaller than $k_BT$.",
       "originGoalIds": [
         "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
       ],
@@ -106,7 +106,7 @@
     {
       "id": "70993f4d-9b78-56ef-992b-6e525a916a36",
       "front": "Which two factors make up the distribution of speed in a gas whose particles move in three-dimensional space?",
-      "back": "It consists of $v^2$ for the number of states in a narrow band of speed and the Boltzmann factor $e^{-mv^2/(2k_BT)}$. Their product has a peak.",
+      "back": "It consists of $v^2$ for the number of states in a narrow band of speeds and the Boltzmann factor $e^{-mv^2/(2k_BT)}$. Their product has a peak. A constant prefactor makes the total area $1$.",
       "originGoalIds": [
         "46d332d8-3431-5880-b2ad-a04c8d7eb0bd"
       ],
@@ -117,7 +117,7 @@
     {
       "id": "8e6df8f1-8071-5445-90ea-f6560597f297",
       "front": "The temperature of a gas becomes four times as high. What happens to the peak, the width, and the height of the speed distribution?",
-      "back": "The peak moves to twice the speed, and the curve becomes twice as wide and half as high. Its area stays $1$.",
+      "back": "The peak moves to twice the speed, and the curve becomes twice as wide and half as high. Its area stays $1$. In general, at $a^2$ times the temperature, every point moves to $a$ times the speed, and its height is divided by $a$.",
       "originGoalIds": [
         "11da0a83-4ac4-53d7-bf5f-aa4796321f89"
       ],

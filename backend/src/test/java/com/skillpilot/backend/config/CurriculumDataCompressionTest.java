@@ -93,7 +93,8 @@ class CurriculumDataCompressionTest {
             "/api/ui/landscapes/mathematics/closure?lang=de",
             "/api/ui/learners/learner/landscapes/mathematics/closure?lang=de",
             "/api/ui/composition-views/match?landscapeId=mathematics",
-            "/data/reasons.json"
+            "/data/reasons.json",
+            "/lectures/planck/de"
     })
     void curriculumDataTravelsCompressedAndArrivesUnchanged(String path) throws Exception {
         var plain = get(path, null);
@@ -123,6 +124,19 @@ class CurriculumDataCompressionTest {
         assertThat(response.headers().firstValue(HttpHeaders.CONTENT_ENCODING)).isEmpty();
         assertThat(response.headers().firstValueAsLong(HttpHeaders.CONTENT_LENGTH)).hasValue(TEXT.length);
         assertThat(response.body()).isEqualTo(TEXT);
+    }
+
+    @Test
+    void aPartOfAFileKeepsTheBytesItsRangeNames() throws Exception {
+        var response = http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/data/reasons.json"))
+                .header(HttpHeaders.ACCEPT_ENCODING, BROWSER)
+                .header(HttpHeaders.RANGE, "bytes=1000-20999")
+                .build(), HttpResponse.BodyHandlers.ofByteArray());
+
+        assertThat(response.statusCode()).isEqualTo(206);
+        assertThat(response.headers().firstValue(HttpHeaders.CONTENT_RANGE)).hasValue("bytes 1000-20999/" + TEXT.length);
+        assertThat(response.headers().firstValue(HttpHeaders.CONTENT_ENCODING)).isEmpty();
+        assertThat(response.body()).isEqualTo(Arrays.copyOfRange(TEXT, 1000, 21_000));
     }
 
     @ParameterizedTest
@@ -235,7 +249,7 @@ class CurriculumDataCompressionTest {
             return answer(MediaType.APPLICATION_JSON);
         }
 
-        @GetMapping("/test.html")
+        @GetMapping({"/test.html", "/lectures/planck/de"})
         ResponseEntity<byte[]> page() {
             return answer(MediaType.TEXT_HTML);
         }

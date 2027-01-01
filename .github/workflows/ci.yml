@@ -412,6 +412,8 @@ jobs:
         run: npm run lint
       - name: Type-check the application
         run: npx --no-install tsc -b
+      - name: Test the lectures as they are published
+        run: npm run test:lectures
       - &fetch_semantic_route_policy_base
         name: Fetch trusted semantic-route policy base
         shell: bash
@@ -626,6 +628,8 @@ jobs:
         run: npm run test:root-route-policy
       - name: Test the idea comics as they are published
         run: npm run test:comic-site
+      - name: Test the lectures as they are published
+        run: npm run test:lectures
       - name: Test Claude v1 first-party start flow
         run: npm run test:claude-v1-start
       - name: Test Claude plugin publication consumer

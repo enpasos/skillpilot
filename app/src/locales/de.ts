@@ -338,69 +338,6 @@ export const de = {
         noData: {
             title: "Noch keine Curricula verfügbar.",
         },
-        intro: {
-            title: "Was ist ein Curriculum-Champion?",
-            description: "Champions übernehmen Verantwortung für ein Curriculum und sorgen dafür, dass es in der Praxis funktioniert.",
-            comicAlt: "Curriculum-Champion-Comic",
-            panels: [
-                {
-                    title: "Engagement",
-                    text: "Mach das Curriculum in deinem Kontext praktisch nutzbar."
-                },
-                {
-                    title: "Durchlernen",
-                    text: "Lerne das Curriculum selbst durch und sammle Punkte."
-                },
-                {
-                    title: "Verbessern",
-                    text: "Eröffne Issues und Pull Requests für Inhalte und Tools."
-                },
-                {
-                    title: "Vernetzen",
-                    text: "Verbinde Lehrende, Lernende und Curriculum-Verantwortliche."
-                }
-            ]
-        },
-        directory: {
-            title: "Curriculum-Verzeichnis",
-            description: "Alle Curricula mit aktuellen Fortschritts-Snapshots.",
-            noDescription: "Keine Beschreibung verfügbar.",
-            championsLabel: "Champions",
-            noChampions: "Noch keine Champions registriert.",
-            filters: {
-                championsLabel: "Champions",
-                categoryLabel: "Kategorie",
-                champions: {
-                    with: "Mit Champions",
-                    without: "Ohne Champions",
-                    all: "Alle"
-                },
-                categories: {
-                    all: "Alle",
-                    school: "Schule",
-                    uni: "Uni",
-                    other: "Weiterbildung"
-                },
-                scopeLabel: "Themen",
-                empty: "Keine Curricula passen zu diesen Filtern."
-            }
-        },
-        stats: {
-            mastered: "Insgesamt gemeisterte Erfolge in diesem Curriculum:",
-            masteredShort: "Gemeistert",
-            goals: "Ziele gesamt"
-        },
-        leaderboard: {
-            title: "Champion-Übersicht",
-            description: "Champions, die dieses Curriculum voranbringen.",
-            empty: "Noch keine Champions für dieses Curriculum registriert."
-        },
-        table: {
-            skillpilotId: "SkillPilot-ID",
-            achievements: "Erfolge",
-            issues: "Issues",
-            prs: "PRs"
-        },
         loading: "Lade Curricula..."
     },
     usersPage: {

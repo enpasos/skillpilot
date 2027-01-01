@@ -26,6 +26,7 @@ assert(baseUrl, 'the real Vite application exposes a local address')
 const browser = await chromium.launch({ headless: true, args: ['--disable-dev-shm-usage', '--no-sandbox'] })
 
 const courseId = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+const mathId = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', physicsId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const levels = Array.from({ length: 9 }, (_, index) => `M${index + 1}`)
 const profile = () => ({
   profileId: 'unit-course-v1', scope: 'full', bindingStatus: 'current', highestVerifiedLevel: 'M5',
@@ -49,10 +50,10 @@ const payload = () => ({
     country: 'DE', subject: '', totalAtomicGoals: 200, totalMastered: 0, qualityStatus: null,
     humanTrialSubjectCount: 2, topLevelTopics: ['Mathematik', 'Physik'], topLevelTopicsEn: ['Mathematics', 'Physics'],
     champions: [champion('gym-champion')], subjectQuality: [{
-      landscapeId: 'fixture-math', subject: 'Mathematik', maturity: 'M7', qualityStatus: 'human_trial_in_progress',
+      landscapeId: mathId, subject: 'Mathematik', maturity: 'M7', qualityStatus: 'human_trial_in_progress',
       goals: 100, atomicGoals: 100, warnings: 0, failures: 0, buildingBlocks: { blocks: 283, awardedBlocks: 18 },
     }, {
-      landscapeId: 'fixture-physics', subject: 'Physik', maturity: 'M6', qualityStatus: 'human_trial_completed',
+      landscapeId: physicsId, subject: 'Physik', maturity: 'M6', qualityStatus: 'human_trial_completed',
       goals: 100, atomicGoals: 100, warnings: 0, failures: 0,
     }],
   }, {
@@ -73,21 +74,22 @@ const payload = () => ({
 async function checkWithinViewport(page: Page) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
     'the complete public route has no horizontal overflow')
-  for (const element of await page.locator('[data-course-milestone], [data-maturity-target]').all()) {
+  for (const element of await page.locator('[data-course-milestone], [data-step]').all()) {
     const box = await element.boundingBox()
     const width = page.viewportSize()!.width
     assert(box && box.x >= 0 && box.x + box.width <= width + 1,
-      'each milestone and planned target fits the viewport without horizontal clipping')
+      'each milestone and each step of the stairs fits the viewport without horizontal clipping')
   }
 }
 
 try {
   for (const language of ['de', 'en'] as const) {
-    for (const size of ['desktop', 'narrow-desktop', 'mobile'] as const) {
+    // Three screens side by side. Each has a page and a server answer of its own.
+    await Promise.all((['desktop', 'narrow-desktop', 'mobile'] as const).map(async (size) => {
       const page = await browser.newPage({ viewport: size === 'desktop'
         ? { width: 1440, height: 1100 } : size === 'narrow-desktop'
           ? { width: 900, height: 1000 } : { width: 360, height: 812 } })
-      page.setDefaultTimeout(15000)
+      page.setDefaultTimeout(30000)
       const errors: string[] = []
       page.on('pageerror', (error) => errors.push(error.message))
       await page.addInitScript((lang) => {
@@ -108,35 +110,44 @@ try {
       await page.goto(`${baseUrl}/curricula`)
       const overview = page.getByTestId('curriculum-quality-overview-card')
       const ladder = page.getByTestId('unit-course-quality-ladder')
+      const algebra = page.locator(`[id="${courseId}"]`)
+      /** The evidence of a course opens below its card. */
+      const openLadder = async () => {
+        await algebra.getByRole('button', { name: language === 'de' ? 'Nachweise zu M1 bis M9' : 'Evidence for M1 to M9', exact: true }).click()
+        await ladder.waitFor()
+      }
       await overview.waitFor()
-      await ladder.waitFor()
+      assert.equal(await ladder.count(), 0, 'the evidence waits until somebody asks for it')
+      await openLadder()
       assert.equal(new URL(page.url()).pathname, '/curricula', 'test uses the actual public application route')
       assert.equal(await ladder.count(), 1, 'only the course with an explicit supported profile receives its ladder')
       assert.deepEqual(await ladder.locator('[data-course-milestone]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-course-milestone'))), levels)
       assert.deepEqual(await ladder.locator('[data-course-milestone]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-evidence-status'))),
         ['verified', 'verified', 'verified', 'verified', 'verified', 'partial', 'partial', 'planned', 'planned'])
       assert.equal(await ladder.locator('[data-course-maturity="M5"]').count(), 1)
+      assert.equal(await algebra.locator('[data-course-maturity="M5"]').count(), 1, 'the card of the course shows the same level')
       assert.equal(await page.locator('[data-course-maturity="M7"]').count(), 0, 'legacy school maturity never replaces the explicit course evidence')
       for (const level of ['M8', 'M9']) {
         assert.equal(await page.locator(`[data-course-maturity="${level}"], [data-maturity="${level}"]`).count(), 0, `${level} is never awarded without its central proof`)
-        const target = overview.locator(`[data-maturity-target="${level}"]`)
-        assert.equal(await target.count(), 1)
-        assert((await target.innerText()).includes(level === 'M8' ? language === 'de' ? 'Je Kurs' : 'Per course'
+        const step = overview.locator(`[data-step="${level}"]`)
+        assert.equal(await step.getByTestId('curriculum-quality-row').count(), 0, `nothing stands on ${level} without its central proof`)
+        assert((await step.innerText()).includes(level === 'M8' ? language === 'de' ? 'Je Kurs' : 'Per course'
           : language === 'de' ? 'Je Baustein' : 'Per building block'))
       }
-      assert((await overview.innerText()).includes('M0–M9'))
+      const steps = overview.locator('[data-step]')
+      assert.deepEqual(await steps.evaluateAll((items) => items.map((item) => item.getAttribute('data-step')).reverse()), ['M0', ...levels], 'the stairs explain M0 to M9')
       assert((await ladder.innerText()).toUpperCase().includes('M1–M9'))
       const readScale = (items: Element[]) => items.map(item => ({
         level: item.textContent, fill: getComputedStyle(item).backgroundColor, ink: getComputedStyle(item).color,
       }))
-      const legendBadges = overview.locator('dt > span')
+      const treads = async () => (await steps.locator('dt').evaluateAll(readScale)).reverse()
       const courseBadges = ladder.locator('dt > span:first-child')
       const scale = await courseBadges.evaluateAll(readScale)
       assert.deepEqual(scale.map(item => item.level), levels)
-      assert.deepEqual(scale, (await legendBadges.evaluateAll(readScale)).slice(1),
-        'verified, partial and planned levels use the same scale as the legend')
+      assert.deepEqual(scale, (await treads()).slice(1),
+        'verified, partial and planned levels use the same scale as the stairs')
       assert.equal(new Set(scale.map(item => item.fill)).size, levels.length)
-      const subjects = await overview.locator('dd').allTextContents()
+      const subjects = (await steps.locator('.cur-question > span').allTextContents()).reverse()
       const courses = await ladder.locator('dd > span:first-child').allTextContents()
       for (const [index, level] of levels.entries()) {
         const subject = subjects[index + 1]
@@ -146,24 +157,23 @@ try {
         else if (['M8', 'M9'].includes(level)) assert(subject.endsWith(course), `school ${level} also says how it is awarded`)
         else assert.equal(subject, course, `${level} shares its criterion across views`)
       }
-      const math = page.getByTestId('curriculum-quality-row').filter({ hasText: language === 'de' ? 'Mathematik' : 'Mathematics' })
-      const physics = page.getByTestId('curriculum-quality-row').filter({ hasText: language === 'de' ? 'Physik' : 'Physics' })
+      const math = page.locator(`[id="${mathId}"]`), physics = page.locator(`[id="${physicsId}"]`)
       assert.equal(await math.locator('[data-maturity="M7"]').count(), 1)
       assert((await math.innerText()).includes(language === 'de' ? 'Menschliche QS läuft' : 'Human QA in progress'))
       assert.equal(await math.locator('.lucide-badge-check').count(), 0, 'ongoing human QA does not give a completion seal')
-      assert.equal(await math.getByTestId('building-block-progress').innerText(),
-        language === 'de' ? '18 von 283 Bausteinen auf M9' : '18 of 283 building blocks on M9', 'a subject counts its building blocks on M9')
+      const count = math.getByTestId('building-block-progress')
+      assert.deepEqual([await count.innerText(), await count.getAttribute('aria-label')],
+        ['18 / 283', language === 'de' ? '18 von 283 Bausteinen auf M9' : '18 of 283 building blocks on M9'], 'a subject counts its building blocks on M9')
       assert.equal(await physics.getByTestId('building-block-progress').count(), 0, 'a subject without a count claims none')
       assert.equal(await physics.locator('[data-maturity="M6"]').count(), 1)
       assert((await physics.innerText()).includes(language === 'de' ? 'Menschlich erprobt' : 'Human-tested'))
       assert.equal(await physics.locator('.lucide-badge-check').count(), 1, 'completed human QA remains separate from M6')
+      assert.equal(await overview.locator('[data-step="M6"]').getByRole('img', { name: language === 'de' ? 'Menschlich erprobt' : 'Human-tested', exact: true }).count(), 1,
+        'the stairs show the seal beside the subject on its own level')
       await checkWithinViewport(page)
-      if (size === 'narrow-desktop') {
-        const first = await ladder.locator('[data-course-milestone="M1"]').boundingBox()
-        const second = await ladder.locator('[data-course-milestone="M2"]').boundingBox()
-        assert(first && second && second.y > first.y && Math.abs(first.x - second.x) < 1,
-          'a narrow card uses one readable milestone column even on a desktop viewport')
-      }
+      const [first, second] = await Promise.all(['M1', 'M2'].map((level) => ladder.locator(`[data-course-milestone="${level}"]`).boundingBox()))
+      assert(first && second && (size === 'mobile' ? second.y > first.y && Math.abs(first.x - second.x) < 1 : second.x > first.x),
+        'the milestones stand below each other on a phone and beside each other where there is room')
       if (shots) {
         await overview.screenshot({ path: `${shots}/${language}-${size}-gymnasium.png` })
         await ladder.screenshot({ path: `${shots}/${language}-${size}-linear-algebra.png` })
@@ -171,7 +181,7 @@ try {
       if (size === 'desktop') {
         await page.evaluate(() => document.documentElement.classList.replace('light', 'dark'))
         assert.deepEqual(await courseBadges.evaluateAll(readScale), scale, 'course keeps the green scale in dark mode')
-        assert.deepEqual((await legendBadges.evaluateAll(readScale)).slice(1), scale, 'legend keeps the green scale in dark mode')
+        assert.deepEqual((await treads()).slice(1), scale, 'the stairs keep the green scale in dark mode')
         if (shots) await ladder.screenshot({ path: `${shots}/${language}-desktop-dark-linear-algebra.png` })
         await page.evaluate(() => document.documentElement.classList.replace('dark', 'light'))
       }
@@ -196,7 +206,7 @@ try {
       const completedBefore = await page.getByText(completedLabel, { exact: true }).count()
       response.curricula[1].qualityStatus = 'human_trial_completed'
       await page.reload()
-      await ladder.waitFor()
+      await openLadder()
       assert.equal(await ladder.locator('[data-course-maturity="M5"]').count(), 1)
       assert.equal(await page.getByText(completedLabel, { exact: true }).count(), completedBefore + 1)
       assert.deepEqual(await ladder.locator('[data-course-milestone]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-evidence-status'))),
@@ -216,6 +226,8 @@ try {
       const onTheWay = language === 'de' ? '12 von 38 Bausteinen auf M9' : '12 of 38 building blocks on M9'
       course.courseQualityProfile = mapStands
       await page.reload()
+      await openLadder()
+      assert.equal(await overview.locator('[data-step="M8"]').getByTestId('curriculum-quality-row').count(), 1, 'the course stands on M8')
       await ladder.locator('[data-course-maturity="M8"]').waitFor()
       const m8 = ladder.locator('[data-course-milestone="M8"]')
       assert.equal(await m8.getAttribute('data-evidence-status'), 'verified')
@@ -229,6 +241,8 @@ try {
         levels: mapStands.levels.map(entry => ({ ...entry, status: 'verified' })) }
       course.courseQualityProfile = learningHolds
       await page.reload()
+      await openLadder()
+      assert.equal(await overview.locator('[data-step="M9"]').getByTestId('curriculum-quality-row').count(), 1, 'the course climbs to M9')
       await ladder.locator('[data-course-maturity="M9"]').waitFor()
       assert.equal(await m9.getAttribute('data-evidence-status'), 'verified')
       assert.equal(await m9.getByRole('link').getAttribute('href'), centralLearningEvidenceUrl)
@@ -245,11 +259,12 @@ try {
         await page.reload()
         await overview.waitFor()
         assert.equal(await page.locator('[data-course-maturity="M8"], [data-course-maturity="M9"]').count(), 0)
+        assert.equal(await overview.locator('[data-step="M8"], [data-step="M9"]').getByTestId('curriculum-quality-row').count(), 0, 'an incomplete proof lifts no course to M8 or M9')
       }
       for (const bindingStatus of ['stale', 'unavailable']) {
         course.courseQualityProfile = { ...profile(), bindingStatus }
         await page.reload()
-        await ladder.waitFor()
+        await openLadder()
         assert.equal(await page.locator('[data-course-maturity]').count(), 0,
           'noncurrent content bindings never display an awarded course level')
         assert.deepEqual(await ladder.locator('[data-course-milestone]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-evidence-status'))),
@@ -257,14 +272,14 @@ try {
       }
       course.courseQualityProfile = { ...profile(), scope: 'partial' }
       await page.reload()
-      await ladder.waitFor()
-      assert((await ladder.locator('[data-course-maturity="M5"]').innerText()).includes(language === 'de' ? 'Teilumfang' : 'Partial scope'),
+      await openLadder()
+      for (const place of [ladder, algebra]) assert((await place.locator('[data-course-maturity="M5"]').innerText()).includes(language === 'de' ? 'Teilumfang' : 'Partial scope'),
         'partial coverage is named beside the awarded level')
       course.courseQualityProfile = {
         ...profile(), levels: profile().levels.map((entry) => entry.level === 'M3' ? { ...entry, status: 'partial' } : entry),
       }
       await page.reload()
-      await ladder.waitFor()
+      await openLadder()
       assert.equal(await page.locator('[data-course-maturity]').count(), 0,
         'a gap in earlier evidence cannot be presented as a verified M5')
 
@@ -277,14 +292,15 @@ try {
         course.courseQualityProfile = invalidProfile
         await page.reload()
         await overview.waitFor()
-        assert.equal(await page.getByTestId('unit-course-quality-ladder').count(), 0)
+        await algebra.getByRole('button', { name: language === 'de' ? 'Über den Kurs' : 'About the course', exact: true }).click()
+        assert.equal(await ladder.count(), 0, 'without a valid profile the card opens only the description')
         assert.equal(await page.locator('[data-course-maturity]').count(), 0)
       }
       assert.equal(writes, 0, 'viewing QA evidence never sends Champion or learner writes')
       assert.deepEqual(errors, [], 'the normal public route raises no browser runtime errors')
       await page.close()
       console.log(`champion maturity route: ${language} ${size} passed`)
-    }
+    }))
   }
 } finally {
   await browser.close()

@@ -4,152 +4,157 @@
 |---|---|
 | Block | Vom Ofen zur Sonne (`1ed5d1dd-5274-54ca-b7a3-6359c035192f`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:3904657d154fd162920ef92b8e7070520723c2d0f25476364177a6a9027cf2fe` |
+| contentSha256 | `sha256:c22a0c96ffb8ba47b0ef34bd9cd6673078abf61b6a4e62ebfd5851440a7ec0c4` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `oven-to-sun-path.md` `sha256:71092f3593312c3b82fb6ef1c91014a6184c5ec2b98a6f8e825efb34cd9d9db2`, `oven-to-sun-level.md` `sha256:3bc2ba8af500f35133964ed33bbd3869c84fef77b77e7b3794b3d6a683cea75a`, `oven-to-sun-chat-manual.json` `sha256:77d8076c4a6682def3d5710cdc61ffe0a46fb1c5ece3ac1fd95a806e3175e0e6`, `oven-to-sun-chat-autopilot.json` `sha256:a0ce1e1f5ba42d669222f5cc4269aaee79445978e81baddc03d67a6c0c2a359b` |
+| Method | Claude Code 2.1.358, effort high, no tools. Two fresh calls. Call 1 was the approval: it assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. After that, passages in earlier blocks changed, which are prior knowledge here. The block, the reading of its level and both conversations stayed exactly as they were. Call 2 got the approval, the changed passages in both languages, the answer of the path reader about them and the block, and gave the verdict again. |
+| Inputs of call 1 | `oven-to-sun-path.md` `sha256:619e0e91de3ccff1b46f6a0f33d830bdf0bc0fe324bc7b64bd1f8f9a82205a20`, `oven-to-sun-level.md` `sha256:17ce0130f970ee41e35481629ea48e3d2777d2dcd14f899fe3f53b33fefdf776`, `oven-to-sun-chat-manual.json` `sha256:90ebd5c597850754b61b111c601c8e2029268fe1fb0d480c1042cb09bbc5fb4f`, `oven-to-sun-chat-autopilot.json` `sha256:997a1508721ec723fe410450562ac5b2b00a2fc3472c0e6f001e16a1f1be78c8` |
+| Inputs of call 2 | `oven-to-sun-path.md` `sha256:358846ffb479599ba41ea38e1aa325762ab8f253c0b39ec6cf96762f4572ec1a`, `oven-to-sun-level.md` `sha256:17ce0130f970ee41e35481629ea48e3d2777d2dcd14f899fe3f53b33fefdf776`, `oven-to-sun-chat-manual.json` `sha256:90ebd5c597850754b61b111c601c8e2029268fe1fb0d480c1042cb09bbc5fb4f`, `oven-to-sun-chat-autopilot.json` `sha256:997a1508721ec723fe410450562ac5b2b00a2fc3472c0e6f001e16a1f1be78c8` |
 
-The reader’s answer follows unedited.
+The answers follow unedited.
 
-**Verdict in short:** nothing I found is blocking. I checked the arithmetic by hand. I could not see the images or the MIT exams, so the level judgement rests on the level reading.
+## Call 1 · the approval
+
+# Approval of block 11, “Vom Ofen zur Sonne”
 
 ## 1. One idea
 
-Yes. The block asks how light reveals a body's temperature, and each goal serves that question:
+The block teaches one idea: the fixed shape of the Planck curve lets light reveal temperature, through its peak and its total power. Goal 4 serves this by settling which peak is meant. The path can be walked with the prior knowledge. The only forward reference (goal 2, peak per nanometer) does not stop the learner.
 
-1. Scaling shows how the whole curve moves with temperature.
-2. The peak serves as a thermometer, with its accuracy and assumptions.
-3. Total power gives a second temperature, the effective one, and a size.
-4. The conversion to wavelength guards against reading the peak on the wrong axis.
+My recomputation agrees with the lessons:
 
-The secured prior knowledge and school mathematics are enough for every closing item.
+- **Scaling:** x = 2.82 at the peak; 757 µJ/m³ and 12.1 mJ/m³; σ = 5.67·10⁻⁸; 21.7 µJ/(m³ THz).
+- **Peak thermometer:** 908–937 nm; 5.5·10³ K; lamp 2.4, 3.1 and 3.7·10³ K.
+- **Effective temperature:** 5.77·10³ K; 0.4^¼ = 0.80.
+- **Wavelength:** 341 THz, 880 nm, 500 nm; table 940 and 1551, 11.3 and 6.0 mJ/m³.
 
-Goal 2 refers forward once, to why the peak per nanometre differs from the peak per hertz. Its procedure (frequency bands, areas under the measured curve) does not depend on that reason. The later topic therefore does not support the earlier step.
+I could not check the ASTM band powers or the linked MIT exercise.
 
 ## 2. Both editions
 
-I found them correct and equivalent. I compared the four goals, the closing task, the model solution, the ten scoring steps and the cards, and found no difference in data, conditions, deductions or zero rules. Call 3 lists no divergence, so none is left to resolve.
+I found no physics error in either edition and no difference in meaning. The one looser English sentence in `band-widths` is in section 6.
 
 ## 3. Closing task
 
-My values are:
-
-| Item | Result |
+| Item | My result |
 |---|---|
-| 1a | about 3490 K, range 3060–3910 K |
-| 1b | radius ratio about 875 (870 with 3500 K) |
-| 2a | 47.6 and 89.5 µJ/(m³·nm) |
-| 3a | 16-fold height, 32-fold power |
-| 4 | 886 K, 1207 K, fraction 0.29 |
+| 1a | 3.49·10³ K |
+| 1b | drops of 1.30 % and 1.16 %; heights to 0.58 % |
+| 1c | 875 (868 with 3500 K) |
+| 2 | 47.2 and 88.2 µJ/(m³ nm); 691 and 733 µJ/m³; band peak higher |
+| 3 | n = 2, factor 32; reading about 76 % too high at any temperature |
+| 4 | 2.48·10²⁶ W; 5.18·10³ K |
 
-The task data fit a Planck curve near 3500 K, and the step points add to 12.
+The points add to 12.
 
-### Omission scripts
+| Performance (core step) | Best script without the core | Another valid method | Small slip, later work correct |
+|---|---|---|---|
+| Scaling (`dust-scaling`) | 9.25 | 8·2ⁿ height and 16·2ⁿ = 64: 12 | 64 taken as 2⁷, so n = 3: 11.5 |
+| Peak thermometer (`flat-peak`) | 9.75 | u_f at 184.5 and 225.5 THz: 12 | one wrong height value: 11.5 |
+| Effective temperature (`spotted-star`) | 9.75 | area-weighted T⁴: 12, or 11.75 without the power | arithmetic slip in P: 11.5 |
+| Wavelength (`band-widths`) | 9.25 | converted band limits: 12 | 78.2 for 88.2: 11.5 |
 
-Each script gets everything else right. The pass mark is 10.
-
-**`scale`**
-- The script treats a black body only (8-fold height), or states "2f, 16-fold" without reasons.
-- `dust-scaling` scores 0. `dust-power` scores 0.5, because an own height counts.
-- The total is **9.75**, equal to the declared ceiling, so it fails.
-- The permitted route "known 8-fold height × 2" is not a bypass. The learner still has to choose the corresponding frequency and apply the extra factor.
-
-**`peak-thermometer`**
-- The script never uses peak-to-temperature. In 1a it gives only the frequency window and the distance argument.
-- For 1b it gets the star's temperature by inverting Planck's law from the value in item 2, which prior knowledge allows.
-- `peak-temperature` 0, `peak-range` 0.25, `distance` 0.25, `dust-peak` 0.5, `star-radius` 0.75.
-- `gray-body` scores 1.25, because actual temperature and fraction are missing.
-- The other steps are full, for a total of **8.5**.
-- The declared 9.5 assumes the script still reads the peak in item 4. It is a valid but loose upper bound, not a false one.
-
-**`effective`**
-- The script finds the actual temperature from the peak and the fraction from P/(σAT⁴), but never gives an effective temperature.
-- `gray-body` scores 0 under its zero rule. `star-radius` scores 0.75.
-- The total is **9.75**, so it fails. The ceiling is correct.
-
-**`wavelength`**
-- The script evaluates the finished wavelength law at the star's temperature, or keeps the heights and converts only the frequencies.
-- `convert-density` scores 0 and `two-questions` 0.5.
-- The total is **9.75**, so it fails. The ceiling is correct.
-- Quoting u_λ = u_f·c/λ² without a reason scores 2.0 of 2.25. That skips the justification but still performs the conversion.
-
-### Other methods and small slips
-
-| Performance | Other valid method (score) | Small slip with follow-through |
-|---|---|---|
-| `scale` | substitute x = hf/(k_BT), so power ∝ T⁵ (12) | 2⁴ taken as 8, then 16-fold power: `dust-scaling` 1.75, `dust-power` 0.5, total 11.5 |
-| `peak-thermometer` | T = hf/(2.82 k_B) (12) | T miscalculated as 3050 K, then radius about 1140: `peak-temperature` 1.75, `star-radius` 0.75, total 11.5 |
-| `effective` | fraction first, then T_eff = fraction^¼·T (12) | area 10 times too large, T_eff about 500 K, fraction 0.029: `gray-body` 1.75, total 11.5 |
-| `wavelength` | converted limits of a 1 nm band, or u_f·f/λ (12) | both per-nm values off by a factor of 10: `convert-density` 1.75, total 11.5 |
-
-Other methods get full credit and slips cost little. The criterion-2 numbers hold.
-
-The secondary half of goals 2 to 4 can be left out and the script still passes:
-
-| Omitted | Score |
-|---|---|
-| accuracy range | 11.5 |
-| range, distance and dust judgement together | 10.75 |
-| size inference (`star-radius`) | 11.25 |
-| explanation of the two peaks | 11.5 |
-
-I accept this, because each goal's core operation is gated and all of these are asked and scored.
+Every script without a core fails (pass mark 10), and each value matches its declared ceiling.
 
 ## 4. Level
 
-Comparable, on the evidence of the level reading. Scaling and effective temperature match the named exam parts in demand. The wavelength conversion sits at the lower edge. The peak thermometer has no exam benchmark, and nothing suggests it is too easy for this course.
+The comparison supports “comparable” overall, with limits.
+
+- Scaling and dust, and power and area (6.25 points), rest on exam parts with the same skill.
+- The wavelength item (2.75 points) shares only a mathematical step with them.
+- Items 1a and 1b (3 points) have no physics counterpart. “Comparable” for 1a and “above” for 1b are the reader's judgement, not a comparison.
+
+Nothing in the table suggests the task is too easy.
 
 ## 5. Chat path
 
-Both modes are complete, and I found no failed phase.
-
-| Phase | AutoPilot off | AutoPilot on |
+| Phase | Without AutoPilot | With AutoPilot |
 |---|---|---|
-| Entry | The only offered goal is activated on a request to continue. | The backend's goal is taken up. |
-| Instruction | All four goals are saved only after the learner's own work. The numbers are correct. | Same. It also includes a transfer to a different power of f. |
-| Pause | Two goals are saved. | Two goals are saved, and goal 3 stays active. |
-| Resumption | Options are offered and the learner chooses. | A due card comes first, then the active goal. |
-| Assessment | The full task is shown, with no help or verdict before hand-in. | Same. |
-| Feedback | 11.75 of 12, which I confirm: the only slip is the final product in 1b, so `star-radius` gets 0.5. | 12 of 12, which I confirm. |
-| Next step | The coach picks Part II, the learner does the cards, and the announced closing task starts. | The coach picks the whole course, the backend activates "Einstieg in Teil I", and a card stack follows. |
+| Entry | goal 1 set and explained | goal 1 from the backend; opens with a question |
+| Instruction | four goals saved after own work | same; goals 3 and 4 held open until the missing parts were shown |
+| Pause, resumption | after goal 2; resumes correctly | same |
+| Closing task | full text, no help before hand-in | same |
+| Feedback | 11.5; the planted slip costs 0.5, correct | 12, correct |
+| Next step | works | works |
 
-**Recorded finding:** the manual run has one Unicode "³" in turn 18. The meaning is unaffected, and I accept the decision to keep it as a host-model matter. The autopilot run records no finding.
+No goal was saved without the ability being shown. For goal 2, both learners first set the range wrongly, were corrected, and then applied the rule to new data.
 
-**Limits of the evidence:**
-- The learner model was almost never wrong or stuck, so the coach's remediation was hardly observed.
-- The planned slip had no dependent step, so follow-through grading was not exercised in chat.
+The coach did say some wrong things, listed below. Its teaching also touched the closing task, mainly scaling with another power of f and the dust-peak judgements. No chat worked through the Planck-value argument of 1b, bands of 1 % width, or a surface with two temperatures.
 
-## 6. Fix items
+## 6. Items of the readings
 
-No reading has a blocking or fix item. The listed items are:
+P = path reading, L = level reading.
 
-| Item | Source | Status |
+| Item | State | My judgement |
 |---|---|---|
-| (E) `convert-density`: no deduction for not saying which point is higher | path call 2 and level reading | **Resolved** in both editions (0.25). |
-| (F) item 1a: black-body assumption and unabsorbed path not stated | level reading | **Declined, and I accept it.** The given data and constant allow only the route that makes this assumption. The follow-up's general scoring reason does not really address a wording remark. |
-| English comparison | call 3 | No divergences. |
+| P, L blocking: passing without the conversion | corrected | Settled; such a script gets 9.25. |
+| P: explanation using widths in nm | corrected | Settled. |
+| P: 16·2ⁿ route | corrected | Settled. |
+| P, L: numerical counter-check in 4 | corrected | Settled. |
+| P: rounding in 1b | corrected | Settled; four figures are required. |
+| P: card 4 wording | corrected | Settled. |
+| P: card 2, per hertz | corrected | Settled. |
+| L: oven data 340/206 | corrected | Settled; the rest is below 0.5 %. |
+| L: reason for the range in `flat-peak` | corrected | Settled. |
+| L: zero clause in `spotted-star` | corrected | Settled. |
+| P, L: condition of the thermometer weakly probed | left | Accept: it is asked and graded, and temperature with accuracy is indispensable. |
+| P: forward reference in goal 2 | left | Accept: the band recipe is complete. |
+| P: inverted factor λ²/c | left | Accept: after a correct Δf relation it is a rearrangement slip; a bare inverted formula uses neither permitted method. |
+| P, L: Planck's law in λ used directly | left | Accept: the task says to convert the given values, so this route is remote. |
+| P, L: English “A statement in words is enough” | left | Accept: the sentences around it fix which statement is meant. |
 
 ## Remarks
 
-- **note** · Find the temperature from the peak of a spectrum and assess its accuracy · The reason why the peak per nanometre differs from the peak per hertz comes only in the fourth goal; the band procedure works without it.
-- **note** · general · The secondary half of goals 2 to 4 (accuracy and assumptions, size inference, explanation of the two peaks) can each be omitted and the script still passes, since only the core operations are gated.
-- **note** · general · The declared peak-thermometer ceiling of 9.5 is loose, because `gray-body` also needs the peak temperature; a script without that skill anywhere reaches at most 8.5.
-- **note** · peak-temperature · A learner could use the 0.83 µm from item 2b with the wavelength displacement law; the zero rule names only the frequency proportionality, so graders could differ on this unlikely route.
-- **note** · convert-density · "Only the reason or only the statement costs 0.25 each" does not say outright that missing both costs 0.5.
-- **note** · convert-density · The zero rule for a "finished formula" does not say how to score a learner who first derives the wavelength law by band conversion and then inserts the temperature.
-- **note** · dust-peak · Item 3b is largely recall of the rule stated in goal 2 and its card, and both chats rehearsed almost the same question as "body B".
-- **note** · task item 1a · The unstated black-body and no-absorption assumption can stay as it is, because no careful learner reaches a different result.
-- **note** · general · The level comparison has no exam benchmark for the peak thermometer and places the wavelength conversion at the lower edge; I could not check the exams or view the goal images myself.
-- **note** · chat instruction · For goal 1 the goal image already shows the eight-fold height that the first question asks for, and the manual-mode coach also supplied the doubled frequency.
-- **note** · chat instruction · For goal 4 the coach gives the band-energy equation before asking for the conversion in both modes, and in autopilot mode also says that both peak statements are right.
-- **note** · chat instruction · In autopilot mode goal 4 was saved as mastered after a symbolic derivation and explanation, without the learner converting any value to a per-nanometre number.
-- **note** · chat instruction · In manual turn 15 the coach ties the learner's constant-factor comparison to the grey body, although the learner had referred to scaling.
-- **note** · chat instruction · The simulated learner was almost never wrong or stuck, and the one planned slip had no follow-on step, so remediation and follow-through grading remain largely unobserved in chat.
-- **note** · chat feedback · One manual-mode turn writes a unit exponent in Unicode instead of TeX; nothing is misread.
-- **note** · chat next step · With AutoPilot off, the coach activates the announced next goal on a general "continue" without showing every offered alternative (turns 5 and 21).
-- **note** · chat next step · With AutoPilot on, the coach's choice of the whole course sends a learner who has just passed a Part II block back to "Einstieg in Teil I"; choosing Part II, as in manual mode, would have connected better.
-- **note** · general · The main texts of path call 2 and the level reading describe the earlier `convert-density` wording, which contradicts the follow-up's "worked in before these readings"; the later check and my own cover the current wording, and the discarded first chat runs could not be checked.
+- **listed** · Chat without AutoPilot, turn 1 · The coach explains the factor 27 with more frequent large portions, more modes and more photon energy: “Diese drei Effekte verstärken sich gegenseitig.” This is wrong, since at the scaled point the occupation is unchanged and 27 = 9·3. · Reason for the label: the same message confirms 9·3, the learner's later answers keep x fixed, and goal 1 already states this plainly, so I see a coach slip and no fault to correct in the block.
+- **listed** · Same chat, turn 17 · The coach praises “λ⁻³ aus den Moden mal λ⁻² aus der Bandbreite”. The modes give λ⁻², and the photon energy gives λ⁻¹. · Reason for the label: it is a wrong aside, but the derivation and the formula are right, and no scored step asks for this attribution.
+- **listed** · Same chat, turn 4; also AutoPilot chat, turn 6 · The invented spectra are much sharper than a Planck curve: “Bei 360 und 440 THz ist es dagegen mindestens 6 % niedriger.” A black body peaking at 400 THz is only about 1.3 % and 1.2 % lower there. With 2 % errors it could not be excluded until roughly 18 % from the peak, against the coach's ±10 %. · Reason for the label: the method is right, and both learners computed 1b correctly from Planck values.
+- **listed** · Chat without AutoPilot, turn 4 · “Ändert sich dieser Bruchteil aber mit der Frequenz, verschiebt sich der Gipfel”. It need not; goal 2 claims this only as a possibility, for a fraction that rises or falls everywhere. · Reason for the label: the following tasks use monotonic fractions.
+- **listed** · Both chats, practice for `dust-scaling` · The coach set a law where “vor der Besetzung $f^2$ statt $f^3$ steht” and in one chat summed up: “Ist der Vorfaktor $f^n$, wächst die Gesamtenergie mit $T^{n+1}$.” · Reason for the label: scaling is the goal's own derivation, and the core step also needs K fⁿ combined with the black-body law and n found backward from 64, neither of which was practised. The margin is thin.
+- **listed** · Both chats, practice for `dust-peak` · The direction of the error was practised (“Zeigt es dann zu viel oder zu wenig an?”), and in the AutoPilot chat also the proportionality (“Wandert der Gipfel weiterhin proportional zu $T$?”). · Reason for the label: it touches only a 0.5-point step.
+- **listed** · Both chats, items 1c and 2a · Radius from power and temperature, and conversion at single wavelengths, were practised with other numbers. · Reason for the label: 1c is a small step, and `band-widths` also needs the 1 % bands and their explanation.
+- **note** · Chat without AutoPilot, turn 2 · The learner used an integral, and the coach praised the “Substitution im Integral”, although the course uses no integrals. · Reason for the label: the coach also gave the argument with height and width.
+- **note** · Both chats · Some mathematics appears in Unicode outside TeX. · Reason for the label: it remains readable.
+
+Verdict: approved
+
+## Call 2 · one question on the changed prior knowledge
+
+**No, the approval does not have to change.**
+
+## 1. The changed passages
+
+- **Speed distribution.** "Every area unchanged" became "the area over every band that moves along unchanged". The new wording is right: at four times the temperature, a band moved from v to 2v is twice as wide and half as high. The 43 % also holds: erf(1) − (2/√π)e⁻¹ = 0.428. It agrees with goal 1 of this block, where the area over a band that moves along grows as a⁴. It practises neither an extra power of f nor finding an exponent from a total power.
+- **Mode counting.** One mode if exactly one number of half waves is zero, and none if two are: this is correct. The share of such points in a shell falls roughly as 1/r, so g(f) = 8πf²/c³ stands, and Planck's law as used here is unaffected.
+- **Photon-number goal.** It now also asks why each further photon brings the same Boltzmann factor. The closing task does not depend on this.
+- **English-only edits** ("j/k" removed, "packed", "for this kind of counting", "in terms of", "before rounding", "for argon"): wording only.
+
+No earlier block now contradicts this one, and none works through an indispensable performance of its task. For the three changes made in both languages, German and English have the same meaning.
+
+## 2. The answer about the path
+
+It raises nothing against the approval. The numbers I recomputed match: 47 and 88 µJ/(m³ nm), 691 and 733 µJ/m³, drops of 1.30 % and 1.16 %, and 5175 K.
+
+Its 10.5 points for a script without `star-radius`, `dust-peak` and `distance` is arithmetically right. These are small steps from different performances, and all the core steps are still needed.
+
+Its additional findings on scoring do not overturn the verdict (see Remarks).
+
+## 3. Everything else
+
+I see no reason to overturn it. I also get 3.49·10³ K and a radius factor of 875 in item 1, n = 2 with a height factor of 32 in item 3, and 2.48·10²⁶ W in item 4.
+
+I had only the approval's quotations from the conversations, so I judged the two closest calls on those:
+
+- **`dust-scaling` practice.** The coach's rule Tⁿ⁺¹ brings the practice close to the task. The core step still needs the dust fraction combined with the black-body law and n found backward from 64. Quoting the rule alone does not satisfy "Begründe alles durch Skalieren". "Listed" is defensible.
+- **The coach's "drei Effekte" slip.** It is wrong for the scaled point, but goal 1 states the matter correctly, and the approval reports that the learner then worked correctly. I see no ground to raise its label.
+
+I could not check the English edition of the unchanged block or the ASTM values.
+
+## Remarks
+
+- **listed** · Scoring `band-widths` · No cost is named when only one of the two values is converted: "Rechnet beide Energiedichten […] um". · Reason for the label: the decisive idea is still shown, and "wenn die Umrechnung in a) fehlt" does not naturally cover a single missing value, so a careful grader does not zero the step.
+- **listed** · Scoring `band-widths` · A correct evaluation of Planck's law in λ falls under "weder den Faktor $c/\lambda^2$ noch umgerechnete Bandgrenzen benutzt", which sits uneasily with "Gleichwertige richtige Wege […] erhalten dieselben Punkte". · Reason for the label: the specific exclusion is explicit, and the task says "Rechne beide Werte […] um", so this detour is unlikely.
+- **note** · Model solution 2a · "ein Nanometer umfasst $0{,}435\,\mathrm{THz}$": the value is 0.4344. · Reason for the label: the result of 88 is unchanged.
+- **note** · Goal 2, lamp example · In "Zwischen den Messpunkten kennst du sie nicht", the word "sie" is far from its noun, the curve. · Reason for the label: the next sentence makes the meaning clear.
 
 Verdict: approved

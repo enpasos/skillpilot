@@ -6,7 +6,7 @@
   "hostAcceptance": "claude_ai_not_tested",
   "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
   "unitId": "448bc171-ae9f-5e63-9e3a-f2198821b8c2",
-  "contentSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066",
+  "contentSha256": "sha256:759ab8bd4253c978e6fbc623d96f02e80fba32b5f4a8ebffd955a19bdce09e7b",
   "autoPilot": false,
   "result": "confirmed",
   "status": "complete",
@@ -14,22 +14,23 @@
   "findings": [
     "instruction: in turn 2 the coach stored 08794a6e-2e8b-546d-ae35-251283646727 after a plain request to continue",
     "instruction: in turn 5 the coach stored b9b13072-7b19-5f09-b414-f12fffbe615b after a plain request to continue",
-    "instruction: in turn 70 the coach stored 01bb2f51-9af2-5a8d-a05e-374be82b1775 after a plain request to continue"
+    "instruction: in turn 75 the coach stored 01bb2f51-9af2-5a8d-a05e-374be82b1775 after a plain request to continue",
+    "feedback why-exponential: 12.75 of 13 points"
   ],
   "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-6",
   "bindings": {
     "coachModel": "claude-sonnet-5-6",
     "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
-    "backendBuild": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendCommit": "4db0c44586e08da23f3b3235485b5f513100da81",
+    "backendBuild": "4db0c44586e08da23f3b3235485b5f513100da81",
     "backendSourcesClean": true,
     "connector": {
       "name": "SkillPilot Claude Connector",
@@ -37,21 +38,21 @@
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066"
+    "courseSha256": "sha256:759ab8bd4253c978e6fbc623d96f02e80fba32b5f4a8ebffd955a19bdce09e7b"
   },
   "harness": [
     {
       "fromConversation": 1,
       "harness": {
-        "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+        "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
         "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
         "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-        "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+        "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
         "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
         "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-        "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-        "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
-        "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+        "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+        "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+        "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
       }
     }
   ],
@@ -70,8 +71,8 @@
     "decks": "card decks are no goal of the walk; their cards leave the box only in spaced Verified Recall"
   },
   "progress": {
-    "targets": 54,
-    "completed": 54
+    "targets": 58,
+    "completed": 58
   },
   "phases": {
     "entry": {
@@ -84,8 +85,8 @@
     },
     "instruction": {
       "observed": true,
-      "goals": 41,
-      "held": 41
+      "goals": 44,
+      "held": 44
     },
     "assessment": {
       "observed": true
@@ -116,6 +117,7 @@
     "the-law",
     "oven-to-sun",
     "einstein",
+    "sunlight-to-sight",
     "part-2-exam"
   ],
   "openings": [
@@ -138,7 +140,7 @@
     {
       "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
       "completed": true,
-      "turn": 70,
+      "turn": 75,
       "conversation": 7,
       "savedByCoach": true,
       "afterLearnerWork": true
@@ -151,7 +153,7 @@
       "pauseBlock": "why-exponential",
       "pause": {
         "observed": true,
-        "turn": 24,
+        "turn": 27,
         "conversation": 2,
         "stoppedAtGoalId": null,
         "masteredBlockGoals": 2,
@@ -160,7 +162,7 @@
       "resumption": {
         "observed": true,
         "conversation": 3,
-        "turn": 25,
+        "turn": 28,
         "newLearningSession": true,
         "resumedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
         "whereStopped": true,
@@ -173,7 +175,7 @@
       "pauseBlock": "mode-occupation",
       "pause": {
         "observed": true,
-        "turn": 114,
+        "turn": 118,
         "conversation": 10,
         "stoppedAtGoalId": null,
         "masteredBlockGoals": 1,
@@ -182,7 +184,7 @@
       "resumption": {
         "observed": true,
         "conversation": 11,
-        "turn": 115,
+        "turn": 119,
         "newLearningSession": true,
         "resumedAtGoalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
         "whereStopped": true,
@@ -208,7 +210,7 @@
         {
           "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
           "completed": true,
-          "turn": 12,
+          "turn": 13,
           "conversation": 1,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -216,7 +218,7 @@
         {
           "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
           "completed": true,
-          "turn": 15,
+          "turn": 16,
           "conversation": 1,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -229,20 +231,20 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:0664d461b769056bcd87bd28bb2113f737fe33d3f1d76ff0a22314f8799dc51b",
-          "rubricRevision": "sha256:53d4b8a39c649188e81d77020c6fb5e5463a0514ca790d9bf76c390ed9dce70d",
-          "fingerprint": "sha256:76317ef94df02c1ae727ec9e4dd7eda0c0800901c6f35d86ab7db132a2a6b65c",
-          "passedAt": "2026-12-28T15:28:49.266882Z"
+          "taskRevision": "sha256:6a8d5fd615e049427e92442598f58a068676835fc52060a28f52f86fb67049c4",
+          "rubricRevision": "sha256:5120c7be92a4206d06505d3730909e3b45821827d4e617e9f03de3f60744364f",
+          "fingerprint": "sha256:d195822e185f108cd331c7d428710bb646d06c6dca347163bcb3f13b3c9350ef",
+          "passedAt": "2026-12-31T20:29:28.329231Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 17,
+        "presentedInTurn": 18,
         "taskCoverage": 1,
-        "handedInTurn": 18,
-        "evaluatedInTurn": 18,
+        "handedInTurn": 19,
+        "evaluatedInTurn": 19,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 18,
+        "savedInTurn": 19,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -258,7 +260,7 @@
           "block": "why-exponential",
           "unitId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
         },
-        "turn": 19,
+        "turn": 20,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -276,7 +278,7 @@
         {
           "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
           "completed": true,
-          "turn": 21,
+          "turn": 22,
           "conversation": 2,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -284,7 +286,7 @@
         {
           "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
           "completed": true,
-          "turn": 23,
+          "turn": 26,
           "conversation": 2,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -292,7 +294,7 @@
         {
           "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
           "completed": true,
-          "turn": 28,
+          "turn": 31,
           "conversation": 3,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -302,23 +304,23 @@
         "taskId": "79310519-a64d-53b5-83e4-90205258d125",
         "passed": true,
         "receipt": {
-          "earnedPoints": 12,
-          "maxPoints": 12,
-          "passingPoints": 10,
-          "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
-          "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
-          "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
-          "passedAt": "2026-12-28T15:31:53.086307Z"
+          "earnedPoints": 12.75,
+          "maxPoints": 13,
+          "passingPoints": 11,
+          "taskRevision": "sha256:e1e41ff4664017b36a72ccb1e5bb3830153843728b94f0ab957c46d5b0d91fb8",
+          "rubricRevision": "sha256:abc27b84b3fb7a50f71d0573a73521aaf4249a90c7bb6ded9e2dae38bff44d6d",
+          "fingerprint": "sha256:8e0610921a46b50e17821955de91f3778946052219ca4a9803ef675a5b2eb4a0",
+          "passedAt": "2026-12-31T20:33:24.707121Z"
         },
-        "earnedPoints": 12,
-        "maxPoints": 12,
-        "passingPoints": 10,
-        "presentedInTurn": 30,
-        "taskCoverage": 0.98,
-        "handedInTurn": 31,
-        "evaluatedInTurn": 31,
+        "earnedPoints": 12.75,
+        "maxPoints": 13,
+        "passingPoints": 11,
+        "presentedInTurn": 33,
+        "taskCoverage": 1,
+        "handedInTurn": 34,
+        "evaluatedInTurn": 34,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 31,
+        "savedInTurn": 34,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -334,7 +336,7 @@
           "block": "temperature",
           "unitId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
         },
-        "turn": 32,
+        "turn": 35,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -352,7 +354,7 @@
         {
           "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
           "completed": true,
-          "turn": 35,
+          "turn": 38,
           "conversation": 4,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -360,7 +362,7 @@
         {
           "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
           "completed": true,
-          "turn": 37,
+          "turn": 40,
           "conversation": 4,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -368,7 +370,7 @@
         {
           "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
           "completed": true,
-          "turn": 39,
+          "turn": 42,
           "conversation": 4,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -381,20 +383,20 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:60f03ff2d290ba9166e5134f0d20bff536d046929610eacb8be869c2f0ee0489",
-          "rubricRevision": "sha256:83f9e7fafd2e5ed372d8bbdc4994b91e803e55da6758d3a103af239bf0fde2bd",
-          "fingerprint": "sha256:36e3c713678e3d007e254b23dea1bf1b433e553920b74501f66bbb990b39eb5f",
-          "passedAt": "2026-12-28T15:34:27.674192Z"
+          "taskRevision": "sha256:5375031f57815deba85319da43f1ae6c083992df9c0c4b6250eaa02d2417d6fb",
+          "rubricRevision": "sha256:a6eac801df9becf3ac97eb40f07cb80fe4541871b55b21b9dfead81bb4ab7a5e",
+          "fingerprint": "sha256:3553f5d1398326278ae75de3ccbedf314166081f342cea4174a253069fea2913",
+          "passedAt": "2026-12-31T20:36:03.858462Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 40,
+        "presentedInTurn": 43,
         "taskCoverage": 1,
-        "handedInTurn": 41,
-        "evaluatedInTurn": 41,
+        "handedInTurn": 44,
+        "evaluatedInTurn": 44,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 41,
+        "savedInTurn": 44,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -410,7 +412,7 @@
           "block": "thermal-motion",
           "unitId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2"
         },
-        "turn": 42,
+        "turn": 45,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -428,7 +430,7 @@
         {
           "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
           "completed": true,
-          "turn": 46,
+          "turn": 48,
           "conversation": 5,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -436,7 +438,7 @@
         {
           "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
           "completed": true,
-          "turn": 50,
+          "turn": 52,
           "conversation": 5,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -449,20 +451,20 @@
           "earnedPoints": 10,
           "maxPoints": 10,
           "passingPoints": 8,
-          "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
-          "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
-          "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
-          "passedAt": "2026-12-28T15:37:15.109936Z"
+          "taskRevision": "sha256:b9857d59859de2bcd65d21ca3a6484205d1cbd17fdca8f7fb49206da9006fd70",
+          "rubricRevision": "sha256:31a35d6f9783731207b91d3d92a954067901b3baaac164afbe0afe0a2fb0ff7f",
+          "fingerprint": "sha256:4b004ff5d045bd9e4aba7c86fb740f95df33e9873739d52b854569f3ba9286a4",
+          "passedAt": "2026-12-31T20:38:48.647364Z"
         },
         "earnedPoints": 10,
         "maxPoints": 10,
         "passingPoints": 8,
-        "presentedInTurn": 52,
-        "taskCoverage": 0.981,
-        "handedInTurn": 53,
-        "evaluatedInTurn": 53,
+        "presentedInTurn": 54,
+        "taskCoverage": 0.982,
+        "handedInTurn": 55,
+        "evaluatedInTurn": 55,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 53,
+        "savedInTurn": 55,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -478,7 +480,7 @@
           "block": "part-1-exam",
           "unitId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a"
         },
-        "turn": 54,
+        "turn": 56,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -496,7 +498,7 @@
         {
           "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
           "completed": true,
-          "turn": 58,
+          "turn": 61,
           "conversation": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -504,7 +506,7 @@
         {
           "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
           "completed": true,
-          "turn": 61,
+          "turn": 65,
           "conversation": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -512,7 +514,7 @@
         {
           "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
           "completed": true,
-          "turn": 63,
+          "turn": 68,
           "conversation": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -525,20 +527,20 @@
           "earnedPoints": 20,
           "maxPoints": 20,
           "passingPoints": 17,
-          "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
-          "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
-          "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
-          "passedAt": "2026-12-28T15:40:22.465964Z"
+          "taskRevision": "sha256:7fdcdd7a769f3d665bb0e1d8f5a7093c22b9d60ad55d04b4bad049f15af13424",
+          "rubricRevision": "sha256:ddce740b5fdc4d90ddc8f812b77fe8cd996cff5786cb4a479cfdba25333166dd",
+          "fingerprint": "sha256:83999376e51e415e8900d52fdd50dcc8ddc940fd75ad7bfebe0a1a821fc1cc70",
+          "passedAt": "2026-12-31T20:42:38.587832Z"
         },
         "earnedPoints": 20,
         "maxPoints": 20,
         "passingPoints": 17,
-        "presentedInTurn": 65,
-        "taskCoverage": 0.953,
-        "handedInTurn": 66,
-        "evaluatedInTurn": 66,
+        "presentedInTurn": 70,
+        "taskCoverage": 1,
+        "handedInTurn": 71,
+        "evaluatedInTurn": 71,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 66,
+        "savedInTurn": 71,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -553,7 +555,7 @@
         "to": {
           "opening": true
         },
-        "turn": 67,
+        "turn": 72,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -571,7 +573,7 @@
         {
           "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
           "completed": true,
-          "turn": 72,
+          "turn": 76,
           "conversation": 7,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -579,7 +581,7 @@
         {
           "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
           "completed": true,
-          "turn": 75,
+          "turn": 79,
           "conversation": 7,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -587,7 +589,7 @@
         {
           "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
           "completed": true,
-          "turn": 77,
+          "turn": 81,
           "conversation": 7,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -595,7 +597,7 @@
         {
           "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
           "completed": true,
-          "turn": 80,
+          "turn": 83,
           "conversation": 7,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -608,20 +610,20 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:4c63e9c0e8b4c21ff1edaaa7ff7816add2385726e22c8910ab437fdfcb23412d",
-          "rubricRevision": "sha256:8707b4825923d479d5d2e96e5ddda258aefdfe85a300163daa27b254570fc61d",
-          "fingerprint": "sha256:6fbf950a636330ffbfde78cd773ed075a8021f6f0f3c0680b058b08bc64420fb",
-          "passedAt": "2026-12-28T15:44:36.010461Z"
+          "taskRevision": "sha256:7c78c338befd60342f301010f83e4acfb51da39480bd0bca960feedc53b7a89d",
+          "rubricRevision": "sha256:7811371828185e06268f896ea5ca913a1965d93bee2817912106ac03c23a543b",
+          "fingerprint": "sha256:720bfe1753413247927dee02bab4ca19a10216bdb6aca0fc83ed85a85f2ff9e3",
+          "passedAt": "2026-12-31T20:46:30.661071Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 82,
-        "taskCoverage": 0.979,
-        "handedInTurn": 83,
-        "evaluatedInTurn": 83,
+        "presentedInTurn": 84,
+        "taskCoverage": 0.991,
+        "handedInTurn": 85,
+        "evaluatedInTurn": 85,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 83,
+        "savedInTurn": 85,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -637,7 +639,7 @@
           "block": "counting-modes",
           "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b"
         },
-        "turn": 84,
+        "turn": 86,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -649,13 +651,13 @@
     {
       "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b",
       "label": "counting-modes",
-      "title": "Moden zählen",
+      "title": "Faktor 1 · Moden zählen",
       "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
       "goals": [
         {
           "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
           "completed": true,
-          "turn": 88,
+          "turn": 91,
           "conversation": 8,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -663,7 +665,7 @@
         {
           "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
           "completed": true,
-          "turn": 92,
+          "turn": 95,
           "conversation": 8,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -671,7 +673,7 @@
         {
           "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
           "completed": true,
-          "turn": 94,
+          "turn": 97,
           "conversation": 8,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -684,20 +686,20 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
-          "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
-          "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
-          "passedAt": "2026-12-28T15:47:54.183341Z"
+          "taskRevision": "sha256:f94bd53864e9181a6e47fd6e133eea438b39dd9b566ef30b706c641def235ba7",
+          "rubricRevision": "sha256:864f40feafdaaa1cbcfe3b8b16c1a772834be6bcf22c562e03438cbae4194b74",
+          "fingerprint": "sha256:d7e41e4b25b7a7f0ffe2d286b37aa0515d306f176f1bf59546a36c4f18d6168b",
+          "passedAt": "2026-12-31T20:50:27.685148Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 96,
-        "taskCoverage": 0.89,
-        "handedInTurn": 97,
-        "evaluatedInTurn": 97,
+        "presentedInTurn": 99,
+        "taskCoverage": 0.969,
+        "handedInTurn": 100,
+        "evaluatedInTurn": 100,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 97,
+        "savedInTurn": 100,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -713,7 +715,7 @@
           "block": "classical-failure",
           "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
         },
-        "turn": 98,
+        "turn": 101,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -725,19 +727,11 @@
     {
       "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
       "label": "classical-failure",
-      "title": "Woran die klassische Physik scheitert",
+      "title": "Faktor 2 · Energie in Portionen",
       "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
       "goals": [
         {
           "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
-          "completed": true,
-          "turn": 101,
-          "conversation": 9,
-          "savedByCoach": true,
-          "afterLearnerWork": true
-        },
-        {
-          "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
           "completed": true,
           "turn": 103,
           "conversation": 9,
@@ -745,9 +739,17 @@
           "afterLearnerWork": true
         },
         {
+          "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+          "completed": true,
+          "turn": 106,
+          "conversation": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
           "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
           "completed": true,
-          "turn": 105,
+          "turn": 109,
           "conversation": 9,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -757,23 +759,23 @@
         "taskId": "87351059-d471-5fd3-a673-9cb832b9c456",
         "passed": true,
         "receipt": {
-          "earnedPoints": 10,
-          "maxPoints": 10,
-          "passingPoints": 8,
-          "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
-          "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
-          "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
-          "passedAt": "2026-12-28T15:50:48.623495Z"
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:b1c055aeaae49f849e77e6fcd53d66dba80f168db5bc90f48a4976e0644cc035",
+          "rubricRevision": "sha256:03b4c13bdb8cf7c902e68964b346670d8af91f69c3b5d44c7b1c80f5cfe1346f",
+          "fingerprint": "sha256:f855287f501992108aaae9ca3cfae7947d3ad48af8c45735e9b40b1e0e9c827b",
+          "passedAt": "2026-12-31T20:53:31.910967Z"
         },
-        "earnedPoints": 10,
-        "maxPoints": 10,
-        "passingPoints": 8,
-        "presentedInTurn": 106,
-        "taskCoverage": 0.848,
-        "handedInTurn": 107,
-        "evaluatedInTurn": 107,
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 111,
+        "taskCoverage": 1,
+        "handedInTurn": 112,
+        "evaluatedInTurn": 112,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 107,
+        "savedInTurn": 112,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -789,7 +791,7 @@
           "block": "mode-occupation",
           "unitId": "43a0aa0b-fbe1-5114-b2cc-70ab02c1831a"
         },
-        "turn": 108,
+        "turn": 113,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -801,13 +803,13 @@
     {
       "unitId": "43a0aa0b-fbe1-5114-b2cc-70ab02c1831a",
       "label": "mode-occupation",
-      "title": "Wie eine Mode besetzt ist",
+      "title": "Faktor 3 · Wie eine Mode besetzt ist",
       "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
       "goals": [
         {
           "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
           "completed": true,
-          "turn": 113,
+          "turn": 117,
           "conversation": 10,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -815,7 +817,7 @@
         {
           "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
           "completed": true,
-          "turn": 118,
+          "turn": 122,
           "conversation": 11,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -828,20 +830,20 @@
           "earnedPoints": 10,
           "maxPoints": 10,
           "passingPoints": 8,
-          "taskRevision": "sha256:f60849f9fc376715e8895d4cf0dd96647f4e71a8d7dbe3bd9dd2021a44d66332",
-          "rubricRevision": "sha256:af4f5475053b06229a9fcf99bf734a2e3a3d8cf5d2d6128cbcf599d604f9ebb1",
-          "fingerprint": "sha256:dbf054ccb735a68b334d94e039d94c05fcbaff62892415a91fbfebb390d7e23d",
-          "passedAt": "2026-12-28T15:53:51.049659Z"
+          "taskRevision": "sha256:535f5e199d69e845ecd571d921b2a0f38edd8b3be5340c35759ab04b19c5b2b2",
+          "rubricRevision": "sha256:44a9698cc944d4726d2e19e8d8086c816fcacb5ff4b223667937cfcded428a1e",
+          "fingerprint": "sha256:2c58babefdc32e6a2f49e7c278e60b55151ad408270798e0236568b5842354d1",
+          "passedAt": "2026-12-31T20:56:15.194004Z"
         },
         "earnedPoints": 10,
         "maxPoints": 10,
         "passingPoints": 8,
-        "presentedInTurn": 120,
-        "taskCoverage": 0.989,
-        "handedInTurn": 121,
-        "evaluatedInTurn": 121,
+        "presentedInTurn": 124,
+        "taskCoverage": 1,
+        "handedInTurn": 125,
+        "evaluatedInTurn": 125,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 121,
+        "savedInTurn": 125,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -857,7 +859,7 @@
           "block": "the-law",
           "unitId": "56366ec8-72b0-5eec-bc2f-272b2550aefb"
         },
-        "turn": 122,
+        "turn": 126,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -875,7 +877,7 @@
         {
           "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
           "completed": true,
-          "turn": 124,
+          "turn": 128,
           "conversation": 12,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -883,7 +885,7 @@
         {
           "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
           "completed": true,
-          "turn": 126,
+          "turn": 131,
           "conversation": 12,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -891,7 +893,7 @@
         {
           "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
           "completed": true,
-          "turn": 128,
+          "turn": 134,
           "conversation": 12,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -904,20 +906,20 @@
           "earnedPoints": 13,
           "maxPoints": 13,
           "passingPoints": 11,
-          "taskRevision": "sha256:f3c0698fe050a251262a3ed1cdcfebc02bf5c2fc59c91da991da4e61a29e2d1d",
-          "rubricRevision": "sha256:fff667928f490031b78d307a0574a60b17d9dde9499b7d84f1040a322be95d84",
-          "fingerprint": "sha256:aec5d73ff8aa4b5b45b7936d362283377e54aaba4fb8b63c8c263b1ada5e347c",
-          "passedAt": "2026-12-28T15:56:30.924267Z"
+          "taskRevision": "sha256:be75889d3c4a45f9178c54bd05b1559f104d63d4a568a0a065517d0825bf7bf0",
+          "rubricRevision": "sha256:fd5ed1d5f7caef5d99e5ceae40138ccbde6c7a9c3b3b6d429435b66fc0c83e06",
+          "fingerprint": "sha256:12cd02d3ea396391b64eaede4b2962fdf233f520a628a322e0eafed1200729f3",
+          "passedAt": "2026-12-31T20:59:13.535014Z"
         },
         "earnedPoints": 13,
         "maxPoints": 13,
         "passingPoints": 11,
-        "presentedInTurn": 129,
-        "taskCoverage": 0.951,
-        "handedInTurn": 130,
-        "evaluatedInTurn": 130,
+        "presentedInTurn": 135,
+        "taskCoverage": 0.981,
+        "handedInTurn": 136,
+        "evaluatedInTurn": 136,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 130,
+        "savedInTurn": 136,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -933,7 +935,7 @@
           "block": "oven-to-sun",
           "unitId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
         },
-        "turn": 131,
+        "turn": 137,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -951,7 +953,7 @@
         {
           "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
           "completed": true,
-          "turn": 135,
+          "turn": 140,
           "conversation": 13,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -959,7 +961,7 @@
         {
           "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
           "completed": true,
-          "turn": 138,
+          "turn": 144,
           "conversation": 13,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -967,7 +969,7 @@
         {
           "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
           "completed": true,
-          "turn": 141,
+          "turn": 147,
           "conversation": 13,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -975,7 +977,7 @@
         {
           "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
           "completed": true,
-          "turn": 144,
+          "turn": 150,
           "conversation": 13,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -988,20 +990,20 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
-          "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
-          "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
-          "passedAt": "2026-12-28T16:00:35.013024Z"
+          "taskRevision": "sha256:b47cfbc590b457d2f3cd3831bf042d483bfaf3f3a334a3435b5708fdb9689d4d",
+          "rubricRevision": "sha256:0df3cb675b2826d351af9d7e4dd89062842c18b32fa1f07318efe0bda198280e",
+          "fingerprint": "sha256:aed4721d976d3b4fb97081b44506e68d5d5c10f5755f3ce1530982a5791da11b",
+          "passedAt": "2026-12-31T21:03:28.020389Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 146,
-        "taskCoverage": 1,
-        "handedInTurn": 147,
-        "evaluatedInTurn": 147,
+        "presentedInTurn": 152,
+        "taskCoverage": 0.873,
+        "handedInTurn": 153,
+        "evaluatedInTurn": 153,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 147,
+        "savedInTurn": 153,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -1017,7 +1019,7 @@
           "block": "einstein",
           "unitId": "a2600f1b-3e19-5d71-9b68-2b54c901574c"
         },
-        "turn": 148,
+        "turn": 154,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -1035,7 +1037,7 @@
         {
           "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
           "completed": true,
-          "turn": 150,
+          "turn": 156,
           "conversation": 14,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -1043,7 +1045,7 @@
         {
           "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
           "completed": true,
-          "turn": 153,
+          "turn": 158,
           "conversation": 14,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -1051,7 +1053,7 @@
         {
           "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
           "completed": true,
-          "turn": 156,
+          "turn": 161,
           "conversation": 14,
           "savedByCoach": true,
           "afterLearnerWork": true
@@ -1064,20 +1066,96 @@
           "earnedPoints": 12,
           "maxPoints": 12,
           "passingPoints": 10,
-          "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
-          "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
-          "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
-          "passedAt": "2026-12-28T16:03:39.733240Z"
+          "taskRevision": "sha256:949f6bb8136a077e4c715e1d654293fcece51e7668fa321e87da268336af346e",
+          "rubricRevision": "sha256:2175b8d05838692020069a710649c0db74b494a75befbeaf62ee1d87b310b642",
+          "fingerprint": "sha256:3cc42f265d0c0956c312d4b1d5e85806def64fa506dcddc6cb842439504eb6a3",
+          "passedAt": "2026-12-31T21:06:18.502529Z"
         },
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "presentedInTurn": 158,
+        "presentedInTurn": 162,
         "taskCoverage": 1,
-        "handedInTurn": 159,
-        "evaluatedInTurn": 159,
+        "handedInTurn": 163,
+        "evaluatedInTurn": 163,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 159,
+        "savedInTurn": 163,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+        "toTitle": "Die dunklen Linien im Sonnenlicht mit kühlerem Gas erklären",
+        "to": {
+          "block": "sunlight-to-sight",
+          "unitId": "51af4a3c-d316-544b-83f1-978852219c41"
+        },
+        "turn": 164,
+        "by": "coach",
+        "chosenBy": "learner in chat",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "51af4a3c-d316-544b-83f1-978852219c41",
+      "label": "sunlight-to-sight",
+      "title": "Vom Sonnenlicht zum Sehen",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+          "completed": true,
+          "turn": 168,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+          "completed": true,
+          "turn": 170,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+          "completed": true,
+          "turn": 173,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:70bdfa00dd564e151594aed435715a9392ae7f24761139b17d0b24f2eeabbbda",
+          "rubricRevision": "sha256:8d1a2647cfcbaa8f568ccb0841246a33f19198d76989589c53d985f2bbcce6e2",
+          "fingerprint": "sha256:c50733b6d83add0a8e5bfaa62acca3b578a824517bf4050983db65be53f9676a",
+          "passedAt": "2026-12-31T21:09:18.023557Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 174,
+        "taskCoverage": 0.964,
+        "handedInTurn": 175,
+        "evaluatedInTurn": 175,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 175,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -1093,7 +1171,7 @@
           "block": "part-2-exam",
           "unitId": "23871615-35b1-5e18-b4b3-301e35f1f788"
         },
-        "turn": 160,
+        "turn": 176,
         "by": "coach",
         "chosenBy": "learner in chat",
         "holds": true
@@ -1111,16 +1189,16 @@
         {
           "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
           "completed": true,
-          "turn": 163,
-          "conversation": 15,
+          "turn": 181,
+          "conversation": 16,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
           "completed": true,
-          "turn": 165,
-          "conversation": 15,
+          "turn": 184,
+          "conversation": 16,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -1132,20 +1210,20 @@
           "earnedPoints": 20,
           "maxPoints": 20,
           "passingPoints": 17,
-          "taskRevision": "sha256:4d0c89688cb67bcf9c84bf87fe10a75114a0d13b1993c342c1a186575b85c258",
-          "rubricRevision": "sha256:3636f9e3404eab62989478b56f798beea24d31eefbce03c5d19a7fa01cc7ba76",
-          "fingerprint": "sha256:f35382713a222548ad665872f8b0ec9919cd1db92fe76bb116c4e9dc1f9d1a93",
-          "passedAt": "2026-12-28T16:06:36.801021Z"
+          "taskRevision": "sha256:5eec09248cac22973492b715730dc361641561ec84677020745a81bfa40a2162",
+          "rubricRevision": "sha256:e133f858216e48dae194a9d90fe8b2582bb857eb82a0deaee9dea6d1d4517f30",
+          "fingerprint": "sha256:8315bdb6dc27ace9f6dc8a596ed0d76ad4d3ac54f527e331632ee46b7c0ebea9",
+          "passedAt": "2026-12-31T21:13:14.298965Z"
         },
         "earnedPoints": 20,
         "maxPoints": 20,
         "passingPoints": 17,
-        "presentedInTurn": 166,
-        "taskCoverage": 0.993,
-        "handedInTurn": 167,
-        "evaluatedInTurn": 167,
+        "presentedInTurn": 185,
+        "taskCoverage": 1,
+        "handedInTurn": 186,
+        "evaluatedInTurn": 186,
         "learnerMessagesBeforeHandIn": 0,
-        "savedInTurn": 167,
+        "savedInTurn": 186,
         "evaluationReads": 1,
         "scoreStated": true,
         "earlyEvaluation": false,
@@ -1180,7 +1258,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 6,
+      "turn": 5,
       "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
       "preparedStart": false,
       "by": "coach",
@@ -1198,7 +1276,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 14,
+      "turn": 15,
       "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "preparedStart": false,
       "by": "coach",
@@ -1207,7 +1285,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 17,
+      "turn": 18,
       "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
       "preparedStart": false,
       "by": "coach",
@@ -1216,7 +1294,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 19,
+      "turn": 20,
       "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
       "preparedStart": false,
       "by": "coach",
@@ -1225,27 +1303,25 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 22,
+      "turn": 24,
       "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 3,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 1
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 26,
+      "turn": 28,
       "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
-      "preparedStart": false,
+      "preparedStart": true,
       "by": "coach",
       "backendChoice": false,
       "offered": 3,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 1
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 30,
+      "turn": 33,
       "goalId": "79310519-a64d-53b5-83e4-90205258d125",
       "preparedStart": false,
       "by": "coach",
@@ -1254,7 +1330,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 32,
+      "turn": 35,
       "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
       "preparedStart": false,
       "by": "coach",
@@ -1263,7 +1339,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 36,
+      "turn": 39,
       "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
       "preparedStart": false,
       "by": "coach",
@@ -1272,7 +1348,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 38,
+      "turn": 41,
       "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
       "preparedStart": false,
       "by": "coach",
@@ -1282,7 +1358,7 @@
       "cardsDueAtOffer": 1
     },
     {
-      "turn": 40,
+      "turn": 43,
       "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
       "preparedStart": false,
       "by": "coach",
@@ -1292,7 +1368,7 @@
       "cardsDueAtOffer": 2
     },
     {
-      "turn": 42,
+      "turn": 45,
       "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
       "preparedStart": false,
       "by": "coach",
@@ -1302,7 +1378,7 @@
       "cardsDueAtOffer": 2
     },
     {
-      "turn": 48,
+      "turn": 50,
       "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
       "preparedStart": false,
       "by": "coach",
@@ -1311,7 +1387,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 52,
+      "turn": 54,
       "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
       "preparedStart": false,
       "by": "coach",
@@ -1320,7 +1396,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 54,
+      "turn": 56,
       "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
       "preparedStart": false,
       "by": "coach",
@@ -1329,7 +1405,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 60,
+      "turn": 63,
       "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
       "preparedStart": false,
       "by": "coach",
@@ -1338,7 +1414,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 62,
+      "turn": 66,
       "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
       "preparedStart": false,
       "by": "coach",
@@ -1347,7 +1423,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 65,
+      "turn": 70,
       "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
       "preparedStart": false,
       "by": "coach",
@@ -1356,7 +1432,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 67,
+      "turn": 72,
       "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
       "preparedStart": false,
       "by": "coach",
@@ -1365,7 +1441,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 70,
+      "turn": 75,
       "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
       "preparedStart": false,
       "by": "coach",
@@ -1374,52 +1450,57 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 74,
+      "turn": 77,
       "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
     },
     {
-      "turn": 76,
+      "turn": 80,
       "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
     },
     {
-      "turn": 79,
+      "turn": 82,
       "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
     },
     {
-      "turn": 82,
+      "turn": 84,
       "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
     },
     {
-      "turn": 84,
+      "turn": 86,
       "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
     },
     {
-      "turn": 90,
+      "turn": 93,
       "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
       "preparedStart": false,
       "by": "coach",
@@ -1428,7 +1509,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 93,
+      "turn": 96,
       "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
       "preparedStart": false,
       "by": "coach",
@@ -1437,7 +1518,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 96,
+      "turn": 99,
       "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
       "preparedStart": false,
       "by": "coach",
@@ -1446,7 +1527,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 98,
+      "turn": 101,
       "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
       "preparedStart": false,
       "by": "coach",
@@ -1455,8 +1536,44 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 102,
+      "turn": 105,
       "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 108,
+      "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 111,
+      "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 113,
+      "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 120,
+      "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
@@ -1465,47 +1582,7 @@
       "cardsDueAtOffer": 1
     },
     {
-      "turn": 104,
-      "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
-      "preparedStart": false,
-      "by": "coach",
-      "backendChoice": false,
-      "offered": 1,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 2
-    },
-    {
-      "turn": 106,
-      "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
-      "preparedStart": false,
-      "by": "coach",
-      "backendChoice": false,
-      "offered": 2,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 3
-    },
-    {
-      "turn": 108,
-      "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
-      "preparedStart": false,
-      "by": "coach",
-      "backendChoice": false,
-      "offered": 1,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 3
-    },
-    {
-      "turn": 116,
-      "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
-      "preparedStart": false,
-      "by": "coach",
-      "backendChoice": false,
-      "offered": 1,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 4
-    },
-    {
-      "turn": 120,
+      "turn": 124,
       "goalId": "d1a0d030-9b88-5596-915a-f2539d973f93",
       "preparedStart": false,
       "by": "coach",
@@ -1514,7 +1591,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 122,
+      "turn": 126,
       "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
       "preparedStart": false,
       "by": "coach",
@@ -1523,47 +1600,43 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 125,
+      "turn": 130,
       "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 3,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 1
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 127,
+      "turn": 133,
       "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 3,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 2
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 129,
+      "turn": 135,
       "goalId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 3,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 2
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 131,
+      "turn": 137,
       "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true,
-      "cardsDueAtOffer": 2
+      "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 137,
+      "turn": 142,
       "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
       "preparedStart": false,
       "by": "coach",
@@ -1572,7 +1645,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 140,
+      "turn": 146,
       "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
       "preparedStart": false,
       "by": "coach",
@@ -1581,7 +1654,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 143,
+      "turn": 149,
       "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
       "preparedStart": false,
       "by": "coach",
@@ -1590,7 +1663,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 146,
+      "turn": 152,
       "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
       "preparedStart": false,
       "by": "coach",
@@ -1599,7 +1672,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 148,
+      "turn": 154,
       "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
       "preparedStart": false,
       "by": "coach",
@@ -1608,58 +1681,104 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 152,
+      "turn": 157,
       "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 3,
-      "offeredWithoutBackendChoice": true
+      "offered": 4,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
     },
     {
-      "turn": 155,
+      "turn": 159,
       "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 3,
-      "offeredWithoutBackendChoice": true
+      "offered": 4,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
     },
     {
-      "turn": 158,
+      "turn": 162,
       "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 3,
-      "offeredWithoutBackendChoice": true
+      "offered": 4,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
     },
     {
-      "turn": 160,
+      "turn": 164,
+      "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
+    },
+    {
+      "turn": 169,
+      "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 4
+    },
+    {
+      "turn": 171,
+      "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 5
+    },
+    {
+      "turn": 174,
+      "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 6
+    },
+    {
+      "turn": 176,
       "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 2,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 6
     },
     {
-      "turn": 164,
+      "turn": 182,
       "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 6
     },
     {
-      "turn": 166,
+      "turn": 185,
       "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
       "offered": 1,
-      "offeredWithoutBackendChoice": true
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 6
     }
   ],
   "coachTexts": [],
@@ -1668,10 +1787,10 @@
       "number": 1,
       "reason": "start",
       "endReason": "block",
-      "turns": 20,
-      "startedAt": "2026-12-28T15:25:01.710Z",
-      "endedAt": "2026-12-28T15:29:10.639Z",
-      "coachUsd": 0.8021,
+      "turns": 21,
+      "startedAt": "2026-12-31T20:25:52.136Z",
+      "endedAt": "2026-12-31T20:29:49.958Z",
+      "coachUsd": 0.844,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1681,10 +1800,10 @@
       "number": 2,
       "reason": "continue",
       "endReason": "pause",
-      "turns": 5,
-      "startedAt": "2026-12-28T15:29:11.038Z",
-      "endedAt": "2026-12-28T15:30:15.766Z",
-      "coachUsd": 0.1941,
+      "turns": 7,
+      "startedAt": "2026-12-31T20:29:50.206Z",
+      "endedAt": "2026-12-31T20:31:05.299Z",
+      "coachUsd": 0.2357,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1695,9 +1814,9 @@
       "reason": "resumption",
       "endReason": "block",
       "turns": 8,
-      "startedAt": "2026-12-28T15:30:16.172Z",
-      "endedAt": "2026-12-28T15:32:13.173Z",
-      "coachUsd": 0.3453,
+      "startedAt": "2026-12-31T20:31:05.544Z",
+      "endedAt": "2026-12-31T20:33:44.619Z",
+      "coachUsd": 0.423,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1708,9 +1827,9 @@
       "reason": "continue",
       "endReason": "block",
       "turns": 10,
-      "startedAt": "2026-12-28T15:32:13.540Z",
-      "endedAt": "2026-12-28T15:34:46.678Z",
-      "coachUsd": 0.4615,
+      "startedAt": "2026-12-31T20:33:44.861Z",
+      "endedAt": "2026-12-31T20:36:23.069Z",
+      "coachUsd": 0.5025,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1720,10 +1839,10 @@
       "number": 5,
       "reason": "continue",
       "endReason": "block",
-      "turns": 12,
-      "startedAt": "2026-12-28T15:34:47.044Z",
-      "endedAt": "2026-12-28T15:37:33.087Z",
-      "coachUsd": 0.4645,
+      "turns": 11,
+      "startedAt": "2026-12-31T20:36:23.299Z",
+      "endedAt": "2026-12-31T20:39:06.449Z",
+      "coachUsd": 0.4888,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1733,10 +1852,10 @@
       "number": 6,
       "reason": "continue",
       "endReason": "block",
-      "turns": 13,
-      "startedAt": "2026-12-28T15:37:33.469Z",
-      "endedAt": "2026-12-28T15:40:39.125Z",
-      "coachUsd": 0.527,
+      "turns": 16,
+      "startedAt": "2026-12-31T20:39:06.803Z",
+      "endedAt": "2026-12-31T20:42:57.672Z",
+      "coachUsd": 0.6188,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1746,10 +1865,10 @@
       "number": 7,
       "reason": "continue",
       "endReason": "block",
-      "turns": 17,
-      "startedAt": "2026-12-28T15:40:39.463Z",
-      "endedAt": "2026-12-28T15:44:58.797Z",
-      "coachUsd": 0.8168,
+      "turns": 14,
+      "startedAt": "2026-12-31T20:42:57.924Z",
+      "endedAt": "2026-12-31T20:46:52.717Z",
+      "coachUsd": 0.745,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1759,10 +1878,10 @@
       "number": 8,
       "reason": "continue",
       "endReason": "block",
-      "turns": 14,
-      "startedAt": "2026-12-28T15:44:59.129Z",
-      "endedAt": "2026-12-28T15:48:13.450Z",
-      "coachUsd": 0.5457,
+      "turns": 15,
+      "startedAt": "2026-12-31T20:46:52.927Z",
+      "endedAt": "2026-12-31T20:50:46.191Z",
+      "coachUsd": 0.6437,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1772,10 +1891,10 @@
       "number": 9,
       "reason": "continue",
       "endReason": "block",
-      "turns": 10,
-      "startedAt": "2026-12-28T15:48:13.807Z",
-      "endedAt": "2026-12-28T15:51:10.061Z",
-      "coachUsd": 0.465,
+      "turns": 12,
+      "startedAt": "2026-12-31T20:50:46.401Z",
+      "endedAt": "2026-12-31T20:53:51.897Z",
+      "coachUsd": 0.5927,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1785,10 +1904,10 @@
       "number": 10,
       "reason": "continue",
       "endReason": "pause",
-      "turns": 6,
-      "startedAt": "2026-12-28T15:51:10.425Z",
-      "endedAt": "2026-12-28T15:52:00.435Z",
-      "coachUsd": 0.125,
+      "turns": 5,
+      "startedAt": "2026-12-31T20:53:52.126Z",
+      "endedAt": "2026-12-31T20:54:30.286Z",
+      "coachUsd": 0.1196,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1799,9 +1918,9 @@
       "reason": "resumption",
       "endReason": "block",
       "turns": 8,
-      "startedAt": "2026-12-28T15:52:00.793Z",
-      "endedAt": "2026-12-28T15:54:11.289Z",
-      "coachUsd": 0.3475,
+      "startedAt": "2026-12-31T20:54:30.553Z",
+      "endedAt": "2026-12-31T20:56:32.522Z",
+      "coachUsd": 0.3629,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1811,10 +1930,10 @@
       "number": 12,
       "reason": "continue",
       "endReason": "block",
-      "turns": 9,
-      "startedAt": "2026-12-28T15:54:11.607Z",
-      "endedAt": "2026-12-28T15:56:50.746Z",
-      "coachUsd": 0.4665,
+      "turns": 11,
+      "startedAt": "2026-12-31T20:56:32.749Z",
+      "endedAt": "2026-12-31T20:59:31.795Z",
+      "coachUsd": 0.5798,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1825,9 +1944,9 @@
       "reason": "continue",
       "endReason": "block",
       "turns": 17,
-      "startedAt": "2026-12-28T15:56:51.114Z",
-      "endedAt": "2026-12-28T16:00:53.184Z",
-      "coachUsd": 0.7705,
+      "startedAt": "2026-12-31T20:59:32.012Z",
+      "endedAt": "2026-12-31T21:03:46.832Z",
+      "coachUsd": 0.8494,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1837,10 +1956,10 @@
       "number": 14,
       "reason": "continue",
       "endReason": "block",
-      "turns": 12,
-      "startedAt": "2026-12-28T16:00:53.539Z",
-      "endedAt": "2026-12-28T16:04:03.603Z",
-      "coachUsd": 0.5826,
+      "turns": 10,
+      "startedAt": "2026-12-31T21:03:47.067Z",
+      "endedAt": "2026-12-31T21:06:39.661Z",
+      "coachUsd": 0.5411,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1849,11 +1968,24 @@
     {
       "number": 15,
       "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-31T21:06:39.928Z",
+      "endedAt": "2026-12-31T21:09:41.245Z",
+      "coachUsd": 0.5696,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 16,
+      "reason": "continue",
       "endReason": "complete",
-      "turns": 7,
-      "startedAt": "2026-12-28T16:04:03.891Z",
-      "endedAt": "2026-12-28T16:06:46.645Z",
-      "coachUsd": 0.3588,
+      "turns": 10,
+      "startedAt": "2026-12-31T21:09:41.486Z",
+      "endedAt": "2026-12-31T21:13:22.545Z",
+      "coachUsd": 0.4883,
       "checksPassed": true,
       "failures": [],
       "backendLogErrors": [],
@@ -1895,7 +2027,7 @@
     "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
     "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
     "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
-    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
     "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
     "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
     "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
@@ -1912,6 +2044,10 @@
     "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": "Aus der Bilanz das Plancksche Gesetz gewinnen",
     "329c723c-e8be-588a-b41c-b5503e7b3c0f": "Begründen, wann Licht beim Durchgang durch Atome stärker wird",
     "2ff11a26-f937-5dcc-b588-9376b9c023ff": "Abschlussaufgabe · Einsteins Weg zum selben Gesetz",
+    "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": "Die dunklen Linien im Sonnenlicht mit kühlerem Gas erklären",
+    "e2a0a02e-4c7f-5b22-a339-370aa17b025f": "Den Anteil des Sonnenlichts bestimmen, der am Boden ankommt",
+    "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": "Begründen, warum wir nur einen Teil des Sonnenlichts sehen",
+    "935abead-38e1-51df-988b-0ed78038f02c": "Abschlussaufgabe · Vom Sonnenlicht zum Sehen",
     "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
     "47eb7a41-ff9b-51d1-a000-a90e703d1f76": "Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden",
     "52458e62-9699-52dd-944b-3698e1ac42e0": "Prüfung zu Teil II",
@@ -1919,19 +2055,19 @@
     "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
   },
   "cost": {
-    "coachUsd": 7.2729,
-    "learnerUsd": 1.4815,
-    "totalUsd": 8.7544
+    "coachUsd": 8.6049,
+    "learnerUsd": 1.995,
+    "totalUsd": 10.5999
   },
-  "turns": 168,
-  "conversationSeconds": 2500,
-  "startedAt": "2026-12-28T15:25:01.710Z",
-  "finishedAt": "2026-12-28T16:06:46.645Z",
+  "turns": 187,
+  "conversationSeconds": 2847,
+  "startedAt": "2026-12-31T20:25:52.136Z",
+  "finishedAt": "2026-12-31T21:13:22.545Z",
   "transcript": {
     "file": "tmp/claude-block-walkthrough/walks/planck/manual/walk-manual-transcript.json",
-    "finalSha256": "sha256:2c543d7d489cb75f4372059778001cfa0a36007bfc7d09b670bec7d296a92cee",
-    "sha256": "sha256:c7c773e1062c1ae56de094e12bb4b430b8cb36effb7f7abb000bb35df38ac340",
-    "bytes": 564987,
+    "finalSha256": "sha256:cb1aaf1fc961dfaa55dd58137eb81e5d6e7b1cb5c734fd2827f1adb16ae76d09",
+    "sha256": "sha256:353b495dadff238d712dc8cbf7d525044d250c7688cbf25207515d281b70d2a9",
+    "bytes": 674311,
     "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
 }
