@@ -1,10 +1,10 @@
 # Understanding reviews for Planck's Radiation Law
 
-This folder holds the M7 evidence for the 38 understanding goals of the course. M7 holds for a goal when five checks are current: an independent reading of the lesson by two readers with a synthesis (D), positive understanding evidence from two transfer cases (P), an atomicity decision (A), a recall decision (M, in the [recall folder](../recall/README.md)) and a visual review of the picture in both languages (V).
+This folder holds the M7 evidence for the 41 understanding goals of the course. M7 holds for a goal when five checks are current: an independent reading of the lesson by two readers with a synthesis (D), positive understanding evidence from two transfer cases (P), an atomicity decision (A), a recall decision (M, in the [recall folder](../recall/README.md)) and a visual review of the picture in both languages (V).
 
 ## Files
 
-There are two batches, `part-1` with 14 goals and `part-2` with 24 goals. For a batch `<b>`:
+There are two batches, `part-1` with 14 goals and `part-2` with 27 goals. For a batch `<b>`:
 
 | File | Content |
 |---|---|
@@ -16,7 +16,7 @@ There are two batches, `part-1` with 14 goals and `part-2` with 24 goals. For a 
 | `<b>.jsonl`, `<b>-atomicity.jsonl` | the profile with the transfer cases and the atomicity decision of each goal, bound to its text |
 | `source/<b>.json` | the authored profiles from which the two files above are built |
 
-The [review index](review-index.json) binds every file by digest to the goals it covers. Claude Opus 5.6 wrote the lessons and the pictures, and Codex wrote the first version of the profiles. Neither reviewer wrote what it reviewed.
+The [review index](review-index.json) binds every file by digest to the goals it covers. Claude Opus 5.6 wrote the lessons and the pictures. Codex wrote the first version of the profiles; Claude Opus 5.6 revised 38 of them when the lessons changed on 31 December 2026 and wrote three. Neither reviewer wrote what it reviewed: Codex read lessons and pictures, and Claude Sonnet 5.6 read lessons and transfer cases.
 
 ## Reproduction
 

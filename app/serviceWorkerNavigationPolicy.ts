@@ -86,6 +86,7 @@ export const serviceWorkerAnswersWithShell = (pathAndSearch: string) =>
 export const serviceWorkerPrecacheGlobIgnores = [
   '**/version.json',
   'comics/**',
+  'lectures/**',
   'lernzielbuch/**',
   // The optional cockpit map and its layout worker load only after switching
   // navigation modes. Precaching would otherwise fetch them on classic startup.

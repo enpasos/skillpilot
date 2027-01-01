@@ -129,58 +129,24 @@ assert.match(deAcceptance.acceptanceLabel, /Zustimmung meiner gesetzlichen Vertr
 assert.match(enAcceptance.acceptanceLabel, /consent from my legal representative/u)
 assert.match(deAcceptance.storageError, /Zustimmung nicht speichern/u)
 assert.match(enAcceptance.storageError, /could not save the acceptance/u)
-assert.match(deAcceptance.summary, /nach 365 Tagen zur automatischen Löschung fällig/u)
-assert.match(enAcceptance.summary, /due for automatic deletion after 365 days/u)
-for (const summary of [deAcceptance.summary, enAcceptance.summary]) {
-  assert.equal(summary.includes(`Version ${CURRENT_TERMS_VERSION}`), true, 'the acceptance gate identifies the current version')
-  assert.match(summary, /(?:Aktualisiert|Updated):/u, 'the acceptance gate identifies the material update')
-  assert.match(summary, /(?:Claude-Beta|Claude beta)/u)
-  assert.match(summary, /(?:mindestens 18 Jahre|minimum age of 18)/u)
-  assert.match(summary, /ChatGPT Desktop/u)
-  assert.match(summary, /(?:Git-Marketplace|Git marketplace)/u)
-  assert.match(summary, /(?:Installation und Lernstart unter Windows sind im Betatest bestätigt|Installation and learning start on Windows are confirmed in the beta)/u)
-  assert.match(summary, /(?:keine Chattexte, Fotos oder Audiodaten|not chat text, photos, or audio)/u)
-  assert.match(summary, /(?:freiwillige Mitteilung|voluntary communication)/u)
+for (const [language, copy] of [['de', deAcceptance], ['en', enAcceptance]] as const) {
+  const points = Object.fromEntries(copy.points.map(({ topic, lead, text }) => [topic, `${lead}${text}`]))
+  const shown = [copy.title, copy.intro, ...Object.values(points), copy.acceptanceLabel].join(' ')
+  // One accepts the full Terms. The short form names what could surprise a learner and fits on one phone screen;
+  // a detail such as the list of activities stands in the full text, which the assertions above keep complete.
+  assert.equal(shown.split(/\s+/u).length <= 110, true, `${language} short form grew beyond one phone screen`)
+  assert.equal(Object.keys(points).join(' '), 'id deletion coach mistakes')
+  assert.match(copy.intro, /(?:kostenlos|free of charge)/u)
+  assert.match(points.id, /(?:Ohne sie können wir deinen Lernstand nicht wiederherstellen|Without it, we cannot restore your learning state)/u)
+  assert.match(copy.points[1].lead, /(?:Nach 365 Tagen ohne Nutzung löschen wir|After 365 days without use, we delete)/u, 'the automatic deletion stands in bold')
+  assert.match(points.coach, /(?:Regeln und Preise|rules and prices)/u)
+  assert.match(points.coach, /(?:erst ab 18, selbst wenn deine Eltern zustimmen|must be 18, even if your parents agree)/u)
+  assert.match(points.coach, /(?:Deine Chats sehen wir nicht|We do not see your chats)/u)
+  assert.match(points.mistakes, /(?:KI macht Fehler|AI makes mistakes)/u)
+  assert.match(points.mistakes, /(?:kein Zeugnis|not a certificate)/u)
+  assert.equal(copy.version.includes(`Version ${CURRENT_TERMS_VERSION}`), true, 'the acceptance gate identifies the current version')
+  assert.match(copy.changeNote, /(?:dieser|diese) Fassung|this version/iu, 'somebody who accepted an earlier version is told what is new')
+  assert.doesNotMatch(shown, /Haftungsausschluss|disclaimer/u)
 }
-for (const pattern of [
-  /erfolgreiche ID-Erstellung/u,
-  /aktive Laden oder Fortsetzen/u,
-  /vom Server abgeschlossener Import oder Export signierter Lerndaten/u,
-  /gespeicherte Lernstandsänderung/u,
-  /SkillPilot-Sitzungs- oder KI-Anbieter-Verbindungsaktion/u,
-  /gültiger Coach-\/MCP-Aufruf mit fachlich erfolgreichem Ergebnis/u,
-]) {
-  assert.match(deAcceptance.summary, pattern, 'German acceptance summary carries every activity boundary')
-}
-for (const pattern of [
-  /successful ID creation/u,
-  /foreground loading or resuming/u,
-  /server-completed import or export of signed learner data/u,
-  /stored learner-state change/u,
-  /SkillPilot session or AI-provider connection action/u,
-  /valid Coach\/MCP call with a successful domain result/u,
-]) {
-  assert.match(enAcceptance.summary, pattern, 'English acceptance summary carries every activity boundary')
-}
-for (const pattern of [
-  /Hintergrund-GET-Anfragen/u,
-  /SSE-Verkehr/u,
-  /OAuth-Token-Aktualisierungen/u,
-  /bloße Dateiauswahl oder -öffnung/u,
-  /vom Server nicht abgeschlossene oder fachlich abgewiesene Aktionen/u,
-]) {
-  assert.match(deAcceptance.summary, pattern, 'German acceptance summary excludes every non-activity boundary')
-}
-for (const pattern of [
-  /Background GET requests/u,
-  /SSE traffic/u,
-  /OAuth token refreshes/u,
-  /merely selecting or opening a file/u,
-  /server operations that do not complete or are domain-rejected/u,
-]) {
-  assert.match(enAcceptance.summary, pattern, 'English acceptance summary excludes every non-activity boundary')
-}
-assert.doesNotMatch(`${deAcceptance.summary}\n${deAcceptance.acceptanceLabel}`, /Haftungsausschluss/u)
-assert.doesNotMatch(`${enAcceptance.summary}\n${enAcceptance.acceptanceLabel}`, /disclaimer/u)
 
 console.log('legal view copy tests passed')

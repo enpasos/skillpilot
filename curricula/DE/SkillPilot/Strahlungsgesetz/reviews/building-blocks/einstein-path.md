@@ -4,431 +4,396 @@
 |---|---|
 | Block | Einsteins Weg zum selben Gesetz (`a2600f1b-3e19-5d71-9b68-2b54c901574c`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:705a688c804a5bdd0e2ae2e049d7e7f84791d55a752c54eef4fc000c39cbc4aa` |
-| priorKnowledgeSha256 | `sha256:6baa33c6788d7b5b310613ebadb9d5755603ca990eea02f37e5d49f0837d9ad1` |
+| contentSha256 | `sha256:fbb48a42cfdcd249cb92c141c6c3e1f853a418b4f0979ed40dd0f1ee50f5cd18` |
+| priorKnowledgeSha256 | `sha256:5492ff6e3251083f4306959126e311d05c07d95eefc14f78d3e059b5e415305a` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block and its prior knowledge, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Independent review: "Einsteins Weg zum selben Gesetz"
+# Review: block 12, “Einsteins Weg zum selben Gesetz”
+
+**Verdict:** I could solve the whole closing task from the path and the prior knowledge. I found no blocking gap. The weakest support is for task 4, especially 4c.
 
 ## 1. The path
 
-**Big question to goal 1.** The question asks why light *must* be able to stimulate emission. Goal 1 answers it directly, so the block opens on its own question.
+### Goal 1: absorption and emission as a balance
 
-### Goal 1: balancing absorption and emission
-
-- **Teaches:** the two-state atom, the ratio N₂/N₁ = e^(−x) with x = hf/(k_BT), absorption at rate B₁₂u_fN₁, spontaneous emission at rate AN₂, and "up = down" in equilibrium.
-- **Carried by:** a symbolic argument. With only these two processes, u_f = (A/B₁₂)e^(−x), which stays bounded as T grows. The earlier result u_f ∝ T at high temperature has no bound. A second argument says that downward transitions are capped at AN, while upward ones keep increasing.
-- **Afterwards the learner can:** write the balance, show that spontaneous emission alone fails, and complete the balance with B₂₁u_fN₂. The number example (4000, 9000, 5000) shows how to find a missing rate.
-- **Example to method:** explicit. The balance principle is stated in general words before it is applied.
+- **Teaches:** the two-state atom with $N_2/N_1=e^{-hf/(k_BT)}$, the rates $B_{12}u_fN_1$ and $AN_2$, and why these two alone fail. It then adds stimulated emission, $B_{21}u_fN_2$.
+- **Carried by:** a clear reason. Two processes give $u_f=(A/B_{12})e^{-x}$, which stays below $A/B_{12}$ however hot the oven is. In reality $u_f$ grows like $T$. The second argument says the same in terms of counts: upward transitions grow without limit, while spontaneous downward ones are capped at $AN$. The picture of one way up and two ways down supports it.
+- **Learner can then:** write rates, equate up and down, solve for $u_f$, and test the result at high temperature.
+- **Numbers:** $9000-4000=5000$ is correct. The example is also physically consistent: it corresponds to $\bar n=1.25$ and $N_2/N_1=5/9$.
+- **Example to method:** the general balance comes first, and the numbers only illustrate it. “Rate per process, then up equals down” is used but not stated as a method for other processes.
 
 ### Goal 2: Planck's law from the balance
 
-- **Teaches:** solving for u_f, B₁₂ = B₂₁ from the hot limit, A/B = 8πhf³/c³ from the classical limit, and stimulated/spontaneous = n̄.
-- **Carried by:** the derivation in the steps "Auflösen", "Sehr heiß" and "Der Vorfaktor", then the n̄ = 1 example and the image for n̄ = 2.
-- **Afterwards the learner can:** derive the law, convert between n̄, transition rates and level populations, and attribute the −1 to stimulated emission.
-- **Example to method:** the derivation is clearly ordered. It is not restated as a reusable recipe (insert the population ratio, use the hot limit for the B's, use the small-x limit for A/B). It is carried out only for one state per energy.
+- **Teaches:** solving the balance, $B_{12}=B_{21}$ from the hot limit, $A/B=8\pi hf^3/c^3$ from the classical limit, and the reading $Bu_f/A=\bar n$ with $N_1\bar n=N_2(1+\bar n)$.
+- **Carried by:** a derivation in named steps (“Auflösen”, “Sehr heiß”, “Der Vorfaktor”), the link to the coin game, and the $\bar n=1$ example. The picture for $\bar n=2$ helps a lot.
+- **Learner can then:** derive the law, say which process produces the $-1$, and convert between $\bar n$, rates and populations.
+- **Numbers:** all correct.
+  - $u_f=A/(B_{12}e^x-B_{21})$ follows from the balance.
+  - For $\bar n=1$, $N_2/N_1=\tfrac12$.
+  - The picture has $3\cdot2=2\cdot3=6$ transitions each way.
+  - For red light at $3000\,$K, $\bar n\approx0.0010$ at $430\,$THz and $0.0005$ at $480\,$THz, so “rund 0,001” is fair.
+- **Example to method:** the three derivation steps are explicit. The text does not say that they work for any balance, or that the Boltzmann exponent is the actual energy gap divided by $k_BT$. Here the gap is always $hf$.
 
 ### Goal 3: when light is amplified
 
-- **Teaches:** net gain Bu_f(N₂ − N₁), population inversion, why neither heating nor two-state optical pumping gives inversion, three-state pumping and the laser.
-- **Carried by:** the gain-minus-loss expression, two numerical Boltzmann factors and the steady-state ratio N₂/N₁ = Bu_f/(A + Bu_f).
-- **Afterwards the learner can:** decide whether a two-state medium amplifies and justify the decision.
-- **Example to method:** explicit for one state per level. For several states per level there is only a warning ("Dann musst du Gewinn und Verlust neu gegeneinander aufrechnen"), with no worked instance.
-- **A muddy sentence:** "schwächt einen Strahl immer, sofern …" combines "always" with a condition. A learner may be unsure whether thermal matter always attenuates a beam.
+- **Teaches:** the net change $Bu_f(N_2-N_1)$, population inversion, why neither heating nor continuous light on two states produces it, three-level pumping and the laser.
+- **Carried by:** the formula and three cases, numbers for heating, the $\bar n=10$ trap, the balance for continuous illumination, and a description of the laser.
+- **Learner can then:** decide from $N_1$ and $N_2$ whether a beam grows, and explain why pumping needs a detour.
+- **Numbers:** all correct.
+  - $e^{-2}=0.135\approx0.14$ and $e^{-0.1}=0.905\approx0.90$.
+  - For $\bar n=10$, 11 emissions match 11 absorptions per spontaneous emission.
+  - $N_2/N_1=Bu_f/(A+Bu_f)<1$.
+- **Example to method:** the criterion is general and explicit. There is no worked quantitative case of a loss per pass, or of gain compared with another loss.
 
-### Order
+### Order and first use of terms
 
-The order 1 → 2 → 3 helps. B₂₁ is introduced because it is needed, then determined, then used. Goal 2's n̄ interpretation also links back to the mode picture. I see no place where the order hurts.
+The order is right: goal 1 creates the need for stimulated emission, goal 2 uses it to obtain the law, and goal 3 needs $B_{12}=B_{21}$ from goal 2. Three things appear without being explained, all in goal 3 and all minor (see Gaps 3 and 4): a mode with a direction, a beam being “heller”, and the light from the hole of an oven.
 
-The degenerate case appears only as side remarks in goals 2 and 3. The one place where it must actually be carried out is the closing task.
+### Closing-task items and their closest models
 
-### Path to independent application
+| Item | Closest model in the path | What is new |
+|:--|:--|:--|
+| 1 | Goal 1: two-process balance and hot limit | $u_f^2$ in the rate, gap $2hf$, a square root, so the result is $e^{-x/2}$ |
+| 2a | Goal 2: “Sehr heiß” and $N_1\bar n=N_2(1+\bar n)$ | squares; the factor $e^{-2x}$; the unknown is $\bar n$, so the limit must be stated for $\bar n$ |
+| 2b | Goal 2: the $-1$ stands for stimulated emission | removing it from a squared factor |
+| 2c | Goal 2: example $\bar n=1$; goal 1: “In Zahlen” | $(1+\bar n)^2$; “ganz von selbst” is only the term $1$; turning a ratio into a fraction (prior knowledge) |
+| 3a | Goal 2: “Der Vorfaktor” | $A/C$ is the **square** of the known prefactor |
+| 3b | Prior knowledge: oven radiation depends only on temperature | applying it to a different kind of atom |
+| 4a | Goal 3: “Heizen hilft nicht” and $Bu_f(N_2-N_1)$ | scaling a given percentage with $(N_1-N_2)/N$ |
+| 4b | Goal 3: laser condition, gain greater than losses (words only) | a numerical threshold |
+| 4c | Goal 3: “Auch dauerndes helles Licht genügt nicht” (partial) | the growing beam itself uses up the inversion |
 
-The closing items differ a lot in how much is new:
+## 2. My own solution
 
-| Item | Relation to the goal texts |
-|---|---|
-| 1 | Short application of goal 2 |
-| 2a | The derivation is in goal 1 almost as it stands. Only the doubling is new |
-| 2b | Prior knowledge plus the explanation in goals 1 and 2 |
-| 3a | Real transfer (degenerate levels) |
-| 3b | Repeats goal 2's prefactor step |
-| 3c | Transfer back to an earlier block |
-| 4a | Real transfer |
-| 4b, 4c | Largely reproduce the goal 3 paragraphs "Heizen hilft nicht" and "Auch dauerndes helles Licht genügt nicht" |
+Throughout, $x=hf/(k_BT)$. The energy gap is $2hf$, so for tasks 1 to 3
 
-## 2. My solution
+$$\frac{N_2}{N_1}=e^{-2hf/(k_BT)}=e^{-2x}.$$
 
-### 1a)
+### Task 1
 
-In thermal radiation, stimulated/spontaneous = Bu_f/A = n̄ (goal 2).
+In equilibrium, up equals down: $C u_f^2N_1=AN_2$. Hence
 
-- Stimulated emissions: 0.25 · 8000 = **2000 per second**.
-- In equilibrium, up equals down, so absorptions = 8000 + 2000 = **10 000 per second**.
+$$u_f=\sqrt{\frac AC}\;e^{-x}\ \ \text{?}$$
 
-### 1b)
+To be exact: $u_f^2=(A/C)\,e^{-2x}$, so
 
-From N₁n̄ = N₂(1 + n̄):
+$$u_f=\sqrt{A/C}\;e^{-x}.$$
 
-N₂/N₁ = 0.25/1.25 = 0.2.
+As $T\to\infty$, $e^{-x}\to1$, so $u_f$ stays below $\sqrt{A/C}$. Planck's law at fixed $f$ grows like $T$ without limit. The two processes are therefore not enough. The result has the Wien form, which fits only for large $x$.
 
-The fraction in the upper state is N₂/(N₁ + N₂) = 0.2/1.2 = **1/6 ≈ 0.17**.
+### Task 2a
 
-Check: absorption per spontaneous emission is n̄N₁/N₂ = 0.25 · 5 = 1.25, and 1.25 · 8000 = 10 000. ✓
+$$D\,\bar n^2N_1=A\,(1+\bar n)^2N_2\ \Rightarrow\ D\,\bar n^2=A\,(1+\bar n)^2e^{-2x}.$$
 
-### 2a)
+All quantities are positive, so take the root:
 
-The balance is B₁₂u_fN₁ = AN₂. With N₂/N₁ = e^(−x):
+$$\frac{1+\bar n}{\bar n}=\sqrt{\frac DA}\,e^{x}\ \Rightarrow\ \bar n=\frac{1}{\sqrt{D/A}\,e^x-1}.$$
 
-**u_f = (A/B₁₂) · e^(−hf/(k_BT))**
+At very high temperature $u_f$, and with it $\bar n$, grows without limit (prior knowledge: $\bar n\approx k_BT/(hf)$). The denominator must therefore go to $0$. Since $e^x\to1$, this needs $\sqrt{D/A}=1$, so $D=A$ and
 
-Doubling T takes x from 0.10 to 0.05:
+$$\bar n=\frac1{e^{hf/(k_BT)}-1}.$$
 
-u_f,new/u_f,old = e^(−0.05)/e^(−0.10) = e^(0.05) ≈ **1.05**
+### Task 2b
 
-With further heating, x → 0 and e^(−x) → 1. So u_f approaches the fixed value A/B₁₂ and never exceeds it. Measured from the starting point, the total growth is at most e^(0.10) ≈ 1.11.
+Stimulated emission produces the $-1$: it is the $\bar n$ in $1+\bar n$. Without it the balance is $D\bar n^2=Ae^{-2x}$, so $\bar n=\sqrt{A/D}\,e^{-x}$. With $D=A$ this is $\bar n=e^{-x}$, the Wien form. It stays bounded at high temperature.
 
-### 2b)
+### Task 2c
 
-In our world u_f = (8πhf³/c³) / (e^x − 1). Therefore:
+- $AN_2=2000$ per second.
+- Down in total: $2000\cdot1.5^2=4500$ per second. Of these, $2500$ involve stimulation.
+- Up: also $4500$ per second, because of equilibrium.
+- From $A\cdot0.25\cdot N_1=4500$ follows $AN_1=18000$. So $N_2/N_1=2000/18000=1/9$.
+- The fraction in the upper state is $N_2/(N_1+N_2)=1/10$, or $10\,\%$.
+- Check: $\bar n=0.5$ gives $e^x=3$, so $e^{-2x}=1/9$.
 
-factor = (e^(0.10) − 1)/(e^(0.05) − 1) = 0.10517/0.05127 ≈ **2.05**
+### Task 3a
 
-This is close to the classical factor 2.
+$Cu_f^2=D\bar n^2=A\bar n^2$, so $u_f=\sqrt{A/C}\,\bar n$. For $hf\ll k_BT$, $\bar n\approx k_BT/(hf)$. Comparing with the classical law:
 
-Our balance has a second downward path: B u_f N₁ = AN₂ + B u_f N₂. In net form this is B u_f (N₁ − N₂) = AN₂. At high temperature N₂ approaches N₁, so absorption and stimulated emission nearly cancel. u_f must then grow without bound to balance spontaneous emission. **Stimulated emission** produces the −1.
+$$\sqrt{\frac AC}\,\frac{k_BT}{hf}=\frac{8\pi f^2}{c^3}k_BT\ \Rightarrow\ \frac AC=\left(\frac{8\pi hf^3}{c^3}\right)^2.$$
 
-### 3a)
+The radiation law is
 
-With three states in the upper level (prior knowledge on states of equal energy), N₂/N₁ = 3e^(−x). The balance is B₁₂u_fN₁ = AN₂ + B₂₁u_fN₂, so:
+$$u_f=\frac{8\pi hf^3}{c^3}\,\frac1{e^{hf/(k_BT)}-1}.$$
 
-u_f = A/(B₁₂N₁/N₂ − B₂₁) = **A/((B₁₂/3)e^x − B₂₁)**
+The prior knowledge $u_f=g\,hf\,\bar n$ gives this at once. The task asks for the route through the classical law, so I used that.
 
-For T → ∞, e^x → 1 and u_f must grow without bound. The denominator must therefore go to zero: **B₁₂ = 3B₂₁**.
+### Task 3b
 
-### 3b)
+The radiation in an oven depends only on the temperature, not on the wall material. These atoms are just another material. If they led to a different spectrum, two equally hot ovens joined through a narrow filter would develop a temperature difference by themselves. The second law forbids this.
 
-Now u_f = (A/B₂₁)/(e^x − 1). For small x, e^x ≈ 1 + x, so u_f ≈ (A/B₂₁) · k_BT/(hf). Setting this equal to 8πf²k_BT/c³ gives:
+### Task 4a
 
-**A/B₂₁ = 8πhf³/c³**
+$N_2/N_1=e^{-1}=0.368$. With $N=N_1+N_2$ this gives $N_1/N=0.731$ and $N_2/N=0.269$.
 
-**u_f = (8πhf³/c³) · 1/(e^(hf/(k_BT)) − 1)**
+The net change is proportional to $N_1-N_2$. With all atoms below, that difference is $N$ and the loss is $1.0\,\%$. Now the difference is $0.462\,N$, so the loss is **$0.46\,\%$**.
 
-### 3c)
+The beam cannot get stronger at any higher temperature: $N_2/N_1=e^{-x}<1$ always. The loss approaches zero but never turns into a gain.
 
-The equilibrium radiation in an oven depends only on T and f, not on the wall material (earlier block, second-law argument). The atoms belong to the wall. If walls made of different atoms gave different spectra, two ovens at the same temperature could create a temperature difference on their own. The atomic coefficients therefore have to fit the one law, here through B₁₂ = 3B₂₁.
+### Task 4b
 
-An equivalent view is that mode density, n̄ and hf contain nothing about the atoms. The path teaches both.
+Let $p$ be the fraction in the upper state. The third state is almost empty, so the lower fraction is $1-p$. The gain per pass is $1.0\,\%\cdot(2p-1)$. The beam grows if
 
-### 4a)
+$$1.0\,\%\cdot(2p-1)>0.60\,\%\ \Rightarrow\ p>0.80.$$
 
-The coefficients belong to the atom, so B₁₂ = 3B₂₁ also holds out of equilibrium.
+More than $80\,\%$ of the atoms must be in the upper state. At exactly $80\,\%$ the beam stays constant.
 
-- Loss: B₁₂u_f · 100 = 300 B₂₁u_f.
-- Gain: B₂₁u_f · 130 = 130 B₂₁u_f.
+### Task 4c
 
-Per 100 absorptions there are 130/300 · 100 ≈ 43 stimulated emissions. The beam therefore **loses about 57 photons per 100 absorptions**, although more atoms are in the upper level than in the lower one.
+Every stimulated emission moves one atom from the upper to the lower state. The stronger the beam, the more often this happens. The pump supplies only a fixed number of atoms per second, so the upper population falls and the gain per pass shrinks. When the gain has fallen to the $0.60\,\%$ mirror loss (at $p=80\,\%$), the beam stops growing.
 
-Amplification needs B₂₁N₂ > B₁₂N₁, that is **N₂/N₁ > 3**.
+In energy terms: the beam cannot gain more photons per second than the pump lifts atoms, while the mirror losses grow with the number of photons.
 
-### 4b)
+### What I would have preferred from the path
 
-In thermal equilibrium N₂/N₁ = e^(−x) < 1 for every finite T. The change in the beam, Bu_f(N₂ − N₁), is therefore always negative. Heating brings the ratio towards 1, so the gas becomes more transparent, but it **never amplifies**. The proposal cannot work.
-
-### 4c)
-
-After a long time the populations are steady:
-
-Bu_fN₁ = AN₂ + Bu_fN₂, so N₂/N₁ = Bu_f/(A + Bu_f) < 1.
-
-Brighter light moves the ratio towards 1 but never above it. Spontaneous emission always adds to the downward side. **Gas B cannot amplify the beam.** At most it becomes nearly transparent.
-
-### Methods
-
-I needed no method outside this block, the listed prior knowledge and school mathematics. The constants h, k_B and c given with the task are not needed numerically in any item.
+For 4a and 4b, one worked percentage example. For 4c, a sentence saying that the beam uses up the inversion. I had to supply both steps myself.
 
 ## 3. Gaps
 
-**Closing task: no gap found.** Every ingredient is available:
+There is no blocking gap. All of the following are minor, listed by importance.
 
-| Ingredient | Source |
-|---|---|
-| Stimulated/spontaneous = n̄ | Goal 2 |
-| Converting a ratio into a fraction | Prior knowledge |
-| The factor 3 for three states | Prior knowledge |
-| e^x ≈ 1 + x and the classical law | Prior knowledge |
-| Independence from wall material | Prior knowledge |
-| Gain and loss | Goal 3 |
+1. **The path never says that a growing laser beam reduces the inversion (4c).** Goal 3 says the light grows “zu einem starken Strahl” if gain exceeds loss, and stops there. The ingredients are present: the rate of stimulated emission, and the passage showing that bright light drives $N_1$ and $N_2$ together. But that passage concerns an attempt to *create* inversion, not a beam consuming it. A learner must make this transfer alone, and if the decisive idea is missed, the step earns nothing. This is the gap closest to blocking.
+   *Fix:* two sentences after the laser condition, on stimulated emission emptying the upper state until gain equals loss.
 
-Items 3a and 4a are harder because the degenerate case is never worked through. I do not count this as a gap, since the balance method and the state counting are both taught.
+2. **No quantitative model for gain and loss per pass (4a, 4b).** The learner has $Bu_f(N_2-N_1)$ per second. The learner must see alone that the *percentage* lost per pass is independent of the beam's strength and proportional to $N_1-N_2$, then calibrate it and compare it with a mirror loss. A likely error in 4a is to compute $1-e^{-1}=63\,\%$ of the original loss, forgetting that the atoms now missing below also add gain or using $N_1$ as if it were still $N$.
+   *Fix:* one short example, such as “a quarter of the atoms above: the net loss is half of that with all atoms below”.
 
-**Teaching path: two minor gaps.**
+3. **The claim about a weak beam and the hot substance has no reason.** This is the passage from “sofern der bei dieser Frequenz heller ist als das Licht, das aus dem Loch …”. It relies on “heller” for one direction and on radiation from a hole, and neither has been introduced. It follows in one line from goal 2: $N_2(1+n)-N_1n<0$ exactly when $n>\bar n$, where $n$ is the beam's photon number per mode. No closing-task item depends on it.
+   *Fix:* add that line, or shorten the passage.
 
-1. **Goal 3, "schwarzer Körper" (minor).** The term is used twice, in the brightness condition and in "Der Laser ist das Gegenstück zum schwarzen Körper". Neither this block nor the listed prior knowledge introduces it, and it is not among the stated school topics. The related idea of comparing a directed beam's brightness with thermal radiation is not explained either. A learner can probably read it as "an ideal oven", but the text never says so. No task item depends on it.
-2. **Goal 3, a "mode" with a direction (minor).** The prior knowledge defines modes as standing-wave patterns in a box. Goal 3 speaks of the mode of a travelling beam, fixed by frequency, direction and polarisation. That idea is not developed. The text openly asks the learner to accept from quantum theory that the added photon enters the same mode, but not what a travelling mode is. No task item depends on it.
+4. **“Mode” gets a direction without comment.** In the prior knowledge a mode is a standing wave given by three half-wave numbers and a polarisation. Goal 3 speaks of the “Mode, also … Frequenz, Richtung und Polarisation” of a running beam.
+   *Fix:* one clause saying that running waves can also be counted as modes, each with its own direction.
+
+5. **The method is not stated in general form (1, 2a, 3a).** Goals 1 and 2 always use one photon and the gap $hf$. A closing sentence would make the transfer explicit: write the rate of each process, equate up and down, insert the Boltzmann factor *with the atom's actual energy gap*, then test the hot and classical limits. This is optional, since the prior knowledge covers the Boltzmann factor for any $\Delta E$ and applying it here is a reasonable transfer task.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Second-step review: "Einsteins Weg zum selben Gesetz"
+# Independent review, block 12: “Einsteins Weg zum selben Gesetz”
 
-## 1. Comparison with the official solution
+## 1. Comparison
 
-| Item | My solution and the official one | Who is right |
-|---|---|---|
-| 1a | Same values and same argument | Both |
-| 1b | Same | Both |
-| 2a | Same law, growth factor and limit | Both |
-| 2b | Same factor. I argued with a second downward path and the net flow. The official solution says stimulated emission grows with the light | Both, equivalent |
-| 3a | Same | Both |
-| 3b | Same | Both |
-| 3c | I gave wall-material independence and the atom-free derivation. The official solution gives the first. The step accepts either | Both |
-| 4a | Same comparison, number and threshold | Both |
-| 4b | Same | Both |
-| 4c | I derived the steady-state ratio from the balance with spontaneous emission. The official solution only asserts that light at most equalises the populations | The conclusion is right in both. The official reason is thin because it does not say why equality cannot be exceeded |
+| Item | My first answer | Official answer | Verdict |
+|:--|:--|:--|:--|
+| 1 | $u_f=\sqrt{A/C}\,e^{-hf/(k_BT)}$, bounded, while Planck grows like $T$ | same | agree |
+| 2a | $\bar n=1/(\sqrt{D/A}\,e^x-1)$, the hot limit forces $D=A$ | $\bigl(\bar n/(1+\bar n)\bigr)^2=(A/D)e^{-2x}$, same conclusion | agree, equivalent route |
+| 2b | stimulated emission; without it $\bar n=e^{-x}$ | same | agree |
+| 2c | 4500 down, 4500 up, share 1/10 | same | agree |
+| 3a | $A/C=(8\pi hf^3/c^3)^2$, Planck's law | same | agree |
+| 3b | material independence, second-law argument | same | agree |
+| 4a | 0.46 %, never amplifies by heating | same | agree |
+| 4b | upper share above 80 % | same | agree |
+| 4c | the beam empties the upper state until gain equals loss; also the pump-rate argument | same, both accepted | agree |
 
-I found no mathematical or physical error in the official solution or the step texts, and no mismatch with the task text. The step points add to 12.
+No result differs. The model solution is correct.
 
-## 2. Grade of my first solution
+## 2. Grade of my own solution
 
-| Step | Points |
-|---|---|
-| `transitions-count` | 0.75 / 0.75 |
-| `upper-share` | 0.5 / 0.5 |
-| `without-stimulation` | 2.25 / 2.25 |
-| `hot-balance` | 0.75 / 0.75 |
-| `three-upper-states` | 2.25 / 2.25 |
-| `full-law` | 1.25 / 1.25 |
-| `same-law` | 0.5 / 0.5 |
-| `net-count` | 2.25 / 2.25 |
-| `net-number` | 0.5 / 0.5 |
-| `no-heating` | 0.5 / 0.5 |
-| `no-bright-light` | 0.5 / 0.5 |
-| **Total** | **12 / 12** |
-
-A learner who followed the path and worked this way would pass.
+| Step | Points | Remark |
+|:--|:--|:--|
+| `without-stimulation` | 2.25 / 2.25 | $2hf$, root, comparison |
+| `both-rates` | 2.25 / 2.25 | balance, root, hot-limit reason |
+| `minus-one` | 0.5 / 0.5 | |
+| `transitions-count` | 0.5 / 0.5 | |
+| `upper-share` | 0.5 / 0.5 | |
+| `full-law` | 2.25 / 2.25 | prefactor taken from the classical law |
+| `same-law` | 0.25 / 0.25 | |
+| `warm-gas` | 0.75 / 0.75 | |
+| `net-count` | 2.25 / 2.25 | |
+| `steady-beam` | 0.5 / 0.5 | |
+| **Total** | **12 / 12** | passed |
 
 ## 3. Fair grading
 
 ### (a) Other correct methods
 
-- **Equivalent routes receive full credit.** Examples are the two-process balance written as the full balance with B₂₁ = 0, the growth factor in 2b from the classical limit, and a pair-by-pair gain and loss count in 4a.
-- **Comparing with the known Planck law in 3a or 3b scores nothing for that step.** This is fair, because the task expressly requires the high-temperature behaviour in 3a and the classical law in 3b.
-- **The net-flow explanation in 2b** is not the wording of `hot-balance`. The equivalence rule covers it.
+- **Task 1:** comparing the ratio to Planck's law at different temperatures is explicitly accepted.
+- **Task 2a:** solving for $\bar n$ with $\sqrt{D/A}$ first, as I did, satisfies the criterion.
+- **Task 2c:** both the balance and $e^{x}=3$ are accepted.
+- **Task 3a:** $u_f=g\,hf\,\bar n$ from the prior knowledge is correct physics but earns nothing. This is fair, because the task explicitly demands the classical limit.
+- **Task 4:** population fractions or $N_2/N_1$ give the same results. Counting a full round trip (two passes, two mirrors) also works. The pump-rate argument in 4c is accepted.
+- **Task 2a, problem case:** writing the balance and inserting the known $\bar n$ from the earlier block to read off $D=A$ is not clearly scored (see Findings).
 
-### (b) Small errors
+### (b) Small slips
 
-Single slips cost at most 0.5, and follow-on work keeps its points. The probes below show this.
+| Slip | Cost |
+|:--|:--|
+| $hf$ for $2hf$, carried through correctly | 0.5 + 0.25 = **0.75** (see Findings) |
+| only $\sqrt{A/C}$ given, or final law missing | 0.25 |
+| rearranging slip in 4b | 0.5 |
+| 4a gives 0.63 % (lower state taken as still holding all atoms) | 0.5, keeps 0.25 |
+| $e^{-x}$ for $e^{-2x}$ only in 2c, then share 1/4 | 0.25 |
 
-### (c) Omission, alternative and error probes
+### (c) Omission probes (pass mark 10, declared ceiling 9.75)
 
-Every script is fully correct except for what is listed.
+| Performance | Best script lacking exactly it | Points | Holds? |
+|:--|:--|:--|:--|
+| `balance` | no two-process balance or comparison in task 1, all else right | 9.75 | yes |
+| `coefficients` | three-process balance set up and solved, $D=A$ simply taken from the task text without reason | **11.5** | **no** |
+| `prefactor` | prefactor quoted from Planck's law; 3b right | 9.75 | yes |
+| `amplification` | 4b only demands $N_2>N_1$; 4a and 4c right | 9.75 | yes |
 
-**Performance `balance`** (declared partial 1.5, ceiling 9.75)
+For `coefficients`, the ceiling of 9.75 holds only if the whole of `both-rates` is lost. The performance is named after deriving the coefficient ratio, and omitting that derivation costs only 0.5.
 
-| Probe: what the candidate wrote | Affected steps and points | Total |
-|---|---|---|
-| Omission: quotes the Wien form for the imagined world, gives factor and limit, writes no two-process balance anywhere | `without-stimulation` 0; `transitions-count` 0.75; `hot-balance` 0.75 | 9.75 |
-| Omission: balance and law, neither consequence | `without-stimulation` 0 | 9.75 |
-| Further part missed: balance, law, factor, no limit | `without-stimulation` 2.0 | 11.75 |
-| Alternative: full balance with B₂₁ = 0 | none | 12 |
-| Slip: one exponential evaluated wrongly in 2a | `without-stimulation` 1.75 | 11.5 |
+**Further parts a passing script can miss**, each set leaving at least 10 points:
 
-The ceiling is correct and attainable, and it is below 10. Neither of the other two steps establishes the two-process balance. The third script still shows the misfit through its factor, so it does not lack the core.
+- `warm-gas`, `steady-beam`, `minus-one` and `same-law` together (2.0, giving exactly 10). This includes “heating never amplifies” and “the $-1$ comes from stimulated emission”.
+- `minus-one`, `transitions-count`, `upper-share` and `same-law` together (1.75, giving 10.25).
 
-**Performance `coefficients`** (declared partial 2.25, ceiling 9.75)
+## 4. Gaps from step 1
 
-| Probe: what the candidate wrote | Affected steps and points | Total |
-|---|---|---|
-| Omission: only states B₁₂ = 3B₂₁, then writes the law and does the small-x comparison | `three-upper-states` 0; `upper-share` 0.5; `full-law` 1.25; `same-law` 0.5 | 9.75 |
-| Alternative: divides the balance by u_f and lets u_f grow without bound, and also solves for u_f | none | 12 |
-| Method not allowed by the task: matches coefficients with Planck's law | `three-upper-states` 0 | 9.75 |
-| Slip: factor 3 correct at the start, lost in rearranging, so B₁₂ = B₂₁ | `three-upper-states` 1.75; `full-law` 1.25; `net-count` 2.25; `net-number` 0.5 | 11.5 |
-| Misconception: factor 3 never used | `three-upper-states` 0; later steps follow the candidate's own ratio | 9.75 |
+1. **A growing beam reduces the inversion (4c):** this stands. The model solution needs exactly this transfer. The rates are taught and the step is worth only 0.5.
+2. **No worked percentage example (4a, 4b):** this stands, but it is mild. $Bu_f(N_2-N_1)$ is taught, and the task gives the calibration value and allows adding percentages.
+3. **Weak-beam claim without a reason:** this stands. No task item depends on it.
+4. **“Mode” with a direction:** this stands as a note.
+5. **General method not stated:** I withdraw this as a gap. The prior knowledge gives the Boltzmann factor for any $\Delta E$, and applying it is a fair transfer.
 
-The ceiling is correct and attainable. The small-x comparison does not establish the high-temperature derivation. The slip is one error carried forward. It also makes 4a easier, and the gas is then judged to amplify.
-
-**Performance `amplification`** (declared partial 1, ceiling 9.25)
-
-| Probe: what the candidate wrote | Affected steps and points | Total |
-|---|---|---|
-| Omission: judges gas C only by occupation per upper state, with no photon gain or loss; 4b and 4c correct | `net-count` 0; `net-number` 0; `no-heating` 0.5; `no-bright-light` 0.5 | 9.25 |
-| Ignores the ratio it derived in 3a | `net-count` 0; `net-number` 0 | 9.25 |
-| Alternative: gain and loss for each of three state pairs | none | 12 |
-| Slip: arithmetic error in the per-100 number only | `net-number` 0 | 11.5 |
-| Slip: threshold inverted after a correct comparison | `net-count` 1.75 | 11.5 |
-
-The ceiling is correct and attainable. Working out the photons lost per 100 absorptions is itself a gain and loss comparison. A script with that evidence therefore does not lack the core. Even a grader who gave it `net-number` alone would reach only 9.75.
-
-No script lacking a core can pass, and each of the three goals has its own indispensable performance.
-
-## 4. Gaps again
-
-The official solution and the rubric use nothing beyond the block, the listed prior knowledge and school mathematics. Part B does not change my gap list:
-
-- **Closing task:** no gap. The case with three upper states is new to the learner, but it can be solved with the prior knowledge on states of equal energy.
-- **Teaching path:** two minor points in goal 3, the unexplained "schwarzer Körper" and the undeveloped idea of a travelling mode. No task item depends on either.
+The model solution uses nothing untaught. The scoring demands nothing the task does not ask for.
 
 ## 5. Cards
 
-All three cards are physically correct and consistent with the lessons. All come from this block, so none needs deferred release. The second card leaves out that its ratio statement refers to thermal radiation.
+All three cards are correct and fit the lessons. Card 2 rightly limits its statement about the $-1$ to Einstein's derivation, so it does not clash with the earlier counting explanation. Card 3 asks about the substance itself, so $N_2>N_1$ is right there; the mirror losses of 4b are a separate condition.
 
 ## Findings
 
-- **note** · step `no-bright-light` · The step, like the official 4c, gives full credit to the claim that light at most equalises the populations, without requiring why (spontaneous emission also acts downward). · Reason for the label: the claim is correct and no wrong script gains from it; this is a wish for more demand.
-- **note** · step `without-stimulation` · One of the two consequences, for instance the fixed upper limit, can be left out for only 0.25, so the script still passes. · Reason for the label: the remaining factor still shows the misfit, so only a further part of the goal is missable, not the core.
-- **note** · step `hot-balance` · Attributing the −1 to stimulated emission, which goal 2 names, is worth only 0.25 and can be missed in a passing script. · Reason for the label: it is asked and scored, and it is not the core of goal 2.
-- **note** · step `no-heating` · That heating never suffices, part of goal 3, can be missed with a total of 11.5. · Reason for the label: it is asked and scored; the goal's core is carried by `net-count`.
-- **listed (E)** · step `hot-balance` · The step names one explanation (stimulated emission grows with the light) and does not mention the equivalent net-flow argument. · Reason for the label: the equivalence rule lets a careful grader credit it, so no correct script should be graded down.
-- **listed (E)** · step `three-upper-states` · A factor 3 inverted already in the starting ratio is not explicitly classed as a missing factor or a small error, and the readings give 9.75 or 11.5 for a script that then works on consistently. · Reason for the label: the slip clause applies only when the factor is correct at the start, so a careful grader reaches zero for this step.
-- **listed (E)** · step `net-count` · It is not stated whether a purely numerical per-100 comparison, without the symbolic gain and loss terms, meets the required comparison, which overlaps with `net-number`. · Reason for the label: it is an equivalent comparison that a careful grader accepts, and the script fails or passes correctly under the declared ceiling either way.
-- **note** · goal "Aus der Bilanz das Plancksche Gesetz gewinnen" · The case with several upper states is never practised in a lesson, yet forgetting the factor 3 loses all of `three-upper-states` and leaves 9.75, even if the rest of the method is shown. · Reason for the label: the factor follows from secured prior knowledge and the lessons warn of the case, so the path can be walked; this concerns demand and point distribution.
-- **note** · step `net-count` · With the candidate's own wrong ratio (equal coefficients), 4a becomes much easier and the wrong verdict that gas C amplifies still earns full follow-on points. · Reason for the label: this follows the stated follow-on rule, and a script that never used the factor 3 still fails.
-- **note** · goal "Begründen, wann Licht beim Durchgang durch Atome stärker wird" · Pumping through a third state and the laser principle are not asked in the closing task. · Reason for the label: a part of a lesson that is not asked does not affect the proof of the goal's core.
-- **note** · goal "Begründen, wann Licht beim Durchgang durch Atome stärker wird" · The term "schwarzer Körper" is used without being introduced in the block or the listed prior knowledge. · Reason for the label: it occurs in side remarks that no task item needs, so the path can still be walked.
-- **note** · goal "Begründen, wann Licht beim Durchgang durch Atome stärker wird" · A mode of a travelling beam with a direction is used, while the prior knowledge develops only standing-wave modes. · Reason for the label: the text openly takes the point from quantum theory and no task item depends on it.
-- **listed (E)** · goal "Begründen, wann Licht beim Durchgang durch Atome stärker wird" · The sentence that thermal matter "always" weakens a beam, provided the beam is bright enough, is hard to parse. · Reason for the label: the statement is physically correct with its condition, and the task lets spontaneous emission be neglected, so it leads to no wrong answer.
-- **listed (F)** · card "Was sagt die mittlere Photonenzahl …" · The card gives the ratio of stimulated to spontaneous emission as the mean photon number without saying that this refers to thermal radiation. · Reason for the label: the course defines that mean only for thermal equilibrium, so a careful learner will not be misled.
+- **blocking** · Indispensable performance `coefficients` and step `both-rates` · The performance is “Aus der Bilanz mit allen drei Vorgängen das Verhältnis der Koeffizienten herleiten” with a ceiling of 9.75, but for the reason behind $D=A$ the step says only “Fehlt diese Begründung, kostet das $0{,}5$”, and the task already states “dass $D=A$ sein muss”, so a script without that derivation gets 11.5 · Reason for the label: the task can be passed without the named ability. Either the reason for $D=A$ must carry enough weight, or the performance must be redefined as setting up and solving the balance, with the coefficient argument declared secondary.
+- **blocking** · Step `both-rates`, script that inserts the known $\bar n$ · “Keine Punkte gibt es, wenn die Quadrate verloren gehen oder wenn das Ergebnis ohne diese Bilanz dasteht” does not settle a script that writes the balance, inserts $\bar n=1/(e^x-1)$ from the earlier block and reads off $D=A$; one grader can give 1.75 (balance present, reason missing) and another 0 (nothing derived from the balance) · Reason for the label: the totals are 11.5 or 9.75, so two careful graders can differ between pass and fail. The criterion should say what this script gets.
+- **blocking** · Step `full-law` against the task text and the “Bewertungsgrundsatz” · “Ebenso viel kostet es, wenn wegen $hf$ statt $2hf$ im Boltzmann-Faktor $4\pi hf^3/c^3$ herauskommt und damit richtig weitergerechnet ist” contradicts “Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte” and “höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht” · Reason for the label: one slip costs 0.75 although the learner is promised at most 0.5. A grader following the general rule and one following the criterion can reach 10.0 or 9.75 for the same script (with 1.5 points lost elsewhere).
+- **listed** · Goal 3 and task 4c · The path says light grows “zu einem starken Strahl aus gleichen Photonen” but never says that the growing beam uses up the inversion · Reason for the label: a careful learner can infer it from the rate $Bu_f(N_2-N_1)$, and the step is worth only 0.5.
+- **listed** · Goal 3, “Heizen hilft nicht” · “sofern der bei dieser Frequenz heller ist als das Licht, das aus dem Loch eines ebenso heißen Ofens kommt” is given without a reason, and radiation from an oven's hole is not explained in the texts shown · Reason for the label: the statement is correct and no task item depends on it. One line would justify it: $N_2(1+n)<N_1n$ exactly when $n>\bar n$.
+- **note** · Goal 3 and tasks 4a, 4b · No worked example turns “$B\,u_f\,(N_2-N_1)$” into a percentage change per pass or compares it with a loss · Reason for the label: this is a reasonable transfer, and the task supplies the calibration value.
+- **note** · Goal 3, “Gewinn und Verlust” · “in derselben Mode, also mit gleicher Frequenz, Richtung und Polarisation” gives a mode a direction, whereas earlier a mode was a standing wave · Reason for the label: it is a small terminology step that affects no result.
+- **note** · Scoring, pass mark · A script can miss `warm-gas`, `steady-beam`, `minus-one` and `same-law` together and still pass with exactly 10 · Reason for the label: none of these is a declared core on its own, but the course authors should know that the $-1$ attribution and “heating never amplifies” can both be absent.
+
+Verdict: not confirmed
+
+## One question on the corrections
+
+**Yes, the verdict changes.** All three blocking findings are removed, and the changed passages create no new blocking problem.
+
+## 1. The blocking findings
+
+**(1) $D=A$ without a reason: removed.**
+- Script: sets up $D\bar n^2N_1=A(1+\bar n)^2N_2$, takes $D=A$ from the task text, takes the root, solves for $\bar n$, and does everything else correctly.
+- Points: `both-rates` 1.75, total **11.5**.
+- The total is unchanged, but the indispensable performance is now "die mittlere Photonenzahl herleiten", and this script does that. The earlier answer named this redefinition as one possible remedy. The high-temperature reason is still taught, asked for and worth 0.5. Goal 2 does not name it as a separate ability.
+- A script that really lacks the derivation loses all of `both-rates` and reaches at most **9.75**. It can keep `upper-share` and `minus-one` (the declared partial points of 1).
+
+**(2) Inserting the known $\bar n$: removed.**
+- Script: writes the balance, inserts $\bar n=1/(e^x-1)$, reads off $D=A$, and does everything else correctly.
+- The new clause gives `both-rates` 0, so the total is **9.75**. The general rule that a "no points" condition overrides partial points settles this.
+
+**(3) $hf$ instead of $2hf$ charged twice: removed.**
+- Script: uses $e^{-x}$ in tasks 1 and 2a and carries it through to $\bar n=1/(e^{x/2}-1)$ and $\sqrt{A/C}=4\pi hf^3/c^3$.
+- Points: 1.75 (`without-stimulation`) + 2.25 (`both-rates`) + 1.5 (three 0.5 steps) + 2.25 (`full-law`) + 0.25 + 0.75 + 2.25 + 0.5 = **11.5**.
+- If the slip first occurs in 2a, `both-rates` takes the 0.5 instead, with the same total. This now matches the promise of at most 0.5 in one step.
+
+## 2. The changed passages
+
+- **Graders.** A script might justify $D=A$ by the known $\bar n$ but still solve the balance for $\bar n$. The new clause does not apply, because $\bar n$ was derived. Only the required reason is missing, so it gets 1.75.
+- **Task 4a.** "Im Gas Photonen gewinnen statt verlieren" removes the other reading of "stärker werden", namely "stronger than at $hf=k_BT$". The task, model solution and `warm-gas` now agree.
+- **Task 4b.** "Mehr als welcher Anteil" fits "mehr als $80\,\%$" in the model solution and `net-count`.
+- **`full-law`.** "Dieser Fehler ist schon abgezogen" holds whether the slip arose in task 1 or task 2.
+- **`steady-beam`.** "Auf Dauer" makes the pump-rate argument correct, since a stored inversion can briefly deliver more. It adds no new demand on the learner.
+- **`same-law`.** It states that material independence need not be proved, which matches what task 3b asks.
+- **Ceilings.** All four remain 9.75. I found no new way to pass without an indispensable performance, and nothing untaught or unasked is demanded.
+- **Prior knowledge.** The added sentence on zero half-wave numbers is correct and does not affect this block's scoring.
+- **Languages.** German and English have the same meaning in the changed passages.
+
+## 3. The rest of the earlier answer
+
+I see no reason to doubt its solution or its remaining remarks. Its statements on the $hf$ slip (0.75) and the `coefficients` ceiling are superseded by the points above.
+
+One addition concerns its first listed finding. Goal 3 already says that under ever brighter light "nähern sich $N_1$ und $N_2$ an". This gives the learner more help with task 4c than the earlier answer mentioned, so "listed" is safe.
+
+## Findings
+
+- **listed** · Goal 3 and task 4c · The laser passage says "wächst es zu einem starken Strahl aus gleichen Photonen an" but not that the growing beam reduces the inversion · Reason for the label: the learner can infer this from the rates and from the passage on bright light, and the step is worth 0.5.
+- **listed** · Goal 3, "Heizen hilft nicht" · "sofern der bei dieser Frequenz heller ist als das Licht, das aus dem Loch eines ebenso heißen Ofens kommt" is given without a reason · Reason for the label: the statement is correct and no task item depends on it.
+- **note** · Goal 3 and tasks 4a, 4b · No worked example turns "$B\,u_f\,(N_2-N_1)$" into a percentage change per pass · Reason for the label: this is a reasonable transfer, and the task supplies the calibration value.
+- **note** · Goal 3, "Gewinn und Verlust" · "in derselben Mode, also mit gleicher Frequenz, Richtung und Polarisation" gives a mode a direction, while earlier a mode was a standing wave · Reason for the label: it affects no result.
+- **note** · Scoring, "Die Bestehensgrenze liegt bei $10$ von $12$ Punkten" · A script can miss `warm-gas`, `steady-beam`, `minus-one` and `same-law` together and still pass with exactly 10 · Reason for the label: none of these is a declared core on its own.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-# Audit: German and English editions of building block 12
+# Comparison of the German and English editions, block 12
 
-I compared the two editions by reading them side by side. All arithmetic was done by hand.
+I found no divergence that changes what a learner or grader would understand or how a script is scored. There are three style notes. I compared the pictures only through their titles and descriptions, because I did not see the images.
 
-## Framing, big question and images
+## Frame and goal texts
 
-| Item | Check | Result |
+| Place | Compared | Result |
 |---|---|---|
-| Big question | Light must be able to make an excited atom emit even more light | Same |
-| Index and catalog description | Block 12 of 13, Part II; count transitions, three upper states, three gases, pass mark 10 of 12 | Same |
-| Image "One way up, two ways down" | Absorption goes up; spontaneous emission goes down with one photon; stimulated emission has one photon in and two out | Same |
-| Image "Two up, three down" | n̄ = 2; 3 atoms below × 2 = 6 up, 2 above × 3 = 6 down | Same |
-| Image "More above than below" | More atoms below weakens the beam; more above strengthens it | Same |
+| Title, course, part, big question | Wording and block position (12 of 14) | Same |
+| Goal 1: title, can-statement, "Two states", "Up", "Down" | States, $E_2-E_1=hf$, rates $B_{12}u_fN_1$ and $AN_2$, dependence on temperature | Same |
+| Goal 1: "The balance", "Something is wrong", "What the problem is" | Conditions, limit $A/B_{12}$, bound $AN$, need for a second way down | Same |
+| Goal 1: stimulated emission, "In numbers" | $B_{21}u_fN_2$, full balance, 4000 / 9000 / 5000 | Same; $9000-4000=5000$ |
+| Goal 2: title, can-statement, solving, "Very hot" | $u_f=A/(B_{12}e^x-B_{21})$, $B_{12}=B_{21}$ with its one-state condition | Same |
+| Goal 2: "Prefactor", "Connection with the mode" | $A/B=8\pi hf^3/c^3$, validity outside equilibrium, $N_1\bar n=N_2(1+\bar n)$, reference to the earlier game | Same. I could not check the game's English name against the earlier block. |
+| Goal 2: example, visible light | $\bar n=1$, $q=\tfrac12$, 3000 K, 0,001 / 0.001 | Same; value plausible for red light |
+| Goal 3: title, can-statement, "Gain and loss", three cases | Mode, phase, what is taken from quantum theory, $Bu_f(N_2-N_1)$, population inversion | Same. The second German synonym "Besetzungsumkehr" needs no English counterpart. |
+| Goal 3: degeneracy, "Heating does not help" | Restriction to one state each, 0,14 and 0,90, brightness condition, own glow | Same; $e^{-2}=0.135$, $e^{-0.1}=0.905$ |
+| Goal 3: "A trap", continuous light | $\bar n=10$, 11 and 11, $N_2/N_1=Bu_f/(A+Bu_f)$ | Same |
+| Goal 3: detour, "Back to the oven" | Third state, pumping, losses, laser, coherence, equilibrium versus disturbed equilibrium | Same |
 
-## Learning goals
+## Pictures and prior knowledge
 
-**Goal 1, balance.** Both ask the learner to balance the transitions and show that spontaneous emission alone does not fit Planck's law.
-- Both give the same N₂/N₁, B₁₂u_fN₁, AN₂ and B₂₁u_fN₂.
-- Both give the same two-process result, u_f = (A/B₁₂)e^(−x).
-- Both keep the negations: B₁₂ does not depend on temperature, spontaneous emission needs no light, and u_f stays below A/B₁₂.
-- Both give the upper bound of AN transitions down.
-- Numbers: 9000 − 4000 = 5000 in both.
-
-**Goal 2, Planck's law from the balance.** The goal statements match.
-- Both give u_f = A/(B₁₂eˣ − B₂₁).
-- Both state B₁₂ = B₂₁ only under the condition of one state per energy.
-- Both give A/B = 8πhf³/c³ and say the ratio also holds without equilibrium.
-- Both give N₁n̄ = N₂(1 + n̄), the example n̄ = 1 with N₂/N₁ = ½, and n̄ ≈ 0.001 for red light at 3000 K.
-
-**Goal 3, amplification.** Both require a population inversion and say heating is never enough.
-- Gain minus loss is Bu_f(N₂ − N₁) in both, with the same three cases.
-- Both take the "same mode" property from quantum theory.
-- Both limit the result to one state per energy.
-- Heating values are 0.14 and 0.90 in both.
-- Both state the black-body brightness condition and the distinction between own glow and amplification.
-- Both give N₂/N₁ = Bu_f/(A + Bu_f) < 1.
-- The pumping, mirror and laser statements match.
-
-## Prior-knowledge goals (24)
-
-| Goal (English short name) | Checked | Result |
+| Place | Compared | Result |
 |---|---|---|
-| Boltzmann factor | 4.14 and 2.87·10⁻²¹ J; 0.50, 0.25, 0.71; inverse formulas; limits | Same |
-| Probabilities from ratios | 4/7, 2/7, 1/7; 4ε/7; 0.11, not 0.1 | Same |
-| States of equal energy | g₂/g₁ formula; CO values at 300, 10 and 3 K; 32 % | Same |
-| Counting reservoir ways | 10, 5, 1; total 16; binomials | Same |
-| Large reservoir | Givers over takers; 2000/4001, 1999/4002; model limit | Same |
-| Exponential function | w(a+b) = w(a)w(b); 0.71, 0.35; 0.49, 0.7, 0.24, 0.07 | Same |
-| Density with height | Half-height formula; 5.7 km; 2.67·10²⁰ J⁻¹ | Same |
-| β = 1/(k_BT) | Both pressure slopes; 3.77·10⁻²¹ J | Same |
-| Velocity distribution width | σ² = k_BT/m; 298, 597, 422 m/s; 600 K | Same |
-| Equipartition | Conditions; 3k_BT/2 and k_BT; 64 nm | Same |
-| Speed distribution | v² e^(…); factors 4, 0.51, 2.0, 0.067, 0.27 | Same |
-| Spectral curve | 79 and 184 µJ/m³; no energy at a single frequency | Same |
-| Only temperature matters | Filter argument and second law | Same |
-| Three factors | g·n̄·E; example values; mean occupation is not the occupied fraction | Same |
-| Standing waves | √(Σm²) = 2L/λ; 122 THz | Same |
-| Shell counting | Zero-index rules; πr²Δr; 7.6·10⁸ | Same |
-| Density of modes | 8πf²/c³; 2.8·10³; independent of oven size | Same |
-| Classical prediction | k_BT per mode; all table values | Same |
-| Infinite energy | Factor of 8; convergence caveat | Same |
-| Energy steps | x = 1, 0.05, 3, 10; frozen modes; no saving up | Same |
-| Exactly n photons | (1 − q)qⁿ; at least n is qⁿ; numerical examples | Same |
-| Mean photon number | n̄ = q(1 + n̄); origin of −1; both estimates | Same |
-| Planck from three factors | Factor values; where each assumption sits; zero-point energy | Same |
-| Limiting cases | Rayleigh-Jeans, Wien, table, ratios, e⁵ ≈ 150 | Same |
+| "Ein Weg hinauf, zwei Wege hinab" | Title, three panels, photon counts | Same |
+| "Zwei hinauf, drei hinab" | $\bar n=2$, arrows 2 up and 1+2 down, atoms 2 : 3, six transitions each way | Same and consistent |
+| "Mehr oben als unten" | Title, two materials, both outcomes | Same |
+| "Builds directly on" (3 places) | Referenced goal titles | Same |
+| Prior knowledge | All 24 titles and IDs, "Portion" / "portion", the knowledge rule | Same |
 
-## Closing task and model solution
+## Closing task
 
-| Item | What is asked | Solution check |
+| Place | Compared | Result |
 |---|---|---|
-| Instructions | Show work; 0.5 slip cap; follow-through; calculator allowed; no time limit; same constants | Same |
-| 1a | n̄ = 0.25, 8000 spontaneous | 0.25 × 8000 = 2000; 8000 + 2000 = 10 000, in both |
-| 1b | Fraction in upper state | 0.25/1.25 = 1/5, so the fraction is 1/6 ≈ 17 %, in both |
-| 2a | Law without stimulated emission; hf = 0.10 k_BT, temperature doubled | e^0.05 ≈ 1.05; limit A/B₁₂, in both |
-| 2b | Factor in our world and origin of −1 | 0.1052/0.0513 ≈ 2.05, in both |
-| 3a | Three equivalent upper states | N₂/N₁ = 3e^(−x) and B₁₂ = 3B₂₁, in both |
-| 3b | A/B₂₁ and the full law | 8πhf³/c³, in both |
-| 3c | Why the same law results | Independence from wall material, in both |
-| 4a | 100 lower to 130 upper | 100 × 130/300 ≈ 43; loss ≈ 57; threshold N₂ > 3N₁, in both |
-| 4b | Can heating make gas A amplify? | No, N₂/N₁ < 1 at every temperature, in both |
-| 4c | Gas B under bright light only | No, the populations can at most equalize, in both |
+| Introduction | Two photons at once, $2hf$, "nothing else", equilibrium | Same |
+| Task 1 | Rates $AN_2$ and $Cu_f^2N_1$, both demands | Same |
+| Task 2, a–c | $1+\bar n$, $A(1+\bar n)^2$, $D\bar n^2$, $D=A$, 0,5 / 0.5, 2000, three questions in c | Same |
+| Task 3, a–b | $Cu_f^2=D\bar n^2$, classical law, $hf\ll k_BT$ | Same |
+| Task 4, a–c | 1,0 %, $hf=k_BT$, 0,60 %, simplifications, "share" asked for | Same meaning (style note on b) |
+| Instructions and constants | Work required, 0,5 rule, follow-through, calculator, time, $h$, $k_B$, $c$ with units | Same |
 
-## Scoring rules
+The doubled heading "Closing task · Closing task" in the English file looks like a result of how the file was assembled, so I did not count it.
 
-**General rules.** These match in both editions:
-- Equivalent methods earn the same points, and rounding costs nothing.
-- A slip costs at most 0.5, only in its own step, with follow-through.
-- A result without work or reason earns nothing, as does information copied from the task.
-- "No points without X" overrides partial credit.
-- A maintained misconception earns nothing, including in later steps that only reuse its value.
-- Explicitly allowed own values always count.
+## Model solution and scoring
 
-| Step | Points | Criteria compared | Result |
-|---|---|---|---|
-| `transitions-count` | 0.75 | 0.25 + 0.5; route via 1 + 1/n̄ accepted | Same |
-| `upper-share` | 0.5 | Recognizable method required | Same |
-| `without-stimulation` | 2.25 | −0.25 for one missing conclusion; zero if both or the balance are missing | Same |
-| `hot-balance` | 0.75 | Three parts of 0.25 | Same |
-| `three-upper-states` | 2.25 | Zero without balance, factor 3 or inference; −0.5 for factor lost in rearranging; bare statement insufficient | Same |
-| `full-law` | 1.25 | 1 + 0.25; zero if quoted without the comparison | Same |
-| `same-law` | 0.5 | Two accepted justifications; second law need not be repeated | Same |
-| `net-count` | 2.25 | Own ratio; −0.5 without threshold; zero without comparison or if ratio is ignored | Same |
-| `net-number` | 0.5 | Own ratio | Same |
-| `no-heating` | 0.5 | Below 1 at every temperature | Same |
-| `no-bright-light` | 0.5 | At most equal populations | Same |
-
-The points total 12 and the pass mark is 10 in both editions.
-
-## Indispensable performances
-
-| Performance | Value of its steps | Ceiling check | Result |
-|---|---|---|---|
-| `balance` | 0.75 + 2.25 + 0.75 = 3.75 | 12 − 3.75 + 1.5 = 9.75 < 10 | Same |
-| `coefficients` | 0.5 + 2.25 + 1.25 + 0.5 = 4.5 | 12 − 4.5 + 2.25 = 9.75 < 10 | Same |
-| `amplification` | 2.25 + 0.5 + 0.5 + 0.5 = 3.75 | 12 − 3.75 + 1 = 9.25 < 10 | Same |
-
-Omitted performances, correct alternatives and minor slips are therefore graded the same way in both languages.
+| Place | Compared | Result |
+|---|---|---|
+| Catalog description, grading principle | Pass mark, partial credit, misconceptions, own values | Same |
+| Solutions 1, 2a–c | All formulas and arguments; 4500, $\tfrac19$, one tenth | Same, recomputed |
+| Solutions 3a–b, 4a–c | $\sqrt{A/C}$, 0,37, 0,46, 80 %, steady state | Same, recomputed |
+| `without-stimulation`, `both-rates` | 2.25 each, deductions of 0.5, no double deduction, exclusions | Same |
+| `minus-one`, `transitions-count`, `upper-share` | 0.5 each, split 0.25 + 0.25 | Same |
+| `full-law`, `same-law` | 2.25 and 0.25, deduction of 0.25, $4\pi hf^3/c^3$ follow-through, exclusions | Same |
+| `warm-gas`, `net-count`, `steady-beam` | 0.75, 2.25, 0.5, splits, exclusions, alternative argument | Same |
+| Point total | Sum of the ten criteria | 12 in both |
+| Indispensable performances | Four titles, steps, goals, partial points | Same; all four ceilings recompute to 9.75 |
 
 ## Cards
 
-| Card | Check | Result |
+| Card | Compared | Result |
 |---|---|---|
-| 1, three processes | Same three rates; only spontaneous emission needs no light | Same |
-| 2, n̄ and −1 | n̄ stimulated per spontaneous emission; −1 from stimulated emission | Same |
-| 3, amplification | One state each; N₂ > N₁; equilibrium ratio always below 1 | Same |
+| 1: three processes | Front, three rates, "needs no light" | Same |
+| 2: $\bar n$ and the $-1$ | Front, ratio, one-state condition | Same |
+| 3: amplification | Front, $N_2>N_1$, population inversion, $e^{-hf/(k_BT)}<1$ | Same |
 
 ## Divergences
-None.
+
+- **note** · Closing task 4b · "Mehr als welcher Anteil der Atome muss im oberen Zustand sein, damit der Strahl mit der Zeit stärker wird?" · "More than what share of the atoms must be in the upper state for the beam to become stronger over time?" · The meaning is the same, but the English word order is stiff. Proposed: "Above what share of atoms in the upper state does the beam become stronger over time?"
+- **note** · Goal 3, "A trap" · "Die stimulierte Emission gewinnt hier gegen die spontane und verliert trotzdem gegen die Absorption." · "Here stimulated emission wins against spontaneous emission and still loses against absorption." · "Wins against / loses against" follows the German closely. Proposed: "Here stimulated emission beats spontaneous emission and still loses to absorption."
+- **note** · Goal 2, "Solving the balance" and "The prefactor"; scoring `both-rates` · "setze $N_1/N_2=e^x$ … ein", "Setze ein", "eingesetzt ist" · "insert $N_1/N_2=e^x$", "Insert this", "is inserted into the balance" · The usual English term in algebra is "substitute". Proposed: "substitute $N_1/N_2=e^x$", "Substitute this", "is substituted into the balance".
 
 English edition: equivalent

@@ -57,27 +57,39 @@
           "goalIds": [
             "d215208f-6352-55ad-a038-5f918fe490d9"
           ],
-          "label": "Die Möglichkeiten des Speichers zählen und daraus die Wahrscheinlichkeiten gewinnen",
-          "labelEn": "Count the ways of the reservoir and obtain the probabilities from them",
+          "label": "Zu jedem Zustand die Möglichkeiten des Speichers zählen und daraus die Wahrscheinlichkeiten gewinnen",
+          "labelEn": "For every state, count the ways open to the reservoir and obtain the probabilities from them",
           "steps": [
-            "equal-likelihood",
-            "no-preference"
+            "equal-likelihood"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0
+        },
+        {
+          "id": "why-rarer",
+          "goalIds": [
+            "d215208f-6352-55ad-a038-5f918fe490d9"
+          ],
+          "label": "Mit den Möglichkeiten des Speichers erklären, warum ein Zustand mit höherer Energie seltener ist und wann nicht",
+          "labelEn": "Use the ways open to the reservoir to explain why a state of higher energy is rarer, and when it is not",
+          "steps": [
+            "why-rarer"
+          ],
+          "partialPoints": 0
         },
         {
           "id": "givers-and-takers",
           "goalIds": [
             "7080cf10-938e-57fd-838a-7a83225b6c5e"
           ],
-          "label": "Den verbleibenden Anteil aus Gebern und Abnehmern bestimmen",
-          "labelEn": "Determine the remaining fraction from givers and takers",
+          "label": "Den verbleibenden Anteil durch Zählen der Übergänge von beiden Seiten allgemein herleiten",
+          "labelEn": "Derive the remaining fraction in general by counting the transitions from both sides",
           "steps": [
-            "givers-takers",
+            "count-transitions",
+            "two-at-once",
             "excited-share",
             "top-state"
           ],
-          "partialPoints": 1
+          "partialPoints": 0.75
         },
         {
           "id": "same-fraction",
@@ -87,25 +99,24 @@
           "label": "Begründen, warum bei einem großen Speicher jeder Schritt fast denselben Anteil übrig lässt",
           "labelEn": "Explain why every step leaves almost the same fraction for a large reservoir",
           "steps": [
-            "small-reservoir",
             "size-of-reservoir"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0
         },
         {
           "id": "product-rule",
           "goalIds": [
             "1e4efb0d-2228-5436-8329-3f014d4d331f"
           ],
-          "label": "Aus der Regel für zwei Schritte die Exponentialfunktion herleiten",
-          "labelEn": "Derive the exponential function from the rule for two steps",
+          "label": "Aus der Regel für zwei Schritte die Exponentialfunktion herleiten und einen Gegenvorschlag widerlegen",
+          "labelEn": "Derive the exponential function from the rule for two steps and refute a rival proposal",
           "steps": [
+            "two-step-rule",
             "product-check",
-            "beta-value",
             "every-energy",
-            "reject-line"
+            "beta-value"
           ],
-          "partialPoints": 1.5
+          "partialPoints": 1
         }
       ]
     },
@@ -117,30 +128,29 @@
           "goalIds": [
             "4012f1a6-3415-5b4b-9065-90e8f0a5be01"
           ],
-          "label": "Mit Zuständen gleicher Geschwindigkeit begründen, wie die Dichte abnimmt",
-          "labelEn": "Use states of equal velocity to explain how the density decreases",
+          "label": "Mit Zuständen gleicher Geschwindigkeit herleiten, wie die Dichte vom Ort abhängt, wenn die Energie vom Ort abhängt",
+          "labelEn": "Use states of equal velocity to derive how the density depends on position when the energy does",
           "steps": [
             "paired-states",
             "measured-beta",
-            "same-speeds",
-            "trap-density"
+            "energy-decides"
           ],
-          "partialPoints": 1.75
+          "partialPoints": 1
         },
         {
           "id": "two-slopes",
           "goalIds": [
             "32a618cf-a1c5-588c-9913-128f3f7d7ef3"
           ],
-          "label": "Aus dem Vergleich zweier Ausdrücke für die Steigung des Drucks $\\beta=1/(k_BT)$ gewinnen",
-          "labelEn": "Obtain $\\beta=1/(k_BT)$ from comparing two expressions for the slope of the pressure",
+          "label": "Durch den Vergleich zweier Ausdrücke für die Steigung des Drucks eine falsche Regel erkennen und $\\beta=1/(k_BT)$ gewinnen",
+          "labelEn": "Compare two expressions for the slope of the pressure to recognize a wrong rule and obtain $\\beta=1/(k_BT)$",
           "steps": [
             "boltzmann-constant",
-            "trap-pressure",
-            "trap-balance",
-            "trap-comparison"
+            "column-slopes",
+            "column-balance",
+            "slope-comparison"
           ],
-          "partialPoints": 1.75
+          "partialPoints": 1.5
         },
         {
           "id": "entropy-and-options",
@@ -150,11 +160,23 @@
           "label": "Den Boltzmann-Faktor aus der Änderung der Entropie des Speichers herleiten",
           "labelEn": "Derive the Boltzmann factor from the change in the entropy of the reservoir",
           "steps": [
-            "factor-from-entropy",
-            "remaining-options",
-            "hotter-reservoir"
+            "reservoir-temperature",
+            "factor-from-entropy"
           ],
-          "partialPoints": 1.75
+          "partialPoints": 0.25
+        },
+        {
+          "id": "cold-loses-more",
+          "goalIds": [
+            "18d3f608-e729-507a-b6ca-ecf191be436e"
+          ],
+          "label": "Mit der Änderung der Entropie erklären, warum ein kalter Speicher einen größeren Anteil seiner Möglichkeiten verliert",
+          "labelEn": "Use the change in entropy to explain why a cold reservoir loses a larger fraction of its ways",
+          "steps": [
+            "second-fraction",
+            "hot-loses-less"
+          ],
+          "partialPoints": 0.25
         }
       ]
     },
@@ -173,7 +195,7 @@
             "full-density",
             "gas-temperature",
             "hotter-gas",
-            "zero-mean",
+            "common-motion",
             "three-directions",
             "double-mass"
           ],
@@ -184,11 +206,12 @@
           "goalIds": [
             "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
           ],
-          "label": "Aus dem Boltzmann-Faktor eines quadratischen Beitrags seine mittlere Energie $\\tfrac12k_BT$ herleiten",
-          "labelEn": "Derive the mean energy $\\tfrac12k_BT$ of a quadratic term from its Boltzmann factor",
+          "label": "Aus dem Boltzmann-Faktor quadratischer Beiträge ihre mittlere Energie herleiten, $\\tfrac12k_BT$ für jeden",
+          "labelEn": "Derive the mean energy of quadratic terms from their Boltzmann factor, $\\tfrac12k_BT$ for each",
           "steps": [
-            "mirror-idea",
-            "mirror-temperature"
+            "dish-idea",
+            "dish-temperature",
+            "one-variable"
           ],
           "partialPoints": 0.5
         },
@@ -203,7 +226,7 @@
             "count-terms",
             "heating-energy",
             "same-energy",
-            "not-quadratic"
+            "not-independent"
           ],
           "partialPoints": 1
         }
@@ -220,24 +243,25 @@
           "label": "Eine Verteilung in einer neuen Lage aus Geometrie und Boltzmann-Faktor aufbauen",
           "labelEn": "Build a distribution in a new situation from geometry and the Boltzmann factor",
           "steps": [
-            "ring-geometry",
-            "ring-weight",
-            "two-bands"
+            "funnel-geometry",
+            "funnel-weight",
+            "two-layers",
+            "funnel-or-tube"
           ],
-          "partialPoints": 1.5
+          "partialPoints": 2.25
         },
         {
           "id": "peak",
           "goalIds": [
             "2ed1e119-7e0f-592c-bc27-c886d2b161e2"
           ],
-          "label": "Den Gipfel einer solchen Verteilung herleiten und seine Lage deuten",
-          "labelEn": "Derive the peak of such a distribution and interpret its position",
+          "label": "Den Gipfel einer solchen Verteilung herleiten",
+          "labelEn": "Derive the peak of such a distribution",
           "steps": [
-            "distance-peak",
-            "empty-centre"
+            "height-peak",
+            "empty-tip"
           ],
-          "partialPoints": 1
+          "partialPoints": 0.5
         },
         {
           "id": "scale-speeds",
@@ -251,7 +275,7 @@
             "scaled-share",
             "speed-factor"
           ],
-          "partialPoints": 1.25
+          "partialPoints": 1
         }
       ]
     },
@@ -267,9 +291,10 @@
           "labelEn": "Find energy as the area over a band",
           "steps": [
             "strip-areas",
+            "more-photons",
             "density-not-energy"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 1
         },
         {
           "id": "only-temperature",
@@ -277,9 +302,9 @@
             "d6acf597-2b98-590a-808a-62e58ea94032"
           ],
           "label": "Mit einem Widerspruch zum zweiten Hauptsatz begründen, dass nur die Temperatur zählt",
-          "labelEn": "Use a contradiction to the second law of thermodynamics to show that only the temperature matters",
+          "labelEn": "Use a contradiction with the second law of thermodynamics to show that only the temperature matters",
           "steps": [
-            "two-ovens"
+            "black-cup"
           ],
           "partialPoints": 0
         },
@@ -288,11 +313,11 @@
           "goalIds": [
             "715e5c17-9ee8-517e-9bab-2aceefc02c65"
           ],
-          "label": "Mit wiederholten Reflexionen erklären, warum das Loch ein schwarzer Körper ist",
-          "labelEn": "Use repeated reflections to explain why the hole is a black body",
+          "label": "Aus Verschlucken und Entkommen beurteilen, wie schwarz ein Loch ist und wie stark es deshalb strahlt",
+          "labelEn": "Use absorption and escape to judge how black a hole is and how strongly it therefore radiates",
           "steps": [
-            "hole-is-black",
-            "hole-glows"
+            "razor-stack",
+            "leaky-hole"
           ],
           "partialPoints": 0.5
         },
@@ -301,15 +326,15 @@
           "goalIds": [
             "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
           ],
-          "label": "Aus der Energie eines Bandes die mittlere Besetzung seiner Moden bestimmen",
-          "labelEn": "Find the mean occupation of the modes from the energy of a band",
+          "label": "Die Energie eines Bandes aus Modenzahl, Photonenenergie und mittlerer Besetzung zusammensetzen und erkennen, welcher Faktor sich ändert",
+          "labelEn": "Build up the energy of a band from the number of modes, the photon energy and the mean occupation, and recognize which factor changes",
           "steps": [
-            "named-factors",
             "photons-per-mode",
+            "flat-cavity",
             "mean-not-share",
             "changed-factor"
           ],
-          "partialPoints": 2
+          "partialPoints": 1.5
         }
       ]
     },
@@ -321,8 +346,8 @@
           "goalIds": [
             "8da24f2a-4f45-5934-8cd9-f44f2a2474aa"
           ],
-          "label": "Ein Muster durch drei Halbwellenzahlen beschreiben und Wellenlänge und Frequenz daraus begründen",
-          "labelEn": "Describe a pattern by three half-wave numbers and use them to justify wavelength and frequency",
+          "label": "Ein Muster durch drei Halbwellenzahlen beschreiben und Wellenlänge und Frequenz daraus bestimmen",
+          "labelEn": "Describe a pattern by three numbers of half waves and use them to find wavelength and frequency",
           "steps": [
             "pattern-frequency",
             "projection",
@@ -348,8 +373,8 @@
           "goalIds": [
             "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f"
           ],
-          "label": "Die Modendichte in einer neuen Lage herleiten, anwenden und ihre Grenze kennen",
-          "labelEn": "Derive the density of modes in a new situation, apply it and know its limits",
+          "label": "Die Modendichte in einer neuen Lage herleiten",
+          "labelEn": "Derive the density of modes in a new situation",
           "steps": [
             "box-density",
             "same-density",
@@ -371,10 +396,9 @@
           "label": "Das klassische Gesetz aus gleicher Energie je Mode gewinnen",
           "labelEn": "Obtain the classical law from equal energy per mode",
           "steps": [
-            "equal-share",
-            "refute-a"
+            "equal-share"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0
         },
         {
           "id": "classical-disaster",
@@ -390,21 +414,31 @@
           "partialPoints": 0.5
         },
         {
+          "id": "judge-mode",
+          "goalIds": [
+            "f67b2462-607f-50e1-939d-988b05d38a97"
+          ],
+          "label": "Am Vergleich von $hf$ mit $k_BT$ beurteilen, ob sich eine Schwingung klassisch verhält, eingefroren ist oder dazwischen liegt",
+          "labelEn": "Compare $hf$ with $k_BT$ to judge whether a vibration behaves classically, is frozen out or lies in between",
+          "steps": [
+            "judge-modes",
+            "step-ratio",
+            "matching-temperature"
+          ],
+          "partialPoints": 1
+        },
+        {
           "id": "steps-against-kt",
           "goalIds": [
             "f67b2462-607f-50e1-939d-988b05d38a97"
           ],
-          "label": "Aus dem Vergleich der Energiestufen mit $k_BT$ erklären, warum Moden hoher Frequenz leer bleiben",
-          "labelEn": "Compare the energy steps with $k_BT$ to explain why modes of high frequency remain empty",
+          "label": "Mit ganzen Energieportionen erklären, warum Moden hoher Frequenz leer bleiben",
+          "labelEn": "Use whole portions of energy to explain why modes of high frequency remain empty",
           "steps": [
-            "step-ratio",
-            "radio-mode",
-            "matching-temperature",
-            "refute-b",
             "frozen-modes",
             "decay-beats-growth"
           ],
-          "partialPoints": 2.5
+          "partialPoints": 1.5
         }
       ]
     },
@@ -419,12 +453,13 @@
           "label": "Die Verteilung der Photonenzahl aus gleichen Boltzmann-Schritten herleiten",
           "labelEn": "Derive the distribution of the number of photons from equal Boltzmann steps",
           "steps": [
-            "one-photon",
+            "both-modes",
             "two-or-more",
+            "counted-twice",
             "from-empty",
-            "at-most-two"
+            "no-flip"
           ],
-          "partialPoints": 2
+          "partialPoints": 3
         },
         {
           "id": "mean",
@@ -434,14 +469,13 @@
           "label": "Die mittlere Photonenzahl einer Mode herleiten",
           "labelEn": "Derive the mean number of photons in a mode",
           "steps": [
-            "mean-value",
             "mean-from-empty",
-            "not-q",
-            "in-pairs",
-            "why-minus-one",
-            "hot-limit"
+            "mean-flipped",
+            "same-formula",
+            "finite-row",
+            "why-minus-one"
           ],
-          "partialPoints": 3.5
+          "partialPoints": 2.5
         }
       ]
     },
@@ -453,8 +487,8 @@
           "goalIds": [
             "b1e269bc-bf33-5e37-82da-2229a4fb81ec"
           ],
-          "label": "Das Strahlungsgesetz aus Modendichte, Besetzung und Photonenenergie herleiten",
-          "labelEn": "Derive the radiation law from the density of modes, the occupation and the photon energy",
+          "label": "Das Strahlungsgesetz aus Modendichte, Photonenenergie und Besetzung herleiten",
+          "labelEn": "Derive the radiation law from the density of modes, the photon energy and the occupation",
           "steps": [
             "two-errors",
             "correct-law",
@@ -468,8 +502,8 @@
           "goalIds": [
             "b74c0d3f-49e2-5dee-9122-47a992140fdb"
           ],
-          "label": "Das Gesetz an beiden Enden vereinfachen und damit den Gipfel erklären",
-          "labelEn": "Simplify the law at both ends and use this to explain the peak",
+          "label": "Eine Formel an beiden Enden vereinfachen und damit erklären, warum die Kurve einen Gipfel hat und wo er gegenüber einem anderen liegt",
+          "labelEn": "Simplify a formula at both ends and use this to explain why the curve has a peak and where it lies relative to another one",
           "steps": [
             "two-ends",
             "classical-thermometer",
@@ -482,25 +516,25 @@
           "goalIds": [
             "341d7ade-4d3a-56c9-b5b9-71263971bd01"
           ],
-          "label": "Photonenzahl und Energie in einem Band aus der Temperatur berechnen",
-          "labelEn": "Calculate the photon number and the energy in a band from the temperature",
+          "label": "Photonenzahl, Energie und Temperatur in einem Band über die drei Faktoren verknüpfen",
+          "labelEn": "Link photon number, energy and temperature in a band through the three factors",
           "steps": [
-            "band-energy",
-            "not-proportional"
+            "band-readings"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 0
         },
         {
           "id": "invert",
           "goalIds": [
             "341d7ade-4d3a-56c9-b5b9-71263971bd01"
           ],
-          "label": "Das Gesetz nach der Temperatur auflösen, die zu einer Energie im Band gehört",
-          "labelEn": "Solve the law for the temperature that belongs to an energy in the band",
+          "label": "Das Gesetz nach der Temperatur auflösen, wenn nur ein Verhältnis zweier Energien bekannt ist",
+          "labelEn": "Solve the law for the temperature when only the ratio of two energies is known",
           "steps": [
-            "back-to-temperature"
+            "ratio-thermometer",
+            "hot-limit"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.5
         }
       ]
     },
@@ -515,25 +549,24 @@
           "label": "Eine Strahlungskurve durch Skalieren von einer Temperatur auf eine andere übertragen",
           "labelEn": "Transfer a radiation curve from one temperature to another by scaling",
           "steps": [
-            "dust-scaling",
-            "dust-power"
+            "dust-scaling"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 0
         },
         {
           "id": "peak-thermometer",
           "goalIds": [
             "88229e29-7d6c-54c8-9d61-3a81b7344dcf"
           ],
-          "label": "Die Temperatur aus dem Gipfel des Spektrums bestimmen",
-          "labelEn": "Determine the temperature from the peak of the spectrum",
+          "label": "Die Temperatur aus dem Gipfel des Spektrums bestimmen und ihre Genauigkeit begründen",
+          "labelEn": "Determine the temperature from the peak of the spectrum and justify its accuracy",
           "steps": [
             "peak-temperature",
-            "peak-range",
+            "flat-peak",
             "distance",
             "dust-peak"
           ],
-          "partialPoints": 1
+          "partialPoints": 1.25
         },
         {
           "id": "effective",
@@ -543,7 +576,7 @@
           "label": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
           "labelEn": "Determine the effective temperature from radiated power and surface area",
           "steps": [
-            "gray-body",
+            "spotted-star",
             "star-radius"
           ],
           "partialPoints": 0.75
@@ -553,13 +586,12 @@
           "goalIds": [
             "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
           ],
-          "label": "Energiedichten je Frequenz in Energiedichten je Wellenlänge umrechnen",
-          "labelEn": "Convert energy densities per frequency into energy densities per wavelength",
+          "label": "Energiedichten auf die Wellenlänge umrechnen und mit den Breiten der Bänder erklären, wo der Gipfel liegt",
+          "labelEn": "Convert energy densities to wavelength and use the widths of the bands to explain where the peak lies",
           "steps": [
-            "convert-density",
-            "two-questions"
+            "band-widths"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 0
         }
       ]
     },
@@ -572,28 +604,39 @@
             "1e8d1158-0918-52ea-b416-7f01a8c4d5e9"
           ],
           "label": "Die Bilanz aus Absorption und spontaner Emission allein aufstellen und ihre Folgerungen ziehen",
-          "labelEn": "Draw up the balance of absorption and spontaneous emission alone and draw its conclusions",
+          "labelEn": "Set up the balance of absorption and spontaneous emission alone and draw conclusions from it",
           "steps": [
-            "transitions-count",
             "without-stimulation",
-            "hot-balance"
+            "transitions-count"
           ],
-          "partialPoints": 1.5
+          "partialPoints": 0.5
         },
         {
           "id": "coefficients",
           "goalIds": [
             "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
           ],
-          "label": "Aus der Bilanz mit allen drei Vorgängen das Verhältnis der Koeffizienten herleiten",
-          "labelEn": "Derive the ratio of the coefficients from the balance with all three processes",
+          "label": "Aus der Bilanz mit allen drei Vorgängen die mittlere Photonenzahl herleiten",
+          "labelEn": "Derive the mean number of photons from the balance with all three processes",
           "steps": [
+            "both-rates",
             "upper-share",
-            "three-upper-states",
+            "minus-one"
+          ],
+          "partialPoints": 1
+        },
+        {
+          "id": "prefactor",
+          "goalIds": [
+            "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
+          ],
+          "label": "Den Vorfaktor aus dem klassischen Grenzfall bestimmen und so das ganze Gesetz erhalten",
+          "labelEn": "Determine the prefactor from the classical limiting case and so obtain the whole law",
+          "steps": [
             "full-law",
             "same-law"
           ],
-          "partialPoints": 2.25
+          "partialPoints": 0.25
         },
         {
           "id": "amplification",
@@ -604,9 +647,64 @@
           "labelEn": "Use the gain and loss of photons to explain when light is amplified",
           "steps": [
             "net-count",
-            "net-number",
-            "no-heating",
-            "no-bright-light"
+            "warm-gas",
+            "steady-beam"
+          ],
+          "partialPoints": 1.25
+        }
+      ]
+    },
+    "935abead-38e1-51df-988b-0ed78038f02c": {
+      "shortKey": "planck-sunlight-to-sight-closing-task",
+      "performances": [
+        {
+          "id": "cooler-layer",
+          "goalIds": [
+            "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+          ],
+          "label": "Eine Lücke im Spektrum mit kühlerem Gas erklären, das selbst strahlt",
+          "labelEn": "Explain a gap in a spectrum with cooler gas that itself radiates",
+          "steps": [
+            "cooler-layer",
+            "reversed"
+          ],
+          "partialPoints": 0.5
+        },
+        {
+          "id": "layer-temperature",
+          "goalIds": [
+            "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+          ],
+          "label": "Aus der gemessenen Strahlung bei einer Frequenz mit dem Planckschen Gesetz die Temperatur eines Gases bestimmen, das selbst strahlt",
+          "labelEn": "From the radiation measured at one frequency, use Planck's law to find the temperature of a gas that itself radiates",
+          "steps": [
+            "layer-temperature"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "band-share",
+          "goalIds": [
+            "e2a0a02e-4c7f-5b22-a339-370aa17b025f"
+          ],
+          "label": "Den Anteil eines Bandes aus Flächen bestimmen",
+          "labelEn": "Find the share of a band from areas",
+          "steps": [
+            "band-share",
+            "humid-air"
+          ],
+          "partialPoints": 0.5
+        },
+        {
+          "id": "photon-by-photon",
+          "goalIds": [
+            "ac83fd0c-d57b-5326-bfd6-7493b98d94fa"
+          ],
+          "label": "Mit der Energie des einzelnen Photons und der Durchlässigkeit des Auges erklären, was ein Auge sieht und was nicht",
+          "labelEn": "Use the energy of a single photon and what the eye lets through to explain what an eye sees and what it does not",
+          "steps": [
+            "other-eyes",
+            "dark-sand"
           ],
           "partialPoints": 1
         }
@@ -620,32 +718,43 @@
           "goalIds": [
             "e31bcec5-6c39-5b12-ba92-b3102654cc56"
           ],
-          "label": "Das Strahlungsgesetz durch eigenes Zählen auf andere Wellen übertragen",
-          "labelEn": "Transfer the radiation law to other waves by the learner's own counting",
+          "label": "Das Strahlungsgesetz durch eigenes Zählen auf eine andere Welt übertragen",
+          "labelEn": "Transfer the radiation law to another world by doing the counting oneself",
           "steps": [
-            "layer-law",
-            "layer-factors",
-            "layer-energy",
-            "layer-scaling",
-            "layer-hot",
+            "plane-law",
+            "plane-factors",
+            "plane-energy"
+          ],
+          "partialPoints": 1.5
+        },
+        {
+          "id": "temperature-law",
+          "goalIds": [
+            "e31bcec5-6c39-5b12-ba92-b3102654cc56"
+          ],
+          "label": "Durch Skalieren herleiten, wie Spektrum und gesamte Energie von der Temperatur abhängen",
+          "labelEn": "Derive by scaling how the spectrum and the total energy depend on the temperature",
+          "steps": [
+            "plane-scaling",
             "background-temperature",
             "background-stretch"
           ],
-          "partialPoints": 7.5
+          "partialPoints": 2
         },
         {
           "id": "examine",
           "goalIds": [
             "47eb7a41-ff9b-51d1-a000-a90e703d1f76"
           ],
-          "label": "Ein Ergebnis an Grenzfällen prüfen",
-          "labelEn": "Check a result in limiting cases",
+          "label": "Ein Gesetz an seinen Grenzfällen prüfen und aus einem Grenzfall auf die Regel dahinter schließen",
+          "labelEn": "Check a law in its limiting cases and infer the rule behind it from a limiting case",
           "steps": [
-            "check-units",
             "test-limits",
+            "check-units",
+            "both-ends",
             "choose-measurement"
           ],
-          "partialPoints": 2.75
+          "partialPoints": 3.5
         },
         {
           "id": "correct",

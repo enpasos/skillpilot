@@ -21,7 +21,7 @@ vier Ergänzungen gehen mit deren Deployment online, zusammen mit dem
 freigegebenen Aktualisierungssatz der Kurzfassung der Nutzungsbedingungen
 („Diese Fassung erläutert, wann die Nutzung des Coaches die Inaktivitätsfrist
 neu beginnen lässt.“). Die Einreichung bei OpenAI wartet nicht darauf. Die
-vierzehn Änderungen zum Verzeichnis gelten erst, sobald SkillPilot Coach im
+Änderungen zum Verzeichnis gelten erst, sobald SkillPilot Coach im
 öffentlichen Verzeichnis von OpenAI zu sehen ist (Schritt 8).
 
 Am selben Tag hat er den Zugangsweg für die prüfende Person gewählt: ein
@@ -391,7 +391,7 @@ können, und die Bestätigung des Sitzungsvertrags. [Veröffentlichungshinweise 
    erneut mit der Vergleichsvorlage prüfen.
 8. Erst nach ausdrücklicher Freigabe einreichen. **Publish** ist ein eigener
    Schritt nach der Genehmigung durch OpenAI. Sobald SkillPilot Coach im
-   öffentlichen Verzeichnis zu sehen ist, die vierzehn Änderungen mit einer
+   öffentlichen Verzeichnis zu sehen ist, die freigegebenen Änderungen mit einer
    neuen Terms-Version und dem Datum ihres Inkrafttretens übernehmen.
    [Freigegebene Verzeichnisformulierungen auf Deutsch und Englisch](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
 

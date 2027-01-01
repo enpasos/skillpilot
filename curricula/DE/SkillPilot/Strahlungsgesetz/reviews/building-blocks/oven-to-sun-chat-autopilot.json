@@ -9,25 +9,27 @@
   "label": "oven-to-sun",
   "title": "Vom Ofen zur Sonne",
   "taskId": "16f194de-ca73-5223-b796-c697ef541c0d",
-  "contentSha256": "sha256:3904657d154fd162920ef92b8e7070520723c2d0f25476364177a6a9027cf2fe",
+  "contentSha256": "sha256:c22a0c96ffb8ba47b0ef34bd9cd6673078abf61b6a4e62ebfd5851440a7ec0c4",
   "autoPilot": true,
   "result": "confirmed",
   "reasons": [],
-  "findings": [],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 2: ⁴ ³; turn 3: ⁶ ² ³ ⁴; turn 6: ³; turn 7: ⁸; turn 23: ³)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
-    "backendBuild": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
     "backendSourcesClean": true,
     "connector": {
       "name": "SkillPilot Claude Connector",
@@ -35,20 +37,20 @@
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066",
+    "courseSha256": "sha256:0f9c45e86ef47828817dd7ccad62bda3ce56a160c3e7617eae86024e2eed24d8",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -120,14 +122,19 @@
         5,
         6,
         7,
-        10,
+        8,
         11,
         12,
         13,
         14,
         15,
         16,
-        17
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
       ],
       "masteredGoals": [
         {
@@ -138,19 +145,19 @@
         },
         {
           "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
-          "turn": 7,
+          "turn": 8,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
-          "turn": 12,
+          "turn": 14,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
-          "turn": 15,
+          "turn": 20,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -159,7 +166,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        8
+        9
       ],
       "stoppedAtGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
       "masteredBlockGoals": 2
@@ -167,7 +174,7 @@
     "resumption": {
       "observed": true,
       "turns": [
-        9
+        10
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
@@ -176,13 +183,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        17,
-        18
+        22,
+        23
       ],
-      "presentedInTurn": 17,
-      "taskCoverage": 0.959,
-      "handedInTurn": 18,
-      "evaluatedInTurn": 18,
+      "presentedInTurn": 22,
+      "taskCoverage": 0.994,
+      "handedInTurn": 23,
+      "evaluatedInTurn": 23,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -192,27 +199,28 @@
     "feedback": {
       "observed": true,
       "turns": [
-        18
+        23
       ],
       "earnedPoints": 12,
       "maxPoints": 12,
       "passingPoints": 10,
       "passed": true,
-      "savedInTurn": 18,
+      "savedInTurn": 23,
       "receipt": {
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
-        "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
-        "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
-        "passedAt": "2026-12-28T15:29:42.894332Z"
+        "taskRevision": "sha256:b47cfbc590b457d2f3cd3831bf042d483bfaf3f3a334a3435b5708fdb9689d4d",
+        "rubricRevision": "sha256:0df3cb675b2826d351af9d7e4dd89062842c18b32fa1f07318efe0bda198280e",
+        "fingerprint": "sha256:aed4721d976d3b4fb97081b44506e68d5d5c10f5755f3ce1530982a5791da11b",
+        "passedAt": "2026-12-31T15:43:19.164018Z"
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
-        19
+        24,
+        25
       ],
       "nextGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
       "chosenBy": "area by the learner in chat, goal by the backend",
@@ -235,25 +243,25 @@
       "by": "backend"
     },
     {
-      "turn": 7,
+      "turn": 8,
       "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 12,
+      "turn": 14,
       "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 16,
+      "turn": 21,
       "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 19,
+      "turn": 25,
       "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
       "preparedStart": false,
       "by": "coachFocus"
@@ -353,10 +361,10 @@
             "earnedPoints": 12,
             "maxPoints": 12,
             "passingPoints": 10,
-            "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
-            "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
-            "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
-            "passedAt": "2026-12-28T15:29:42.894332Z"
+            "taskRevision": "sha256:b47cfbc590b457d2f3cd3831bf042d483bfaf3f3a334a3435b5708fdb9689d4d",
+            "rubricRevision": "sha256:0df3cb675b2826d351af9d7e4dd89062842c18b32fa1f07318efe0bda198280e",
+            "fingerprint": "sha256:aed4721d976d3b4fb97081b44506e68d5d5c10f5755f3ce1530982a5791da11b",
+            "passedAt": "2026-12-31T15:43:19.164018Z"
           }
         ]
       }
@@ -401,20 +409,20 @@
     "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
     "64ed72f9-c40e-55b5-bdac-06ca0175c5ec": "Abschlussaufgabe · Was ein Spektrum zeigt",
     "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
-    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
     "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
     "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
     "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
     "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
   },
   "cost": {
-    "coachUsd": 0.7564,
-    "learnerUsd": 0.2033,
-    "totalUsd": 0.9596
+    "coachUsd": 1.9379,
+    "learnerUsd": 0.3562,
+    "totalUsd": 2.2941
   },
-  "durationSeconds": 300,
-  "startedAt": "2026-12-28T15:25:13.260Z",
-  "finishedAt": "2026-12-28T15:30:13.244Z",
+  "durationSeconds": 529,
+  "startedAt": "2026-12-31T15:35:26.399Z",
+  "finishedAt": "2026-12-31T15:44:15.441Z",
   "transcript": [
     {
       "index": 0,
@@ -423,7 +431,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "**Dein aktives Lernziel: Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen**\n\nDie Idee kennst du schon von der Tempoverteilung der Gasteilchen: Du veränderst zwei Größen gemeinsam so, dass das Entscheidende gleich bleibt. Kennst du dann die Planck-Kurve bei einer Temperatur, bekommst du die Kurven aller anderen Temperaturen, und daraus folgt, wie Gipfel, Gesamtenergie und abgestrahlte Leistung von $T$ abhängen.\n\nAusgangspunkt ist dein Strahlungsgesetz aus drei Faktoren (Moden je Hertz · Energie je Photon · Besetzung):\n\n$$u_f(f,T)=\\frac{8\\pi f^2}{c^3}\\cdot hf\\cdot\\frac{1}{e^{x}-1},\\qquad x=\\frac{hf}{k_BT}$$\n\n**Dein erster Schritt:** Du heizt den Ofen von $T$ auf $aT$, zum Beispiel auf die doppelte Temperatur.\n\n1. Bei welcher Frequenz musst du jetzt nachschauen, damit die Moden genauso stark besetzt sind wie vorher bei $f$?\n2. Was passiert dort mit jedem der drei Faktoren, und was folgt daraus für $u_f$?\n\nSchreib einfach deine Idee mit Begründung auf, sie muss noch nicht fertig sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Dann knüpfen wir dort an.\n\n**Worum es geht:** Bei der Tempoverteilung der Gasteilchen hast du zwei Größen gemeinsam verändert, sodass das Entscheidende gleich blieb. Bei Planck ist das Entscheidende\n\n\\[\nx = \\frac{hf}{k_B T}\n\\]\n\nDie Temperatur kommt nur über \\(x\\) in die Besetzung der Moden hinein.\n\n**Ein Einstieg zum Nachdenken:** Du heizt einen Ofen von \\(T\\) auf die doppelte Temperatur \\(2T\\) und schaust gleichzeitig bei der doppelten Frequenz \\(2f\\) nach.\n\n1. Was passiert dabei mit \\(x\\) und damit mit der Besetzung einer Mode?\n2. Aus der Herleitung des Gesetzes weißt du: Die Zahl der Moden je Hertz wächst mit \\(f^2\\), die Energie je Photon mit \\(f\\). Um welchen Faktor ist die Kurve \\(u_f\\) an der neuen Stelle \\((2f,\\,2T)\\) also höher als an der alten Stelle \\((f,\\,T)\\)?\n\nProbier es erst selbst. Wenn du lieber eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
       ],
       "tools": [
         {
@@ -478,7 +486,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
@@ -487,7 +495,7 @@
         "stateVersion": 3
       },
       "seconds": {
-        "coach": 14
+        "coach": 17.1
       }
     },
     {
@@ -495,16 +503,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "1. Die Besetzung hängt nur von $x=\\frac{hf}{k_BT}$ ab. Damit sie gleich bleibt, muss $x$ gleich bleiben:\n$$\\frac{hf'}{k_B\\,aT}=\\frac{hf}{k_BT}\\;\\Rightarrow\\; f'=af$$\nBei doppelter Temperatur muss ich also bei der doppelten Frequenz nachschauen.\n\n2. An der Stelle $af$ passiert Folgendes:\n- Moden je Hertz: $\\frac{8\\pi (af)^2}{c^3}$, also **mal $a^2$**\n- Energie je Photon: $h\\cdot af$, also **mal $a$**\n- Besetzung: $\\frac{1}{e^x-1}$, **bleibt gleich**\n\nZusammen ergibt das\n$$u_f(af,aT)=a^3\\,u_f(f,T)$$\n\nFür $a=2$ liegt jeder Punkt der neuen Kurve also doppelt so weit rechts und ist 8-mal so hoch.\n\nKurze Probe für kleine Frequenzen: Dort ist $u_f\\approx\\frac{8\\pi f^2}{c^3}k_BT$. Setze ich $af$ und $aT$ ein, kommt $a^2\\cdot a=a^3$ heraus, das passt.",
+      "learner": "Ich habe an dem Ziel noch nicht gearbeitet, fange also von vorn an.\n\n1. Wenn T und f beide mit 2 multipliziert werden, bleibt x = hf/(k_B T) gleich, denn der Faktor 2 kürzt sich. Die Besetzung einer Mode (1/(e^x − 1)) ändert sich also nicht.\n\n2. Die Zahl der Moden je Hertz wächst mit f², also bei 2f um den Faktor 2² = 4. Die Energie je Photon wächst mit f, also um den Faktor 2. Die Besetzung bleibt gleich. Insgesamt ist u_f an der neuen Stelle 4 · 2 = 8-mal so hoch wie an der alten, also 2³ = 8.\n\nPasst das so? Und was bedeutet das dann für die ganze Kurve bei 2T im Vergleich zur Kurve bei T?",
       "coach": [
-        "Das ist vollständig richtig und sauber begründet. Aus der Forderung, dass $x$ gleich bleibt, folgt $f'=af$, und die Faktoren $a^2\\cdot a\\cdot 1$ ergeben $a^3$. Deine Probe bei kleinen Frequenzen ist eine gute unabhängige Kontrolle. Weil das für **jeden** Punkt gilt, haben alle Planck-Kurven dieselbe Form: nach rechts um $a$ gestreckt, nach oben um $a^3$.\n\n**Jetzt holst du aus dieser einen Gleichung die Folgen heraus.** Begründe jeweils kurz:\n\n1. **Gipfel:** Bei $1000\\,\\mathrm K$ liegt er bei $58{,}8\\,\\mathrm{THz}$. Wo liegt er bei $5800\\,\\mathrm K$, etwa der Temperatur der Sonnenoberfläche? Und warum darf man so rechnen?\n2. **Gesamtenergie:** Um welchen Faktor ändert sich die gesamte Strahlungsenergie je Kubikmeter, wenn $T$ auf $aT$ steigt?\n3. **Abgestrahlte Leistung:** Durch ein kleines Loch im Ofen tritt je Quadratmeter und je Hertz die Leistung $\\frac c4\\,u_f$ aus. Was folgt für die gesamte abgestrahlte Leistung eines schwarzen Körpers, wenn er auf $aT$ geheizt wird?"
+        "Ja, beides stimmt genau. Du hast die Kernaussage selbst hergeleitet:\n\n\\[\nu_f(2f,\\,2T) = 2^3\\,u_f(f,\\,T) = 8\\,u_f(f,\\,T)\n\\]\n\nAllgemein gilt für die \\(a\\)-fache Temperatur: \\(u_f(af,\\,aT) = a^3\\,u_f(f,\\,T)\\).\n\n**Was das für die ganze Kurve heißt:** Deine Überlegung gilt für *jeden* Punkt der Kurve bei \\(T\\). Jeder Punkt wandert\n- nach rechts zur doppelten Frequenz und\n- nach oben zur achtfachen Höhe.\n\nDie Kurve bei \\(2T\\) ist also die alte Kurve, waagerecht um den Faktor 2 und senkrecht um den Faktor 8 gestreckt. Die **Form bleibt gleich**. Das ist praktisch: Wenn du eine Planck-Kurve kennst, kennst du alle.\n\nEine Falle dabei: Bei *derselben* Frequenz \\(f\\) ist die Kurve bei \\(2T\\) im Allgemeinen **nicht** 8-mal so hoch. Der Faktor 8 gilt nur, wenn du auch zur doppelten Frequenz gehst.\n\n**Jetzt bist du dran.** Bei \\(T = 1000\\,\\mathrm K\\) liegt der Gipfel der Kurve bei \\(f_{\\max} = 58{,}8\\,\\mathrm{THz}\\). In einem Ofen bei \\(1000\\,\\mathrm K\\) stecken je Kubikmeter insgesamt \\(757\\,\\mathrm{\\mu J}\\) Strahlungsenergie.\n\nEin Ofen wird auf \\(3000\\,\\mathrm K\\) geheizt.\n\na) Bei welcher Frequenz liegt jetzt der Gipfel? Begründe mit dem Skalieren, warum er dort liegen *muss*.\nb) Wie viel Strahlungsenergie steckt jetzt je Kubikmeter im Ofen? Begründe den Faktor mit der Form der Kurve, also nicht nur mit einer auswendig gelernten Formel."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
         "masteredBlockGoals": 0,
@@ -512,8 +520,8 @@
         "stateVersion": 3
       },
       "seconds": {
-        "coach": 6,
-        "learner": 6.2
+        "coach": 10.3,
+        "learner": 3.8
       }
     },
     {
@@ -521,16 +529,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Gipfel**\nVon 1000 K auf 5800 K ist $a=5{,}8$. Also gilt\n$$f_{max}=5{,}8\\cdot 58{,}8\\,\\mathrm{THz}\\approx 341\\,\\mathrm{THz}$$\nMan darf so rechnen, weil jeder Punkt der alten Kurve bei $f$ zu einem Punkt der neuen bei $af$ wird und alle Höhen mit demselben Faktor $a^3$ malgenommen werden. Der höchste Punkt bleibt deshalb der höchste, und es gilt $f_{max}\\propto T$.\n\n**2. Gesamtenergie**\nDas ist die Fläche unter der Kurve:\n$$U(aT)=\\int_0^\\infty u_f(f,aT)\\,df$$\nIch setze $f=af'$, also $df=a\\,df'$:\n$$U(aT)=\\int_0^\\infty a^3u_f(f',T)\\,a\\,df'=a^4\\,U(T)$$\nDie Energie je Kubikmeter wächst also um den Faktor $a^4$: $a^3$ von der Höhe und $a$ von der Breite der Kurve.\n\n**3. Abgestrahlte Leistung**\nDer Faktor $\\frac c4$ hängt weder von $f$ noch von $T$ ab. Damit ist\n$$P(aT)=\\int_0^\\infty \\frac c4\\,u_f(f,aT)\\,df=a^4\\,P(T)$$\nDie abgestrahlte Leistung je Quadratmeter ist also proportional zu $T^4$. Bei doppelter Temperatur ist es das 16-Fache. Das müsste das Stefan-Boltzmann-Gesetz sein.",
+      "learner": "**a) Gipfelfrequenz**\n\nDie Temperatur wird mit a = 3 multipliziert (1000 K → 3000 K). Die Form der Kurve bleibt gleich, nur die Frequenzachse wird um den Faktor 3 gestreckt. Der Gipfel liegt bei einem festen Wert von x = hf/(k_B T). Bleibt x gleich, muss f mit T mitwachsen. Also:\n\nf_max(3000 K) = 3 · 58,8 THz = 176,4 THz\n\nPrüfung: Die Frequenz wird mit 3 multipliziert und T auch. x bleibt dadurch gleich, der Gipfel liegt also an der entsprechenden Stelle.\n\n**b) Energie je Kubikmeter**\n\nDie Gesamtenergie ist die Fläche unter der Kurve u_f.\n- Die Kurve wird waagerecht um den Faktor 3 gestreckt, die Fläche wird also 3-mal so breit.\n- Die Kurve wird senkrecht um den Faktor a³ = 27 gestreckt, die Fläche wird also 27-mal so hoch.\n- Die Form bleibt gleich, deshalb gilt für die Fläche: 3 · 27 = 81 = 3⁴.\n\nu(3000 K) = 81 · 757 µJ/m³ = 61 317 µJ/m³ ≈ 61,3 mJ/m³\n\nRechnung: 757 · 81 = 757 · 80 + 757 = 60 560 + 757 = 61 317. Das passt.\n\nDas Ergebnis passt zu u ∝ T⁴ (Stefan-Boltzmann), aber ich habe es hier nur mit dem Skalieren der Kurve begründet.\n\nPasst das so?",
       "coach": [
-        "Alle drei Ergebnisse stimmen, und die Begründungen tragen:\n\n- **Gipfel:** Dein Argument ist der entscheidende Punkt: Alle Höhen bekommen denselben Faktor, deshalb bleibt der höchste Punkt der höchste. $f_{max}\\propto T$ ist das **Wiensche Verschiebungsgesetz**, und $341\\,\\mathrm{THz}$ ist richtig.\n- **Gesamtenergie:** Die Substitution $f=af'$ zeigt sauber $a^3\\cdot a=a^4$.\n- **Leistung:** Ja, das ist das **Stefan-Boltzmann-Gesetz**, $\\frac PA=\\sigma T^4$ mit $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{W/(m^2K^4)}$.\n\n**Eine letzte Übertragung**, um zu sehen, was an deiner Methode allgemein ist:\n\nStell dir eine erfundene „flache Welt“ mit einem zweidimensionalen Hohlraum vor. Dort wächst die Zahl der Moden je Hertz nur mit $f$ statt mit $f^2$. Energie je Photon und Besetzung bleiben wie bei uns.\n\nWie hängen dort **Kurvenhöhe an entsprechenden Stellen**, **Gipfelfrequenz** und **gesamte Strahlungsenergie** von der Temperatur ab? Ein bis zwei Zeilen Begründung je Punkt genügen."
+        "Ja, beides ist richtig, und die Begründungen sind sauber.\n\n**a)** 176,4 THz stimmt. Man kann die Begründung noch etwas schärfer machen: Beim Skalieren wird *jede* Höhe mit demselben Faktor 27 multipliziert. Der höchste Punkt der alten Kurve bleibt deshalb auch nach dem Strecken der höchste, und er landet bei der dreifachen Frequenz. Genau das bedeutet „am Gipfel hat \\(x\\) immer denselben Wert“. Allgemein heißt das \\(f_{\\max}/T = 5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}\\), das **Wiensche Verschiebungsgesetz**.\n\n**b)** 3 · 27 = 81 = 3⁴, also etwa 61,3 mJ/m³. Das ist richtig und gut begründet. Eine kleine Unterscheidung noch: \\(u \\propto T^4\\) beschreibt die Energie *im* Ofen. Das **Stefan-Boltzmann-Gesetz** beschreibt die *abgestrahlte Leistung* einer Oberfläche. Wie beides zusammenhängt, kommt in der nächsten Aufgabe.\n\n**Kurz zum Zusammenhang:** Durch ein kleines Loch im Ofen tritt je Quadratmeter die Leistung \\(\\tfrac{c}{4}\\,u_f\\) je Hertz aus. Das Licht läuft mit \\(c\\). Nur die Hälfte läuft auf das Loch zu, und durch die Schräglage kommt im Mittel noch einmal der Faktor \\(\\tfrac12\\) hinzu. Das Loch ist ein schwarzer Körper, und jeder schwarze Körper derselben Temperatur strahlt genauso. Daraus folgt\n\n\\[\n\\frac{P}{A} = \\sigma T^4,\\qquad \\sigma = 5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2\\,K^4}}\n\\]\n\n**Neue Aufgabe:**\n\na) Eine schwarze Oberfläche hat \\(3000\\,\\mathrm K\\). Wie viel Leistung strahlt sie je Quadratmeter ab? Begründe kurz, warum der Faktor \\(\\tfrac{c}{4}\\) nichts daran ändert, *bei welcher Frequenz* das abgestrahlte Licht seinen Gipfel hat.\n\nb) Ein Gedankenexperiment: In einer erfundenen Welt lautet das Strahlungsgesetz\n\\[\nu_f \\propto \\frac{f^2}{e^{x}-1},\\qquad x = \\frac{hf}{k_BT}\n\\]\nVor der Besetzung steht also \\(f^2\\) statt \\(f^3\\). Um welchen Faktor wird \\(u_f(af,\\,aT)\\) größer als \\(u_f(f,\\,T)\\)? Wie hängt dort die gesamte Strahlungsenergie von \\(T\\) ab? Wandert der Gipfel weiterhin proportional zu \\(T\\)? Begründe jeweils.\n\nc) Jemand behauptet: „Wenn man den Ofen von 1000 K auf 2000 K heizt, wandert der Gipfel nach rechts. Weit links vom Gipfel, etwa bei 10 THz, wird die Kurve deshalb niedriger.“ Stimmt das? Begründe mit der Besetzung der Moden."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
         "masteredBlockGoals": 0,
@@ -538,8 +546,8 @@
         "stateVersion": 3
       },
       "seconds": {
-        "coach": 8.9,
-        "learner": 6.8
+        "coach": 18,
+        "learner": 5.6
       }
     },
     {
@@ -547,11 +555,21 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**Höhe an entsprechenden Stellen:** Damit die Besetzung gleich bleibt, muss wieder $x$ gleich bleiben, also $f'=af$. Die Moden je Hertz wachsen um $a$, die Energie je Photon um $a$, die Besetzung bleibt gleich:\n$$u_f(af,aT)=a^2\\,u_f(f,T)$$\n\n**Gipfelfrequenz:** Alle Höhen bekommen denselben Faktor $a^2$, also bleibt der höchste Punkt der höchste. Damit gilt weiter $f_{max}\\propto T$. Der Zahlenwert von $f_{max}$ bei gleicher Temperatur ist aber wohl ein anderer als bei uns (vermutlich kleiner), weil die Kurve mit $f\\cdot f$ statt $f^2\\cdot f$ eine andere Form hat.\n\n**Gesamtenergie:** Mit $f=af'$ und $df=a\\,df'$ ist\n$$U(aT)=\\int_0^\\infty a^2u_f(f',T)\\,a\\,df'=a^3\\,U(T)$$\nalso $U\\propto T^3$.\n\nKurz geprüft: In unserer Welt kam $T^4$ heraus, mit einer Raumdimension weniger ist es eine Potenz weniger. Allgemein hängt an der Methode also nur, dass die Besetzung allein von $f/T$ abhängt. Die Potenz kommt davon, wie die Moden mit $f$ wachsen.",
+      "learner": "**a) Leistung je Quadratmeter bei 3000 K**\n\nP/A = σT⁴ = 5,67·10⁻⁸ · (3000)⁴ W/m²\n3000⁴ = (3·10³)⁴ = 81·10¹² = 8,1·10¹³\nP/A = 5,67·10⁻⁸ · 8,1·10¹³ = 45,927·10⁵ ≈ 4,59·10⁶ W/m²\n\nPrüfung: Ich habe 5,67 · 8,1 = 45,927 gerechnet. Die Potenz ist 10⁻⁸ · 10¹³ = 10⁵. Das ergibt etwa 4,6 MW/m². Das passt zum Faktor 81 gegenüber 1000 K, wo es 5,67·10⁴ W/m² wären: 81 · 5,67·10⁴ = 4,59·10⁶.\n\nZum gleichen Gipfel: Der Faktor c/4 ist eine Konstante, die für jede Frequenz gleich ist. Die ganze Kurve wird also nur mit demselben Faktor multipliziert. Dabei bleibt die Stelle des höchsten Punktes gleich. Der Gipfel liegt weiterhin bei f_max = 176,4 THz.\n\n**b) Erfundenes Gesetz u_f ∝ f²/(e^x − 1)**\n\n- Faktor: Bei (af, aT) bleibt x gleich, also auch die Besetzung. Der Vorfaktor f² wächst um a². Also gilt u_f(af, aT) = a² · u_f(f, T).\n- Gesamtenergie: Die Kurve wird waagerecht um a gestreckt und senkrecht um a². Die Fläche wird also a · a² = a³-mal so groß. Die Energie ist daher ∝ T³ (statt T⁴).\n- Gipfel: Ja, er wandert weiterhin proportional zu T. Die Form bleibt beim Skalieren gleich, und der Gipfel liegt bei einem festen x-Wert. Dabei gilt f_max = x_max · k_B T/h. Der Wert von x_max ist ein anderer als bei Planck, weil die Kurve eine andere Form hat. Die Proportionalität bleibt aber. Sie hängt nur davon ab, dass die Temperatur nur über x eingeht.\n\n**c) Behauptung zu 10 THz**\n\nDas stimmt nicht. Der Gipfel wandert zwar nach rechts, aber die Kurve wird bei 2000 K an jeder Frequenz höher, auch bei 10 THz.\n\nBegründung: Bei fester Frequenz f ist x = hf/(k_B T) bei höherer T kleiner. Dadurch wird e^x − 1 kleiner und die Besetzung 1/(e^x − 1) größer. Die Zahl der Moden je Hertz (∝ f²) und die Energie je Photon (∝ f) hängen nicht von T ab. Also steigt u_f bei 10 THz, wenn T steigt. Bei kleinem x gilt grob 1/(e^x − 1) ≈ 1/x = k_B T/(hf), das wächst sogar linear mit T. Die Kurven verschiedener Temperaturen schneiden sich also nicht.\n\nDer Faktor 8 gilt nur, wenn man zur doppelten Frequenz geht. Bei gleicher Frequenz ist der Anstieg kleiner, aber die Kurve wird nicht niedriger.\n\nDas ist meine vollständige Abgabe für alle drei Aufgaben.",
       "coach": [
-        "**Auch das stimmt vollständig. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist als erreicht gespeichert.**\n\nDu hast die gemeinsame Form der Kurven durch Skalieren gezeigt, daraus Wien ($f_{max}\\propto T$) und die $T^4$-Gesetze für Energie und Leistung hergeleitet und die Methode auf die flache Welt übertragen ($a^2$, $f_{max}\\propto T$, $U\\propto T^3$).\n\nZwei kleine Ergänzungen:\n\n- **Deine Vermutung zum Gipfel ist richtig:** In der flachen Welt liegt das Maximum von $\\frac{x^2}{e^x-1}$ bei $x\\approx1{,}59$ statt bei $2{,}82$, also bei kleinerer Frequenz.\n- **Zum Allgemeinen:** Neben „die Besetzung hängt nur von $f/T$ ab“ braucht es noch, dass der Vorfaktor eine **Potenz** von $f$ ist. Nur dann wächst er bei $af$ überall um denselben Faktor. Das hast du mit „wie die Moden mit $f$ wachsen“ schon stillschweigend benutzt.\n\nAls Nächstes ist **1 Lernkarte** dieses Bausteins fällig. Danach geht es darum, aus dem Gipfel eines Spektrums die Temperatur eines Körpers zu bestimmen, etwa die der Sonne.\n\n**Wollen wir so weitermachen, oder hast du noch Fragen zum Skalieren?**"
+        "Alle drei Teile sind richtig und gut begründet.\n\n- **a)** 4,59 · 10⁶ W/m² stimmt, und deine Probe mit dem Faktor 81 ist eine gute Kontrolle. Du hast auch richtig erkannt, dass ein konstanter Faktor die ganze Kurve gleichmäßig streckt und den Gipfel deshalb nicht verschiebt.\n- **b)** Das ist echte Übertragung: Faktor a², Energie ∝ T³, und der Gipfel wandert weiterhin proportional zu T. Dazu die richtige Begründung: Das liegt nur daran, dass T allein über x vorkommt, und das x am Gipfel ist ein anderes als bei Planck.\n- **c)** Den Fehlschluss hast du klar widerlegt, über die Besetzung der Moden. Die Näherung 1/(eˣ − 1) ≈ k_BT/(hf) für kleine x war ein starker Zusatz.\n\nDamit hast du alles gezeigt, was zu diesem Lernziel gehört: das Skalieren der Kurve, das Wandern des Gipfels nach Wien, T⁴ aus der Fläche, das Stefan-Boltzmann-Gesetz, die Übertragung auf ein anderes Gesetz und die typischen Fehlschlüsse. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert.\n\nAls Nächstes ist 1 Lernkarte aus diesem Baustein fällig. Danach geht es mit dem nächsten Thema weiter: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen.\n\nSollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -584,10 +602,11 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
         "masteredBlockGoals": 1,
@@ -595,8 +614,8 @@
         "stateVersion": 4
       },
       "seconds": {
-        "coach": 7.9,
-        "learner": 6.2
+        "coach": 16.2,
+        "learner": 9.5
       }
     },
     {
@@ -604,9 +623,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, gern weiter, zum Skalieren habe ich keine Fragen mehr. Danke auch für die Ergänzung mit der Potenz von $f$. Dann lass uns mit der Lernkarte anfangen.",
+      "learner": "Danke für die Bewertung! Ja, ich möchte gern weitermachen. Ich habe dazu noch keine offene Frage, wir können mit der Lernkarte und danach mit dem nächsten Thema starten: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen.",
       "coach": [
-        "**1 Lernkarte** dieses Bausteins ist fällig. Übe sie in der Kartenansicht und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib mir kurz. Dann geht es mit der Temperatur aus dem Gipfel eines Spektrums weiter."
+        "Aus diesem Baustein ist 1 Lernkarte fällig. Du kannst sie jetzt im Lernkarten-Fenster üben.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit dem nächsten Thema: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen."
       ],
       "tools": [
         {
@@ -630,8 +649,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -648,8 +667,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 3.6,
-        "learner": 3
+        "coach": 6.9,
+        "learner": 2.2
       }
     },
     {
@@ -657,9 +676,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich habe die Karte geübt und bewertet. Von mir aus können wir mit der Temperatur aus dem Gipfel eines Spektrums weitermachen.",
+      "learner": "Ich bin mit der Lernkarte fertig. Dann können wir jetzt mit dem nächsten Thema weitermachen: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen.",
       "coach": [
-        "**Dein aktives Lernziel: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen**\n\nDu weißt jetzt, dass $f_{max}\\propto T$ ist. Damit wird der Gipfel zum Thermometer für Dinge, die man nicht anfassen kann. Bei der Sonne liegt das stärkste 10-THz-Band zwischen $320$ und $330\\,\\mathrm{THz}$. Spannend ist, wie sehr man so einem Wert trauen darf.\n\nWichtig vorab: Unser Verschiebungsgesetz gilt für den Gipfel **je Hertz**, also beim Vergleich gleich breiter Frequenzbänder. Den Gipfel einer über der Wellenlänge aufgetragenen Kurve darfst du nicht einfach mit $\\lambda=c/f$ umrechnen.\n\n**Dein Fall: ein ferner Stern**\n\n- Sein Spektrum je Hertz ist bei $240\\,\\mathrm{THz}$ am höchsten.\n- Bei $210$ und bei $275\\,\\mathrm{THz}$ ist es nur $2\\,\\%$ niedriger.\n- Die Höhen sind auf etwa $2\\,\\%$ genau gemessen. Weiter außen ist die Kurve deutlich niedriger.\n\nZur Erinnerung: $\\dfrac{f_{max}}{T}=5{,}88\\cdot10^{10}\\,\\dfrac{\\mathrm{Hz}}{\\mathrm K}$\n\n1. Welche Temperatur liest du ab?\n2. Wie genau ist sie? Begründe mit den Messwerten.\n3. Was muss für den Stern und für den Weg seines Lichts zu uns gelten, damit das Ergebnis stimmt?\n\nVersuch es einfach mit deiner ersten Idee. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen\n\n**Die Idee:** Du weißt jetzt, dass der Gipfel einer Planck-Kurve proportional zur Temperatur wandert:\n\n\\[\n\\frac{f_{\\max}}{T} = 5{,}88\\cdot10^{10}\\,\\frac{\\mathrm{Hz}}{\\mathrm K}\n\\]\n\nDamit wird der Gipfel zum **Thermometer**. Wenn du misst, bei welcher Frequenz ein Spektrum am stärksten ist, kannst du die Temperatur des Strahlers ausrechnen, auch wenn er weit weg ist, zum Beispiel bei der Sonne.\n\n**Eine Falle gleich zu Beginn:** Sonnenspektren stehen in Tabellen meist über der *Wellenlänge*, als Leistung je Nanometer. Das Wiensche Gesetz in dieser Form gilt aber für den Gipfel *je Hertz*, also wenn man gleich breite Frequenzbänder vergleicht. Die beiden Gipfel liegen an verschiedenen Stellen. Den Grund lernst du in einem späteren Lernziel. Deshalb teilt man die Frequenzen in Bänder ein, etwa je 10 THz breit, und addiert die gemessene Leistung in jedem Band.\n\n**Zum Einstieg zwei Fragen:**\n\n1. Für das Sonnenlicht außerhalb der Erdatmosphäre ergibt sich so: Das stärkste 10-THz-Band liegt zwischen 320 und 330 THz und bringt 24,9 W je Quadratmeter. Welche Temperatur der Sonne folgt daraus?\n2. Gemessen wird ja nicht an der Sonne, sondern rund 150 Millionen Kilometer entfernt. Warum ändert die Entfernung nichts an der Temperatur, die du aus dem Gipfel bekommst? Gibt es eine Bedingung, unter der das nicht mehr stimmt?\n\nProbier es selbst. Wenn du lieber erst eine Erklärung möchtest, sag es einfach."
       ],
       "tools": [
         {
@@ -705,8 +724,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
         "masteredBlockGoals": 1,
@@ -714,8 +733,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 15.1,
-        "learner": 2.8
+        "coach": 16.3,
+        "learner": 2
       }
     },
     {
@@ -723,16 +742,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Temperatur**\n$$T=\\frac{f_{max}}{5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}}=\\frac{2{,}40\\cdot10^{14}}{5{,}88\\cdot10^{10}}\\,\\mathrm K\\approx 4080\\,\\mathrm K$$\n\n**2. Genauigkeit**\nDer Gipfel ist sehr flach. Bei 210 und 275 THz liegt die Kurve nur 2 % tiefer, und genau so groß ist die Messungenauigkeit. Aus den Höhen kann ich also kaum unterscheiden, wo zwischen etwa 210 und 275 THz das Maximum wirklich liegt. Umgerechnet:\n$$\\frac{210\\,\\mathrm{THz}}{5{,}88\\cdot10^{10}}\\approx3570\\,\\mathrm K,\\qquad\\frac{275\\,\\mathrm{THz}}{5{,}88\\cdot10^{10}}\\approx4680\\,\\mathrm K$$\n\nAlso $T\\approx4100\\,\\mathrm K$, ungefähr $-500$ / $+600\\,\\mathrm K$, das sind rund $\\pm14\\,\\%$. Die Angabe „4080 K“ täuscht also eine zu hohe Genauigkeit vor. Besser wäre es, die ganze Planck-Kurve an alle Messpunkte anzupassen, vor allem an die steileren Flanken, weil sich dort eine Temperaturänderung stärker bemerkbar macht.\n\n**3. Voraussetzungen**\n- Der Stern strahlt näherungsweise wie ein schwarzer Körper, und seine Oberfläche hat im Wesentlichen eine einheitliche Temperatur.\n- Auf dem Weg wird das Licht nicht je nach Frequenz verschieden stark geschwächt, etwa durch Staub oder die Erdatmosphäre. Sonst müsste man das herausrechnen. Staub schluckt, soweit ich weiß, hohe Frequenzen stärker, dann käme $T$ zu niedrig heraus.\n- Die Frequenzen sind nicht merklich durch den Doppler-Effekt verschoben, der Stern bewegt sich also im Vergleich zu $c$ nur langsam relativ zu uns.",
+      "learner": "**1. Temperatur aus dem Gipfel**\n\nDas stärkste Band liegt bei 320 bis 330 THz. Als Gipfelfrequenz nehme ich die Mitte: f_max ≈ 325 THz.\n\nT = f_max / (5,88·10¹⁰ Hz/K) = 3,25·10¹⁴ / 5,88·10¹⁰ K\n3,25 / 5,88 ≈ 0,5527, also T ≈ 0,5527·10⁴ K ≈ 5530 K.\n\nPrüfung: 5,88·10¹⁰ · 5500 = 3,234·10¹⁴ Hz. Das liegt nahe bei 3,25·10¹⁴. Das passt.\n\nDie Bandbreite von 10 THz bedeutet eine Unsicherheit von etwa ±5 THz, also ±1,5 %. Das sind rund ±85 K. Also T ≈ 5500 K ± 100 K.\n\n**2. Entfernung**\n\nDie Entfernung ändert die Gesamtleistung je Quadratmeter, denn das Licht verteilt sich auf eine größere Kugelfläche. Das ist aber ein Faktor, der für alle Frequenzen gleich ist, ähnlich wie der Faktor c/4 vorhin. Die ganze Kurve wird nur gleichmäßig nach unten gestreckt, und der Gipfel bleibt an derselben Frequenz. Die Temperatur aus dem Gipfel bleibt also gleich.\n\nEine Bedingung, unter der das nicht mehr stimmt, wäre, wenn das Licht auf dem Weg frequenzabhängig verändert wird. Zum Beispiel, wenn Gas oder Staub bestimmte Frequenzen stärker schluckt oder streut, wie die Erdatmosphäre. Dann verschiebt sich der gemessene Gipfel. Dasselbe gilt bei einer Rotverschiebung durch schnelle Bewegung, die alle Frequenzen mit demselben Faktor verändert. Außerdem müsste die Quelle wirklich ein Planck-Strahler sein.\n\nPasst das so? Und woran erkenne ich, ob die Sonne wirklich nah genug an einem schwarzen Körper ist, damit der Gipfel als Thermometer taugt?",
       "coach": [
-        "Alle drei Antworten sind richtig. Besonders gut ist, dass du aus den $2\\,\\%$ Messungenauigkeit auf den ganzen Bereich $3570$ bis $4680\\,\\mathrm K$ schließt: Die Höhen sind auf $2\\,\\%$ genau, die Temperatur aber nur auf rund $\\pm14\\,\\%$. Auch beim Staub liegst du richtig, und an den Doppler-Effekt zu denken war ein guter Zusatz.\n\nBei einem Punkt möchte ich noch genauer nachfragen, nämlich bei „näherungsweise wie ein schwarzer Körper“. **Wie stark darf ein Körper davon abweichen, ohne dass das Thermometer täuscht?**\n\nZwei Körper haben **in Wirklichkeit dieselbe Temperatur** $T$:\n\n- **Körper A** strahlt bei jeder Frequenz nur $40\\,\\%$ dessen ab, was ein schwarzer Körper bei $T$ abstrahlt.\n- **Körper B** strahlt einen Bruchteil ab, der im Bereich des Gipfels mit der Frequenz ansteigt.\n\nDu kennst die Ursache nicht und wendest bei beiden einfach das Verschiebungsgesetz auf den gemessenen Gipfel an. Bekommst du jeweils die richtige Temperatur, eine zu hohe oder eine zu niedrige? Warum?"
+        "Beides ist im Kern richtig.\n\n**1.** T ≈ 5,5 · 10³ K stimmt. Bei der **Genauigkeit** greift deine Überlegung aber zu kurz. Die Bandbreite ist nicht die eigentliche Fehlerquelle. Das Problem ist, dass der Gipfel **sehr flach** ist. Das Nachbarband von 300 bis 310 THz bringt 24,8 W, also nur 0,4 % weniger als das stärkste Band. Schon ein kleiner Messfehler könnte dieses Band an die Spitze bringen, und dann käme etwa 5,2 · 10³ K heraus. Deine ±100 K sind deshalb zu optimistisch. Man muss fragen: *Welche Frequenzen kommen bei der Messgenauigkeit überhaupt als Gipfel infrage?* Danach rechnet man beide Ränder dieses Bereichs in Temperaturen um.\n\n**2.** Sehr gut. Die Entfernung bringt einen Faktor, der für alle Frequenzen gleich ist. Er ändert also nichts am Gipfel, genau wie vorhin der Faktor c/4. Auch die Bedingung hast du richtig genannt: Unterwegs darf kein Licht frequenzabhängig verschluckt oder gestreut werden, und die Frequenzen müssen gleich bleiben. Deine Rotverschiebung ist ein Beispiel für den zweiten Fall.\n\n**Zu deiner Frage, ob die Sonne schwarz genug ist:** Am zuverlässigsten vergleicht man die *ganze* gemessene Kurve mit Planck-Kurven, nicht nur den Gipfel. Die Sonne ist nur annähernd ein schwarzer Körper. Ihr Licht kommt aus verschieden tiefen und verschieden heißen Schichten. Kühleres Gas darüber verschluckt einzelne Farben, dort erscheinen dunkle Linien. Das genauer zu untersuchen ist Thema eines späteren Bausteins. Wann der Gipfel trotzdem ein gutes Thermometer ist, kannst du dir in Teil b) selbst überlegen.\n\n**Aufgabe:**\n\na) Das Spektrum eines Sterns wurde alle 25 THz gemessen, jede Höhe auf 2 % genau. Am höchsten ist es bei 400 THz. Bei 375 und bei 425 THz ist es je 2 % niedriger, bei 350 und bei 450 THz um mindestens 6 % niedriger. Nimm an, dass die Kurve nur einen Gipfel hat. In welchem Frequenzbereich kann der Gipfel liegen? Begründe das mit den Messfehlern. Welcher Temperaturbereich folgt daraus, und wie genau ist die Temperatur in Prozent ungefähr bestimmt?\n\nb) Ein Körper ist kein perfekter schwarzer Körper. Er strahlt bei jeder Frequenz nur einen Bruchteil dessen ab, was ein schwarzer Körper derselben Temperatur abstrahlen würde.\n- Was zeigt das Gipfel-Thermometer, wenn dieser Bruchteil bei allen Frequenzen gleich ist?\n- Was zeigt es, wenn der Bruchteil mit der Frequenz überall wächst? Zeigt es dann zu viel oder zu wenig an?\n- Was ist, wenn der Bruchteil mit der Frequenz überall fällt?\n\nBegründe jeweils."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
         "masteredBlockGoals": 1,
@@ -740,8 +759,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 7.4,
-        "learner": 9.8
+        "coach": 20.6,
+        "learner": 6.4
       }
     },
     {
@@ -749,9 +768,35 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**Körper A: richtige Temperatur.**\nSein Spektrum ist $u_A(f)=0{,}4\\cdot u_f(f,T)$. Alle Höhen werden mit demselben Faktor malgenommen, also bleibt der höchste Punkt bei derselben Frequenz. Das ist dasselbe Argument wie beim Skalieren. Der Gipfel liegt bei $f_{max}=5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}\\cdot T$, und ich lese $T$ richtig ab.\n\n**Körper B: zu hohe Temperatur.**\nSein Spektrum ist $\\varepsilon(f)\\cdot u_f(f,T)$, wobei $\\varepsilon$ mit $f$ ansteigt. Am alten Gipfel ist die Planck-Kurve waagerecht, der Faktor $\\varepsilon(f)$ wächst dort aber noch. Das Produkt steigt also weiter, und der neue Gipfel liegt bei höherer Frequenz. Daraus würde ich ein zu großes $T$ berechnen.\n\nProbe mit einem Beispiel: Für $\\varepsilon\\propto f$ muss man das Maximum von $\\frac{x^4}{e^x-1}$ suchen. Die Bedingung ist $x=4(1-e^{-x})$, also $x\\approx3{,}92$ statt $2{,}82$. Die abgelesene Temperatur wäre dann um den Faktor $3{,}92/2{,}82\\approx1{,}39$ zu hoch.\n\nDer Körper muss also gar nicht schwarz sein. Für das Gipfelthermometer reicht es, dass er im Bereich des Gipfels bei allen Frequenzen denselben Bruchteil abstrahlt. Meine Voraussetzung von vorhin war damit strenger als nötig. Bei der abgestrahlten Leistung wäre das aber anders, denn A gibt nur 40 % von $\\sigma T^4$ ab.",
+      "learner": "**a) Gipfelbereich des Sterns**\n\nGemessen ist das Maximum bei 400 THz. Jede Höhe hat 2 % Messfehler.\n\n- 375 und 425 THz liegen je 2 % unter dem Maximum. Das ist genau die Größe des Messfehlers. Ihre wahren Höhen könnten also gleich hoch oder sogar höher sein als die bei 400 THz. Diese beiden Stellen kommen deshalb als Gipfel infrage.\n- 350 und 450 THz liegen mindestens 6 % tiefer. Der Unterschied ist größer als die Fehler beider Messungen zusammen (2 % + 2 % = 4 %). Dort kann der Gipfel nicht liegen.\n- Die Kurve hat nur einen Gipfel. Zwischen den Messpunkten kann der Gipfel also auch in den Lücken liegen, solange er nicht jenseits von 350 und 450 THz ist. Sinnvoll eingegrenzt gilt: f_max liegt etwa zwischen 375 und 425 THz, also 400 ± 25 THz.\n\nTemperaturen:\n- T_min = 3,75·10¹⁴ / 5,88·10¹⁰ ≈ 6378 K, also ≈ 6,4·10³ K\n- T_max = 4,25·10¹⁴ / 5,88·10¹⁰ ≈ 7228 K, also ≈ 7,2·10³ K\n- Mitte: 4,00·10¹⁴ / 5,88·10¹⁰ ≈ 6803 K, also ≈ 6,8·10³ K\n\nPrüfung: 5,88·10¹⁰ · 6800 = 3,998·10¹⁴. Das passt.\n\nErgebnis: T ≈ 6800 K, mit Bereich von etwa 6400 K bis 7200 K, also ±420 K, das sind etwa ±6 %. Das ist deutlich ungenauer als die 2 % Messfehler, weil der Gipfel flach ist.\n\n**b) Kein perfekter schwarzer Körper**\n\nDie Strahlung ist Bruchteil g(f) mal Planck-Kurve. Der Gipfel liegt dort, wo das Produkt am höchsten ist.\n\n- **g konstant:** Die ganze Kurve wird mit demselben Faktor multipliziert, wie bei c/4 oder der Entfernung. Der Gipfel bleibt an derselben Stelle. Das Thermometer zeigt die richtige Temperatur, nur die Gesamthöhe ist kleiner.\n- **g wächst mit f:** Rechts vom wahren Gipfel wird die Kurve relativ angehoben, links relativ abgesenkt. Der höchste Punkt wandert nach rechts, zu höherer Frequenz. Das Thermometer zeigt zu viel an.\n- **g fällt mit f:** Umgekehrt wird die rechte Seite stärker gedrückt als die linke. Der Gipfel wandert nach links, zu niedrigerer Frequenz. Das Thermometer zeigt zu wenig an.\n\nDas ist meine vollständige Abgabe für beide Aufgaben.",
       "coach": [
-        "**Beides ist richtig. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert.**\n\n- **Ablesen und Genauigkeit:** Du hast $T\\approx4080\\,\\mathrm K$ bestimmt und wegen des flachen Gipfels auf den Bereich $3570$ bis $4680\\,\\mathrm K$ eingegrenzt.\n- **Voraussetzung:** Bei A bleibt der Gipfel liegen, bei B rückt er zu höheren Frequenzen. Dein Test mit $\\varepsilon\\propto f$ ($x\\approx3{,}92$, also $T$ um den Faktor $1{,}39$ zu hoch) belegt das auch mit Zahlen.\n\nDu hast deine frühere Bedingung selbst richtig abgeschwächt: Der Körper muss nicht schwarz sein. Streng genommen darf er nur auch abseits des Gipfels nicht so viel stärker strahlen, dass dort ein noch höherer Punkt entsteht.\n\nDeine Schlussbemerkung, dass A nur $40\\,\\%$ von $\\sigma T^4$ abgibt, führt direkt zum nächsten Thema: aus Strahlungsleistung und Oberfläche die **effektive Temperatur** bestimmen und daraus auf die Größe eines Sterns schließen. Vorher ist noch **1 Lernkarte** dieses Bausteins fällig.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Gipfelthermometer?**"
+        "Teil **b)** ist vollständig richtig. Du hast mit g(f) · Planck-Kurve sauber argumentiert: Ein konstanter Bruchteil lässt den Gipfel an seiner Stelle. Wächst der Bruchteil mit der Frequenz, rückt der Gipfel nach rechts, und das Thermometer zeigt zu viel an. Fällt er, ist es umgekehrt.\n\nIn Teil **a)** steckt ein Fehler bei der Eingrenzung. Deine Fehlerbetrachtung an den Messpunkten stimmt: 375 und 425 THz kommen infrage, 350 und 450 THz nicht. Dann hast du aber selbst geschrieben, dass der Gipfel auch in den Lücken zwischen den Messpunkten liegen kann. Zwischen 425 und 450 THz kennst du die Kurve nicht. Bei 425 THz könnte sie höher sein als bei 400 THz und danach noch weiter steigen, etwa bis 440 THz, und erst dann bis 450 THz abfallen. Ausgeschlossen sind nur die Stellen bei 350 THz und darunter und bei 450 THz und darüber. Der Gipfel liegt also irgendwo **zwischen 350 und 450 THz**. Damit wird auch der Temperaturbereich deutlich breiter als deine ±6 %. Den richtigen Wert rechnest du in der nächsten Aufgabe selbst aus, an neuen Zahlen.\n\n**Aufgabe:**\n\nDas Spektrum einer Lampe wurde alle 20 THz gemessen, jede Höhe auf 1 % genau (beliebige Einheiten):\n\n| f in THz | 260 | 280 | 300 | 320 | 340 | 360 | 380 |\n|---|---|---|---|---|---|---|---|\n| Höhe | 92,0 | 97,5 | 99,0 | 100,0 | 98,8 | 96,5 | 91,0 |\n\nNimm an, dass die Kurve nur einen Gipfel hat und die Lampe annähernd ein schwarzer Körper ist.\n\na) Welche Messpunkte kommen als Gipfel infrage, und welche sind sicher ausgeschlossen? Begründe mit den Messfehlern.\nb) In welchem Frequenzbereich liegt der Gipfel damit? Welcher Temperaturbereich folgt daraus, und wie genau ist die Temperatur in Prozent ungefähr?\nc) Angenommen, das Spektrum wäre stattdessen über der Wellenlänge angegeben. Von welcher bis zu welcher Wellenlänge in Nanometern reicht dann das Frequenzband von 340 bis 350 THz? (c = 3,00 · 10⁸ m/s)"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 18.6,
+        "learner": 9.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Welche Messpunkte kommen als Gipfel infrage?**\n\nDas Maximum der Messung liegt bei 320 THz mit 100,0. Der Messfehler ist dort 1 % von 100,0, also ±1,0. Bei den Nachbarpunkten ist er ±1 % ihres Werts, also etwa ±1,0. Ein Punkt kommt nur dann infrage, wenn sein Abstand zu 100,0 kleiner ist als die beiden Fehler zusammen, also etwa 2,0.\n\n- 300 THz (99,0): Abstand 1,0, also kleiner als 2,0. Kommt infrage.\n- 340 THz (98,8): Abstand 1,2, also kleiner als 2,0. Kommt infrage.\n- 280 THz (97,5): Abstand 2,5, also größer als 2,0. Rechnerisch liegt der Wert höchstens bei 97,5 + 1,0 = 98,5. Bei 320 THz liegt er mindestens bei 100,0 − 1,0 = 99,0. Ausgeschlossen.\n- 360 THz (96,5): Abstand 3,5. Ausgeschlossen, ebenso 260 und 380 THz.\n\n**b) Frequenzbereich und Temperatur**\n\nWie bei der Aufgabe davor kenne ich die Kurve zwischen den Messpunkten nicht. Sicher ausgeschlossen sind nur 280 THz und darunter sowie 360 THz und darüber. Der Gipfel liegt also **zwischen 280 und 360 THz**, nicht nur zwischen 300 und 340 THz.\n\n- T_min = 2,80·10¹⁴ / 5,88·10¹⁰ ≈ 4762 K\n- T_max = 3,60·10¹⁴ / 5,88·10¹⁰ ≈ 6122 K\n- Mitte (320 THz): 3,20·10¹⁴ / 5,88·10¹⁰ ≈ 5442 K\n\nPrüfung: 5,88·10¹⁰ · 5442 ≈ 3,20·10¹⁴. Das passt.\n\nErgebnis: T ≈ 5400 K, im Bereich von etwa 4800 K bis 6100 K. Das sind ±680 K, also etwa ±12 %. Die Temperatur ist damit viel ungenauer als die 1 % Messfehler, weil der Gipfel so flach ist.\n\n**c) Wellenlängenband**\n\nλ = c/f\n\n- 340 THz: λ = 3,00·10⁸ / 3,40·10¹⁴ m ≈ 8,82·10⁻⁷ m ≈ 882 nm\n- 350 THz: λ = 3,00·10⁸ / 3,50·10¹⁴ m ≈ 8,57·10⁻⁷ m ≈ 857 nm\n\nDas Band von 340 bis 350 THz reicht also von etwa 857 nm bis 882 nm. Das sind rund 25 nm Breite. Prüfung: Höhere Frequenz bedeutet kürzere Wellenlänge, und das stimmt hier.\n\nDas ist meine vollständige Abgabe für alle drei Teilaufgaben.",
+      "coach": [
+        "Alle drei Teile sind richtig, und diesmal ist auch die Eingrenzung genau so, wie sie sein muss:\n\n- **a)** Du hast sauber begründet, welche Punkte infrage kommen. Bei 280 THz ist der wahre Wert höchstens 98,5, bei 320 THz mindestens 99,0, also ist 280 THz ausgeschlossen. Genau so geht die Abschätzung mit den Fehlern.\n- **b)** Den Gipfelbereich von 280 bis 360 THz hast du richtig aus den Lücken zwischen den Messpunkten abgeleitet. Daraus folgen etwa 4800 bis 6100 K, also rund ±12 %. Du hast auch erkannt, warum das viel ungenauer ist als 1 %: Der Gipfel ist flach.\n- **c)** 857 bis 882 nm stimmt, mit der richtigen Prüfung, dass die höhere Frequenz zur kürzeren Wellenlänge gehört.\n\nZusammen mit den Aufgaben davor hast du alles gezeigt, was zu diesem Lernziel gehört: die Temperatur aus dem Gipfel, die Bänder-Methode, warum die Entfernung keine Rolle spielt und wann doch, die Genauigkeit und was das Thermometer voraussetzt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert.\n\nAls Nächstes ist 1 Lernkarte aus diesem Baustein fällig. Danach folgt das nächste Thema: Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen.\n\nSollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
       ],
       "tools": [
         {
@@ -788,8 +833,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
         "masteredBlockGoals": 2,
@@ -797,24 +842,24 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 8,
-        "learner": 7.9
+        "coach": 11.9,
+        "learner": 12.5
       }
     },
     {
-      "index": 8,
+      "index": 9,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar, dann machen wir hier Schluss. Deine beiden heute erreichten Lernziele sind gespeichert.\n\nWenn du ein anderes Mal weitermachst, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+        "Alles klar, gute Arbeit heute! Deine beiden Lernziele sind gespeichert. Beim nächsten Mal geht es mit der fälligen Lernkarte und dem nächsten Thema weiter."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
@@ -823,17 +868,17 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 1.6
+        "coach": 2.3
       }
     },
     {
-      "index": 9,
+      "index": 10,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "In dieser Einheit ist heute **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+        "Schön, dass du weitermachst! Bevor es mit dem Lernziel weitergeht: In dieser Einheit ist gerade **1 Lernkarte** fällig. Die Kartenübung ist jetzt geöffnet, dort kannst du sie direkt durchgehen.\n\nGib mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter: der effektiven Temperatur aus Strahlungsleistung und Oberfläche."
       ],
       "tools": [
         {
@@ -894,7 +939,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "cardPractice": {
         "cardsRated": 1,
@@ -912,17 +957,17 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 10.6
+        "coach": 12.6
       }
     },
     {
-      "index": 10,
+      "index": 11,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich bin mit der Lernkarte fertig. Dann können wir jetzt mit dem aktiven Lernziel weitermachen: Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen.",
       "coach": [
-        "Dein aktives Lernziel: Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen\n\nBeim letzten Ziel hat dir **eine Stelle** des Spektrums, der Gipfel, die Temperatur verraten. Jetzt geht es um die **gesamte** Leistung, die ein Körper abstrahlt. Für einen schwarzen Körper gilt:\n\n$$P=\\sigma A T^4,\\qquad \\sigma = 5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2K^4}}$$\n\nDabei ist $A$ die Oberfläche, bei einer Kugel $4\\pi R^2$. Die Temperatur, die ein schwarzer Körper gleicher Größe bräuchte, um dieselbe Leistung abzustrahlen, heißt **effektive Temperatur**.\n\n**Probier es selbst:** Der Stern Sirius A strahlt etwa $P = 9{,}7\\cdot10^{27}\\,\\mathrm W$ ab und hat einen Radius von etwa $R = 1{,}19\\cdot10^{9}\\,\\mathrm m$.\n\nWie groß ist seine effektive Temperatur? Schreib deinen Rechenweg kurz mit auf.\n\nWenn dir das noch zu neu ist, sag Bescheid. Dann rechne ich dir zuerst ein Beispiel vor."
+        "Dein aktives Lernziel: Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen\n\nBisher hast du die Temperatur an *einer* Stelle des Spektrums abgelesen, nämlich am Gipfel. Jetzt geht es darum, wie viel ein Körper **insgesamt** abstrahlt.\n\n**Der Kern:** Für einen schwarzen Körper gilt\n\n$$P = \\sigma A T^4 \\qquad (\\sigma = 5{,}67\\cdot10^{-8}\\,\\mathrm{W\\,m^{-2}\\,K^{-4}})$$\n\nWenn du zwei der drei Größen Leistung $P$, Oberfläche $A$ und Temperatur $T$ kennst, folgt daraus die dritte. Für die Sonne mit $P = 3{,}83\\cdot10^{26}\\,\\mathrm W$ und $A = 4\\pi R^2 = 6{,}09\\cdot10^{18}\\,\\mathrm{m^2}$ ergibt sich\n\n$$T = \\left(\\frac{P}{\\sigma A}\\right)^{1/4} \\approx 5770\\,\\mathrm K.$$\n\nDiesen Wert nennt man die **effektive Temperatur**. So heiß müsste ein schwarzer Körper derselben Größe sein, um gleich viel abzustrahlen. Am Gipfel des Sonnenspektrums hattest du dagegen etwa 5500 K abgelesen. Beide Werte sind richtig, sie beantworten nur verschiedene Fragen. Außerdem ist die Sonne kein perfekter schwarzer Körper.\n\n**Ein nützlicher Trick für Sterne:** Den Radius eines Sterns kann man nicht sehen. Kennst du aber seine Entfernung $d$ und die Leistung $F$, die bei uns pro Quadratmeter ankommt, dann gilt $P = 4\\pi d^2 F$. Das Licht hat sich ja auf eine Kugel mit dem Radius $d$ verteilt.\n\n---\n\n**Deine erste Aufgabe:**\nEin Stern ist $d = 2{,}0\\cdot10^{17}\\,\\mathrm m$ von uns entfernt. Bei uns kommen von ihm $F = 1{,}0\\cdot10^{-8}\\,\\mathrm{W/m^2}$ an. Aus seinem Spektrum liest man $T = 8000\\,\\mathrm K$ ab, und du behandelst ihn näherungsweise als schwarzen Körper.\n\na) Wie groß ist seine gesamte Strahlungsleistung $P$?\nb) Wie groß ist seine Oberfläche, und welchen Radius hat er? Vergleiche ihn mit dem Sonnenradius $6{,}96\\cdot10^8\\,\\mathrm m$.\n\nSchreib deinen Rechenweg ruhig dazu. Wenn du irgendwo hängst, frag einfach nach."
       ],
       "tools": [
         {
@@ -968,8 +1013,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
         "masteredBlockGoals": 2,
@@ -977,34 +1022,8 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 10.8,
-        "learner": 3.7
-      }
-    },
-    {
-      "index": 11,
-      "conversation": 2,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "**Umstellen:**\n$$T_{eff}=\\left(\\frac{P}{\\sigma\\cdot 4\\pi R^2}\\right)^{1/4}$$\n\n**Oberfläche:**\n$$A=4\\pi\\,(1{,}19\\cdot10^{9}\\,\\mathrm m)^2\\approx1{,}78\\cdot10^{19}\\,\\mathrm{m^2}$$\n\n**Einsetzen:**\n$$T^4=\\frac{9{,}7\\cdot10^{27}}{5{,}67\\cdot10^{-8}\\cdot1{,}78\\cdot10^{19}}\\,\\mathrm{K^4}\\approx9{,}61\\cdot10^{15}\\,\\mathrm{K^4}$$\n\nZweimal die Wurzel gezogen:\n$$T_{eff}\\approx 9900\\,\\mathrm K$$\n\n**Kurze Probe:** Die Sonne hat etwa $5800\\,\\mathrm K$, $R_\\odot\\approx7\\cdot10^8\\,\\mathrm m$ und $P_\\odot\\approx3{,}8\\cdot10^{26}\\,\\mathrm W$. Sirius A hat den $1{,}7$-fachen Radius und die rund $25$-fache Leistung. Damit ist $T/T_\\odot=(25/1{,}7^2)^{1/4}\\approx1{,}7$, also etwa $9900\\,\\mathrm K$. Das passt.",
-      "coach": [
-        "Das stimmt: **$T_{eff}\\approx 9900\\,\\mathrm K$**, sauber umgestellt und gerechnet. Deine Probe über die Verhältnisse zur Sonne ist besonders gut, weil sie ohne $\\sigma$ auskommt.\n\nJetzt die **umgekehrte Richtung**, mit einer kleinen Erweiterung.\n\nDer Stern Beteigeuze strahlt etwa $P = 4{,}6\\cdot10^{31}\\,\\mathrm W$ ab, seine Temperatur ist etwa $T = 3600\\,\\mathrm K$.\n\n1. Wie groß ist sein Radius, wenn du ihn als schwarzen Körper behandelst?\n2. Nimm nun an, $3600\\,\\mathrm K$ sei seine **wirkliche** Temperatur, er strahle aber bei jeder Frequenz nur $60\\,\\%$ so viel ab wie ein schwarzer Körper. Die gesamte Leistung bleibt gleich. Ist er dann größer oder kleiner als in Teil 1, und um welchen Faktor? Begründe kurz."
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
-        "masteredBlockGoals": 2,
-        "closingTaskPassed": false,
-        "stateVersion": 7
-      },
-      "seconds": {
-        "coach": 7.8,
-        "learner": 6
+        "coach": 18.7,
+        "learner": 2.4
       }
     },
     {
@@ -1012,9 +1031,73 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Radius als schwarzer Körper**\n\n$$R=\\sqrt{\\frac{P}{4\\pi\\sigma T^4}}$$\n\n- $T^4=(3600\\,\\mathrm K)^4\\approx1{,}68\\cdot10^{14}\\,\\mathrm{K^4}$\n- Leistung je Quadratmeter: $\\sigma T^4\\approx9{,}52\\cdot10^{6}\\,\\mathrm{W/m^2}$\n- Oberfläche: $A=\\dfrac{4{,}6\\cdot10^{31}}{9{,}52\\cdot10^{6}}\\,\\mathrm{m^2}\\approx4{,}83\\cdot10^{24}\\,\\mathrm{m^2}$\n- $R=\\sqrt{A/4\\pi}\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$\n\nDas sind fast 900 Sonnenradien, also rund 4 Abstände Erde–Sonne.\n\nProbe über Sirius A: $R/R_{Sir}=\\sqrt{P/P_{Sir}}\\cdot(T_{Sir}/T)^2\\approx 68{,}9\\cdot7{,}56\\approx521$, und $521\\cdot1{,}19\\cdot10^9\\,\\mathrm m\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$. Das passt.\n\n**2. Nur 60 % Abstrahlung**\n\nEr ist dann **größer**. Jeder Quadratmeter gibt nur $0{,}6\\,\\sigma T^4$ ab, weil der Faktor 0,6 bei allen Frequenzen gleich ist und deshalb auch für das Integral gilt. Für dieselbe Leistung braucht er $1/0{,}6\\approx1{,}67$-mal so viel Fläche. Da $A\\propto R^2$ ist, wächst der Radius um\n\n$$\\frac{1}{\\sqrt{0{,}6}}\\approx1{,}29,$$\n\nalso auf etwa $8{,}0\\cdot10^{11}\\,\\mathrm m$.",
+      "learner": "**a) Gesamtleistung**\n\nP = 4π d² F\nd² = (2,0·10¹⁷ m)² = 4,0·10³⁴ m²\n4π · 4,0·10³⁴ ≈ 12,566 · 4,0·10³⁴ ≈ 5,03·10³⁵ m²\nP = 5,03·10³⁵ m² · 1,0·10⁻⁸ W/m² ≈ **5,0·10²⁷ W**\n\nPrüfung: Das ist etwa das 13-Fache der Sonnenleistung (5,03·10²⁷ / 3,83·10²⁶ ≈ 13). Das ist plausibel für einen heißeren Stern.\n\n**b) Oberfläche und Radius**\n\nDie Abstrahlung je Quadratmeter ist σT⁴:\nT⁴ = (8·10³)⁴ = 4096·10¹² ≈ 4,10·10¹⁵ K⁴\nσT⁴ = 5,67·10⁻⁸ · 4,096·10¹⁵ ≈ 2,32·10⁸ W/m²\n\nA = P / (σT⁴) = 5,03·10²⁷ / 2,32·10⁸ ≈ **2,2·10¹⁹ m²**\n\nDer Radius folgt aus A = 4πR²:\nR² = A / (4π) = 2,165·10¹⁹ / 12,566 ≈ 1,72·10¹⁸ m²\nR ≈ **1,3·10⁹ m**\n\nVergleich mit der Sonne: 1,31·10⁹ / 6,96·10⁸ ≈ **1,9**. Der Stern hat also etwa den 1,9-fachen Sonnenradius.\n\nPrüfung über das Verhältnis zur Sonne: Seine Fläche ist 2,17·10¹⁹ / 6,09·10¹⁸ ≈ 3,6-mal so groß, und √3,6 ≈ 1,9. Das passt.\n\nDas ist meine vollständige Abgabe für beide Teilaufgaben.",
       "coach": [
-        "Richtig, beide Teile:\n\n- **Radius:** $R\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$ stimmt, und deine Gegenprobe über Sirius A bestätigt es.\n- **60 % Abstrahlung:** Er ist größer, um den Faktor $1/\\sqrt{0{,}6}\\approx1{,}29$. Du hast auch den entscheidenden Punkt begründet: Weil der Faktor bei allen Frequenzen gleich ist, gilt er auch für die gesamte Leistung.\n\nDamit ist **„Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen“** aus meiner Sicht gemeistert und gespeichert.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“. Wollen wir so weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+        "**Diese Aufgabe** hast du vollständig und richtig gelöst:\n\n- **a)** $P = 4\\pi d^2 F \\approx 5{,}0\\cdot10^{27}\\,\\mathrm W$ ✔️ Mit dem Vergleich zur Sonne (etwa das 13-Fache) hast du das Ergebnis auch gut auf Plausibilität geprüft.\n- **b)** Du bist über die Abstrahlung pro Quadratmeter $\\sigma T^4 \\approx 2{,}32\\cdot10^8\\,\\mathrm{W/m^2}$ gegangen und kommst auf $A \\approx 2{,}2\\cdot10^{19}\\,\\mathrm{m^2}$ und $R \\approx 1{,}3\\cdot10^9\\,\\mathrm m$, also etwa 1,9 Sonnenradien ✔️\n\nBesonders gut gefällt mir deine zweite Probe über das Flächenverhältnis. $\\sqrt{3{,}6} \\approx 1{,}9$ zeigt, dass du verstehst, wie Fläche und Radius zusammenhängen.\n\nGezeigt hast du damit, wie man aus Leistung und Temperatur die Oberfläche (und den Radius) bestimmt und wie man über die Entfernung auf die Gesamtleistung kommt. **Für dieses Lernziel fehlen noch zwei Dinge:**\n\n1. die umgekehrte Richtung: aus Leistung und Oberfläche die **effektive Temperatur** berechnen,\n2. der Fall eines Körpers, der **nicht schwarz** ist. Dort weicht die effektive Temperatur von der wirklichen Temperatur ab.\n\nWollen wir direkt mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns direkt mit einer Aufgabe dazu weitermachen.",
+      "coach": [
+        "Gut, dann kommt hier zuerst kurz das Neue und danach die Aufgabe.\n\n**Grauer Körper:** Manche Flächen strahlen bei *jeder* Frequenz nur einen festen Bruchteil von dem ab, was ein schwarzer Körper mit derselben wirklichen Temperatur $T$ abstrahlen würde. Die Form des Spektrums bleibt dabei gleich, die Kurve ist nur überall niedriger. Die effektive Temperatur ist weiterhin so definiert wie vorher: Sie ist die Temperatur, die ein schwarzer Körper derselben Größe bräuchte, um dieselbe Gesamtleistung abzustrahlen.\n\n---\n\n**Aufgabe:**\nEine glühende Metallkugel hat den Radius $r = 0{,}10\\,\\mathrm m$ und strahlt insgesamt $P = 2{,}0\\,\\mathrm{kW}$ ab.\n\na) Bestimme die **effektive Temperatur** der Kugel.\n\nb) Die Kugel ist ein grauer Körper. Bei jeder Frequenz strahlt sie nur **50 %** dessen ab, was ein schwarzer Körper ihrer wirklichen Temperatur abstrahlen würde. Wie hoch ist ihre **wirkliche Temperatur**? Stelle dazu zuerst einen allgemeinen Zusammenhang zwischen effektiver und wirklicher Temperatur auf.\n\nc) Du würdest den Gipfel des Kugelspektrums messen und daraus eine Temperatur bestimmen. Welche der beiden Temperaturen aus a) und b) würdest du erhalten? Begründe kurz.\n\nSchreib wieder deinen Rechenweg dazu und gib Bescheid, wenn deine Abgabe fertig ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 1.9
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Effektive Temperatur**\n\nOberfläche: A = 4πr² = 4π · (0,10 m)² = 4π · 0,01 = 0,1257 m²\n\nP = σ A T_eff⁴, also\nT_eff⁴ = P / (σA) = 2000 / (5,67·10⁻⁸ · 0,1257)\nσA = 5,67·10⁻⁸ · 0,1257 ≈ 7,126·10⁻⁹ W/K⁴\nT_eff⁴ = 2000 / 7,126·10⁻⁹ ≈ 2,807·10¹¹ K⁴\n\nVierte Wurzel: √(2,807·10¹¹) ≈ 5,298·10⁵, und √(5,298·10⁵) ≈ 727,9\nT_eff ≈ **728 K**\n\nPrüfung: 728² ≈ 5,30·10⁵, und (5,30·10⁵)² ≈ 2,81·10¹¹. Das passt.\n\n**b) Wirkliche Temperatur**\n\nAllgemein: Der graue Körper strahlt den Bruchteil ε von dem ab, was ein schwarzer Körper der wirklichen Temperatur T abstrahlt:\nP = ε σ A T⁴.\nDie effektive Temperatur ist definiert durch P = σ A T_eff⁴.\nGleichsetzen: T_eff⁴ = ε T⁴, also\nT = T_eff / ε^(1/4).\n\nMit ε = 0,5: 0,5^(1/4) = √(√0,5) = √0,7071 ≈ 0,8409\nT = 728 K / 0,8409 ≈ 865,7 K ≈ **866 K**\n\nPrüfung: Faktor 2^(1/4) ≈ 1,189, und 728 · 1,189 ≈ 865,6 K. Das passt. Die wirkliche Temperatur ist höher als die effektive, weil die Kugel weniger abstrahlt als ein schwarzer Körper.\n\n**c) Gipfelthermometer**\n\nDer Bruchteil ist bei allen Frequenzen gleich (50 %). Die ganze Kurve wird nur mit einem konstanten Faktor multipliziert, die Form bleibt gleich, und der Gipfel liegt an derselben Stelle wie beim schwarzen Körper mit der wirklichen Temperatur. Ich würde daher die **wirkliche Temperatur aus b)**, also etwa 866 K, erhalten und nicht die effektive Temperatur von 728 K.\n\nDas ist meine vollständige Abgabe für alle drei Teilaufgaben.",
+      "coach": [
+        "Ausgezeichnet, alle drei Teile sind richtig:\n\n- **a)** Aus Leistung und Oberfläche hast du die effektive Temperatur bestimmt, $T_\\text{eff} \\approx 728\\,\\mathrm K$, und die vierte Wurzel sauber zurückgeprüft ✔️\n- **b)** Den allgemeinen Zusammenhang $T_\\text{eff}^4 = \\varepsilon\\,T^4$ hast du selbst hergeleitet. Damit kommst du auf $T \\approx 866\\,\\mathrm K$, und du hast auch begründet, warum die wirkliche Temperatur höher liegt ✔️\n- **c)** Genau richtig: Ein konstanter Faktor ändert die Form der Kurve nicht. Deshalb zeigt der Gipfel die **wirkliche** Temperatur und nicht die effektive ✔️\n\nZusammen mit der Sternaufgabe hast du jetzt alle Richtungen gezeigt: Leistung aus der Entfernung, Oberfläche und Radius aus Leistung und Temperatur, effektive Temperatur aus Leistung und Oberfläche sowie den Unterschied beim grauen Körper. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** dieser Einheit fällig. Danach geht es mit dem nächsten Thema weiter: *Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen*.\n\nSollen wir weitermachen, oder hast du vorher noch Fragen zur effektiven Temperatur?"
       ],
       "tools": [
         {
@@ -1051,8 +1134,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
         "masteredBlockGoals": 3,
@@ -1060,18 +1143,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 9.1,
-        "learner": 8.2
+        "coach": 11.2,
+        "learner": 6.7
       }
     },
     {
-      "index": 13,
+      "index": 15,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, gern so weiter, zum bisherigen Thema habe ich keine Fragen. Dann mache ich jetzt die Lernkarte und gehe danach mit „Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“ weiter.",
+      "learner": "Danke für die Bewertung! Ich habe zur effektiven Temperatur keine offene Frage mehr und möchte gern weiterlernen. Dann können wir jetzt mit der fälligen Lernkarte und danach mit dem nächsten Thema weitermachen: Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen.",
       "coach": [
-        "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann starten wir mit dem Umrechnen des Spektrums."
+        "Die Kartenübung ist geöffnet. Dort wartet **1 fällige Lernkarte** dieser Einheit auf dich.\n\nGib mir kurz Bescheid, wenn du sie durchgegangen bist. Danach steigen wir in das neue Thema ein: *Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen*."
       ],
       "tools": [
         {
@@ -1095,8 +1178,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1113,18 +1196,18 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 3.4,
-        "learner": 4.1
+        "coach": 7.4,
+        "learner": 2.4
       }
     },
     {
-      "index": 14,
+      "index": 16,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich bin mit der Lernkarte fertig. Dann können wir jetzt mit dem nächsten Thema weitermachen: Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen.",
       "coach": [
-        "Dein aktives Lernziel: Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen\n\nZum Einstieg ein scheinbarer Widerspruch. Wir nehmen die Sonne als schwarzen Körper mit $5800\\,\\mathrm K$:\n\n- Über der **Frequenz** aufgetragen liegt der Gipfel bei $341\\,\\mathrm{THz}$. Mit $\\lambda=c/f$ sind das etwa $880\\,\\mathrm{nm}$, also Infrarot.\n- Über der **Wellenlänge** aufgetragen liegt der Gipfel bei etwa $500\\,\\mathrm{nm}$, also im sichtbaren Licht.\n\nBeides ist richtig. Der Schlüssel ist: Ein schmales Band enthält **dieselbe Energie**, egal ob du seine Grenzen in Hertz oder in Metern angibst.\n\n$$u_\\lambda\\,\\Delta\\lambda\\approx u_f\\,\\Delta f$$\n\nDabei ist $u_f$ die Energie je Volumen und je Hertz, $u_\\lambda$ die Energie je Volumen und je Meter Wellenlänge.\n\n**Deine erste Aufgabe:**\n\n1. Wie kommst du damit von $u_f$ zu $u_\\lambda$? Leite den Umrechnungsfaktor aus $f=c/\\lambda$ her.\n2. Warum rückt der Gipfel dadurch an eine andere Stelle, und in welche Richtung?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen\n\nWir beginnen mit einem kleinen Rätsel. Nimm als Modell für die Sonne einen schwarzen Körper mit $5800\\,\\mathrm K$.\n\n- Trägst du sein Spektrum **über der Frequenz** auf, liegt der Gipfel bei $341\\,\\mathrm{THz}$. Mit $\\lambda = c/f$ umgerechnet sind das $880\\,\\mathrm{nm}$, also **Infrarot**.\n- Viele Bücher tragen das Spektrum aber **über der Wellenlänge** auf. Dort liegt der Gipfel bei etwa $500\\,\\mathrm{nm}$, also im **sichtbaren** Licht.\n\nBeide Kurven beschreiben dasselbe Sonnenlicht. Trotzdem landen die Gipfel an ganz verschiedenen Stellen. Wer hat recht?\n\n**Ein Denkanstoß:** Die spektrale Energiedichte $u_f$ ist Energie *pro Volumen und pro Hertz*. Über der Wellenlänge trägt man dagegen $u_\\lambda$ auf, also Energie *pro Volumen und pro Meter Wellenlänge*.\n\nWas meinst du: Warum kann man den Gipfel nicht einfach mit $\\lambda = c/f$ von der einen Kurve auf die andere übertragen? Eine erste Vermutung genügt. Wenn du lieber gleich die Erklärung möchtest, sag einfach Bescheid."
       ],
       "tools": [
         {
@@ -1168,8 +1251,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
         "masteredBlockGoals": 3,
@@ -1177,18 +1260,96 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 7.7,
-        "learner": 3.1
+        "coach": 13.9,
+        "learner": 2.2
       }
     },
     {
-      "index": 15,
+      "index": 17,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Umrechnungsfaktor**\n\nAus $f=\\dfrac c\\lambda$ folgt durch Ableiten\n\n$$\\frac{df}{d\\lambda}=-\\frac{c}{\\lambda^2}\\quad\\Rightarrow\\quad\\Delta f\\approx\\frac{c}{\\lambda^2}\\,\\Delta\\lambda$$\n\nDas Minuszeichen sagt nur, dass $f$ sinkt, wenn $\\lambda$ steigt. Für die Bandbreite zählt der Betrag. In $u_\\lambda\\,\\Delta\\lambda=u_f\\,\\Delta f$ eingesetzt:\n\n$$u_\\lambda(\\lambda)=u_f\\!\\left(\\frac c\\lambda\\right)\\cdot\\frac{c}{\\lambda^2}$$\n\nEinheitenprobe: $\\dfrac{\\mathrm J}{\\mathrm{m^3\\,Hz}}\\cdot\\dfrac{\\mathrm{Hz}}{\\mathrm m}=\\dfrac{\\mathrm J}{\\mathrm{m^3\\,m}}$, das passt.\n\n**2. Warum der Gipfel wandert**\n\nGleich breite Wellenlängenbänder sind nicht gleich breite Frequenzbänder. Ein Band von 1 nm umfasst bei kurzen Wellenlängen viel mehr Hertz als bei langen. Deshalb wird $u_f$ nicht überall mit demselben Faktor malgenommen: $c/\\lambda^2$ wächst zu kleinen $\\lambda$ hin.\n\nAm alten Gipfel ($880\\,\\mathrm{nm}$) ist $u_f$ flach, der Faktor steigt aber noch in Richtung kürzerer Wellenlängen. Also rückt der Gipfel zu **kürzeren Wellenlängen**, das heißt zu höheren Frequenzen. Das passt zu den $500\\,\\mathrm{nm}$, denn das entspricht etwa $600\\,\\mathrm{THz}$ statt $341\\,\\mathrm{THz}$.\n\nEs ist eigentlich dasselbe Argument wie bei Körper B: Ein nicht konstanter Faktor verschiebt das Maximum.",
+      "learner": "Meine Vermutung: Die beiden Kurven messen die Energie in verschieden breiten Stücken. Bei u_f nimmt man gleich breite Frequenzbänder (je Hertz), bei u_λ gleich breite Wellenlängenbänder (je Meter). Wegen λ = c/f ist ein Band von 1 Hz bei verschiedenen Frequenzen nicht gleich vielen Metern Wellenlänge zugeordnet: Bei hohen Frequenzen ist es sehr schmal, bei niedrigen sehr breit. Die Energie in einem Band bleibt zwar gleich, aber die Höhe pro Hertz und die Höhe pro Meter sind verschiedene Größen. Deshalb verschiebt sich der Gipfel, wenn man nur die Stelle mit λ = c/f umrechnet.\n\nStimmt das ungefähr? Ich bin mir noch nicht sicher, wie man das genau umrechnet, also wie u_λ aus u_f entsteht.",
       "coach": [
-        "Beides ist richtig:\n\n- **Umrechnung:** Du hast $u_\\lambda(\\lambda)=u_f(c/\\lambda)\\cdot c/\\lambda^2$ selbst hergeleitet, das Minuszeichen richtig gedeutet und die Einheiten geprüft.\n- **Gipfel:** Der Faktor $c/\\lambda^2$ ist nicht konstant. Am Maximum von $u_f$ ist die Kurve flach, der Faktor steigt aber zu kürzeren Wellenlängen hin. Deshalb liegt der Gipfel von $u_\\lambda$ bei kürzeren Wellenlängen.\n\nDamit ist **„Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes ist wieder **1 Lernkarte** fällig. Danach käme die **„Abschlussaufgabe · Vom Ofen zur Sonne“**. Das ist eine Prüfung, die du ohne Hilfen bearbeitest und einmal vollständig abgibst. Wollen wir so weitermachen, oder hast du noch Fragen zum Umrechnen?"
+        "Ja, das stimmt sogar ziemlich genau! Den Kern hast du erfasst: Die Energie in einem Band ist dieselbe, aber die beiden Kurven verteilen sie auf verschieden breite Stücke. Jetzt fehlt nur noch die Rechnung dazu.\n\n**1. Gleiche Energie im gleichen Band:**\nNimm ein schmales Band von $\\lambda$ bis $\\lambda + \\Delta\\lambda$. In Frequenzen hat es die Breite $\\Delta f$, und es gilt\n\n$$u_\\lambda\\,\\Delta\\lambda \\approx u_f\\,\\Delta f \\qquad (\\text{beide Breiten positiv}).$$\n\n**2. Wie die Breiten zusammenhängen:**\nRechne beide Grenzen mit $f = c/\\lambda$ um:\n\n$$\\Delta f = \\frac{c}{\\lambda} - \\frac{c}{\\lambda+\\Delta\\lambda} = \\frac{c\\,\\Delta\\lambda}{\\lambda(\\lambda+\\Delta\\lambda)} \\approx \\frac{c}{\\lambda^2}\\,\\Delta\\lambda$$\n\nEin Nanometer umfasst bei $500\\,\\mathrm{nm}$ also etwa $1{,}2\\,\\mathrm{THz}$, bei $1000\\,\\mathrm{nm}$ aber nur $0{,}3\\,\\mathrm{THz}$. Das ist genau dein Gedanke, nur in Zahlen.\n\n**3. Die Umrechnung:**\nSetzt du das in Schritt 1 ein, kürzt sich $\\Delta\\lambda$ heraus:\n\n$$\\boxed{u_\\lambda = u_f \\cdot \\frac{c}{\\lambda^2}} \\qquad \\text{mit } u_f \\text{ bei } f = c/\\lambda.$$\n\nBei kurzen Wellenlängen ist der Faktor $c/\\lambda^2$ groß, bei langen klein. Deshalb wird die Kurve über der Wellenlänge im Kurzwelligen „angehoben“, und ihr Gipfel rückt zu kürzeren Wellenlängen.\n\n---\n\n**Aufgabe:**\nFür einen schwarzen Körper mit $5800\\,\\mathrm K$ gilt:\n\n| Wellenlänge | $u_f$ in $\\mathrm{J/(m^3\\,Hz)}$ |\n|:---|---:|\n| $400\\,\\mathrm{nm}$ | $5{,}28\\cdot10^{-16}$ |\n| $1000\\,\\mathrm{nm}$ | $1{,}52\\cdot10^{-15}$ |\n\n($c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}$)\n\na) Rechne beide Werte in $u_\\lambda$ um und gib das Ergebnis in $\\mathrm{mJ/(m^3\\,nm)}$ an.\nb) An welcher der beiden Stellen ist die Kurve über der Frequenz höher, und an welcher die Kurve über der Wellenlänge? Erkläre in eigenen Worten, wie dieser Tausch zustande kommt.\n\nGib Bescheid, wenn deine Abgabe fertig ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 18.3,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Umrechnung in u_λ**\n\nu_λ = u_f · c/λ²\n\n**400 nm:**\nλ = 4,00·10⁻⁷ m, λ² = 1,60·10⁻¹³ m²\nc/λ² = 3,00·10⁸ / 1,60·10⁻¹³ = 1,875·10²¹ m/s/m² = 1,875·10²¹ Hz/m\nu_λ = 5,28·10⁻¹⁶ · 1,875·10²¹ = 9,90·10⁵ J/(m³·m)\nPro Nanometer: ·10⁻⁹ ergibt 9,90·10⁻⁴ J/(m³·nm) = **0,990 mJ/(m³·nm)**\n\n**1000 nm:**\nλ = 1,00·10⁻⁶ m, λ² = 1,00·10⁻¹² m²\nc/λ² = 3,00·10⁸ / 1,00·10⁻¹² = 3,00·10²⁰ Hz/m\nu_λ = 1,52·10⁻¹⁵ · 3,00·10²⁰ = 4,56·10⁵ J/(m³·m)\nPro Nanometer: 4,56·10⁻⁴ J/(m³·nm) = **0,456 mJ/(m³·nm)**\n\nPrüfung: Der Faktor c/λ² ist bei 400 nm 6,25-mal so groß wie bei 1000 nm, denn (1000/400)² = 6,25. Das passt zur Einheit: Ein Nanometer entspricht bei 400 nm etwa 1,9 THz, bei 1000 nm etwa 0,3 THz. Zweite Probe: 5,28·10⁻¹⁶ · 1,9·10¹² ≈ 1,0·10⁻³ J/(m³·nm). Das passt zu 0,99 mJ.\n\n**b) Welche Stelle ist höher?**\n\n- Über der Frequenz: u_f ist bei 1000 nm höher (1,52·10⁻¹⁵ gegen 5,28·10⁻¹⁶, etwa 2,9-mal so hoch).\n- Über der Wellenlänge: u_λ ist bei 400 nm höher (0,990 gegen 0,456 mJ/(m³·nm), etwa 2,2-mal so hoch).\n\nDer Tausch kommt so zustande: Die Energie in einem Band ist in beiden Darstellungen gleich, nur wird sie auf verschieden breite Stücke verteilt. Bei 400 nm liegt in einem Nanometer ein breites Frequenzband von rund 1,9 THz, bei 1000 nm nur ein schmales von rund 0,3 THz. Ein Nanometer bei 400 nm sammelt also viel mehr Energie ein als ein Nanometer bei 1000 nm. Pro Hertz ist es umgekehrt. Der Faktor c/λ² (6,25-mal größer bei 400 nm) ist stärker als der Unterschied von 2,9 zwischen den u_f-Werten und kippt deshalb die Reihenfolge. So rückt der Gipfel über der Wellenlänge zu kürzeren Wellenlängen, ins Sichtbare.\n\nDas ist meine vollständige Abgabe für beide Teilaufgaben.",
+      "coach": [
+        "**Diese Aufgabe** hast du vollständig und richtig gelöst:\n\n- **a)** $u_\\lambda \\approx 0{,}990\\,\\mathrm{mJ/(m^3\\,nm)}$ bei $400\\,\\mathrm{nm}$ und $0{,}456\\,\\mathrm{mJ/(m^3\\,nm)}$ bei $1000\\,\\mathrm{nm}$ ✔️ Auch die Umrechnung von „pro Meter“ auf „pro Nanometer“ stimmt. Deine Probe über „1 nm ≈ 1,9 THz“ ist eine schöne, unabhängige Kontrolle.\n- **b)** Den Tausch hast du richtig erkannt, und deine Erklärung ist sehr gut ✔️ Besonders stark ist der Vergleich der Faktoren: 6,25 gegen 2,9. Genau daran sieht man, *warum* sich die Reihenfolge umkehrt und nicht nur, *dass* sie es tut.\n\nDu kannst also an einzelnen Stellen umrechnen und erklären, warum der Gipfel wandert. **Für dieses Lernziel fehlen noch zwei Dinge:**\n\n1. das **Plancksche Gesetz über der Wellenlänge**: aus der Frequenzform herleiten, wie $u_\\lambda$ als Funktion von $\\lambda$ aussieht,\n2. das **Verschiebungsgesetz über der Wellenlänge** ($\\lambda_{\\max}\\,T = \\text{const}$) anwenden. Dazu gehört auch, zu erkennen, dass man für jede Achse ihr eigenes Gesetz braucht und den einen Gipfel nicht mit $\\lambda = c/f$ in den anderen umrechnen darf.\n\nSollen wir mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns mit einer Aufgabe dazu weitermachen.",
+      "coach": [
+        "Gut! Hier ist die Aufgabe. Du brauchst dafür das Plancksche Gesetz in seiner Frequenzform, das du schon kennst:\n\n$$u_f = \\frac{8\\pi h f^3}{c^3}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}$$\n\n---\n\n**Aufgabe:**\n\na) Leite daraus mit $f = c/\\lambda$ und deiner Umrechnung $u_\\lambda = u_f\\cdot c/\\lambda^2$ die Form $u_\\lambda(\\lambda, T)$ her. Vereinfache so weit wie möglich.\n\nb) Die Temperatur wird auf das $a$-Fache erhöht, und du betrachtest die Wellenlänge $\\lambda/a$. Zeige mit deinem Ergebnis aus a), wie sich $u_\\lambda$ dabei ändert. Folgere daraus, dass $\\lambda_{\\max}\\,T$ konstant ist.\n\nc) Für den Gipfel über der Wellenlänge gilt $\\lambda_{\\max}\\,T = 2{,}90\\cdot10^{-3}\\,\\mathrm{m\\,K}$, für den Gipfel über der Frequenz gilt $f_{\\max}/T = 5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}$. Eine Glühlampe hat einen Glühfaden mit etwa $3000\\,\\mathrm K$, den du als schwarzen Körper behandelst.\n   - Wo liegt der Gipfel ihres Spektrums über der Wellenlänge?\n   - Wo liegt er über der Frequenz? Welcher Wellenlänge entspricht diese Frequenz?\n\nd) Jemand sagt: „Ich kenne $f_{\\max}$, also liegt der Gipfel über der Wellenlänge bei $c/f_{\\max}$.“ Was antwortest du ihm? Beziehe dich dabei auf deine Zahlen aus c).\n\nGib Bescheid, wenn deine Abgabe fertig ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 2.1
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Herleitung von u_λ(λ, T)**\n\nIch setze f = c/λ in die Frequenzform ein. Dann ist f³ = c³/λ³, und c³ kürzt sich:\n\nu_f = (8πh/λ³) · 1/(e^{hc/(λk_BT)} − 1)\n\nJetzt multipliziere ich mit c/λ²:\n\nu_λ = u_f · c/λ² = **(8πhc/λ⁵) · 1/(e^{hc/(λk_BT)} − 1)**\n\nPrüfung: Der Exponent ist wieder hf/(k_BT) mit f = c/λ. Statt f³ steht jetzt λ⁻³ · λ⁻² = λ⁻⁵ vor der Besetzung.\n\n**b) Skalieren und Verschiebung**\n\nIch ersetze T durch aT und λ durch λ/a.\n- Der Exponent wird hc/((λ/a) · k_B · aT) = hc/(λk_BT). Er bleibt gleich, also auch die Besetzung.\n- Der Vorfaktor 8πhc/λ⁵ wird 8πhc · a⁵/λ⁵, also a⁵-mal so groß.\n\nEs gilt also u_λ(λ/a, aT) = a⁵ · u_λ(λ, T).\n\nFolgerung: Die Kurve bei aT ist die Kurve bei T, waagerecht um 1/a gestaucht und senkrecht um a⁵ gestreckt. Die Form bleibt gleich. Der höchste Punkt wandert dabei von λ_max zu λ_max/a, denn jede Höhe wird mit demselben Faktor a⁵ multipliziert. Also gilt λ_max(aT) = λ_max(T)/a, und damit ist λ_max · T konstant.\n\n**c) Glühfaden bei 3000 K**\n\n- Über der Wellenlänge: λ_max = 2,90·10⁻³ m·K / 3000 K ≈ 9,67·10⁻⁷ m ≈ **967 nm**. Das liegt im nahen Infrarot.\n- Über der Frequenz: f_max = 5,88·10¹⁰ Hz/K · 3000 K = 1,764·10¹⁴ Hz ≈ **176 THz**.\n- Zugehörige Wellenlänge: λ = c/f = 3,00·10⁸ / 1,764·10¹⁴ ≈ 1,70·10⁻⁶ m ≈ **1700 nm**.\n\nPrüfung: 1,70·10⁻⁶ · 1,764·10¹⁴ ≈ 3,00·10⁸. Das passt.\n\n**d) Antwort an die Person**\n\nDas stimmt nicht. Bei 3000 K liegt der Gipfel über der Wellenlänge bei etwa 967 nm. Rechnet man aber den Frequenzgipfel mit c/f_max um, kommt man auf etwa 1700 nm. Das sind fast 1,8-mal so viel, also ein deutlich anderer Wert.\n\nDer Grund: u_f und u_λ sind Energie je Hertz und Energie je Meter. Beim Umrechnen kommt der Faktor c/λ² dazu, der kurze Wellenlängen anhebt. Dadurch liegt der Gipfel über der Wellenlänge bei kürzeren Wellenlängen. Man darf nur die ganze Kurve mit u_λ = u_f · c/λ² umrechnen, nicht den Gipfel mit λ = c/f. Jede Achse hat ihr eigenes Verschiebungsgesetz:\n- λ_max · T = 2,90·10⁻³ m·K\n- f_max/T = 5,88·10¹⁰ Hz/K\n\nDas ist meine vollständige Abgabe für alle Teilaufgaben.",
+      "coach": [
+        "Sehr stark, alle vier Teile sind richtig:\n\n- **a)** $u_\\lambda = \\dfrac{8\\pi hc}{\\lambda^5}\\cdot\\dfrac{1}{e^{hc/(\\lambda k_BT)}-1}$ ✔️ Sauber hergeleitet. Gut beobachtet ist auch, wie aus $\\lambda^{-3}\\cdot\\lambda^{-2}$ das $\\lambda^{-5}$ entsteht.\n- **b)** $u_\\lambda(\\lambda/a,\\,aT) = a^5\\,u_\\lambda(\\lambda,T)$ ✔️ Daraus hast du schlüssig gefolgert, dass $\\lambda_{\\max}T$ konstant ist: Der Exponent bleibt gleich, alle Höhen wachsen mit demselben Faktor, also wandert der Gipfel mit.\n- **c)** $967\\,\\mathrm{nm}$ über der Wellenlänge, $176\\,\\mathrm{THz} \\;\\hat=\\; 1700\\,\\mathrm{nm}$ über der Frequenz ✔️\n- **d)** Deine Antwort ist klar, mit Zahlen belegt und richtig begründet: Umgerechnet wird die ganze Kurve, nicht der Gipfel, und jede Achse hat ihr eigenes Verschiebungsgesetz ✔️\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt vollständig, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** dieser Einheit fällig. Danach steht die **Abschlussaufgabe · Vom Ofen zur Sonne** an. Darin bestimmst du Temperatur und Größe eines Riesensterns aus seinem Licht und rechnest Energiedichten um.\n\nSollen wir weitermachen, oder hast du vorher noch Fragen zur Umrechnung zwischen Frequenz und Wellenlänge?"
       ],
       "tools": [
         {
@@ -1227,8 +1388,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 4,
@@ -1236,18 +1397,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 10.3,
-        "learner": 7.5
+        "coach": 11.9,
+        "learner": 12.8
       }
     },
     {
-      "index": 16,
+      "index": 21,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, gern so weiter, zum Umrechnen habe ich keine Fragen. Ich mache jetzt die Lernkarte und gehe danach an die Abschlussaufgabe „Vom Ofen zur Sonne“.",
+      "learner": "Danke für die Bewertung! Ich habe zur Umrechnung zwischen Frequenz und Wellenlänge keine offene Frage mehr und möchte gern weiterlernen. Dann können wir jetzt mit der fälligen Lernkarte und danach mit der Abschlussaufgabe „Vom Ofen zur Sonne\" weitermachen.",
       "coach": [
-        "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann starten wir die Abschlussaufgabe „Vom Ofen zur Sonne“."
+        "Die Kartenübung ist geöffnet. Dort wartet **1 fällige Lernkarte** dieser Einheit auf dich.\n\nGib mir Bescheid, wenn du sie durchgegangen bist. Danach starten wir die **Abschlussaufgabe · Vom Ofen zur Sonne**."
       ],
       "tools": [
         {
@@ -1271,8 +1432,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1289,18 +1450,18 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 3.1,
-        "learner": 3.4
+        "coach": 7.3,
+        "learner": 2.3
       }
     },
     {
-      "index": 17,
+      "index": 22,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich bin mit der Lernkarte fertig. Dann können wir jetzt mit der Abschlussaufgabe „Vom Ofen zur Sonne\" weitermachen.",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Vom Ofen zur Sonne\n\n**Maximal 12 Punkte.** Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher prüfe oder bespreche ich keinen Teil.\n\n---\n\nDie Konstante des Verschiebungsgesetzes über der Frequenz ist $5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}$.\n\n### 1. Roter Überriese\n\nDas Spektrum eines roten Überriesen wurde über der Frequenz gemessen. Jede Höhe ist auf etwa $2\\,\\%$ genau, der größte Wert ist gleich $1$ gesetzt.\n\n| Frequenz in $\\mathrm{THz}$ | $140$ | $160$ | $180$ | $205$ | $230$ | $250$ | $270$ |\n|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|\n| Höhe | $0{,}86$ | $0{,}93$ | $0{,}98$ | $1{,}00$ | $0{,}98$ | $0{,}95$ | $0{,}90$ |\n\n**a)** Bestimme aus dem Gipfel die Temperatur des Sterns. Zwischen welchen Werten liegt sie, wenn du nur die Lage des Gipfels benutzt und die Messgenauigkeit berücksichtigst? Warum brauchst du seine Entfernung nicht?\n\n**b)** Die gesamte Strahlungsleistung des Sterns ist $1{,}0\\cdot10^5$-mal so groß wie die der Sonne. Rechne für die Sonne mit $5800\\,\\mathrm K$ und behandle beide als schwarze Körper. Wievielmal so groß wie der Radius der Sonne ist sein Radius?\n\n### 2. Ofen\n\nIn einem Ofen mit der Temperatur dieses Sterns hat die Energiedichte $u_f$ bei $205\\,\\mathrm{THz}$ den Wert $340\\,\\mathrm{\\mu J/(m^3\\,THz)}$ und bei $361\\,\\mathrm{THz}$ den Wert $206\\,\\mathrm{\\mu J/(m^3\\,THz)}$.\n\n**a)** Rechne beide Werte in Energiedichten je Nanometer Wellenlänge um. Begründe deinen Rechenweg. An welcher der beiden Stellen ist die Kurve über der Wellenlänge höher?\n\n**b)** Jemand sagt: „Über der Frequenz liegt der Gipfel bei $205\\,\\mathrm{THz}$. Über der Wellenlänge liegt er bei $0{,}83\\,\\mathrm{\\mu m}$, und das sind $361\\,\\mathrm{THz}$. Eine der beiden Angaben muss falsch sein.“ Kläre den Widerspruch.\n\n### 3. Staubkörner\n\nWinzige Staubkörner im Weltall sind viel kleiner als die Wellenlänge ihrer Strahlung. Deshalb strahlen sie schwächer als ein schwarzer Körper. Nimm an, dass sie bei der Frequenz $f$ nur den Bruchteil $Kf$ dessen abgeben, was ein schwarzer Körper derselben Temperatur abgeben würde. $K$ ist eine Konstante, und $Kf$ ist bei allen wichtigen Frequenzen viel kleiner als $1$.\n\n**a)** Der Staub erwärmt sich von $20\\,\\mathrm K$ auf $40\\,\\mathrm K$. Bei welcher Frequenz und in welcher Höhe findest du einen Punkt seiner alten Strahlungskurve wieder? Auf das Wievielfache wächst die gesamte Strahlungsleistung? Begründe beides durch Skalieren.\n\n**b)** Jemand bestimmt die Temperatur des Staubs aus dem Gipfel, als wäre er ein schwarzer Körper. Ist das Ergebnis richtig, zu hoch oder zu niedrig? Begründe.\n\n### 4. Glühendes Metall\n\nEin glühendes Stück Metall hat eine Oberfläche von $40\\,\\mathrm{cm^2}$ und strahlt $140\\,\\mathrm W$ ab. Der Gipfel seines Spektrums liegt über der Frequenz bei $71\\,\\mathrm{THz}$. Das Metall gibt bei jeder Frequenz denselben Bruchteil dessen ab, was ein schwarzer Körper derselben Temperatur abgeben würde. Bestimme seine effektive Temperatur, seine wirkliche Temperatur und diesen Bruchteil. Es ist $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2\\,K^4}}$.\n\n---\n\n**Hinweise zur Bearbeitung**\n- Schreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung.\n- Rechne mit gerundeten Werten, wo es sich anbietet. Kleine Abweichungen durch Runden kosten nichts.\n- Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n- Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\n**Konstanten, wo nötig:** $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$"
+        "Dein aktives Lernziel: Abschlussaufgabe · Vom Ofen zur Sonne\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie dann einmal gesammelt ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Insgesamt gibt es **höchstens 12 Punkte**. Es gibt keine Zeitvorgabe, und du darfst einen Taschenrechner benutzen.\n\n---\n\nDie Konstante des Verschiebungsgesetzes über der Frequenz ist $5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}$.\n\n**1.** Ein roter Überriese strahlt annähernd wie ein schwarzer Körper. Über der Frequenz liegt der Gipfel seines Spektrums bei $205\\,\\mathrm{THz}$.\n\n   a) Welche Temperatur hat er? Warum brauchst du seine Entfernung dafür nicht?\n\n   b) Jemand misst die Kurve dieses Sterns in so engen Abständen, dass ein Messpunkt praktisch genau am Gipfel liegt, und nimmt als Gipfel die Frequenz mit der größten gemessenen Höhe. Die Temperatur daraus soll höchstens um $10\\,\\%$ falsch sein. Wie genau müssen die Höhen dafür ungefähr gemessen sein? Rechne mit einer Planck-Kurve und vergleiche die Höhe am Gipfel mit den Höhen an beiden Rändern des Bereichs, in dem der abgelesene Gipfel liegen darf. Benutze hier mindestens vier geltende Ziffern.\n\n   c) Die gesamte Strahlungsleistung des Sterns ist $1{,}0\\cdot10^5$-mal so groß wie die der Sonne. Rechne für die Sonne mit $5800\\,\\mathrm K$ und behandle auch sie als schwarzen Körper. Wievielmal so groß wie der Radius der Sonne ist sein Radius?\n\n**2.** In einem Ofen hat die Energiedichte $u_f$ ihren Gipfel bei $205\\,\\mathrm{THz}$. Ihr Wert ist dort $337\\,\\mathrm{\\mu J/(m^3\\,THz)}$, bei $361\\,\\mathrm{THz}$ ist er $203\\,\\mathrm{\\mu J/(m^3\\,THz)}$.\n\n   a) Rechne beide Werte in Energiedichten je Nanometer Wellenlänge um. Begründe deinen Rechenweg.\n\n   b) Ein Spektrometer misst in Bändern, deren Breite immer $1\\,\\%$ ihrer Wellenlänge ist. Wie viel Energie je Kubikmeter liegt in einem solchen Band bei $205\\,\\mathrm{THz}$ und wie viel in einem bei $361\\,\\mathrm{THz}$?\n\n   c) Die Energien in den Bändern aus b) haben ihren Gipfel nicht bei $205\\,\\mathrm{THz}$. Liegt er bei einer höheren oder bei einer tieferen Frequenz? Erkläre an diesen Bändern, warum der Gipfel davon abhängt, wie man die Bänder festlegt.\n\n**3.** Winzige Staubkörner im Weltall sind viel kleiner als die Wellenlänge ihrer Strahlung. Deshalb strahlen sie schwächer als ein schwarzer Körper. Nimm an, dass sie bei der Frequenz $f$ nur den Bruchteil $K\\!f^n$ dessen abgeben, was ein schwarzer Körper derselben Temperatur abgeben würde. $K$ und $n$ sind Konstanten, und der Bruchteil ist bei allen wichtigen Frequenzen viel kleiner als $1$. Der Wert von $n$ ist noch unbekannt. Man weiß nur: Erwärmt sich dieser Staub von $20\\,\\mathrm K$ auf $40\\,\\mathrm K$, wächst seine gesamte Strahlungsleistung auf das $64$-Fache.\n\n   a) Nimm einen beliebigen Punkt der Strahlungskurve bei $20\\,\\mathrm K$. Bei welcher Frequenz und in welcher Höhe findest du ihn auf der Kurve bei $40\\,\\mathrm K$ wieder? Gib zuerst mit $n$ an, auf das Wievielfache die Höhe wächst. Bestimme dann $n$ und damit diesen Faktor als Zahl. Begründe alles durch Skalieren.\n\n   b) Jemand bestimmt die Temperatur des Staubs aus dem Gipfel, als wäre er ein schwarzer Körper. Ist das Ergebnis richtig, zu hoch oder zu niedrig? Er tröstet sich: „Bei wärmerem Staub ist mein Fehler in Prozent wenigstens kleiner.“ Hat er recht? Begründe beides.\n\n**4.** Auf manchen Sternen bedecken dunkle Flecken einen großen Teil der Oberfläche. Nimm an, ein solcher Stern hat wie die Sonne eine Oberfläche von $6{,}09\\cdot10^{18}\\,\\mathrm{m^2}$. Auf $30\\,\\%$ davon liegen Flecken mit $4000\\,\\mathrm K$, der Rest hat $5500\\,\\mathrm K$. Beide Teile strahlen wie schwarze Körper. Welche Leistung strahlt der ganze Stern ab, und welche effektive Temperatur hat er? Jemand schlägt dafür den Mittelwert $0{,}3\\cdot4000\\,\\mathrm K+0{,}7\\cdot5500\\,\\mathrm K=5050\\,\\mathrm K$ vor. Erkläre, warum das nicht die effektive Temperatur ist. Es ist $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2\\,K^4}}$.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n\nBenutze, wo nötig: $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Abgabe für alle Teile. Viel Erfolg! 🍀"
       ],
       "tools": [
         {
@@ -1331,8 +1492,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "16f194de-ca73-5223-b796-c697ef541c0d",
         "masteredBlockGoals": 4,
@@ -1340,18 +1501,18 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 13.2,
-        "learner": 2.9
+        "coach": 21.9,
+        "learner": 1.9
       }
     },
     {
-      "index": 18,
+      "index": 23,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "# Abschlussaufgabe „Vom Ofen zur Sonne“\n\n## 1. Roter Überriese\n\n**a) Temperatur**\n\nDer größte Messwert liegt bei 205 THz:\n$$T=\\frac{205\\cdot10^{12}\\,\\mathrm{Hz}}{5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}}\\approx 3490\\,\\mathrm K$$\n\n**Genauigkeit:** Die Werte bei 180 und 230 THz (je 0,98) liegen nur 2 % unter dem größten Wert. Das ist so viel wie die Messungenauigkeit, also kann der Gipfel auch dort liegen. Bei 160 THz (0,93) und 250 THz (0,95) ist der Abstand größer als die Ungenauigkeit. Der Gipfel liegt also etwa zwischen 180 und 230 THz:\n$$T\\approx 3060\\,\\mathrm K \\text{ bis } 3910\\,\\mathrm K$$\n\nDas sind rund ±12 %.\n\n**Entfernung:** Sie schwächt das Licht bei allen Frequenzen um denselben Faktor. Die Höhen ändern sich, die Lage des Gipfels nicht. Vorausgesetzt ist, dass unterwegs nichts (z. B. Staub) frequenzabhängig schluckt.\n\n**b) Radius**\n\nAus $P=\\sigma\\,4\\pi R^2T^4$ folgt durch Teilen durch die Werte der Sonne:\n$$\\frac{R}{R_\\odot}=\\sqrt{\\frac{P}{P_\\odot}}\\left(\\frac{T_\\odot}{T}\\right)^2=\\sqrt{10^5}\\cdot\\left(\\frac{5800}{3490}\\right)^2\\approx 316\\cdot 2{,}77\\approx 875$$\n\nDer Radius ist also etwa 880-mal so groß wie der der Sonne. Mit der Temperaturspanne aus a) sind es etwa 700 bis 1140.\n\n## 2. Ofen\n\n**a) Umrechnung**\n\nEin schmales Band enthält dieselbe Energie, egal wie man seine Grenzen angibt: $u_\\lambda\\,\\Delta\\lambda=u_f\\,\\Delta f$. Aus $f=c/\\lambda$ folgt für den Betrag $\\Delta f=\\frac{c}{\\lambda^2}\\Delta\\lambda=\\frac{f^2}{c}\\Delta\\lambda$, also $u_\\lambda=u_f\\cdot\\frac{f^2}{c}$.\n\n| $f$ | $\\lambda=c/f$ | Breite eines 1-nm-Bandes | $u_\\lambda$ |\n|---|---|---|---|\n| 205 THz | 1463 nm | 0,140 THz | $340\\cdot0{,}140\\approx 47{,}6\\,\\mathrm{\\mu J/(m^3\\,nm)}$ |\n| 361 THz | 831 nm | 0,434 THz | $206\\cdot0{,}434\\approx 89{,}5\\,\\mathrm{\\mu J/(m^3\\,nm)}$ |\n\nÜber der Wellenlänge ist die Kurve **bei 361 THz (831 nm) höher**, etwa 1,9-mal so hoch, obwohl es über der Frequenz umgekehrt ist.\n\n**b) Widerspruch**\n\nBeide Angaben sind richtig. „Gipfel“ bedeutet: das Band mit der meisten Energie unter **gleich breiten** Bändern. Gleich breite Frequenzbänder und gleich breite Wellenlängenbänder sind aber verschiedene Vergleiche. Ein 1-nm-Band umfasst bei 361 THz etwa 3-mal so viele Hertz wie bei 205 THz. Der Faktor $c/\\lambda^2$ ist nicht konstant und verschiebt deshalb das Maximum zu kürzeren Wellenlängen. Den Gipfel darf man also nicht einfach mit $\\lambda=c/f$ umrechnen: 205 THz entsprechen 1,46 µm, dort liegt aber nicht der Gipfel von $u_\\lambda$.\n\n## 3. Staubkörner\n\n**a) Skalieren**\n\nDie Strahlungskurve ist proportional zu $g(f,T)=Kf\\cdot u_f(f,T)$. Damit die Besetzung gleich bleibt, muss $x=hf/k_BT$ gleich bleiben. Bei doppelter Temperatur schaut man also bei $2f$ nach:\n$$g(2f,40\\,\\mathrm K)=K\\cdot 2f\\cdot 2^3u_f(f,20\\,\\mathrm K)=16\\,g(f,20\\,\\mathrm K)$$\n\nJeder alte Punkt findet sich **bei doppelter Frequenz in 16-facher Höhe** wieder.\n\nDie Gesamtleistung ist die Fläche unter der Kurve. Sie ist 16-mal so hoch und 2-mal so breit, wächst also **auf das 32-Fache** ($P\\propto T^5$). Dabei bleiben Größe der Körner und $K$ gleich.\n\n**b) Temperatur aus dem Gipfel**\n\nDas Ergebnis ist **zu hoch**. Der Bruchteil $Kf$ steigt mit $f$. Am Gipfel der Planck-Kurve ist diese waagerecht, der Faktor wächst aber noch, also liegt das Maximum des Produkts bei höherer Frequenz.\n\nQuantitativ sucht man das Maximum von $\\frac{x^4}{e^x-1}$: Aus $x=4(1-e^{-x})$ folgt $x\\approx3{,}92$ statt $2{,}82$. Die abgelesene Temperatur ist also etwa 1,39-mal zu hoch.\n\n## 4. Glühendes Metall\n\n**Effektive Temperatur** (aus der gesamten Leistung, $A=4{,}0\\cdot10^{-3}\\,\\mathrm{m^2}$):\n$$T_{eff}=\\left(\\frac{P}{\\sigma A}\\right)^{1/4}=\\left(\\frac{140}{5{,}67\\cdot10^{-8}\\cdot4{,}0\\cdot10^{-3}}\\,\\mathrm{K^4}\\right)^{1/4}\\approx 886\\,\\mathrm K$$\n\n**Wirkliche Temperatur:** Ein bei allen Frequenzen gleicher Bruchteil verschiebt den Gipfel nicht, also gilt das Verschiebungsgesetz:\n$$T=\\frac{71\\cdot10^{12}}{5{,}88\\cdot10^{10}}\\,\\mathrm K\\approx 1207\\,\\mathrm K$$\n\n**Bruchteil:** Es ist $P=\\varepsilon\\,\\sigma AT^4$ und zugleich $P=\\sigma AT_{eff}^4$, also\n$$\\varepsilon=\\left(\\frac{T_{eff}}{T}\\right)^4=\\left(\\frac{886}{1207}\\right)^4\\approx 0{,}29$$\n\nProbe: Ein schwarzer Körper bei 1207 K gäbe auf dieser Fläche etwa 482 W ab, und $140/482\\approx0{,}29$.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Aufgabe 1**\n\n**a)** Mit dem Verschiebungsgesetz folgt T = f_max / (5,88·10¹⁰ Hz/K) = 2,05·10¹⁴ / 5,88·10¹⁰ K ≈ **3486 K**.\nDie Entfernung brauche ich nicht. Sie verdünnt das Licht bei allen Frequenzen um denselben Faktor. Dadurch wird die ganze Kurve nur gleichmäßig niedriger, und der Gipfel bleibt an derselben Stelle (dasselbe gilt für den Faktor c/4 vorhin).\n\n**b)** Eine Temperatur, die um höchstens 10 % falsch ist, bedeutet, dass der abgelesene Gipfel zwischen 0,9·f_max und 1,1·f_max liegen muss. Bei fester Temperatur ist u_f ∝ g(x) = x³/(eˣ − 1) mit x = hf/(k_BT). Der Gipfel liegt bei x₀ = 2,8214.\n- g(x₀) = 22,460 / 15,801 = 1,4215\n- Linker Rand: x = 0,9·x₀ = 2,5393. Hier ist g = 16,374 / 11,671 = 1,4030, also das 0,9870-Fache des Gipfels. Das sind 1,30 % weniger.\n- Rechter Rand: x = 1,1·x₀ = 3,1036. Hier ist g = 29,894 / 21,278 = 1,4050, also das 0,9884-Fache des Gipfels. Das sind 1,16 % weniger.\n\nEin Randpunkt darf bei der Messung nicht höher erscheinen als der Gipfelpunkt. Beide Höhen haben denselben relativen Fehler ε. Also muss der kleinere Abstand (1,16 %) größer sein als die beiden Fehler zusammen: 2ε < 1,16 %. Das ergibt ε ≲ 0,6 %. Die Höhen müssen also auf etwa **0,5 bis 0,6 %** genau gemessen sein, also grob auf ein halbes Prozent.\n\n**c)** Es gilt P ∝ R²T⁴. Die Temperatur ist T/T_S = 3486/5800 = 0,6011, und (T/T_S)⁴ = 0,1306.\n1,0·10⁵ = (R/R_S)² · 0,1306, also (R/R_S)² = 7,66·10⁵ und **R ≈ 875 R_Sonne**.\nPrüfung: 875² · 0,1306 ≈ 1,0·10⁵. Das passt.\n\n**Aufgabe 2**\n\n**a)** Das Band hat in beiden Darstellungen dieselbe Energie, also gilt u_λ = u_f · c/λ² = u_f · f²/c.\n- Bei 205 THz ist u_f = 3,37·10⁻¹⁶ J/(m³ Hz). Es ist f²/c = (2,05·10¹⁴)² / 3,00·10⁸ = 1,401·10²⁰ Hz/m. Damit ist u_λ = 4,72·10⁴ J/(m³ m) = 4,72·10⁻⁵ J/(m³ nm), also **47,2 µJ/(m³ nm)**.\n- Bei 361 THz ist u_f = 2,03·10⁻¹⁶ J/(m³ Hz). Es ist f²/c = (3,61·10¹⁴)² / 3,00·10⁸ = 4,344·10²⁰ Hz/m. Damit ist u_λ = 8,82·10⁴ J/(m³ m), also **88,2 µJ/(m³ nm)**.\n\n**b)** Ein Band mit Δλ = 0,01·λ hat auch Δf = 0,01·f. Die Energie im Band ist E = u_f · 0,01 · f.\n- Bei 205 THz: E = 3,37·10⁻¹⁶ · 2,05·10¹² = 6,91·10⁻⁴ J/m³ = **691 µJ/m³**\n- Bei 361 THz: E = 2,03·10⁻¹⁶ · 3,61·10¹² = 7,33·10⁻⁴ J/m³ = **733 µJ/m³**\n\nPrüfung über u_λ: 47,2 µJ/(m³ nm) · 0,01 · 1463 nm ≈ 691 µJ/m³. Das passt.\n\n**c)** Bei 361 THz liegt mehr Energie im Band als bei 205 THz. Der Gipfel dieser Bandenergien liegt also bei einer **höheren** Frequenz.\nDie Bandenergie ist u_f · 0,01 · f, hat also gegenüber u_f einen zusätzlichen Faktor f. Mit gleich breiten Bändern in Hertz ist der Gipfel bei 205 THz. Ein Band, das mit der Frequenz breiter wird, sammelt bei hohen Frequenzen mehr Energie ein und verschiebt den Gipfel nach rechts. Pro Nanometer ist der Gipfel über der Wellenlänge noch einmal anders. Der Gipfel hängt also davon ab, wie man die Bänder festlegt.\n\n**Aufgabe 3**\n\n**a)** Ich gehe von (f, 20 K) nach (2f, 40 K). Die Besetzung bleibt gleich, und die Höhe eines schwarzen Körpers wächst mit 2³ = 8. Der Bruchteil K f^n wird zu K (2f)^n, wächst also mit 2ⁿ.\nDer Punkt liegt bei **2f**, und die Höhe wächst auf das **2^(3+n)-Fache**.\nFür die Gesamtleistung wird die Fläche waagerecht 2-mal so breit und senkrecht 2^(3+n)-mal so hoch. Das ergibt den Faktor 2^(4+n) = 64 = 2⁶. Also ist **n = 2**.\nDie Höhe wächst dann auf das 2⁵ = **32-Fache**. Die Leistung ist ∝ T⁶.\n\n**b)** Der Bruchteil wächst mit f² an. Das hebt die rechte Seite der Kurve an, und der Gipfel rückt nach rechts. Das Gipfel-Thermometer zeigt also **zu viel** an.\nDie Kurve ist u_f ∝ f⁵/(eˣ − 1) = T⁵ · x⁵/(eˣ − 1). Der Gipfel liegt bei einem festen Wert x₁ ≈ 4,965, statt bei 2,821. Er liegt also bei f_max = x₁·k_BT/h. Das Thermometer liest T' = (4,965/2,821)·T ≈ 1,76·T ab.\nDer Fehler ist bei jeder Temperatur derselbe Faktor, also etwa **+76 %**. Er hat nicht recht: Der Fehler in Prozent bleibt gleich und wird bei wärmerem Staub nicht kleiner.\n\n**Aufgabe 4**\n\nFlecken: A₁ = 0,3 · 6,09·10¹⁸ = 1,827·10¹⁸ m², T⁴ = 2,56·10¹⁴ K⁴.\nP₁ = 5,67·10⁻⁸ · 2,56·10¹⁴ · 1,827·10¹⁸ = 2,65·10²⁵ W\n\nRest: A₂ = 4,263·10¹⁸ m², T⁴ = 9,151·10¹⁴ K⁴.\nP₂ = 5,67·10⁻⁸ · 9,151·10¹⁴ · 4,263·10¹⁸ = 2,212·10²⁶ W\n\n**P = P₁ + P₂ ≈ 2,48·10²⁶ W**\n\nDie effektive Temperatur folgt aus P = σ A T_eff⁴:\nT_eff⁴ = P / (σA) = 2,477·10²⁶ / (5,67·10⁻⁸ · 6,09·10¹⁸) = 7,17·10¹⁴ K⁴\nPrüfung: Das ist 0,3 · 2,56·10¹⁴ + 0,7 · 9,151·10¹⁴ = 7,17·10¹⁴. Das passt.\n**T_eff ≈ 5175 K**.\n\nDer Mittelwert 5050 K ist falsch, weil die Leistung mit T⁴ geht und nicht linear mit T. Die effektive Temperatur ist der Mittelwert von T⁴ über die Fläche, mit der vierten Wurzel zurückgerechnet. Die heißen Teile zählen darin überproportional, deshalb ist T_eff größer als der einfache Mittelwert der Temperaturen.\n\nDas ist meine vollständige Abgabe für alle Aufgaben.",
       "coach": [
-        "# Bestanden: 12 von 12 Punkten\n\n| Teil | Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|---|\n| 1a | Temperatur aus dem Gipfel | 2,25 / 2,25 | rund $3490\\,\\mathrm K$ |\n| 1a | Temperaturbereich | 0,5 / 0,5 | 180 bis 230 THz, also 3060 bis 3910 K, mit der Messgenauigkeit begründet |\n| 1a | Entfernung | 0,25 / 0,25 | gleicher Faktor bei allen Frequenzen |\n| 1b | Radius | 0,75 / 0,75 | rund 875-facher Sonnenradius |\n| 2a | Umrechnung | 2,25 / 2,25 | begründet, $47{,}6$ und $89{,}5\\,\\mathrm{\\mu J/(m^3\\,nm)}$, höher bei 831 nm |\n| 2b | Widerspruch | 0,5 / 0,5 | zwei verschiedene Vergleiche, ungleiche Bandbreiten |\n| 3a | Skalieren der Kurve | 2,25 / 2,25 | doppelte Frequenz, 16-fache Höhe |\n| 3a | Gesamtleistung | 0,5 / 0,5 | 32-fach |\n| 3b | Gipfel des Staubs | 0,5 / 0,5 | Temperatur zu hoch, richtig begründet |\n| 4 | Glühendes Metall | 2,25 / 2,25 | $886\\,\\mathrm K$, $1207\\,\\mathrm K$, Bruchteil $0{,}29$ |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In 1b rechnet sie mit gerundeten $3500\\,\\mathrm K$ und erhält etwa 870, dein Wert liegt im Rahmen der Rundung. In 3b gehst du mit dem Faktor von etwa 1,39 über das Verlangte hinaus, und auch das stimmt.\n\nDie Abschlussaufgabe ist damit aus meiner Sicht gemeistert und gespeichert. Im aktuellen Lernbereich ist jetzt kein Ziel mehr offen. Die Überprüfung der Lernkarten dieser Einheit ist erst **morgen** möglich, weil du die Karten heute gelernt hast.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen? Wenn du zur Aufgabe noch Fragen hast, klären wir die vorher."
+        "# Ergebnis: 12 von 12 Punkten. Bestanden! 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Vom Ofen zur Sonne** damit gemeistert, und sie ist gespeichert.\n\n**Bewertung im Einzelnen:**\n\n| Teil | Punkte | Kommentar |\n|:---|:---:|:---|\n| 1a Temperatur | 0,5 / 0,5 | $T \\approx 3490\\,\\mathrm K$, richtig aus dem Verschiebungsgesetz |\n| 1a Entfernung | 0,25 / 0,25 | Richtig: Alle Höhen werden im selben Verhältnis kleiner, also bleibt der Gipfel an seiner Stelle. |\n| 1b flacher Gipfel | 2,25 / 2,25 | Du hast beide Ränder mit dem Planckschen Gesetz berechnet (1,30 % und 1,16 % niedriger). Den Faktor 2 hast du richtig begründet, weil ein Fehler nach oben und der andere nach unten gehen kann. Ergebnis: etwa 0,6 %. Vorbildlich. |\n| 1c Radius | 0,75 / 0,75 | Über $T^4$, dann das Flächenverhältnis, dann die Wurzel: $\\approx 875\\,R_\\odot$ |\n| 2 Bänder | 2,75 / 2,75 | Ergebnisse 47 und 88 µJ/(m³·nm), begründet mit der gleichen Energie im Band. Danach 691 und 733 µJ/m³ über $\\Delta f = 0{,}01\\,f$. Der Gipfel liegt bei höherer Frequenz, weil das Band dort mehr Hertz umfasst. |\n| 3a Staub skalieren | 2,75 / 2,75 | Der Punkt liegt bei $2f$, die Höhe wächst auf das $2^{3+n}$-Fache, die Leistung auf das $2^{4+n}$-Fache. Daraus folgen $n = 2$ und das 32-Fache. |\n| 3b Gipfel beim Staub | 0,5 / 0,5 | Das Ergebnis ist zu hoch, und der Trost ist falsch, weil der Fehlerfaktor fest ist. |\n| 4 Fleckenstern | 2,25 / 2,25 | $P \\approx 2{,}48\\cdot10^{26}\\,\\mathrm W$ und $T_\\text{eff} \\approx 5175\\,\\mathrm K$, mit der richtigen Erklärung über das $T^4$-Gewicht |\n\n**Ein paar Gedanken zur Musterlösung:**\n\n- **1a:** Die Musterlösung ergänzt eine stillschweigende Voraussetzung: Unterwegs dürfen sich die Frequenzen nicht ändern, und es darf nicht bei manchen Frequenzen mehr Licht verloren gehen als bei anderen. Für die Punkte war das nicht nötig. Für echte Sterne ist es aber gut zu wissen, denn Staub zwischen den Sternen schluckt blaues Licht stärker als rotes. Den Einschub zum „Faktor $c/4$“ habe ich nicht zugeordnet, er hat aber nichts gekostet.\n- **3b:** Du hast es sogar quantitativ gelöst: Der Gipfel liegt bei $x \\approx 4{,}965$ statt $2{,}821$, also misst man etwa 76 % zu viel. Die Musterlösung argumentiert nur über das Skalieren aus 3a. Dein Weg geht weiter und ist genauso richtig.\n- **4:** Eine schöne Gegenprobe zeigt dasselbe: Hätte der Stern überall 5050 K, käme er nur auf etwa $2{,}25\\cdot10^{26}\\,\\mathrm W$.\n\n---\n\nDamit hast du alle Ziele in deinem aktuellen Lernbereich abgeschlossen. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche.\n\nMöchtest du das jetzt tun, oder hast du vorher noch Fragen zur Abschlussaufgabe?"
       ],
       "tools": [
         {
@@ -1401,8 +1562,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 4,
@@ -1410,18 +1571,18 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 16.2,
-        "learner": 24.3
+        "coach": 29.8,
+        "learner": 44.7
       }
     },
     {
-      "index": 19,
+      "index": 24,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung, zur Aufgabe habe ich keine Fragen. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen. Wenn du einen empfiehlst, nehme ich den.",
+      "learner": "Danke für die ausführliche Bewertung! Eine offene Frage habe ich noch: Bei 1b hatte ich geschrieben, dass die Höhen auf etwa 0,5 bis 0,6 % genau gemessen sein müssen. Ist es richtig, dass man dafür wirklich den kleineren der beiden Randabstände (1,16 %) nimmt, weil dort der abgelesene Gipfel zuerst falsch werden könnte?\n\nDanach möchte ich gern weiterlernen und einen neuen Lernbereich wählen. Zeig mir bitte die verfügbaren Bereiche.",
       "coach": [
-        "Ich habe als Lernbereich den **gesamten Kurs „Das Plancksche Strahlungsgesetz“** eingestellt. Damit sind alle noch offenen Ziele erreichbar. Als Nächstes steht der **„Einstieg in Teil I“** an, der Boltzmann-Faktor.\n\nVorher sind **21 Lernkarten** fällig. In der Kartenansicht liegt jetzt der erste Stapel mit 10 Karten. Übe ihn und schreib mir danach „weiter“. Wenn du die Karten lieber später machen willst, sag es, dann starten wir direkt mit dem Einstieg."
+        "Ja, genau so ist es. Die Begründung hat zwei Teile:\n\n1. **Warum es auf die Ränder ankommt:** Vom Gipfel aus fällt die Kurve nach beiden Seiten stetig ab. Jeder Punkt *außerhalb* des erlaubten Bereichs liegt also noch tiefer als der Rand auf seiner Seite. Die gefährlichsten „falschen Gipfel“ sind deshalb die Punkte direkt hinter den Rändern. Punkte *innerhalb* des Bereichs dürfen ruhig höher erscheinen als der wahre Gipfel, denn dann liegt der abgelesene Gipfel immer noch innerhalb der 10 %.\n\n2. **Warum der kleinere Abstand zählt:** Die Kurve ist nicht symmetrisch. Auf der Seite höherer Frequenz fällt sie nahe am Gipfel flacher ab (1,16 %) als auf der Seite tieferer Frequenz (1,30 %). Ein Messfehler von $2\\varepsilon$ reicht deshalb auf der flachen Seite zuerst aus, um einen Randpunkt über den Gipfelpunkt zu heben. Wenn du $2\\varepsilon < 1{,}16\\,\\%$ sicherstellst, ist die andere Seite automatisch mit abgedeckt. Umgekehrt gilt das nicht.\n\nDeine Formulierung „dort könnte der abgelesene Gipfel zuerst falsch werden“ trifft es also genau. Gute Frage, denn genau an dieser Stelle verlor man in der Bewertung 0,25 Punkte, wenn man mit dem größeren Abstand weitergerechnet hat.\n\n---\n\n**Diese Lernbereiche stehen dir zur Auswahl:**\n\n- Das Plancksche Strahlungsgesetz\n- **Teil I · Der Boltzmann-Faktor**\n  - Zwei Zustände im Vergleich\n  - Warum exponentiell?\n  - Woher die Temperatur kommt\n  - Was Wärme bewegt\n  - Teil I verbinden\n- **Teil II · Das Plancksche Strahlungsgesetz**\n  - Was ein Spektrum zeigt\n  - Faktor 1 · Moden zählen\n  - Faktor 2 · Energie in Portionen\n  - Faktor 3 · Wie eine Mode besetzt ist\n  - Das Gesetz aus drei Faktoren\n  - Einsteins Weg zum selben Gesetz\n  - Vom Sonnenlicht zum Sehen\n  - Das ganze Gesetz\n\nWelchen Bereich möchtest du als Nächstes wählen?"
       ],
       "tools": [
         {
@@ -1434,7 +1595,35 @@
             "ok": true,
             "stateVersion": 12
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 16.7,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 25,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, jetzt ist mir klar, warum der kleinere Abstand zählt: Auf der flacheren Seite reicht der Messfehler zuerst aus, um einen Randpunkt über den Gipfelpunkt zu heben.\n\nDann möchte ich gern weiterlernen und wähle den Bereich „Das Plancksche Strahlungsgesetz“.",
+      "coach": [
+        "Ich habe den Bereich **„Das Plancksche Strahlungsgesetz“** als deinen neuen Lernbereich eingestellt.\n\nBevor es inhaltlich losgeht: In diesem Bereich sind **21 Lernkarten** fällig. Die Kartenübung ist jetzt geöffnet, dort kannst du sie durchgehen.\n\nGib mir Bescheid, wenn du damit fertig bist. Dann machen wir mit deinem nächsten Lernziel in diesem Bereich weiter."
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "set_skillpilot_focus",
@@ -1502,11 +1691,10 @@
         "tool",
         "tool",
         "tool",
-        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 10,
         "storedRatings": 10,
@@ -1523,7 +1711,7 @@
         "stateVersion": 23
       },
       "seconds": {
-        "coach": 16.6,
+        "coach": 16.8,
         "learner": 3.8
       }
     }

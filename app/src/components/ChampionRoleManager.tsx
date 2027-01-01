@@ -268,12 +268,13 @@ export function ChampionRoleManager({ language, access, roles, curricula, onSign
 
   return (
     <section
+      id="champion-roles"
       aria-labelledby="champion-roles-title"
-      className="space-y-5 rounded-3xl border border-border-color bg-white/40 p-6 shadow-xl backdrop-blur-md dark:bg-slate-800/40 md:p-8"
+      className="cur-panel scroll-mt-6 space-y-5"
     >
       <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
         <div>
-          <h2 id="champion-roles-title" className="text-2xl font-semibold text-text-primary">{copy.rolesTitle}</h2>
+          <h2 id="champion-roles-title" className="cur-title">{copy.rolesTitle}</h2>
           <p className="mt-2 text-text-secondary">{copy.rolesDescription}</p>
         </div>
         {access === 'ready' && (
@@ -287,7 +288,7 @@ export function ChampionRoleManager({ language, access, roles, curricula, onSign
       {access === 'signed_out' && (
         <div className="space-y-4">
           <p className="text-text-secondary">{copy.rolesSignIn}</p>
-          <button type="button" onClick={onSignIn} className="inline-flex items-center justify-center rounded-full bg-[#24292F] px-6 py-3 font-medium text-white transition-colors hover:bg-[#24292F]/90">
+          <button type="button" onClick={onSignIn} className="inline-flex items-center justify-center rounded-full border border-transparent bg-[#24292F] px-6 py-3 font-medium text-white transition-colors hover:bg-[#24292F]/90 dark:border-slate-500">
             {copy.connectWithGithub}
           </button>
           <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer" className="block text-sm text-sky-700 underline underline-offset-4 dark:text-sky-300">

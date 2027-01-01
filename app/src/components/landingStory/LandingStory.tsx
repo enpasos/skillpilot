@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import type { LabelLanguage } from '../../utils/filterLabels'
 import type { PublicLandingCopy } from '../../utils/publicLandingCopy'
 import { PUBLIC_LEARNING_MAP_PATH, storyPathAddress } from '../../utils/publicLearningMap'
-import { FILM_COPY } from '../coachFilm/filmScript'
 import { STORY_SCENES, type StoryScene } from './storyWorld'
 import type { LandingStoryState } from './useLandingStory'
 import './landingStory.css'
@@ -14,7 +13,7 @@ interface LandingStoryProps { story: LandingStoryState; copy: PublicLandingCopy[
 const ICONS: Readonly<Record<StoryScene, typeof MapIcon>> = { map: MapIcon, path: Route, paper: Pencil, coach: MessageCircle, done: Sparkles }
 
 /** The flight over the learning map. It only shows what the text beside it says, so it is hidden from screen readers. */
-export function LandingStoryStage({ story, stage, copy, language, imageCaption, onWatchFilm }: LandingStoryProps & { stage: Ref<HTMLCanvasElement>; imageCaption: string; onWatchFilm?: () => void }) {
+export function LandingStoryStage({ story, stage, copy, language, imageCaption }: LandingStoryProps & { stage: Ref<HTMLCanvasElement>; imageCaption: string }) {
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null)
   const scene = STORY_SCENES[story.scene], action = copy.scenes[story.scene].action
   const target = scene === 'map' || scene === 'done' ? PUBLIC_LEARNING_MAP_PATH : scene === 'path' ? storyPathAddress(language) : null
@@ -35,9 +34,6 @@ export function LandingStoryStage({ story, stage, copy, language, imageCaption, 
       {action && target && <Link key={scene} to={target} className="story-action" data-testid="public-landing-story-action">
         <span>{action}</span><ArrowRight size={16} aria-hidden="true" />
       </Link>}
-      {scene === 'coach' && onWatchFilm && <button type="button" className="story-action" data-testid="public-landing-story-film" onClick={onWatchFilm}>
-        <Play size={15} aria-hidden="true" /><span>{FILM_COPY[language].open}</span>
-      </button>}
       <span className="public-landing-image-caption">{imageCaption}</span>
     </div>
   </div>

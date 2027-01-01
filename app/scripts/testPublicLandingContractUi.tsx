@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser, type Locator, type Page } from 'playwright'
 
+import { FILM_COPY } from '../src/components/coachFilm/filmScript'
 import { startViteTestServer } from './viteTestServer'
 
 type Language = 'de' | 'en'
@@ -14,92 +15,53 @@ type LandingRole = 'learner' | 'trainer' | 'explorer'
 const staticLayoutStyles = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 
 interface LanguageExpectation {
-  accessNotice: string
-  accessSummary: string
+  access: string
+  accessLink: string
+  courses: string[]
   footerLabels: string[]
   imageCaption: string
   /** The five stations of the story, each with the beginning of the text that belongs to it. */
   scenes: [string, string][]
   landingPillLabels: string[]
-  overviewTitle: string
+  license: string
   panelHeadingLabels: string[]
   removedHeroLine: string
-  oer: {
-    logoAlt: string
-    licensingAction: string
-  }
 }
 
 const expectedByLanguage: Record<Language, LanguageExpectation> = {
   de: {
-    accessNotice: 'SkillPilot ist kostenlos. Die Lern-Beta läuft mit Claude Pro im Browser und in der Claude-App, auch mit Voice-Mode. Das SkillPilot-Plugin für ChatGPT Desktop steht ebenfalls als Beta bereit. Gemini erproben wir in kontrollierten Tests mit separat eingerichteter Testverbindung; ein öffentlicher Zugang ist noch nicht eingerichtet.',
-    accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
+    access: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
+    accessLink: 'Zugänge vergleichen',
+    courses: ['Mathematik', 'Physik', 'Chemie', 'Biologie', 'Wirtschaftswissenschaften', 'Lineare Algebra', 'Das Plancksche Strahlungsgesetz'],
     footerLabels: ['Statistiken', 'Nutzungsbedingungen', 'Datenschutz', 'Impressum'],
     imageCaption: 'KI-generiert',
-    scenes: [['Karte', 'Mathematik, Physik, Chemie, Biologie, Wirtschaft: Auf der Lernkarte hat jedes Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
+    scenes: [['Karte', 'SkillPilot ist deine Lernkarte mit KI\u2011Coach: Du wählst ein Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
       ['Papier', 'Du rechnest selbst'], ['Coach', 'Im Gespräch oder im Chat'], ['Geschafft', 'Was du kannst, wird auf deiner Karte grün.']],
-    landingPillLabels: [
-      'Jetzt lernen',
-      '5-Minuten-Quickstart',
-      'FAQ',
-      'Kursorganisation öffnen',
-      'Physik-Lernkarte ansehen · 1 Min.',
-      'Lernkarte erkunden',
-      'Lernzielbuch',
-      'Ideen-Comics',
-      'Curriculum-Champion werden',
-    ],
-    overviewTitle: 'SkillPilot im Überblick',
-    panelHeadingLabels: [
-      'Dein Lernen. Dein Tempo.',
-      'SkillPilot im Überblick',
-      'Kurse planen',
-      'Curricula & Lernziele',
-    ],
+    landingPillLabels: ['Jetzt lernen', FILM_COPY.de.open, '5-Minuten-Quickstart', 'FAQ', 'Ideen-Comics', 'Lernzielbücher', 'Kurse planen', 'Whitepaper lesen', 'Anhören · 6 Min.', 'Mitmachen', 'Alle Kurse ansehen'],
+    license: 'Offene Bildungsressourcen (OER) unter CC BY 4.0',
+    panelHeadingLabels: ['Dein Lernen. Dein Tempo.', 'Was möchtest du lernen?', 'Für den Unterricht', 'Alles Wissen. Für jeden Menschen.'],
     removedHeroLine: 'So startest du in 5 Minuten',
-    oer: {
-      logoAlt: 'Globales Logo für Open Educational Resources (OER)',
-      licensingAction: 'Logo & Lizenz',
-    },
   },
   en: {
-    accessNotice: 'SkillPilot is free. The learning beta runs with Claude Pro in your browser and the Claude app, including voice mode. The SkillPilot plugin for ChatGPT Desktop is also available as a beta. We are trying Gemini in controlled tests with a separately configured test connection; public access is not yet set up.',
-    accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',
+    access: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
+    accessLink: 'Compare access options',
+    courses: ['Linear Algebra', 'Planck’s Radiation Law', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics'],
     footerLabels: ['Statistics', 'Terms of Use', 'Privacy', 'Imprint'],
     imageCaption: 'AI-generated',
-    scenes: [['Map', 'Mathematics, physics, chemistry, biology, economics: every goal has its place'], ['Path', 'Every step builds on what you can already do.'],
+    scenes: [['Map', 'SkillPilot is your learning map with an AI coach: you pick a goal'], ['Path', 'Every step builds on what you can already do.'],
       ['Paper', 'You work it out yourself'], ['Coach', 'Talking or typing'], ['Done', 'What you can do turns green on your map.']],
-    landingPillLabels: [
-      'Learn now',
-      '5-minute quickstart',
-      'FAQ',
-      'Open course organization',
-      'Watch the physics map tour · 1 min',
-      'Explore the learning map',
-      'Learning goal book',
-      'Idea comics',
-      'Become a Curriculum Champion',
-    ],
-    overviewTitle: 'SkillPilot at a glance',
-    panelHeadingLabels: [
-      'Your learning. Your pace.',
-      'SkillPilot at a glance',
-      'Plan courses',
-      'Curricula & learning goals',
-    ],
+    landingPillLabels: ['Learn now', FILM_COPY.en.open, '5-minute quickstart', 'FAQ', 'Idea comics', 'Learning goal books', 'Plan courses', 'Read the whitepaper', 'Listen · 6 min', 'Get involved', 'See all courses'],
+    license: 'Open educational resources (OER) under CC BY 4.0',
+    panelHeadingLabels: ['Your learning. Your pace.', 'What would you like to learn?', 'For teaching', 'All knowledge. For everyone.'],
     removedHeroLine: 'Start in 5 minutes',
-    oer: {
-      logoAlt: 'Global Open Educational Resources (OER) logo',
-      licensingAction: 'Logo & license',
-    },
   },
 }
 
 const panelTestIds = [
   'public-landing-panel-learning',
-  'skillpilot-overview-entry',
+  'public-landing-panel-courses',
   'public-landing-panel-teaching',
-  'public-landing-panel-curricula',
+  'skillpilot-overview-entry',
 ] as const
 
 const callbackActions: Array<{
@@ -110,45 +72,33 @@ const callbackActions: Array<{
   { actionTestId: 'public-landing-action-course-planning', role: 'trainer' },
 ]
 
+/** In the order of `landingPillLabels`. The first two are the buttons of the story, the last one is a box among the courses. */
 const landingPillActionTestIds = [
   'public-landing-action-learning',
+  'public-landing-action-film',
   'public-landing-action-quickstart',
   'public-landing-action-faq',
-  'public-landing-action-course-planning',
-  'public-landing-action-map-video',
-  'public-landing-action-explorer',
-  'public-landing-action-goal-book',
   'public-landing-action-comics',
+  'public-landing-action-goal-book',
+  'public-landing-action-course-planning',
+  'skillpilot-overview-format-whitepaper',
+  'skillpilot-overview-format-audio',
   'public-landing-action-curriculum-champions',
-] as const
-
-const filmActionTestIds = [
-  'public-landing-action-map-video',
-  'skillpilot-overview-format-video',
+  'public-landing-action-explorer',
 ] as const
 
 const interactiveLandingPanels = [
-  {
-    actionTestId: 'public-landing-action-learning',
-    panelTestId: 'public-landing-panel-learning',
-  },
-  {
-    actionTestId: 'public-landing-action-course-planning',
-    panelTestId: 'public-landing-panel-teaching',
-  },
-  {
-    actionTestId: 'public-landing-action-explorer',
-    panelTestId: 'public-landing-panel-curricula',
-  },
+  { actionTestId: 'public-landing-action-learning', panelTestId: 'public-landing-panel-learning' },
+  { actionTestId: 'public-landing-action-course-planning', panelTestId: 'public-landing-panel-teaching' },
 ] as const
+
+const COURSE_CHOICE = '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=courses'
 
 const routeActions = (language: Language) => ([
   ['public-landing-action-quickstart', `/quickstart/${language}`],
   ['public-landing-action-faq', '/faq'],
-  ['public-landing-action-map-video', `/learning-map/${language}`],
-  ['public-landing-action-explorer', '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=courses'],
+  ['public-landing-action-explorer', COURSE_CHOICE],
   ['skillpilot-overview-format-audio', `/whitepaper/${language}?play=audio#audio`],
-  ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],
   ['public-landing-action-goal-book', '/lernzielbuch'],
   ['public-landing-action-comics', language === 'de' ? '/comics/de' : '/comics'],
@@ -300,7 +250,7 @@ const isChromaticColor = (value: string) => {
   return Math.max(...channels) - Math.min(...channels) >= 20
 }
 
-const assertPanelHeadingIcons = async (
+const assertPanelHeadings = async (
   page: Page,
   language: Language,
   viewport: string,
@@ -313,30 +263,7 @@ const assertPanelHeadingIcons = async (
       expected.panelHeadingLabels[index],
       `${language} ${viewport}: ${panelTestId} keeps its visible localized heading`,
     )
-    const iconState = await heading.evaluate((element) => {
-      const icons = [...element.querySelectorAll<SVGElement>('svg[aria-hidden="true"]')]
-      return icons.map((icon) => {
-        const bounds = icon.getBoundingClientRect()
-        const style = getComputedStyle(icon)
-        return {
-          height: bounds.height,
-          visible: style.display !== 'none'
-            && style.visibility !== 'hidden'
-            && Number(style.opacity) > 0,
-          width: bounds.width,
-        }
-      })
-    })
-    assert.equal(
-      iconState.length,
-      panelTestId === 'public-landing-panel-learning' ? 0 : 1,
-      `${language} ${viewport}: the hero title is unadorned and secondary headings keep one decorative icon`,
-    )
-    if (panelTestId === 'public-landing-panel-learning') continue
-    assert(
-      iconState[0]!.visible && iconState[0]!.width > 0 && iconState[0]!.height > 0,
-      `${language} ${viewport}: ${panelTestId} heading icon is visibly rendered`,
-    )
+    assert.equal(await heading.locator('svg').count(), 0, `${language} ${viewport}: ${panelTestId} needs no sign beside its heading`)
   }
 }
 
@@ -403,7 +330,8 @@ const assertPillContentAndSizing = async (
     )
 
     const metrics = await readPillVisualMetrics(action)
-    if (testId === 'public-landing-action-learning') {
+    if (testId === 'public-landing-action-explorer') continue
+    if (testId === 'public-landing-action-learning' || testId === 'public-landing-action-film') {
       assert(
         metrics.height >= 44,
         `${language} ${viewport}: ${testId} has a touch-friendly height of at least 44px`,
@@ -418,16 +346,10 @@ const assertPillContentAndSizing = async (
       )
       continue
     }
-    const inCurricula = await action.evaluate((element) => Boolean(
-      element.closest('[data-testid="public-landing-panel-curricula"]'),
-    ))
-    const lineCount = inCurricula ? metrics.textLineCount : 1
-    assert(lineCount >= 1 && lineCount <= 2,
-      `${language} ${viewport}: ${testId} stays readable in at most two lines inside the narrower curricula column`)
-    const expectedHeight = referenceMetrics.height + (lineCount - 1) * Number.parseFloat(metrics.lineHeight)
+    assert(metrics.height >= 36, `${language} ${viewport}: ${testId} is large enough for a finger`)
     assert(
-      Math.abs(metrics.height - expectedHeight) <= 2,
-      `${language} ${viewport}: ${testId} height ${metrics.height}px matches the ${lineCount}-line pill height ${expectedHeight}px without extra padding`,
+      Math.abs(metrics.height - referenceMetrics.height) <= 2,
+      `${language} ${viewport}: ${testId} height ${metrics.height}px matches the other links and stays on one line`,
     )
     assert(
       Math.abs(metrics.iconHeight - referenceMetrics.iconHeight) <= 2
@@ -464,26 +386,11 @@ const assertPillContentAndSizing = async (
     },
     {
       label: 'overview',
-      testIds: [
-        'skillpilot-overview-format-audio',
-        'skillpilot-overview-format-video',
-        'skillpilot-overview-format-whitepaper',
-        'skillpilot-overview-disclosure-toggle',
-      ],
+      testIds: ['skillpilot-overview-format-whitepaper', 'skillpilot-overview-format-audio', 'public-landing-action-curriculum-champions'],
     },
     {
       label: 'teaching',
-      testIds: ['public-landing-action-course-planning'],
-    },
-    {
-      label: 'curricula',
-      testIds: [
-        'public-landing-action-map-video',
-        'public-landing-action-explorer',
-        'public-landing-action-goal-book',
-        'public-landing-action-comics',
-        'public-landing-action-curriculum-champions',
-      ],
+      testIds: ['public-landing-action-comics', 'public-landing-action-goal-book', 'public-landing-action-course-planning'],
     },
   ] as const
   const restingPalettes: Array<Pick<PillVisualMetrics, 'backgroundColor' | 'borderColor' | 'color'>> = []
@@ -531,11 +438,8 @@ const assertPillContentAndSizing = async (
     `${language} ${viewport}: panel identity remains visible through distinct icon accents`,
   )
   const [overviewRed, overviewGreen, overviewBlue] = parseRgb(restingIconColors[1]!)
-  const [curriculaRed, , curriculaBlue] = parseRgb(restingIconColors[3]!)
   assert(overviewGreen > overviewRed + 20 && overviewGreen > overviewBlue + 20,
     `${language} ${viewport}: overview actions now use the emerald green accent`)
-  assert(curriculaBlue > curriculaRed + 20,
-    `${language} ${viewport}: curricula actions use the blue accent matching the OER logo`)
 
   const hoverPalettes: Array<Pick<PillVisualMetrics, 'backgroundColor' | 'borderColor' | 'color'>> = []
   for (const [index, group] of secondaryActionGroups.entries()) {
@@ -786,24 +690,16 @@ const assertPanelLayout = async (page: Page, language: Language, viewport: strin
 
   const desktop = await page.evaluate(() => window.matchMedia('(min-width: 1024px)').matches)
   if (desktop) {
-    const [hero, ...secondaryPanels] = bounds
+    const [hero, courses, teaching, idea] = bounds
+    assert(courses!.top >= hero!.bottom && teaching!.top >= courses!.bottom, `${language} ${viewport}: story, courses and cards follow each other`)
     assert(
-      secondaryPanels.every((panel) => panel.top >= hero!.bottom - 1),
-      `${language} ${viewport}: secondary panels begin below the full-width learning hero`,
+      Math.abs(teaching!.top - idea!.top) <= 1 && Math.abs(teaching!.bottom - idea!.bottom) <= 1 && idea!.left >= teaching!.right,
+      `${language} ${viewport}: the two cards form one row of the same height`,
     )
     assert(
-      secondaryPanels.every((panel, index) => (
-        Math.abs(panel.top - secondaryPanels[0]!.top) <= 1
-        && Math.abs((panel.right - panel.left)
-          - (secondaryPanels[0]!.right - secondaryPanels[0]!.left)) <= 1
-        && (index === 0 || panel.left >= secondaryPanels[index - 1]!.right)
-      )),
-      `${language} ${viewport}: three equal-width secondary panels form one ordered desktop row`,
-    )
-    assert(
-      Math.abs(hero!.left - secondaryPanels[0]!.left) <= 1
-        && Math.abs(hero!.right - secondaryPanels.at(-1)!.right) <= 1,
-      `${language} ${viewport}: the hero spans the complete secondary panel row`,
+      [hero!.left, courses!.left].every((left) => Math.abs(left - teaching!.left) <= 1)
+        && [hero!.right, courses!.right].every((right) => Math.abs(right - idea!.right) <= 1),
+      `${language} ${viewport}: every row has the full width`,
     )
   } else {
     assert(
@@ -830,94 +726,46 @@ const assertPanelLayout = async (page: Page, language: Language, viewport: strin
   )
 }
 
-const assertOerBadge = async (page: Page, language: Language, viewport: string) => {
-  const label = `${language} ${viewport}: OER`
-  const expected = expectedByLanguage[language].oer
-  const badge = page.getByTestId('public-landing-oer')
-  assert.equal(await badge.count(), 1, `${label}: one integrated logo area is present`)
-  assert.equal(await badge.evaluate((element) => element.tagName.toLowerCase()), 'figure')
-  assert.equal(normalizeText(await badge.innerText()), expected.licensingAction,
-    `${label}: the homepage logo has only its short attribution link, not another content section`)
-  assert.equal(await badge.locator('h2, h3, p').count(), 0,
-    `${label}: the logo adds no heading or explanatory paragraph to the landing page`)
-  assert.equal(await badge.locator('button, input, iframe').count(), 0,
-    `${label}: this is information and navigation, not another setup or third-party embed`)
-
-  assert.equal(await badge.locator('a').count(), 1)
-  const attribution = badge.getByTestId('public-landing-oer-licensing')
-  assert.equal(await attribution.evaluate((element) => element.tagName.toLowerCase()), 'a')
-  assert.equal(normalizeText(await attribution.innerText()), expected.licensingAction)
-  assert.equal(await attribution.getAttribute('href'), '/legal#oer-logo',
-    `${label}: attribution is one click away at the specific local legal section`)
-  assert(await attribution.isVisible(), `${label}: the attribution link remains visibly discoverable`)
-
-  await badge.scrollIntoViewIfNeeded()
-  const logo = badge.getByTestId('public-landing-oer-logo')
-  const image = await logo.evaluate(async (element) => {
-    if (!(element instanceof HTMLImageElement)) throw new Error('OER logo must be an image')
-    await element.decode()
-    const bounds = element.getBoundingClientRect()
+/** One box per finished subject and course, as in „Lernkarte erkunden“. */
+const assertCourses = async (page: Page, language: Language, viewport: string) => {
+  const label = `${language} ${viewport}`
+  const boxes = page.getByTestId('public-landing-panel-courses').locator('a.lum-course')
+  const shown = await boxes.evaluateAll((links) => links.map((link) => {
+    const box = link.getBoundingClientRect(), name = link.querySelector('strong')!, range = document.createRange()
+    range.selectNodeContents(name)
+    const text = range.getBoundingClientRect(), sign = link.querySelector('.lum-course-sign')!
     return {
-      alt: element.alt,
-      height: element.naturalHeight,
-      width: element.naturalWidth,
-      source: element.getAttribute('src'),
-      sameOrigin: new URL(element.currentSrc).origin === window.location.origin,
-      renderedRatio: bounds.width / bounds.height,
-      renderedWidth: bounds.width,
-      visible: bounds.width > 0 && bounds.height > 0,
-      filter: getComputedStyle(element).filter,
+      name: name.textContent!.replaceAll('\u00ad', ''),
+      href: link.getAttribute('href')!,
+      fits: text.left >= box.left && text.right <= box.right && text.top >= box.top && text.bottom <= box.bottom,
+      coloured: getComputedStyle(sign).backgroundImage.includes('gradient'),
     }
-  })
-  assert.deepEqual({ alt: image.alt, height: image.height, width: image.width, source: image.source }, {
-    alt: expected.logoAlt, height: 221, width: 330, source: '/assets/third-party/oer/global-oer-logo.png',
-  }, `${label}: the attributed original logo is hosted locally with its actual dimensions`)
-  assert(image.sameOrigin && image.visible, `${label}: the logo loads locally and visibly`)
-  assert(Math.abs(image.renderedRatio - 330 / 221) < 0.01, `${label}: the complete logo is not distorted`)
-  assert(image.renderedWidth > 100,
-    `${label}: the original logo is prominent enough to read inside the curricula panel`)
-  assert.equal(image.filter, 'none', `${label}: the original logo is not recolored in either theme`)
+  }))
+  assert.deepEqual(shown.map(({ name }) => name), expectedByLanguage[language].courses, `${label}: every finished subject and course has one box`)
+  assert(shown.every(({ fits }) => fits), `${label}: every name fits its box: ${JSON.stringify(shown.filter(({ fits }) => !fits))}`)
+  assert(shown.every(({ coloured }) => coloured), `${label}: the boxes carry the colours of their subjects`)
+  const subjects = Array<string>(5).fill(COURSE_CHOICE)
+  const university = ['/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1', '/explorer?l=aebed442-a0f3-593b-aaa4-8d8bd48c8218&map=1']
+  assert.deepEqual(shown.map(({ href }) => href), language === 'en' ? [...university, ...subjects] : [...subjects, ...university],
+    `${label}: a subject opens the choice of its courses, a single course its map; in English the university stands first`)
+  const list = page.getByTestId('public-landing-panel-courses').locator('ul')
+  assert(await list.evaluate((element) => {
+    const last = element.lastElementChild!.getBoundingClientRect()
+    return Math.abs(last.right - element.getBoundingClientRect().right) <= 1
+  }), `${label}: the last box fills its row`)
+}
 
-  const layout = await badge.evaluate((element) => {
-    const rect = element.getBoundingClientRect()
-    const panel = element.closest('[data-testid="public-landing-panel-curricula"]')
-    if (!panel) throw new Error('OER logo must be inside the curricula panel')
-    const panelRect = panel.getBoundingClientRect()
-    const content = panel.querySelector('[data-testid="public-landing-curricula-content"]')!
-    const contentRect = content.getBoundingClientRect()
-    const heading = content.querySelector('h2')!
-    const headingTextRange = document.createRange()
-    headingTextRange.selectNodeContents(heading)
-    const headingTextRect = headingTextRange.getBoundingClientRect()
-    const columnLayout = window.innerWidth >= 480
-    const imageRect = element.querySelector('img')!.getBoundingClientRect()
-    const captionRect = element.querySelector('span')!.getBoundingClientRect()
-    const controlsFit = [...content.querySelectorAll('button, a')].every((control) => {
-      const controlRect = control.getBoundingClientRect()
-      return controlRect.left >= contentRect.left && controlRect.right <= contentRect.right
-        && controlRect.top >= contentRect.top && controlRect.bottom <= contentRect.bottom
-    })
-    return {
-      insidePanel: rect.left >= panelRect.left && rect.right <= panelRect.right
-        && rect.top >= panelRect.top && rect.bottom <= panelRect.bottom,
-      adjacentContent: element.parentElement === content.parentElement,
-      noContentOverlap: columnLayout ? contentRect.right <= rect.left + 1 : contentRect.bottom <= rect.top + 1,
-      fillsPanelEdge: columnLayout
-        ? Math.abs(rect.top - panelRect.top) <= 1 && Math.abs(rect.bottom - panelRect.bottom) <= 1
-          && Math.abs(rect.right - panelRect.right) <= 1
-        : Math.abs(rect.left - panelRect.left) <= 1 && Math.abs(rect.right - panelRect.right) <= 1
-          && rect.height >= 176 && Math.abs(rect.bottom - panelRect.bottom) <= 1,
-      noHeadingTextOverflow: headingTextRect.left >= contentRect.left && headingTextRect.right <= contentRect.right,
-      controlsFit,
-      imageFits: imageRect.left >= rect.left && imageRect.right <= rect.right
-        && imageRect.top >= rect.top && imageRect.bottom <= captionRect.top + 1,
-    }
-  })
-  assert.deepEqual(layout, {
-    insidePanel: true, adjacentContent: true, noContentOverlap: true, fillsPanelEdge: true,
-    noHeadingTextOverflow: true, controlsFit: true, imageFits: true,
-  }, `${label}: the logo fills the panel-height desktop column or the full-width mobile area without content overlap`)
-  await assertNoHorizontalOverflow(page, `${label}: the integrated image area does not introduce horizontal overflow`)
+/** The comics are shown, the licence is named, and neither asks another site for anything. */
+const assertTeachingCard = async (page: Page, language: Language, viewport: string) => {
+  const label = `${language} ${viewport}`
+  assert.equal(normalizeText(await page.getByTestId('public-landing-license').innerText()), expectedByLanguage[language].license)
+  const picture = page.getByTestId('public-landing-comics')
+  assert.equal(await picture.getAttribute('href'), language === 'de' ? '/comics/de' : '/comics')
+  assert.equal(await picture.getAttribute('tabindex'), '-1', `${label}: the keyboard meets the way to the comics once`)
+  const sources = await picture.locator('img').evaluateAll((images) => images.map((image) => image.getAttribute('src')!))
+  assert.equal(sources.length, 3, `${label}: three comics stand for the collection`)
+  assert.equal(new Set(sources.map((source) => source.split('/')[2])).size, 3, `${label}: they come from three courses`)
+  assert(sources.every((source) => source.endsWith(`.${language}.thumb.webp`)), `${label}: they speak the language of the page`)
 }
 
 const STORY_SCENES = ['map', 'path', 'paper', 'coach', 'done'] as const
@@ -1089,7 +937,7 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
       `${language} ${viewport}: the stage has its own place in the document flow of a phone`,
     )
     assert(
-      Math.abs(imageLayout.width / imageLayout.height - 4 / 3) <= 0.01,
+      Math.abs(imageLayout.width / imageLayout.height - 16 / 9) <= 0.01,
       `${language} ${viewport}: phones and tablets keep the shape of the stage`,
     )
     assert(imageLayout.imageAboveTitle, `${language} ${viewport}: mobile title and actions are below the stage`)
@@ -1111,7 +959,7 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
       elements.map((element) => element.getAttribute('data-testid'))
     )),
     [...panelTestIds],
-    `${language} ${viewport}: the four audience panels keep their semantic order without an extra OER strip`,
+    `${language} ${viewport}: the four audience panels keep their semantic order in one order`,
   )
 
   for (const panelTestId of panelTestIds) {
@@ -1129,61 +977,16 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
     )
   }
 
-  assert.equal(
-    await page.getByTestId('skillpilot-overview-heading').textContent().then(normalizeText),
-    expected.overviewTitle,
-    `${language}: the unchanged overview receives the active language`,
-  )
-  await assertPanelHeadingIcons(page, language, viewport)
+  await assertPanelHeadings(page, language, viewport)
 
   const accessNotice = page.getByTestId('public-landing-access-notice')
-  assert.equal(await accessNotice.count(), 1, `${language}: one compact access notice is present`)
-  assert.equal(
-    await accessNotice.evaluate((element) => element.tagName.toLowerCase()),
-    'details',
-    `${language}: the complete access explanation is progressively disclosed`,
-  )
-  assert.equal(
-    await accessNotice.getAttribute('open'),
-    null,
-    `${language}: access details do not dominate the calm initial page`,
-  )
-  assert.equal(
-    await accessNotice.locator(':scope > summary > span').first().textContent().then(normalizeText),
-    expected.accessSummary,
-    `${language}: the essential current availability remains visible without expanding details`,
-  )
-  assert.equal(
-    normalizeText(await accessNotice.locator(':scope > div').textContent()).replace(
-      language === 'de' ? 'Zugänge vergleichen' : 'Compare access options',
-      '',
-    ).trim(),
-    expected.accessNotice,
-    `${language}: the access notice states the current provider availability truthfully`,
-  )
-  assert.equal(
-    await accessNotice.evaluate((notice) => (
-      notice.closest('[data-testid="public-landing-panel-learning"]') !== null
-    )),
-    true,
-    `${language}: the access notice remains attached to the learning entry`,
-  )
+  assert.equal(await accessNotice.count(), 1, `${language}: one access notice is present`)
+  assert.equal(normalizeText(await accessNotice.innerText()), `${expected.access} ${expected.accessLink}`,
+    `${language}: one sentence says what a learner needs, the age limit included`)
   assert.equal(
     await page.getByTestId('public-landing-access-link').getAttribute('href'),
     '/faq/coach-setup',
-    `${language}: the compact notice keeps the access comparison target`,
-  )
-  await accessNotice.locator(':scope > summary').click()
-  assert.equal(
-    await page.getByTestId('public-landing-access-link').isVisible(),
-    true,
-    `${language}: the complete access explanation and comparison action open on demand`,
-  )
-
-  assert.equal(
-    await page.getByTestId('public-landing-curricula-content').getByRole('listitem').first().getByRole('link').getAttribute('data-testid'),
-    'public-landing-action-map-video',
-    `${language}: the video tour opens directly from the first action in the curricula card`,
+    `${language}: the notice leads to the access comparison`,
   )
 
   const [learn, quickstart] = await Promise.all(
@@ -1192,16 +995,6 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
   )
   assert(learn && quickstart, `${language}: the learning entry is visible alongside the other hero actions`)
   assert(quickstart.y >= learn.y + learn.height, `${language}: help links have a separate row`)
-
-  const usesNewTab = page.viewportSize()!.width >= 1024
-  const newTabNotice = language === 'de' ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab'
-  for (const testId of filmActionTestIds) {
-    const link = page.getByTestId(testId)
-    assert.equal(await link.getAttribute('target'), usesNewTab ? '_blank' : null)
-    assert.equal(await link.getAttribute('rel'), usesNewTab ? 'noopener' : null)
-    assert.equal(await link.getAttribute('title'), usesNewTab ? newTabNotice : null)
-    assert.equal(await link.getAttribute('aria-description'), usesNewTab ? newTabNotice : null)
-  }
 
   for (const [testId, expectedHref] of routeActions(language)) {
     const action = page.getByTestId(testId)
@@ -1234,7 +1027,7 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
     0,
     `${language}: landing interactions are never nested`,
   )
-  const accessibleActionNames = await landing.locator('a, button').evaluateAll((elements) => (
+  const accessibleActionNames = await landing.locator('a:not([aria-hidden]), button').evaluateAll((elements) => (
     elements.map((element) => (
       element.getAttribute('aria-label') || element.textContent || ''
     ).replace(/\s+/gu, ' ').trim())
@@ -1264,7 +1057,8 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
   )
 
   await assertPanelLayout(page, language, viewport)
-  await assertOerBadge(page, language, viewport)
+  await assertCourses(page, language, viewport)
+  await assertTeachingCard(page, language, viewport)
 }
 
 async function assertStaticLayoutStylesCancelRunningTransitions(browser: Browser) {
@@ -1315,11 +1109,52 @@ async function assertFirstVisitLanguage(browser: Browser, baseUrl: string) {
   }
 }
 
+/** The comics are pages of their own. Every way back from them ends at the box that offers them, not at the top of the start page. */
+async function assertWayBackFromComics(browser: Browser, baseUrl: string) {
+  const startPage = new URL(baseUrl).pathname
+  await Promise.all([{ width: 1_280, height: 768 }, { width: 375, height: 664 }].map(async (viewport) => {
+    const context = await browser.newContext({ locale: 'de-DE', viewport })
+    try {
+      const page = await context.newPage()
+      page.setDefaultTimeout(10_000)
+      // As in a build, the styles are there before the page is drawn.
+      await page.route((url) => url.pathname === startPage, async (route) => {
+        const response = await route.fetch()
+        await route.fulfill({ response, body: (await response.text()).replace('</head>', '<link rel="stylesheet" href="/src/index.css"></head>') })
+      })
+      await page.route('**/comics/de', (route) => route.fulfill({ contentType: 'text/html', body: `<a href="${startPage}#teaching">SkillPilot</a>` }))
+      const box = page.getByTestId('public-landing-panel-teaching')
+      const assertBoxInSight = async (way: string) => {
+        await box.waitFor()
+        await page.waitForLoadState('networkidle')
+        const { top, bottom } = await box.evaluate((element) => element.getBoundingClientRect().toJSON() as DOMRect)
+        assert(top >= 0 && bottom <= viewport.height, `${viewport.width} px, ${way}: the box for teachers is in sight, not at ${top} to ${bottom}`)
+      }
+
+      await page.goto(baseUrl)
+      await box.waitFor()
+      assert.equal(await page.evaluate(() => window.scrollY), 0, 'a first visit begins at the top')
+      await page.getByTestId('public-landing-action-comics').click()
+      await page.waitForURL('**/comics/de')
+      await page.goBack()
+      await assertBoxInSight('back button')
+      await page.getByTestId('public-landing-comics').click()
+      await page.waitForURL('**/comics/de')
+      await page.getByRole('link', { name: 'SkillPilot' }).click()
+      await assertBoxInSight('link of the comics')
+    } finally {
+      await context.close()
+    }
+  }))
+}
+
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
-const oerLogoBytes = readFileSync(new URL('../public/assets/third-party/oer/global-oer-logo.png', import.meta.url))
-assert.deepEqual([...oerLogoBytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'the locally hosted logo is an actual PNG')
-assert.equal(oerLogoBytes.readUInt32BE(16), 330)
-assert.equal(oerLogoBytes.readUInt32BE(20), 221)
+// Whoever shares a link shows the idea: the page names one picture for both previews, and it is the one of the repository.
+const file = (path: string) => readFileSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)))
+const previews = [...file('app/index.html').toString().matchAll(/<meta (?:property="og|name="twitter):image" content="([^"]+)">/gu)].map(([, address]) => address)
+assert.deepEqual(previews, Array(2).fill('https://skillpilot.com/images/social-preview.png'))
+assert(file('app/public/images/social-preview.png').equals(file('docs/readme/social-preview.png')), 'the copy of the preview picture is current')
+
 const server = await startViteTestServer(
   appRoot,
   'scripts/fixtures/sessionSetupCompletionUi.html',
@@ -1344,21 +1179,7 @@ try {
 
   await assertStaticLayoutStylesCancelRunningTransitions(browser)
   await assertFirstVisitLanguage(browser, baseUrl)
-
-  const touchContext = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
-  try {
-    const phone = await touchContext.newPage()
-    await phone.goto(baseUrl)
-    for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1080, height: 600 }]) {
-      await phone.setViewportSize(viewport)
-      for (const testId of filmActionTestIds) {
-        assert.equal(await phone.getByTestId(testId).getAttribute('target'), null,
-          `touch devices keep ${testId} in the current tab at every orientation`)
-      }
-    }
-  } finally {
-    await touchContext.close()
-  }
+  await assertWayBackFromComics(browser, baseUrl)
 
   for (const language of ['de', 'en'] as const) {
     for (const viewport of [
@@ -1417,9 +1238,22 @@ try {
       await termsPage.goto(baseUrl)
       await termsPage.addStyleTag({ url: `${server.baseUrl}/src/index.css` })
       const initialUrl = termsPage.url()
+      await termsPage.setViewportSize({ width: 390, height: 664 })
+      if (actionTestId === 'public-landing-action-learning') {
+        const button = await termsPage.getByTestId(actionTestId).boundingBox()
+        assert(button!.y + button!.height <= 640, `${language}: a phone shows the way into learning without scrolling, not at ${button!.y}`)
+      }
+      await termsPage.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await termsPage.getByTestId(actionTestId).click()
       const termsCheckbox = termsPage.locator('form input[type="checkbox"]')
       await termsCheckbox.waitFor()
+      assert.equal(await termsPage.evaluate(() => window.scrollY), 0, `${language}: ${actionTestId} opens a view that begins at its top`)
+      const acceptanceEnd = await termsPage.getByRole('button', { name: /^(?:Akzeptieren & Fortfahren|Accept & Continue)$/u }).evaluate(async (button) => {
+        const entrances = document.getAnimations().filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+        await Promise.allSettled(entrances.map((animation) => animation.finished))
+        return button.getBoundingClientRect().bottom
+      })
+      assert(acceptanceEnd > 0 && acceptanceEnd <= 664, `${language}: a phone shows the short terms with checkbox and button without scrolling, not down to ${acceptanceEnd}`)
       assert.deepEqual(
         await termsPage.evaluate(() => (
           (window as Window & { __sessionSetupRoleProbe?: LandingRole[] })
@@ -1444,8 +1278,6 @@ try {
         `${language}: ${actionTestId} removes the story from setup forms`,
       )
       assert.equal(await termsPage.getByTestId('public-landing-scene-controls').count(), 0)
-      assert.equal(await termsPage.getByTestId('public-landing-oer').count(), 0,
-        `${language}: the OER logo also stays out of setup forms`)
       assert.equal(
         await termsCheckbox.count(),
         1,
@@ -1470,15 +1302,17 @@ try {
         await page.getByTestId('public-landing-panels').waitFor()
         await page.addStyleTag({ content: staticLayoutStyles })
         await page.addStyleTag({ url: `${packageConsumerServer.baseUrl}/src/index.css` })
-        await assertOerBadge(page, language, 'package-consumer')
+        assert.equal(await page.locator('a.lum-course').count(), 0, `${language}: a standalone package names no course of the repository`)
+        assert.equal(await page.getByTestId('public-landing-action-explorer').getAttribute('href'), '/?choose=explorer',
+          `${language}: a standalone package leads to the choice of its curricula`)
         assert.equal(await page.getByTestId('public-landing-action-goal-book').count(), 0,
           `${language}: the original learning-goal-book promotion remains gated in package-consumer mode`)
         assert.equal(await page.getByTestId('public-landing-action-comics').count(), 0,
           `${language}: repository idea-comics promotion remains gated in package-consumer mode`)
-        assert.equal(await page.getByTestId('public-landing-action-map-video').count(), 0,
-          `${language}: standalone packages omit the repository-hosted tour`)
-        assert.equal(await page.getByTestId('skillpilot-overview-format-video').getAttribute('href'), `/presentation/${language}`,
-          `${language}: standalone packages keep the existing presentation entry`)
+        assert.equal(await page.getByTestId('public-landing-comics').count(), 0, `${language}: nor their pictures`)
+        assert.equal(await page.getByTestId('public-landing-action-film').count(), 0,
+          `${language}: standalone packages omit the repository-hosted film`)
+        assert.equal(await page.getByTestId('public-landing-action-course-planning').count(), 1, `${language}: courses can still be planned`)
         assert.equal(await page.getByTestId('public-landing-action-learning').count(), 1,
           `${language}: package-consumer mode preserves the existing learning entry`)
       } finally {

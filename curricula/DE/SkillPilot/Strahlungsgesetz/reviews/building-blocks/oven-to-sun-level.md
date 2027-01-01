@@ -4,144 +4,131 @@
 |---|---|
 | Block | Vom Ofen zur Sonne (`1ed5d1dd-5274-54ca-b7a3-6359c035192f`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:3904657d154fd162920ef92b8e7070520723c2d0f25476364177a6a9027cf2fe` |
+| contentSha256 | `sha256:c22a0c96ffb8ba47b0ef34bd9cd6673078abf61b6a4e62ebfd5851440a7ec0c4` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
-| Method | Claude Code 2.1.332, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
+| Method | Claude Code 2.1.358, effort high, no tools, two fresh calls. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. After corrections of the block and its prior knowledge, a second fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. |
 
 The reader’s answers follow unedited.
 
-# Review: closing task "Vom Ofen zur Sonne"
+## Call 1 · the block and the exams
 
-I recalculated the numbers in the model solution and found no error. The points add to 12, and the four stated ceilings are correct.
+# Level comparison: block 11, “Vom Ofen zur Sonne”
 
-## 1. Skills
+I recomputed all model-solution results (3.5·10³ K; 1.3 % and 1.2 % drop at the edges; radius ratio 870; 48 and 90 µJ/(m³ nm); 700 and 740 µJ/m³; n = 2 and factor 32; 2.48·10²⁶ W and 5.18·10³ K). They are correct. The points add to 12, and the stated ceilings are consistent.
 
-| Skill | Task items | Direct exam comparators | Exam use as a step |
-|---|---|---|---|
-| **S1** Carry a radiation curve and its total power to another temperature by scaling, with a modified frequency dependence | 3a | Nearest: 2004 Exam 4, Problem 1(d). Related: 2013 Exam 2, Problem 3(b), 3(c) | 2013 Final, Problem 3(c), 4(e), 4(f) |
-| **S2** Temperature from the spectral peak, with its accuracy and assumptions | 1a, 3b, part of 4 | None | None found |
-| **S3** Effective temperature and size from power and area | 1b, 4 | 2013 Exam 2, Problem 3(a); 2003 Exam 4, Problem 1(c) (the linked practice) | 2013 Exam 2, Problem 3(c) |
-| **S4** Convert a spectral density from frequency to wavelength and explain the shifted peak | 2a, 2b | None | 2013 Final, Problem 3(b), 4(b); 2004 Exam 4, Problem 1(b), 2(c); 2003 Exam 4, Problem 2(b) |
+## 1. Skills and exam problems
 
-How necessary each skill is in the comparators:
-- **2004 Exam 4, Problem 1(d):** asks how the total radiation law changes in a modified setting. Isolating the temperature dependence is a necessary intermediate skill, although no point-by-point mapping of the curve is requested.
-- **2013 Exam 2, Problem 3(b), 3(c):** treat a frequency-selective surface by integration. Scaling is not required.
-- **S4 step problems:** they build a density of states in a new variable. Differentiating a cumulative count is an equally valid method, so they do not strictly require a band-by-band conversion.
+| Skill (items) | Exam problems | Kind of link |
+|---|---|---|
+| A. Temperature from the peak; why distance drops out (1a) | none | No exam in the set asks about a spectral peak or Wien's law. |
+| B. Height accuracy needed for a given temperature accuracy (1b) | none in physics; Spring 2004, Exam 1, Problem 2(d) | Same kind of question only: what data quality a target precision requires. |
+| C. Frequency-dependent emitter: scaling, exponent from total power, effect on the peak thermometer (3a, 3b) | Spring 2004, Exam 4, Problem 1(d); Spring 2013, Exam 2, Problem 3(b), (c); Spring 2013, Final, Problems 3(c) and 4(e), (f) | 2004: same skill (a changed spectral power changes the temperature law). 2013 Exam 2: non-black body as a step. Final: same method outside radiation. |
+| D. Power, area and temperature; effective temperature (1c, 4) | Spring 2013, Exam 2, Problem 3(a); Spring 2003, Exam 4, Problem 1(c) | Direct: the Stefan–Boltzmann law is the core or a step. |
+| E. Per-hertz to per-nanometre, band energies, peak position (2a–c) | Spring 2003, Exam 1, Problem 3(c); density-of-states parts such as Spring 2013, Final, Problems 3(b), 4(b) and Spring 2004, Exam 4, Problem 1(b) | Same mathematical step (transforming a density to another variable). No spectral counterpart. |
 
 ## 2. Demand
 
-| Skill | SkillPilot demand | MIT demand |
-|---|---|---|
-| S1 | Moderate transfer to a selectively emitting body, with required justification. No reverse question. The goal text already announces the technique for a changed power of frequency. | 1(d) of 2004 Exam 4 follows the learner's own derivation of the modified spectrum. 2013 Exam 2, Problem 3(b), 3(c) need integration and a link between absorption and emission. |
-| S2 | One routine division, a judgement of the uncertainty range, two short justifications (distance, direction of the error). | No benchmark. |
-| S3 | Routine inversion, a reverse question (size from power), and a combination that yields the emitting fraction. | 2003 Exam 4, Problem 1(c) is a single direct application. 2013 Exam 2, Problem 3(a) asks for a symbolic radiative steady state between two bodies, which needs more modelling and less inversion. |
-| S4 | Numerical application of a taught relation with justification, then resolution of an apparent contradiction. | The step problems require the learner to set up the change of variable, symbolically. They do not ask for an explanation of a shifted maximum. |
+| Skill | Closing task | Exams | Distance from the block's worked examples |
+|---|---|---|---|
+| A | Routine, plus a short justification | not examined | Near: the solar example and its distance paragraph |
+| B | Reverse question in a new situation, with justification | not examined; the analogue is a forward use of statistics | Far: the lamp example goes from errors to temperature range; 1b goes the other way and needs Planck values |
+| C | 3a: new situation, reverse question (find n), justification. 3b: one recall, then judging a claim | Derivation of a spectrum or total energy and its temperature dependence; forward direction | 3a is moderate: the text says how to treat another power, but the step from total power to n is new. The first half of 3b is stated in the text. |
+| D | 1c: routine, solved for the radius. 4: new situation and judging a claim | Routine to application; symbolic energy balance | 1c is very near (half-temperature star). 4 is moderate (the grey-body example has only one temperature). |
+| E | 2a: routine with justification. 2b, c: new band definition and explanation | Derivation of a transformed density as a function | 2a is near (10 nm table); 2b, c are moderately far |
 
 ## 3. Steps and workload
 
-There are about 20 to 22 elementary steps, depending on how finely one counts. These are estimates for a well-prepared school leaver, including reading and writing.
+Minutes are my estimate for a learner who has just finished the block. The material gives no exam durations, so the exams are compared by points only (each exam with a stated split has 100).
 
-| Scoring item | Rationale | Minutes |
-|---|---|---|
-| `peak-temperature` | read the maximum, one division | 1.5–3 |
-| `peak-range` | judge which heights are compatible, two divisions | 2–4 |
-| `distance` | one sentence | 1–2 |
-| `star-radius` | fourth power, ratio, root | 3–5 |
-| `convert-density` | justify, two wavelengths, two factors, compare | 7–12 |
-| `two-questions` | short written explanation | 3–5 |
-| `dust-scaling` | recognise the extra factor, argue the mapping | 5–9 |
-| `dust-power` | height times width | 2–3 |
-| `dust-peak` | verdict and reason | 2–4 |
-| `gray-body` | unit conversion, fourth root, peak temperature, fraction | 6–10 |
-| **Total** | | **32.5–57** |
-
-MIT scale, taken proportionally from points and only approximate:
-
-| Comparator | Marked group | Points | Minutes |
+| Item (task points) | Elementary steps | Minutes | Closest exam part and its points |
 |---|---|---|---|
-| 2013 Exam 2, Problem 3(a), 3(b), 3(c) | each part marked separately | 10 each | about 9 each |
-| 2003 Exam 4, Problem 1 | (a)–(d) together | 35 | about 32 |
-| 2004 Exam 4, Problem 1 | (a)–(d) together | 35 | about 32 |
-| 2013 Final, Problem 3 | (a)–(d) together | 20 | about 36 |
-| 2013 Final, Problem 4 | (a)–(f) together | 20 | about 36 |
+| 1a (0.75) | 3 | 4 | no counterpart |
+| 1b (2.25) | 7 | 15–20 | Spring 2004, E1, P2(d): part of a 40-point problem |
+| 1c (0.75) | 3 | 5 | Spring 2013, E2, P3(a): 10 |
+| 2a (0.5) | 6 | 8 | Spring 2003, E1, P3(c): part of 35 |
+| 2b, c (2.25) | 6 | 10 | none close |
+| 3a (2.75) | 6 | 10 | Spring 2004, E4, P1(d): part of 35; Spring 2013, E2, P3(b): 10 |
+| 3b (0.5) | 4 | 6 | Spring 2013, E2, P3(c): 10 |
+| 4 (2.25) | 5 | 10 | Spring 2013, E2, P3(a): 10; Spring 2003, E4, P1(c): part of 35 |
 
-The closing task is about as much work as one to two whole MIT problems. It has no time limit, so the workload is fair.
+The total is about 70 minutes.
 
-## 4. Judgement
+## 4. Judgement per skill
 
-- **S1: comparable.** The task needs less calculus than the strongest MIT neighbours. It asks for a more explicit scaling argument, applied to a body the learner has not seen worked.
-- **S2: not below.** The six papers neither examine this skill nor use it as a step, so its level cannot be measured against them. Nothing supports calling it too low.
-- **S3: comparable.** It is clearly above the linked single-step practice. Against 2013 Exam 2, Problem 3(a), it has less symbolic modelling but more reverse and combined reasoning.
-- **S4: comparable, at the lower edge.** The mathematical step is of the same kind and size as the changes of variable in the exams. Its transfer is weak, because the relation is the taught one. The required justification and the contradiction to resolve partly make up for this.
+- **A: comparable.** It is a warm-up part, like the opening parts of the exam problems. There is no direct counterpart.
+- **B: above.** It asks for a reverse argument with numerical evaluation and two opposing errors. Nothing in the exams asks as much on this kind of point.
+- **C: comparable.** The exams need more calculus, which the course excludes. 3a makes up for this with an inverse question and an explicit justification.
+- **D: comparable.** 1c is light. Item 4 is at least as demanding as the Stefan–Boltzmann parts of the exams.
+- **E: comparable.** The exams ask for a more general transformation. The task adds a transfer to another kind of band and an explanation. Whether passing proves the conversion is a separate matter (first finding).
 
 ## 5. Connecting block
 
-Not applicable. This is an ordinary building block, not a part exam.
+This does not apply here.
 
 ## Findings
 
-- **note** · general · No problem in the six papers examines or uses finding a temperature from a spectral peak, or judging its accuracy, so this level has no MIT benchmark. · Reason for the label: it limits the comparison but shows no shortfall in the task.
-- **note** · card "Wie rechnet man $u_f$ in $u_\lambda$ um, und warum liegen die Gipfel an verschiedenen Stellen?" · The card and goal text give the conversion used in 2a, and a missing justification costs only 0.25 points, so recall earns most of `convert-density`. · Reason for the label: transfer is weak, but the operation is not clearly below the changes of variable the exams use as steps.
-- **note** · general · Each task item has a close model in the goal texts (uncertainty range, star size, grey body, changed power of frequency, condition for the peak thermometer), so the task is mostly near transfer. · Reason for the label: it concerns the height of the demand, and no skill falls clearly below the exams for this reason.
-- **note** · step `dust-scaling` · The strongest related exam parts treat a selective surface by integration, while the task asks only for a scaling argument. · Reason for the label: integration is not needed for the skill this goal states, and the required justification keeps the demand comparable.
-- **note** · step `peak-temperature` · A single division carries 2.25 points, while the more thoughtful range, distance and error-direction judgements carry 0.25 to 0.5 points each. · Reason for the label: this is about the distribution of points, and no correct work is lost.
-- **note** · step `gray-body` · Without the effective temperature the whole step scores nothing, even if the real temperature from the peak is correct. · Reason for the label: the effective temperature is explicitly asked and is the core performance, and equivalent routes to it are protected by the general rule.
-- **listed (E)** · step `convert-density` · The step states no deduction for a script that converts and justifies correctly but does not say which point is higher, so graders could differ on such a script. · Reason for the label: only an incomplete script is affected, and a learner who answers every question is graded correctly.
-- **note** · step `convert-density` · Computing both values from the taught wavelength form of the law and the star's temperature scores nothing. · Reason for the label: the task explicitly asks to convert the two given values, and the temperature is only roughly known, so this is not an equivalent route.
-- **listed (F)** · task item 1a · The item does not say that the star is to be treated as a black body (or as emitting a constant fraction) with no selective absorption on the way; only 1b mentions a black body. · Reason for the label: the only route the data and the given constant allow already makes this assumption, so no careful learner reaches a wrong result.
-- **note** · general · The only linked practice, 2003 Exam 4, Problem 1(c), is a one-step application well below the closing task and touches only S3. · Reason for the label: it concerns practice material, not the level of the closing task.
-- **note** · general · The English edition was not supplied, so differences between the editions could not be checked. · Reason for the label: this is a limit of the review, not an observed divergence.
+- **blocking** · Item 2a, step `convert-density`, performance `wavelength` · A script with a wrong conversion (for example without the factor c/λ²) and everything else right scores 11.5 of 12 and passes. Item 2b does not catch this, because a band 1 % wide in wavelength is also 1 % wide in frequency, so 700 and 740 follow from u_f·0.01 f without any conversion to per nanometre. Possible repairs: make 2b depend on u_λ (bands of a fixed width in nanometres), or make the conversion indispensable. · Reason for the label: passing does not prove the operation named in the title of goal 4.
+- **listed** · Items 1a and 3b, goal “Aus dem Gipfel …” · The precondition of the peak thermometer is never needed to pass: a script that calls the dust temperature correct loses at most 0.5 P. The direction “too high” can also be recalled directly from goal text 2 and card 2. · Reason for the label: the precondition is still asked and graded, and the central part of the goal (temperature with accuracy) is indispensable through `flat-peak`.
+- **listed** · Item 2, given data · 340 and 206 µJ/(m³ THz) belong to about 3500 K, whose peak is near 206 THz. For a peak at 205 THz (3486 K), Planck's law with the task's constants gives about 336 and 203. · Reason for the label: the deviation is 1–2 % and changes no comparison or conclusion the learner has to draw.
+- **listed** · Step `flat-peak` · The criterion requires the reason “temperature proportional to peak frequency”, but this is not in its list of zero-point conditions and no partial credit is named for leaving it out. For a script that simply sets the edges at ±10 %, the wording leaves 2.25 or 0 open. · Reason for the label: setting those edges for a 10 % temperature error applies the proportionality, so a careful grader can accept it.
+- **listed** · Step `spotted-star`, explanation · A numerical disproof answers the question fully: 5050 K over the whole area gives 2.25·10²⁶ W instead of 2.48·10²⁶ W. The criterion names only the argument about the weighting by T⁴, with 0.5 P at stake. · Reason for the label: the clause on equivalent correct ways covers it, though naming it would be safer.
+- **listed** · Step `spotted-star`, zero-point clause · “No points unless T_eff comes from the total power”, combined with the rule that such clauses override partial points, sits awkwardly with the −0.25 for averaging T⁴ without stating the power. · Reason for the label: the criterion says explicitly that averaging T⁴ is the same thing, so a careful grader gets it right.
+- **note** · Step `flat-peak`, rounding · Rounding the lower-edge x = 2.54 to 2.5 gives a drop of 1.7 % instead of 1.3 %, and about 0.85 % per height. Asking for three digits in x would avoid this. · Reason for the label: it arises only from coarse rounding, and the two-error argument is still visible.
+- **note** · Item 1c · It is very close to the half-temperature star in goal 3. · Reason for the label: it is a routine part, and item 4 carries the transfer for this skill.
 
 Overall level: comparable
+Verdict: not confirmed
 
-Verdict: confirmed
+## One question on the corrections
 
-## One question on the correction
+**Yes, the verdict has to change.** The one blocking finding is removed, and I find no new one.
 
-The author worked the blocking finding into the scoring. A fresh session of the same reader got the answer above, the changed passages in both languages and the current block.
+## 1. The blocking finding
 
-## Step `convert-density`
+It described a script with a wrong conversion (for example without the factor c/λ²) and everything else right, which scored 11.5 and passed.
 
-German, now (2.25 points): Rechnet die Höhen um, weil die Energie in einem schmalen Band dieselbe bleibt, mit $\Delta f\approx c\,\Delta\lambda/\lambda^2$ oder mit umgerechneten Bandgrenzen. Erhält rund $48$ und $90\,\mathrm{\mu J/(m^3\,nm)}$ und damit bei $0{,}83\,\mathrm{\mu m}$ die höhere Kurve. Fehlt nur die Begründung oder nur die Angabe, wo die Kurve höher ist, kostet das je $0{,}25$. Wer die Höhen beibehält und nur die Frequenzen in Wellenlängen umrechnet, erhält nichts. Auch wer die Werte über der Wellenlänge aus einer fertigen Formel und der Temperatur des Sterns berechnet, hat nichts umgerechnet und erhält hier nichts.
+`convert-density` is now part of `band-widths` (2.75 P), which gives no points if the conversion uses neither c/λ² nor converted band limits. The script now scores 0.5 + 0.25 + 2.25 + 0.75 + 0 + 2.75 + 0.5 + 2.25 = **9.25** and fails. A script that leaves out 2a gets the same. **Removed.**
 
-English, now (2.25 points): Converts the heights because the energy in a narrow band stays the same, with $\Delta f\approx c\,\Delta\lambda/\lambda^2$ or with converted band limits. Obtains about $48$ and $90\,\mathrm{\mu J/(m^3\,nm)}$ and thus the higher curve at $0.83\,\mathrm{\mu m}$. If only the reason is missing, or only the statement of where the curve is higher, that costs $0.25$ each. Anyone who keeps the heights and only converts the frequencies into wavelengths earns nothing. Anyone who calculates the values over wavelength from a finished formula and the temperature of the star has not converted anything either and earns nothing here.
+## 2. The changed passages
 
-## Answer to the question
+**Recomputed.**
+- The step points add to 12.
+- The ceilings are 9.25 (`scale`), 9.75 (`peak-thermometer`), 9.75 (`effective`) and 9.25 (`wavelength`).
+- The results are 47 and 88 µJ/(m³ nm), and about 690 and 730 µJ/m³.
+- The relative drops at the range ends are 1.30 % and 1.16 %, so half the smaller one is 0.58 %.
+- The 5050 K check gives 2.25·10²⁶ W.
+- In part A, the maximum at y = 4.97 and the lamp temperatures are correct.
 
-Review of the change to step convert-density
+**Grading.**
+- `flat-peak` now settles the ±10 % edges, the use of one or both ends, and which difference counts.
+- `spotted-star` now accepts the numerical check and the T⁴ average consistently.
+- In `dust-scaling`, accepting 16·2ⁿ = 64 is sound. The extra factor 2ⁿ and the inference from total power are still required.
 
-**Blocking findings of the earlier answer**
+**Taught and asked.** Both range ends, the justification of the conversion and the explanation using the bands are all asked for in the task. The merged step makes more points depend on one explanation, which follows the course's rule for core steps.
 
-There were none, so no blocking finding needed resolving in either language. Two of its other findings concern this step:
+**Languages.** They agree, apart from one small shift listed below.
 
-- "listed (E)", no deduction for leaving out which point is higher: resolved in German and English. That omission now costs 0.25.
-- The note that computing from the wavelength form of the law scores nothing: both editions now say so explicitly, so graders no longer have to infer it from "convert".
+**Difficulty.**
+- Passing item 2 is now harder, because the conversion is indispensable.
+- Item 1b is slightly more guided. The task states the measuring situation and the precision to use, and the lamp example spells out the two opposite errors.
+- Items 3a and 4 accept a little more.
 
-Its remaining notes and "listed (F)" are not touched by the change.
+None of this moves the task away from the level of the exams.
 
-**Check of the changed passage**
+## 3. The rest of the earlier answer
 
-- **Correctness:** At 205 THz the wavelength is about 1.46 µm, and 340 × 0.140 gives about 48 µJ/(m^3 nm). At 361 THz it is about 0.83 µm, and 206 × 0.435 gives about 90 µJ/(m^3 nm). The higher value is at 0.83 µm.
-- **Equivalence:** The German and English versions state the same requirements, deductions and two zero-point cases. I could compare only this passage, since the rest of the English edition was not supplied.
-- **Formula route:** The task asks the learner to convert the two given values. Evaluating a ready-made law at the star's temperature does not do that, so awarding nothing is consistent with the task and the goal.
-- **Points:** The step is still worth 2.25, and the steps still add up to 12.
+The corrections also dealt with its remarks on the given data, the `flat-peak` wording, both `spotted-star` points and the rounding. The remark on the peak thermometer's precondition still holds as a listed point. I see no reason to doubt the skill-by-skill comparison. Skill E now rests on a conversion that passing really requires.
 
-**Indispensable performances**
+## Findings
 
-| Performance | Ceiling | Below pass mark 10 |
-|---|---|---|
-| scale | 12 − 2.75 + 0.5 = 9.75 | yes |
-| peak-thermometer | 12 − 3.5 + 1 = 9.5 | yes |
-| effective | 12 − 3 + 0.75 = 9.75 | yes |
-| wavelength | 12 − 2.75 + 0.5 = 9.75 | yes |
+- **listed** · `band-widths`, zero-point clause · "weder den Faktor $c/\lambda^2$ noch umgerechnete Bandgrenzen benutzt": a learner could instead derive T from 205 THz and evaluate the wavelength form of Planck's law, taught in goal 4. This gives correct values but literally earns nothing. · Reason for the label: the task says "Rechne beide Werte … um", so recomputing from T is a remote route that does not convert the given values.
+- **listed** · `band-widths`, English edition · "A statement in words is enough" against German "Diese Aussage zählt in Worten". The English can be read as accepting any verbal statement. · Reason for the label: the preceding sentence and "Merely calculating widths is not enough" show which statement is meant.
+- **listed** · Items 1a and 3b · `dust-peak` (0.5 P) is still the only place where the learner must apply the peak thermometer's precondition to reach a judgement, and a script can lose it and pass. · Reason for the label: the precondition is asked and graded, and the core of the goal (temperature with accuracy) is indispensable through `flat-peak`.
+- **note** · Item 2, data · "$337$ … $203$": unrounded constants give about 337.0 and 203.6, and the task's constants about 335.7 and 202.6. · Reason for the label: the differences are below 0.5 % and change no conclusion.
+- **note** · `flat-peak` · "Voll zählt die Hälfte des kleineren Unterschieds … und ebenso jeder kleinere Wert": a statistical combination of the two errors (about 0.8 %) is not addressed. · Reason for the label: the course argues with worst-case errors, so this answer is unlikely.
+- **note** · Item 1c · "Wievielmal so groß wie der Radius der Sonne ist sein Radius?" stays close to the half-temperature star in goal 3. · Reason for the label: it is a routine part, and item 4 carries the transfer.
 
-For wavelength, both a script that keeps the heights and one that uses the finished law get nothing on convert-density. At most they earn the 0.5 of two-questions, so neither passes.
-
-**Remaining notes**
-
-- **note, convert-density, both omissions:** "nur ... oder nur" ("only ... or only") does not spell out the case where both the reason and the comparison are missing. I read "je 0,25" ("0.25 each") as a total deduction of 0.5, giving 1.75. This could be stated outright: "Fehlen beide, kostet das zusammen 0,5." / "If both are missing, that costs 0.5 in total."
-- **note, convert-density, self-derived law:** A script might derive the wavelength law itself, with the band-energy reason, and then insert the temperature. The sentence speaks of a "finished" formula and does not expressly cover this. It is an unlikely route when both frequency values are already given.
-
+Overall level: comparable
 Verdict: confirmed

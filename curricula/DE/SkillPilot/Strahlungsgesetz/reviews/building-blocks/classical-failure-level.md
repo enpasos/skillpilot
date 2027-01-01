@@ -1,130 +1,165 @@
-# Reading of the level · Woran die klassische Physik scheitert
+# Reading of the level · Faktor 2 · Energie in Portionen
 
 | | |
 |---|---|
-| Block | Woran die klassische Physik scheitert (`10c78a0f-202a-516f-8b29-8e2b5a4d5b90`) |
+| Block | Faktor 2 · Energie in Portionen (`10c78a0f-202a-516f-8b29-8e2b5a4d5b90`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:4a6a33a462cdfe6b7f6a31b472a90e250a28f169fe6f5bfad78012da0b7dceb6` |
+| contentSha256 | `sha256:076e96663baec2dd07b181e982a46e7fce45d4ce5351c9cffb4e6bae06800046` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
-| Method | Claude Code 2.1.332, effort high, no tools, one fresh call. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. |
+| Method | Claude Code 2.1.358, effort high, no tools, two fresh calls. The reader saw the block with solution and scoring and the published exams of [MIT 8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/), spring terms 2003, 2004 and 2013. The exams are named by exam and number and never quoted. After corrections of the block, a second fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. |
 
 The reader’s answers follow unedited.
 
-# Review of the closing task "Woran die klassische Physik scheitert"
+## Call 1 · the block and the exams
 
-The course links no exam problem to this block. I checked all six papers. The scoring steps add up to 10 points. Each of the three indispensable performances, when missed, caps a script at 7.75, below the pass mark of 8. The numerical results in the model solution are correct.
+# Level comparison: block 8, “Faktor 2 · Energie in Portionen”
 
-## 1. Skills and where MIT examines them
+I recomputed the model solution, and its numbers hold:
 
-| Skill (task item) | Closest MIT problems |
+| Quantity | Result |
 |---|---|
-| S1: justify the classical mean energy per mode and form the classical spectrum (1a) | 2004 Exam 4, Problem 1(b), 1(c); 2004 Exam 3, Problem 3(b); 2013 Exam 2, Problem 3(b) |
-| S2: show that the classical total energy is unbounded (1b) | None directly; as a neighbouring step 2013 Exam 2, Problem 3(b) and 2004 Exam 4, Problem 1(d) |
-| S3: state the observable consequence in the visible range (1c) | None |
-| S4: compute the ratio of step energy to thermal energy and compare two occupation probabilities (2a) | 2004 Exam 3, Problem 4(b) |
-| S5: decide classical or frozen with a number, including the reverse question (2b, 2c) | 2013 Final, Problem 2(b), 2(d); 2013 Exam 2, Problem 2(c) |
-| S6: refute wrong explanations and explain why high-frequency modes stay empty (3) | 2013 Final, Problem 3(d); 2003 Exam 4, Problem 3(d); 2004 Exam 3, Problem 3(e), 4(f) |
+| Glass factor | 3.375 |
+| Half-energy frequency | 794 THz |
+| Classical value at 430 THz, 300 K | about 710 µJ/(m³·THz) |
+| Real peak at 1000 K | about 7.9 µJ/(m³·THz) |
+| x for lead and diamond | 0.240 and 4.32 |
+| Excitation ratio | 0.0133 (about 1 : 75) |
+| Matching temperature | 16.7 K |
+| Band ratio | 7.3·10⁻⁴ |
+
+The Einstein heat capacity at x = 4.32 is 0.25 of the classical value, so the diamond premise is right. The points add to 12, and the four ceilings of 9.75 are consistent. In the exam material, Spring 2004 Exam 4 has no solution, so I used its problem text only.
+
+## 1. Skills and exam problems
+
+| Skill | Items | Exam problems | Kind of link |
+|---|---|---|---|
+| A. Justify a mean energy of k_BT per mode from two quadratic terms | 1a | Spring 2003 Exam 2 P3(d); Spring 2004 Exam 3 P3(b); Spring 2013 Exam 2 P3 | The first two use classical quadratic energies as a step. The third supplies the classical spectrum ready-made. |
+| B. Mode density times mean energy in a new setting | 1a | Spring 2004 Exam 4 P1(b, c); Spring 2013 Final P3(a–c) | Same skill |
+| C. Energy up to a cutoff grows as F³; half-energy frequency | 1b | Spring 2013 Exam 2 P3(b) | Needs the F³ result as a step. No exam part asks for the half-energy frequency. |
+| D. Classical total is unbounded; judge the programmer's opinion | 1b | none | No exam problem examines the divergence. |
+| E. Draw an observable consequence | 1c | Spring 2003 Exam 4 P1(d) | Weak link: a plausibility check against experience |
+| F. Compare hf with k_BT; classical or frozen; explain the heat uptake | 2a | Spring 2013 Exam 2 P2(b, c); Spring 2004 Exam 3 P3(e), P4(c, f); Spring 2003 Exam 4 P3(d); Spring 2013 Final P2(b), P3(d) | Same skill in the gap-behaviour parts; a step in the heat-capacity parts |
+| G. Boltzmann ratio of two states | 2b | Spring 2004 Exam 3 P4(b) | Same skill |
+| H. Temperature of equal freezing | 2c | none | No counterpart |
+| I. A mode with ε ≫ k_BT is nearly empty, yet equal portions give an infinite total | 3a | Spring 2013 Final P2(b) | A step for the first half (ground state dominates). None for the divergence. |
+| J. Judge the objection with growing portions; show the sum is finite | 3b | Spring 2004 Exam 4 P1(c, d); Spring 2013 Final P3(d), P5(c, d) | Loose links: a finite thermal total, an argument across many frequencies, and the testing of a claim |
 
 ## 2. Demand
 
-**S1: justification.**
-- The task asks for a reason for the mean energy, not just its value.
-- No MIT problem asks for that justification.
-- 2004 Exam 3, Problem 3(b) concerns a classical system with quadratic energy terms. The equal-share rule is one possible method there, not a requirement.
-- 2013 Exam 2, Problem 3(b) supplies the classical spectral form instead of asking for it.
-- 2004 Exam 4, Problem 1(b) and 1(c) ask for more transfer in mode counting and spectrum building, in an unfamiliar dimension. The mean energy needed there is a different one, and it is printed on the information sheet.
-
-**S2: proof by continuation, near transfer.**
-- The learner compares two ranges, generalises to all later ones and concludes divergence. Integration is also accepted.
-- The course text shows the same argument with a different range factor, so the novelty is small.
-- The MIT uses are integrations, and neither asks for an argument about divergence or convergence.
-
-**S3: short qualitative inference.** It has no MIT counterpart. It is a small extension of S2.
-
-**S4: routine computation with interpretation.**
-- 2004 Exam 3, Problem 4(b) is the same kind of Boltzmann comparison. It also needs state counting, which this course secures in an earlier block.
-- The task adds a numerical evaluation.
-
-**S5: routine computation plus one simple reverse question.**
-- 2013 Final, Problem 2(b) and 2(d) ask for thermal averages in limiting regimes, which is computationally heavier.
-- 2013 Exam 2, Problem 2(c) asks for a heat capacity and its limiting behaviour, also heavier.
-- Those computations of averages go beyond this block's goal, which is to compare the step size with the thermal energy.
-
-**S6: justification and evaluation of claims.**
-- The MIT parts ask for a decision about characteristic temperature behaviour with a short reason.
-- The task asks for two refutations, a causal explanation and a comparison of competing growth and decay. This is at least as demanding.
+| Skill | In the closing task | In the exams | Distance from the block's worked examples |
+|---|---|---|---|
+| A | Justification | Mostly used or computed, seldom argued | Small: goal 1 gives the argument. |
+| B | Application in a new situation, with justification | New situation with a derivation from the start (other dimension or dispersion) | Small to moderate: only c becomes v, with a reason. |
+| C | Application and reverse question | Routine integration | Factor 8 is close to goal 2. The half-energy frequency is clearly further. |
+| D | Judging a claim, justification | Not examined | Small to moderate: whole ranges from zero instead of successive ones |
+| E | Qualitative application | A side check | Moderate in context, small in content |
+| F | Application in a new system (crystals), with justification | Short justifications, up to full heat-capacity calculations | Moderate: goal 3 treats light; heat uptake is new. |
+| G | Routine | Routine | None: goal 3 does the same computation. |
+| H | Reverse question, one-step scaling | Not examined | Moderate in form, very easy |
+| I | Justification, judging a claim | Partly justification | First half close to goal 3; second half new |
+| J | Judging a claim, multi-step bounding argument | Claim testing occurs; no convergence argument of this kind | Moderate to large. Goals 2 and 3 give the tools, and the sub-questions guide strongly. |
 
 ## 3. Steps and workload
 
-There are about 17 solution steps:
+Minutes are my estimate for a well-prepared learner. Exam points are out of 100 per exam.
 
-| Item | Steps |
-|---|---|
-| 1a | 3 |
-| 1b | 3 |
-| 1c | 1 |
-| 2a | 2 |
-| 2b | 1 |
-| 2c | 1 |
-| 3 | 6 (two refutations, whole portions, comparison, empty modes, growth against decay) |
+| Item | Elementary steps | Minutes | Closest exam part and its points |
+|---|---|---|---|
+| 1a | 6: two field terms; k_BT; shorter wavelength; v³; product; ratio | 10 | Spring 2004 Exam 4 P1(b, c), part of a 35-point problem |
+| 1b | 6: height s²; width s; s³; half-energy frequency; factor 8; unbounded total and verdict | 12 | Spring 2013 Exam 2 P3(b), 10 points |
+| 1c | 2: large visible energy; glowing room | 3 | Spring 2003 Exam 4 P1(d), no separate points given |
+| 2a | 7: k_BT; two ratios; two judgements; two descriptions with explanation | 12 | Spring 2013 Exam 2 P2(b), 10 points; Spring 2004 Exam 3 P3(e) and P4(f), 3 points each |
+| 2b | 2: exponent; ratio with its direction | 2 | Spring 2004 Exam 3 P4(b), 4 points |
+| 2c | 2: equal x; T | 3 | none |
+| 3a | 4: why empty; same nonzero mean; infinitely many modes; verdict | 10 | Spring 2013 Final P2(b), part of a 20-point problem |
+| 3b | 7: three factors; band ratio; transfer to ranges; bound; finite sum | 15 | Spring 2013 Final P3(d), part of a 20-point problem |
+| **Total** | **36** | **about 67** | |
 
-Estimated time for a well-prepared learner (my estimate, not a limit):
+The task's chains of reasoning are as long as those in multi-part exam problems. The mathematics is much lighter, and the written justification is heavier.
 
-| Item | Minutes | Rationale |
+## 4. Judgement per skill
+
+| Skill | Level | Reason |
 |---|---|---|
-| 1a | 4–6 | short derivation with written reason |
-| 1b | 4–7 | comparison, continuation, conclusion |
-| 1c | 1–3 | a few sentences |
-| 2a | 2–4 | two evaluations and interpretation |
-| 2b | 1–2 | one evaluation |
-| 2c | 1–2 | one rearrangement |
-| 3 | 7–11 | mostly writing |
-| **Total** | **20–35** | |
-
-MIT comparators, at about 0.9 minutes per point in term exams and 1.8 in the final:
-
-| Comparator | Mark | Proportional time |
-|---|---|---|
-| 2004 Exam 3, Problem 3(b) | 7 points | about 6 min |
-| 2004 Exam 3, Problem 4(b) | 4 points | about 3.5 min |
-| 2004 Exam 3, Problem 3(e) and 4(f) | 3 points each | about 2.7 min each |
-| 2013 Exam 2, Problem 2(c) and 3(b) | 10 points each | about 9 min each |
-| 2004 Exam 4, Problem 1(a)–(d) | 35 points for the group | about 31.5 min |
-| 2003 Exam 4, Problem 3(a)–(e) | 30 points for the group | about 27 min |
-| 2013 Final, Problem 2(a)–(d) | 20 points for the group | about 36 min |
-| 2013 Final, Problem 3(a)–(d) | 20 points for the group | about 36 min |
-
-In scope, the whole task is roughly like one longer MIT term-exam problem.
-
-## 4. Judgement
-
-| Skill | Level | Why |
-|---|---|---|
-| S1 | comparable | It asks for a justification that MIT does not ask for, but has less transfer than 2004 Exam 4, Problem 1. |
-| S2 | above | It requires an explicit divergence argument, where MIT only integrates. The argument itself is close to the course text. |
-| S3 | comparable | There is no direct benchmark. The level matches a short qualitative MIT part. |
-| S4 | comparable | It is the same routine Boltzmann comparison. |
-| S5 | comparable | The criterion is the same. The heavier MIT limit calculations examine averaging, which this block does not yet teach. |
-| S6 | above | It asks for a longer and more connected justification than the short MIT explanation parts. |
-
-The workload is fair.
+| A | above | The exams mostly use the classical mean energy; here it must be argued from the two fields. |
+| B | comparable | Matches the step from mode density to energy density. Counting modes from the start belongs to an earlier block. |
+| C | comparable | Scaling replaces the integral, and the half-energy question adds a reversal. |
+| D | above | It demands a verdict and a limit argument that the exams do not ask for. |
+| E | comparable | As light as the exam's plausibility check, and worth little (0.5 points). |
+| F | comparable | It equals or exceeds the short gap-behaviour parts. The full heat-capacity calculations are harder but need the mean oscillator energy, which this block does not teach. |
+| G | comparable | Both are one-line Boltzmann ratios. The exam adds a weighting by number of sites, which is an earlier block's skill. |
+| H | comparable | A routine scaling step with no direct counterpart |
+| I | comparable | Simple formulas, but a real two-sided argument |
+| J | above | A guided but complete bounding argument that refutes a plausible claim |
 
 ## 5. Connecting block
 
-This is a regular building block, not a part exam, so this point does not apply.
+This does not apply here.
 
 ## Findings
 
-- **note** · task item 1a · The mode density is given and the classical spectrum is formed in the familiar setting, so there is less transfer than in 2004 Exam 4, Problem 1(b) and 1(c). · Reason for the label: transfer in mode counting belongs to an earlier block and the other mean energy to a later one, so the skill of this block is not clearly below.
-- **note** · step `bright-room` · The model solution infers bright glowing from the rising curve alone. This shows that the visible range holds more than the infrared, but not that the amount is large enough to see; an estimate of magnitude would close the gap. · Reason for the label: the conclusion is correct, and a learner who argues with a magnitude is covered by the rule on equivalent routes.
-- **note** · step `decay-beats-growth` · The model solution and criterion set the exponential decay only against the number of modes, not also against the growing photon energy. The wording "contributions get smaller, so the total is finite" is also a shortened argument. · Reason for the label: the conclusion is correct, the criterion answers exactly what the task asks, and no correct script loses points.
-- **note** · goal "Die klassische Vorhersage für das Spektrum herleiten" · The goal includes stating where the classical law matches measurements. The task touches this only indirectly, through the radio mode in 2b. · Reason for the label: the task does not ask for it, so no asked result goes unscored, and no MIT problem examines stating it.
-- **note** · general · The range comparison in 1b and the explanation in item 3 follow the course text closely, so the transfer is modest. · Reason for the label: both still demand at least what the MIT papers demand for these skills.
-- **note** · general · Items 2a to 2c are short substitutions, lighter than the limit calculations in 2013 Final, Problem 2(b) and 2(d), and 2013 Exam 2, Problem 2(c). · Reason for the label: those calculations examine thermal averages, which go beyond this block's goal.
-- **note** · general · The estimated 20 to 35 minutes with no time limit is a fair workload for one block. · Reason for the label: it records the workload judgement and identifies no defect.
+- **listed** · Scoring `decay-beats-growth` (3b) · A script that gets the factors and the 0.07 %, justifies the transfer to ranges and then agrees with the objection still earns 11.75 of 12; one with nothing on 3b earns 10.5 and passes, although the catalog description promises that the learner shows why portions must grow. · Reason for the label: a finite total with portions hf is not among the three block goals, the pass mark still forces each of those goals, and the criterion is unambiguous, so graders agree.
+- **listed** · Scoring `bright-room` (1c) · “The classical curve rises” is accepted without any size or comparison, but rising alone does not show that the room would be bright. · Reason for the label: the conclusion is right, the model solution gives the comparison, and the criterion says plainly that none is required.
+- **listed** · Task and model solution 3b · The band energy is taken from modes with one photon only, and dropping modes with two or more photons is not named as an approximation. · Reason for the label: the neglected share is of order e⁻¹⁰, so the result stands, and the task itself leads the learner to the one-photon fraction.
+- **listed** · Scoring `judge-modes` (2a) · “In between” is accepted for lead although x = 0.24 is clearly below 1, which by goal 3 points to classical behaviour. · Reason for the label: the transition is gradual (the mean energy is about 0.89 k_BT), the answer must still say that a portion is clearly smaller than k_BT, and graders reach the same score.
+- **note** · Scoring `growing-ranges` (1b) · A missing half-energy frequency removes all 2.25 points, even if factor 8 and the unbounded total are shown, so the script cannot pass. This is defensible, since that question goes furthest beyond the worked example, but it makes one sub-question decisive.
+- **note** · Task 1a · With the empty-oven mode density given, the adaptation is only the replacement of c by v with a reason. This is lighter than the mode counting in Spring 2004 Exam 4 P1, but that counting is the subject of earlier blocks.
 
 Overall level: comparable
+Verdict: confirmed
 
+## One question on the corrections
+
+# Does the earlier verdict have to change? No.
+
+## 1. Blocking findings
+
+The earlier answer had **none**, only four "listed" items and two notes, so there is no blocking script to add up. One listed item is now removed: task 3b says that modes with two or more photons may be left out. That is justified, since at x = 10 their share relative to the one-photon energy is of order e⁻¹⁰.
+
+## 2. Changed passages
+
+**Task 1a and `equal-share`.** The task now announces what the scoring already required: a reason for the change in mode density. "By how much" is answered by v in place of c, or by the factor 1.5³ = 3.375. Nothing untaught is demanded.
+
+- A script whose only reason is "light is slower, so v replaces c" gets 0 on this step, so 9.75 and a fail. The criterion says this reason alone "is not enough".
+- A script with a sound reason but no comparison gets 11.75.
+
+**Task 1b and `growing-ranges`.** This is the one change that moves scores. Take a script that is complete except that it draws no conclusion about the total or the unbounded growth. It used to get 11.5 and pass. It now gets 9.75 and fails. That matches the indispensable performance "lead the classical prediction to a contradiction", and it follows the rule for a missing decisive idea.
+
+- Missing only the factor of eight still costs 0.25 (11.75).
+- The two forms of the conclusion, infinite total or growth beyond every limit, are equivalent. The wording "the conclusion … that … or that" lets either one count.
+- The lattice-sphere route is correct: the number of modes grows as F³, each with k_BT.
+
+**Task 3b.** The added sentence removes an unstated approximation and creates no new demand.
+
+**Model solution 2a.** The new sentences about lead are correct. In Einstein's model the heat uptake at x = 0.24 is about 0.995 of the classical value. They now show the grader what a lead description looks like.
+
+**Remaining edits** (3a wording, card, English style in 1, 1b, 1c and 2) do not affect scoring.
+
+**Points and ceilings.** The total is still 12. Each of the four performances, if its core is missing, leaves at most 12 − 2.25 = 9.75.
+
+**Languages.** The German and English passages have the same meaning.
+
+**Difficulty.** 1a asks the same as before, stated more clearly. 1b is slightly stricter in scoring. 3b is very slightly easier. None of this shifts the comparison with the exams.
+
+## 3. Everything else
+
+I rechecked the main numbers: 794 THz, x = 0.240 and 4.32, the ratio 0.0133, 16.7 K, the band ratio 7.3·10⁻⁴, and about 713 µJ/(m³·THz) at 430 THz. They hold.
+
+The one point worth a second look is that a script with nothing on 3b still passes with 10.5. I agree that this is not blocking. All three block goals are still forced, and 3a already shows why equal portions at all frequencies cannot work.
+
+I did not have the exam texts. The level comparison rests on the earlier answer's description of them, and I see no internal reason to doubt it.
+
+## Findings
+
+- **listed** · Scoring `decay-beats-growth` and catalog description · A script without 3b passes with 10.5, although the description promises "zeigen, warum die Energieportionen mit der Frequenz wachsen müssen". · Reason for the label: the three block goals are still proven, 3a covers part of the promise, and graders agree on the score.
+- **listed** · Scoring `bright-room` (1c) · "Eine Rechnung oder ein Vergleich mit einem glühenden Ofen ist nicht nötig", yet a rising curve alone does not show that the room would be bright. · Reason for the label: the conclusion is right, the model solution supplies the comparison, and the criterion is clear to graders.
+- **listed** · Scoring `judge-modes` (2a) · "„Dazwischen“ zählt ebenfalls, bei Blei mit dem Zusatz, dass eine Portion deutlich kleiner ist als $k_BT$", although x = 0.24 points to classical behaviour under goal 3. · Reason for the label: the transition is gradual and graders reach the same score.
+- **listed** · Scoring `equal-share` (1a) · The zero clause says "wenn jede Begründung für ihre Änderung fehlt", while an earlier sentence rejects one particular reason: "das genügt allein nicht". · Reason for the label: read together, a script giving only that reason has no valid reason and gets 0.
+- **note** · Scoring `growing-ranges` · The full-credit sentence joins the two conclusions with "und die gesamte Energie klassisch unendlich wäre", while the zero clause joins them with "oder". · Reason for the label: they are equivalent and no deduction is named for stating only one.
+- **note** · Scoring `growing-ranges` · "wenn die Frequenz für die Hälfte der Energie fehlt" makes that one sub-question decisive for passing. · Reason for the label: defensible, since it goes furthest beyond the worked example.
+- **note** · Task 1a · "Die Modendichte für einen leeren Ofen darfst du als bekannt benutzen", so the adaptation is lighter than mode counting in the exams. · Reason for the label: that counting belongs to earlier blocks.
+
+Overall level: comparable
 Verdict: confirmed

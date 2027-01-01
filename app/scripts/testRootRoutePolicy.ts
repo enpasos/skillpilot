@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { getPublicLandingCopy } from '../src/utils/publicLandingCopy'
 import { readFileSync } from 'node:fs'
 
 import {
@@ -128,8 +129,6 @@ assert.equal(
 const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const appCoreSource = readFileSync(new URL('../src/hooks/useAppCore.ts', import.meta.url), 'utf8')
 const coachSetupSource = readFileSync(new URL('../src/views/CoachProviderMatrixView.tsx', import.meta.url), 'utf8')
-const germanLocaleSource = readFileSync(new URL('../src/locales/de.ts', import.meta.url), 'utf8')
-const englishLocaleSource = readFileSync(new URL('../src/locales/en.ts', import.meta.url), 'utf8')
 
 assert.match(
   appSource,
@@ -166,16 +165,13 @@ assert.doesNotMatch(
   /to="\/plugins"/u,
   'the controlled plugin beta route must not be promoted from the public account comparison',
 )
-assert.match(
-  germanLocaleSource,
-  /Die Lern-Beta läuft mit Claude Pro.*im Browser und in der Claude-App.*Voice-Mode.*ChatGPT Desktop steht ebenfalls als Beta bereit/u,
-  'the German start banner must present Claude access and the ChatGPT Desktop beta',
-)
-assert.match(
-  englishLocaleSource,
-  /The learning beta runs with Claude Pro.*in your browser and the Claude app.*voice mode.*The SkillPilot plugin for ChatGPT Desktop is also available as a beta/u,
-  'the English start banner must present Claude access and the ChatGPT Desktop beta',
-)
+// The start page says in one sentence what a learner needs. What is only being tried out stands in the comparison of the accounts.
+for (const [language, access] of Object.entries({
+  de: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
+  en: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
+})) {
+  assert.equal(getPublicLandingCopy(language as 'de' | 'en').learning.access.text, access, `${language}: the start page presents Claude access and the ChatGPT Desktop beta`)
+}
 assert.match(
   appSource,
   /if \(isRootRoute\(normalizedPath\)\) \{\s*return sessionSetupElement\s*\}/u,

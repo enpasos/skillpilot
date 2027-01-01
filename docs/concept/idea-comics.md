@@ -28,11 +28,17 @@ An overview of all comics of a unit or building block belongs on the public comi
 4. Pilot's closing question with the answer behind a click,
 5. the way on: the same goal with the SkillPilot coach, and the next comic of the unit.
 
-Above the title a trail shows where the page belongs and leads up level by level (asked for by the Product Owner, 23 December 2026):
+Above the title a trail shows where the page belongs and leads up level by level:
 
-> [Idea comics](https://skillpilot.com/comics) › [Linear Algebra](https://skillpilot.com/comics/linear-algebra/en) › [Systems of Linear Equations: Geometry and Elimination](https://skillpilot.com/comics/linear-algebra/u1/en) › Comic 1 of 7
+> [SkillPilot](https://skillpilot.com/) › [Idea comics](https://skillpilot.com/comics) › [Linear Algebra](https://skillpilot.com/comics/linear-algebra/en) › [Systems of Linear Equations: Geometry and Elimination](https://skillpilot.com/comics/linear-algebra/u1/en) › Comic 1 of 7
 
-The overviews of a course and of a unit carry the same trail. Each name is the heading of the page it leads to, and the page itself stands last and is no link. Because the trail names the levels above, a heading names only its own page.
+The choice of a course and the overviews of a course and of a unit carry the same trail. Each name is the heading of the page it leads to, and the page itself stands last and is no link. Because the trail names the levels above, a heading names only its own page. On the long overview of a course the trail stays in sight while a visitor scrolls.
+
+A step up leads to the place the visitor came from. From a unit and its comics the course opens at that unit. From the choice of a course the start page opens at its box for teachers, which offers the comics (`/#teaching`), and the browser's back button ends at the same place. A visitor who comes to a comic from a search engine or a printed sheet and follows "SkillPilot" from there begins at the top of the start page.
+
+**The collection** (`/comics`) is the choice of a course. Each card names a course with the note of its manifest (`courseNote`) and the number of its comics, and shows three of them from different units. The courses of the visitor's own school system stand first: on the German page the subjects of the Gymnasium, on the English page Linear Algebra. The comics themselves stand one level below, in the overview of each course.
+
+The pages follow the light or dark design a visitor has chosen in the application, and the setting of the device where nothing was chosen.
 
 The text of the panels is available on request for readers who cannot see the image. Review marks, pixel sizes, unit codes and curriculum paragraphs do not belong on the page.
 
@@ -51,7 +57,7 @@ Everything published about the comics of a unit is read from one file, `oer-hand
 
 | Generated from the manifests | By | Kept in git |
 | --- | --- | --- |
-| A page per comic and language, overviews per unit, course and for all comics, the page for an unknown address | `scripts/generate_comic_pages.py` | No, built on deployment |
+| A page per comic and language, overviews per unit and course, the choice of a course, the page for an unknown address | `scripts/generate_comic_pages.py` | No, built on deployment |
 | Sitemap `comics/sitemap.xml` and catalog `comics/catalog.json` | `scripts/generate_comic_pages.py` | No |
 | Printable sheets (`*.oer.pdf`) | `scripts/generate_comic_oer_pdfs.py` | No |
 | The index the application links through (`app/src/generated/comicIndex.ts`) | `scripts/generate_comic_pages.py` | Yes |
@@ -68,13 +74,13 @@ The pages are static files. The server delivers each one complete, so title, des
 ## Addresses
 
 ```text
-/comics                                  all comics
+/comics                                  the choice of a course
 /comics/<course>                         the comics of one course
 /comics/<course>/<unit>                  the comics of one unit
 /comics/<course>/<unit>/<comic>          one comic
 ```
 
-The first language of a course has the bare address, and every other language appends its two-letter code (`/comics/linear-algebra/u1/row-picture/en`). A last segment of two letters is therefore always a language, and no course, unit or comic may have a two-letter name. The overview of all comics uses English for the bare address, because a visitor's language is unknown there.
+The first language of a course has the bare address, and every other language appends its two-letter code (`/comics/linear-algebra/u1/row-picture/en`). A last segment of two letters is therefore always a language, and no course, unit or comic may have a two-letter name. The choice of a course uses English for the bare address, because a visitor's language is unknown there.
 
 An address is permanent once published. Printed sheets and directory entries point to it.
 
@@ -86,7 +92,7 @@ The visible page stays small. What search engines, directories and AI assistants
 | --- | --- |
 | Page head | Title, description, canonical address, one `hreflang` link per language and `x-default`, `rel="license"`, a link to the PDF, Open Graph tags with a link preview image |
 | Page head, JSON-LD | A schema.org `LearningResource`: name, description, language, licence, `teaches`, educational level, audience, position in its series, the image with its text alternative and digital source type, the PDF as `encoding`; and the breadcrumb trail |
-| Overviews, JSON-LD | A `CollectionPage` with the list of its comics and, for a course or a unit, the breadcrumb trail |
+| Overviews, JSON-LD | A `CollectionPage` with the list of its comics, for the collection the list of its courses, and the breadcrumb trail |
 | `comics/sitemap.xml` | Every page with its language alternates and its image; named in `robots.txt` |
 | `comics/catalog.json` | Every comic edition with page, sheet and licence, for agents that prefer one file |
 | PDF, XMP | Title, description, keywords, language, licence (`cc:license`, rights statement), attribution name and address, digital source type |

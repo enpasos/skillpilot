@@ -4,137 +4,96 @@
 |---|---|
 | Block | Woher die Temperatur kommt (`003f6cbe-afb2-55b6-ad8e-1446ebaa7f72`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:181a18b04307d2750bafb97a17d97fd4eb246d9d0726ccea87a70dcb191454ea` |
+| contentSha256 | `sha256:8f03404b3482af43fe313bde39db8313fa317d5c81c39f731711e8213a50a5e8` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `temperature-path.md` `sha256:564d2fbdeec38a88a4e7b3e101b8d8f930aa719fe8981a44d1bea411cfa59694`, `temperature-level.md` `sha256:42941e7591ec6751dc1a644cfc21d1454120158adb38c8bab22c2a48238fb27b`, `temperature-chat-manual.json` `sha256:656b03e909acf42c70c9d0a4d8ff74cd48551fddf9fa387b5696ce850bd5a5f5`, `temperature-chat-autopilot.json` `sha256:d9f0f03bf246ee3525422e589db6cd57e11f9e4fe56ebbc6a9fd659f72f59442` |
+| Method | Claude Code 2.1.358, effort high, no tools. One fresh call assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
+| Inputs | `temperature-path.md` `sha256:2d8fe62df31983817b5fe30811702299c8ba40547ba1f65fdd048aa2503d406f`, `temperature-level.md` `sha256:ee1a7678c3f2a0727d949c6c02a0253f779df802fe2b34123933542bc21e79da`, `temperature-chat-manual.json` `sha256:9bc7d0259c9bcbd2e105c3339d9f9fb76e686c7c286048af3149d207076184d4`, `temperature-chat-autopilot.json` `sha256:b737be43d53a221c3c9d8a08e4bda62f2864f879c5744283d2d58ee196aa6f11` |
 
 The reader’s answer follows unedited.
 
-# Review: "Where temperature comes from"
-
 ## 1. One idea
 
-Yes. The single idea is why the exponent contains k_BT.
+The block teaches one idea: the reservoir's constant in the exponent is $1/(k_BT)$. Goals 1 and 2 find it through a gas column, and goal 3 confirms it through entropy. The path can be walked. The two entropy relations are openly borrowed, and the rest is prior blocks and school knowledge. Goal 3 states how to get $T$ from $\Omega(U)$ without an example, but this needs only one derivative.
 
-- **Goal 1** turns the unknown β into something measurable in a gas column.
-- **Goal 2** fixes β = 1/(k_BT) by mechanics.
-- **Goal 3** reaches the same factor from the entropy of the reservoir.
-- **Closing task:** it asks for all three in new settings (beads, a harmonic trap, reservoirs with new data).
+Recomputed:
+- **Goal 1:** $mgh_{1/2}=2.600\cdot10^{-21}$ J, $\beta=2.67\cdot10^{20}$ J⁻¹, $1/\beta=3.75\cdot10^{-21}$ J.
+- **Goal 2:** $k_B\cdot273\,$K $=3.77\cdot10^{-21}$ J.
+- **Goal 3:** $\Delta S=9.57\cdot10^{-24}$ J/K, $\Delta S/k_B=0.693$. The fractions are ½ at 300 K and ¼ at 150 K.
 
-Each teaching step uses only what is available at that point: the secured goals, the earlier goals of the block, school mathematics and mechanics, and relations the goal itself introduces. No later goal supports an earlier step. There is no additional prior knowledge for the closing task.
-
-The physics and arithmetic of the goal texts, examples, cards and model solution check out.
+All are correct.
 
 ## 2. Both editions
 
-I accept call 3: it lists no divergence, and my spot checks of the goal texts, closing task, step conditions and cards found none. Both editions are correct and equivalent.
+I compared goals, task, solution, scoring and cards. Both editions are correct and mean the same. The state-counting assumption and the hypothetical measurement are named as such in both.
 
 ## 3. Closing task
 
-The step points sum to 12. Each performance's steps sum to 4.0, and at most 1.75 of that survives without the core. All three declared ceilings of 9.75 are below the pass mark of 10.
+The official results hold:
+- **Problem 1:** $\beta=2.46\cdot10^{20}$ J⁻¹ and $k_B=1.39\cdot10^{-23}$ J/K. Single steps give 1.33 to 1.43, inside the accepted range.
+- **Problem 2:** Rule 1 gives $\beta k_BT=1$. Rule 2 gives $\beta k_BT=1+\beta mgz$.
+- **Problem 3:** $T=\sqrt{U\varepsilon}/k_B$, $0.23^{1/\sqrt2}=0.354$, and 0.23 for two reservoirs.
 
-### `density-with-height`
+The points sum to 12.
 
-| Script | Result | Points |
-|---|---|---|
-| **Core omitted.** 1a states N(z) = N(0)e^(−βFz) as the known height law and compares the three ratios. 1c argues only from equal temperature. Everything else is correct, including the bare trap density and its derivative. | `paired-states` 0 | **9.75** |
-| Same script, but 1c says the factor is the same for every velocity | 0 on the step wording; 11.0 only if a grader reads that claim as pairing states | 9.75 |
-| **Alternative:** weight e^(−β(mv²/2 + Fz)), compared at fixed v and summed; β from a fit | none lost | 12 |
-| **Slip:** 30 µm converted wrongly by a factor of ten | `measured-beta` −0.5; `boltzmann-constant` follows | 11.5 |
+| Performance (core step) | Best script without the core | Another valid method | Small slip, later work correct |
+|:--|:--|:--|:--|
+| density-with-height (`paired-states`) | $N(z)$ from a force balance: **9.75** | depth from the top layer: 12 | µm conversion wrong in $\beta$: 11.5 |
+| two-slopes (`slope-comparison`) | Rule 1 taken from memory: **9.75** | compare $n'/n$; Rule 2 is not exponential: 12 | factor lost in the Rule 2 slope, $z$ dependence kept: 11.75 |
+| entropy-and-options (`factor-from-entropy`) | general $\Delta E/T$, or a difference of roots: **9.75** | difference of two values of $S$, linearised: 12 | factor 2 in $S'$ in 3a: 11.75 |
+| cold-loses-more (`hot-loses-less`) | both fractions, no entropy reason: **9.75** | "same temperature" for two reservoirs: 12 | 0.45 instead of 0.35: 11.75 |
 
-The ceiling holds. The step requires states set against states and has a zero rule, so a bare claim of velocity independence does not meet it.
-
-### `two-slopes`
-
-| Script | Result | Points |
-|---|---|---|
-| **Core omitted:** both slopes derived, never set equal; β = 1/(k_BT) asserted and used in 1b | `trap-comparison` 0 | **9.75** |
-| Force derivation replaced by analogy with the gas column | `trap-balance` and `trap-comparison` 0 | 8.75 |
-| Density-side slope omitted | `trap-pressure` and `trap-comparison` 0 | 9.5 |
-| **Alternative:** compare k_BT·n′ = −Dx·n with n′ = −βDx·n | none lost | 12 |
-| Balance solved for n(x), then exponents compared | `trap-density` −0.25, `trap-pressure` −0.25, `trap-comparison` −2.25 | 9.25 |
-| **Slip:** n′ = −β(D/2)x·n, leading to β = 2/(k_BT) | `trap-density` −0.25; the rest follows | 11.75 |
-
-The integration route is correct physics and fails. The task expressly asks for two derivations of p′(x), so this is a required method, not just the model solution's preference.
-
-### `entropy-and-options`
-
-| Script | Result | Points |
-|---|---|---|
-| **Core omitted:** 3a quotes P₂/P₁ = Ω₂/Ω₁ and then the Boltzmann factor; 3b and 3c correct | `factor-from-entropy` 0 | **9.75** |
-| **Alternative:** 3a through 1/T = dS/dE; in 3b, T first and then e^(−ΔE/(k_BT)) | none lost | 12 (11.5 on a literal reading of `remaining-options`) |
-| **Slip:** fraction in 3b evaluated as 0.25, then 0.50 in 3c | `remaining-options` −0.5; `hotter-reservoir` follows | 11.5 |
-
-The criterion-2 numbers hold. Small slips cost little, and other correct methods receive full credit wherever the task does not prescribe the method.
-
-Two parts of the goals are not forced by a pass:
-- β from the measurement can be left out (11.25).
-- A full-mark answer to 3c need not explain why the colder reservoir loses more.
-
-Neither is part of a named core.
+All four match the declared ceilings and stay below the pass mark of 10.
 
 ## 4. Level
 
-The level is comparable to the MIT 8.044 exams or above, and I accept the level reading on this. I did not see the exams myself.
-
-- **Above the exams:** testing the law on counted data with inference of constants, and the two-route derivation in a trap.
-- **Comparable:** the other skills.
-- **Demands:** the task asks for more justification and less mathematical technique than the nearest problems, such as 2003 Exam 3, Problem 1.
-- **Near reproduction:** 1a (argument), 1c and 3a stay close to the goal texts.
+The comparison supports "comparable", but only partly by evidence. Exam counterparts exist for 1a, 1c, 3a and 3c, and there the demand is similar or higher. For 1b, all of problem 2 and 3b (6.5 points) the reading names no real counterpart, so "comparable" is the reader's judgement there. I accept it: rejecting Rule 2 for every $\beta$ and working from an unfamiliar $\Omega(U)$ are not routine repetitions.
 
 ## 5. Chat path
 
-Both runs show entry, instruction, pause, resumption, assessment, feedback and next step. I found no phase failure.
+**Without AutoPilot**
+- **Entry, instruction:** These work. All three goals were saved after the learner's own work. The scaffolding was close, especially in turn 8, where both entropy relations were handed over.
+- **Pause, resumption:** Both work. The coach resumed at goal 3.
+- **Closing task:** Presented whole, with no help before the hand-in.
+- **Feedback:** 11.75 is right. The 0.45 slip costs `second-fraction` only, and the verdict on the $2U$ case still fits.
+- **Next step:** Works.
 
-**AutoPilot off**
-- **Entry:** the coach opened the prepared start goal.
-- **Instruction:** mastery was saved after the learner's own work each time. In goal 1 the coach supplied the link from probabilities to mean numbers itself.
-- **Pause and resumption:** state was kept, and the card and next goal were offered correctly.
-- **Assessment:** the task was presented completely, with no help or verdict before hand-in.
-- **Grading:** my own score is 11.5. The only error is the planned one in the 3c fraction (−0.5), and the refutation stays valid. The coach's correction and square-root check are right.
-- **Next step:** the area was chosen in chat, and the next goal was opened and presented.
+**With AutoPilot**
+- **Entry, instruction:** These work, with the coach errors listed below. Goal 1's result and the hint "pairs" were given before the learner derived it. Goal 3 was posed as a task without prior teaching, and the goal card carries the content.
+- **Pause, resumption:** Both work.
+- **Closing task:** No help before the hand-in.
+- **Feedback:** 12 is right. I recomputed the script and find no slip.
+- **Next step:** Works.
 
-**AutoPilot on**
-- **Entry and instruction:** the backend chose the goals. The coach's follow-up on a cold and a hot reservoir checked goal 3's "why" properly.
-- **Pause and resumption:** the run resumed at the same goal after the due card.
-- **Grading:** my own score is 12. The factorisation argument in 1c is a valid alternative and was credited.
-- **Next step:** the area was set, the backend activated a goal and the coach started the due cards. The goal itself is never opened in the transcript.
+**Practice against the closing task**
+- **Situations not practised:** the upward force, Rule 2, a given $\Omega(U)$, the $2U$ reservoir and the two connected reservoirs.
+- **Practised:** the Rule 1 comparison, the general entropy derivation, and why cold loses more. Each is a learning goal, and each core step needs something further. The closest case is 3c (first remark).
 
-**Recorded finding:** Unicode subscripts in one manual-run turn. They are readable and lose no meaning, so I accept this as a note. The AutoPilot run records no findings.
+## 6. Items of the readings
 
-Neither run contains a wrong instructional answer or an error that later steps build on.
-
-## 6. Fix items
-
-No reading contains a blocking or fix item, the English comparison lists no divergence, and the chats record no failure. There are three listed items.
-
-| Item | Status |
-|---|---|
-| Path, `paired-states`: the 1c sentence might count as pairing | Not changed, declined. I accept declining it because the step's own wording and zero rule, plus the rule against results without work, decide it. The author's cited principles on alternatives and slips do not by themselves. |
-| Path, `remaining-options`: finding T first | Not changed, declined. I accept this: ΔE/T is the entropy loss, so the equivalence clause covers it. |
-| Level, `paired-states`: "same factor" need not be named as exponential | Not changed, declined. The general grading principle does not address it. I accept declining it on another ground: the exponential form is secured prior knowledge and is needed again in 1b and item 2. The leniency cannot lift a script without the pairing to a pass. |
+| Item | Status | Accept? |
+|:--|:--|:--|
+| Path, blocking: difference of roots earns points | Corrected; the step now gives 0 | Yes, total 9.75 |
+| Path, blocking: 3c demands a temperature wording | Corrected; the calculation is enough | Yes |
+| Level, blocking: difference of roots | Corrected, as above | Yes |
+| Path, listed: cost of a sign slip in 1a | Corrected (0.5) | Yes |
+| Path, listed: follow-through for an arithmetic slip in 3c | Corrected | Yes |
+| Path, listed: "um den Faktor $w$ seltener" | Corrected ("$w$-mal so häufig") | Yes |
+| Path, listed: "in c) zustimmt … seltener werden" is loose | Left | Yes; agreement with the claim in c) is clearly meant |
+| Level, listed: boundary between sign slip and wrong conclusion | Left | Yes; the bare formula cannot count as the conclusion, or the 0.5 rule would never apply |
+| Level, listed: "Fehlt dieser Schluss" stands apart from its referent | Left | Yes; only one such conclusion exists |
 
 ## Remarks
-- **note** · paired-states · A script with no pairing in 1a that only claims in 1c that the factor is the same for every velocity would reach 11.0 if a grader wrongly read this as pairing states; on the step wording it earns nothing and stays at 9.75.
-- **note** · paired-states · Full points are possible without naming the common factor as the Boltzmann factor or saying why equal height steps make the law exponential, although 1a asks why the law is exponential.
-- **note** · remaining-options · The wording "from k_B and the loss of entropy" could be read to exclude finding T first; the equivalence clause covers that route, and even a literal reading leaves 11.5.
-- **note** · trap-comparison · A correct proof that solves the force balance for n(x) and compares exponents scores 9.25 and fails; this is acceptable only because item 2 expressly demands two expressions for p′(x).
-- **note** · measured-beta · A script can pass (11.25) without determining β from the measurement at all, which is the second part of the first goal.
-- **note** · hotter-reservoir · Comparing the two computed fractions earns full credit, so the third goal's "explain why" is not required by the closing task.
-- **note** · task item 1a, 1c and 3a · These stay close to the goal texts, so the real transfer rests mainly on item 2 and the data evaluation in 1b; the level is still comparable to the exams.
-- **note** · task item 2 · The path never shows the density or the layer balance for a position-dependent potential; a learner can bridge this with w(E), the chain rule and thin layers.
-- **note** · task item 1b · The closing instructions offer the value of k_B "where needed" while 1b forbids it; the specific prohibition is clear enough.
-- **note** · Derive the Boltzmann factor from the entropy of the reservoir · S = k_B ln Ω and ΔS = Q/T are stated without justification, so this route explains the temperature only as far as the learner accepts them.
-- **note** · Derive the Boltzmann factor from the entropy of the reservoir · The closing sentence about another route through a gas column reads as if the learner had not just taken it in the preceding goal.
-- **note** · chat entry · With AutoPilot off, the coach opened the prepared start goal although two goals were offered, without mentioning the other.
-- **note** · chat instruction · With AutoPilot off, the coach itself supplied the step from probabilities to mean numbers in the first goal and saved mastery after a calculation of β, without asking the learner to state that step.
-- **note** · chat instruction · The goal texts and images, shown when a goal is opened, already contain the central results, so mastery of the two derivations in chat is largely reproduction and the transfer is tested only in the closing task.
-- **note** · chat instruction · With AutoPilot on, the coach repeatedly asked whether it was all right to go on instead of simply continuing.
-- **note** · chat next step · With AutoPilot on, the next goal was activated and due cards were started, but the transcript ends before the coach opens that goal.
-- **note** · chat instruction · The manual run's turn 8 writes subscripts in Unicode instead of TeX; the meaning is intact and I accept the recorded finding.
-- **note** · general · Neither run contains a wrong answer during instruction or a closing-task error with dependent later steps, so remediation and follow-through credit are not shown in chat.
+
+- **listed** · AutoPilot, turn 7 · The coach said before the closing task: "Der *Anteil* der Möglichkeiten, der ihm bleibt, hängt nur von dieser Steigung ab und nicht davon, wie viele Möglichkeiten er insgesamt hat." This answers the claim in 3c, and the coach's final feedback notes that the learner applied it. · Reason for the label: `hot-loses-less` gives nothing without a judged case, and neither case was practised. The two connected reservoirs are new, and the other run solved 3c without this sentence.
+- **listed** · AutoPilot, turn 1 · "Er verkleinert also alle Geschwindigkeiten gleichmäßig." The factor reduces the number of particles at every velocity, not the velocities. · Reason for the label: the neighbouring sentences say the atoms are not slower and the distribution is unchanged.
+- **listed** · AutoPilot, turn 0 · "dass ein Zustand mit der Energie E mit dem Anteil e^(−βE) vorkommt". This is a relative weight, not the fraction of occurrence. Goal 1's opening, "Der Anteil $w(E)=e^{-\beta E}$ gehört zum Speicher", does not say of what. · Reason for the label: block 2 teaches the distinction, and the learner went on to use ratios correctly.
+- **listed** · AutoPilot, turn 0 · "Für den Stickstoff wurde β = 2,67 · 10²⁰ J⁻¹ gemessen." The lesson says "Angenommen". · Reason for the label: the derivation does not rest on it, and the goal card states that it is assumed.
+- **listed** · AutoPilot, turn 7 · Goal 3 was saved in the same reply that corrected the learner's reason: "Ein kalter Speicher hat wenig Energie und damit wenig Möglichkeiten." · Reason for the label: the derivation, the numbers and the $1/T$ argument were right, and the learner restated the correction.
+- **listed** · Without AutoPilot, turn 10 · "Richtig ist auch, dass der Exponent den Unterschied noch verstärkt." For these numbers, the exponents differ by a factor of 3, the remaining fractions by 2.7 and the losses by about 2. · Reason for the label: it is a side remark that no goal or scoring step uses.
+- **note** · Without AutoPilot, turn 8 · "Im letzten Ziel hast du gesehen": $\Omega_2/\Omega_1$ comes from block 2, not from the last goal. · Reason for the label: the relation itself is right.
+- **note** · AutoPilot, turn 6 · "Du bist schon mittendrin." The learner had not begun goal 3. · Reason for the label: the learner said so and carried on.
+- **note** · Both conversations · Some mathematics is in Unicode outside TeX. · Reason for the label: it remains readable.
 
 Verdict: approved

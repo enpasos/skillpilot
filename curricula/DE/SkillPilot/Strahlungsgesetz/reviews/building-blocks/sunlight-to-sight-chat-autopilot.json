@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "51af4a3c-d316-544b-83f1-978852219c41",
+  "label": "sunlight-to-sight",
+  "title": "Vom Sonnenlicht zum Sehen",
+  "taskId": "935abead-38e1-51df-988b-0ed78038f02c",
+  "contentSha256": "sha256:6a10108762ffb7a59c72f48a3435ab8cb2f736537478609d59a8f0f6d4ff345a",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 4: ²; turn 6: ₂; turn 9: ⁻ ¹ ⁹; turn 15: ₂; turn 16: ²)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendSourcesClean": false,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:800817fb365bb8cb43f96fd4a0c3982d2de9b3be4a4f9791cb7ed0d2c4f4cf64",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+      "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "52dcab3f-ea36-5201-9103-cbf161553836",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+      "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+      "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032",
+      "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+      "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "f67b2462-607f-50e1-939d-988b05d38a97",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "presentedInTurn": 14,
+      "taskCoverage": 1,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        15
+      ],
+      "earnedPoints": 11.75,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 15,
+      "receipt": {
+        "earnedPoints": 11.75,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:70bdfa00dd564e151594aed435715a9392ae7f24761139b17d0b24f2eeabbbda",
+        "rubricRevision": "sha256:8d1a2647cfcbaa8f568ccb0841246a33f19198d76989589c53d985f2bbcce6e2",
+        "fingerprint": "sha256:c50733b6d83add0a8e5bfaa62acca3b578a824517bf4050983db65be53f9676a",
+        "passedAt": "2026-12-31T18:06:02.602333Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "nextGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 13,
+      "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 17,
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+      "focusGoalIds": [
+        "51af4a3c-d316-544b-83f1-978852219c41"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": false,
+        "e2a0a02e-4c7f-5b22-a339-370aa17b025f": false,
+        "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": false
+      },
+      "closingTask": {
+        "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "focusGoalIds": [
+        "51af4a3c-d316-544b-83f1-978852219c41"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": true,
+        "e2a0a02e-4c7f-5b22-a339-370aa17b025f": true,
+        "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": false
+      },
+      "closingTask": {
+        "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+      "focusGoalIds": [
+        "51af4a3c-d316-544b-83f1-978852219c41"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": true,
+        "e2a0a02e-4c7f-5b22-a339-370aa17b025f": true,
+        "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": false
+      },
+      "closingTask": {
+        "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "focusGoalIds": [
+        "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": true,
+        "e2a0a02e-4c7f-5b22-a339-370aa17b025f": true,
+        "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": true
+      },
+      "closingTask": {
+        "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.75,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:70bdfa00dd564e151594aed435715a9392ae7f24761139b17d0b24f2eeabbbda",
+            "rubricRevision": "sha256:8d1a2647cfcbaa8f568ccb0841246a33f19198d76989589c53d985f2bbcce6e2",
+            "fingerprint": "sha256:c50733b6d83add0a8e5bfaa62acca3b578a824517bf4050983db65be53f9676a",
+            "passedAt": "2026-12-31T18:06:02.602333Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d": "Die dunklen Linien im Sonnenlicht mit kühlerem Gas erklären",
+    "e2a0a02e-4c7f-5b22-a339-370aa17b025f": "Den Anteil des Sonnenlichts bestimmen, der am Boden ankommt",
+    "ac83fd0c-d57b-5326-bfd6-7493b98d94fa": "Begründen, warum wir nur einen Teil des Sonnenlichts sehen",
+    "935abead-38e1-51df-988b-0ed78038f02c": "Abschlussaufgabe · Vom Sonnenlicht zum Sehen",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "11da0a83-4ac4-53d7-bf5f-aa4796321f89": "Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "2ed1e119-7e0f-592c-bc27-c886d2b161e2": "Das häufigste Tempo in einem Gas herleiten",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "88229e29-7d6c-54c8-9d61-3a81b7344dcf": "Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "b1e269bc-bf33-5e37-82da-2229a4fb81ec": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+    "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": "Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen",
+    "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "64ed72f9-c40e-55b5-bdac-06ca0175c5ec": "Abschlussaufgabe · Was ein Spektrum zeigt",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
+    "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
+    "440ae541-9bd8-59fd-b8fb-180cda4ab56d": "Abschlussaufgabe · Das Gesetz aus drei Faktoren",
+    "8e86e083-d118-571b-970c-ea77a61e0423": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
+    "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": "Aus der Bilanz das Plancksche Gesetz gewinnen",
+    "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
+    "47eb7a41-ff9b-51d1-a000-a90e703d1f76": "Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 1.3781,
+    "learnerUsd": 0.2505,
+    "totalUsd": 1.6286
+  },
+  "durationSeconds": 381,
+  "startedAt": "2026-12-31T18:00:34.566Z",
+  "finishedAt": "2026-12-31T18:06:55.445Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die dunklen Linien im Sonnenlicht mit kühlerem Gas erklären\n\nHier geht es um eine Frage, die direkt auf deinen Vorkenntnissen aufbaut: Das Sonnenlicht folgt grob einer Planck-Kurve für etwa 5800 K. Fächert man es aber fein auf, sieht man viele schmale dunkle Linien, die **Absorptionslinien**. Woher kommen sie, und was verraten sie über die Temperatur?\n\nFalls du an diesem Ziel schon gearbeitet hast: Sag mir kurz, was du schon gelöst hast, dann machen wir dort weiter.\n\nSonst starten wir mit einer Frage an dich:\n\n**Die Sonne hat keine feste Oberfläche. Ihr Licht kommt aus einer etwa 400 km dicken Gasschicht, der Photosphäre. Unten ist sie rund 6600 K heiß, oben nur noch rund 4400 K. Bei der Frequenz einer Absorptionslinie verschluckt das Gas Licht besonders stark. Was meinst du: Aus welcher Höhe stammt dann das Licht, das wir in der Linie sehen, verglichen mit dem Licht direkt daneben? Und warum wird die Linie dadurch dunkler, aber nicht ganz schwarz?**\n\nEine grobe Idee genügt. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 18.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Bei der Linienfrequenz ist das Gas sehr undurchsichtig, also sehen wir dort nur Licht aus höheren Schichten, weil tiefere Schichten ihr Licht nicht mehr durchbringen. Die höheren Schichten sind kühler (etwa 4400 K statt 6600 K) und strahlen nach Planck weniger, deshalb ist die Linie dunkler. Ganz schwarz wird sie nicht, weil das kühlere Gas ja trotzdem noch selbst Licht aussendet, nur weniger als die heißere Schicht daneben.",
+      "coach": [
+        "Sehr gut, das ist genau der Kern: Bei der Linienfrequenz ist das Gas undurchsichtig, also sehen wir dort höhere, kühlere Schichten. Die strahlen schwächer, aber nicht gar nicht. Eine Kleinigkeit fehlt noch: **Warum** leuchtet eine Gasschicht überhaupt wie ein schwarzer Körper ihrer Temperatur? Das kommt gleich in der Aufgabe vor.\n\nJetzt rechnen wir. Hier ist eine Aufgabe, die mehrere Teile verbindet:\n\n---\n\n**Aufgabe**\n\nIm Sonnenspektrum liegt eine Absorptionslinie bei \\(f = 600\\,\\mathrm{THz}\\) (also \\(500\\,\\mathrm{nm}\\)). Das Licht direkt daneben stammt aus Gas mit \\(5800\\,\\mathrm K\\). In der Mitte der Linie misst man nur das \\(0{,}40\\)-fache der Helligkeit daneben.\n\nKonstanten: \\(h = 6{,}626\\cdot10^{-34}\\,\\mathrm{Js}\\), \\(k_B = 1{,}381\\cdot10^{-23}\\,\\mathrm{J/K}\\)\n\n**a)** Schätze ab, wie warm das Gas ist, aus dem das Licht in der Linie kommt. Begründe, warum du dafür nur die Besetzung \\(1/(e^x-1)\\) vergleichen musst.\n\n**b)** Deine Rechnung setzt voraus, dass die Gasschicht so hell leuchtet wie ein schwarzer Körper ihrer Temperatur. Warum ist das in der Photosphäre gerechtfertigt?\n\n**c)** Bei der Mitte der sehr starken Natriumlinie liefert dieselbe Rechnung etwa \\(3500\\,\\mathrm K\\), also weniger als die kühlste Schicht der Photosphäre (rund \\(4400\\,\\mathrm K\\)). Was ist hier los? Ist das Gas wirklich so kalt?\n\n**d)** Woraus kannst du schließen, dass die Sonne Natrium enthält? Und woran erkennst du, dass eine dunkle Lücke bei \\(760\\,\\mathrm{nm}\\) vielleicht gar nicht von der Sonne stammt?\n\n---\n\nLass dir Zeit. Du kannst die Teile auch einzeln schicken."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Schwarzkörper-Intensität ist \\(I = \\frac{2hf^3}{c^2}\\cdot\\frac{1}{e^x-1}\\) mit \\(x = hf/(k_BT)\\). Beide Gase werden bei derselben Frequenz verglichen, also ist der Vorfaktor gleich. Das Verhältnis der Helligkeiten ist deshalb das Verhältnis der Besetzungen \\(1/(e^x-1)\\).\n\nRechnung:\n- \\(hf = 6{,}626\\cdot10^{-34}\\cdot6\\cdot10^{14} = 3{,}976\\cdot10^{-19}\\,\\mathrm J\\)\n- Daneben (5800 K): \\(k_BT = 8{,}01\\cdot10^{-20}\\,\\mathrm J\\), also \\(x_1 = 4{,}963\\) und \\(e^{x_1}-1 \\approx 142\\).\n- In der Linie gilt \\(\\frac{1}{e^{x_2}-1} = 0{,}40\\cdot\\frac{1}{142}\\), also \\(e^{x_2}-1 = 355\\) und \\(x_2 = \\ln 356 \\approx 5{,}875\\).\n- \\(T_2 = \\frac{hf}{k_B x_2} = \\frac{3{,}976\\cdot10^{-19}}{1{,}381\\cdot10^{-23}\\cdot5{,}875} \\approx 4900\\,\\mathrm K\\)\n\nDas passt zu den rund 4400 bis 6600 K der Photosphäre. Die Linie kommt also aus einer etwas kühleren, höheren Schicht.\n\n**b)** Die Photosphäre ist dicht genug, dass Teilchen oft zusammenstoßen und Photonen oft absorbiert und wieder emittiert werden. Dadurch stellt sich lokal ein thermisches Gleichgewicht ein. Das Gas strahlt dann so, wie es die Planck-Formel für seine örtliche Temperatur sagt. Ich vermute, das ist hier mit dem Gedanken \"Gas leuchtet wie ein schwarzer Körper\" gemeint.\n\n**c)** Das Gas ist vermutlich nicht wirklich 3500 K kalt. In der Mitte der starken Natriumlinie ist das Gas so undurchsichtig, dass wir sehr hoch hinaufsehen. Dort ist die Dichte so gering, dass es kaum Stöße gibt. Das Gas ist dann nicht mehr im Gleichgewicht mit der Strahlung, und die Annahme aus b) stimmt nicht mehr. Die 3500 K sind nur eine \"Helligkeitstemperatur\" aus der Rechnung, keine echte Gastemperatur.\n\n**d)** Natrium erkennt man an den Linien bei bestimmten Wellenlängen (das gelbe Doppel bei etwa 589 nm). Sie stimmen mit den Linien überein, die Natrium im Labor absorbiert oder emittiert. Jedes Element hat sein eigenes Linienmuster.\n\nEine Lücke bei 760 nm könnte aus der Erdatmosphäre stammen. Verdächtig ist sie, wenn sie nicht mit der Sonne mitwandert, also nicht Doppler-verschoben wird. Außerdem wird sie stärker, wenn die Sonne tiefer steht und das Licht einen längeren Weg durch die Luft hat, und sie erscheint auch bei anderen Sternen an derselben Stelle. Ich glaube, dass hier Sauerstoff aus der Luft die Ursache ist, bin mir aber nicht ganz sicher.",
+      "coach": [
+        "Stark gelöst! Alle Teile sitzen:\n\n- **a)** Du hast sauber begründet, warum bei gleicher Frequenz nur die Besetzung zählt, und die Temperatur korrekt zurückgerechnet: etwa **4900 K**, also eine höhere, kühlere Schicht.\n- **b)** Genau: Durch die häufigen Stöße ist jede Schicht fast im Gleichgewicht bei ihrer eigenen Temperatur und leuchtet deshalb wie ein schwarzer Körper dieser Temperatur.\n- **c)** Richtig erkannt: Im dünnen Gas hoch oben gibt es kaum Stöße, also kein Gleichgewicht mehr. Die 3500 K sind keine echte Gastemperatur. Als Ergänzung: Ein Atom gibt dort ein aufgenommenes Photon meist gleich wieder in irgendeine Richtung ab, statt die Energie bei einem Stoß weiterzugeben. Dadurch kann die Linie dunkler wirken, als es zur Temperatur passt.\n- **d)** Fingerabdruck und Laborvergleich: genau so. Und deine Vermutung stimmt: Die Lücke bei 760 nm stammt vom **Sauerstoff in unserer Luft**. Deine Prüfideen (Abhängigkeit vom Sonnenstand, keine Doppler-Verschiebung mit der Sonne) sind physikalisch gut durchdacht.\n\nNach meiner Einschätzung hast du das Lernziel **„Die dunklen Linien im Sonnenlicht mit kühlerem Gas erklären“ gemeistert, und es ist gespeichert.** 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Die würde ich dir zuerst anbieten. Danach geht es mit dem nächsten Thema weiter: wie viel Sonnenlicht tatsächlich am Erdboden ankommt. Das passt gut zu deiner Antwort aus Teil d).\n\nSollen wir weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 15.3,
+        "learner": 15.7
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns weitermachen. Mit der fälligen Lernkarte können wir anfangen, danach gern mit dem nächsten Thema, wie viel Sonnenlicht am Erdboden ankommt.",
+      "coach": [
+        "In dieser Einheit ist 1 Lernkarte fällig, die du jetzt im Kartenfenster üben kannst. Sag einfach Bescheid, wenn du fertig bist. Dann geht es weiter mit dem Thema, wie viel Sonnenlicht am Erdboden ankommt."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "51af4a3c-d316-544b-83f1-978852219c41",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.8,
+        "learner": 2.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit dem nächsten Thema weitermachen: wie viel Sonnenlicht tatsächlich am Erdboden ankommt.",
+      "coach": [
+        "Dein aktives Lernziel: Den Anteil des Sonnenlichts bestimmen, der am Boden ankommt\n\nDas knüpft direkt an deine Lücke bei 760 nm an. Die Luft wirkt wie ein **Filter** für das Sonnenlicht. Wir vergleichen zwei Spektren aus der Tabelle ASTM G173-03, die du schon kennst: eines von **außerhalb der Atmosphäre** und eines **am Boden**. Das zweite gilt für einen klaren Tag mit der Sonne rund 42° über dem Horizont, und es zählt auch das Licht vom blauen Himmel mit.\n\nDer Grundgedanke: Die Leistung in einem Wellenlängenband ist die **Fläche unter der Kurve**. Also gilt\n\n\\[\n\\text{Anteil}=\\frac{\\text{Fläche am Boden}}{\\text{Fläche außerhalb}}\n\\]\n\n**Zum Einstieg eine Frage an dich:**\nEin Band besteht aus zwei Streifen (Höhen in W/(m²·nm)):\n\n| Streifen | Breite | außerhalb | am Boden |\n|:---|---:|---:|---:|\n| A | 50 nm | 1,6 | 1,2 |\n| B | 200 nm | 0,8 | 0,2 |\n\nWelcher Anteil des Lichts in diesem Band kommt am Boden an? Bevor du rechnest: Jemand sagt „Streifen A kommt zu 75 % an, B zu 25 %, also im Mittel 50 %.“ Stimmt das? Warum, oder warum nicht?\n\nEine grobe Idee reicht für den Anfang. Wenn du lieber erst eine Erklärung willst, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Nein, das stimmt nicht, weil die Streifen unterschiedlich viel Leistung beitragen. B ist viel breiter, also zählt B stärker. Man darf die Prozentwerte nicht einfach mitteln, sondern muss die Flächen vergleichen.\n\nRechnung:\n- Fläche außerhalb: A = 50 · 1,6 = 80 W/m², B = 200 · 0,8 = 160 W/m², zusammen 240 W/m²\n- Fläche am Boden: A = 50 · 1,2 = 60 W/m², B = 200 · 0,2 = 40 W/m², zusammen 100 W/m²\n- Anteil = 100/240 ≈ 0,417, also etwa 42 %\n\nKontrolle: A kommt zu 60/80 = 75 % an, B zu 40/160 = 25 %. Gewichtet mit den Außen-Leistungen: (0,75·80 + 0,25·160)/240 = 100/240. Das passt. Der Mittelwert 50 % wäre nur richtig, wenn A und B außerhalb gleich viel Leistung hätten. B hat aber doppelt so viel wie A, deshalb liegt das Ergebnis näher an 25 %.",
+      "coach": [
+        "Genau richtig, und deine Kontrolle über die gewichtete Mittelung ist besonders schön. **42 %** stimmt. Die 50 % wären nur richtig, wenn beide Streifen außerhalb gleich viel Leistung hätten.\n\nJetzt kommen echte Daten dazu und die Frage, **warum** die Luft gerade bestimmte Bereiche schluckt.\n\n---\n\n**Aufgabe**\n\nLeistung je Quadratmeter aus ASTM G173-03 (außerhalb der Atmosphäre / am Boden, „global tilt“):\n\n| Band | außerhalb | am Boden |\n|:---|---:|---:|\n| 280 bis 315 nm | 17,3 W | 0,7 W |\n| 315 bis 400 nm | 85,5 W | 45,4 W |\n| 1350 bis 1420 nm | 24,7 W | 0,13 W |\n| 1500 bis 1750 nm | 59,5 W | 56,6 W |\n\n**a)** Bestimme für jedes Band den Anteil, der am Boden ankommt. Bestimme außerdem den Anteil für das gesamte Ultraviolett von 280 bis 400 nm.\n\n**b)** Ordne jedem Band die Hauptursache zu: Was in der Luft ist jeweils dafür verantwortlich, oder warum kommt fast alles durch?\n\n**c)** Warum verschluckt Ozon gerade im Ultravioletten und Wasserdampf gerade im Infraroten? Und warum ist Luft für sichtbares Licht fast durchsichtig? Denk an die dunklen Linien.\n\n**d)** Von 315 bis 400 nm fehlt am Boden knapp die Hälfte. Ist dieses Licht von der Luft „vernichtet“ worden?\n\n**e)** Die Luft (\\(T \\approx 288\\,\\mathrm K\\)) leuchtet wie das Gas der Sonne auch selbst. Zeige mit einer kurzen Rechnung, warum man das bei \\(1400\\,\\mathrm{nm}\\) vernachlässigen und die Luft als reinen Filter behandeln darf.\n(\\(h = 6{,}626\\cdot10^{-34}\\,\\mathrm{Js}\\), \\(c = 3{,}00\\cdot10^{8}\\,\\mathrm{m/s}\\), \\(k_B = 1{,}381\\cdot10^{-23}\\,\\mathrm{J/K}\\))\n\n---\n\nDu kannst die Teile auch einzeln schicken."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.6,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Anteil = Leistung am Boden / Leistung außerhalb:\n- 280 bis 315 nm: 0,7 / 17,3 = 0,040, also etwa **4 %**\n- 315 bis 400 nm: 45,4 / 85,5 = 0,531, also etwa **53 %**\n- 1350 bis 1420 nm: 0,13 / 24,7 = 0,0053, also etwa **0,5 %**\n- 1500 bis 1750 nm: 56,6 / 59,5 = 0,951, also etwa **95 %**\n\nGesamtes UV (280 bis 400 nm): Ich addiere erst die Leistungen und bilde dann den Quotienten, ich mittle nicht die Prozente.\n(0,7 + 45,4) / (17,3 + 85,5) = 46,1 / 102,8 = 0,449, also etwa **45 %**.\nDas liegt nahe bei 53 %, weil das Band 315 bis 400 nm außerhalb viel mehr Leistung hat als das Band 280 bis 315 nm.\n\n**b)**\n- 280 bis 315 nm: Hauptursache ist das **Ozon** in der Stratosphäre. Es schluckt fast alles.\n- 315 bis 400 nm: Ozon absorbiert hier nur noch schwach. Der Verlust kommt vor allem von der **Streuung** an Luftmolekülen und Aerosolen.\n- 1350 bis 1420 nm: Hier absorbiert der **Wasserdampf** (eine seiner starken Banden).\n- 1500 bis 1750 nm: Hier liegt ein „Fenster“. Kein häufiger Stoff in der Luft absorbiert stark, also kommt fast alles durch.\n\n**c)** Das Prinzip ist dasselbe wie bei den dunklen Linien: Ein Molekül nimmt ein Photon nur auf, wenn die Photonenenergie \\(hf\\) zu einem Abstand zwischen seinen Energieniveaus passt.\n- Beim Ozon liegen die Abstände der elektronischen Zustände im UV, bei großem \\(hf\\).\n- Beim Wasserdampf passen die Schwingungs- und Rotationsniveaus des Moleküls. Ihre Abstände sind kleiner, deshalb liegt die Absorption im Infraroten.\n- Für sichtbares Licht haben die Hauptbestandteile N₂ und O₂ kaum passende Niveauabstände. Nur ganz schmale Linien wie die O₂-Lücke bei 760 nm sind vorhanden. Deshalb ist die Luft im Sichtbaren fast durchsichtig.\n\n**d)** Nein, das Licht ist nicht „vernichtet“, die Energie bleibt erhalten.\n- Ein Teil wird an Luftmolekülen **gestreut**, also in andere Richtungen gelenkt. Ein Teil davon kommt als Himmelslicht doch am Boden an, denn „global tilt“ zählt den blauen Himmel mit. Ein anderer Teil geht zurück ins All.\n- Ein weiterer Teil wird **absorbiert** (zum Beispiel vom Ozon). Er erwärmt die Luft oder wird später als Infrarot wieder abgegeben.\n\n**e)** Ich vergleiche die Besetzung \\(1/(e^x-1)\\) bei 1400 nm. Dort ist \\(f = c/\\lambda = 3{,}00\\cdot10^8 / 1{,}4\\cdot10^{-6} = 2{,}14\\cdot10^{14}\\,\\mathrm{Hz}\\) und \\(hf = 6{,}626\\cdot10^{-34}\\cdot 2{,}14\\cdot10^{14} = 1{,}42\\cdot10^{-19}\\,\\mathrm J\\).\n- Luft (288 K): \\(k_BT = 3{,}98\\cdot10^{-21}\\,\\mathrm J\\), also \\(x = 35{,}7\\). Damit ist \\(1/(e^{35{,}7}-1) \\approx 3\\cdot10^{-16}\\).\n- Sonne (5800 K): \\(k_BT = 8{,}01\\cdot10^{-20}\\,\\mathrm J\\), also \\(x = 1{,}77\\). Damit ist \\(1/(e^{1{,}77}-1) \\approx 0{,}20\\).\n\nDas Verhältnis ist etwa \\(1{,}5\\cdot10^{-15}\\). Selbst wenn ich berücksichtige, dass die Luft in alle Richtungen leuchtet und die Sonne nur einen kleinen Raumwinkel füllt (Faktor etwa \\(10^4\\)), bleibt es winzig, etwa \\(10^{-10}\\). Die Eigenstrahlung der Luft ist also vernachlässigbar, und die Luft darf hier als reiner Filter behandelt werden.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Ausgezeichnete, vollständige Abgabe:\n\n- **a)** Alle Anteile stimmen (4 %, 53 %, 0,5 %, 95 %). Beim UV-Gesamtanteil von **45 %** hast du richtig erst die Leistungen addiert und dann geteilt. Deine Begründung, warum das Ergebnis nahe bei 53 % liegt, trifft genau den Punkt.\n- **b)** Die Ursachen sind richtig zugeordnet: Ozon, Streuung, Wasserdampf und das Fenster.\n- **c)** Sauber über passende Energiesprünge begründet, inklusive Schwingungs- und Rotationsniveaus beim Wasser und der schmalen O₂-Lücke bei 760 nm.\n- **d)** Richtig: Gestreutes Licht ändert nur seine Richtung, und ein Teil davon kommt als Himmelslicht doch an. Gut, dass du auch die Absorption mitgedacht hast.\n- **e)** \\(x \\approx 35{,}7\\), die Moden sind praktisch leer. Das ist korrekt gerechnet. Eine kleine Präzisierung: Die Sonne füllt nur etwa \\(7\\cdot10^{-5}\\,\\mathrm{sr}\\). Der Raumwinkel-Faktor liegt also eher bei \\(10^5\\) als bei \\(10^4\\). An deinem Fazit ändert das nichts.\n\nNach meiner Einschätzung hast du das Lernziel **„Den Anteil des Sonnenlichts bestimmen, der am Boden ankommt“ gemeistert, und es ist gespeichert.** 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit der Frage, warum wir nur einen Teil des Sonnenlichts sehen.\n\nMachen wir weiter, oder hast du noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e2a0a02e-4c7f-5b22-a339-370aa17b025f",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.8,
+        "learner": 20.9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Wenn du wiederkommst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis dann! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 2.1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Bevor es mit dem Lernziel weitergeht: In dieser Einheit ist heute **1 Lernkarte** fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann geht es weiter mit deinem aktiven Lernziel „Begründen, warum wir nur einen Teil des Sonnenlichts sehen“."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "51af4a3c-d316-544b-83f1-978852219c41",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit dem Lernziel „Begründen, warum wir nur einen Teil des Sonnenlichts sehen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Begründen, warum wir nur einen Teil des Sonnenlichts sehen\n\nIm letzten Lernziel hast du bestimmt, wie viel Sonnenlicht am Boden ankommt. Jetzt geht es um die nächste Frage: **Warum sehen wir nur einen Teil von diesem Licht?** An einem klaren Tag kommt zum Beispiel zwischen 1000 und 1100 nm fast das ganze Sonnenlicht unten an (98 %). Trotzdem sehen wir dort nichts.\n\nHier ein paar Zahlen, die dir helfen können. Die Energie eines einzelnen Photons ist:\n\n| Wellenlänge | Energie je Photon | Eindruck |\n|:---|---:|:---|\n| 400 nm | 5,0·10⁻¹⁹ J | violett |\n| 550 nm | 3,6·10⁻¹⁹ J | grün |\n| 700 nm | 2,8·10⁻¹⁹ J | rot |\n| 1000 nm | 2,0·10⁻¹⁹ J | keiner |\n\n**Zum Einstieg:** Was glaubst du, warum ein Infrarotdetektor bei 1000 nm etwas misst, unser Auge aber nicht? Eine grobe Vermutung reicht völlig.\n\nDu kannst auch sagen „Erklär's mir erst“, dann fange ich mit der Erklärung an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12.1,
+        "learner": 2.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Das Auge braucht wohl eine Mindestenergie pro Photon, um in den Sehzellen etwas auszulösen. Bei 1000 nm hat ein Photon nur 2,0·10⁻¹⁹ J und reicht dafür nicht mehr aus, während ein Infrarotdetektor schon mit dieser kleineren Energie anspricht. Rot bei 700 nm (2,8·10⁻¹⁹ J) sehen wir ja gerade noch, deshalb liegt die Grenze wohl irgendwo dazwischen.",
+      "coach": [
+        "Sehr gut, genau das ist der Kern. Ein Farbstoffmolekül in einer Sehzelle muss von **einem einzigen** Photon in eine andere Form gebracht werden. Dafür braucht dieses Photon genug Energie. Bei 1000 nm hat ein Photon höchstens etwa 70 % der Energie eines roten Photons bei 700 nm, und das reicht praktisch nie. Du hast auch richtig erkannt, dass die Grenze nicht scharf ist: Die Empfindlichkeit des Auges nimmt zum Rand hin allmählich ab.\n\nJetzt kannst du die Idee weiterdenken. Hier drei Fragen dazu:\n\n1. **Viele schwache Photonen:** Jemand sagt: „Wenn ich das Infrarotlicht nur hell genug mache, kommen so viele Photonen an, dass sich ihre Energie im Molekül zusammenaddiert. Dann müsste ich es doch sehen.“ Warum klappt das bei gewöhnlichem Licht nicht? Was passiert mit der Energie eines Photons, das zu schwach ist?\n\n2. **Das andere Ende:** Ultraviolett zwischen 315 und 400 nm hat *mehr* Energie pro Photon als violettes Licht, und gut die Hälfte davon kommt am Boden an. Warum sehen wir es trotzdem nicht, Bienen aber schon?\n\n3. **Ein beliebter Fehlschluss:** Jemand sagt: „Wir sehen genau dort, wo die Sonne am stärksten strahlt. Der Gipfel liegt ja bei 500 nm.“ Trägt man das Spektrum für 5800 K über der Frequenz statt über der Wellenlänge auf, liegt der Gipfel bei 341 THz. Das entspricht 880 nm, also Infrarot. Außerdem kommt etwa die Hälfte der Energie am Boden bei Wellenlängen über 700 nm an. Was folgt daraus für die Behauptung?\n\nAntworte gern in eigenen Worten, kurze Sätze reichen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 9.5,
+        "learner": 3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1) Viele schwache Photonen:** Ein Molekül reagiert auf ein einzelnes Photon, nicht auf die Summe vieler. Hat ein Photon zu wenig Energie, kann es das Molekül nicht umlagern. Die Energie geht dann meist als Wärme in die Umgebung, bevor das nächste Photon kommt. Bei gewöhnlichem Licht ist die Wahrscheinlichkeit, dass zwei Photonen gleichzeitig im selben Molekül treffen, extrem klein. Mehr Helligkeit bringt also mehr schwache Photonen, aber keine stärkeren. Nur bei sehr intensivem Laserlicht kann man so etwas manchmal erreichen.\n\n**2) Das andere Ende:** UV-Photonen haben genug Energie, aber wir sehen sie trotzdem nicht. Ich vermute, dass es nicht an der Photonenenergie liegt, sondern an unserem Auge. Unsere Sehfarbstoffe sind nur für den Bereich etwa 400 bis 700 nm gebaut, und Hornhaut und Linse lassen UV kaum durch und absorbieren es schon vorher. Bienen haben Farbstoffe, die auf UV ansprechen, und ihr Auge lässt es durch. Bei zu viel Energie kann UV außerdem Moleküle zerstören, deshalb ist ein Filter sinnvoll. Stimmt das so?\n\n**3) Der Fehlschluss:** Die Behauptung ist falsch. Der Gipfel liegt je nach Auftragung bei 500 nm oder bei 880 nm, er ist also keine feste Größe, sondern hängt davon ab, wie man das Spektrum aufträgt. Und etwa die Hälfte der Energie am Boden liegt über 700 nm, also im für uns unsichtbaren Bereich. Das Auge sieht deshalb nicht dort, wo die Sonne am stärksten strahlt. Das Sehen wird von der Photonenenergie und den Farbstoffen im Auge bestimmt, nicht vom Gipfel des Sonnenspektrums.",
+      "coach": [
+        "Ja, das passt sehr gut. Du hast diese drei Fragen sauber beantwortet:\n\n- **1)** Genau. Es kommt auf das einzelne Photon an. Ein zu schwaches Photon lässt das Molekül höchstens schwingen, und diese Energie ist als Wärme weg, bevor das nächste Photon kommt. Mehr Helligkeit bedeutet mehr Photonen, aber keine stärkeren. Dein Hinweis auf sehr intensives Laserlicht als Ausnahme stimmt auch.\n- **2)** Ja, das ist der entscheidende Punkt: Hornhaut und Linse verschlucken fast das ganze UV, bevor es die Netzhaut erreicht. An der Photonenenergie liegt es nicht. Nur bei einer Formulierung möchte ich nachhaken, dazu gleich mehr.\n- **3)** Klar begründet. Wo der Gipfel liegt, hängt von der Achse ab, deshalb taugt er nicht als Argument. Und die viele Energie über 700 nm zeigt: Viel Energie allein macht Licht nicht sichtbar.\n\nEin Teil des Lernziels fehlt noch. Du hast geschrieben, die Farbstoffe seien „für 400 bis 700 nm gebaut“ und ein UV-Filter sei „sinnvoll“. Das klingt, als hätte jemand das Auge passend entworfen. Darum geht es in dieser letzten Aufgabe:\n\n**Aufgabe:** Ein Mitschüler sagt: „Unser Auge sieht 400 bis 700 nm, weil Menschen genau dieses Licht gebraucht haben. Deshalb haben sie die passenden Sehzellen bekommen.“\n\na) Was ist an dieser Erklärung schief? Erkläre in eigenen Worten, wie es über viele Generationen tatsächlich dazu kommen kann, dass Sehzellen zum vorhandenen Licht passen.\n\nb) Erkläre dann in zwei, drei Sätzen, warum gerade der Bereich 400 bis 700 nm so gut passt. Nenne dafür alle Bedingungen, die dort gleichzeitig erfüllt sind. Und warum würde eine Sehzelle für kurzwelliges UV, das am Boden kaum ankommt, kaum einen Vorteil bringen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.9,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Schief ist, dass die Erklärung so tut, als würde ein Bedarf die Sehzellen hervorbringen. Einzelne Menschen bekommen keine passenden Sehzellen, weil sie das Licht brauchen. So läuft es nicht. Tatsächlich gibt es in einer Population zufällig kleine Unterschiede in den Sehfarbstoffen, die durch Mutationen entstehen. Manche Varianten absorbieren Licht besser, das tatsächlich vorhanden ist, und liefern deshalb mehr brauchbare Information, etwa über Nahrung, Gefahren oder Artgenossen. Wer damit besser sieht, überlebt im Mittel eher und hat mehr Nachkommen. Die Variante wird dadurch über viele Generationen häufiger. Es gibt also keinen Plan und kein Ziel, sondern Variation und unterschiedlicher Fortpflanzungserfolg. Das Ergebnis sieht dann so aus, als wäre das Auge passend entworfen worden. Meine eigene Formulierung \"gebaut\" und \"sinnvoll\" war deshalb auch irreführend.\n\n**b)** Im Bereich 400 bis 700 nm sind mehrere Bedingungen gleichzeitig erfüllt:\n- Das Sonnenlicht ist dort stark und kommt zu einem großen Teil am Boden an, weil die Luft dort fast durchsichtig ist.\n- Ein einzelnes Photon hat genug Energie, um einen Farbstoff umzulagern, aber noch nicht so viel, dass es Moleküle zerstört.\n- Die Photonenenergie ist so groß, dass sie sich vom Wärmerauschen im Körper (bei etwa 310 K) abhebt, sonst gäbe es ständig Fehlalarme.\n- Die Moleküle in den Augen, etwa Wasser im Glaskörper, lassen dieses Licht bis zur Netzhaut durch.\n\nFür kurzwelliges UV wäre eine Sehzelle kaum nützlich. Ozon schluckt das Licht unter etwa 315 nm fast ganz, am Boden kommen dort nur etwa 4 % an, also gibt es kaum Licht zum Sehen. Außerdem würden die energiereichen Photonen die Zelle selbst schädigen. Der Vorteil wäre gering, der Nachteil groß, deshalb setzt sich so eine Variante nicht durch.\n\nIst das so vollständig, oder fehlt noch eine Bedingung?",
+      "coach": [
+        "Ja, das ist vollständig. **Dieses Lernziel** hast du aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nDas hast du gezeigt:\n- **a)** Du hast den Denkfehler klar benannt: Ein Bedarf bringt keine Sehzellen hervor. Den echten Ablauf hast du richtig beschrieben: zufällige Unterschiede, die vererbt werden, im Mittel mehr Nachkommen für die, die besser sehen, und dadurch häufigere Anlagen über viele Generationen. Ohne Plan und ohne Ziel. Gut auch, dass du deine eigenen Formulierungen selbst korrigiert hast.\n- **b)** Die zentralen Bedingungen hast du alle genannt: Viel Sonnenlicht kommt am Boden an, jedes einzelne Photon hat genug Energie, und das Auge lässt das Licht bis zur Netzhaut durch. Ganz genau sind es vor allem **Hornhaut und Linse**, die UV zurückhalten. Für 400–700 nm sind sie durchlässig. Auch beim kurzwelligen UV liegst du richtig: Wo kaum Licht ankommt, bringt eine passende Sehzelle kaum einen Vorteil.\n- Zwei Punkte gehen über den Stoff dieses Lernziels hinaus: das Wärmerauschen und die Schäden durch sehr energiereiche Photonen. Beides sind gute Gedanken, aber zum Begründen hier nicht nötig.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach steht die **Abschlussaufgabe · Vom Sonnenlicht zum Sehen** an.\n\nWollen wir weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "935abead-38e1-51df-988b-0ed78038f02c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns weitermachen. Mit der fälligen Lernkarte können wir anfangen, danach gern mit der Abschlussaufgabe „Vom Sonnenlicht zum Sehen“.",
+      "coach": [
+        "Super! Die **1 fällige Lernkarte** steht jetzt in der Kartenansicht für dich bereit.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit der **Abschlussaufgabe · Vom Sonnenlicht zum Sehen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "51af4a3c-d316-544b-83f1-978852219c41",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 6.8,
+        "learner": 2.2
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit der Abschlussaufgabe „Vom Sonnenlicht zum Sehen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Vom Sonnenlicht zum Sehen\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Erst danach bewerte ich sie und wir besprechen alles. Insgesamt sind **12 Punkte** möglich.\n\n---\n\n**1.** Ein Satellit misst an einem heißen Tag die Wärmestrahlung, die über einer Wüste nach oben entweicht. Der Sand hat \\(320\\,\\mathrm K\\) und strahlt fast wie ein schwarzer Körper. Um \\(27\\,\\mathrm{THz}\\) entweicht fast genau diese Strahlung. Um \\(20\\,\\mathrm{THz}\\) ist es viel weniger. Nach den Messungen entweichen dort nur \\(3{,}9\\cdot10^{-12}\\,\\mathrm W\\) je Quadratmeter und je Hertz Bandbreite, alle Richtungen nach oben zusammengezählt. Kohlendioxid verschluckt Licht dieser Frequenz so stark, dass es in der Luft nicht weit kommt. Über der Wüste wird die Luft mit der Höhe zunächst immer kälter.\n\nEin schwarzer Körper strahlt je Quadratmeter und je Hertz die Leistung \\(\\tfrac c4\\,u_f\\) ab. Dabei ist \\(u_f=\\dfrac{8\\pi hf^3}{c^3}\\cdot\\dfrac1{e^{hf/(k_BT)}-1}\\) die spektrale Energiedichte nach dem Planckschen Gesetz bei seiner Temperatur \\(T\\).\n\na) Jemand sagt: „Um \\(20\\,\\mathrm{THz}\\) bleibt das meiste Licht vom Sand im Kohlendioxid stecken. Der Satellit misst den Rest, der hindurchkommt.“ Erkläre, woher das Licht um \\(20\\,\\mathrm{THz}\\) wirklich kommt und warum es schwächer ist als das des Sandes.\n\nb) Um \\(31\\,\\mathrm{THz}\\) verschluckt Ozon in großer Höhe einen Teil des Lichts. Nimm an, dass \\(45\\,\\%\\) des Lichts vom Sand durch diese Ozonschicht hindurchkommen, dass sie den Rest verschluckt, dass die übrige Luft bei dieser Frequenz nichts verschluckt, dass die Schicht überall gleich warm ist und dass ihre Moleküle oft genug zusammenstoßen, um bei dieser Temperatur im Gleichgewicht zu sein. Der Satellit misst dort \\(7{,}0\\cdot10^{-12}\\,\\mathrm W\\) je Quadratmeter und Hertz. Jemand setzt diesen Wert in das Plancksche Gesetz ein, erhält rund \\(281\\,\\mathrm K\\) und sagt: „So warm ist die Ozonschicht.“ Erkläre, warum das nicht stimmt, und berechne, wie warm sie wirklich ist.\n\nc) Nimm vereinfacht an, dass die Lücke von \\(18\\) bis \\(22\\,\\mathrm{THz}\\) reicht und dass darin bei jeder Frequenz genauso wenig entweicht wie bei \\(20\\,\\mathrm{THz}\\). Rechne auch beim Sand in der ganzen Lücke mit seinem Wert bei \\(20\\,\\mathrm{THz}\\). Wie viel Leistung je Quadratmeter fehlt gegenüber der Strahlung des Sandes?\n\nd) Im Inneren der Antarktis ist der Boden zeitweise kälter als die Luft viele Kilometer darüber, und zwar auch in den Höhen, auf die es um \\(20\\,\\mathrm{THz}\\) ankommt. Misst der Satellit dort um \\(20\\,\\mathrm{THz}\\) mehr oder weniger, als der Boden bei dieser Frequenz abstrahlt? Begründe.\n\n---\n\n**2.** Das Band von \\(1000\\) bis \\(2000\\,\\mathrm{nm}\\) liegt im Infraroten. Die Tabelle nennt gerundete Mittelwerte für das Sonnenlicht an einem klaren Tag in \\(\\mathrm{W/(m^2\\,nm)}\\), also je Quadratmeter und Nanometer.\n\n| Streifen | außerhalb der Atmosphäre | am Boden |\n|:---|---:|---:|\n| \\(1000\\) bis \\(1100\\,\\mathrm{nm}\\) | \\(0{,}66\\) | \\(0{,}65\\) |\n| \\(1100\\) bis \\(1800\\,\\mathrm{nm}\\) | \\(0{,}34\\) | \\(0{,}22\\) |\n| \\(1800\\) bis \\(2000\\,\\mathrm{nm}\\) | \\(0{,}14\\) | \\(0{,}02\\) |\n\na) Welcher Anteil der Sonnenleistung in diesem Band kommt am Boden an?\n\nb) Ein Empfänger zählt in diesem Band die Photonen und zählt jedes gleich. Welcher Anteil der Photonen kommt am Boden an? Rechne in jedem Streifen mit der Wellenlänge in seiner Mitte. Erkläre, warum sich dieser Anteil von dem aus a) unterscheidet.\n\nc) Welches Gas macht vermutlich die Lücke in der letzten Zeile? Wird der Anteil im ganzen Band größer oder kleiner, wenn die Luft feuchter ist?\n\n---\n\n**3.** In der Nacht kühlt der Sand auf \\(300\\,\\mathrm K\\) ab. Er strahlt dann immer noch rund \\(460\\,\\mathrm W\\) je Quadratmeter ab. Das ist mehr als die rund \\(430\\,\\mathrm W\\) an sichtbarem Sonnenlicht, die an einem klaren Tag bei mäßig hoher Sonne auf einen ihr zugewandten Quadratmeter treffen. Eine Wärmebildkamera zeigt den Sand hell. Ohne Licht von Mond, Sternen oder Lampen sieht ein Mensch ihn nicht.\n\na) Erkläre, warum der Mensch ihn nicht sieht. Der Sand gibt sehr viele Photonen mit \\(10\\,\\mathrm{\\mu m}\\) Wellenlänge ab. Vergleiche ein solches Photon mit einem roten von \\(700\\,\\mathrm{nm}\\). Erkläre auch, warum es nichts nützt, dass es so viele sind. Am Tag kommt langwelliges Ultraviolett am Boden an, und auch davon sehen wir fast nichts. Erkläre, woran es bei diesem Licht liegt.\n\nb) Klapperschlangen spüren warme Beutetiere mit dem Grubenorgan. Es ist eine dünne Haut in einer Grube zwischen Auge und Nasenloch, und Wärmestrahlung erwärmt sie ein wenig. Warum kann dieses Organ mit Photonen von \\(10\\,\\mathrm{\\mu m}\\) etwas anfangen, eine Sehzelle aber selbst dann nicht, wenn sie sie erreichen?\n\nc) Rentiere sehen auch langwelliges Ultraviolett. Jemand meint: „Dann genügt ihren Sehzellen weniger Energie je Photon als unseren.“ Nimm dazu Stellung. Worin unterscheidet sich ihr Auge vermutlich wirklich von unserem?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: \\(h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\), \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n---\n\nNimm dir so viel Zeit, wie du brauchst. Wenn du fertig bist, schick mir deine vollständige Bearbeitung aller Teile."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "935abead-38e1-51df-988b-0ed78038f02c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "935abead-38e1-51df-988b-0ed78038f02c",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 25.7,
+        "learner": 2
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nFür den schwarzen Körper gilt \\(S_f=\\frac c4 u_f=\\dfrac{2\\pi h f^3}{c^2}\\cdot\\dfrac{1}{e^x-1}\\) mit \\(x=\\dfrac{hf}{k_BT}\\).\n\n**a)** Bei 20 THz ist das CO₂ so undurchsichtig, dass das Licht des Sandes dort nicht hindurchkommt. Der Satellit sieht also nicht den „Rest“ vom Sand. Er sieht Licht, das das CO₂ in großer Höhe selbst abstrahlt. Dort wird das Gas durchsichtig genug, dass das Licht entweichen kann. Weil die Luft mit der Höhe kälter wird, ist diese Schicht kälter als der Sand und strahlt nach Planck weniger ab.\n\nRechnung bei 20 THz:\n- \\(\\frac{2\\pi h f^3}{c^2}=\\frac{2\\pi\\cdot6{,}626\\cdot10^{-34}\\cdot(2\\cdot10^{13})^3}{9\\cdot10^{16}}=3{,}70\\cdot10^{-10}\\,\\mathrm{W/(m^2\\,Hz)}\\)\n- \\(hf=1{,}325\\cdot10^{-20}\\,\\mathrm J\\)\n- Sand (320 K): \\(k_BT=4{,}416\\cdot10^{-21}\\,\\mathrm J\\), also \\(x=3{,}00\\) und \\(e^x-1=19{,}1\\). Damit ist \\(S=1{,}94\\cdot10^{-11}\\,\\mathrm{W/(m^2\\,Hz)}\\).\n- Gemessen: \\(3{,}9\\cdot10^{-12}\\), also nur etwa 20 % des Sandwertes.\n- Zur Schichttemperatur: \\(e^x-1=3{,}70\\cdot10^{-10}/3{,}9\\cdot10^{-12}=94{,}9\\), also \\(x=\\ln 95{,}9=4{,}56\\). Daraus folgt \\(T=\\dfrac{1{,}325\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot4{,}56}\\approx 210\\,\\mathrm K\\).\n\nDas Licht kommt also aus einer Schicht von etwa 210 K, die deutlich kälter ist als der Sand.\n\n**b)** Der gemessene Wert enthält zwei Anteile. Der eine ist das durchgelassene Sandlicht, der andere die Eigenstrahlung der Ozonschicht. Setzt man alles ins Plancksche Gesetz ein, ordnet man dem Gas fälschlich die gesamte Strahlung als Eigenstrahlung zu. Bei Gleichgewicht strahlt die Schicht nur mit dem Anteil, den sie auch absorbiert (55 %), mal \\(S(T_O)\\).\n\nRechnung bei 31 THz:\n- Vorfaktor: \\(3{,}70\\cdot10^{-10}\\cdot1{,}55^3=1{,}378\\cdot10^{-9}\\)\n- \\(hf=2{,}054\\cdot10^{-20}\\,\\mathrm J\\)\n- Sand: \\(x=2{,}054\\cdot10^{-20}/4{,}416\\cdot10^{-21}=4{,}65\\), also \\(e^x-1=103{,}7\\) und \\(S_{Sand}=1{,}33\\cdot10^{-11}\\).\n- Durchgelassen: \\(0{,}45\\cdot1{,}33\\cdot10^{-11}=5{,}98\\cdot10^{-12}\\)\n- Rest für die Schicht: \\(7{,}0\\cdot10^{-12}-5{,}98\\cdot10^{-12}=1{,}02\\cdot10^{-12}\\). Daraus folgt \\(S(T_O)=1{,}02\\cdot10^{-12}/0{,}55=1{,}86\\cdot10^{-12}\\).\n- \\(e^x-1=1{,}378\\cdot10^{-9}/1{,}86\\cdot10^{-12}=741\\), also \\(x=\\ln 742=6{,}61\\).\n- \\(T=\\dfrac{2{,}054\\cdot10^{-20}}{1{,}38\\cdot10^{-23}\\cdot6{,}61}\\approx 225\\,\\mathrm K\\)\n\nKontrolle: Der naive Wert \\(7{,}0\\cdot10^{-12}\\) liefert \\(x=5{,}29\\) und damit rund 281 K. Das passt zur Behauptung, ist aber falsch. Die Ozonschicht ist etwa **225 K** warm.\n\n**c)** Die Lücke ist \\(\\Delta f=4\\,\\mathrm{THz}\\) breit. Es fehlt pro Hertz \\(1{,}94\\cdot10^{-11}-3{,}9\\cdot10^{-12}=1{,}55\\cdot10^{-11}\\,\\mathrm{W/(m^2\\,Hz)}\\).\n\\(P=4\\cdot10^{12}\\,\\mathrm{Hz}\\cdot1{,}55\\cdot10^{-11}\\,\\mathrm{W/(m^2\\,Hz)}\\approx 0{,}062\\,\\mathrm{W/m^2}\\)\n\nEs fehlen also etwa **0,06 W/m²**.\n\n**d)** Der Satellit misst **mehr** als der Boden bei 20 THz abstrahlt. Er sieht auch dort Licht aus der Höhe, in der das CO₂ durchsichtig genug wird. Diese Luft ist hier wärmer als der Boden (Inversion). Die Schicht strahlt nach Planck bei höherer Temperatur stärker als der kalte Boden. Das CO₂ wirkt dort also nicht als Bremse, sondern erhöht die Ausstrahlung.\n\n---\n\n**Aufgabe 2**\n\n**a)** Leistung je Streifen = Höhe · Breite.\n- Außerhalb: \\(100\\cdot0{,}66=66\\), \\(700\\cdot0{,}34=238\\), \\(200\\cdot0{,}14=28\\), zusammen \\(332\\,\\mathrm{W/m^2}\\)\n- Am Boden: \\(100\\cdot0{,}65=65\\), \\(700\\cdot0{,}22=154\\), \\(200\\cdot0{,}02=4\\), zusammen \\(223\\,\\mathrm{W/m^2}\\)\n- Anteil: \\(223/332=0{,}67\\), also etwa **67 %**\n\n**b)** Die Photonenzahl ist Leistung geteilt durch \\(hc/\\lambda\\), also proportional zu Leistung · λ. Mit den Mittenwellenlängen 1050, 1450 und 1900 nm ergibt sich:\n- Außerhalb: \\(66\\cdot1050+238\\cdot1450+28\\cdot1900=69\\,300+345\\,100+53\\,200=467\\,600\\)\n- Am Boden: \\(65\\cdot1050+154\\cdot1450+4\\cdot1900=68\\,250+223\\,300+7\\,600=299\\,150\\)\n- Anteil: \\(299\\,150/467\\,600=0{,}64\\), also etwa **64 %**\n\nDer Anteil ist kleiner als in a). Langwellige Photonen haben weniger Energie, also machen sie bei gleicher Leistung mehr Photonen aus. Die Luft schluckt aber gerade bei den langen Wellenlängen am stärksten. Bei der Photonenzählung zählt dieser Verlust deshalb stärker.\n\n**c)** Das Gas ist vermutlich **Wasserdampf** (Bande bei etwa 1,9 µm). Ist die Luft feuchter, wird mehr absorbiert, und der Anteil im ganzen Band wird **kleiner**.\n\n---\n\n**Aufgabe 3**\n\n**a)** Ein Photon von 10 µm hat \\(E=hc/\\lambda=6{,}626\\cdot10^{-34}\\cdot3\\cdot10^8/10^{-5}=2{,}0\\cdot10^{-20}\\,\\mathrm J\\). Ein rotes Photon von 700 nm hat \\(2{,}8\\cdot10^{-19}\\,\\mathrm J\\), also etwa 14-mal mehr. Das 10-µm-Photon ist viel zu schwach, um den Sehfarbstoff umzulagern. Dafür muss **ein einzelnes** Photon genug Energie haben. Die Energie vieler schwacher Photonen addiert sich nicht, sondern verpufft als Wärme, bevor das nächste Photon kommt. Deshalb nützt es nichts, dass es so viele sind. Auch die Gesamtleistung von 460 W gegenüber 430 W spielt keine Rolle. Außerdem liegt \\(2\\cdot10^{-20}\\,\\mathrm J\\) nur etwa beim 4,6-Fachen von \\(k_BT\\) bei Körpertemperatur (\\(4{,}3\\cdot10^{-21}\\,\\mathrm J\\)), sodass Wärmerauschen ständig solche Energien liefern würde.\n\nBeim langwelligen UV liegt es nicht an der Photonenenergie. Die ist größer als bei Violett. Hornhaut und Linse absorbieren das UV, bevor es die Netzhaut erreicht. Außerdem haben unsere Sehfarbstoffe dort kaum Empfindlichkeit.\n\n**b)** Das Grubenorgan funktioniert thermisch. Die dünne Haut absorbiert die Photonen, und ihre Energie wird zu Wärme. Es addieren sich die Energien sehr vieler Photonen zu einer kleinen Temperaturerhöhung, die temperaturempfindliche Nervenenden messen. Dabei muss kein einzelnes Photon eine Schwelle überschreiten. Eine Sehzelle braucht dagegen die Umlagerung eines Moleküls durch **ein** Photon. Das 10-µm-Photon ist dafür zu schwach, auch wenn es die Zelle erreicht.\n\n**c)** Die Aussage stimmt nicht. UV-Photonen haben mehr Energie als unsere roten, also brauchen die Sehzellen der Rentiere nicht weniger Energie je Photon. Sehr wahrscheinlich unterscheiden sich ihre Augen so: Hornhaut und Linse lassen UV durch statt es zu absorbieren, und in der Netzhaut gibt es einen Sehfarbstoff, der auf UV anspricht.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Bestanden! 🎉 Du hast **11,75 von 12 Punkten** erreicht. Die **Abschlussaufgabe · Vom Sonnenlicht zum Sehen** ist damit gemeistert und gespeichert.\n\n**Die Bewertung im Einzelnen:**\n\n| Teil | Punkte | Kommentar |\n|:---|---:|:---|\n| 1a) Woher das Licht um 20 THz kommt | 2,25 / 2,25 | Alles drin: Vom Sand kommt nichts durch. Das CO₂ strahlt selbst, und zwar aus großer Höhe, wo die Luft kälter ist. Deine zusätzliche Abschätzung auf etwa 210 K ist ein schöner Bonus. |\n| 1b) Temperatur der Ozonschicht | 2,25 / 2,25 | Du hast die Mischung erkannt, das durchgelassene Sandlicht abgezogen und die 55 % Emissionsgrad berücksichtigt. Ergebnis: 225 K, genau wie in der Musterlösung. |\n| 1c) Fehlende Leistung | 0,75 / 1 | Der Weg stimmt bis zur letzten Multiplikation. Dort ist dir ein Faktor 1000 verrutscht, siehe unten. |\n| 1d) Antarktis | 0,5 / 0,5 | Richtig: mehr, weil die strahlende Luft wärmer ist als der Boden. Aus der Lücke wird ein Buckel. |\n| 2a/b) Anteile im Band | 2,25 / 2,25 | 67 % der Leistung und 64 % der Photonen, mit sauberer Begründung, warum die Photonenzahl stärker sinkt. |\n| 2c) Wasserdampf | 0,5 / 0,5 | Richtig, und bei feuchterer Luft wird der Anteil kleiner. |\n| 3a) Sand und UV | 1 / 1 | Faktor 14, Energie lässt sich nicht ansparen, Hornhaut und Linse verschlucken das UV. Alles vollständig. |\n| 3b/c) Grubenorgan und Rentiere | 2,25 / 2,25 | Beide Tiere hast du richtig beurteilt: Beim Grubenorgan addieren sich viele Photonen zu Wärme. Ein UV-Photon hat mehr Energie, nicht weniger. Und Hornhaut und Linse der Rentiere lassen UV durch. |\n\n**Zu 1c):** \\(4\\cdot10^{12}\\,\\mathrm{Hz}\\cdot1{,}55\\cdot10^{-11}\\,\\mathrm{W/(m^2\\,Hz)} = 62\\,\\mathrm{W/m^2}\\), nicht 0,062. Die Zehnerpotenzen ergeben \\(10^{12}\\cdot10^{-11}=10^{1}\\), also \\(4\\cdot1{,}55\\cdot10 \\approx 62\\). Das ist eine beachtliche Menge: Durch diese eine CO₂-Lücke fehlen der Wüste rund 62 W je Quadratmeter an Ausstrahlung.\n\n**Ein kleiner Hinweis zu 3c):** Die Musterlösung nennt als entscheidenden Unterschied die Durchlässigkeit von Hornhaut und Linse. Das hast du genannt. Ob Rentiere zusätzlich einen eigenen UV-Farbstoff haben, setzt die Aufgabe nicht voraus. Deshalb hat es dich hier nichts gekostet.\n\nDamit hast du alle Lernziele dieses Lernbereichs abgeschlossen. Den Kartencheck für diese Einheit kannst du erst morgen machen, weil du die Karten heute gelernt hast.\n\nAls Nächstes kannst du dir hier im Chat einen neuen Lernbereich aussuchen. Möchtest du weitermachen, oder hast du vorher noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "935abead-38e1-51df-988b-0ed78038f02c",
+            "expectedStateVersion": 9,
+            "earnedPoints": 11.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "935abead-38e1-51df-988b-0ed78038f02c",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 31.4,
+        "learner": 43.2
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und den Hinweis zu 1c). Den Faktor 1000 habe ich bei den Zehnerpotenzen verschlampt: \\(10^{12}\\cdot10^{-11}=10\\), also 62 W/m², das sehe ich jetzt.\n\nEine offene Frage habe ich noch: Bei 3c) hatte ich zusätzlich einen UV-Farbstoff in der Netzhaut genannt. War das falsch oder nur nicht verlangt? Danach möchte ich heute gern mit dem nächsten Thema weitermachen und mir einen neuen Lernbereich aussuchen.",
+      "coach": [
+        "Genau, mit \\(10^{12}\\cdot10^{-11}=10\\) kommst du auf die 62 W/m².\n\n**Zu 3c):** Falsch war das nicht, aber die Aufgabe hat es nicht verlangt. Bei Rentieren ist es wahrscheinlich auch gar nicht nötig. Nach heutigem Stand haben Rentiere keinen eigenen UV-Zapfen. Ihr Trick ist, dass Hornhaut und Linse das langwellige UV durchlassen. Ihre vorhandenen Sehfarbstoffe sprechen am kurzwelligen Rand noch etwas darauf an, und das reicht aus. Ein UV-Photon hat ja mehr als genug Energie. Beim Menschen ist es übrigens ähnlich: Menschen, denen die Linse entfernt wurde, nehmen langwelliges UV zum Teil wahr. Ein eigener UV-Farbstoff wie bei Bienen oder vielen Vögeln ist also möglich, aber keine Voraussetzung. Hättest du ihn *statt* der Durchlässigkeit von Hornhaut und Linse genannt, hätte dich das Punkte gekostet. Als Zusatz war er unschädlich.\n\n**Diese Lernbereiche kannst du jetzt wählen:**\n\n- Das Plancksche Strahlungsgesetz (ganzer Kurs)\n- **Teil I · Der Boltzmann-Faktor**\n  - Zwei Zustände im Vergleich\n  - Warum exponentiell?\n  - Woher die Temperatur kommt\n  - Was Wärme bewegt\n  - Teil I verbinden\n- **Teil II · Das Plancksche Strahlungsgesetz**\n  - Was ein Spektrum zeigt\n  - Faktor 1 · Moden zählen\n  - Faktor 2 · Energie in Portionen\n  - Faktor 3 · Wie eine Mode besetzt ist\n  - Das Gesetz aus drei Faktoren\n  - Vom Ofen zur Sonne\n  - Einsteins Weg zum selben Gesetz\n  - Das ganze Gesetz\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Der Coach hat keinen der Bereiche als nächsten Schritt empfohlen, deshalb nehme ich den zuerst genannten: **Das Plancksche Strahlungsgesetz (ganzer Kurs)**.\n\nDanke für die Erklärung zu 3c), jetzt ist mir klar, dass der UV-Farbstoff nur ein unschädlicher Zusatz war und die Durchlässigkeit von Hornhaut und Linse der entscheidende Punkt ist. Lass uns gern damit anfangen.",
+      "coach": [
+        "Du lernst jetzt im Bereich **Das Plancksche Strahlungsgesetz**.\n\nBevor es mit dem nächsten Lernziel losgeht, sind in diesem Bereich Lernkarten fällig. In der Kartenansicht liegen jetzt **10 Karten** für dich bereit.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit dem nächsten Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+              "frontierGoalIds": [
+                "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
+                "8e86e083-d118-571b-970c-ea77a61e0423",
+                "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+                "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+                "47eb7a41-ff9b-51d1-a000-a90e703d1f76"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 26,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "448bc171-ae9f-5e63-9e3a-f2198821b8c2",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 10,
+        "storedRatings": 10,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 21
+      },
+      "seconds": {
+        "coach": 16.9,
+        "learner": 2.8
+      }
+    }
+  ]
+}

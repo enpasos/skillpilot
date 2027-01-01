@@ -4,353 +4,408 @@
 |---|---|
 | Block | Was ein Spektrum zeigt (`c014ef0b-2ce4-5ac4-93ef-3d8acc97418a`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:7ab2be39ac3593f607d0c16c05ed06d24082704ba5345eaecff51b27dae695f0` |
-| priorKnowledgeSha256 | `sha256:b1edc9e6257fa7063c835d6b4885ea52e2d53a8c872d87e227392e981f7f9396` |
+| contentSha256 | `sha256:d21d1e812cae8c644b0806c48342db808e3a85796716f24905aef6eab9fe139a` |
+| priorKnowledgeSha256 | `sha256:09d08e6b765a48097b2fb4252b1bc9e78313c034b2b410f74601fbb539cf55ed` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block and its prior knowledge, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# 1. The path
+**Summary:** The numbers in the path and the data in the closing task are correct. Ten of the eleven sub-items can be solved from the path. Item 2d is not properly carried, and one sentence in goal 3 points the learner to the wrong answer there.
 
-**Big question** ("What does the height of a spectral curve tell you, and what only its area?"). Goal 1 answers it and goal 4 refines it by decomposing the height. Goals 2 and 3 (universality, black body) do not address it. They answer a different question, namely what the curve depends on and where it can be observed. The block therefore has two threads, and the big question announces only one.
+## 1. The path
 
-### Goal 1: energy in a frequency band
-- **Teaches:** u_f is a density, u_f·Δf is energy per volume, a single frequency holds no energy, and wide bands are cut into strips.
-- **Carried by:** the analogy to the speed distribution (secured prior goal), the unit check, and the 50–60 THz example at 1000 K and 1400 K.
-- **Learner can then:** read a height, estimate a band energy and reject "energy at one frequency".
-- **Example to method:** explicit for one narrow band, since the formula precedes the example. Taking the height at the band middle is shown in the example but not stated as a rule. Summing several strips is stated in one sentence and never carried out.
-- **Small inaccuracy:** the text says the curve "rises from 7.7 to 7.9" between 50 and 60 THz. It also places the peak at 58.8 THz, inside that band, so the rise is not monotonic. The mid-band value also equals the quoted end value, which may puzzle a careful reader.
+### Goal 1: Energy in a band from a spectral curve
+- **Teaches:** the height u_f is a density, the area u_f Δf is an energy per volume, and a single frequency carries no energy.
+- **Carried by:** the analogy with the speed distribution, the unit check, the 50–60 THz example and the three-curve picture.
+- **Learner can:** read off a narrow band and reject "energy at one frequency".
+- **Example to method:** explicit for a narrow band. For a broad band, the method (cut into strips and add) is stated but not demonstrated.
+- **Numbers:** all correct.
+  - At 1000 K: u_f = 7.71, 7.91 and 7.94 at 50, 55 and 60 THz. The maximum is about 7.95, and the band holds 78.8 µJ/m³.
+  - At 1400 K: 18.40, hence 184 µJ/m³.
+  - The peak is at 58.8 THz.
 
-### Goal 2: radiation depends only on temperature
-- **Teaches:** the two-oven thought experiment with a filter.
-- **Carried by:** the three-step argument to a contradiction with the second law, which the goal states itself.
-- **Learner can then:** argue that two ovens at equal temperature have the same spectrum.
-- **Example to method:** the generalisation "the filter was arbitrary, so every frequency agrees" is explicit. The text does not say why the filter is needed, namely that comparing only total flow would allow differences in different bands to cancel. The learner has to see this alone in task 2a.
-- **Asserted without argument:** radiation is equally strong in all directions; flow through the tube follows the band energy density by the same rule in both ovens; the result holds for ovens large compared with the wavelength. The last condition appears at the end with no link to the argument.
+### Goal 2: Oven radiation depends only on temperature
+- **Teaches:** universality of the spectrum.
+- **Carried by:** two different ovens, a tube with a filter and the second law.
+- **Learner can:** reproduce and adapt the argument.
+- **Example to method:** explicit ("the filter was chosen arbitrarily").
+- **Weak point:** the condition "large compared with the wavelength" appears only in the conclusion. No step of the argument visibly uses it.
 
-### Goal 3: the hole as a black body
-- **Teaches:** repeated reflection makes a small hole absorb nearly everything, "black" refers to incoming light, and the hole can still glow.
-- **Carried by:** the 0.9^50 example and the paragraph "Schwarz und trotzdem hell".
-- **Learner can then:** compute the escaping fraction, and explain why the hole looks dark when cold and glows when hot.
-- **Example to method:** the general form (1 − absorbed fraction)^(number of hits) is not written out, but the step is very small.
-- **Extras:** the emission–absorption link for bare metal gets a one-sentence justification. That and the Sun paragraph are not tested.
+### Goal 3: A small hole is a black body
+- **Teaches:** repeated reflection, the definition of a black body, black versus dark, weak absorbers are weak emitters, and the Sun.
+- **Carried by:** 0.9⁵⁰, the example "1/5000 against 10 %", and the metal piece inside a filter.
+- **Learner can:** explain the blackness and estimate the escaping fraction when it is very small.
+- **Example to method:** **not explicit** in two places.
+  - How "500 times as much" becomes "0.2 %" is not said.
+  - The filter argument stops at "the second law forbids both". It never draws the quantitative conclusion about how much a poor absorber emits.
+- **Numbers:** 0.9⁵⁰ = 0.0052, and 1/501 = 0.20 %. Both are correct.
 
-### Goal 4: three factors
-- **Teaches:** u_f = g·n̄·hf, mean occupation versus fraction of occupied modes, temperature enters only through n̄, and reading the product backwards.
-- **Carried by:** the string analogy, the four-mode example (0, 0, 1, 3) and the numerical band example.
-- **Learner can then:** find a missing factor and tell the three apart.
-- **Example to method:** explicit. The backward direction is described in words but not computed with numbers.
+### Goal 4: Three factors
+- **Teaches:** u_f = g · E_Ph · n̄, and that mean occupation is not the fraction of occupied modes.
+- **Carried by:** modes on a string, the three questions, the four modes holding 0, 0, 1, 3 photons, and the numerical example.
+- **Learner can:** multiply the factors, or solve for a missing one.
+- **Example to method:** explicit, including the backward reading.
+- **Numbers:** all correct: 2.82·10¹⁶ modes/m³, 3.64·10⁻²⁰ J, n̄ = 0.0769, 2.17·10¹⁵ photons/m³ and 79 µJ/m³. This agrees with goal 1.
 
-### Order
-The order mostly works. Goal 1 gives a concrete object before goal 2 argues it is unique, and goal 3 depends properly on goal 2. Goal 4 builds only on goal 1, so goals 2 and 3 interrupt the quantitative thread. In return, goal 4 leads into the next blocks. I found no step that rests on a later goal; the forward references are only announcements.
+### Order and terms
+The order helps. Goal 3 needs goal 2. Goal 4 depends only on goal 1, but it works well as the bridge to the next blocks. I found no term that blocks understanding by appearing early. "Possible frequencies" in goal 1 precedes "mode", but the prior knowledge already mentions oscillation patterns.
 
-### Step to independent application
-The closing task stays very close to the worked material:
+### Closing task against the path
 
-| Item | Relation to the goal text |
-|---|---|
-| 1a | Summing four strips is new in execution only |
-| 1b | Same false sentence as in goal 1, with another value |
-| 2a | Goal 2's argument with other walls; the compensation objection is the one new element |
-| 2b | 0.9^50 with other numbers |
-| 2c | Answered almost directly by goal 3's text |
-| 3a | Goal 4's backward reading |
-| 3b | The four-mode example with ten modes |
-| 3c | Follows from "only the mean occupation contains temperature" |
+| Item | Closest model | What is new |
+|---|---|---|
+| 1a | Goal 1: band example, "Breite Bänder" | Convert photon energies to frequencies, select and add four strips, multiply by the volume |
+| 1b | Goal 1 strips, goal 4 "Rückwärts gelesen" | Compare energy and photon number between two bands |
+| 1c | Goal 1: the false sentence at 55 THz | Essentially only the numbers |
+| 2a | Goal 2 argument, goal 3 metal piece with filter | One test body visits two unconnected ovens |
+| 2b | Goal 3: repeated reflection, 0.9⁵⁰ | Wedge instead of cavity; solve for the number of hits |
+| 2c | Goal 3: "1/5000 against 10 %" | Other numbers (ratio 50) |
+| 2d | Goal 3: same example, and "schlecht verschluckt, wenig aus" | Ratio only 3, so the total split matters; emission must be quantified; a general claim in the text must be limited |
+| 3a | Goal 4: "Rückwärts gelesen" | Numbers only |
+| 3b | Goal 4 product, goal 2 condition "large" | Flat cavity, modes per area, identify which factor changes |
+| 3c | Goal 4: four modes | Ten modes, own example |
+| 3d | Goal 4: "Nur in der mittleren Besetzung kommt die Temperatur vor" | Infer a ratio without knowing T |
 
-# 2. My solution
+## 2. My own solution
 
-### 1a
-The four strips are 40–50, 50–60, 60–70 and 70–80 THz, each 10 THz wide. The given frequencies are their midpoints.
+**1a)** f = E/h gives 2.65·10⁻²⁰ J → 40.0 THz and 5.30·10⁻²⁰ J → 80.0 THz. The band 40–80 THz consists of the strips centred at 45, 55, 65 and 75 THz.
 
-E/V ≈ (11.2 + 12.8 + 13.6 + 13.7) · 10 µJ/m³ = 51.3 · 10 µJ/m³ = **513 µJ/m³**, about 5.1·10⁻⁴ J/m³.
+Energy per volume ≈ (11.2 + 12.8 + 13.6 + 13.7) · 10 µJ/m³ = 513 µJ/m³.
 
-Method: goal 1.
+In the whole oven: 513 · 0.20 = **103 µJ ≈ 1.0·10⁻⁴ J**.
 
-### 1b
-A single frequency has zero bandwidth, so it holds no energy. As the band around 65 THz narrows, the energy in it goes to zero.
+**1b)**
 
-13.6 µJ/(m³·THz) is the spectral energy density: energy per cubic metre **per terahertz of bandwidth** near 65 THz. A narrow band of width Δf there holds about 13.6·Δf µJ/m³. For example, 64.5–65.5 THz holds about 13.6 µJ/m³.
+| Strip | Energy per m³ | Energy per photon | Photons per m³ |
+|---|---|---|---|
+| around 35 THz | 87 µJ | 2.32·10⁻²⁰ J | 3.75·10¹⁵ |
+| around 85 THz | 131 µJ | 5.63·10⁻²⁰ J | 2.33·10¹⁵ |
 
-Method: goal 1.
+There is **more energy at 85 THz but there are more photons at 35 THz**. Each photon at 85 THz carries 85/35 = 2.4 times as much energy, while the strip holds only 1.5 times as much.
 
-### 2a
-Connect the two ovens, both at 1200 K, by a tube with a filter that passes only an infrared band and reflects everything else.
+**1c)** A single frequency is a band of width zero, so its area and energy are zero. The value 13.6 is a density: 13.6 µJ per m³ **and per THz**. A narrow band of width Δf around 65 THz holds about 13.6 µJ/(m³ THz) · Δf.
 
-1. Suppose the blackened oven had more energy density in that band.
-2. Then more energy would pass from it to the shiny oven than back.
-3. The shiny oven would warm and the blackened one cool, by itself.
-4. A temperature difference would arise from equal temperatures and could drive a machine. The second law forbids this.
+**2a)** The cup stays in the first oven until it is at 1250 K. A body at the oven's temperature can become neither warmer nor colder by itself. So it absorbs each second exactly what it emits. The same holds in the second oven.
 
-The reverse assumption fails in the same way, so the densities in this band are equal. The band was arbitrary and can be any narrow band, visible ones included. The spectra therefore agree at every frequency. A surplus in the infrared offset by a deficit in the visible is impossible, even with equal totals.
+Its emission depends only on its own temperature, so it is the same in both. Hence it absorbs the same in both. It absorbs everything that hits it, and more radiation per m³ would mean more hitting it. So both ovens hold **the same radiation per m³**.
 
-Method: goal 2.
+For one band, surround the cup with a filter that passes only this band and reflects the rest. The same reasoning then applies to the band alone.
 
-### 2b
-Each hit leaves 95 %. The fraction that escapes is 0.95¹⁰⁰ ≈ **0.0059**, about 0.6 %.
+**2b)** We need 0.65ⁿ < 0.01, so n > ln 0.01 / ln 0.65 = 10.7. **At least 11 hits** (0.65¹⁰ = 1.35 %, 0.65¹¹ = 0.88 %).
 
-So about 99.4 % of the incoming light is swallowed, although one wall reflection swallows only 5 %. At room temperature the oven's own radiation from the hole is almost entirely invisible infrared. The eye therefore receives practically nothing, neither returned light nor visible emission, and the hole looks black.
+In the wedge, light is reflected back and forth many times before it can get out, losing 35 % each time. On a single blade it hits once, and 65 % comes back. The geometry makes the stack black, not the material.
 
-Method: goal 3 and school powers.
+**2c)** On each path the wall takes 0.05 and the hole 0.001 of what is still there, a ratio of 50 : 1. The ratio is the same on every path, so the total divides in the same way. The fraction coming out is 1/51 ≈ **2 %**.
 
-### 2c
-The statement is wrong. "Black body" describes what happens to **incoming** light: it is (almost) all absorbed. Heating leaves the hole and the repeated reflections as they were, assuming the walls still absorb about the same share. The glow is the oven's own thermal radiation, not reflected outside light. Black does not mean dark.
+The full geometric series, with a wall hit first, gives 0.95·0.001/(1 − 0.95·0.999) = 1.9 %.
 
-Method: goal 3.
+**2d)** Now wall : hole = 3 : 1. Of foreign light, 1/(1+3) = **25 %** comes out again and 75 % is absorbed (the series gives 24.9 %). So this hole is not a black body.
 
-### 3a
-Energy per volume in the band = (modes per volume, g·Δf) × (mean photons per mode, n̄) × (energy per photon, hf).
+To get its own emission, place it opposite the hole of an ideal black oven, also at 1250 K, with any narrow filter between them. Let B be what the ideal hole sends over. Of this, 0.25 B comes back, and the third oven adds its own emission e. Neither side may warm up by itself, so 0.25 B + e = B. Therefore e = 0.75 B.
 
-- Number of photons: 6.0·10⁻⁶ J/m³ ÷ 2.0·10⁻²⁰ J = 3.0·10¹⁴ per m³.
-- Mean occupation: n̄ = 3.0·10¹⁴ ÷ 1.0·10¹⁵ = **0.30**.
+**One measures about three quarters of black-body radiation.** The hole takes away a quarter of everything the walls would need to make up for full equilibrium.
 
-Method: goal 4. The learner has to notice that the given mode number is g·Δf, not g, and goal 4's example shows this.
+**3a)** The photon energy is h · 30 THz = 1.99·10⁻²⁰ J. The photon number is 6.0·10⁻⁶ J / 1.99·10⁻²⁰ J = 3.02·10¹⁴ per m³. Divided by 1.0·10¹⁵ modes per m³, this gives **n̄ = 0.30**.
 
-### 3b
-Take ten modes: eight empty, one with 1 photon and one with 2. The mean is 3/10 = 0.30, but only 2/10 = 20 % of the modes are occupied. So n̄ = 0.30 does not imply that 30 % of the modes contain photons.
+**3b)** The claim is wrong. Going through the factors:
+- Photon energy: unchanged, since the frequency is the same.
+- Mean occupation: unchanged (0.30), since f and T are the same.
+- Number of modes: different. It depends on which waves fit, and this cavity is not large compared with the wavelength (10 µm). The oven's mode density therefore cannot be carried over.
 
-Method: goal 4.
+The energy is 2.5·10⁹ · 0.30 · 1.99·10⁻²⁰ J = **1.5·10⁻¹¹ J/m²**, not 1.2·10⁻¹¹ J/m².
 
-### 3c
-- The **number of modes** is unchanged: it depends only on which waves fit into the oven, not on temperature.
-- The **energy per photon** hf is unchanged: it is the same band and the same frequency.
-- The **mean occupation** therefore doubles, from 0.30 to 0.60.
+**3c)** Let one mode of ten hold 3 photons and the other nine none. The mean is 0.30, but only 10 % of the modes are occupied.
 
-Method: goal 4.
+**3d)** In the oven, the mode number and photon energy are fixed, so doubled energy means doubled n̄. The flat cavity has the same f and T, hence the same n̄, and its mode number is also fixed. Its energy grows **by a factor of 2**. This does not mean the temperature doubles.
 
-For no item would I need a method the path does not teach.
+**Where I needed more than the path states:** in 2c and 2d I supplied the reason for the split hole/(hole + wall). In 2d I also had to build the argument that turns "absorbs 75 %" into "emits 75 %".
 
-# 3. Gaps
+## 3. Gaps
 
-**None found, neither blocking nor minor.** Every item can be solved with this block, the secured prior goals and school mathematics and physics. The teaching steps also have what they need when they need it.
+### Blocking (all affect 2d)
 
-The unargued premises noted under goals 2 and 3, and goal 4's claim that temperature enters only through n̄, are stated inside the block. The learner may use them, so I do not count them as gaps. The missing demonstration of a multi-strip sum (1a) and the missing explanation of the filter's role (2a) are thin spots in the teaching, not missing prerequisites.
+**B1. A sentence in goal 3 is too general, and 2d contradicts it.**
+"Wie viel Licht jeder Frequenz aus einem Quadratmillimeter des Lochs kommt, hängt nur von der Temperatur ab, nicht vom Ofen."
+- The third oven has a tiny hole and is at 1250 K, yet emits only about 75 %.
+- "Das Licht, das drinnen im Gleichgewicht ist" assumes the same thing.
+- Goal 2's "Schon ein schwacher Austausch mit der Wand genügt" reinforces it. That holds for a closed oven, but with a hole the exchange must be strong compared with the leak.
+
+A learner who trusts these sentences will confirm the claim that 2d asks them to test. *Fix:* state the condition where the sentence stands: the hole must let out far less light than the walls absorb.
+
+**B2. The rule for the escaping fraction is missing.**
+The only example has a ratio of 500, where "hole/wall" and "hole/(hole + wall)" give the same result. At the ratio of 3 in 2d they give 33 % and 25 %, so a learner copying the example can reasonably arrive at 2/3 instead of 3/4. *Fix:* add one sentence: wall and hole share every loss in the same ratio, so the total divides as 500 : 1 and 1 part in 501 comes out.
+
+**B3. "Emits the same fraction as it absorbs" is never stated.**
+The text says only that a poor absorber emits "wenig". The filter argument would give the equality, but its conclusion is left out, as is the comparison with a black body. 2d asks for a number. *Fix:* close the argument with "it gives off in each band exactly what it absorbs", and add an example with a different number, say a body absorbing 40 % emits 40 % of black-body radiation.
+
+### Minor
+
+**M1. The condition "large compared with the wavelength" is unexplained (goal 2, used in 3b).**
+The argument rests on radiation running equally in all directions. This is asserted without reason and not connected to the size condition. 3b is still solvable, because the task gives the direction restriction and the mode number. *Fix:* one sentence saying that in a very small cavity the waves that fit are different, so this step fails.
+
+**M2. Broad bands have no worked example (goal 1, used in 1a).**
+Adding two or three strips, each with its mid-height times its width, would make the step from one band to many explicit.
+
+**M3. That n̄ is the same in every cavity is only implied (goal 4, used in 3b and 3d).**
+It can be read from the notation n̄(f, T) and from "Nur in der mittleren Besetzung kommt die Temperatur vor". A short explicit sentence would help.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# 1. Comparison with the official solution
+# Independent review, step 2: "Was ein Spektrum zeigt"
 
-| Item | My first answer | Official | Verdict |
+## 1. Comparison
+
+| Item | My first answer | Official answer | Verdict |
 |---|---|---|---|
-| 1a | four midpoint strips of 10 THz, 513 µJ/m³ | 513, about 510 µJ/m³ | agree |
-| 1b | zero width means no energy; 13.6 is energy per m³ and per THz | same | agree |
-| 2a | infrared filter, net flow, one oven warms, second law, both directions, every band | same | agree |
-| 2b | 0.95¹⁰⁰ ≈ 0.0059; own emission at room temperature is infrared | 0.006; same explanation | agree |
-| 2c | black refers to incoming light; the glow is the oven's own | same | agree |
-| 3a | 3.0·10¹⁴ photons per m³, n̄ = 0.30 | same | agree |
-| 3b | 1 and 2 photons in two of ten modes: 20 % occupied, mean 0.3 | 3 in one mode (10 %), or 1 in each of three (30 %) | both right |
-| 3c | n̄ doubles; reasons for the other two | same | agree |
+| 1a | 40–80 THz, 513 µJ/m³, about 103 µJ | the same, "rund 100 µJ" | agree |
+| 1b | more energy at 85 THz (131 vs 87 µJ/m³), more photons at 35 THz (3.75·10¹⁵ vs 2.33·10¹⁵) | the same, rounded to 3.8 and 2.3·10¹⁵ | agree |
+| 1c | zero width gives zero energy; 13.6 is per m³ and per THz | the same | agree |
+| 2a | cup in both ovens, equal emission, equal absorption, equal density; filter for one band | the same | agree |
+| 2b | 11 hits; many hits in the wedge, one on a single blade | the same | agree |
+| 2c | 1/51 ≈ 2 % (series with a wall hit first: 1.9 %) | about 2 % | agree |
+| 2d | 25 % comes back; about 3/4 of black-body radiation | the same | agree |
+| 3a | n̄ = 0.30 | n̄ = 0.30 | agree |
+| 3b | 1.5·10⁻¹¹ J/m²; only the mode number changes | the same | agree |
+| 3c | 3 photons in one of ten modes | the same, plus the 30 % case | agree |
+| 3d | factor 2 | factor 2 | agree |
 
-I found no mathematical or physical error in the official solution or the scoring steps, and no mismatch with the task text. The four heights in item 1 fit Planck's law at 1200 K. The data of item 3 are consistent with each other. The step points add to 12.
+There is no substantive difference. The model solution is numerically and physically correct. I also checked that the data of 3b fit together: the 2.5·10⁹ modes/m² match the oven's 1.0·10¹⁵ modes/m³ for one polarisation in two dimensions.
 
-# 2. Grade of my first solution
+## 2. Grade of my own solution
 
-| Step | Evidence | Points |
+| Step | Points | Comment |
 |---|---|---|
-| `strip-areas` | midpoint strips, width 10 THz, 513 | 2.25 |
-| `density-not-energy` | both parts | 0.5 |
-| `two-ovens` | isolated band and contradiction | 2.25 |
-| `hole-is-black` | "each hit leaves 95 %", 100 hits, about 0.6 % | 2.25 |
-| `hole-glows` | room-temperature infrared; rejection in 2c | 0.5 |
-| `named-factors` | product with meanings | 0.75 |
-| `photons-per-mode` | division by the mode number, 0.30 | 2.25 |
-| `mean-not-share` | 20 % against 0.3 | 0.5 |
-| `changed-factor` | n̄ named, both others justified | 0.75 |
-| **Total** | | **12 of 12** |
+| `strip-areas` | 2.25 / 2.25 | limits, four strips, volume |
+| `more-photons` | 0.5 / 0.5 | finding and reason |
+| `density-not-energy` | 0.5 / 0.5 | both halves |
+| `black-cup` | 2.25 / 2.25 | The contradiction is compressed ("can become neither warmer nor colder by itself"), but present. Density link and filter are there. |
+| `razor-stack` | 0.5 / 0.5 | |
+| `leaky-hole` | 2.25 / 2.25 | 25 %, 3/4, justification, 2 % in c) |
+| `photons-per-mode` | 0.5 / 0.5 | |
+| `flat-cavity` | 2.25 / 2.25 | value, mode number, both other factors justified |
+| `mean-not-share` | 0.5 / 0.5 | |
+| `changed-factor` | 0.5 / 0.5 | |
+| **Total** | **12 / 12** | pass |
 
-A learner who followed the path and worked this way would pass.
+## 3. Fair grading
 
-# 3. Fair grading
+### (a) Other correct methods
 
-## (a) Other correct methods
-
-| Method | Steps | Total |
-|---|---|---|
-| 1a: mean height times 40 THz | `strip-areas` 2.25 (equivalent) | 12 |
-| 2a: a body that absorbs only in one band, or a filter for visible light | `two-ovens` 2.25 ("etwa durch einen Filter") | 12 |
-| 2b: (0.95¹⁰)¹⁰ or logarithms, with one sentence on repeated loss | `hole-is-black` 2.25 | 12 |
-| 3a: energy per mode (energy ÷ modes), then ÷ photon energy | `photons-per-mode` 2.25 (divides by the mode number) | 12 |
-| 3a: energy ÷ (modes × photon energy) | `photons-per-mode` 2.25 ("Produkt nach n̄ aufgelöst") | 12 |
-| 3b: two distributions with the same mean and different shares | `mean-not-share` 0.5 | 12 |
-
-No substantial correct route is penalized. A trapezoid rule over 45–75 THz only would answer a different band. The task expressly asks for four equal strips over 40–80 THz. The borderline wordings are listed in the findings.
-
-## (b) Small errors
-
-| Probe | Affected steps | Total |
-|---|---|---|
-| 1a: adds the heights to 52.3, then ×10 | `strip-areas` 1.75 | 11.5 |
-| 2b: decimal slip, 0.06 instead of 0.006, explanation right | `hole-is-black` 1.75 | 11.5 |
-| 3a: 3.0·10¹⁵ photons, then n̄ = 3.0; 3b uses a mean of 3 | `photons-per-mode` 1.75; `mean-not-share` 0.5; `changed-factor` 0.75 | 11.5 |
-| 3a: inverted quotient, modes ÷ photons | `photons-per-mode` 0 (not a slip: no division by the mode number) | 9.75 |
-
-Single slips cost little, and follow-on work keeps its points.
-
-## (c) Omission probes
-
-In each script everything not mentioned is correct.
-
-**`area-is-energy` (declared ceiling 9.75)**
-
-| Script | Steps | Total |
-|---|---|---|
-| 1a: adds the four heights, no width anywhere in 1a | `strip-areas` 0; `density-not-energy` 0.5 | 9.75 |
-| 1a: bare "513", no working | `strip-areas` 0; `density-not-energy` 0.5 | 9.75 |
-
-The 0.5 comes from 1b alone. Explaining the density does not determine the energy of the band in 1a. The case where the width is named but not used is listed as an ambiguity.
-
-**`only-temperature` (ceiling 9.75, partial 0)**
-
-| Script | Steps | Total |
-|---|---|---|
-| Open pipe, warming and cooling | `two-ovens` 0 | 9.75 |
-| Filter, then "so the densities are equal", no contradiction | `two-ovens` 0 | 9.75 |
-| Only "good absorbers are good emitters" | `two-ovens` 0 | 9.75 |
-
-No other item can supply this argument.
-
-**`black-hole` (ceiling 9.75)**
-
-| Script | Steps | Total |
-|---|---|---|
-| 0.95¹⁰⁰ = 0.006 with no words on repeated loss anywhere; infrared and 2c right | `hole-is-black` 0; `hole-glows` 0.5 | 9.75 |
-| "Black because it only emits infrared", no reflections | `hole-is-black` 0; `hole-glows` 0.5 | 9.75 |
-
-The evidence for `hole-glows` does not contain the repeated-reflection idea.
-
-**`three-factors` (ceiling 9.75, partial 2)**
-
-The script writes and explains the product, stops at 3.0·10¹⁴ photons, uses 5 photons in one of ten modes in 3b, and answers 3c correctly.
-
-| Steps | Total |
+| Method | Points? |
 |---|---|
-| `named-factors` 0.75; `photons-per-mode` 0; `mean-not-share` 0.5; `changed-factor` 0.75 | 9.75 |
+| 1a: trapezoids from 40 to 80 THz (about 101 µJ), or mean height × 40 THz | yes, as equivalent methods |
+| 1b: compare the ratios 1.5 and 2.4 | yes, named in the scoring |
+| 2b: logarithm; 2c: geometric series | yes |
+| 2d: balance inside the oven, series, or comparison with an ideal hole | yes |
+| 2a: "the cup stays at 1250 K, so it absorbs what it emits" | probably, but a strict grader may say the contradiction is missing, which costs all 2.25 |
+| 3b: energy per mode, 6.0·10⁻²¹ J × 2.5·10⁹, "same f and T" | **no, 0 of 2.25**, unless photon energy and occupation are named separately. The task does ask for the three factors. |
+| 3d: "the ratio flat/oven is fixed" without naming n̄ | may lose 0.25 to 0.5 |
 
-The 3b example divides photons by modes in a toy case. It does not get from a band energy to an occupation, so it does not establish the omitted core.
+### (b) Small slips
 
-All four ceilings are correct and attainable, and all lie below the pass mark of 10. No script without one of these cores passes. Every goal has one indispensable performance, and each core belongs to its goal.
+- **1a:** a forgotten volume costs 0.25, one wrong limit 0.5, a unit slip at most 0.5.
+- **0.5-point steps:** a slip costs at most the step.
+- **2b:** 10.7 counts in full. For a bare "10", the wording "zwischen 10 und 11" is open to either reading (0.25).
+- **3b:** an arithmetic or power-of-ten slip in the final value is contradictory. The general rule says at most 0.5. The step says no points "wenn der richtige Wert je Quadratmeter fehlt". The result is 11.5 or 9.75, so pass or fail.
 
-# 4. Gaps again
+### (c) Omission probes
 
-Part B changes nothing in the gap list: there are **no gaps**. The second law, the filter, midpoint strips, repeated losses, room-temperature infrared and the three factors are all taught in the block. The rest is school arithmetic. There is no section of additional prior knowledge for the closing task.
+| Performance | Best script lacking it | Total | Declared ceiling |
+|---|---|---|---|
+| `area-is-energy` | adds heights without any width in 1a; all else right | 9.75, fails | 9.75, holds |
+| `only-temperature` | no contradiction at the cup; all else right | 9.75, fails | 9.75, holds |
+| `three-factors` | accepts 1.2·10⁻¹¹ in 3b; all else right | 9.75, fails | 9.75, holds |
+| `black-hole` | see below | **11.25, passes** | 9.75, **does not hold** |
 
-The two thin spots from my first answer remain notes (strip sum and role of the filter). I also withdraw my remark that "rises from 7.7 to 7.9" is inaccurate: at the stated precision it is acceptable.
+**The `black-hole` script:**
+- In c) it says: "The wall absorbs 5 %, so 95 % comes out again." This costs 0.25.
+- In d) it says: "The wall absorbs 0.3 %, so 99.7 % comes out. The hole therefore absorbs 0.3 % and emits only 0.3 % of black-body radiation. The claim is false."
+- The d) answer costs only 0.5, because the fraction is wrong but the conclusion from it is correct. The criterion explicitly allows this.
+- With 2b right the total is **11.25**. With 2b also missing it is **10.75**.
 
-# 5. Cards
+This script denies the effect goal 3 teaches, that repeated reflection makes the hole much blacker than the wall, and it still passes.
 
-All three cards are correct and agree with the path. In card 2, "the spectrum of its light" means the light coming from the hole, as goal 3 teaches. No card depends on goals outside the block, so none needs deferred release.
+A possible repair: an own value in d) counts only if it is formed from **both** the wall's loss and the hole's loss. Then 1/3 still earns credit, but 99.7 % does not.
+
+**Further parts a passing script can miss** (2 points of slack):
+- 1b, 1c, 2b and 3c together (10.0).
+- The single band and the density link in 2a, both justifications in 3b, and 2c together (10.0).
+- The justification in 2d (11.5).
+
+## 4. Gaps
+
+| Step-1 gap | Now |
+|---|---|
+| **B1**, unconditional "nicht vom Ofen" in goal 3 | **Stands, blocking.** The model solution states the needed condition ("viel weniger Licht wegnimmt als die Wände"). The goal text never does. |
+| **B2**, no general rule for the escaping fraction | Stands, **lowered to listed.** The split in a fixed ratio is elementary, and the 1/3 error costs only 0.5. |
+| **B3**, "emits what it absorbs" not spelled out | Stands, **lowered to listed.** The goal text excludes both "less" and "more", so equality follows. The step to "3/4" is a fair transfer. |
+| **M1**, condition "large" unexplained | stands, note |
+| **M2**, no worked broad band | stands, note |
+| **M3**, n̄ the same in every cavity only implied | stands, note |
+
+The model solution uses nothing that a careful learner cannot get from the lessons and prior knowledge, apart from the condition in B1. The scoring demands nothing that the task does not ask for. The problems lie in how it weighs and words what it asks.
+
+## 5. Cards
+
+| Card | Correct? | Fits the lessons? |
+|---|---|---|
+| 1, height and area | yes | yes |
+| 2, black body | The statement about the black body is correct. "Ein kleines Loch in einem Ofen kommt dem sehr nahe" lacks the condition that 2d tests. | It repeats the looseness of goal 3. |
+| 3, three factors | yes | yes |
 
 ## Findings
-- **note** · general · A script with all four cores right can miss 1b, the 2c rejection, 3b and 3c and still pass with exactly 10 points (12 − 0.5 − 0.25 − 0.5 − 0.75). · Reason for the label: these are further parts of goals, asked and scored, and no indispensable core is missing.
-- **listed (E)** · step `strip-areas` · For "strips 10 THz wide, E = 11.2 + 12.8 + 13.6 + 13.7 = 51.3 µJ/m³", one grader could see a factor slip (total 11.5) and another "only heights added" (total 9.75). · Reason for the label: adding heights does not meet "addiert die Flächen", so a careful grader can resolve it, and a script naming no width is clearly covered by the zero rule.
-- **listed (E)** · step `two-ovens` · The step does not say whether the second law must be named; a script may stop at "one oven warms by itself and the other cools", or name the wrong law. · Reason for the label: the step text defines spontaneous warming at equal temperature as the contradiction, and the general rule on retained errors covers a wrong law.
-- **listed (E)** · step `hole-is-black` · It is open how explicit the sentence beside the calculation must be, for example when a script only contrasts "95 % reflected per hit" with "0.6 % comes out". · Reason for the label: the step states that the calculation alone is not enough and names the idea (a loss at each of many reflections), so a careful grader can look for exactly that.
-- **note** · step `hole-is-black` · The 2.25 points are all or nothing for calculation and explanation together, so a good explanation with 0.95¹⁰⁰ left unevaluated can end at 9.75. · Reason for the label: this concerns the distribution of points; the task asks for both, and no wrong script gains.
-- **listed (E)** · step `hole-glows` · The second 0.25 joins two reasons (black concerns foreign light; the glow is the oven's own), and it is open whether the first alone suffices. · Reason for the label: naming foreign light already implies the distinction, so a careful grader credits it, and only 0.25 is at stake.
-- **listed (E)** · step `changed-factor` · It is open whether "neither depends on temperature" counts as the required justification for mode number and photon energy. · Reason for the label: the goal text itself argues that only the occupation contains temperature, so accepting it gives no wrong answer credit.
-- **note** · Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen · The sum over several strips is stated in one sentence but never carried out, and reading the height at mid-band appears only in the examples. · Reason for the label: the step to item 1a is small and can be taken with what is taught.
-- **note** · Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen · The example's "rises from 7.7 to 7.9" spans a band containing the peak, which I earlier called inaccurate. · Reason for the label: the deviation from a monotonic rise is below the stated precision, so it is not an error.
-- **note** · Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt · The text does not say why a filter is needed (differences between bands could cancel in the total), and it asserts isotropy, the flow rule and the large-oven condition without argument. · Reason for the label: the filter argument is shown in full and the learner can transfer it to item 2a.
-- **note** · Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist · The weak emission of bare metal and the Sun paragraph are not asked in the closing task. · Reason for the label: parts of a lesson that are not asked count only as a note.
-- **note** · Die Energie in einem Band als Produkt aus drei Faktoren beschreiben · Reading the product backwards is described in words but not computed with numbers. · Reason for the label: the worded recipe is enough for item 3a.
-- **note** · general · Goals 2 and 3 do not answer the big question about height and area, so the block has a second thread that the question does not announce. · Reason for the label: this is a matter of framing and affects neither correctness nor grading.
-- **note** · card · The three cards are correct, but none practises the thought experiment of goal 2 or the difference between mean occupation and share of occupied modes. · Reason for the label: this is a wish about coverage, not an error.
+
+- **blocking** · Scoring `leaky-hole` and the `black-hole` ceiling · "Ist der Anteil, der wieder herauskommt, falsch berechnet, der Schluss auf die Strahlung des Lochs damit aber richtig gezogen, kostet das ebenfalls $0{,}5$" lets a script that says 99.7 % comes back out reach 10.75 to 11.25, against a declared ceiling of 9.75 · Reason for the label: the task does not prove the ability.
+- **blocking** · Scoring `flat-cavity` against the general rule · "Keine Punkte gibt es, […] wenn der richtige Wert je Quadratmeter fehlt" conflicts with "Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler […] kostet höchstens $0{,}5$ Punkte" and also with "Eigene Werte aus a) zählen voll" · Reason for the label: two careful graders can differ by 1.75 points, which decides pass or fail.
+- **blocking** · Goal 3, "Was das Loch zum Maßstab macht" · "Wie viel Licht jeder Frequenz aus einem Quadratmillimeter des Lochs kommt, hängt nur von der Temperatur ab, nicht vom Ofen" is false without a condition on the hole relative to the wall's absorption; the oven in 2d has a tiny hole and gives about 3/4 · Reason for the label: a taught statement is wrong as worded and points to the claim that 2d asks the learner to refute.
+- **listed** · Goal 3, "In Zahlen" · "nimmt die Wand mit ihren $10\,\%$ jedes Mal rund $500$-mal so viel weg. Insgesamt kommen dann nur rund $0{,}2\,\%$ wieder heraus" does not say how the ratio gives the total, and at ratio 500 "hole/wall" and "hole/(hole + wall)" cannot be told apart · Reason for the label: a careful learner can derive the fixed-ratio split, giving 1/4 in 2d.
+- **listed** · Goal 3, filter argument · "Beides verbietet der zweite Hauptsatz" stops before saying that the piece gives off exactly what it absorbs, and how that compares with a black body · Reason for the label: equality follows directly from the two excluded cases.
+- **listed** · Card 2 · "Ein kleines Loch in einem Ofen kommt dem sehr nahe" omits that the hole must take far less light than the walls absorb · Reason for the label: it is true for the usual case, but it is memorised without the limit that 2d tests.
+- **listed** · Scoring `flat-cavity`, energy-per-mode route · "Dass eine Mode in beiden gleich viel Energie hat, genügt dafür nicht" gives 0 of 2.25 for a correct value and a correct mode-number reason · Reason for the label: the task explicitly asks to go through "die drei Faktoren einzeln", so a careful learner does so.
+- **listed** · Scoring `black-cup` · "Keine Punkte gibt es, wenn […] der Widerspruch fehlt" does not say whether "it stays at 1250 K, so it absorbs what it emits" already counts, with 2.25 points depending on it · Reason for the label: the task names the premise to use, and the model wording shows a careful learner and grader what is expected.
+- **note** · Scoring `razor-stack` · "auch eine Zahl zwischen $10$ und $11$" leaves open whether a bare "10" counts · Reason for the label: the natural reading excludes it, and only 0.25 is at stake.
+- **note** · Goal 2 · "Im Gleichgewicht läuft die Strahlung in jedem Ofen in alle Richtungen gleich stark" is not connected to the later condition "groß […] gegen die Wellenlängen" · Reason for the label: 3b gives the direction restriction and the mode number itself.
+- **note** · Goal 1, "Breite Bänder" · "zerlege es in schmale Streifen und addiere deren Flächen" has no worked example · Reason for the label: the method is stated clearly enough for 1a.
+- **note** · Goal 4 · "Nur in der mittleren Besetzung kommt die Temperatur vor" only implies that n̄ is the same in every cavity at equal f and T · Reason for the label: the notation $\bar n(f,T)$ carries it.
+
+Verdict: not confirmed
+
+## One question on the corrections
+
+**Yes, the earlier verdict has to change.** All three blocking findings are removed, and I found no new blocking problem.
+
+## 1. The blocking findings
+
+**A. The 99.7 % script passed: removed.** The script says in c) "the wall absorbs 5 %, so 95 % comes out". In d) it says "99.7 % comes out, so the hole emits only 0.3 %; the claim is false". Everything else is right.
+
+- `leaky-hole` now gives 0 of 2.25, because hole and wall are not compared. The criterion names this very case.
+- The total is **9.75, fail** (9.25 if 2b is also missing). The `black-hole` ceiling of 9.75 holds.
+- A script that compares correctly but gets one third instead of one quarter, with a matching conclusion, gets 1.75 and a total of 11.5. That is reasonable.
+
+**B. Two rules for a slip in 3b: removed.** The script has correct reasons and factors but writes 1.5·10⁻¹⁰ J/m². It now loses exactly 0.5, giving 1.75 of 2.25 and a total of **11.5**. The criterion and the general rule agree. A script that accepts 1.2·10⁻¹¹, or computes no value per square metre, still gets 0, for a total of 9.75.
+
+**C. "Nicht vom Ofen" without a condition: removed.** Goal 3 now states that the hole must take away much less light on each path than the walls. Card 2 states the condition too. A script saying "a tiny hole is always black" still gets 0 on `leaky-hole` (total 9.75), and it now contradicts what was taught.
+
+## 2. The changed passages
+
+**Two graders.** The new rules for `leaky-hole`, `flat-cavity` and `razor-stack` are clearer than before. A bare "10" is now excluded. The new alternative in `black-cup` settles the main doubtful wording; a small residue is listed below.
+
+**Passing without an indispensable performance.** I recomputed the four ceilings:
+
+| Performance | Core missing | Highest total |
+|---|---|---|
+| `area-is-energy` | `strip-areas` 0, both small steps full | 9.75 |
+| `only-temperature` | `black-cup` 0 | 9.75 |
+| `black-hole` | `leaky-hole` 0 | 9.75 |
+| `three-factors` | `flat-cavity` 0 | 9.75 |
+
+The `black-cup` alternative opens no gap. Equality of absorption and emission without a reason still does not count. With the reason, the argument is physically sound.
+
+**Taught and asked.**
+- The new 1c is correct: 13.6·0.5 = 6.8 and 8.7·2 = 17.4 µJ/m³. It asks for both things that are scored, and goal 1 teaches both.
+- For 2d, goal 3 now teaches both needed steps. The first turns the hole-to-wall ratio into shares (one escaped part per three absorbed gives one quarter). The second says that a body absorbing a share of the light emits that share of black-body radiation.
+- The filter experiment in the model solution of 2d is correct, and the scoring rightly does not require it.
+
+**Prior knowledge.** The changes are correct, including "höchstens die Hälfte" and the generalisation to q.
+
+**Languages.** The German and English changed passages have the same meaning in task, scoring, lessons and card.
+
+## 3. Everything else
+
+I see no reason to doubt the numbers or the model solution. Two earlier listed points are resolved by the new goal 3 text (ratio to total, and emission equals absorption), as are those on card 2 and the bare "10". The energy-per-mode point and three notes stand unchanged.
+
+## Findings
+
+- **listed** · Scoring `black-cup` · "wenn als Grund dasteht, dass er sonst von selbst wärmer oder kälter würde" does not mention the positive form "it stays at 1250 K, so it absorbs what it emits" · Reason for the label: a constant temperature states the same reason, so a careful grader can count it, and the model solution opens in just this way.
+- **listed** · Scoring `flat-cavity` · "Dass eine Mode in beiden gleich viel Energie hat, genügt dafür nicht" leaves a correct value with a correct mode-number reason at 0 if the two equal factors are not named · Reason for the label: the task explicitly asks for "die drei Faktoren einzeln", and the rule is unambiguous for graders.
+- **note** · Goal 2 · "Im Gleichgewicht läuft die Strahlung in jedem Ofen in alle Richtungen gleich stark" is not connected to the later condition that the oven is large compared with the wavelengths · Reason for the label: 3b states the restriction on direction itself.
+- **note** · Goal 1 · "zerlege es in schmale Streifen und addiere deren Flächen" has no worked example · Reason for the label: the method is clear enough for 1a.
+- **note** · Goal 4 · "Nur in der mittleren Besetzung kommt die Temperatur vor" only implies that n̄ is the same in every cavity at equal f and T · Reason for the label: the notation n̄(f,T) carries it.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-# Audit
+# Comparison of the German and English editions: block 6, "What a spectrum shows"
 
-I compared the English edition with the German one item by item and found no difference in content. Numbers are identical apart from the decimal separator. The arithmetic below is done by hand.
+I found no divergence that would change what a learner understands or what a script scores. There are a few matters of style, listed after the tables.
 
-## Big question and goals
+## Checks
 
-| Item | Checks | Result |
-|:---|:---|:---|
-| Big question | What the height reveals, and what only the area reveals | Same |
-| Goal 1: energy in a band | Goal statement; THz definition; u_f as energy per volume and bandwidth; narrow-band formula; units; 7.9 × 10 = 79; 7.7 to 7.9; 18.4 × 10 = 184; "no energy at a single frequency"; strips for wide bands; total area; peak at 58.8 THz; red at about 400 THz | Same |
-| Goal 2: only temperature | Two ovens; 50 to 60 THz filter that reflects the rest; isotropy; three-step contradiction; second law; arbitrary band, hence every frequency; independence of shape, material and color; weak wall exchange; size compared with wavelength | Same |
-| Goal 3: black hole | Repeated reflection; many directions; 10 % absorption; 50 hits; 0.9^50 ≈ 0.0052, about half a percent; definition of black body; room temperature and 1200 K; shiny metal glows more faintly; poor absorption means poor emission at the same frequency; Sun | Same |
-| Goal 4: three factors | Modes, mean occupation, photon energy hf; product formula; temperature only in the occupation; (0+0+1+3)/4 = 1; 2.8·10^16 × 0.077 = 2.16·10^15; times 3.64·10^-20 J ≈ 78.5 µJ, stated as about 79 µJ unrounded; working backward | Same |
-| Four goal images | Temperatures, shaded band and 79 µJ; equal flow both ways; weakening ray; occupations 0, 0, 1, 3 and the product chain | Same |
-| Dependencies and prior-goal list | The same direct links and the same ten IDs | Same |
+### Frame, goal texts and pictures
 
-## Prior knowledge
+| Place | What I compared | Result |
+|---|---|---|
+| Block title, part, position, big question | Wording and scope of the question | Same |
+| Goal 1: title, goal statement, opening paragraph | Claims about the oven, the spectrum, the dense frequencies and the THz definition | Same |
+| Goal 1: "Höhe und Fläche" / "Height and area" | Density and fraction analogy, definition of $u_f$, formula, unit check | Same |
+| Goal 1: example | 1000 K and 1400 K values, rounding remark | Same |
+| Goal 1: single frequency, wide bands, "what such curves show" | The quoted false statement, the limit towards zero, the peak, heating, the red limit | Same |
+| Goal 2: title, statement, "Why an oven?" | Equilibrium between walls and light | Same |
+| Goal 2: thought experiment | Two ovens, filter, isotropy, assumption, steps 1–3, second law | Same |
+| Goal 2: conclusion and "What this is worth" | Restriction to large ovens, one curve $u_f(f,T)$, outlook to the cube | Same |
+| Goal 3: statement, "The hole is black", "In numbers" | Reflections, conditions on the walls and hole, both numerical examples, wavelength condition | Same |
+| Goal 3: black body, "Black and yet bright" | Definition, room temperature and 1200 K | Same |
+| Goal 3: standard, filter argument, Sun | Condition on the hole, shiny metal, share absorbed and share emitted | Same |
+| Goal 4: statement, modes, three questions, formula | Definitions of mode, photon, density of modes, mean occupation | Same |
+| Goal 4: "mean occupation is not a fraction", example, "Working backward" | Four-mode example, numbers, order of the next three blocks | Same |
+| Four goal images | Titles and descriptions, temperatures, band, photon counts, chain of factors | Same |
+| "Builds directly on" (4×) and prior-knowledge list (10 goals) | Goal names, identifiers, the knowledge-context rule, "portion" | Same |
 
-| Prior goal | Checks | Result |
-|:---|:---|:---|
-| Boltzmann comparison | Formula, constants, 0.50, 0.25, 0.71, inversions, limits | Same |
-| Probabilities | Normalization, 4/7, 2/7, 1/7, mean energy, 0.1/0.9 | Same |
-| Levels | Degeneracy formula, CO values 0.98/2.9, 0.57/1.7, 0.158/0.47, 32 % | Same |
-| Counting | 10, 5, 1 out of 16; ratio of Ω; binomials | Same |
-| Large reservoir | Givers and takers, 2000/4001, 1999/4002, 1000/5001, model limit | Same |
-| Exponential | Composition rule, 0.71, 0.35, the zJ values, 0.07 for the straight line | Same |
-| Gas column | Density law, half-height, the numerical example, conditions | Same |
-| β = 1/(k_BT) | Both pressure derivations, signs, numerical check | Same |
-| Velocity component | Gaussian, width, normalization, 298, 597, 422 m/s, 600 K | Same |
-| Speed distribution | v² factor, three-dimensional condition, factors 4, 0.51, 2.0, 0.067, 0.27 | Same |
+### Closing task
 
-## Closing task and solution
+| Place | What I compared | Result |
+|---|---|---|
+| 1 introduction and table | Temperature, volume, all 7 frequencies and 7 heights | Same |
+| 1a, 1b, 1c | Energy limits, strips, widths, the quoted claim, the questions asked | Same |
+| 2 introduction, 2a | Soot and metal ovens, cup, permitted principle, single-band follow-up | Same |
+| 2b, 2c | 35 %, 1 %, 5 %, one thousandth, what is asked | Same |
+| 2d | 0.3 %, 1250 K, no outside light, order of the sub-questions | Same |
+| 3 introduction, 3a–3d | 30 THz, 6.0 µJ, mode numbers, 2.0 µm, quoted calculation, ten modes, doubling | Same |
+| Instructions and constant | Work shown, slips, follow-through, calculator, time, $h$ | Same |
 
-| Item | Checks | Result |
-|:---|:---|:---|
-| 1a | Same table, interval and four strips; 51.3 × 10 = 513, about 510 µJ/m³ | Same |
-| 1b | Same false statement; zero width gives no energy; value is a density | Same |
-| 2a | Same claim and same demand for a contradiction; filter, flow, temperature difference, reverse case | Same |
-| 2b | 5 % absorption, exactly 100 hits; 0.95^100 ≈ 0.0059; shiny wall versus black hole; infrared at room temperature | Same |
-| 2c | Black refers to absorbing; the glow is the oven's own light | Same |
-| 3a | 6.0·10^-6 / 2.0·10^-20 = 3.0·10^14; divided by 1.0·10^15 gives 0.30 | Same |
-| 3b | Ten modes; 10 % versus 30 % occupied | Same |
-| 3c | Occupation doubles; mode number and photon energy unchanged, with reasons | Same |
-| Learner instructions and catalog description | Work required; equivalent methods; rounding; 0.5 slip cap; follow-through; calculator; no time limit; pass mark 10 of 12 | Same |
+### Model solution, scoring, performances, cards
 
-## Scoring rules and steps
+| Place | What I compared | Result |
+|---|---|---|
+| Catalog description, grading principle | All rules, including the misconception rule and the learner's own values | Same |
+| Solutions 1a–1c, 2a–2d, 3a–3d | Every step, value and justification | Same in content (style notes on 2d) |
+| `strip-areas`, `more-photons`, `density-not-energy` | Points, partial credit, deductions, exclusions | Same |
+| `black-cup`, `razor-stack` | Accepted alternatives, deductions, exclusions, "10.7 counts, 10 does not" | Same |
+| `leaky-hole` | Core, accepted reasons, 0.5 and 0.25 deductions, four exclusions | Same (style notes) |
+| `photons-per-mode`, `flat-cavity`, `mean-not-share`, `changed-factor` | Points, deductions, equivalent route, exclusions | Same (style note) |
+| Four indispensable performances | Steps, goals, partial points 1 / 0 / 0.5 / 1.5, ceilings 9.75 | Same |
+| Three cards | Fronts and backs | Same |
 
-| Rule or step | Checks | Result |
-|:---|:---|:---|
-| General principle | Evidence anywhere; only named partial credit; no credit without work or for copied data; "no points without" overrides partial points; maintained misconceptions; own values where allowed | Same |
-| `strip-areas` | 1.75 + 0.5 = 2.25; heights added without a width earn 0 | Same |
-| `density-not-energy` | 0.25 + 0.25 | Same |
-| `two-ovens` | 2.25; isolated band and contradiction both required; open tube insufficient | Same |
-| `hole-is-black` | 2.25; 0.95 per reflection; about 0.6 %; calculation alone insufficient | Same |
-| `hole-glows` | 0.25 + 0.25 | Same |
-| `named-factors` | 0.5 + 0.25 | Same |
-| `photons-per-mode` | 2.25; no points without dividing by the mode number | Same |
-| `mean-not-share` | 0.5; an example with a different mean also counts | Same |
-| `changed-factor` | 0.25 + 0.5 | Same |
+### Recomputed numbers (identical in both editions)
 
-The step points add to 12 in both editions.
-
-**Grading scenarios**
-- **Correct alternative:** both editions give equal credit, including a solution for the occupation from the product or a different example for 3b.
-- **Minor slip:** both cap the loss at 0.5, in the originating step only, with full follow-through.
-- **Omitted performance:** the ceilings below are the same in both.
-
-## Indispensable performances
-
-| Performance | Ceiling check | Result |
-|:---|:---|:---|
-| `area-is-energy` | 12 − 2.75 + 0.5 = 9.75 | Same, below 10 |
-| `only-temperature` | 12 − 2.25 + 0 = 9.75 | Same, below 10 |
-| `black-hole` | 12 − 2.75 + 0.5 = 9.75 | Same, below 10 |
-| `three-factors` | 12 − 4.25 + 2 = 9.75 | Same, below 10 |
-
-## Cards
-
-| Card | Checks | Result |
-|:---|:---|:---|
-| 1 | Height per volume and bandwidth; area per volume | Same |
-| 2 | Black body, small hole, dependence on temperature only | Same |
-| 3 | Same formula and same three factor names | Same |
+| Place | Recomputation | Result |
+|---|---|---|
+| Goal 1 | $7.9\cdot10=79$; $18.4\cdot10=184$ | Correct |
+| Goal 3 | $0.9^{50}=0.0052$; $10\,\%\,/\,(1/5000)=500$; escape about 0.2 % | Correct |
+| Goal 4 | $2.82\cdot10^{16}\cdot0.0769=2.17\cdot10^{15}$; times $3.64\cdot10^{-20}$ J gives 78.9 µJ | Correct |
+| 1a | Limits 40 and 80 THz; $513\cdot0.20=102.6$ µJ | Correct |
+| 1b, 1c | 131 and 87 µJ/m³; $2.3\cdot10^{15}$ and $3.8\cdot10^{15}$ per m³; 6.8 and 17.4 µJ/m³ | Correct |
+| 2b | $0.65^{10}=0.0135$; $0.65^{11}=0.0088$ | Correct |
+| 2c, 2d | Escaping share 0.0196 and 0.250 | Correct |
+| 3a, 3b | $\bar n=0.30$; $1.5\cdot10^{-11}$ J/m²; $1.25\cdot10^{15}$; half wavelength 5 µm | Correct |
+| Scoring | Points sum to 12; all four ceilings are 9.75 | Correct |
 
 ## Divergences
-None.
+
+- **note** · Scoring, `leaky-hole` · "Als Begründung zählt, dass dieses Loch Licht schlechter verschluckt" · "The accepted reason is that this hole absorbs light less well" · "The accepted reason" suggests there is only one, although the next sentence admits a second. Propose: "It counts as a reason that this hole absorbs light less well than a black body and therefore also gives off less".
+- **note** · Model solution 2d and scoring `leaky-hole` · "Die Wände liefern nur wenig nach" · "The walls supply very little new light" · "Very little" is slightly stronger than "nur wenig". Propose in both places: "only a little new light".
+- **note** · Model solution 2d · "Deshalb wird es im Ofen nur drei Viertel so hell, wie es ohne Loch wäre." · "So it becomes only three quarters as bright in the oven as it would be without the hole." · The construction is awkward, and "it" can briefly be read as referring to something named before. Propose: "So the inside of the oven gets only three quarters as bright as it would be without the hole."
+- **note** · Scoring, `black-cup` · "wenn der Becher nicht beide Öfen vergleicht" · "if the cup does not compare both ovens" · A cup that "compares" reads oddly in English. Propose: "if the cup is not used to compare the two ovens".
+- **note** · Scoring, `flat-cavity` · "Gleichwertig ist es, die Energie im Ofen mit dem Verhältnis der beiden Modenzahlen umzurechnen" · "It is equivalent to rescale the energy in the oven by the ratio of the two numbers of modes" · This follows the German sentence pattern too closely. Propose: "Rescaling the energy in the oven by the ratio of the two numbers of modes is equally valid, provided that …".
+- **note** · Goal 4, first paragraph · "eine ganze Zahl von Halbwellen" · "a whole number of half waves" · The usual English term is different. Propose: "a whole number of half-wavelengths".
+- **note** · Goal 3, black body · "Das Wort beschreibt, was er mit fremdem Licht tut." · "The word describes what it does with light from elsewhere." · "Black body" is two words. Propose: "The term describes …".
+- **note** · Closing task heading · "Closing task · Abschlussaufgabe · Was ein Spektrum zeigt" · "Closing task · Closing task · What a spectrum shows" · The label appears twice in English. This may come only from how the review copy was assembled. If learners see it, propose: "Closing task · What a spectrum shows".
 
 English edition: equivalent

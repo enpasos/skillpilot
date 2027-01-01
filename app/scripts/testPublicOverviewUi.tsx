@@ -30,9 +30,8 @@ interface BrowserProbeState {
 
 interface ExpectedOverview {
   title: string
-  cardDescription: string
-  removedCardTagline: string
-  removedCompactMission: string
+  /** The card on the start page: its text and its three links. */
+  card: { description: string, links: string[] }
   formatNavigationLabel: string
   switchLabel: string
   audioNotice: string
@@ -43,8 +42,8 @@ interface ExpectedOverview {
     video: [eyebrow: string, title: string, description: string, action: string]
     whitepaper: [eyebrow: string, title: string, description: string, action: string]
   }
-  disclosure: {
-    label: string
+  principles: {
+    title: string
     introduction: string
     vision: [heading: string, tagline: string, description: string]
     mission: [heading: string, tagline: string, description: string]
@@ -54,9 +53,10 @@ interface ExpectedOverview {
 const expectedByLanguage: Record<Language, ExpectedOverview> = {
   de: {
     title: 'SkillPilot im Überblick',
-    cardDescription: 'Die Idee hinter SkillPilot – anhören, ansehen oder lesen.',
-    removedCardTagline: 'Alles Wissen. Für jeden Menschen.',
-    removedCompactMission: 'SkillPilot macht Wissen navigierbar – in offenen Wissenslandschaften, die von Menschen gestaltet, geprüft und verantwortet werden. Lernende und ihre persönliche KI erhalten verlässliche Orientierung. Für Lehrende werden individuelle Lernfortschritte sichtbar, damit sie Lernprozesse fundierter und gezielter begleiten können.',
+    card: {
+      description: 'Aus einem Lehrplan wird eine offene Karte aus Lernzielen. Ein KI-Coach begleitet dich, und SkillPilot merkt sich, was du kannst.',
+      links: ['Whitepaper lesen', 'Anhören · 6 Min.', 'Mitmachen'],
+    },
     formatNavigationLabel: 'Format wählen',
     switchLabel: 'English',
     audioNotice: 'Diese Audioeinführung enthält KI-erzeugte Stimmen.',
@@ -82,8 +82,8 @@ const expectedByLanguage: Record<Language, ExpectedOverview> = {
         'Whitepaper lesen',
       ],
     },
-    disclosure: {
-      label: 'Vision & Mission',
+    principles: {
+      title: 'Vision & Mission',
       introduction: 'Vision und Mission beschreiben unser langfristiges Ziel und den Weg dorthin.',
       vision: [
         'Unsere Vision',
@@ -99,9 +99,10 @@ const expectedByLanguage: Record<Language, ExpectedOverview> = {
   },
   en: {
     title: 'SkillPilot at a glance',
-    cardDescription: 'The idea behind SkillPilot—listen, watch, or read.',
-    removedCardTagline: 'All knowledge. For everyone.',
-    removedCompactMission: 'SkillPilot makes knowledge navigable—in open knowledge landscapes designed and reviewed by people, who remain responsible for them. Learners and their personal AI receive reliable guidance. Educators gain insight into individual learning progress, enabling them to provide more informed and targeted learning support.',
+    card: {
+      description: 'A curriculum becomes an open map of learning goals. An AI coach guides you through it, and SkillPilot remembers what you can do.',
+      links: ['Read the whitepaper', 'Listen · 6 min', 'Get involved'],
+    },
     formatNavigationLabel: 'Choose a format',
     switchLabel: 'Deutsch',
     audioNotice: 'This audio introduction contains AI-generated voices.',
@@ -127,8 +128,8 @@ const expectedByLanguage: Record<Language, ExpectedOverview> = {
         'Read whitepaper',
       ],
     },
-    disclosure: {
-      label: 'Vision & Mission',
+    principles: {
+      title: 'Vision & Mission',
       introduction: 'Vision and mission describe our long-term goal and the path towards it.',
       vision: [
         'Our vision',
@@ -145,17 +146,11 @@ const expectedByLanguage: Record<Language, ExpectedOverview> = {
 }
 
 const formatIds: FormatId[] = ['audio', 'video', 'whitepaper']
-const rootActionTestIds = [
-  ...formatIds.map((formatId) => `skillpilot-overview-format-${formatId}`),
-  'skillpilot-overview-disclosure-toggle',
+const rootLinks = (language: Language) => [
+  { testId: 'skillpilot-overview-format-whitepaper', href: `/whitepaper/${language}#whitepaper` },
+  { testId: 'skillpilot-overview-format-audio', href: `/whitepaper/${language}?play=audio#audio` },
+  { testId: 'public-landing-action-curriculum-champions', href: '/curricula' },
 ]
-const rootActionSelector = rootActionTestIds
-  .map((testId) => `[data-testid="${testId}"]`)
-  .join(', ')
-const forbiddenNeutralAction: Record<Language, string> = {
-  de: 'Überblick öffnen',
-  en: 'Open overview',
-}
 const whitepaperTableFixtures: Record<Language, { headers: string[], rows: string[][] }> = {
   de: {
     headers: ['Fach', 'Heute geschafft / Pensum', 'Zusätzlicher Planstand'],
@@ -180,12 +175,6 @@ const storyboardFixture = (language: Language) => [
   ...Array.from({ length: 6 }, (_, index) => `## Scene ${index + 1}\n\nScene content ${language} ${index + 1}\n`),
   `![Requires flow](requires-flow.${language}.svg)`,
 ].join('\n')
-
-const rootFormatHref = (language: Language, formatId: FormatId) => {
-  if (formatId === 'video') return `/presentation/${language}`
-  if (formatId === 'audio') return `/whitepaper/${language}?play=audio#audio`
-  return `/whitepaper/${language}#whitepaper`
-}
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-public-overview-'))
@@ -352,294 +341,6 @@ const assertNoHorizontalOverflow = async (page: Page, message: string) => {
     )),
     true,
     message,
-  )
-}
-
-const assertActionsStayInOneRow = async (page: Page, language: Language) => {
-  const actions = page.getByTestId('skillpilot-overview-media-actions').locator(rootActionSelector)
-  assert.equal(await actions.count(), rootActionTestIds.length, `${language}: desktop keeps all four actions`)
-  const positions = await actions.evaluateAll((elements) => elements.map((element) => {
-    const bounds = element.getBoundingClientRect()
-    return { left: bounds.left, right: bounds.right, top: bounds.top }
-  }))
-  assert(
-    positions.every((position) => Math.abs(position.top - positions[0]!.top) <= 1),
-    `${language}: desktop action pills stay in one row`,
-  )
-  assert(
-    positions.every((position, index) => index === 0 || position.left > positions[index - 1]!.left),
-    `${language}: desktop action pills keep their reading order`,
-  )
-
-  const gaps = positions.slice(1).map((position, index) => (
-    position.left - positions[index]!.right
-  ))
-  assert(
-    gaps.every((gap) => Math.abs(gap - gaps[0]!) <= 1),
-    `${language}: Vision & Mission follows Whitepaper with the same pill gap`,
-  )
-}
-
-const assertActionRowStructure = async (page: Page, language: Language) => {
-  const actionRow = page.getByTestId('skillpilot-overview-actions')
-  const actionList = page.getByTestId('skillpilot-overview-media-actions')
-
-  assert.equal(await actionRow.count(), 1, `${language}: the card has one shared action row`)
-  assert.equal(
-    await actionList.evaluate((list) => list.tagName.toLowerCase()),
-    'ul',
-    `${language}: all four actions form one semantic list`,
-  )
-  assert.equal(
-    await actionList.evaluate((list, rowTestId) => (
-      list.parentElement?.getAttribute('data-testid') === rowTestId
-    ), 'skillpilot-overview-actions'),
-    true,
-    `${language}: the action list is the direct content of the shared action row`,
-  )
-  assert.equal(
-    await actionList.locator(':scope > li').count(),
-    rootActionTestIds.length,
-    `${language}: the wrapping sequence has exactly four list items`,
-  )
-  assert.deepEqual(
-    await actionList.locator(':scope > li').evaluateAll((items) => items.map((item) => {
-      const action = item.querySelector(':scope > a, :scope > button')
-      return action?.getAttribute('data-testid') ?? null
-    })),
-    rootActionTestIds,
-    `${language}: Vision & Mission is the fourth pill directly after Whitepaper`,
-  )
-}
-
-const assertMobileActionWrap = async (page: Page, language: Language) => {
-  const actionList = page.getByTestId('skillpilot-overview-media-actions')
-  const actionRects = await actionList.locator(rootActionSelector).evaluateAll((elements) => elements.map((element) => {
-    const bounds = element.getBoundingClientRect()
-    return {
-      bottom: bounds.bottom,
-      left: bounds.left,
-      right: bounds.right,
-      top: bounds.top,
-    }
-  }))
-  const rowBounds = await actionList.evaluate((list) => {
-    const bounds = list.getBoundingClientRect()
-    return { bottom: bounds.bottom, left: bounds.left, right: bounds.right, top: bounds.top }
-  })
-
-  assert.equal(actionRects.length, 4, `${language}: mobile keeps all four actions`)
-  assert(
-    new Set(actionRects.map(({ top }) => Math.round(top))).size > 1,
-    `${language}: actions wrap instead of overflowing on mobile`,
-  )
-  assert(
-    actionRects.every(({ bottom, left, right, top }) => (
-      left >= rowBounds.left - 1
-      && right <= rowBounds.right + 1
-      && top >= rowBounds.top - 1
-      && bottom <= rowBounds.bottom + 1
-    )),
-    `${language}: every wrapped mobile action remains inside the shared row`,
-  )
-}
-
-const assertDesktopActionLayout = async (page: Page, language: Language) => {
-  await assertActionsStayInOneRow(page, language)
-
-  const [rowBounds, firstActionBounds, disclosureRendering] = await Promise.all([
-    page.getByTestId('skillpilot-overview-actions').evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      return { left: bounds.left, right: bounds.right }
-    }),
-    page.getByTestId('skillpilot-overview-format-audio').evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      return { left: bounds.left }
-    }),
-    page.getByTestId('skillpilot-overview-disclosure-toggle').evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      return {
-        marginInlineStart: getComputedStyle(element).marginInlineStart,
-        right: bounds.right,
-      }
-    }),
-  ])
-
-  assert(
-    Math.abs(firstActionBounds.left - rowBounds.left) <= 1,
-    `${language}: desktop keeps the wrapping action sequence left-aligned`,
-  )
-  assert.equal(
-    disclosureRendering.marginInlineStart,
-    '0px',
-    `${language}: the fourth pill has no automatic start margin`,
-  )
-  assert(
-    rowBounds.right - disclosureRendering.right > 16,
-    `${language}: the fourth pill stays beside Whitepaper instead of right-aligning`,
-  )
-}
-
-const readDisclosurePillAppearance = async (page: Page) => (
-  page.getByTestId('skillpilot-overview-disclosure-toggle').evaluate((button) => {
-    const style = getComputedStyle(button)
-    return {
-      backgroundColor: style.backgroundColor,
-      borderColor: style.borderTopColor,
-      borderRadius: style.borderRadius,
-      borderStyle: style.borderTopStyle,
-      borderWidth: style.borderTopWidth,
-      classNames: [...button.classList],
-      color: style.color,
-      fontSize: style.fontSize,
-      fontWeight: style.fontWeight,
-      marginInlineStart: style.marginInlineStart,
-      paddingBlockEnd: style.paddingBlockEnd,
-      paddingBlockStart: style.paddingBlockStart,
-      paddingInlineEnd: style.paddingInlineEnd,
-      paddingInlineStart: style.paddingInlineStart,
-      textDecorationLine: style.textDecorationLine,
-    }
-  })
-)
-
-const assertClosedDisclosurePill = async (page: Page, language: Language) => {
-  const actionPills = page.getByTestId('skillpilot-overview-media-actions').locator(rootActionSelector)
-  const appearances = await actionPills.evaluateAll((elements) => elements.map((element) => {
-    const style = getComputedStyle(element)
-    return {
-      backgroundColor: style.backgroundColor,
-      borderColor: style.borderTopColor,
-      borderRadius: style.borderRadius,
-      borderStyle: style.borderTopStyle,
-      borderWidth: style.borderTopWidth,
-      color: style.color,
-      fontSize: style.fontSize,
-      fontWeight: style.fontWeight,
-      paddingBlockEnd: style.paddingBlockEnd,
-      paddingBlockStart: style.paddingBlockStart,
-      paddingInlineEnd: style.paddingInlineEnd,
-      paddingInlineStart: style.paddingInlineStart,
-      textDecorationLine: style.textDecorationLine,
-    }
-  }))
-  const disclosureAppearance = await readDisclosurePillAppearance(page)
-  const comparableStyleKeys = [
-    'backgroundColor',
-    'borderColor',
-    'borderRadius',
-    'borderStyle',
-    'borderWidth',
-    'color',
-    'fontSize',
-    'fontWeight',
-    'paddingBlockEnd',
-    'paddingBlockStart',
-    'paddingInlineEnd',
-    'paddingInlineStart',
-    'textDecorationLine',
-  ] as const
-
-  assert.equal(appearances.length, rootActionTestIds.length, `${language}: all action pills render`)
-  for (const mediaAppearance of appearances.slice(0, formatIds.length)) {
-    for (const key of comparableStyleKeys) {
-      assert.equal(
-        disclosureAppearance[key],
-        mediaAppearance[key],
-        `${language}: closed disclosure matches media-pill ${key}`,
-      )
-    }
-  }
-
-  for (const className of [
-    'inline-flex',
-    'items-center',
-    'gap-1.5',
-    'rounded-full',
-    'border',
-    'px-2.5',
-    'py-1',
-    'text-xs',
-    'font-medium',
-    'border-border-color',
-    'bg-input-bg',
-    'text-text-secondary',
-  ]) {
-    assert(
-      disclosureAppearance.classNames.includes(className),
-      `${language}: closed disclosure uses the shared ${className} pill class`,
-    )
-  }
-  for (const forbiddenClassName of [
-    'ms-auto',
-    'rounded-sm',
-    'underline-offset-4',
-    'hover:underline',
-    'text-violet-700',
-    'hover:text-violet-900',
-    'dark:text-violet-300',
-    'dark:hover:text-violet-100',
-  ]) {
-    assert(
-      !disclosureAppearance.classNames.includes(forbiddenClassName),
-      `${language}: disclosure avoids standalone-link class ${forbiddenClassName}`,
-    )
-  }
-  assert.equal(
-    disclosureAppearance.marginInlineStart,
-    '0px',
-    `${language}: closed disclosure has no right-alignment margin`,
-  )
-  assert.equal(
-    disclosureAppearance.textDecorationLine,
-    'none',
-    `${language}: closed disclosure has no text-link underline`,
-  )
-
-  return disclosureAppearance
-}
-
-const assertDisclosureColumns = async (
-  page: Page,
-  language: Language,
-  mode: 'stacked' | 'columns',
-) => {
-  const [visionBounds, missionBounds] = await Promise.all([
-    page.getByTestId('skillpilot-overview-vision').evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      return { bottom: bounds.bottom, left: bounds.left, top: bounds.top, width: bounds.width }
-    }),
-    page.getByTestId('skillpilot-overview-mission').evaluate((element) => {
-      const bounds = element.getBoundingClientRect()
-      return { bottom: bounds.bottom, left: bounds.left, top: bounds.top, width: bounds.width }
-    }),
-  ])
-
-  if (mode === 'stacked') {
-    assert(
-      missionBounds.top > visionBounds.bottom,
-      `${language}: below 850px mission is stacked after vision`,
-    )
-    assert(
-      Math.abs(missionBounds.left - visionBounds.left) <= 1
-      && Math.abs(missionBounds.width - visionBounds.width) <= 1,
-      `${language}: below 850px both disclosure sections use the same column`,
-    )
-    return
-  }
-
-  assert(
-    Math.abs(missionBounds.top - visionBounds.top) <= 1,
-    `${language}: from 850px vision and mission start in one row`,
-  )
-  assert(
-    missionBounds.left > visionBounds.left + visionBounds.width,
-    `${language}: from 850px mission is the second column`,
-  )
-  const columnRatio = missionBounds.width / visionBounds.width
-  assert(
-    columnRatio >= 1.4 && columnRatio <= 1.6,
-    `${language}: the wider mission column keeps the intended 0.8/1.2 proportion`,
   )
 }
 
@@ -904,480 +605,37 @@ try {
     await page.goto(`${origin}/`)
     const overviewEntry = page.getByTestId('skillpilot-overview-entry')
     await overviewEntry.waitFor()
+    assert.equal(await overviewEntry.getAttribute('href'), null, `${language}: the card is not one enclosing link`)
+    const vision = expected.principles.vision[1]
+    assert.equal((await page.getByTestId('skillpilot-overview-heading').innerText()).replace(/\s+/gu, ' ').trim(), vision, `${language}: the vision is the title of the card and open to read`)
+    assert.equal(await page.getByTestId('skillpilot-overview-card-description').innerText(), expected.card.description)
+    assert.equal(await page.locator('audio, video').count(), 0, 'the start page has no player of its own')
+    const rootActions = page.getByTestId('skillpilot-overview-actions')
     assert.equal(
-      await overviewEntry.getAttribute('href'),
-      null,
-      `${language}: the overview container is not one enclosing link`,
-    )
-    assert.equal(
-      await overviewEntry.locator(
-        'a, button, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])',
-      ).count(),
-      4,
-      `${language}: the root card has three media links and one disclosure button`,
-    )
-    const mediaActions = overviewEntry.locator('a[data-testid^="skillpilot-overview-format-"]')
-    assert.equal(
-      await mediaActions.count(),
-      3,
-      `${language}: the three existing media actions remain links`,
-    )
-    const disclosureButton = overviewEntry.getByTestId('skillpilot-overview-disclosure-toggle')
-    assert.equal(
-      await disclosureButton.count(),
-      1,
-      `${language}: the disclosure is one separate control`,
-    )
-    assert.equal(
-      await disclosureButton.evaluate((button) => button.tagName.toLowerCase()),
-      'button',
-      `${language}: the disclosure uses a semantic button`,
-    )
-    assert.equal(await disclosureButton.getAttribute('type'), 'button')
-    assert.equal(
-      await disclosureButton.evaluate((button) => button.closest('a') === null),
-      true,
-      `${language}: the disclosure button is not nested in a navigation link`,
-    )
-    const overviewHeadingClasses = await page
-      .getByTestId('skillpilot-overview-heading')
-      .evaluate((heading) => [...heading.classList])
-    for (const interactionClass of [
-      'group-hover:text-emerald-700',
-      'group-focus-within:text-emerald-700',
-      'dark:group-hover:text-emerald-300',
-      'dark:group-focus-within:text-emerald-300',
-    ]) {
-      assert(
-        overviewHeadingClasses.includes(interactionClass),
-        `${language}: overview heading uses the green emerald interaction class ${interactionClass}`,
-      )
-    }
-    assert(
-      overviewHeadingClasses.every((className) => !className.includes('violet')),
-      `${language}: overview heading has no purple interaction color`,
-    )
-    await page.mouse.move(374, 899)
-    await flushBrowserEffects(page)
-    const [restingCardBoxShadow, restingDisclosureBoxShadow, cardFrameClasses] = await Promise.all([
-      overviewEntry.evaluate((card) => getComputedStyle(card).boxShadow),
-      disclosureButton.evaluate((button) => getComputedStyle(button).boxShadow),
-      overviewEntry.evaluate((card) => [...card.classList]),
-    ])
-    assert(
-      cardFrameClasses.includes('hover:border-emerald-400/70')
-      && cardFrameClasses.includes('focus-within:border-emerald-500'),
-      `${language}: the overview card uses a single emerald interaction border`,
-    )
-    assert(
-      !cardFrameClasses.some((className) => className.startsWith('focus-within:ring')),
-      `${language}: the overview card has no second focus-within ring`,
-    )
-    await assertActionRowStructure(page, language)
-    const closedDisclosureAppearance = await assertClosedDisclosurePill(page, language)
-    assert.equal(await page.locator('audio, video').count(), 0, 'the root has no parallel media player')
-    const cardDescription = overviewEntry.getByTestId('skillpilot-overview-card-description')
-    assert.equal(
-      await cardDescription.textContent(),
-      expected.cardDescription,
-      `${language}: closed card uses the exact factual overview subtitle`,
-    )
-    assert(await cardDescription.isVisible(), `${language}: factual overview subtitle is immediately visible`)
-    assert.equal(
-      await overviewEntry.getByTestId('skillpilot-overview-card-tagline').count(),
-      0,
-      `${language}: the former compact vision tagline is removed from the closed card`,
-    )
-    assert.equal(
-      await overviewEntry.getByText(expected.removedCompactMission, { exact: true }).count(),
-      0,
-      `${language}: the former compact mission is absent rather than repeated`,
-    )
-    const fullVisionTagline = overviewEntry.getByText(expected.removedCardTagline, { exact: true })
-    assert.equal(
-      await fullVisionTagline.count(),
-      1,
-      `${language}: the former visible tagline remains only as full vision copy`,
-    )
-    assert(
-      await fullVisionTagline.isHidden(),
-      `${language}: the vision tagline is not visible while the disclosure is closed`,
-    )
-    const overviewEntryText = await overviewEntry.textContent()
-    for (const visibleText of [
-      expected.title,
-      ...Object.values(expected.formats).map((format) => format[1]),
-    ]) {
-      assert(
-        overviewEntryText?.includes(visibleText),
-        `${language}: root overview entry exposes ${visibleText}`,
-      )
-    }
-    assert(
-      !overviewEntryText?.includes(forbiddenNeutralAction[language]),
-      `${language}: the root card has no neutral overview action`,
-    )
-    const actionListLabel = await overviewEntry
-      .getByTestId('skillpilot-overview-media-actions')
-      .evaluate((list) => {
-        const labelledBy = list.getAttribute('aria-labelledby')
-        return {
-          labelledBy,
-          labelText: labelledBy
-            ? document.getElementById(labelledBy)?.textContent?.trim() ?? null
-            : null,
-        }
-      })
-    assert(actionListLabel.labelledBy, `${language}: root action list references its card heading`)
-    assert.equal(
-      actionListLabel.labelText,
-      expected.title,
-      `${language}: all four actions share the localized overview heading as accessible name`,
-    )
-    await assertMobileActionWrap(page, language)
-
-    assert.equal(await disclosureButton.getAttribute('aria-expanded'), 'false')
-    assert.equal(
-      (await disclosureButton.innerText()).trim(),
-      expected.disclosure.label,
-      `${language}: the closed disclosure has its exact localized label`,
-    )
-    const controlledPanelId = await disclosureButton.getAttribute('aria-controls')
-    assert(controlledPanelId, `${language}: the disclosure identifies its controlled panel`)
-    const disclosurePanel = overviewEntry.getByTestId('skillpilot-overview-disclosure-panel')
-    assert.equal(
-      await disclosurePanel.getAttribute('id'),
-      controlledPanelId,
-      `${language}: aria-controls resolves to the inline disclosure panel`,
-    )
-    assert.notEqual(
-      await disclosurePanel.getAttribute('hidden'),
-      null,
-      `${language}: the controlled panel is hidden by default`,
-    )
-    assert(await disclosurePanel.isHidden(), `${language}: the full copy is not displayed initially`)
-    const disclosureIntroduction = disclosurePanel.getByTestId(
-      'skillpilot-overview-disclosure-introduction',
-    )
-    assert.equal(
-      await disclosureIntroduction.textContent(),
-      expected.disclosure.introduction,
-      `${language}: disclosure contains the exact localized long-term-goal clarification`,
-    )
-    assert(
-      await disclosureIntroduction.isHidden(),
-      `${language}: long-term-goal clarification is initially hidden with the disclosure`,
-    )
-    assert.equal(
-      await disclosurePanel.evaluate((panel) => panel.closest('[data-testid="skillpilot-overview-entry"]') !== null),
-      true,
-      `${language}: the controlled panel stays inside the same overview card`,
-    )
-    assert.equal(
-      await overviewEntry.getByRole('dialog').count(),
-      0,
-      `${language}: the disclosure does not create a dialog`,
-    )
-
-    const disclosureIcon = disclosureButton.getByTestId('skillpilot-overview-disclosure-icon')
-    assert.equal(await disclosureIcon.count(), 1, `${language}: disclosure has one leading Compass icon`)
-    assert.equal(
-      await disclosureIcon.evaluate((icon) => icon.tagName.toLowerCase()),
-      'svg',
-      `${language}: the leading Compass icon is an SVG`,
-    )
-    assert.equal(
-      await disclosureIcon.getAttribute('aria-hidden'),
-      'true',
-      `${language}: the decorative Compass icon is hidden from assistive technology`,
-    )
-    assert(
-      (await disclosureIcon.getAttribute('class'))?.split(/\s+/u).includes('lucide-compass'),
-      `${language}: the leading symbol is the intended Compass icon`,
-    )
-    const disclosureChevron = disclosureButton.getByTestId('skillpilot-overview-disclosure-chevron')
-    assert.equal(await disclosureChevron.count(), 1, `${language}: the disclosure has one chevron`)
-    assert.equal(
-      await disclosureChevron.evaluate((chevron) => chevron.tagName.toLowerCase()),
-      'svg',
-      `${language}: the visual state marker is an SVG chevron`,
-    )
-    assert.equal(
-      await disclosureChevron.getAttribute('aria-hidden'),
-      'true',
-      `${language}: the decorative chevron is hidden from assistive technology`,
-    )
-    assert(
-      !(await disclosureChevron.getAttribute('class'))?.split(/\s+/u).includes('rotate-180'),
-      `${language}: the closed chevron points down`,
+      await rootActions.evaluate((list) => document.getElementById(list.getAttribute('aria-labelledby') ?? '')?.textContent),
+      vision,
+      `${language}: the links are named by the heading of the card`,
     )
     assert.deepEqual(
-      await disclosureButton.locator(':scope > *').evaluateAll((children) => children.map((child) => (
-        child.getAttribute('data-testid')
-        ?? (child.tagName.toLowerCase() === 'span' ? 'visible-label' : null)
-      ))),
-      [
-        'skillpilot-overview-disclosure-icon',
-        'visible-label',
-        'skillpilot-overview-disclosure-chevron',
-      ],
-      `${language}: Compass, constant label and state chevron keep their visual order`,
+      await overviewEntry.locator('a, button, input, select, textarea, [role="button"]').evaluateAll((elements) => elements.map((element) => ({
+        testId: element.getAttribute('data-testid'), href: element.getAttribute('href'), target: element.getAttribute('target'),
+        label: (element as HTMLElement).innerText.trim(),
+      }))),
+      rootLinks(language).map(({ testId, href }, index) => ({ testId, href, target: null, label: expected.card.links[index] })),
+      `${language}: the card has three plain links in this order`,
     )
-
-    for (const [sectionName, [heading, tagline, description]] of Object.entries({
-      vision: expected.disclosure.vision,
-      mission: expected.disclosure.mission,
-    })) {
-      assert.equal(
-        await disclosurePanel.getByRole('heading', {
-          name: heading,
-          exact: true,
-          includeHidden: true,
-        }).count(),
-        1,
-        `${language}: ${sectionName} has its exact localized heading`,
-      )
-      assert.equal(
-        await disclosurePanel.getByText(tagline, { exact: true }).count(),
-        1,
-        `${language}: ${sectionName} has its exact localized tagline`,
-      )
-      assert.equal(
-        await disclosurePanel.getByText(description, { exact: true }).count(),
-        1,
-        `${language}: ${sectionName} has its exact localized full text`,
-      )
+    for (const { testId } of rootLinks(language)) await assertFocusable(page, `[data-testid="${testId}"]`)
+    for (const width of [375, 850]) {
+      await page.setViewportSize({ width, height: 900 })
+      await assertNoHorizontalOverflow(page, `${language}: the card fits ${width} px`)
     }
-
-    for (const formatId of formatIds) {
-      const formatLink = page.getByTestId(`skillpilot-overview-format-${formatId}`)
-      assert.equal(
-        await formatLink.getAttribute('href'),
-        rootFormatHref(language, formatId),
-        `${language}: root ${formatId} action has its exact direct target`,
-      )
-      assert.equal(
-        await formatLink.getAttribute('target'),
-        null,
-        `${language}: root ${formatId} action opens in the same tab`,
-      )
-      assert.equal(
-        await formatLink.getAttribute('aria-label'),
-        `${expected.formats[formatId][1]}: ${expected.formats[formatId][3]}`,
-        `${language}: root ${formatId} action has a localized accessible name`,
-      )
-      await assertFocusable(page, `[data-testid="skillpilot-overview-format-${formatId}"]`)
-    }
-
-    const unchangedRootUrl = page.url()
-    await assertNoHorizontalOverflow(page, `${language}: closed root card has no mobile overflow`)
-    await page.keyboard.press('Tab')
-    assert.equal(
-      await disclosureButton.evaluate((button) => document.activeElement === button),
-      true,
-      `${language}: Tab moves from the final media link to the disclosure button`,
-    )
-    await page.keyboard.press('Enter')
-    await disclosurePanel.waitFor({ state: 'visible' })
-    await flushBrowserEffects(page)
-    const openDisclosureAppearance = await readDisclosurePillAppearance(page)
-    for (const activeClassName of [
-      'border-emerald-300',
-      'bg-emerald-50/80',
-      'text-emerald-900',
-    ]) {
-      assert(
-        openDisclosureAppearance.classNames.includes(activeClassName),
-        `${language}: open disclosure uses active class ${activeClassName}`,
-      )
-    }
-    for (const closedClassName of [
-      'border-border-color',
-      'bg-input-bg',
-      'text-text-secondary',
-    ]) {
-      assert(
-        !openDisclosureAppearance.classNames.includes(closedClassName),
-        `${language}: open disclosure replaces closed class ${closedClassName}`,
-      )
-    }
-    assert.notEqual(
-      openDisclosureAppearance.backgroundColor,
-      closedDisclosureAppearance.backgroundColor,
-      `${language}: open disclosure has a visibly distinct emerald background`,
-    )
-    assert.notEqual(
-      openDisclosureAppearance.borderColor,
-      closedDisclosureAppearance.borderColor,
-      `${language}: open disclosure has a visibly distinct emerald border`,
-    )
-    assert.equal(
-      openDisclosureAppearance.borderRadius,
-      closedDisclosureAppearance.borderRadius,
-      `${language}: open disclosure retains the same rounded pill geometry`,
-    )
-    const [focusedCardRendering, focusedDisclosureRendering] = await Promise.all([
-      overviewEntry.evaluate((card) => {
-        const style = getComputedStyle(card)
-        return {
-          borderWidths: [
-            style.borderTopWidth,
-            style.borderRightWidth,
-            style.borderBottomWidth,
-            style.borderLeftWidth,
-          ],
-          boxShadow: style.boxShadow,
-          focusWithin: card.matches(':focus-within'),
-        }
-      }),
-      disclosureButton.evaluate((button) => ({
-        active: document.activeElement === button,
-        boxShadow: getComputedStyle(button).boxShadow,
-        focusVisible: button.matches(':focus-visible'),
-      })),
-    ])
-    assert(focusedCardRendering.focusWithin, `${language}: the open card contains keyboard focus`)
-    assert(
-      focusedCardRendering.borderWidths.every((width) => width === '1px'),
-      `${language}: the focused overview card keeps exactly one 1px border`,
-    )
-    assert.equal(
-      focusedCardRendering.boxShadow,
-      restingCardBoxShadow,
-      `${language}: focusing the disclosure adds no outer card ring`,
-    )
-    assert(
-      focusedDisclosureRendering.active && focusedDisclosureRendering.focusVisible,
-      `${language}: the disclosure button itself retains keyboard focus visibility`,
-    )
-    assert.notEqual(
-      focusedDisclosureRendering.boxShadow,
-      restingDisclosureBoxShadow,
-      `${language}: the keyboard-focused disclosure retains its local focus ring`,
-    )
-    assert.equal(await disclosureButton.getAttribute('aria-expanded'), 'true')
-    assert.equal(await disclosurePanel.getAttribute('hidden'), null)
-    assert.equal(
-      (await disclosureButton.innerText()).trim(),
-      expected.disclosure.label,
-      `${language}: opening preserves the constant disclosure label`,
-    )
-    assert(
-      (await disclosureChevron.getAttribute('class'))?.split(/\s+/u).includes('rotate-180'),
-      `${language}: opening turns the chevron upward`,
-    )
-    assert.equal(page.url(), unchangedRootUrl, `${language}: opening performs no navigation`)
-    assert.equal(context.pages().length, 1, `${language}: opening creates no popup or new page`)
-    assert.equal(
-      await page.locator('[role="dialog"]').count(),
-      0,
-      `${language}: opening remains inline and creates no modal`,
-    )
-    assert(
-      await disclosureIntroduction.isVisible(),
-      `${language}: opened panel displays the long-term-goal clarification`,
-    )
-    for (const statement of [expected.disclosure.vision, expected.disclosure.mission]) {
-      for (const exactCopy of statement) {
-        assert(
-          await disclosurePanel.getByText(exactCopy, { exact: true }).isVisible(),
-          `${language}: opened panel displays ${exactCopy}`,
-        )
-      }
-    }
-    await assertDisclosureColumns(page, language, 'stacked')
-    await assertNoHorizontalOverflow(page, `${language}: open root card has no mobile overflow`)
-
-    // Disclosure state is intentionally local to this render and is never
-    // persisted across a reload or a fresh visit to the root route.
-    await page.reload()
-    await overviewEntry.waitFor()
-    await disclosurePanel.waitFor({ state: 'hidden' })
-    assert.equal(
-      await disclosureButton.getAttribute('aria-expanded'),
-      'false',
-      `${language}: reload restores the initially closed disclosure`,
-    )
-    assert.notEqual(
-      await disclosurePanel.getAttribute('hidden'),
-      null,
-      `${language}: reload does not persist the open panel`,
-    )
-    assert.equal(
-      (await disclosureButton.innerText()).trim(),
-      expected.disclosure.label,
-      `${language}: reload preserves the same constant disclosure label`,
-    )
-
-    await disclosureButton.click()
-    await disclosurePanel.waitFor({ state: 'visible' })
-    await disclosureButton.focus()
-    await page.keyboard.press('Space')
-    await disclosurePanel.waitFor({ state: 'hidden' })
-    const reclosedDisclosureClasses = await disclosureButton.evaluate((button) => [...button.classList])
-    assert.equal(await disclosureButton.getAttribute('aria-expanded'), 'false')
-    assert.notEqual(await disclosurePanel.getAttribute('hidden'), null)
-    assert.equal(
-      (await disclosureButton.innerText()).trim(),
-      expected.disclosure.label,
-      `${language}: Space closes without changing the disclosure label`,
-    )
-    assert(
-      reclosedDisclosureClasses.includes('border-border-color')
-      && reclosedDisclosureClasses.includes('bg-input-bg')
-      && reclosedDisclosureClasses.includes('text-text-secondary'),
-      `${language}: Space restores the calm neutral media-pill styling`,
-    )
-    assert(
-      !reclosedDisclosureClasses.includes('border-emerald-300')
-      && !reclosedDisclosureClasses.includes('bg-emerald-50/80')
-      && !reclosedDisclosureClasses.includes('text-emerald-900'),
-      `${language}: Space removes the emerald active styling`,
-    )
-    assert(
-      !(await disclosureChevron.getAttribute('class'))?.split(/\s+/u).includes('rotate-180'),
-      `${language}: closing restores the downward chevron`,
-    )
-    assert.equal(page.url(), unchangedRootUrl, `${language}: closing performs no navigation`)
-    await assertNoHorizontalOverflow(page, `${language}: reclosed root card has no mobile overflow`)
-
-    await page.setViewportSize({ width: 849, height: 900 })
-    await page.goto(`${origin}/`)
-    await page.getByTestId('skillpilot-overview-entry').waitFor()
-    await page.getByTestId('skillpilot-overview-disclosure-toggle').click()
-    await page.getByTestId('skillpilot-overview-disclosure-panel').waitFor({ state: 'visible' })
-    await assertDisclosureColumns(page, language, 'stacked')
-    await assertNoHorizontalOverflow(page, `${language}: open card has no overflow below 850px`)
-
-    await page.setViewportSize({ width: 850, height: 900 })
-    await page.goto(`${origin}/`)
-    await page.getByTestId('skillpilot-overview-entry').waitFor()
-    await assertDesktopActionLayout(page, language)
-    await page.getByTestId('skillpilot-overview-disclosure-toggle').click()
-    await page.getByTestId('skillpilot-overview-disclosure-panel').waitFor({ state: 'visible' })
-    await assertDesktopActionLayout(page, language)
-    await assertDisclosureColumns(page, language, 'columns')
-    await assertNoHorizontalOverflow(page, `${language}: two-column card has no overflow from 850px`)
     await page.setViewportSize({ width: 375, height: 900 })
 
-    const movieLink = page.getByTestId('skillpilot-overview-format-video')
-    await movieLink.click()
+    // The presentation keeps its address, although the start page no longer leads there.
+    await page.goto(`${origin}/presentation/${language}`)
     await assertPresentationPlaying(page, language)
-    assert.equal(context.pages().length, 1, 'on narrow screens the film plays in the current tab')
-    await page.goBack()
-    await movieLink.waitFor()
-    await page.setViewportSize({ width: 1280, height: 900 })
-    const [movieTab] = await Promise.all([page.waitForEvent('popup'), movieLink.click()])
-    try {
-      await assertPresentationPlaying(movieTab, language)
-      assert.equal(await movieTab.evaluate(() => window.opener), null)
-      assert.equal(page.url(), `${origin}/`, 'the desktop film leaves the homepage in its original tab')
-    } finally {
-      await movieTab.close()
-    }
-    await page.setViewportSize({ width: 375, height: 900 })
 
-    // The remaining entry points focus their section in the shared overview document.
+    // Both ways into the overview page focus their section there.
     for (const formatId of ['audio', 'whitepaper'] as const) {
       await page.goto(`${origin}/`)
       await page.getByTestId(`skillpilot-overview-format-${formatId}`).click()
@@ -1404,6 +662,11 @@ try {
     await page.goto(`${origin}/whitepaper/${language}`)
     await markdownResponse
     await page.locator('#whitepaper .prose').waitFor()
+    const principles = page.getByTestId('skillpilot-overview-principles')
+    assert.equal(await principles.getByRole('heading', { level: 2 }).innerText(), expected.principles.title)
+    for (const text of [expected.principles.introduction, ...expected.principles.vision.slice(1), ...expected.principles.mission.slice(1)]) {
+      assert(await principles.getByText(text, { exact: true }).isVisible(), `${language}: the overview page says in full: ${text}`)
+    }
     const whitepaperTable = page.locator('#whitepaper .prose').getByRole('table')
     await whitepaperTable.waitFor()
     assert.equal(await whitepaperTable.count(), 1, `${language}: GFM renders one semantic table`)

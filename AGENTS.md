@@ -203,13 +203,22 @@ Strahlungsgesetz vollständig zu verstehen. Der Boltzmann-Faktor ist quasi eine 
 muss." The course lies in `curricula/DE/SkillPilot/Strahlungsgesetz` ([README](curricula/DE/SkillPilot/Strahlungsgesetz/README.md)).
 Part I leads to the Boltzmann factor and Part II to the law. Both languages are bound by `bilingualCheck: "gate"`.
 
-- **The lecture notes are not public.** Name them as unpublished lecture notes of the Product Owner, and never copy a
-  passage, a picture or a file from them into the repository.
+- **The lecture is published with the course.** On 31 December 2026 the Product Owner released it: "ja, nimm die Vorlesung
+  unter CC BY 4.0 mit auf (Englisch und Deutsch)". Text and pictures lie in `lecture/` of the course folder, and
+  `app/scripts/deployLectures.ts` makes the page `/lectures/planck` from them. A block links its chapter. The lecture is an
+  offer: the course stays complete without it, and no goal, task or coach asks a learner to open it. A change of the text in
+  one language needs the same change in the other.
 - **No integrals.** Scaling gives the growth with the fourth power of the temperature and the displacement of the peak.
 - **Every picture is computed.** `render_figures.py` in the course folder draws them from the formulas of the course. A
   changed picture needs a new visual review.
-- **Scoring.** Each indispensable performance has one core step without points for less than the whole. It is worth more than
-  the points a passing paper may lose.
+- **Scoring.** Each indispensable performance has one core step. It earns nothing without its decisive idea, and its criterion
+  names the price of a smaller gap. It is worth more than the points a passing paper may lose. No lesson works the decisive
+  idea out in this form, because the coach practises what the lessons show.
+- **The course fits the lecture.** On 31 December 2026 the Product Owner asked for it: "bitte stelle sicher, dass der Kurs
+  zur Strahlungsphysik gut zu dieser Vorlesung passt." The three factors of the law now come in the order of the lecture
+  (count the modes, energy in portions, occupation of a mode), names, symbols and sample numbers agree, and the block *From
+  sunlight to sight* was added. When the lecture changes, compare the course with it again. The closing tasks kept their IDs:
+  a stored pass keeps the fingerprint of the edition that was taken.
 - **Tools.** Standalone courses are registered in `scripts/config/unit-courses.json`. The packet, evidence, understanding
   and walk scripts take the course with `--course planck`; without the option they work on Linear Algebra. A third course of
   this kind is one more entry there.
@@ -240,23 +249,25 @@ criteria stand in the
   its block. The level, the chats and the walk of the whole course keep their
   evidence, because the coach gets the comics only when a learner selects them
   as a package (Product Owner, 23 December 2026).
-- **Public map.** A course appears under "Lernkarte erkunden" once it has
-  M8. M9 unlocks and disables nothing. Trials with real learners remain a
-  separate sign outside the ladder. The map opens in the Cockpit without
-  signing in (`/explorer?l=<landscape>`, a school course with `&course=`,
-  courses listed in `app/src/utils/publicLearningMap.ts`). It is the same
-  surface a learner knows and neither reads nor writes anything about a
-  learner. It starts with the choice of courses (`&map=courses`): every
-  finished course is a box of the same form, filtered by subject and by level,
-  and one click opens the course (Product Owner, 28 December 2026). The
-  address of a course with `&map=1` opens its map at once. In this choice the
-  sign and the name tell the subject, and the colour only helps, because
-  nobody tells more than about eight colours apart. Mathematics, computer
-  science and each natural science have a colour of their own. All other
-  subjects share one colour per field: languages, social sciences, art and
-  music. A foreign language has letters as its sign, for example "En" (Product
-  Owner, 28 December 2026). "Andere Curricula" leads to the choice of all
-  other curricula.
+- **Public map.** A course appears under "Lernkarte erkunden" once it has M8.
+  M9 unlocks and disables nothing. Trials with real learners remain a separate
+  sign outside the ladder. The map opens in the Cockpit without signing in
+  (`/explorer?l=<landscape>`, a school course with `&course=`, courses listed
+  in `app/src/utils/publicLearningMap.ts`). It is the same surface a learner
+  knows and neither reads nor writes anything about a learner. It starts with
+  the choice of courses (`&map=courses`): every finished course is a box of the
+  same form, filtered by subject and by level, and one click opens the course
+  (Product Owner, 28 December 2026). The address of a course with `&map=1`
+  opens its map at once. "Jetzt lernen" in the header leads from every map into
+  the setup, and closing the choice leads back to the start page, because no
+  course has been chosen yet (31 December 2026). In this choice the sign and
+  the name tell the subject, and the colour only helps, because nobody tells
+  more than about eight colours apart. Mathematics, computer science and each
+  natural science have a colour of their own. All other subjects share one
+  colour per field: languages, social sciences, art and music. A foreign
+  language has letters as its sign, for example "En" (Product Owner, 28
+  December 2026). "Andere Curricula" leads to the choice of all other
+  curricula.
 - **What a box of the map shows.** A box tells about its inside. A box that
   holds further units names them instead of only counting them. A goal shows
   its own picture, a unit the picture of one of its goals, and no two boxes
@@ -270,6 +281,45 @@ criteria stand in the
   (`check:goal-visualization-assets` compares them). Whatever is added to a
   page of SkillPilot for its looks carries information about the subject
   (Product Owner, 28 December 2026).
+- **What a map may load.** A visitor loads the chosen course and nothing else.
+  The catalogs of all subjects wait for the setup. The reasons of all goals,
+  more than 30 MB per subject, wait until a goal card of this subject can be
+  seen. The server compresses scripts, styles, vector images and the curriculum
+  data (`server.compression` and `CurriculumDataCompressionFilter`). The
+  answers of the coach endpoints, of OAuth and of the learning record stay as
+  they are. Without these rules the way from the start page to one course map
+  loaded 198 MB (31 December 2026).
+- **The start page.** It answers in this order: what SkillPilot is (the story),
+  how learning with it feels (the film beside "Jetzt lernen"), what there is to
+  learn (the courses), what teachers find (comics, goal books, course plans),
+  and the idea behind it. The first sentence of the story says what SkillPilot
+  is. A phone and a tablet show "Jetzt lernen" without scrolling, a flat laptop
+  window shows the stations of the story, and every view that opens from here
+  begins at its top (31 December 2026). Each link stands there once; only the
+  choice of courses is reached from the story and from the courses. The courses
+  are the boxes of the map with their colours and signs: a school subject opens
+  the choice of courses with this subject, a course outside the school opens
+  its map at once. A subject appears there as soon as one of its courses is
+  finished (`startPageCourses`). The English page begins with the courses
+  outside the school, because the Gymnasium belongs to the German-speaking
+  countries. One sentence says what it costs and what a learner needs, with the
+  subscription and Windows where they are needed, and names no lane that is
+  only being tried out. A film, a picture or a link that shows an older state
+  leaves the page and keeps its address. The picture that others see when a
+  link to SkillPilot is shared begins with the idea; it is
+  `docs/readme/social-preview.png`, with a copy in `app/public/images/`
+  (Product Owner, 30 December 2026).
+- **The terms before the start.** One accepts the full Terms under `/legal`.
+  The step before the start shows only their short form, for everybody who
+  begins: free of charge, the ID is the only key, deletion after 365 days
+  without use, the coach runs with the AI provider under its rules and prices
+  and from 18 with Claude, AI makes mistakes. It names what could surprise a
+  learner, in the words of a learner, and leads to the full text and to the
+  privacy notice. Every further detail belongs into the full text. The checkbox
+  and the button stand on the first phone screen, and
+  `testPublicLandingContractUi.tsx` keeps them there. Only somebody who accepted
+  an earlier version is told what is new. A shorter or clearer short form is no
+  new version of the Terms and asks nobody again (31 December 2026).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,
@@ -281,7 +331,7 @@ criteria stand in the
   and with reduced motion it waits for a click. After a change measure it in a
   real browser on Windows. `scripts/make_landing_story_pictures.py` renews the
   cards (Product Owner, 28 December 2026).
-- **The learning scene.** The scene "Coach" of the story opens a film of about
+- **The learning scene.** The button beside "Jetzt lernen" opens a film of about
   70 seconds, which `/coaching` shows on its own page. It has no video file:
   the browser draws it on the map of the story, and only the voices are loaded,
   after the click and below 500 KB per language. It follows a test conversation
@@ -311,8 +361,9 @@ criteria stand in the
   their own map. The address itself never says anything about a learner
   (27 December 2026). The server computes the path
   (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
-  and no catalog. The links named on the start page and in the map stand in
-  `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview
+  and no catalog. The links named in the choice of courses and on a path stand
+  in `goalPathExamples` (`app/src/utils/publicLearningMap.ts`), the start page
+  leads to one path through its story; the preview
   images come from `npm --prefix app run render:goal-path-previews`. A course
   still in progress says so on its paths. The path view replaced the
   technical requirement view of the Explorer; do not rebuild that view.
@@ -566,12 +617,20 @@ Rules for every agent that adds or changes comics:
   question with its answer, the way on. What machines need goes into the head
   (JSON-LD `LearningResource`, `hreflang`, licence, Open Graph) and into the
   files (XMP), not onto the page.
+- **The collection is the choice of a course.** The Product Owner clicked
+  "Ideen-Comics" and landed at Linear Algebra, although other subjects have
+  comics too (31 December 2026). `/comics` shows one card per course and no
+  single comic; the courses of the visitor's own school system stand first.
 - **A trail leads up.** The Product Owner asked for breadcrumbs that explain
-  themselves (23 December 2026), because nothing led up from an overview. Every
-  page below the collection shows its way above the title, for example "Idea
-  comics › Linear Algebra › (the unit's title) › Comic 1 of 7". Each name is
-  the heading of the page it leads to, never a unit code. The page itself
-  stands last without a link, and no link leads to the page it stands on.
+  themselves (23 December 2026), because nothing led up from an overview, and a
+  way back to the start page that works (31 December 2026). Every page shows its
+  way above the title, for example "SkillPilot › Idea comics › Linear Algebra ›
+  (the unit's title) › Comic 1 of 7". Each name is the heading of the page it
+  leads to, never a unit code. The page itself stands last without a link, and
+  no link leads to the page it stands on. A step up leads to the place the
+  visitor came from: from the collection to the start page's box for teachers
+  (`/#teaching`), where the browser's back button ends as well, and from a unit
+  to its section in the course.
 - **The sheet pulls.** Page 1 is the comic and the invitation with the QR code
   that resolves Pilot's closing question; page 2 holds the notes for teachers.
   All content lies inside the area A4 and US Letter share.
@@ -1893,11 +1952,12 @@ notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
 publisher "enpasos" and has listing and picker texts in a learner's words;
 the Product Owner approved these texts and the eight portal cases on
 8 December 2026, together with the privacy and terms wording in two parts:
-the sentences on the inactivity period (held, see above) and the fourteen
+the sentences on the inactivity period (held, see above) and the
 sentences that call the plugin available in OpenAI's public directory, which
 are true only from the publication on and wait in
 `submission/approved-directory-wording.md` for that day, with a new terms
-version. The review suite has five positive and three negative portal
+version (fourteen then, ten since the short form of the Terms of
+31 December 2026). The review suite has five positive and three negative portal
 cases and eleven internal ones. The three negatives call no SkillPilot tool
 (an unrelated question, permanent credentials offered in chat, a change of
 the Personal Curriculum asked for in chat) and the earlier ones continue as
@@ -6863,12 +6923,14 @@ explicit final confirmation required by **Human-tested**. See the binding
 **Quality status filter (Product Owner decision, 17 November 2026).** The
 statuses form a ladder: experimental, machine QA, human trial in progress,
 human-tested. The filter names a minimum and keeps the chosen step and every
-later one, in the learning start, the course organization and the curricula
-overview alike. The learning start presets machine QA; a curriculum without a
-status appears only under "All" and is never preselected merely because the
-filter leaves it as the only option. A category whose curricula carry no status
-shows all of them with the filter disabled. The backend reads the status file
-only under the rules version the generator writes
+later one, in the learning start, the course organization and the choice of a
+new Champion role alike. The overview on the curricula page has had no filter
+since 31 December 2026 (Product Owner decision), because its stairs already sort
+the subjects by their level. The learning start presets machine QA; a curriculum
+without a status appears only under "All" and is never preselected merely
+because the filter leaves it as the only option. A category whose curricula
+carry no status shows all of them with the filter disabled. The backend reads
+the status file only under the rules version the generator writes
 (`RepositoryCurriculumQualitySnapshotProvider.CURRENT_RULES_VERSION`, bound to
 the checked-in status file by a test): raise both together, otherwise every M7
 subject loses its public quality status.
@@ -6891,8 +6953,8 @@ fallback. The preset of the learning start is unchanged, so "Sprachen &
 Weiterbildung" offers its experimental curricula one step lower and says so.
 
 **Champion page milestone display (12 December 2026; M9 on 25 December
-2026).** The Gymnasium legend explains M0 to M9, and each subject with blocks
-says how many of them have M9. A course built with units can carry a
+2026).** The page explains M0 to M9, and each subject with blocks says how many
+of them have M9. A course built with units can carry a
 course-specific evidence profile for M1 through M7; the backend adds M8 and M9
 from the two central reports (`RepositoryLearningUnitQualityAwards`,
 `RepositoryBuildingBlockProgress`), M9 only on top of a valid M8. Linear
@@ -6900,6 +6962,19 @@ Algebra uses its university sources, published scope, learning paths,
 assessments and reviews. Show the highest consecutively verified course level
 and each stage’s evidence status. Champion progress remains a separate
 human-trial signal.
+
+**The curricula page looks like the start page (31 December 2026).** The
+Product Owner asked for a better look of `/curricula`. It begins with the way
+to a feedback. Then every subject with a goal book, courses or a Champion has
+one card (`SubjectCard`): the course box of the start page with sign, colour
+and picture, in the order of the start page, with the level of each course and
+its blocks on M9. The whole card opens the goals. The stairs (`LevelStairs`)
+are legend and table in one: each level from M0 to M9 names its question, and
+every subject stands on its own level. The scope of a trial, the evidence of a
+course and descriptions open on a click, and all curricula without a level wait
+folded below the stairs. `curriculaOverview` alone turns the answer of the
+server into these entries. Signs and colours of subjects without a finished
+course stand in `subjectSigns.ts`, by the colour rule under "Public map".
 
 **Champion roles are managed one at a time (3 December 2026).** The curricula
 page shows the roles of the signed-in GitHub account in one section ("Meine

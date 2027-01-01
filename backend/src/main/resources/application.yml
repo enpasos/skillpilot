@@ -1,6 +1,12 @@
 server:
   port: 8080
   forward-headers-strategy: framework
+  # Scripts, styles and vector images travel compressed. JSON is not in this list on purpose: it would also change the
+  # answers of the coach endpoints and of OAuth. CurriculumDataCompressionFilter compresses the curriculum data.
+  compression:
+    enabled: true
+    min-response-size: 2KB
+    mime-types: text/css,text/javascript,application/javascript,image/svg+xml
 
 logging:
   file:

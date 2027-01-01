@@ -18,7 +18,7 @@
     {
       "id": "ed00e5ff-6e1e-5dd4-81cd-163bd8a78b2a",
       "front": "What is a black body, and what does its light depend on?",
-      "back": "It is a body that absorbs all the light that strikes it. A small hole in an oven comes very close to this. The spectrum of its light depends only on the temperature.",
+      "back": "It is a body that absorbs all the light that strikes it. A small hole in an oven comes very close to this if it takes away much less light than the walls. How much light a black body emits per area at each frequency depends only on its temperature, not on its shape or material.",
       "originGoalIds": [
         "715e5c17-9ee8-517e-9bab-2aceefc02c65"
       ],
@@ -29,7 +29,7 @@
     {
       "id": "e2b10919-5d35-5c90-827b-68e6dfe7833b",
       "front": "Which three factors make up $u_f$?",
-      "back": "$u_f=g(f)\\cdot\\bar n(f,T)\\cdot E_{\\mathrm{Ph}}(f)$, that is, density of modes times mean occupation times energy per photon.",
+      "back": "$u_f=g(f)\\cdot E_{\\mathrm{Ph}}(f)\\cdot\\bar n(f,T)$, that is, density of modes times energy per photon times mean occupation.",
       "originGoalIds": [
         "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
       ],
@@ -39,7 +39,7 @@
     },
     {
       "id": "28823b57-9fb0-5e62-941e-a5090a3b46a0",
-      "front": "How are the half-wave numbers of a standing light wave in a cube related to its frequency?",
+      "front": "How are the numbers of half waves of a standing light wave in a cube related to its frequency?",
       "back": "$r=\\sqrt{m_x^2+m_y^2+m_z^2}=\\dfrac{2L}\\lambda=\\dfrac{2L}c\\,f$. The distance in the number lattice is proportional to the frequency. $L$ is the edge length of the cube.",
       "originGoalIds": [
         "8da24f2a-4f45-5934-8cd9-f44f2a2474aa"
@@ -51,7 +51,7 @@
     {
       "id": "8c06557a-aa58-5868-9e0a-3ed1e5e887c9",
       "front": "What is the density of modes of light, that is, the number of modes per volume and bandwidth, and where does the $f^2$ come from?",
-      "back": "$g(f)=\\dfrac{8\\pi f^2}{c^3}$. The $f^2$ comes from the surface area of the spherical shell in the number lattice.",
+      "back": "$g(f)=\\dfrac{8\\pi f^2}{c^3}$. The $f^2$ comes from the surface area of the spherical shell in the number lattice. Only one eighth of the shell counts, because a number of half waves is never negative. Every point with three positive numbers counts twice, because there are two polarizations. The formula holds for an oven that is much larger than the wavelength and for bands that cover many neighboring frequencies. Then single points do not matter, not even those with a zero.",
       "originGoalIds": [
         "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f"
       ],
@@ -62,7 +62,7 @@
     {
       "id": "04696c98-328f-59e0-b418-083cdb78b279",
       "front": "What energy does a mode of light have on average in classical physics, and why exactly this much?",
-      "back": "$k_BT$ at every frequency. The electric and the magnetic field are each a quadratic term in the energy and carry $\\tfrac12k_BT$ each.",
+      "back": "$k_BT$ at every frequency. The electric and the magnetic field each contribute a quadratic term to the energy, on average $\\tfrac12k_BT$ each. Multiplied by the density of modes, this gives the Rayleigh-Jeans law $u_f=\\dfrac{8\\pi f^2}{c^3}\\,k_BT$.",
       "originGoalIds": [
         "0dc3ed3f-b91d-567b-8ddd-4b2448d20933"
       ],
@@ -73,7 +73,7 @@
     {
       "id": "520cc5bd-c5c1-5975-867e-6b1a4df0aaa0",
       "front": "What is the ultraviolet catastrophe, and how do you show it?",
-      "back": "In classical physics every mode has $k_BT$ on average, and the number of modes per hertz grows as $f^2$. Divide the frequencies into ranges, each reaching twice as far as the one before. Each range is twice as wide as the one before and has four times as many modes per hertz, so it has eight times as much energy. The sum grows without limit. Every oven would contain an infinite amount of energy.",
+      "back": "In classical physics every mode has $k_BT$ on average, and the number of modes per hertz grows as $f^2$. Divide the frequencies into ranges, each reaching twice as far as the one before. Every frequency in one range has its double in the next, and there are four times as many modes per hertz there. The next range is also twice as wide. So it contains eight times as much energy. The sum grows without limit. At every temperature above zero, an oven would contain an infinite amount of energy.",
       "originGoalIds": [
         "52dcab3f-ea36-5201-9103-cbf161553836"
       ],
@@ -84,7 +84,7 @@
     {
       "id": "3d04ed1f-a2c1-5b8b-b2fb-e9dcbb8c055b",
       "front": "What energies can a mode have, and which comparison decides how it behaves?",
-      "back": "$0$, $hf$, $2hf$ and so on. What decides is $x=\\dfrac{hf}{k_BT}$. For small $x$ the mode behaves classically; for large values it is almost always empty, that is, frozen.",
+      "back": "Counted from the empty mode, $0$, $hf$, $2hf$ and so on. What decides is $x=\\dfrac{hf}{k_BT}$. If $x$ is clearly smaller than $1$, the mode behaves classically. If it is clearly larger, the mode is almost always empty, that is, frozen out. For $x$ around $1$, it lies in between.",
       "originGoalIds": [
         "f67b2462-607f-50e1-939d-988b05d38a97"
       ],
@@ -117,7 +117,7 @@
     {
       "id": "df47e2e1-6f64-53a3-8e03-0b4a86024e70",
       "front": "What is Planck's radiation law, and which three factors does it consist of?",
-      "back": "$u_f=\\dfrac{8\\pi f^2}{c^3}\\cdot\\dfrac1{e^{hf/(k_BT)}-1}\\cdot hf$, that is, density of modes times mean number of photons times energy per photon.",
+      "back": "$u_f=\\dfrac{8\\pi f^2}{c^3}\\cdot hf\\cdot\\dfrac1{e^{hf/(k_BT)}-1}$, that is, density of modes times energy per photon times mean number of photons.",
       "originGoalIds": [
         "b1e269bc-bf33-5e37-82da-2229a4fb81ec"
       ],
@@ -139,7 +139,7 @@
     {
       "id": "1e1b9d38-1de9-5402-a1e3-295c20e73bf2",
       "front": "How do the peak and the total energy of the radiation depend on the temperature?",
-      "back": "For a black body, the peak plotted against frequency lies at $f_{\\max}=5.88\\cdot10^{10}\\,\\mathrm{Hz/K}\\cdot T$. Its radiated power per area and the energy per volume in the oven grow with $T^4$.",
+      "back": "At $a$ times the temperature, every point of the Planck curve moves to $a$ times the frequency and to $a^3$ times the height. That is why the peak frequency is proportional to $T$, namely $f_{\\max}=5.88\\cdot10^{10}\\,\\mathrm{Hz/K}\\cdot T$, and the energy per volume in the oven grows with $T^4$, as does the radiated power of a black body per area.",
       "originGoalIds": [
         "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3"
       ],
@@ -150,7 +150,7 @@
     {
       "id": "2be86169-b5af-574a-a976-8a7ce778f563",
       "front": "When does the peak of a spectrum reveal the right temperature?",
-      "back": "It does so if the body is black or if, at every frequency, it radiates the same fraction of what a black body at the same temperature radiates, and if nothing on the way absorbs some frequencies more than others. If the fraction rises or falls with the frequency at the peak, the peak shifts toward where the fraction is larger.",
+      "back": "This means the peak per hertz. It reveals the right temperature if the body is black or if, at every frequency, it radiates the same fraction of what a black body at the same temperature radiates, and if the frequencies stay the same on the way and the light does not lose a larger share at some of them than at others. If the fraction radiated rises with frequency everywhere, it can only move the peak to higher frequencies; if it falls everywhere, only to lower ones. The peak is flat, so when the measured values are not exact, several positions of the peak fit them.",
       "originGoalIds": [
         "88229e29-7d6c-54c8-9d61-3a81b7344dcf"
       ],
@@ -161,7 +161,7 @@
     {
       "id": "7a3d00a2-5be5-5ef5-b981-5437b33c80a0",
       "front": "What is the effective temperature of a body?",
-      "back": "It is the temperature a black body with the same surface area would need in order to radiate the same power. It follows from $P=\\sigma AT^4$.",
+      "back": "It is the temperature a black body with the same surface area would need in order to radiate the same power. It follows from $P=\\sigma A\\,T_{\\text{eff}}^4$.",
       "originGoalIds": [
         "8e86e083-d118-571b-970c-ea77a61e0423"
       ],
@@ -172,7 +172,7 @@
     {
       "id": "4075198a-b402-5c24-af29-92d1509f7320",
       "front": "How do you convert $u_f$ into $u_\\lambda$, and why are the peaks in different places?",
-      "back": "$u_\\lambda=u_f\\,c/\\lambda^2$ with $u_f$ at $f=c/\\lambda$. Wavelength bands of equal width cover more frequency at short wavelengths.",
+      "back": "$u_\\lambda=u_f\\,c/\\lambda^2$ with $u_f$ at $f=c/\\lambda$. Wavelength bands of equal width cover more frequency at short wavelengths. So if a Planck curve $u_f$ has its peak at $f_{\\max}$, the peak of $u_\\lambda$ lies at a shorter wavelength than $c/f_{\\max}$.",
       "originGoalIds": [
         "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
       ],
@@ -194,7 +194,7 @@
     {
       "id": "a8476464-d9a3-59e3-97cf-172cbba4aacc",
       "front": "What does the mean number of photons $\\bar n$ say about emission, and where does the $-1$ come from in Einstein's derivation?",
-      "back": "For each spontaneous emission there are on average $\\bar n$ stimulated emissions. The $-1$ comes from stimulated emission.",
+      "back": "In thermal radiation, there are on average $\\bar n$ stimulated emissions for each spontaneous one. The $-1$ comes from stimulated emission. If exactly one state belongs to each energy, $B_{12}=B_{21}$.",
       "originGoalIds": [
         "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
       ],
@@ -205,12 +205,45 @@
     {
       "id": "fd3b0bae-c0ef-5fd5-a75e-4228a5eefd52",
       "front": "For light of one frequency, a material has one matching lower state and one matching upper state. When does it amplify this light, and why is heating not enough?",
-      "back": "It amplifies the light when more atoms are in the upper state than in the lower one, $N_2>N_1$. Then there are more stimulated emissions than absorptions. In equilibrium, $N_2/N_1=e^{-hf/(k_BT)}$ is always less than $1$.",
+      "back": "It amplifies the light when more atoms are in the upper state than in the lower one, $N_2>N_1$. This is called population inversion. Then there are more stimulated emissions than absorptions. In equilibrium, $N_2/N_1=e^{-hf/(k_BT)}$ is always less than $1$.",
       "originGoalIds": [
         "329c723c-e8be-588a-b41c-b5503e7b3c0f"
       ],
       "tags": [
         "goal:329c723c-e8be-588a-b41c-b5503e7b3c0f"
+      ]
+    },
+    {
+      "id": "65584458-f58c-577e-85c2-e0b527dcf2bc",
+      "front": "Why is sunlight less bright in an absorption line than beside it?",
+      "back": "At this frequency the gas absorbs light much more strongly. So the light there comes from higher layers than the light beside it. In the Sun's photosphere these are cooler. They radiate as well, but more weakly. If their particles collide often enough, the ratio of the mean occupations $\\dfrac1{e^{hf/(k_BT)}-1}$ at the two temperatures tells you how much more weakly.",
+      "originGoalIds": [
+        "fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+      ],
+      "tags": [
+        "goal:fc9a3bdb-e484-50f4-a23e-1ce12e6d716d"
+      ]
+    },
+    {
+      "id": "ff68d873-a0b1-5381-8a0a-086ed6669ef1",
+      "front": "How do you find the share of sunlight in a band that reaches the ground?",
+      "back": "Divide the area under the curve at the ground by the area under the curve outside the atmosphere. If you split the band into strips, first add height times width and divide at the end.",
+      "originGoalIds": [
+        "e2a0a02e-4c7f-5b22-a339-370aa17b025f"
+      ],
+      "tags": [
+        "goal:e2a0a02e-4c7f-5b22-a339-370aa17b025f"
+      ]
+    },
+    {
+      "id": "ff0871a8-6bea-59f6-b61b-f22bdcd84d94",
+      "front": "Infrared and long-wavelength ultraviolet also reach the ground. Why do we see next to nothing of either?",
+      "back": "Infrared: the longer the wave, the less energy each photon carries. So beyond red it changes the shape of a pigment molecule in a photoreceptor less and less often, and at $1000\\,\\mathrm{nm}$ practically never. The molecule cannot save up energy. Ultraviolet: the energy would be enough, but in humans the cornea and the lens together absorb almost all of it before it reaches the retina.",
+      "originGoalIds": [
+        "ac83fd0c-d57b-5326-bfd6-7493b98d94fa"
+      ],
+      "tags": [
+        "goal:ac83fd0c-d57b-5326-bfd6-7493b98d94fa"
       ]
     }
   ]

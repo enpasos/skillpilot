@@ -4,410 +4,489 @@
 |---|---|
 | Block | Das Gesetz aus drei Faktoren (`56366ec8-72b0-5eec-bc2f-272b2550aefb`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:00d78151a752f171fa0ec15759e3dbe583e035c96edb0eec6b1eb2fb4ff9b2ba` |
-| priorKnowledgeSha256 | `sha256:2ba170adef762715955745d05c2ee320e6abaef927d8637ef0656cfef45c018b` |
+| contentSha256 | `sha256:f507c59bbd3ce1b92ef93bc5a054d6fc5b9f65fbb9eb5e920b2d55eb740b6f5f` |
+| priorKnowledgeSha256 | `sha256:93686f229a629f86021ac74d04d2e3d89a51adfe5413544ebdb40a3a6bc0287b` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Review: Building block 10, "Das Gesetz aus drei Faktoren"
-
 ## 1. The path
 
-**Starting point.** The big question has two halves: which formula describes the oven spectrum, and why it has a peak. The learner arrives with the three-factor structure u_f = g·n̄·hf, the mode density, the mean photon number, the classical law and its failure.
+**Verdict up front:** I found no blocking gap and no numerical error. The gaps listed in section 3 are minor.
 
-### Goal 1: Assemble Planck's law and name the assumptions
+### Goal 1: Planck's law from three factors
 
-- **Teaches:** the product of mode density, mean occupation and photon energy, and which assumption produces which piece of the formula.
-- **Carried by:** the three-row table, a numerical check at 55 THz and 1000 K (the arithmetic is consistent), and the list "Welche Annahme steckt wo?".
-- **Afterwards the learner can:** write the law, name the origin of π, f², 8, c³, both occurrences of hf and the −1, and evaluate the law at one point.
-- **Example to method:** The assembly is explicit ("Multipliziere sie"). The derivation the goal title promises is mostly a collection of earlier results. The counting is recalled in two bullets. The mean occupation is not re-derived; only the reasons behind it are named.
-- **Limitation:** The text says the assignment helps to "predict changes", but no changed assumption is ever carried through to a changed formula. There is no case with one polarisation, a capped photon number or another geometry.
+- **Teaches:** $u_f = g\cdot hf\cdot\bar n$, the merged form with $f^3$, which assumption produces which part of the formula, and that zero-point energy is not counted.
+- **Carried by:**
+  - a table of the three factors;
+  - one numerical check at 55 THz and 1000 K;
+  - a list that traces $\pi f^2$, $8/c^3$, $hf$ and the $-1$ to their origins;
+  - an image showing two rising factors and one falling factor giving a peak.
+- **Afterwards a learner can:** assemble the law from known factors and say where each part comes from.
+- **Example to method:** The method is a multiplication and is fully explicit, and the number serves as a check. The text says the assignment helps to "predict changes", but it shows no case in which an assumption is changed.
+- **Numbers:** $g = 2.82\cdot10^3\,\mathrm{m^{-3}Hz^{-1}}$, $hf = 3.64\cdot10^{-20}$ J, $\bar n = 0.0769$, product $7.9\cdot10^{-18}\,\mathrm{J/(m^3Hz)}$. The peak in the image is at $2.821\,k_BT/h = 58.8$ THz. All correct.
 
 ### Goal 2: Limits and the peak
 
-- **Teaches:** the Rayleigh-Jeans and Wien limits, the peak as rise at one end and exponential fall at the other, the accuracy of both approximations, heating at fixed frequency, and limits as a check on formulas.
-- **Carried by:** both limit calculations, the paragraph "Zwei Enden, ein Gipfel", the three-row table and the two ratios x/(eˣ−1) and 1−e⁻ˣ.
-- **Afterwards the learner can:** derive both limits, argue that the oven curve has a peak, and judge when an approximation is usable.
-- **Example to method:** Explicit for the limits and for the check ("Als Prüfung"). The two ratios are stated, not derived, though the derivation is one line each.
-- This goal answers the "why a peak" half of the big question.
+- **Teaches:**
+  - the Rayleigh-Jeans and Wien limits;
+  - why there is a peak;
+  - why the total energy is finite;
+  - how good each approximation is;
+  - heating at fixed frequency;
+  - limits as a test for formulas.
+- **Carried by:** the two derivations, a doubling table with $q=\tfrac12$, a table of energy per frequency range, and a comparison at 1, 20 and 100 THz.
+- **Afterwards a learner can:** reduce the law for small and large $x$, state the error of each approximation, and argue for a peak from the behaviour at both ends.
+- **Example to method:** It is explicit for the limits and for the test of a formula. The doubling table is only numerical: the general ratio of two bands, $8q/(1+q)$, is left to the learner, although the row $\bar n = q/(1-q)$ makes it reachable.
+- **Numbers, all correct:**
+  - Doubling table: energies 1, 2.67, 4.27, 2.01. The occupation falls by factors 3, 5 and 17.
+  - Range table, recomputed with series for the area under the curve: 3.6 below 10 THz, then 20, 102, 303, 291, 37 and 0.1, total 757 µJ/m³.
+  - Comparison table: all nine values and the three $x$ agree.
+  - $0.1/(e^{0.1}-1)=0.95$, $1-e^{-4.6}=0.99$, $e^5\approx150$.
 
-### Goal 3: Energy, photon number, temperature
+### Goal 3: Temperature, photon number and energy
 
-- **Teaches:** a five-step calculation for a narrow band, when the band midpoint suffices, and the inversion from energy to temperature.
-- **Carried by:** one forward and one backward worked example on the same band.
-- **Afterwards the learner can:** compute photons and energy per volume, recover T, and reject proportionality between energy and T.
-- **Example to method:** Explicit. The steps are numbered, the reason for dividing out the temperature-independent factors is given, and unit checks are named.
+- **Teaches:** a five-step calculation, when the band midpoint is good enough, the way back to $T$, and that band energy is not proportional to $T$.
+- **Carried by:** one band worked forwards and backwards, and the image of the calculation path.
+- **Afterwards a learner can:** convert between $T$, photons per volume and energy per volume for a narrow band.
+- **Example to method:** Explicit in both directions. The key sentence is that the number of modes and the photon energy do not depend on $T$, so they can be divided out.
+- **Numbers, all correct:**
+  - Forwards: $x=2.64$; $\bar n = 0.0769$ (unrounded constants) or 0.0768 (rounded); $2.2\cdot10^{15}$ photons/m³; 79 µJ/m³.
+  - Backwards: $\bar n=0.179$, $e^x=6.58$, $x=1.88$, $T=1.40\cdot10^3$ K.
+  - Ratios 2.3 and 1.4.
+  - The midpoint error of about 0.3 % also holds: my estimate from the second derivative gives 0.33 %.
+- **Small point:** The remark on rounded constants sits in step 4 but concerns step 2.
 
-### Order
+### Order and terms
 
-The order 1 → 2 → 3 works. The formula comes first, then its shape, then its use. Goal 3's closing remark about "very small x" benefits from goal 2 coming before it, although goal 3 formally builds only on goal 1. The one combination the closing task needs, inverting an approximate law for T (goal 2 with goal 3), is not shown together anywhere.
+The order works. Goal 1 gives the formula, goal 2 makes its shape understandable, and goal 3 computes with it. Goal 3 needs only goal 1, so goals 2 and 3 could be swapped. The present order is better for the big question. I found nothing used before it is explained.
 
-### Independent application
+### Closing task against the path
 
-- **Close to the worked examples:**
-  - 1d repeats goal 2's two limits and peak paragraph.
-  - The threshold in 3b is practically printed in goal 2 (the 1 % statement for Wien).
-  - 3a lands almost on goal 2's example at x = 0.1.
-  - 2a and 2b follow goal 3's forward and backward calculations step for step, and the "why not 3000 K" question mirrors "Ein häufiger Fehlschluss".
-- **Real transfer:** mainly 1a and 1c, and to a lesser degree 3a. The block itself does not rehearse this kind of transfer.
-- **1b:** It demands full derivations of mode density and mean occupation ("Sie nur zu nennen genügt nicht"). The block never practises these; the learner depends entirely on retention from earlier blocks.
+| Item | Closest model in the path | What is new |
+|:---|:---|:---|
+| 1a | Goal 1, "which assumption sits where" | Reading wrong formulas backwards: $12\pi$ means three polarisations, and $+1$ means at most one photon. The second is nowhere computed. |
+| 1b | Prior blocks: shell count, $g(f)$, $P(n)$, $\bar n$; goal 1 for the assumptions | Running waves with periodic continuation: whole waves, negative numbers, full sphere, $r=L/\lambda$ |
+| 1c | String with half waves (prior); goal 2, "the mean energy falls" | One dimension, one mode per number, per metre; the result is that there is **no** peak |
+| 1d | Goal 2, limits and two ends | The curve for photon number, and comparing the positions of two peaks |
+| 2a | Goal 3, backwards (including the variant with photon number) | The frequency is unknown and follows from $E/N$ |
+| 2b | Goal 2, doubling table | $q$ is unknown: set up the ratio in general and solve it |
+| 2c | Goal 2, small $x$ | Concluding that a ratio which no longer depends on $T$ cannot measure $T$ |
+| 3a | Goal 2: at $x=0.1$ classical is 5 % too high | Very little: $x=0.096$. Only the direction of the thermometer error has to be turned round. |
+| 3b | Goal 2: $1-e^{-x}$, $x=4.6$ gives 1 % | Very little: 0.1 % instead of 1 %, then one value of $x$ |
 
-## 2. Solution of the closing task
+## 2. Your own solution
 
-### 1a) The two errors
+Notation: $x=hf/(k_BT)$ and $q=e^{-x}$.
 
-1. **4π instead of 8π.** This is a factor of 2 too small. It fits the false assumption that each standing-wave pattern (lattice point) carries only one mode, meaning light has only one oscillation direction. In fact there are two polarisations.
-2. **+1 instead of −1.** This fits the false assumption that a mode holds at most one photon. Then there are only the states n = 0 and n = 1, with weights 1 and q = e^(−hf/k_BT). So n̄ = P(1) = q/(1+q) = 1/(e^(hf/k_BT)+1). In fact any number of photons is possible.
+### 1a)
 
-### 1b) Derivation
+- **$12\pi$ instead of $8\pi$.** This is $\tfrac32$ times too large. It fits the wrong assumption that each lattice point carries **three** polarisations. Light is a transverse wave and has only two.
+- **$+1$ instead of $-1$.** It fits the wrong assumption that a mode holds **at most one** photon. Then there are only two states, with weights 1 and $q$. So $\bar n = P(1) = q/(1+q) = 1/(e^x+1)$. In reality any number of photons is possible.
 
-**Mode density.** A lattice point has distance r = 2L/λ = 2Lf/c from the origin. A band Δf therefore corresponds to a spherical shell of thickness Δr = 2LΔf/c.
+### 1b)
 
-- Each point occupies a unit cube, so for large r the number of points is about the volume of the shell.
-- Only positive numbers count, which leaves one octant.
-- Each point carries two polarisations. Boundary points are negligible.
+**Factor 1, number of modes.**
 
-ΔN ≈ 2·⅛·4πr²Δr = πr²Δr = π(2Lf/c)²(2L/c)Δf = (8πf²/c³)·L³Δf
+- Along each edge there is a whole number of waves, positive, negative or zero. Each triple is a lattice point at distance $r=L/\lambda = Lf/c$.
+- A band $\Delta f$ is therefore a spherical shell of radius $r$ and thickness $\Delta r = L\,\Delta f/c$.
+- Give each point a cube of edge 1 around it. These cubes fill space without gaps or overlaps. So there is one point per unit volume, and the number of points is about the volume of the shell. This holds for large $r$ and a band containing many neighbouring frequencies.
+- The shell is thin, so its volume is $4\pi r^2\Delta r$: surface of the sphere times thickness.
+- The **whole** shell counts, with no factor $\tfrac18$, because opposite signs are different waves.
+- There is a factor **2** for the two independent transverse polarisations. Without walls this also holds for points with zeros. The origin plays no part.
 
-Dividing by the volume L³ and by Δf gives g(f) = 8πf²/c³.
+$$\Delta N \approx 2\cdot 4\pi r^2\Delta r = 8\pi\left(\frac{Lf}{c}\right)^2\frac{L\,\Delta f}{c} = \frac{8\pi f^2}{c^3}L^3\,\Delta f$$
 
-**Mean occupation.** A mode has exactly one state for each n = 0, 1, 2, …, with energy nhf. Each further photon costs the same factor:
+Two factors $L/c$ come from the area and one from the thickness. Dividing by the volume $L^3$ and by $\Delta f$ gives $g=8\pi f^2/c^3$.
 
-P(n+1)/P(n) = e^(−hf/k_BT) = q, so P(n) = P(0)·qⁿ.
+*Assumption:* only waves that continue seamlessly exist, two per triple.
 
-The probability of at least one photon is P(1)+P(2)+… = q·(P(0)+P(1)+…) = q. Hence P(0) = 1−q.
+**Factor 2, energy per photon:** $hf$.
 
-Given at least one photon, the number of further photons has the same distribution as at the start. So n̄ = q(1+n̄), which gives n̄ = q/(1−q) = 1/(e^(hf/k_BT)−1).
+*Assumption:* light of frequency $f$ is given and taken only in portions $hf$.
 
-**Law.** Each photon carries hf, so
+**Factor 3, mean occupation.**
 
-u_f = g·n̄·hf = (8πf²/c³) · hf/(e^(hf/k_BT)−1)
+- For each $n=0,1,2,\dots$ there is exactly one state, because photons cannot be told apart. There is no upper limit.
+- Each further photon takes $hf$ from the dust grain. The grain has very many atoms, so it is a large store compared with one portion. Hence $P(n+1)/P(n)=q$ and $P(n)=P(0)q^n$.
+- The probability of at least one photon is $P(1)+P(2)+\dots = q\,[P(0)+P(1)+\dots]=q$. So $P(0)=1-q$.
+- Coin game: heads with probability $q$ counts one photon and you toss again; tails stops. This gives the same distribution $(1-q)q^n$. After a first head the game starts afresh, so $\bar n = q(1+\bar n)$.
 
-### 1c) The cable
+$$\bar n = \frac{q}{1-q}=\frac{1}{e^{hf/(k_BT)}-1}$$
 
-**Modes.** Nodes at both ends require L = mλ/2 with m = 1, 2, 3, …, so f = m·c_K/(2L). Neighbouring modes are c_K/(2L) apart. A band Δf containing many modes therefore holds ΔN = 2LΔf/c_K modes. There is one oscillation direction, so no factor 2 for polarisation. Per metre and per bandwidth this is 2/c_K.
+*Assumption:* thermal equilibrium (Boltzmann factor) and any number of identical photons.
 
-**Occupation.** The assumptions are the same as for light (portions hf, any number), so n̄ is as above.
+**Law:**
+$$u_f=\frac{8\pi f^2}{c^3}\cdot hf\cdot\frac{1}{e^{hf/(k_BT)}-1}$$
 
-u_f(cable) = (2/c_K) · hf/(e^(hf/k_BT)−1)
+### 1c)
 
-**Peak.** With x = hf/k_BT, u = (2k_BT/c_K)·x/(eˣ−1).
+- $L=m\lambda/2$ gives $m = 2Lf/c_{\mathrm K}$, so a band contains $\Delta m = 2L\,\Delta f/c_{\mathrm K}$ modes.
+- Per metre and per bandwidth that is $2/c_{\mathrm K}$, independent of $f$.
 
-- For small x, eˣ ≈ 1+x, so u → 2k_BT/c_K. The curve does not start at zero.
-- The derivative of x/(eˣ−1) is (eˣ(1−x)−1)/(eˣ−1)².
-- The numerator N(x) has N(0) = 0 and N′(x) = −x·eˣ < 0, so it is negative for all x > 0.
+$$u_{\mathrm K}=\frac{2}{c_{\mathrm K}}\cdot\frac{hf}{e^{hf/(k_BT)}-1}$$
 
-The curve therefore falls monotonically and has **no peak**. The oven's peak needs the mode number growing as f², and here the mode density is constant.
+The unit is J/(m Hz). This holds for bands containing many modes.
 
-### 1d) Limits of the oven law
+**There is no peak.** $u_{\mathrm K} = (2k_BT/c_{\mathrm K})\cdot x/(e^x-1)$. For small $f$ it tends to $2k_BT/c_{\mathrm K}$, not to zero. The derivative of $x/(e^x-1)$ is $(e^x-1-xe^x)/(e^x-1)^2$. The numerator is 0 at $x=0$ and has derivative $-xe^x<0$, so it is negative for $x>0$. The curve therefore only falls. In the oven, the rising factor $f^2$ is what produces the peak.
 
-- **Small f** (x ≪ 1): eˣ−1 ≈ x, so u_f ≈ (8πf²/c³)·k_BT.
-- **Large f** (x ≫ 1): the −1 is negligible, so u_f ≈ (8πhf³/c³)·e^(−hf/k_BT).
+### 1d)
 
-The curve starts at zero and first grows as f². At high frequencies the exponential falls faster than f³ grows, so the curve returns towards zero. Since it is positive in between, it has a maximum.
+$$n_f = g\,\bar n = \frac{8\pi f^2}{c^3}\cdot\frac{1}{e^x-1}$$
 
-### 2a) 300 K, 20 THz, Δf = 1 THz
+- **Small $f$:** $e^x-1\approx x$, so $n_f\approx 8\pi k_BT f/(hc^3)$. It starts at zero and grows in proportion to $f$.
+- **Large $f$:** $n_f\approx (8\pi f^2/c^3)\,e^{-x}$. The exponential beats $f^2$, so it falls towards zero.
+- It first rises and then falls, so there is a **peak**.
 
-- hf = 6.626·10⁻³⁴ · 2.0·10¹³ = 1.325·10⁻²⁰ J
-- k_BT = 4.14·10⁻²¹ J, so x = 3.201
-- n̄ = 1/(e^3.201 − 1) = 1/(24.56−1) = 0.04245
-- gΔf = 8π·(2·10¹³)²/(3·10⁸)³ · 10¹² = 372.3·10¹² = 3.72·10¹⁴ m⁻³
-- **Photons:** 3.72·10¹⁴ · 0.04245 = **1.58·10¹³ per m³**
-- **Energy:** 1.58·10¹³ · 1.325·10⁻²⁰ J = **2.09·10⁻⁷ J/m³ ≈ 0.21 µJ/m³**
+**It lies at a smaller frequency than the energy peak.** $u_f = hf\cdot n_f$. At the peak of $n_f$ the slope of $n_f$ is zero, so $u_f' = h\,n_f>0$. The energy curve is still rising there, and its single peak comes later.
 
-### 2b) Ten times the energy
+As a check, at 1000 K this gives about 33 THz against 58.8 THz. The task does not require this.
 
-Mode number and photon energy are unchanged, so n̄′ = 0.4245.
+### 2a)
 
-- eˣ′ = 1 + 1/0.4245 = 3.356, so x′ = 1.211
-- T′ = hf/(k_B x′) = 1.325·10⁻²⁰/(1.38·10⁻²³ · 1.211) ≈ **793 K**
+- Energy per photon: $1.06\cdot10^{-5}\,\mathrm J/4.0\cdot10^{14} = 2.65\cdot10^{-20}$ J, so $f = E_{\mathrm{Ph}}/h = 4.0\cdot10^{13}$ Hz = **40 THz**.
+- Modes: $g\,\Delta f = 1.49\cdot10^3\cdot10^{12} = 1.49\cdot10^{15}\,\mathrm{m^{-3}}$.
+- Occupation: $\bar n = 4.0\cdot10^{14}/1.49\cdot10^{15} = 0.269$.
+- $e^x = 1+1/\bar n = 4.72$, so $x = 1.55$.
+- $T = E_{\mathrm{Ph}}/(k_Bx)$ = **$1.24\cdot10^3$ K**.
 
-It is not 3000 K because energy is proportional to T only for x ≪ 1. Here x = 3.2, so the occupation grows much faster than T. At 3000 K, x = 0.320 and n̄ = 2.65, about 62 times the original energy.
+### 2b)
 
-### 3a) Classical thermometer at 2.0 THz
+I assume that both bands are narrow. Let $q$ and $x$ belong to 40 THz. Doubling $f$ gives 4 times the modes, twice the photon energy, and $q^2$ in place of $q$:
 
-The device sets u_f = g·k_B·T_app. The true value is u_f = g·hf·n̄. So T_app = T·x/(eˣ−1), and the bandwidth cancels.
+$$\frac{u_{80}}{u_{40}} = 8\cdot\frac{q^2/(1-q^2)}{q/(1-q)} = \frac{8q}{1+q}=\frac{8}{e^x+1}=1.25$$
 
-- x = 1.325·10⁻²¹/1.38·10⁻²⁰ = 0.0960
-- eˣ − 1 = 0.1008
-- T_app = 1000 K · 0.953 ≈ **953 K**
+- $e^x = 5.4$, so $x = 1.686$.
+- $hf = 2.65\cdot10^{-20}$ J, so $T = hf/(k_Bx)$ = **$1.14\cdot10^3$ K**.
+- $\bar n = 1/4.4 = 0.227$.
+- Energy: $1.49\cdot10^{15}\cdot 2.65\cdot10^{-20}\,\mathrm J\cdot0.227$ = **9.0 µJ/m³**.
 
-The reading is **too low**. A real mode holds less than the classical k_BT, so the measured energy is smaller than the classical formula predicts for 1000 K. The device therefore infers a lower temperature.
+### 2c)
 
-### 3b) Wien approximation
+As $T\to\infty$, $x\to0$ and the ratio tends to $8/2 = \mathbf{4}$. This is the classical value: $u_f\propto f^2T$, and $T$ cancels in the ratio.
 
-u_Wien/u_f = e⁻ˣ(eˣ−1) = 1−e⁻ˣ. The deviation is e⁻ˣ < 0.01 when **x > ln 100 = 4.61**.
+For very hot ovens the ratio is close to 4 whatever $T$ is. A small measuring error then causes a large temperature error. For example, at 20 000 K a 1 % error in the ratio changes the result by roughly 20 %.
 
-For 450 THz at 1500 K: x = 2.982·10⁻¹⁹/2.07·10⁻²⁰ = 14.4. This is far above 4.61; the deviation is about 6·10⁻⁷. **Yes, the device may be used.**
+### 3a)
 
-**Methods.** I needed no method outside the path or school mathematics. The one-dimensional mode count in 1c, the capped occupation in 1a and the monotonicity argument in 1c are not demonstrated as such; they are listed below.
+The thermometer sets $u_f = g\,k_BT_{\text{shown}}$. The true value is $u_f = g\,hf\,\bar n$. So
+
+$$T_{\text{shown}} = T\cdot\frac{x}{e^x-1}$$
+
+With $x = 0.096$ the factor is 0.953, so it shows **about 950 K**.
+
+It reads **too low**. At the same temperature the classical formula predicts too much energy, so a smaller temperature is enough to explain the measured energy.
+
+### 3b)
+
+- Wien divided by Planck is $(e^x-1)/e^x = 1-e^{-x}$.
+- A deviation below 0.1 % needs $e^{-x}<0.001$, so **$x > \ln1000 = 6.9$**.
+- For 450 THz at 1500 K, $x = 14.4$. **Yes**, it may be used. The deviation is about $6\cdot10^{-7}$, or 0.00006 %.
+
+### Where I would prefer something else
+
+- **1b:** The path derives the Boltzmann factor for a large store, and a "dust grain" sounds small. One half-sentence in the task, saying that it has very many atoms, would prevent the doubt.
+- **2b:** The task should say that both bands are narrow.
 
 ## 3. Gaps
 
-I found **no blocking gap**. The three learning goals assume nothing that is unavailable at the point of use. The minor gaps are all in the closing task.
+**Blocking:** none.
 
-| # | Where | What is assumed | Severity |
-|---|---|---|---|
-| 1 | Task 1a | That the learner links "+1" to "at most one photon per mode". Goal 1 and the prior goal on n̄ say only that the −1 comes from unlimited photons, and that a cap would give a different formula. They never show which one. The learner can infer it, or compute it with the two-state method from the earlier goal on state probabilities. | Minor |
-| 2 | Task 1c | A mode density in one dimension, per length and bandwidth. The path counts modes only with the 3D shell. The prior goal on standing waves gives L = mλ/2 for a string, but never counts modes per band from it. | Minor (elementary, but unpractised transfer) |
-| 3 | Task 1c, "Hat auch diese Kurve einen Gipfel?" | A way to show that there is no peak. Goal 2 shows only how to argue that a peak exists, from the behaviour at both ends. Ruling one out needs monotonic decrease of x/(eˣ−1), which the path never addresses. A finite starting value and a fall to zero alone do not prove it. The derivative is school mathematics, and goal 2's table and ratio give a hint. | Minor |
+**Minor:**
+
+1. **The fall of the mean energy is stated but not justified (goal 2).** The text says that $hf\,\bar n$ falls from about $k_BT$ to nearly zero. The two limits show the end values, not that it falls everywhere in between. Item 1c rests on exactly this: "no peak" follows only from monotonic fall. A learner can quote the sentence but cannot support it from the text. One line with the derivative, or with the increasing slope of the secant of $e^x$, would close this.
+
+2. **No worked case of a changed assumption (goal 1).** The text promises that the assignment of assumptions helps to predict changes. For a photon limit it says only, here and in the prior block, that the formula would look different. Item 1a ($+1$) and item 1c (one dimension) need such a change. The tools are secured (weights 1 and $q$; half waves on a string), so this does not block. The coach could run one variant, preferably not one of those two, for example a limit of two photons.
+
+**Noticed, not counted as gaps:**
+
+- **3a and 3b are very close to numbers printed in goal 2.** They test little transfer. In 3a the real hurdle is the direction of the error. I do not know how the 13 points are distributed, so I cannot say how much this affects the pass mark of 11.
+- **1b needs the full derivations of $g$ and $\bar n$.** The texts of this block only refer to them. They are secured prior knowledge, so this is allowed. A coach who has the learner reconstruct both once during goal 1 would still help.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Independent review, step 2: "Das Gesetz aus drei Faktoren"
+# Independent review, step 2: block 10, “Das Gesetz aus drei Faktoren”
 
-## 1. Comparison of my first solution with the official one
+## 1. Comparison
 
-| Item | Result | Difference and who is right |
-|:---|:---|:---|
-| 1a two errors | Same | None. The official two-weight calculation for "+1" is correct. My first answer had it too. |
-| 1b derivation | Same law | Mine gives P(n)=(1−q)qⁿ and says why "at least one photon" has probability q. The official text goes straight to n̄=q(1+n̄) with half a sentence of reason. It is correct but elliptical. |
-| 1c cable law | Same: (2/c_K)·hf/(e^{hf/(k_BT)}−1) | None. |
-| 1c peak | Same: no peak | Mine proves that x/(eˣ−1) falls, using the derivative. The official solution asserts it. The assertion is true. |
-| 1d limits and peak | Same | None. |
-| 2a band | Same values | None. |
-| 2b temperature | Same (about 790 K) | None. |
-| 3a classical device | Same (about 950 K, too low) | None. |
-| 3b Wien | Same threshold and judgement | None. |
+| Item | My first answer | Official answer | Verdict |
+|:---|:---|:---|:---|
+| 1a | 12π: three polarisations. +1: at most one photon. | Same, with ⟨n⟩ = q/(1+q) | Agrees |
+| 1b, modes | Unit cube per point, full shell, two polarisations, r = Lf/c, g = 8πf²/c³ | Same | Agrees |
+| 1b, occupation and law | P(n) ∝ qⁿ, P(n≥1) = q, n̄ = q(1+n̄), product, three assumptions | Same | Agrees |
+| 1c, law | (2/c_K)·hf/(eˣ−1) | Same | Agrees |
+| 1c, shape | No peak; constant mode density; fall proved by derivative | No peak; constant density; fall stated | Agrees; the official answer does not prove the fall |
+| 1d, peak | 8πk_BTf/(hc³) and (8πf²/c³)e⁻ˣ | Same | Agrees |
+| 1d, position | Below the energy peak, since u_f still rises there | Same | Agrees |
+| 2a | 40 THz, n̄ = 0.269, x = 1.55, 1.24·10³ K | 40 THz, 0.27, 1.55, 1240 K | Agrees (recomputed: 1237 K) |
+| 2b | x = 1.686, 1.14·10³ K, 9.0 µJ/m³ | 1.69, 1140 K, 9·10⁻⁶ J/m³ | Agrees (recomputed: 1139 K, 8.97 µJ/m³) |
+| 2c | 4; the ratio hardly depends on T | Same | Agrees |
+| 3a | About 950 K, too low | Same | Agrees (953 K) |
+| 3b | x > ln 1000 = 6.9; x = 14.4, usable | Same | Agrees |
 
-I find no mathematical or physical error in the official solution or the scoring steps, and no step that contradicts the task text. The points add to 13.
+No result differs.
 
-## 2. Grade of my first solution
+## 2. My grade
 
-| Step | Points | Evidence |
-|:---|:---|:---|
-| `two-errors` | 0.5 / 0.5 | Both assignments |
-| `correct-law` | 2.25 / 2.25 | Octant shell, two polarisations, r=2Lf/c, recursion with q, product |
-| `cable-law` | 1 / 1 | 2/c_K and the product |
-| `cable-shape` | 0.5 / 0.5 | Constant mode density, falling energy per mode |
-| `two-ends` | 2.25 / 2.25 | Both limits and the peak |
-| `classical-thermometer` | 0.75 / 0.75 | Value and reason |
-| `wien-error` | 0.75 / 0.75 | e^{−x}, threshold, case judged |
-| `band-energy` | 2.25 / 2.25 | Photons and energy |
-| `back-to-temperature` | 2.25 / 2.25 | Tenfold occupation, x, T |
-| `not-proportional` | 0.5 / 0.5 | x not small, check at 3000 K |
-
-**Total: 13 of 13.** A learner who followed the path and worked like this would pass.
+| Step | Points | Ground |
+|:---|---:|:---|
+| `two-errors` | 0.5 / 0.5 | Both assignments are there. |
+| `correct-law` | 2.25 / 2.25 | All counting reasons, the reason for n̄ = q(1+n̄) and three assumptions are there. |
+| `cable-law` | 1 / 1 | 2/c_K and the product. |
+| `cable-shape` | 0.5 / 0.5 | Constant density and falling mean energy. |
+| `two-ends` | 2.25 / 2.25 | Both limits, the peak explanation and a valid position argument. |
+| `classical-thermometer` | 0.75 / 0.75 | Value and direction. |
+| `wien-error` | 0.75 / 0.75 | Error, bound and judgement. |
+| `band-readings` | 2.25 / 2.25 | Full chain. |
+| `ratio-thermometer` | 2.25 / 2.25 | Ratio, x, T and energy. |
+| `hot-limit` | 0.5 / 0.5 | Limit and reason. |
+| **Total** | **13 / 13** | |
 
 ## 3. Fair grading
 
-### Score ledger by performance
+### (a) Other correct methods
 
-Every entry not named earns full points. "Slip" means one small error with correct follow-on work.
+| Method | Result under the scoring |
+|:---|:---|
+| Mean as Σn·P(n) or Σ P(n≥k) | Full points, named explicitly |
+| Shell as the difference of two spheres | Full points, equivalent |
+| Cable: fall shown by derivative | Full points |
+| 1d position from numbers (x = 1.59 against 2.82) | Full points, named |
+| 2a by solving the whole formula | Full points, named |
+| 2b with q (q = 1.25/6.75) or by trial temperatures | Full points, named |
+| 3a with x/(eˣ−1) ≈ 1−x/2 (952 K) | Full points |
+| 3b with the error relative to Wien (x > ln 1001) | Same bound, full points |
 
-**Derivation** (`two-errors`, `correct-law`, `cable-law`, `cable-shape`; declared partial 2, ceiling 10.75)
+Counting standing waves in 1b earns nothing. This is intended, because the task asks for running waves.
 
-| Probe | What the candidate wrote | Affected steps | Total |
-|:---|:---|:---|---:|
-| Core omitted, best case | Planck's law as a known formula, or only one of the two factor derivations. 1a and 1c complete, with n̄ quoted in 1c. | `correct-law` 0; `two-errors` 0.5, `cable-law` 1, `cable-shape` 0.5 | 10.75 |
-| No work on these steps | Nothing for 1a to 1c | all four 0 | 8.75 |
-| Other valid method | Octant of a full ball, then derivative in f. n̄ as the sum of P(at least n)=qⁿ. Cable modes from the frequency spacing c_K/(2L). | none | 13 |
-| Slip | Δr=LΔf/c, so g=4πf²/c³. Later steps use it correctly (half the photons and energy, same T). | `correct-law` 1.75 | 12.5 |
+### (b) Small slips
 
-The ceiling is correct and attainable. `cable-law` shows that the candidate can assemble three factors, but it does not show the two omitted derivations for the oven.
+| Slip | Cost |
+|:---|:---|
+| THz not converted in 2a | 0.5; follow-on work keeps its points |
+| Arithmetic slip in 2b or 3a | at most 0.5 |
+| h missing in 8πk_BTf/(hc³) | at most 0.5 |
+| Extra factor 2 on the cable | 0.25, named |
+| 1/c_K instead of 2/c_K | 0.5 |
+| A single +1 in 2a after a correct −1 in 1b | at most 0.5 as a sign slip; the zero clause names only an omitted −1 or a classical calculation |
+| Factor 2 for polarisations missing altogether in 1b | not priced; only the missing *reason* is (see Findings) |
 
-**Limits** (`two-ends`, `classical-thermometer`, `wien-error`; declared partial 1.5, ceiling 10.75)
+### (c) Omission probes
 
-| Probe | What the candidate wrote | Affected steps | Total |
-|:---|:---|:---|---:|
-| Core omitted, best case | No 1d, or only one end. 3a from x/(eˣ−1) with the known classical law. 3b with the known Wien formula. | `two-ends` 0; the other two 0.75 each | 10.75 |
-| No work on these steps | Nothing for 1d, 3a, 3b | all three 0 | 9.25 |
-| Other valid method | Series for eˣ. Peak because u is positive and tends to 0 at both ends. 1−x/2 in 3a. | none | 13 |
-| Slip in 1d | f² written for f³ in the Wien limit, argument otherwise right | `two-ends` 1.75 | 12.5 |
-| Slip in 3a | x ten times too large, giving about 600 K, direction explained | `classical-thermometer` 0.25 | 12.5 |
+The declared ceilings add up correctly if the whole core step is lost.
 
-The ceiling is correct. 3a and 3b do not contain the peak explanation, so they cannot supply the omitted core.
+| Lacking performance | Best script | Points | Ceiling | Passes? |
+|:---|:---|---:|---:|:---|
+| `derivation` | All else right; 1b states g and n̄ ready-made, multiplies and names the assumptions | 10.75 | 10.75 | No |
+| `limits`, no simplification | All else right; `two-ends` lost | 10.75 | 10.75 | No |
+| `limits`, **no explanation of the peak** | See below | **12.5** | 10.75 | **Yes** |
+| `compute` | All else right; the mode number never enters 2a | 10.75 | 10.75 | No |
+| `invert` | All else right; the ratio is never solved, or is solved with Wien; 2c still earns 0.5 | 10.75 | 10.75 | No |
 
-**Compute** (`band-energy`, `not-proportional`; declared partial 0.5, ceiling 10.75)
+**The script that breaks the `limits` ceiling.** It writes n_f = u_f/(hf). It simplifies to 8πk_BTf/(hc³) and to (8πf²/c³)e^(−hf/(k_BT)). It then says: “At the peak of n_f the photon number is flat, but hf still grows, so u_f still rises there. The photon peak is therefore at the lower frequency.”
 
-| Probe | What the candidate wrote | Affected steps | Total |
-|:---|:---|:---|---:|
-| Core omitted, best case | No 2a. In 2b finds x and n̄ at 300 K, then T, and says that hf exceeds k_BT. | `band-energy` 0; `not-proportional` 0.5 | 10.75 |
-| No work on these steps | No 2a and no "why not 3000 K" | both 0 | 10.25 |
-| Other valid method | u_f·Δf with the whole formula, photons as energy divided by hf | none | 13 |
-| Slip | hf wrong by a power of ten (x=0.32, n̄≈2.65). 2b carried through correctly to about 2.6·10³ K, with a matching reason. | `band-energy` 1.75 | 12.5 |
-| Photon number missing | Energy only | `band-energy` 2.0 | 12.75 |
-| Energy missing | Photon number only | `band-energy` 0 | 10.75 |
-| −1 dropped in 2a only | The value is reused and inverted exactly in 2b | `band-energy` 2.0 | 12.75 |
-| −1 dropped in 2a and 2b | Wien both ways, T about 1.07·10³ K | `band-energy` 2.0, `back-to-temperature` 1.75 | 12.25 |
+It never says why there is a peak; the task itself tells it that there is one. It loses only 0.5. If it also gives no reason in `cable-shape`, it has explained no peak anywhere and still scores 12.0.
 
-**Invert** (`back-to-temperature`; declared partial 0, ceiling 10.75)
+**Further parts a passing script can miss** (at most 2 points in total):
 
-| Probe | What the candidate wrote | Affected steps | Total |
-|:---|:---|:---|---:|
-| Core omitted, best case | Tenfold occupation at most, no T from the law. 3000 K check for "why not". | `back-to-temperature` 0 | 10.75 |
-| Proportionality defended | "3000 K" | `back-to-temperature` 0, `not-proportional` 0 | 10.25 |
-| Other valid method | Whole formula solved for T | none | 13 |
-| Numerical method | Trial values at 790 K and 800 K, interpolated to about 793 K | full under the equivalence rule; 0 for a strictly literal grader | 13 (strict: 10.75) |
-| Slip | Target n̄ ten times too large, T about 4.5·10³ K | `back-to-temperature` 1.75 | 12.5 |
-| −1 dropped in 2b only | T about 1.12·10³ K | `back-to-temperature` 1.75 | 12.5 |
+- All of 3a, 3b and 2c together: 11.0.
+- All of 1c plus 2c: 11.0.
+- In 1b, the three counting reasons, the reason for n̄ = q(1+n̄) and one assumption: 11.5.
+- The energy in 2b, or the last step from x to T in 2a: 12.5 each.
+- The factor 2 for photon energy in the 2b ratio: 12.5.
 
-### Answers
+## 4. Gaps
 
-**(a) Other correct methods.** They receive full credit under the equivalence rule. A grader who follows the step texts literally might penalize two approaches:
-- a numerical solution in 2b;
-- a single proof in 1c that the whole curve falls, without naming the constant mode density separately.
+**My two minor gaps stand, and neither blocks.**
 
-**(b) Small errors.** They cost little: at most 0.5 once, and follow-on work is protected. The all-or-nothing cases concern missing work, not slips.
+- **Fall of the mean energy.** Goal 2 states it without justification. `cable-shape` and the model solution ask only for the same statement, so a learner is not held to more than was taught.
+- **No worked case of a changed assumption.** 1a remains solvable with the weights 1 and q, which are secured.
 
-**(c) Omitted performances.** No script can pass without the core of a performance. All four ceilings are 10.75, below 11, and each is attainable. Each of the three goals has at least one such performance. Some further parts can be missed in a passing script:
-- the assumptions in 1a together with all of 1c still leave 11.0;
-- 3a and 3b together leave 11.5;
-- the photon number alone leaves 12.75.
-
-## 4. Gaps, revised
-
-Neither the official solution nor the rubric uses anything that the path did not teach or list as prior knowledge. There is no section of additional prior knowledge for the closing task only.
-
-1. **"+1" means at most one photon (1a).** This is smaller than before. The rubric asks only for the assignment, not for the capped formula.
-2. **Mode density on a line (1c).** This remains unpractised transfer. It is reachable from L=mλ/2.
-3. **No peak (1c).** This is smaller than before. The rubric accepts the statement that the energy per mode falls, without proof.
+**Model solution and scoring.** I found nothing used that is neither taught, secured nor explained in the task. Running waves and the periodic cube are set up in the task itself. I also found no demand that the task does not make.
 
 ## 5. Cards
 
-Both cards are correct and consistent with the path. The first gives the three factors correctly. The second gives the two limits as energy per mode, which follows directly from the lesson. Neither is a shared card that would need to be deferred.
+Both cards are correct and fit the lessons. The second gives mean energies per mode, k_BT and hf·e^(−hf/(k_BT)), and says so.
 
 ## Findings
 
-- **note** · step `correct-law` · The zero rule makes the pass depend on re-deriving the mode density and mean occupation, which earlier goals developed; a script that only assembles the stated factors, as the wording "aus … herleiten" might suggest, ends at 10.75. · Reason for the label: the task says that naming them is not enough, both derivations are secured prior knowledge, and the assembly that belongs to this goal is part of the same core.
-- **listed (E)** · step `correct-law` · The step does not say how much justification the mean occupation needs, and the model solution itself gives the recursion without saying why q is the probability of at least one photon. · Reason for the label: the model solution sets a usable threshold, so a careful grader accepts the recursion or a sum and rejects a bare formula.
-- **listed (E)** · step `back-to-temperature` · "Ohne das Auflösen nach der Temperatur" does not say whether a numerical solution by trial and interpolation counts. · Reason for the label: it still solves the equation for T and the equivalence rule covers it, so a careful grader gives full points.
-- **listed (E)** · step `cable-shape` · The two quarter points are tied to two named statements, so one correct proof that the whole curve falls could be read as showing only one of them. · Reason for the label: the proof rests on the constant prefactor and is equivalent, so a careful grader gives 0.5.
-- **note** · step `back-to-temperature` · Leaving out the −1, even as a deliberate Wien approximation that puts T far off, still earns 1.75 in 2b (and the same omission costs only 0.25 in `band-energy`). · Reason for the label: the rule is explicit and the chain from energy to temperature is still shown, so this is a choice about points and not a missing core.
-- **note** · step `band-energy` · The performance `compute` names the photon number, but a script that never gives it loses only 0.25 and passes with 12.75. · Reason for the label: the photon number is a further part of the goal, while the core covered by the ceiling is putting the band energy together.
-- **note** · step `band-energy` · A script with the correct photon number that omits the last multiplication by hf loses all 2.25 points, whereas omitting the photon number costs 0.25. · Reason for the label: an asked result is missing, which is not a calculation slip, so this concerns only the distribution of points.
-- **note** · goal "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten" · The closing task tests the assumption behind only two parts of the formula, and a script can miss these together with all of 1c and still pass with 11.0. · Reason for the label: naming assumptions is a further part of the goal, and the derivation core stays indispensable.
-- **note** · goal "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären" · Both applications of the approximations (3a and 3b) can be missed in a passing script with 11.5. · Reason for the label: they are further parts of the goal, while its core in 1d cannot be skipped.
-- **note** · task item 1a · The path never carries a changed assumption through to a changed formula, so the learner must infer that "+1" belongs to a limit of one photon per mode. · Reason for the label: it follows from the taught origin of the −1 and from prior knowledge about two-state probabilities.
-- **note** · task item 1c · Counting modes per length and bandwidth on a line is not practised anywhere. · Reason for the label: it is elementary transfer from the taught condition L=mλ/2, and missing it alone does not fail a script.
-- **note** · task item 1c · The path shows how to argue that a peak exists but not explicitly how to rule one out. · Reason for the label: the rubric accepts the statement that the energy per mode falls, which a learner can get from the taught ratio and limits.
+- **blocking** · scoring, `two-ends` · “Fehlt nur die Erklärung, warum die Photonenkurve überhaupt einen Gipfel hat, kostet das 0,5.” This lets a script without the decisive half of “damit den Gipfel erklären” pass with 12.5, above the declared ceiling of 10.75; the clause should move to the no-points conditions of this step, which gives 10.75. · Reason for the label: the task as scored does not prove the indispensable ability `limits`.
+- **listed** · scoring, `correct-law` · “Ebenso viel kostet es, $P(n)=(1-q)\,q^n$ zu begründen und den Mittelwert dann nur anzugeben.” This sits uneasily with “wenn die Herleitung der Modendichte oder der Besetzung fehlt” (no points) and with the task's “Sie nur zu nennen genügt nicht.” · Reason for the label: the 0.5 clause names exactly this case, so a careful grader applies it.
+- **listed** · scoring, `correct-law` · “Fehlt beim Zählen die Begründung für die ganze Schale, für die $2$ der Polarisationen …” This prices a missing reason for the 2, but not a missing factor 2. · Reason for the label: a careful grader lands on a deduction of 0.25 to 0.5 under the slip rule, and either one alone does not decide the pass.
+- **note** · goal 2 · “die mittlere Energie einer Mode fällt, von rund $k_BT$ bis fast auf null” The two limits do not show that it falls everywhere in between. · Reason for the label: the statement is true, and the closing task asks for no proof of it.
+- **note** · goal 1 · “Gäbe es für eine Mode eine Höchstzahl, stünde dort etwas anderes.” No changed assumption is worked through, although the text promises help in predicting changes. · Reason for the label: the tools for 1a are secured.
+- **note** · scoring, `ratio-thermometer` · “Fehlt die $2$ für die Energie der Photonen oder ist einer der Faktoren $4$ und $2$ falsch, kostet das ebenfalls $0{,}5$.” Without the 2 a script gets x = 0.79 and about 2440 K, and still passes with 12.5. · Reason for the label: the clause is unambiguous, and the script still shows the inversion itself.
+- **note** · closing task, 2c, 3a and 3b · All three can be missed together at exactly 11.0, and 3a and 3b stay very close to numbers printed in goal 2 (“Für $x=0{,}1$ ist es $0{,}95$”, “Für $x=4{,}6$ ist es $0{,}99$”). · Reason for the label: none of these is the core of an indispensable performance.
+- **note** · task 1b · “Ein Staubkorn mit der Temperatur $T$ sorgt für das Gleichgewicht.” The path derives the Boltzmann factor for a large store, and a dust grain sounds small. · Reason for the label: a careful learner still applies the Boltzmann factor.
+
+Verdict: not confirmed
+
+## One question on the corrections
+
+**Yes, the earlier verdict has to change.** The one blocking finding is removed, and I found no new blocking problem.
+
+## 1. The blocking finding
+
+**The script:** everything else is right. In `two-ends` it divides by $hf$, simplifies at both ends and argues the position correctly ("at the photon peak $u_f$ still rises"), but never says why there is a peak.
+
+**Today:** "wenn die Erklärung des Gipfels fehlt" is now a no-points condition, and the 0.5 clause is gone.
+
+| Step | Points |
+|:---|---:|
+| `two-errors` | 0.5 |
+| `correct-law` | 2.25 |
+| `cable-law` | 1 |
+| `cable-shape` | 0.5 |
+| `two-ends` | **0** |
+| `classical-thermometer` | 0.75 |
+| `wien-error` | 0.75 |
+| `band-readings` | 2.25 |
+| `ratio-thermometer` | 2.25 |
+| `hot-limit` | 0.5 |
+| **Total** | **10.75** |
+
+The script fails, as the ceiling says it should. **The finding is removed.**
+
+## 2. The changed passages
+
+**Ceilings.** All four are still 10.75:
+
+| Performance | Calculation |
+|:---|:---|
+| `derivation` | 13 − 2.25 |
+| `limits` | 13 − 2.25 |
+| `compute` | 13 − 2.25 |
+| `invert` | 13 − 2.25, with `hot-limit` still earned |
+
+**`two-ends`.** The criterion now states what the explanation is: growth from zero, fall toward zero, hence a highest point between. A script naming only one end does not meet it. The task asks for both the explanation and the position, so nothing new is demanded. The third example reason is slightly loose (see Findings).
+
+**`correct-law`.**
+- "ganz" removes the clash between the 0.5 clause and the no-points clause. Ready-made formulas still earn nothing.
+- A written but unevaluated sum is now clearly priced at 0.5.
+- A missing factor 2 now costs 0.5 "insgesamt", which I read as including its missing reason and the polarization keyword. Such a script scores 12.5.
+
+**Task and goal text.**
+- The added sentence on zero half-wave numbers is correct and agrees with the earlier block.
+- "aus sehr vielen Atomen" settles the earlier note on the dust grain.
+- $c_{\mathrm K}\to v$ is consistent in task, solution and scoring.
+- Task 2b keeps its content. I get $x=1.686$, $T=1139$ K and $8.97\ \mathrm{µJ/m^3}$.
+- The new reason why cable or cube results do not depend on the container is correct where it is used (cube and large oven).
+
+**Languages.** The German and English passages have the same meaning, including the new scoring clauses. The English-only rewordings ("character", "complete waves", "integers", "of 450 THz", "for the correct formula") do not change any demand.
+
+## 3. The rest of the earlier answer
+
+I see no reason to doubt it for the unchanged text. The two earlier listed points on `correct-law` are settled by the new wording. The notes on goal 1, goal 2, the missing 2 in `ratio-thermometer` (still $x=0.79$, about 2440 K, 12.5 points) and the joint omission of 2c, 3a and 3b (11.0) still stand as notes.
+
+## Findings
+
+- **listed** · scoring, `two-ends`, third example reason · "Zahlenwerte zeigen, dass die Photonenkurve zwischen zwei Frequenzen schon fällt, während die Energiekurve dort noch steigt." Two values each do not strictly order the peaks: from $x=1$ to $x=3$ the photon curve drops (0.58 to 0.47) and the energy curve rises (0.58 to 1.41), yet both peaks could lie anywhere in between as far as these values show. · Reason for the label: graders following the named example agree, and because $u_f$ is $hf$ times the photon curve, correct values cannot lead to the wrong order.
+- **listed** · scoring, `correct-law` · "wenn die Herleitung der Modendichte oder der Besetzung ganz fehlt". A script that justifies only $P(n+1)/P(n)=q$ and then quotes $\bar n$ is not exactly the priced case, which speaks of $P(n)=(1-q)\,q^n$. · Reason for the label: the derivation is not altogether missing, and the normalization plays no part once the mean is quoted, so a careful grader applies the neighbouring 0.5 deduction.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-# Audit
+# Comparison of the German and English editions: block 10, “Das Gesetz aus drei Faktoren”
 
-## Block-level items
+I found no difference that changes what a learner or grader would understand, or how many points a script earns. The divergences listed below are all matters of style or precision.
 
-| Item | Checks | Result |
+## Goal texts
+
+| Place | What I compared | Result |
 |:---|:---|:---|
-| Big question | Asks why the spectrum has a peak and which formula describes it | Same |
-| Catalog description | Correct the formula, derive it, transfer to a cable, explain the peak, calculate in a band, assess two methods; pass mark 11 of 13 | Same |
+| Title, course, part, big question | Wording | Same |
+| Goal 1: title and description | Three ingredients, “name the assumption” | Same |
+| Goal 1: factor table | 3 rows × 3 columns, formulas, bases | Same |
+| Goal 1: law, both forms, validity | Every sentence and both formulas | Same; one unclear pronoun (list below) |
+| Goal 1: “A check” | All numbers and units | Same |
+| Goal 1: four assumption bullets, zero-point energy | Every sentence, factors 1/8, 2, 8/c³ | Same; one calque |
+| Goal 2: small and large x | Conditions, formulas, conclusions | Same |
+| Goal 2: “Two ends, one peak” | Argument and both limits | Same |
+| Goal 2: race table and text | 5 rows × 4 columns, fractions 1/3, 1/5, 1/17, 1/8, 1 in 16 | Same |
+| Goal 2: ranges table and text | 6 ranges, 6 energies, 3.6 and 757 µJ/m³ | Same |
+| Goal 2: approximation table and text | 3 rows, percentages, x = 0.1 and 4.6 | Same |
+| Goal 2: heating and checking | e⁵ ≈ 150, both limit tests | Same |
+| Goal 3: description and five steps | Quantities, values, units | Same; one calque |
+| Goal 3: band middle, backward calculation, fallacy | 0.3 %, 184 µJ/m³, 0.179, 6.58, 1.88, 1400 K, 2.3 and 1.4 | Same |
+| “Builds directly on” (3 places) | Referenced goals | Same |
 
-## Block goals and images
+## Pictures, prior knowledge, cards
 
-**Goal 1, three factors**
-- The goal statement, three-row table, law, smooth-curve condition and list of constants match.
-- All four assumption bullets and the zero-point remark match, including "only" and "without".
-- Product check: 2.82·10³ × 0.0769 × 3.64·10⁻²⁰ ≈ 7.89·10⁻¹⁸. Both editions give 7.9.
-- The image shows the same three trends, 1000 K and 58.8 THz.
-
-**Goal 2, limiting cases**
-- Both conditions (hf ≪ k_BT and hf ≫ k_BT), both approximate laws and the peak argument match.
-- All 15 numerical table entries (x, classical, Planck, Wien for three frequencies) match.
-- Ratios match: x/(eˣ−1) = 0.95 at x = 0.1, and 1−e⁻ˣ = 0.99 at x = 4.6. The directions "too high" and "too low" also match.
-- The heating argument (e⁵ ≈ 150), the classical-limit check and the image match.
-
-**Goal 3, calculations**
-- All five steps and their values match.
-- The band-middle condition, including u_f/(hf) for photon number, and the 0.3 % figure match.
-- The inverse calculation matches: 0.179, 6.58, 1.88, 1400 K.
-- The "not proportional" statement (2.3 times against 1.4 times) and the image match.
-
-## Prior goals (full texts)
-
-| Goal (short name) | Checked | Result |
+| Place | What I compared | Result |
 |:---|:---|:---|
-| Boltzmann factor | Conditions; 0.50, 0.25, 0.71; inverse formulas; limits | Same |
-| Probabilities from ratios | 4/7, 2/7, 1/7; mean energy; 0.11, not 0.1 | Same |
-| Energy levels | Degeneracy formula; 2.9, 1.7, 0.47; 32 % | Same |
-| Counting reservoir ways | Table 10, 5, 1; 16; equal-likelihood assumption | Same |
-| Large reservoir | Givers and takers; 0.4999, 0.4995; less-than-half limit | Same |
-| Exponential function | w(a+b) rule; 0.71, 0.35; 0.7, 0.24, 0.07 | Same |
-| Density with height | Density law; half-height; 2.67·10²⁰ per J | Same |
-| β = 1/(k_BT) | Both pressure routes and signs; 3.77·10⁻²¹ J | Same |
-| Velocity width | Gaussian; prefactor; 298, 597, 600 K | Same |
-| Equipartition | Conditions; term counts; 64 nm; limit for energy portions | Same |
-| Speed distribution | v² times Boltzmann factor; 2.0 and 0.27 | Same |
-| Spectral curve | Height against area; 79 and 184; no energy at a single frequency | Same |
-| Temperature only | Filter argument and second law, including negations | Same |
-| Three factors | Product; mean occupation against occupied fraction; example | Same |
-| Standing waves | Geometry; r = 2Lf/c; 122 THz | Same |
-| Shell counting | Polarizations; zero-index cases; 7.6·10⁸ and 7.62·10⁸ | Same |
-| Density of modes | Derivation; size independence; 2.8·10³ | Same |
-| Classical law | k_BT per mode; all six table values | Same |
-| Ultraviolet catastrophe | Factor of eight; condition for a finite sum | Same |
-| Energy steps | Classical and frozen cases; all x values; 10¹⁹ modes | Same |
-| Probability of n photons | (1−q)qⁿ; exactly, at least, at most | Same |
-| Mean photon number | Recursion; both limits; difference between n̄ and q | Same |
-
-The index of prior goals lists the same identifiers in the same order.
+| Picture “Three factors make a peak” | Title, three curves, 1000 K, 58.8 THz | Same |
+| Picture “Two approximations, two ends” | Title and description | Same |
+| Picture “There and back” | Five steps, 79 µJ/m³, three return arrows | Same |
+| Prior knowledge | 22 goals with their IDs, and the rule paragraph | Same |
+| Card 1 | Front, back, formula | Same |
+| Card 2 | Front, back, both limits | Same |
 
 ## Closing task and model solution
 
-| Item | Task | Solution |
+| Place | What I compared | Result |
 |:---|:---|:---|
-| 1a | Same faulty formula (4π and +1) and same request | Same two assumptions and weights 1 and q |
-| 1b | Same permitted facts; quoting g and n̄ is not enough | Same counting, recursion and law |
-| 1c | Same cable conditions: one oscillation direction, zero voltage at both ends, any number of portions | Same 2/c_K density, law, limit 2k_BT/c_K and "no peak" reasoning |
-| 1d | Same two limits and peak explanation | Same formulas |
-| 2a | Same temperature, band and both quantities | Same: x = 3.20, n̄ = 0.0425, 1.6·10¹³ photons, 0.21 µJ/m³ |
-| 2b | Same tenfold energy and "why not 3000 K" | Same: n̄ = 0.425, x = 1.21, about 790 K |
-| 3a | Same data; asks for the value and the direction | Same: x = 0.096, factor 0.953, about 950 K |
-| 3b | Same 1 % criterion and red-light case | Same: limit ln 100 ≈ 4.61, x = 14.4, device may be used |
+| 1a task and solution | Faulty formula, two errors, both assumptions | Same |
+| 1b task and solution | Setup, required reasons, counting, occupation | Same; style points only |
+| 1c task and solution | Cable conditions, 2/v, shape of the curve | Same |
+| 1d task and solution | Photon curve, both limits, peak position | Same |
+| 2a task and solution | 1.0 THz, 4.0·10¹⁴, 1.06·10⁻⁵ J, results | Same |
+| 2b and 2c task and solution | Ratio 1.25, 80 and 40 THz, limit 4 | Same |
+| 3a and 3b task and solution | 2.0 THz, 1000 K, 0.1 %, 450 THz, 1500 K | Same |
+| Closing instructions | Equivalence, rounding, slips, later steps, constants | Same |
+| Catalog description and grading principles | Every sentence, pass mark | Same |
 
-The instructions on showing work, equivalent methods, rounding, slips, follow-through, calculator, time limit and constants also match.
+## Scoring and indispensable performances
 
-## Scoring rules
-
-**General rules.** Both editions agree on:
-- evidence counting anywhere in the submission;
-- no unnamed partial credit;
-- no points for unsupported or copied results;
-- precedence of "no points" conditions;
-- treatment of maintained misconceptions and of the learner's own values;
-- a cap of 0.5 for a minor slip, applied only in the step where it occurs.
-
-| Step | Points and partial credit in both editions | Result |
+| Criterion (points) | What I compared | Result |
 |:---|:---|:---|
-| `two-errors` | 0.5 (0.25 + 0.25) | Same |
-| `correct-law` | 2.25; zero if either derivation is missing | Same |
-| `cable-law` | 1 (0.5 + 0.5); extra doubling costs 0.25 | Same |
-| `cable-shape` | 0.5 (0.25 + 0.25) | Same |
-| `two-ends` | 2.25; zero if either end or the peak explanation is missing | Same |
-| `classical-thermometer` | 0.75 (0.5 + 0.25) | Same |
-| `wien-error` | 0.75 (0.5 + 0.25) | Same |
-| `band-energy` | 2.25; missing photon number or dropped −1 costs 0.25 each; zero without combining the factors or with the classical law | Same |
-| `back-to-temperature` | 2.25; missing temperature value costs 0.25; dropped −1 costs 0.5; zero without solving for T | Same |
-| `not-proportional` | 0.5; same examples of valid reasons | Same |
+| `two-errors` (0.5) | Split 0.25 + 0.25 | Same |
+| `correct-law` (2.25) | Accepted routes, deductions 0.5 and 0.25, exclusions | Same |
+| `cable-law` (1) | 0.5 + 0.5, deduction 0.25 | Same |
+| `cable-shape` (0.5) | 0.25 + 0.25 | Same |
+| `two-ends` (2.25) | Simplifications, accepted reasons, deduction, exclusions | Same; style points only |
+| `classical-thermometer` (0.75) | 0.5 + 0.25 | Same |
+| `wien-error` (0.75) | 0.5 + 0.25 | Same |
+| `band-readings` (2.25) | Intermediate values, deduction 0.5, exclusions | Same |
+| `ratio-thermometer` (2.25) | Range 1120–1160 K, deductions, exclusions | Same; one awkward sentence |
+| `hot-limit` (0.5) | 0.25 + 0.25, follow-through rule | Same points; one verb is less precise |
+| 4 indispensable performances | Names, steps, goals, partial points, ceilings | Same |
 
-The step points add to 13 in both editions, and the pass mark is 11.
+## Recomputations
 
-## Indispensable performances
+These apply to both editions, since the numbers are identical.
 
-| Performance | Ceiling check | Result |
-|:---|:---|:---|
-| `derivation` | 13 − 4.25 + 2 = 10.75 | Same, below 11 |
-| `limits` | 13 − 3.75 + 1.5 = 10.75 | Same, below 11 |
-| `compute` | 13 − 2.75 + 0.5 = 10.75 | Same, below 11 |
-| `invert` | 13 − 2.25 + 0 = 10.75 | Same, below 11 |
+| Place | My result |
+|:---|:---|
+| 55 THz check | 2.82·10³; 3.64·10⁻²⁰ J; 0.0769; 7.9·10⁻¹⁸ |
+| Race table, last row | 1; 2.67; 4.27; 2.01 |
+| Ranges total | Listed entries plus 3.6 give 756.7, consistent with 757 |
+| Approximation table | All nine energy values confirmed |
+| Goal 3 | 2.2·10¹⁵; 79 µJ/m³; x = 1.88; T ≈ 1400 K |
+| Task 2a | 40 THz; n̄ ≈ 0.27; x ≈ 1.55; T ≈ 1240 K |
+| Task 2b | x ≈ 1.69; T ≈ 1140 K; 9·10⁻⁶ J/m³ |
+| Tasks 3a and 3b | about 953 K; limit x > 6.91; x = 14.4 |
+| Point total and ceilings | 13 points; all four ceilings 10.75 |
 
-The assigned steps and goals match for all four.
-
-## Cards
-
-- **Card 1:** same question, law and three factors.
-- **Card 2:** same two limits, with k_BT per mode and hf·e^(−hf/(k_BT)) per mode.
+I compared the six range energies across the editions but did not recompute them one by one. I also did not recompute the 0.3 % band-middle accuracy.
 
 ## Divergences
-None.
+
+- **note** · Goal 1, validity of the curve · “In einem großen Ofen dürfen sie sehr schmal sein.” · “In a large oven they may be very narrow.” · “They” seems to point to the nearest noun, “modes”. Propose: “In a large oven these bands may be very narrow.”
+- **note** · Goal 1, bullet on the −1 · “stünde dort etwas anderes” · “something else would stand there” · This is a calque. Propose: “the formula would have a different expression there.”
+- **note** · Goal 3, introduction · “rechne mit der Bandmitte” · “calculate with the middle of the band” · This is slightly unidiomatic. Propose: “use the frequency in the middle of the band.”
+- **note** · Closing task 1b · “Zähle dazu diesmal nicht die stehenden Wellen in einem Ofen, sondern die laufenden Wellen” · “do not count the standing waves in an oven but the traveling waves” · The English “not … but” construction reads awkwardly after “do not count”. Propose: “This time, count not the standing waves in an oven but the traveling waves …”
+- **note** · Model solution 1b, counting · “Das sind $4\pi r^2\,\Delta r$ Punkte.” and “Das sind … Moden” · “These are $4\pi r^2\,\Delta r$ points.” and “These are … modes” · This is a calque in both sentences. Propose: “That makes … points” and “That makes … modes”.
+- **note** · Scoring `two-ends`, simplification · “vereinfacht mit $e^x-1\approx x$ für kleine Frequenzen auf … und für große auf …” · “uses $e^x-1\approx x$ to simplify to … for low frequencies and simplifies to … for high ones” · The meaning is right, but the doubled verb is clumsy. Propose: “and simplifies to … for low frequencies (using $e^x-1\approx x$) and to … for high ones.”
+- **note** · Scoring `two-ends`, accepted reasons · “Zahlenwerte zeigen” · “Values show” · The English is vaguer. Propose: “Numerical values show”.
+- **note** · Scoring `ratio-thermometer` · “Bestimmt daraus $x\approx1{,}69$ bei $40\,\mathrm{THz}$ und die Temperatur” · “Determines $x\approx1.69$ at $40\,\mathrm{THz}$ from it and the temperature” · “From it and the temperature” can at first be read as two inputs. Propose: “From this, determines $x\approx1.69$ at $40\,\mathrm{THz}$ and the temperature, about $1140\,\mathrm K$.”
+- **note** · Scoring `hot-limit` · “begründet, dass sich das Verhältnis … kaum noch mit der Temperatur ändert” · “explains that in very hot ovens the ratio hardly changes” · “Explains that” can mean merely “states”, while “begründet” asks for a reason. Propose: “explains why in very hot ovens the ratio hardly changes with temperature any more.”
+- **note** · Closing task heading · “Closing task · Abschlussaufgabe · Das Gesetz aus drei Faktoren” · “Closing task · Closing task · The law from three factors” · The label appears twice in English, probably from the document template. If learners see it, propose: “Closing task · The law from three factors”.
 
 English edition: equivalent

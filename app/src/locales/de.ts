@@ -1,6 +1,6 @@
 export const de = {
     startPage: {
-        subtitle: "So startest du in 5 Minuten.",
+        subtitle: "Du hast immer einen nächsten Schritt.",
         cards: {
             whitepaper: {
                 title: "Konzept",
@@ -184,10 +184,6 @@ export const de = {
                 text: "Kursdaten bleiben auf diesem Gerät. Das Curriculum wählst du beim Anlegen des jeweiligen Kurses."
             }
         },
-        banner: {
-            text: "**SkillPilot ist kostenlos.** Die Lern-Beta läuft mit Claude Pro im Browser und in der Claude-App, auch mit Voice-Mode. Das SkillPilot-Plugin für ChatGPT Desktop steht ebenfalls als Beta bereit. Gemini erproben wir in kontrollierten Tests mit separat eingerichteter Testverbindung; ein öffentlicher Zugang ist noch nicht eingerichtet.",
-            linkLabel: "Zugänge vergleichen"
-        },
         links: {
             faq: "FAQ",
             goalBook: "Lernzielbuch",
@@ -341,69 +337,6 @@ export const de = {
         subtitle: "Champions bringen Curricula in die Praxis und treiben sie voran.",
         noData: {
             title: "Noch keine Curricula verfügbar.",
-        },
-        intro: {
-            title: "Was ist ein Curriculum-Champion?",
-            description: "Champions übernehmen Verantwortung für ein Curriculum und sorgen dafür, dass es in der Praxis funktioniert.",
-            comicAlt: "Curriculum-Champion-Comic",
-            panels: [
-                {
-                    title: "Engagement",
-                    text: "Mach das Curriculum in deinem Kontext praktisch nutzbar."
-                },
-                {
-                    title: "Durchlernen",
-                    text: "Lerne das Curriculum selbst durch und sammle Punkte."
-                },
-                {
-                    title: "Verbessern",
-                    text: "Eröffne Issues und Pull Requests für Inhalte und Tools."
-                },
-                {
-                    title: "Vernetzen",
-                    text: "Verbinde Lehrende, Lernende und Curriculum-Verantwortliche."
-                }
-            ]
-        },
-        directory: {
-            title: "Curriculum-Verzeichnis",
-            description: "Alle Curricula mit aktuellen Fortschritts-Snapshots.",
-            noDescription: "Keine Beschreibung verfügbar.",
-            championsLabel: "Champions",
-            noChampions: "Noch keine Champions registriert.",
-            filters: {
-                championsLabel: "Champions",
-                categoryLabel: "Kategorie",
-                champions: {
-                    with: "Mit Champions",
-                    without: "Ohne Champions",
-                    all: "Alle"
-                },
-                categories: {
-                    all: "Alle",
-                    school: "Schule",
-                    uni: "Uni",
-                    other: "Weiterbildung"
-                },
-                scopeLabel: "Themen",
-                empty: "Keine Curricula passen zu diesen Filtern."
-            }
-        },
-        stats: {
-            mastered: "Insgesamt gemeisterte Erfolge in diesem Curriculum:",
-            masteredShort: "Gemeistert",
-            goals: "Ziele gesamt"
-        },
-        leaderboard: {
-            title: "Champion-Übersicht",
-            description: "Champions, die dieses Curriculum voranbringen.",
-            empty: "Noch keine Champions für dieses Curriculum registriert."
-        },
-        table: {
-            skillpilotId: "SkillPilot-ID",
-            achievements: "Erfolge",
-            issues: "Issues",
-            prs: "PRs"
         },
         loading: "Lade Curricula..."
     },

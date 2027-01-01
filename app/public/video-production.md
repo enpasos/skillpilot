@@ -33,7 +33,8 @@ README. Diese stellt SkillPilot mit einem beliebigen Coach vor. Ihre erste Zeile
 nennt deshalb „The coach“ statt „Claude“, und ihr Hinweis sagt, dass die lernende
 Person simuliert ist. Aus `repository-preview.html` daneben entstehen das Bild zum
 nächsten Lernschritt in der README und das Vorschaubild des Repositorys (alle drei
-in `docs/readme/`). Beide Skripte brauchen ffmpeg und die Schrift Lato
+in `docs/readme/`). Das Vorschaubild erscheint auch, wenn jemand einen Link zu
+skillpilot.com teilt, deshalb liegt eine Kopie in `app/public/images/`. Beide Skripte brauchen ffmpeg und die Schrift Lato
 (`fonts-lato`).
 
 Trage die ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine

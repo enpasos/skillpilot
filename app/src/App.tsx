@@ -329,8 +329,10 @@ const App: React.FC = () => {
           ? CANONICAL_GYMNASIUM_ROOT_ID
           : undefined
       )
+  // Only the setup dialog offers every subject of the Gymnasium. A visitor has no such dialog and loads only the course.
   const needsSetupLandscapeClosure = Boolean(
-    setupClosureRootLandscapeId
+    !isGuestCockpit
+    && setupClosureRootLandscapeId
     && core.selectedLandscapeId !== setupClosureRootLandscapeId,
   )
   const {
@@ -379,7 +381,7 @@ const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search)
     if (params.get('auth_success') && window.location.pathname.startsWith('/curricula')) {
       // Force a navigation to ensure React Router is in sync with the actual URL
-      navigate('/curricula', { replace: true })
+      navigate('/curricula#champion-roles', { replace: true })
     }
   }, [navigate])
 
@@ -506,8 +508,8 @@ const App: React.FC = () => {
     const baseTitle = 'SkillPilot'
     const defaultDescription =
       language === 'en'
-        ? 'Your personal AI learning companion.'
-        : 'Dein personalisierter Lern-Navigator.'
+        ? 'SkillPilot turns a curriculum into an open map of learning goals, guides you through it with an AI coach and saves what you have mastered.'
+        : 'SkillPilot macht aus einem Lehrplan eine offene Karte aus Lernzielen. Ein KI-Coach begleitet dich, und SkillPilot merkt sich, was du kannst.'
 
     const privacyDescription =
       language === 'en'
@@ -671,7 +673,7 @@ const App: React.FC = () => {
         : path === '/lernziel-feedback'
           ? 'noindex, follow'
           : 'index, follow'
-    const imageUrl = `${window.location.origin}/favicon/web-app-manifest-512x512.png`
+    const imageUrl = `${window.location.origin}/images/social-preview.png`
 
     document.title = title
     document.documentElement.lang = metadataLanguage

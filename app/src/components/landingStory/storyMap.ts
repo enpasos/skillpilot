@@ -35,7 +35,7 @@ export function createStoryMap(stage: Stage, { language, nextStep, focus: middle
 
   const measure = () => {
     const { width, height, wide } = stage, { x, y } = middle()
-    unit = wide ? clamp(Math.min(height / 760, width / 1500), .7, 1.5) : clamp(width / 620, .5, 1.25)
+    unit = wide ? clamp(Math.min(height / 760, width / 1500), .7, 1.5) : clamp(Math.min(width / 620, height / 390), .44, 1.25)
     focus = { x: width * x, y: height * y }
   }
 

@@ -265,6 +265,22 @@ export const WhitepaperView: React.FC = () => {
           openLabel={labels.videoOpen}
         />
 
+        <section aria-labelledby="principles-title" data-testid="skillpilot-overview-principles" className="mb-10">
+          <h2 id="principles-title" className="text-3xl font-semibold tracking-tight text-slate-700 dark:text-slate-200">
+            {overview.principles.title}
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-text-secondary">{overview.principles.introduction}</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-8">
+            {(['vision', 'mission'] as const).map((key) => (
+              <section key={key} data-testid={`skillpilot-overview-${key}`}>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-300">{overview.principles[key].heading}</h3>
+                <p className="mt-2 text-lg font-semibold text-text-primary">{overview.principles[key].tagline}</p>
+                <p className="mt-1 text-sm leading-relaxed text-text-secondary">{overview.principles[key].description}</p>
+              </section>
+            ))}
+          </div>
+        </section>
+
         <section id="whitepaper" aria-labelledby="whitepaper-title" className="scroll-mt-6 focus:outline-none">
           <header className="mb-6 border-b border-border-color pb-5">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-300">

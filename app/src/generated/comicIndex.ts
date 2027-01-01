@@ -3270,6 +3270,1086 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Teilchenzahl, elfmal so schwer! Molare Masse und Stoffmenge",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Particle Count, Eleven Times Heavier! Molar Mass and Moles",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elffache Masse, gleicher Ballon! Das molare Volumen von Gasen",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molares-gasvolumen",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.de.thumb.webp"
+      },
+      "en": {
+        "title": "Eleven Times the Mass, Same Balloon! Molar Volume of Gases",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molares-gasvolumen/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-02-molares-gasvolumen-avogadro.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "750 g Benzin ergeben 2,3 kg Abgas? Stoffumsätze über die Stoffmenge",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.thumb.webp"
+      },
+      "en": {
+        "title": "750 g of Petrol Makes 2.3 kg of Exhaust? Stoichiometry via Moles",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zehnfach verdünnt, pH nur plus eins! Konzentration und pH-Wert",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/konzentration-und-ph",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.de.thumb.webp"
+      },
+      "en": {
+        "title": "Diluted Tenfold, pH Up by Just One! Concentration and pH",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/konzentration-und-ph/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-04-konzentration-und-ph-wert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Nicht herausfischen, sondern Protonen zählen! Säure-Base-Titration",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/saeure-base-titration",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.de.thumb.webp"
+      },
+      "en": {
+        "title": "Count Protons Instead of Fishing It Out! Acid-Base Titration",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/saeure-base-titration/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-05-saeure-base-titration.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Keine Ionen, trotzdem Elektronenfluss? Buchführung mit Oxidationszahlen",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/oxidationszahlen-redox",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.thumb.webp"
+      },
+      "en": {
+        "title": "No Ions Shown, Yet Electrons Move? Bookkeeping with Oxidation Numbers",
+        "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/oxidationszahlen-redox/en",
+        "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Summenformel, anderer Stoff! Homologe Reihe und Isomere",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/homologe-reihe-isomere",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Formula, Different Substance! Homologous Series and Isomers",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/homologe-reihe-isomere/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-01-homologe-reihe-und-isomere.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gas im Feuerzeug, fest als Kerze? Kräfte zwischen Molekülen",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/siedepunkt-und-kraefte",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.de.thumb.webp"
+      },
+      "en": {
+        "title": "Gas in a Lighter, Solid as Wax? Intermolecular Forces",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/siedepunkt-und-kraefte/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-02-wechselwirkungen-siedetemperatur.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst sortieren, dann spalten! Destillationsturm und Cracken",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/fraktionierung-cracken",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.de.thumb.webp"
+      },
+      "en": {
+        "title": "First Sort, Then Split! Fractional Distillation and Cracking",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/fraktionierung-cracken/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-03-fraktionierung-und-cracken.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mischt sich mit Wasser UND Benzin! Das zweiseitige Ethanol",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/ethanol-zwei-seiten",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "Mixes with Water AND Petrol! Two-Sided Ethanol",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/ethanol-zwei-seiten/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-04-ethanol-amphiphil-loeslichkeit.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wein wird zu Essig — warum Propan-2-ol nicht? Alkanole oxidieren",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/oxidation-der-alkanole",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.de.thumb.webp"
+      },
+      "en": {
+        "title": "Wine Turns to Vinegar — Why Not Propan-2-ol? Oxidising Alcohols",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/oxidation-der-alkanole/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-05-oxidation-der-alkanole.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Silberspiegel oder Ziegelrot! Aldehyde von Ketonen trennen",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/silberspiegel-fehling",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.de.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.de.thumb.webp"
+      },
+      "en": {
+        "title": "Silver Mirror or Brick-Red! Telling Aldehydes from Ketones",
+        "path": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/silberspiegel-fehling/en",
+        "pdfPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.en.oer.pdf",
+        "thumbPath": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/e2-06-aldehyd-keton-nachweise.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst Licht zündet die Kette! Radikalische Substitution",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/radikalkette",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.de.thumb.webp"
+      },
+      "en": {
+        "title": "Light Sparks the Chain! Radical Substitution",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/radikalkette/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-01-radikalische-substitution.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im Dunkeln sofort entfärbt! Elektrophile Addition an der Doppelbindung",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/brom-addition",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.de.thumb.webp"
+      },
+      "en": {
+        "title": "Decolorized in the Dark! Electrophilic Addition at a Double Bond",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/brom-addition/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-02-elektrophile-addition.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei Formeln für EIN Teilchen! Mesomerie verstehen",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/mesomerie",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Two Formulas for ONE Particle! Understanding Resonance",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/mesomerie/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-03-mesomerie-grenzstrukturen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Säure stoppt im Gleichgewicht, Lauge spaltet ganz! Esterreaktionen",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.thumb.webp"
+      },
+      "en": {
+        "title": "Acid Stops in Balance, Base Splits Completely! Ester Reactions",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Geladen und doch neutral! Zwitterionen und pH-Wert",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/zwitterionen-ph",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Charged Yet Neutral! Zwitterions and pH",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/zwitterionen-ph/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-05-aminosaeuren-zwitterionen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei Hände an jedem Baustein! Polykondensation zu Polyestern und Polyamiden",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/polykondensation",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Two Hands on Every Monomer! Polycondensation to Polyesters and Polyamides",
+        "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/polykondensation/en",
+        "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-06-polykondensation-kunststoffe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wärme auf Umwegen! Kalorimetrie und Satz von Hess",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/satz-von-hess",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.de.thumb.webp"
+      },
+      "en": {
+        "title": "Heat via Detour! Calorimetry and Hess's Law",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/satz-von-hess/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-01-reaktionsenthalpie-und-satz-von-hess.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zehn Kelvin mehr, vielfaches Tempo! Die RGT-Regel",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/rgt-regel",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Ten Kelvins Warmer, Multiply the Speed! The RGT Rule",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/rgt-regel/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-02-stosstheorie-und-rgt-regel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Außen Ruhe, innen Dauerbetrieb! Dynamisches Gleichgewicht",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/gleichgewicht-dynamik",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.de.thumb.webp"
+      },
+      "en": {
+        "title": "Still Outside, Nonstop Inside! Dynamic Equilibrium",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/gleichgewicht-dynamik/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-03-chemisches-gleichgewicht-dynamik.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eine Zahl für alle Mischungen! Das Massenwirkungsgesetz",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/massenwirkungsgesetz",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Constant for Every Mix! The Law of Mass Action",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/massenwirkungsgesetz/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-04-massenwirkungsgesetz-kc.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dem Zwang geschickt ausweichen! Prinzip von Le Chatelier",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/le-chatelier",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.de.thumb.webp"
+      },
+      "en": {
+        "title": "Counteracting Every Disturbance! Le Chatelier's Principle",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/le-chatelier/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-05-prinzip-von-le-chatelier.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum 450 °C trotz kleinerer Ausbeute? Haber-Bosch-Kompromiss",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/haber-bosch",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why 450 °C Despite Lower Yield? The Haber-Bosch Compromise",
+        "path": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/haber-bosch/en",
+        "pdfPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/q2-06-haber-bosch-prozessoptimierung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ionen ganz ohne Säure! Autoprotolyse und Ionenprodukt",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/autoprotolyse",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Ions Without Any Acid! Autoprotolysis and Ionic Product",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/autoprotolyse/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-01-autoprotolyse-und-ionenprodukt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Konzentration, anderer pH! Säurestärke und pKS-Wert",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/pks-werte",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Concentration, Different pH! Acid Strength and pKa",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/pks-werte/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-02-saeurestaerke-und-pks-werte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elektronen im Draht, Ionen im Salz! Galvanische Zellen",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/galvanische-zelle",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.de.thumb.webp"
+      },
+      "en": {
+        "title": "Electrons in the Wire, Ions in the Salt! Galvanic Cells",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/galvanische-zelle/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-03-galvanische-elemente.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Meeresspiegel Null Volt! Spannungsreihe und Zellspannung",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/spannungsreihe",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Volts as Sea Level! Electrochemical Series and Voltage",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/spannungsreihe/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-04-spannungsreihe-und-zellspannung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Strom erzwingt die Umkehr! Elektrolyse und Poltausch",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/elektrolyse",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Forcing Redox in Reverse! Electrolysis and Polarity",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/elektrolyse/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-05-elektrolyse-und-polung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kratzer im Lack, trotzdem kein Rost! Opferanode in Aktion",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/korrosionsschutz",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.de.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Scratched Coating, Zero Rust! Sacrificial Anodes in Action",
+        "path": "/comics/chemie/q3-saeure-base-und-elektrochemie/korrosionsschutz/en",
+        "pdfPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.en.oer.pdf",
+        "thumbPath": "/comics/chemie/q3-saeure-base-und-elektrochemie/q3-06-korrosion-und-korrosionsschutz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eigene DNA im Blattgrün? Die Endosymbiontentheorie",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/endosymbiontentheorie",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.de.thumb.webp"
+      },
+      "en": {
+        "title": "DNA Inside Leaf Granules? Endosymbiotic Theory",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/endosymbiontentheorie/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-01-endosymbiontentheorie.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kein bloßes Sieb! Lipiddoppelschicht und selektive Durchlässigkeit",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/biomembran-modell",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.de.thumb.webp"
+      },
+      "en": {
+        "title": "Not a Simple Sieve! Lipid Bilayer and Selective Permeability",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/biomembran-modell/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-02-biomembran-lipiddoppelschicht.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Bergab frei, bergauf mit Antrieb! Passiver und aktiver Membrantransport",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/membrantransport",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.de.thumb.webp"
+      },
+      "en": {
+        "title": "Downhill Free, Uphill Powered! Passive and Active Membrane Transport",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/membrantransport/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-03-membrantransport-passiv-aktiv.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fester Rahmen, schrumpfendes Rot! Osmose und Plasmolyse im Versuch",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/osmose-und-plasmolyse",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.de.thumb.webp"
+      },
+      "en": {
+        "title": "Rigid Frame, Shrinking Red Core! Osmosis and Plasmolysis in the Lab",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/osmose-und-plasmolyse/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-04-osmose-und-plasmolyse.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Hürde tiefer, Enzym unverändert! Mechanismus der Enzymkatalyse",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymkatalyse",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.de.thumb.webp"
+      },
+      "en": {
+        "title": "Lower Barrier, Unchanged Enzyme! Mechanism of Enzyme Catalysis",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymkatalyse/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-05-enzymkatalyse-und-spezifitaet.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wettstreit am Zentrum oder Fernbremse? Kompetitive und allosterische Enzymhemmung",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymhemmung",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.de.thumb.webp"
+      },
+      "en": {
+        "title": "Active-Site Rivalry or Remote Brake? Competitive and Allosteric Inhibition",
+        "path": "/comics/biologie/e1-zelle-membran-enzyme/enzymhemmung/en",
+        "pdfPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e1-zelle-membran-enzyme/e1-06-enzymhemmung-kompetitiv-allosterisch.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Doppelte DNA, gleiche Chromosomenzahl! Zellzyklus und Mitose",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/zellzyklus-und-mitose",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.de.thumb.webp"
+      },
+      "en": {
+        "title": "Doubled DNA, Same Chromosome Count! Cell Cycle and Mitosis",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/zellzyklus-und-mitose/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-01-zellzyklus-und-mitose.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vier Spermien, aber nur eine Eizelle! Meiose im Vergleich",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/meiose-im-vergleich",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Four Sperm, Yet Only One Egg! Sex-Specific Meiosis Compared",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/meiose-im-vergleich/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-02-meiose-spermien-und-eizellbildung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "22711af8-1184-584c-9707-1192799bfa22",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Chromosom mehr oder ein ganzer Satz? Karyogramme deuten",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/karyogramme-deuten",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Extra Chromosome or a Whole Extra Set? Reading Karyograms",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/karyogramme-deuten/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-03-karyogramme-und-genommutationen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mehr Zellen ohne Größenzuwachs? Frühe Entwicklung und empfindliche Phasen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/fruehe-entwicklung",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.de.thumb.webp"
+      },
+      "en": {
+        "title": "More Cells Without Growing Bigger? Early Development and Sensitive Windows",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/fruehe-entwicklung/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-04-fruehe-embryonalentwicklung-und-teratogene.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "40 % oder 24 % bei derselben Klinik? Quellen und Bezugsgruppen prüfen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/quellen-bezugsgruppen",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.de.thumb.webp"
+      },
+      "en": {
+        "title": "40% or 24% at the Same Clinic? Checking Sources and Reference Groups",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/quellen-bezugsgruppen/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-05-quellenqualitaet-und-bezugsgruppen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Von 100 begonnenen Versuchen bis zur Geburt! Flussdiagramme lesen und bauen",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/flussdiagramme",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.de.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.de.thumb.webp"
+      },
+      "en": {
+        "title": "From 100 Started Cycles to Birth! Building Clear Flow Charts",
+        "path": "/comics/biologie/e2-zellteilung-entwicklung-quellen/flussdiagramme/en",
+        "pdfPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.en.oer.pdf",
+        "thumbPath": "/comics/biologie/e2-zellteilung-entwicklung-quellen/e2-06-natuerliche-haeufigkeiten-und-flussdiagramm.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Enzym, eine Richtung — zwei gegenläufige Stränge! DNA-Replikation",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/dna-replikation",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Enzyme Direction, Two Opposite Strands! DNA Replication",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/dna-replikation/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-01-dna-doppelhelix-und-replikation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Das Gen bleibt im Kern, das Protein entsteht draußen! Proteinbiosynthese",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/proteinbiosynthese",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.de.thumb.webp"
+      },
+      "en": {
+        "title": "Gene Inside the Nucleus, Protein Built Outside! Protein Biosynthesis",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/proteinbiosynthese/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-02-transkription-spleissen-translation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eine Base getauscht oder das Raster verschoben? Genmutationen",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genmutationen",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Base Swapped or Reading Frame Shifted? Analyzing Gene Mutations",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genmutationen/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-03-genmutationen-und-genwirkketten.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche DNA, völlig verschiedene Proteine! Genregulation in Zellen",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.de.thumb.webp"
+      },
+      "en": {
+        "title": "Identical DNA, Completely Different Proteins! Gene Regulation in Cells",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/genregulation/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-04-genregulation-transkriptionsfaktoren-und-epigenetik.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dominant oder rezessiv, Autosom oder X-Chromosom? Stammbäume knacken",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/stammbaumanalyse",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.de.thumb.webp"
+      },
+      "en": {
+        "title": "Dominant or Recessive, Autosome or X Chromosome? Cracking Pedigrees",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/stammbaumanalyse/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-05-stammbaumanalyse-und-gentests.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vom PCR-Abschnitt zum Bandenmuster! Gelelektrophorese auswerten",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/gelelektrophorese",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.de.thumb.webp"
+      },
+      "en": {
+        "title": "From PCR Amplicon to Gel Bands! Evaluating Gel Electrophoresis",
+        "path": "/comics/biologie/q1-molekulargenetik-und-gentechnik/gelelektrophorese/en",
+        "pdfPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Häufig ganz ohne Vorteil? Genetische Drift und Selektion",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/genetische-drift",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.de.thumb.webp"
+      },
+      "en": {
+        "title": "Common Without Any Advantage? Genetic Drift vs. Selection",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/genetische-drift/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst getrennt, dann keine Paarung mehr! Artbildung verstehen",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/artbildung",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Split Apart, Then No Longer Mating! How Speciation Works",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/artbildung/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Riskanter Warnruf — und trotzdem mehr Kopien im Genpool? Gesamtfitness",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/gesamtfitness",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Risky Alarm Call — Yet More Gene Copies Passed On? Inclusive Fitness",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/gesamtfitness/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ruhe auf der Leitung — und trotzdem ATP-Verbrauch? Das Ruhepotenzial",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/ruhepotenzial",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Silent Axon, Constant ATP Burn? The Resting Potential",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/ruhepotenzial/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Stärkerer Reiz, aber gleich hohe Spitzen! Aktionspotenzial & Codierung",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/aktionspotenzial",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Stronger Stimulus, Same Spike Height! Action Potentials & Coding",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/aktionspotenzial/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kein Funke über den Spalt! Wie die chemische Synapse Signale übersetzt",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/chemische-synapse",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.de.thumb.webp"
+      },
+      "en": {
+        "title": "No Spark Across the Gap! How Chemical Synapses Translate Signals",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/chemische-synapse/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Volles Licht, aber undichte Säckchen — kein ATP! Chemiosmose",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.thumb.webp"
+      },
+      "en": {
+        "title": "Bright Light, Leaky Sacs — Zero ATP! How Chemiosmosis Works",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Licht aus — warum stoppt der Zuckeraufbau trotz viel CO2? Calvin-Zyklus",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/calvin-zyklus",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.de.thumb.webp"
+      },
+      "en": {
+        "title": "Lamp Off, Plenty of CO2 — Why Does Sugar Synthesis Stop? The Calvin Cycle",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/calvin-zyklus/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wo entsteht das CO2 — und wo das meiste ATP? Bilanz der Zellatmung",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/zellatmung-bilanz",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Where Does CO2 Form — and Where Does Most ATP Come From? Cellular Respiration",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/zellatmung-bilanz/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Allein überlebensfähig — mit Konkurrent verschwunden! Toleranzkurven",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Thriving Alone — Missing Under Competition! Reading Tolerance Curves",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kohlenstoff kreist, Energie fließt! Stoffkreislauf vs. Energiefluss",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nahrungsnetz-energie",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.de.thumb.webp"
+      },
+      "en": {
+        "title": "Carbon Cycles, Energy Flows One Way! Matter vs. Energy in Food Webs",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nahrungsnetz-energie/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Tagsüber viel Sauerstoff — morgens Atemnot im See? Eutrophierung & Klima",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nachhaltigkeit-see",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "High Daytime Oxygen — Pre-Dawn Fish Gasp? Eutrophication & Warming",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nachhaltigkeit-see/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3678,6 +4758,146 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/physik",
       "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "chemistry-e1",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/e1-stoffmenge-saeuren-redox",
+      "en": "/comics/chemie/e1-stoffmenge-saeuren-redox/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-e2",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole",
+      "en": "/comics/chemie/e2-kohlenwasserstoffe-und-alkohole/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q1",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q1-reaktionen-und-makromolekuele",
+      "en": "/comics/chemie/q1-reaktionen-und-makromolekuele/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q2",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q2-energetik-kinetik-gleichgewicht",
+      "en": "/comics/chemie/q2-energetik-kinetik-gleichgewicht/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "chemistry-q3",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/chemie/q3-saeure-base-und-elektrochemie",
+      "en": "/comics/chemie/q3-saeure-base-und-elektrochemie/en"
+    },
+    "coursePaths": {
+      "de": "/comics/chemie",
+      "en": "/comics/chemie/en"
+    }
+  },
+  {
+    "unitId": "biology-e1",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/e1-zelle-membran-enzyme",
+      "en": "/comics/biologie/e1-zelle-membran-enzyme/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-e2",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/e2-zellteilung-entwicklung-quellen",
+      "en": "/comics/biologie/e2-zellteilung-entwicklung-quellen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q1",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q1-molekulargenetik-und-gentechnik",
+      "en": "/comics/biologie/q1-molekulargenetik-und-gentechnik/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q2",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q2-evolution-verhalten-neurobiologie",
+      "en": "/comics/biologie/q2-evolution-verhalten-neurobiologie/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q3",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q3-stoffwechsel-und-oekologie",
+      "en": "/comics/biologie/q3-stoffwechsel-und-oekologie/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
     }
   }
 ]

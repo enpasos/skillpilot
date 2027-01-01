@@ -1,403 +1,434 @@
-# Reading of the path · Woran die klassische Physik scheitert
+# Reading of the path · Faktor 2 · Energie in Portionen
 
 | | |
 |---|---|
-| Block | Woran die klassische Physik scheitert (`10c78a0f-202a-516f-8b29-8e2b5a4d5b90`) |
+| Block | Faktor 2 · Energie in Portionen (`10c78a0f-202a-516f-8b29-8e2b5a4d5b90`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:4a6a33a462cdfe6b7f6a31b472a90e250a28f169fe6f5bfad78012da0b7dceb6` |
-| priorKnowledgeSha256 | `sha256:538004963a79285fc3ee9cf1ea7e91cec1e6eb1d9ba2401d04768a3599451e89` |
+| contentSha256 | `sha256:076e96663baec2dd07b181e982a46e7fce45d4ce5351c9cffb4e6bae06800046` |
+| priorKnowledgeSha256 | `sha256:0139fd3d50e6a93f833d141823c8533aaf8b993f72ac1ca4044c1dbf32e31b2e` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Review: Woran die klassische Physik scheitert
+# The path
 
-## 1. The path
+I found no wrong number in the three goal texts. Nothing is used before it is explained. The forward references (the "real" column, "Faktor 3") are announced openly.
 
-The block opens with "Why can't every light wave in the oven have the same energy?" The goals answer it in a sensible sequence: what classical physics predicts, why that is absurd, and which assumption fails.
+## Goal 1: Derive the classical prediction
 
-### Goal 1: Derive the classical spectrum
+- **Teaches:** a mode has two independent quadratic contributions (electric and magnetic field), so its mean energy is $k_BT$. Multiplied by $g(f)$ this gives $u_f=8\pi f^2k_BT/c^3$.
+- **Carried by:** the analogy with the spring pendulum, equipartition (prior knowledge), and a table comparing classical and real values at 1000 K.
+- **Afterwards:** the learner can derive Rayleigh-Jeans, name its three ingredients, and say where it works and where it fails.
+- **Example to method:** the derivation is general from the start. The table is a test of the result.
+- **Numbers:**
 
-- **Teaches:** A standing wave has two quadratic contributions (electric and magnetic). Equipartition gives k_BT per mode, and multiplying by g(f) gives u_f = 8πf²k_BT/c³.
-- **Carried by:** The derivation itself, plus the 1000 K table comparing classical and real values. I spot-checked the table and it is consistent.
-- **Learner can then:** Derive Rayleigh-Jeans and say that it agrees at low frequencies and fails at high ones.
-- **Example to method:** The derivation is already general, so nothing has to be transferred. The new step is why a light mode counts as two quadratic terms with continuous, equally weighted values. It is stated compactly but explicitly. The prior equipartition goal announces it in advance.
-- **Note:** "Low" and "high" frequency get no criterion until goal 3.
+| $f$ | classical | real |
+|:--|--:|--:|
+| 1 THz | 0.01288 | 0.01257 |
+| 10 THz | 1.288 | 1.003 |
+| 100 THz | 128.8 | 5.13 |
 
-### Goal 2: Infinite energy
+All agree with the text. The units are $\mathrm{\mu J/(m^3\,THz)}$.
 
-- **Teaches:** In each band reaching twice as far as the last, the curve is 4 times higher and the band 2 times wider, so it holds 8 times the energy. The sum therefore diverges.
-- **Carried by:** The doubling example, with a useful counterexample (1 + ½ + ¼ + … = 2) showing that infinitely many bands alone prove nothing.
-- **Learner can then:** Show the divergence for doubling bands.
-- **Example to method:** Only partly explicit. The text says any factor above 1 works and temperature doesn't matter, but never writes the general rule (factor q gives q³). The learner has to repeat the height-times-width argument for another q.
-- **Note:** The closing paragraph announces that mode counting and the Boltzmann factor are right and the "any energy" assumption is wrong. At this point that is asserted, not shown. Goal 3 then supplies the replacement.
+## Goal 2: The classical prediction needs infinite energy
 
-### Goal 3: Energy steps and x = hf/(k_BT)
+- **Teaches:** in a range reaching twice as far, the curve is 4 times as high and the range twice as wide, so it holds 8 times the energy. The sum grows without limit. Infinitely many ranges alone would not be enough.
+- **Carried by:** the frequency-to-double-frequency pairing, the series $1+8+64+\dots$, the counterexample $1+\tfrac12+\tfrac14+\dots=2$, and the bar picture.
+- **Afterwards:** the learner can show the divergence and say what decides whether such a sum is finite.
+- **Example to method:** explicit for factor 2. For other factors the text only says that the conclusion holds. It does not say that the ratio is then $q^3$.
+- **Numbers:** $4\cdot2=8$ is exact for an $f^2$ curve. Halving $T$ halves every term.
 
-- **Teaches:** A mode has energies 0, hf, 2hf, …. Comparing hf with k_BT tells whether it behaves classically or is frozen out. There is no upper limit on photon energy, and many modes can compensate for rare occupation.
-- **Carried by:** Numerical cases at 1000 K (x = 0.05, 3, 10, and about 20 for red light), the "why saving up is impossible" argument and the red-glow example.
-- **Learner can then:** Compute x, judge the regime, and compare the one-photon state with the empty state.
-- **Example to method:** Explicit. x is defined generally and the small, large and intermediate regimes are stated. Solving x = 1 for T is not shown, but it is trivial algebra.
-- **Note:** The resolution of the catastrophe (exponential decay beats the growth of mode number and photon energy) appears only in the last paragraph, as a statement. The mean energy per mode is deferred to the next block. The goal's "can do" sentence does not mention explaining why the total stays finite, although task item 3 asks for it.
+## Goal 3: Compare the energy steps with $k_BT$
 
-### Order and coverage
+- **Teaches:** the allowed energies are $0, hf, 2hf,\dots$, and $x=hf/(k_BT)$ sorts modes into classical, intermediate and frozen.
+- **Carried by:** examples at 1000 K, the storage argument for why a mode cannot save up, the red glow, and the four ladders.
+- **Afterwards:** the learner can compute $x$, classify a mode, and estimate how rarely it holds a photon.
+- **Example to method:** explicit. The rule is "much smaller or much larger than 1, with a smooth transition".
+- **Numbers:**
+  - $k_BT/h=20.8$ THz at 1000 K.
+  - At 1 THz, $x=0.048$, so about 21 steps fit into $k_BT$.
+  - At 62.5 THz, $x=3.00$ and $e^{-3}=0.050$.
+  - At 208 THz, $x=9.98$ and $e^{-10}=4.5\cdot10^{-5}$.
+  - For 430 to 480 THz, $x$ runs from 20.6 to 23.0.
+  - That band holds $9.6\cdot10^{18}$ modes per m³.
+  - $e^{-22}=2.8\cdot10^{-10}$, giving about $3\cdot10^9$ photons per m³ (about $4\cdot10^9$ if the band is split finely). "Some billion" is right.
+  - The ladder ratios are 0.24, 0.50, 1.00 and 3.00.
 
-The order helps: each goal creates the problem the next one treats. I see no place where the order hurts seriously. The one weakness is the early verdict at the end of goal 2.
+## Order
 
-The closing task does not directly ask where the classical law agrees with measurement, which is the second half of goal 1. Item 2b touches it only through x.
+The order helps. Goal 1 isolates three ingredients, goal 2 shows that the result is absurd, and goal 3 replaces one ingredient. In goal 2 the choice of the faulty ingredient is only asserted, and goal 3 makes it plausible. The proof that the total then stays finite is left to closing item 3b.
 
-## 2. My solution of the closing task
+## Closing items and their closest models
 
-### 1a)
+| Item | Closest model in the path | What is new |
+|:--|:--|:--|
+| 1a | Goal 1; prior knowledge $r=2Lf/c$ and shell counting | A medium with speed $v$: the learner must find where $c$ enters the mode count |
+| 1b | Goal 2, factor 8 per doubling | Ranges starting at zero, a general factor, and solving backwards for "half" |
+| 1c | Goal 2, "even a cold oven"; goal 3, red glow at 1000 K | Turning the formula into an everyday observation and judging its size |
+| 2a | Goal 3, classification by $x$ | Crystal vibrations instead of light; conclusions about *warming* |
+| 2b | Goal 3, $e^{-3}$ for one photon; prior knowledge Boltzmann factor | Essentially only the context |
+| 2c | Prior knowledge, "read backwards" and "double both"; goal 3, $x$ | "Equally frozen" means equal $x$ |
+| 3a | Goal 3, "Warum Ansparen nicht geht"; goal 2, divergence | A thought world with a constant portion $\varepsilon$ |
+| 3b | Goal 2, comparison of ranges and convergent series; goal 3, fraction $\approx e^{-x}$ | A factor that depends on frequency, so a bound is needed to show convergence |
 
-A standing light wave stores energy in its electric and magnetic fields. Each contribution is proportional to the square of the field value. Classically, both values can take any positive or negative value continuously, and equal intervals contain equally many states.
+# Your own solution
 
-So the equipartition theorem applies: each contribution has mean energy ½k_BT, whatever the constant in front of the square. Each mode therefore has mean energy k_BT, independent of frequency.
+## 1a) Energy density in glass
 
-At 300 K this is k_BT = 1.38·10⁻²³ · 300 J = 4.14·10⁻²¹ J.
+A standing wave needs $r=2L/\lambda$, and now $\lambda=v/f$, so $r=2Lf/v$. Radius and shell thickness are both 1.5 times as large. The shell area is $1.5^2$ times as large. The number of modes is therefore $1.5^3=3.375$ times as large, and the two polarisations are unchanged:
 
-With g(f) = 8πf²/c³ (modes per volume and bandwidth):
+$$g_{\text{glass}}=\frac{8\pi f^2}{v^3}$$
 
-u_f = g(f) · k_BT = 8πf²k_BT/c³
+Each mode has two independent quadratic contributions, from the electric and the magnetic field. Classically both vary continuously, with equal intervals holding equally many states. Each contributes $\tfrac12k_BT$ on average, so each mode has $k_BT=4.14\cdot10^{-21}$ J, whatever its frequency or the speed of light. Hence
 
-### 1b)
+$$u_f=\frac{8\pi f^2}{v^3}k_BT=\frac{27\pi f^2}{c^3}k_BT$$
 
-The energy per volume is the area under u_f:
+This is **3.375 times** the value for the empty oven.
 
-U = (8πk_BT/(3c³)) · (f₂³ − f₁³)
+## 1b) The computer sum
 
-- 300³ − 100³ = 2.6·10⁷ THz³
-- 900³ − 300³ = 7.02·10⁸ THz³
-- The ratio is 702/26 = **27**.
+Stretch the whole range from 0 to $F$ by a factor $q$. Every narrow strip at $f$ goes to a strip at $qf$ that is $q$ times as wide and $q^2$ times as high. So $E(qF)=q^3E(F)$.
 
-As a check: tripling the frequency makes the curve 9 times higher and the band 3 times wider, giving 27.
+- **Half the energy:** $q^3=\tfrac12$ gives $q=0.794$. Half of the computed energy lies **above about 794 THz**.
+- **Doubling $F$:** the result becomes **8 times** as large. Between 1000 and 2000 THz lies 7 times as much as everything below.
+- **His opinion** is wrong. What lies above his limit is not small, it dominates. Every further doubling multiplies the result by 8 again, so the classical total energy is **infinite**.
 
-In absolute terms, the prefactor is 8πk_BT/(3c³) ≈ 1.28·10⁻⁴⁵ J/(m³·Hz³). This gives about 0.033 J/m³ and 0.90 J/m³.
+## 1c) The dark room
 
-The next bands (900–2700 THz, 2700–8100 THz, …) each hold 27 times the previous one. The sum 1 + 27 + 729 + … grows without bound. So the room, and any body above 0 K, would have to contain infinite radiation energy, and the walls would lose all their energy to the light. This is the ultraviolet catastrophe.
+Classically every visible mode carries $k_BT$. I use the middle of the band, 590 THz, with width 320 THz:
 
-The goals teach the doubling version. The integral is school mathematics.
+- $g=3.24\cdot10^5\ \mathrm{m^{-3}Hz^{-1}}$
+- number of modes $\approx1.0\cdot10^{20}$ per m³
+- energy $\approx1.0\cdot10^{20}\cdot4.14\cdot10^{-21}\ \mathrm J\approx0.4\ \mathrm{J/m^3}$
 
-### 1c)
+For comparison, an oven at 1000 K visibly glows red with a few billion red photons of about $3\cdot10^{-19}$ J each, roughly $10^{-9}$ J/m³. The "dark" room would have some $10^8$ times as much visible light. It would glow glaringly, with more towards violet than towards red (the height ratio from 750 to 430 THz is about 3). We see nothing of the kind.
 
-U(400–750 THz) = 1.28·10⁻⁴⁵ · (750³ − 400³)·10³⁶ J/m³
-= 1.28·10⁻⁴⁵ · 3.58·10⁴⁴ J/m³
-≈ **0.46 J/m³**
+## 2a) Lead and diamond at 300 K
 
-This is about 1.1·10²⁰ modes per m³, each with 4.14·10⁻²¹ J.
+| | $hf$ | $x=hf/k_BT$ | Judgement |
+|:--|--:|--:|:--|
+| Lead | $9.94\cdot10^{-22}$ J | 0.24 | practically classical |
+| Diamond | $1.79\cdot10^{-20}$ J | 4.32 | largely frozen |
 
-For comparison, a 1000 K oven glows faintly red with about 10¹⁰ red photons per m³, roughly 3·10⁻⁹ J/m³. The prediction is about 10⁸ times that.
+- **Lead:** about four portions fit into $k_BT$. Only $1-e^{-0.24}\approx21\,\%$ of the vibrations are in the ground state. On warming, the vibrations take up further small portions, and their mean energy rises almost as in the continuous case.
+- **Diamond:** one portion costs 4.3 $k_BT$. About 98.7 % of the vibrations are in the ground state and stay there on slight warming. They cannot take a partial portion, so they absorb nothing. Only a few additional vibrations become excited, and the diamond therefore takes up much less energy than lead.
 
-The "dark" room would have to shine brightly with visible light, more strongly toward violet because u_f ∝ f². We see no such thing, so the classical assumption is wrong.
+As a check, from 300 to 310 K the excited fraction $e^{-x}$ rises from 1.33 % to 1.53 %. That is $0.0020\cdot hf=3.6\cdot10^{-23}$ J per vibration, against $k_B\cdot10\,\mathrm K=1.38\cdot10^{-22}$ J classically, or about a quarter.
 
-### 2a)
+## 2b) One portion against none
 
-x = hf/(k_BT) = (6.626·10⁻³⁴ · 3·10¹³) / (4.14·10⁻²¹) = 1.988·10⁻²⁰ / 4.14·10⁻²¹ ≈ **4.80**
+$$\frac{P_1}{P_0}=e^{-4.32}=0.0133$$
 
-P₁/P₀ = e^(−4.80) ≈ **0.0082**
+That is about once for every 75 times in the ground state.
 
-The mode contains exactly one photon about 1/120 as often as it is empty. It is empty almost all the time (about 99 %) and largely frozen.
+## 2c) Lead equally frozen
 
-### 2b)
+The value of $x$ must be the same, so $f/T$ must be the same:
 
-x = (6.626·10⁻³⁴ · 1·10⁸) / (4.14·10⁻²¹) ≈ **1.6·10⁻⁵**
+$$T=300\ \mathrm K\cdot\frac{1.5}{27}=16.7\ \mathrm K$$
 
-This is much smaller than 1: about 62 000 energy steps fit into k_BT. The energy is practically continuous, so **yes, the mode behaves classically**.
+## 3a) The world with a constant portion
 
-### 2c)
+**Why a mode is almost always empty:** what counts is not whether the wall *can* pay $\varepsilon$. When it gives up $\varepsilon$, only the fraction $e^{-\varepsilon/(k_BT)}\ll1$ of its ways of distributing energy remains. All distributions are equally likely, so the state with one portion is that much rarer than the empty one. No intermediate state exists in which the mode could save up.
 
-hf = k_BT gives T = hf/k_B = 1.988·10⁻²⁰ / 1.38·10⁻²³ K ≈ **1.44·10³ K**
+**Why the objection holds there:** every mode, at any frequency, has the same mean energy, about $\varepsilon e^{-\varepsilon/(k_BT)}$. This is tiny but not zero. Each range reaching twice as far has 8 times as many modes (4 times the density, twice the width), so 8 times the energy. The sum grows without limit.
 
-### 3)
+## 3b) The real portions $hf$
 
-**A is false.** g(f) = 8πf²/c³ grows with frequency. At twice the frequency, a narrow band of equal width holds 4 times as many modes.
+Compare band 2 with band 1:
 
-**B is false.** k_BT is a scale for comparison, not a maximum. A photon of frequency f always carries hf, which can be far larger than k_BT. Such states are merely rare, with relative frequency e^(−x). The red glow of a 1000 K oven shows it: there x ≈ 20, yet red photons exist.
+| Quantity | Factor |
+|:--|--:|
+| number of modes | $4\cdot2=8$ |
+| energy per photon | 2 |
+| fraction with one photon | $e^{-20}/e^{-10}=e^{-10}=4.5\cdot10^{-5}$ |
+| **energy** | $16\,e^{-10}\approx7.3\cdot10^{-4}$ |
 
-**Correct explanation.** A mode can only have the energies 0, hf, 2hf, …. For hf ≫ k_BT, even the first step is very unlikely (e^(−x)), and higher steps are rarer still. The wall cannot deliver part of a step, so these modes are almost always empty. Their mean energy is therefore not k_BT but approximately hf·e^(−x).
+Modes with two or more photons can be neglected, because they are rarer again by about $e^{-x}$.
 
-The energy per bandwidth then behaves like f² · hf · e^(−hf/(k_BT)). The powers of f grow, but the exponential falls faster than any power grows, so the product goes to zero.
+**Whole ranges:** split a range into narrow strips. Each strip at $f$ has a partner in the next range at $2f$, twice as wide, and these partners fill that range exactly. The factor is $16e^{-hf/(k_BT)}$. Since $hf\ge10\,k_BT$, it is at most $r=16e^{-10}$ for every strip, and even smaller in higher ranges. So each range holds at most $r$ times as much as the one before:
 
-In doubling bands, the energy changes by about 2 (width) · 4 (modes) · 2 (photon energy) · e^(−x) = 16e^(−x). For large x this is far below 1, and it keeps shrinking. The sum is therefore finite, even though the number of modes grows without limit.
+$$E_{\text{above}}\le E_1(1+r+r^2+\dots)=\frac{E_1}{1-r}\approx1.0007\,E_1$$
 
-The estimate hf·e^(−x) follows from the prior goal on weights and mean energy. The exact mean for infinitely many steps is not taught in this block, and the argument does not need it.
+This is finite. Below $hf=10\,k_BT$ there are finitely many modes, each with finite mean energy. **The total energy is finite.** The objection is wrong: there are infinitely many modes, but their energy falls off fast enough.
 
-## 3. Gaps
+## What I would have preferred
 
-I found **no blocking gap**. Every item can be solved from the block, the listed prior goals and school mathematics. The following are minor.
+- For 1b, an antiderivative gives $E\propto F^3$ at once. The stretching argument replaces it fully.
+- For 3b, the mean occupation number would avoid the one-photon approximation. It belongs to the next block and is not needed here.
 
-| Where | What is assumed | Seriousness |
-|---|---|---|
-| Task 1c | That the learner can judge when radiation energy would be noticeable. No goal discusses what the classical law predicts for visible light at room temperature or gives a visibility scale. The nearest anchor is the red-glow example in goal 3, given in photon numbers rather than energy. | Minor: a qualitative answer (about 10²⁰ visible modes, each with k_BT, so the room should glow) is within reach. |
-| Task 3, last part | That the learner can turn "the one-photon state is rare" into "the energy in high-frequency modes, summed over all of them, stays small". Goal 3 states the conclusion in one sentence but does not work it out: no mean energy per mode, no band comparison like goal 2's. | Minor: the learner can repeat that sentence and support it with "exponential beats power", which the prior goal on the speed distribution states. A quantitative justification needs a step of their own. |
-| Goal 3, red-glow example | "About 10¹⁹ modes, therefore billions of photons" silently uses a mean occupation of about e^(−20) per mode. The text does not say this. | Minor: the learner can reconstruct it, and no task item depends on it. |
+# Gaps
 
-Task 1b uses a factor of 3 where goal 2 demonstrates a factor of 2. I do not count this as a gap, because height times width, or integrating f², covers it.
+I found **no blocking gap**. Every item can be solved with the path and the prior knowledge. There are four minor gaps.
+
+1. **Minor, goal 2 → item 1b: the general factor is missing.** The text works out only factor 2, between ranges that do not start at zero. For other factors it states only that the sum still diverges. Item 1b needs $E\propto F^3$, used backwards for "half". A learner who has only the factor 8 gets $\tfrac78$ above $F/2$ and can stall there. One sentence would close this: "reaching $q$ times as far gives $q^2\cdot q=q^3$ times the energy".
+
+2. **Minor, goal 3 → item 2a: "frozen" is never linked to warming.** The path defines it by how often a mode is empty. It does not say that such a vibration takes up almost nothing when the temperature rises. The learner has to draw this step alone. A related trap is to conclude from "1.3 % are excited" that diamond takes up about 1 % of the classical amount, while the task reports a quarter. The item asks only for the qualitative argument, so this does not block it.
+
+3. **Minor, goal 3 → item 3b: two or more photons are not dealt with.** The text says that the fraction of modes with *one* photon is about $e^{-x}$. It does not say that this also gives the mean energy, about $hf\,e^{-x}$, because higher states are negligible. A learner can see this from $e^{-2x}\ll e^{-x}$, but nothing prompts it.
+
+4. **Minor, the mildest one, goals 2 and 3 → item 3b: there is no model with a varying factor.** Both series in goal 2 have a constant ratio (8, or ½). Item 3b needs the idea that "at most $r$ at every step" is enough for a finite sum. This is reasonable transfer for this level, but it is the hardest new step in the closing task.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Review of the block "Woran die klassische Physik scheitert", step 2
+# Step 2: review of block 8, “Faktor 2 · Energie in Portionen”
 
-## 1. My first solution against the official one
+## 1. Comparison
 
-| Item | Comparison | Who is right |
-|---|---|---|
-| 1a | Same argument (two quadratic field contributions, ½k_BT each, times g) and same law. I also gave the value of k_BT at 300 K. | Both |
-| 1b | Same factor 27, same continuation, same conclusion. I added the integral and absolute band energies. | Both |
-| 1c | Same conclusion. The official answer argues only from the rising curve. I also gave an absolute amount. | Both |
-| 2a | x ≈ 4.8 and ratio ≈ 0.008, about 1 : 120, in both. | Both |
-| 2b | x ≈ 1.6·10⁻⁵, classical, in both. | Both |
-| 2c | About 1440 K in both. | Both |
-| 3, refutations | Same. | Both |
-| 3, finiteness | The official answer sets only the f² growth of the mode number against the Boltzmann factor. It then says the contributions shrink and the total stays finite. I also included the photon energy hf and compared successive bands. | Mine is more complete |
+| Item | My first answer | Official answer | Verdict |
+|:--|:--|:--|:--|
+| 1a | $u_f=8\pi f^2k_BT/v^3$, 3.375 times the empty oven | Same, “≈ 3,4” | Agree |
+| 1b, half | Above 794 THz ($s^3=\tfrac12$) | $s=0.79$, “rund 790 THz” | Agree. $2^{-1/3}=0.7937$, so the difference is rounding. |
+| 1b, doubling and total | 8 times, total infinite, the opinion is wrong | Same | Agree. “Half lies in the top fifth” also holds: $1-0.8^3=0.49$. |
+| 1c | The room glows glaringly, about 0.4 J/m³ visible | The room glows; 710 µJ/(m³ THz) at 430 THz, against a peak of about 8 for a real 1000 K oven | Agree. I get 713 and 7.9. |
+| 2a | $x=0.24$ and $4.32$; lead classical, diamond largely frozen; warming described | Same | Agree |
+| 2b | $0.0133$, about 1 to 75 | $0.013$, about 75 | Agree |
+| 2c | 16.7 K | ≈ 17 K | Agree |
+| 3a | Fraction $e^{-\varepsilon/(k_BT)}$ of the wall's ways; same mean energy at every $f$; infinitely many modes | Same | Agree |
+| 3b | $8\cdot2\cdot e^{-10}=7.3\cdot10^{-4}$; ratio bounded in every later range; total finite | Same | Agree |
 
-I find no false statement and no numerical error in the official solution or the scoring steps, and they fit the task text. The one weakness is the compressed finiteness argument. For energy, the growth to beat is that of mode number times photon energy, which goal 3 itself says. "Contributions get smaller" alone would also not give a finite sum, as goal 2 warns. The conclusion is still true, because the exponential beats any power.
+I found no error of physics or arithmetic in the model solution.
 
-## 2. Grade of my first solution
+## 2. Grade of my own solution
 
-| Step | Points | Earned |
-|---|---|---|
-| `equal-share` | 2.25 | 2.25 |
-| `growing-ranges` | 2.25 | 2.25 |
-| `bright-room` | 0.5 | 0.5 |
-| `step-ratio` | 0.75 | 0.75 |
-| `radio-mode` | 0.25 | 0.25 |
-| `matching-temperature` | 0.5 | 0.5 |
-| `refute-a` | 0.25 | 0.25 |
-| `refute-b` | 0.5 | 0.5 |
-| `frozen-modes` | 2.25 | 2.25 |
-| `decay-beats-growth` | 0.5 | 0.5 |
-| **Total** | **10** | **10** |
-
-A learner who followed the path and worked this way would pass. The integral I used is not needed, since the height-and-width argument earns the same points.
+| Step | Points | Evidence |
+|:--|--:|:--|
+| `equal-share` | 2.25 / 2.25 | Both fields named, $r=2Lf/v$, law and factor given |
+| `growing-ranges` | 2.25 / 2.25 | Height $q^2$, width $q$, $q^3$, 794 THz, factor 8, infinite |
+| `bright-room` | 0.5 / 0.5 | Much visible light, so the room glows |
+| `judge-modes` | 2.25 / 2.25 | Both numbers, both judgements, both warming descriptions |
+| `step-ratio` | 0.5 / 0.5 | Value given, ground state more frequent |
+| `matching-temperature` | 0.5 / 0.5 | Equal $f/T$, 16.7 K |
+| `frozen-modes` | 2.25 / 2.25 | Both parts with their reasons |
+| `decay-beats-growth` | 1.5 / 1.5 | All six elements |
+| **Total** | **12 / 12** | Pass |
 
 ## 3. Fair grading
 
 ### (a) Other correct methods
 
-| Method | Outcome |
-|---|---|
-| Mode treated like a spring pendulum with two quadratic terms, or an explicit Boltzmann average of each term | `equal-share` in full ("oder gleichwertig") |
-| Integration in 1b, with the two bands compared | `growing-ranges` in full |
-| Integration to unlimited frequency only, without comparing the two bands | Probably full. "Auch eine Integration zählt" stands beside "Fehlt der Vergleich … keine Punkte" |
-| 1c argued from the number of visible modes times k_BT | Equivalent, so credited under the general rule, although `bright-room` names the rising curve |
-| Mean energy of a high-frequency mode, approximate or exact, with the energy steps stated | `frozen-modes` in full |
-| Finiteness shown by comparing successive bands, photon energy included | `decay-beats-growth` in full |
-
-I find no correct approach that a careful grader must penalize.
+| Method | Points |
+|:--|:--|
+| 1a: map glass frequency $f$ to the vacuum frequency $1.5f$ with the same wavelength | Full |
+| 1a: two quadratic terms from the spring-pendulum analogy, fields not named | 2.0, as the criterion states |
+| 1b: integration, or stretching the range | Full |
+| 1b: number of modes up to $F$ from the volume of the eighth sphere, so $E\propto F^3$ | Full in my reading, because height and width are taken into account implicitly. The criterion names only integration (see Findings). |
+| 1b: doubling ranges summed downwards, top half-range holds $\tfrac78$ | Full |
+| 2a: compare $f$ with $k_BT/h=6.25$ THz, or use $hf/k_B$ as a temperature | Full |
+| 3a: the same fraction of all modes holds a portion | Full, named in the criterion |
+| 3b: mean occupation $1/(e^x-1)$ in place of the one-photon fraction | Full |
 
 ### (b) Small slips
 
-The rule limits a slip to 0.5 points in the step where it arises, and follow-on work keeps its points. On the 0.25 and 0.5 steps, that limit can equal the whole step, which is still cheap. The probes below confirm this.
+| Slip | Cost |
+|:--|:--|
+| Wrong exponent of $v$ | 0.5, comparison included |
+| Comparison with the empty oven missing | 0.25 |
+| Arithmetic slip in the cube root | At most 0.5 |
+| Factor 8 missing in 1b | 0.25 |
+| Half frequency missing in 1b | **2.25**, the whole step |
+| Numerical slip in 2a, judgements still fit | 0.5 |
+| Power-of-ten slip in 2a that makes diamond look classical | **2.25**, because the diamond warming statement is then absent and that clause takes precedence |
+| Slip in 2b | 0.25 |
+| Slip in the temperature in 2c | 0.25 |
+| Own wrong factor in 3b | Fitting conclusions still count; agreeing with the objection never does |
 
-### (c) Omission, alternative and slip probes
+### (c) Omission probes
 
-Every total is 10 minus the losses.
+| Performance | Best script lacking exactly this | Total | Declared ceiling | Result |
+|:--|:--|--:|--:|:--|
+| `classical-law` | Glass mode density right, $k_BT$ only quoted; all else right | 9.75 | 9.75 | Holds |
+| `classical-disaster` | 1b has $s^3$, 794 THz and factor 8, but says nothing about a limit or the total energy; 1c right | **11.5** | 9.75 | **Fails** |
+| `classical-disaster`, stricter | The same, and 1c also missing | **11.0** | 9.75 | **Fails** |
+| `judge-mode` | 2a has no judgement from a comparison; 2b and 2c right | 9.75 | 9.75 | Holds |
+| `steps-against-kt` | 3a gives no reason why the mode is empty; 3b right | 9.75 | 9.75 | Holds |
 
-**Performance `classical-law`** (`equal-share`, `refute-a`; declared partial 0.25, ceiling 7.75)
+The declared ceiling for `classical-disaster` holds only if the whole of `growing-ranges` is lost. The criterion takes just 0.5 for the missing contradiction: “Fehlt die Folgerung für die gesamte Energie, kostet das $0{,}5$”.
 
-| Probe | What the candidate writes (all else correct) | Affected steps | Total |
-|---|---|---|---|
-| Core omitted | 1a: "By equipartition each mode has k_BT", then the finished law. | `equal-share` 0, by its explicit zero rule; `refute-a` 0.25 | 10 − 2.25 = **7.75** |
-| No work on either step | As above, and no refutation of A. | `equal-share` 0; `refute-a` 0 | 10 − 2.5 = **7.5** |
-| Valid alternative | Spring-pendulum equivalence with both quadratic terms. | none lost | **10** |
-| Slip | c² instead of c³ in g, reasoning intact, 1b carried on correctly. | `equal-share` loses at most 0.5 | **9.5** |
+**Further parts a passing script can miss:**
 
-The ceiling is correct and attained. The evidence for `refute-a` (mode density grows) does not establish equal energy per mode.
+| Missing | Total |
+|:--|--:|
+| 1c, or 2b, or 2c | 11.5 |
+| All of 3b | 10.5 |
+| 3b together with any one of 1c, 2b, 2c | 10.0 |
 
-**Performance `classical-disaster`** (`growing-ranges`, `bright-room`; declared partial 0.5, ceiling 7.75)
+## 4. Gaps
 
-| Probe | What the candidate writes (all else correct) | Affected steps | Total |
-|---|---|---|---|
-| Core omitted | 1b: the factor 27, with no continuation and no conclusion. 1c correct. | `growing-ranges` 0; `bright-room` 0.5 | 10 − 2.25 = **7.75** |
-| No work on either step | 1b and 1c blank. | both 0 | 10 − 2.75 = **7.25** |
-| Valid alternative | Both bands integrated, then the upper limit taken to infinity. | none lost | **10** |
-| Slip | Arithmetic error giving 25 instead of 27, then continued correctly. | `growing-ranges` loses at most 0.5 | **9.5** |
-| Misconception | Compares only the heights (factor 9), ignores the width, keeps this. | `growing-ranges` 0, since a maintained error is not a slip | **7.75** |
+| Gap from step 1 | After part B |
+|:--|:--|
+| 1. No general factor $q^3$ in goal 2 | **Stands.** The model solution needs $s^3$ with $s\ne2$, on ranges starting at zero. It can be reached from the path, but the whole step depends on it. |
+| 2. “Frozen” is not linked to warming | **Stands.** The model solution and scoring require this link for diamond. The task asks for it openly, and it is a short inference. |
+| 3. Two or more photons not treated | **Mostly falls away.** The task steers to the one-photon fraction, and nothing more is demanded. The neglect is harmless at $x\ge10$. |
+| 4. No model with a varying factor | **Stands as a note.** The transfer to whole ranges carries only 0.25, and the finiteness conclusion another 0.25. |
 
-The ceiling is correct and attained. A bright room does not establish unlimited total energy. The task expressly requires the comparison of ranges.
-
-**Performance `steps-against-kt`** (six steps worth 4.75; declared partial 2.5, ceiling 7.75)
-
-| Probe | What the candidate writes (all else correct) | Affected steps | Total |
-|---|---|---|---|
-| Core omitted | Item 2 as bare calculations with brief verdicts. Item 3: both refutations, then only "the Boltzmann factor falls faster than the mode number grows". | `frozen-modes` 0; `step-ratio` 0.75, `radio-mode` 0.25, `matching-temperature` 0.5, `refute-b` 0.5, `decay-beats-growth` 0.5 | 10 − 2.25 = **7.75** |
-| Valid alternative | Energies 0, hf, 2hf, …, hf far above k_BT, approximate mean energy, band comparison. | none lost | **10** |
-| Slip in 2c | Power of ten wrong in T. | `matching-temperature` loses at most 0.5 | **9.5** |
-| Slip in 2a | x = 48 instead of 4.8, ratio then formed and read correctly. | `step-ratio` loses 0.25 | **9.75** |
-| Calculations skipped | Item 2 blank, item 3 complete. | `step-ratio`, `radio-mode`, `matching-temperature` 0 | 10 − 1.5 = **8.5** |
-
-The ceiling is correct and attained. The calculations in item 2 alone do not amount to the explanation that `frozen-modes` asks for. If a candidate gives that explanation inside item 2, they have shown the core, and crediting it there is right.
-
-The last probe passes, but its explanation in item 3 still carries goal 3's central comparison. What it misses is applying x to concrete modes.
-
-All three goals have a performance whose omission fails. No script that lacks a core can pass.
-
-## 4. Gaps again
-
-Neither the official solution nor the rubric needs anything outside the path and the listed prior knowledge. Integration appears only as an optional route.
-
-- **Task 1c, scale for "bright":** largely resolved, because the rubric asks only for a qualitative conclusion. No absolute scale is needed.
-- **Task 3, finiteness:** withdrawn as a gap. The rubric asks only that the exponential fall beats the growth. Goal 3 states this, and the prior goal on the speed distribution supplies "faster than any power".
-- **Red-glow example:** unchanged and minor. It leaves the mean occupation implicit, and no task item depends on it.
+The model solution and scoring use nothing untaught. The 1000 K curve height in 1c comes from prior knowledge, and no calculation is required there. The scoring demands nothing that the task does not ask for.
 
 ## 5. Cards
 
-All three cards are correct and consistent with the path. Card 2's doubling argument (2 × 4 = 8) matches goal 2, and card 3 matches goal 3's criterion. No card shown here requires additional goals, so no deferred release has to be checked.
+| Card | Correct? | Fits the lessons? |
+|:--|:--|:--|
+| Classical mean energy of a mode | Yes | Yes, goal 1 |
+| Ultraviolet catastrophe | Yes, $4\cdot2=8$ | Yes, goal 2 |
+| Allowed energies and $x$ | Yes | Yes, goal 3 |
+
+No remarks.
 
 ## Findings
 
-- **note** · step `decay-beats-growth` · The step and the official answer to item 3 set only the growth of the mode number against the Boltzmann factor. They leave out the growth of the photon energy, and the answer moves briefly from shrinking contributions to a finite total. · Reason for the label: every statement and the conclusion are true, since the exponential beats any power, and a more complete argument is credited, so no script is graded wrongly.
-- **listed (E)** · step `growing-ranges` · "Auch eine Integration zählt" does not say whether an integral to unlimited frequency, without comparing the two given ranges, satisfies "Fehlt der Vergleich … keine Punkte". · Reason for the label: a careful grader has an explicit sentence that admits integration, and such a script does show the core of unlimited energy.
-- **listed (E)** · step `bright-room` · The step names the rising curve as the ground. A rising curve alone says nothing about absolute brightness, and a candidate may instead argue from the large number of visible modes, each with k_BT. · Reason for the label: the general rule on equivalent methods covers that argument, and the expected qualitative conclusion is correct.
-- **listed (E)** · step `frozen-modes` · It is not said whether "the first photon hf is far above k_BT, so it is rare" already shows the required "only whole portions", or whether the script must say that nothing lies between 0 and hf. · Reason for the label: speaking of a first photon already implies whole portions, so a careful grader would not refuse the points.
-- **note** · step `equal-share` · The step does not require that the field values can take any value continuously, although the official answer says it and it is the assumption the block later overturns. · Reason for the label: the two quadratic contributions of ½k_BT still carry the core, so this concerns how demanding the step is.
-- **note** · Die klassische Vorhersage für das Spektrum herleiten · The second part of the goal, saying where the classical law agrees with measurement, is not asked in the closing task. · Reason for the label: a part of a lesson that is not asked is a note, and the goal's derivation is indispensable.
-- **note** · Die Energiestufen einer Mode mit der thermischen Energie vergleichen · A script can leave all of item 2 blank and still pass with 8.5, so applying x to concrete modes is not required for a pass. · Reason for the label: this further part is asked and scored, and the core explanation in `frozen-modes` remains indispensable.
-- **note** · general · `refute-a` is assigned to the performance `classical-law`, although refuting explanation A is not part of deriving the law. · Reason for the label: it only enters the partial points, and the declared ceiling of 7.75 is still true and attained.
-- **note** · Die Energiestufen einer Mode mit der thermischen Energie vergleichen · The red-glow example goes from about 10¹⁹ modes to billions of photons without stating the mean occupation behind that step. · Reason for the label: the statement is correct and no task item or scoring step depends on it.
+- **blocking** · Scoring `growing-ranges`, with the indispensable performance `classical-disaster` · “Fehlt die Folgerung für die gesamte Energie, kostet das $0{,}5$” lets a script that never reaches the contradiction of goal 2 score 11.5, or 11.0 without 1c, although “ceiling 9.75 of 12” is declared. A fix is to give no points for the step when the conclusion of unlimited total energy is missing; the best such script then has 9.75. · Reason for the label: the task can be passed without proving an ability declared indispensable.
+- **listed** · Scoring `growing-ranges` · “Keine Punkte gibt es, wenn die Frequenz für die Hälfte der Energie fehlt” takes 2.25 even from a script that has the third power, the factor 8 and the infinite total. That weighs far more than the 0.5 for the missing contradiction. · Reason for the label: the task asks for the frequency explicitly, it tests real use of $s^3$, and graders will apply the rule alike.
+- **listed** · Scoring `growing-ranges` · “Ebenso richtig ist eine Integration, die auf $F^3$ führt; Höhe und Breite müssen dabei nicht eigens genannt sein.” The integral-free route through the sphere volume, taught in the prior knowledge, is not named. · Reason for the label: a careful grader should still accept it under the rule on equivalent methods, since height and width are contained in the volume; naming it would remove the doubt.
+- **listed** · Scoring `judge-modes` · “Ein Rechenfehler kostet ebenfalls $0{,}5$, wenn beide Urteile zu den eigenen Zahlen passen” sits beside “Keine Punkte gibt es, wenn zum Erwärmen des Diamanten keine dieser Aussagen dasteht”. A power-of-ten slip with consistent judgements therefore loses all 2.25. · Reason for the label: the precedence rule settles the grade, and the task's statement that diamond takes only a quarter warns a careful learner.
+- **listed** · Scoring `decay-beats-growth` and pass mark · All of 3b can be missing and the script still passes with 10.5. It is the only item that shows that portions $hf$ actually keep the total finite. “Eigene falsche Faktoren zählen bei jedem Schluss voll” also gives some credit to conclusions from a wrong fraction. · Reason for the label: the block's three goals are tested elsewhere, and 3a already shows why portions of equal size at every frequency fail.
+- **listed** · Goal 2, towards item 1b · “Es kommt nicht darauf an, wo du anfängst und um welchen Faktor größer als $1$ jeder Bereich weiter reicht als der vorige.” The text never states that a general factor $q$ gives $q^3$, nor treats ranges starting at zero. · Reason for the label: a careful learner can generalise “four times as high, twice as wide”, or use the sphere volume.
+- **listed** · Goal 3, towards item 2a · “Man sagt, sie sind **eingefroren**.” This is explained only as “almost always empty”, not as taking up almost no energy on warming. · Reason for the label: the inference is short, and the task asks for it step by step.
+- **note** · Item 3b and its model solution · The energy is computed from “der Anteil der Moden mit einem Photon”, without saying that modes with two or more photons can be neglected. · Reason for the label: at $x\ge10$ the neglect changes nothing that is graded.
+- **note** · Goal 2, towards item 3b · Both example series have a constant ratio, while 3b needs “at most this ratio at every step”. · Reason for the label: this is reasonable transfer and carries few points.
+
+Verdict: not confirmed
+
+## One question on the corrections
+
+**The earlier verdict has to change.** Its one blocking finding is removed, and I find no new blocking problem.
+
+## 1. The blocking finding
+
+It concerned `growing-ranges`. The script had $s^3$, 794 THz and the factor 8, but never said that the result grows without limit or that the total energy is infinite. Today the criterion gives no points for this.
+
+| Step | Script | Same script without 1c |
+|:--|--:|--:|
+| `equal-share` | 2.25 | 2.25 |
+| `growing-ranges` | 0 | 0 |
+| `bright-room` | 0.5 | 0 |
+| `judge-modes`, `step-ratio`, `matching-temperature` | 3.25 | 3.25 |
+| `frozen-modes`, `decay-beats-growth` | 3.75 | 3.75 |
+| **Total** | **9.75** | **9.25** |
+
+Both fail. The declared ceiling of 9.75 for `classical-disaster` now holds. **The finding is removed.**
+
+## 2. The changed passages
+
+**`growing-ranges`.** The conclusion is asked for in 1b and taught in goal 2. It may be worded as infinite total energy or as growth beyond every limit, which say the same here. The sphere-volume route is right: the mode number grows as $r^3$, hence as $F^3$. One wording mismatch remains (see Findings).
+
+**`equal-share` and task 1a.** The task now announces that a formula for the mode density is not enough, which matches the zero clause. The accepted reasons (shorter wavelength, or $r=2Lf/v$ in the lattice) are taught. I read "a formula alone" as meaning the bare mode density. The criterion explicitly accepts the lattice relation, so graders have a clear rule. A script with no reason still gets 0, so its ceiling stays 9.75.
+
+**Tasks 1b and 3b.** "All narrow frequency bands" makes the program's sum well defined. Allowing the learner to drop two or more photons is correct at $x\ge10$. It gives away nothing that 3a or 3b scores.
+
+**Model solution 2a.** The new sentences on lead are right. At $x=0.24$ the energy taken up per degree is about 0.995 of the classical value. They agree with the unchanged criterion.
+
+**`frozen-modes`, the card, and the other English edits.** These are clarifications with no effect on points. The 710 µJ/(m³ THz) in 1c is correct (I get 713).
+
+**Ceilings.** All four are 9.75: `classical-law` $12-2.25$; `classical-disaster` $12-2.75+0.5$; `judge-mode` $12-3.25+1$; `steps-against-kt` $12-3.75+1.5$.
+
+**Languages.** The German and English passages have the same meaning.
+
+## 3. The rest of the earlier answer
+
+Three of its remarks are settled by the correction:
+- The sphere-volume route is now named.
+- The two-photon neglect is now stated.
+- The imbalance between the missing half-frequency and the missing conclusion is gone, since both now cost the whole step.
+
+The other remarks concern unchanged text, and I see no reason to doubt them or their labels. These are the `judge-modes` power-of-ten slip, passing without 3b at 10.5, the general factor in goal 2, "eingefroren" in goal 3, and the constant ratio in the series examples. I have not repeated them below.
+
+## Findings
+
+- **listed** · Part B, `growing-ranges` · The description asks for both, "keinem festen Wert nähert **und** die gesamte Energie klassisch unendlich wäre", while the zero clause accepts either, "unendlich wäre **oder** dass das Ergebnis des Programms über jede Grenze wächst" (English likewise "and" / "or"). · Reason for the label: the explicit zero clause settles it, no deduction is named for giving only one wording, and for a result growing as $F^3$ the two statements are equivalent.
+- **note** · Part B, `growing-ranges` · "aus dem Volumen der ganzen Kugel im Gitter" / "from the volume of the whole sphere in the lattice": only one eighth of the ball holds modes; what is meant is the ball as opposed to a thin shell. · Reason for the label: the constant factor cancels in both ratios, so no grade depends on it.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-# Independent parity review: block 8, German and English editions
+# Comparison of the German and English editions, block 8
 
-I compared the two editions statement by statement and checked the numbers by hand. Decimal comma versus decimal point and klass/class in the subscripts are language conventions and are not counted.
+I compared the two editions sentence by sentence and found no difference that would change what a learner or grader understands, or the points a script earns.
 
-## Audit
+## 1. Learner texts
 
-### Framing
-
-| Item | Checks | Result |
+| Place | What I compared | Result |
 |---|---|---|
-| Block position and part title | Block 8 of 13, Part II in both | Same |
-| Big question | Same negation ("not every wave can have the same energy") | Same |
-| Catalog description | Three activities match; pass mark 8 of 10 in both | Same |
-| Prior-knowledge index | The same 17 goal IDs in the same order, with the same rule of use | Same |
-| Task-only requirements | Neither edition shows a separately labeled set beyond the 17 goals | Same |
+| Title, course, part, big question | Wording; "block 8 of 14" | Same |
+| Goal 1: title and "can" statement | Derivation from density of modes and equipartition | Same |
+| Goal 1: "What classical physics expects" | Two field energies, quadratic dependence, the state fixed by two values, equal intervals, $k_BT$ | Same (two style notes below) |
+| Goal 1: formula, table, text after it | Rayleigh-Jeans formula, temperature, unit, six values, "almost exact" and "far off", three ingredients | Same |
+| Goal 1: prerequisites and image | Two prerequisites; title and description | Same |
+| Goal 2: title, statement, "Twice as far each time" | Ranges, factors 4, 2 and 8 | Same |
+| Goal 2: "No end", "catastrophe" | Series, arbitrary factor greater than 1, half temperature, equilibrium, name | Same |
+| Goal 2: "Infinitely many…", "Where is the mistake?" | Convergence condition, series equal to 2, the wrong ingredient | Same |
+| Goal 2: prerequisite and image | Temperature, three ranges, factor 8 | Same |
+| Goal 3: opening | Planck 1900, Einstein 1905, photoeffect, $h$, energy levels, one state per photon number | Same |
+| Goal 3: "Large or small?" | Definition of $x$, all frequencies and factors, "frozen out", transition region | Same |
+| Goal 3: "Why saving up does not work", "No upper limit" | No intermediate state, the wall's ways, red-light numbers | Same |
+| Goal 3: closing paragraph, prerequisite, image | Exponential against growth, outlook to factor 3, four ladders | Same |
+| Prior knowledge | Rule text, 17 goal titles and their IDs in order | Same |
 
-### Learning goals and images
+## 2. Closing task
 
-**1. Classical prediction**
-- The goal statement is the same: derive from mode density and equipartition, and say where the law agrees with measurement.
-- The two quadratic field terms, their independence, positive and negative values, equal intervals containing equal numbers of states, and the result k_BT all match. So does the Rayleigh-Jeans formula.
-- The table agrees in all six values and in units.
-  - At 1000 K the mode density at 1 THz is about 0.933 per m³ per Hz. Multiplied by k_BT ≈ 1.38·10⁻²⁰ J, this gives about 0.0129 µJ/(m³ THz).
-  - The values at 10 and 100 THz scale by 100 each time, giving 1.29 and 129.
-  - The Planck factors at x ≈ 0.048, 0.48 and 4.8 give about 0.0126, 1.00 and 5.1.
-- The three ingredients, "one of them is wrong", and both prerequisite links match.
-- The image "The curve that never stops" has the same description.
-
-**2. Infinite energy**
-- The goal statement matches, including "every temperature above zero".
-- The ranges 10–20, 20–40 and 40–80 THz match. Four times the height and twice the width give a factor of 8.
-- The series, the arbitrary starting point, the range factor greater than 1, the half-temperature remark and the convergent counterexample (sum 2) match.
-- The image "Eight times as much at every step" matches: 1000 K, three bars, factor 8.
-
-**3. Energy steps**
-- The goal statement and the allowed energies 0, hf, 2hf, … match.
-- Numbers in both editions:
-  - k_BT/h = 20.8 THz at 1000 K.
-  - x = 0.05 at 1 THz, about 20 steps.
-  - x = 3 at 62.5 THz, factor 0.05.
-  - x = 10 at 208 THz, factor 0.00005.
-  - x ≈ 20 for red light.
-  - About 10¹⁹ modes per m³ between 400 and 480 THz, and billions of photons.
-- "No saving up", "no upper limit", the gradual transition and exponential decay beating the growth of mode number and photon energy together all match.
-- The image "How high is the first step?" matches: 5, 20.8 and 62.5 THz.
-
-### Prior-knowledge texts
-
-| Goal | Checks | Result |
+| Place | What I compared | Result |
 |---|---|---|
-| Boltzmann factor | 4.14·10⁻²¹ J; 2.87·10⁻²¹ J; 0.50, 0.25, 0.71; 9.5·10⁻²¹ J; limits and condition ΔE>0 | Same |
-| Probabilities from ratios | 4/7, 2/7, 1/7; sum of weights 7/4; mean 4ε/7; 10 %/90 % gives 0.11 | Same |
-| Degenerate levels | g₂/g₁ formula; level ratios 2.9, 1.7, 0.47; 32 %; limit 1 applies per state | Same |
-| Counting reservoir ways | 10, 5, 1; total 16; probabilities; Ω ratio; binomials | Same |
-| Large reservoir | Givers/takers ratio; 2/4, 1/5; 2000/4001, 1999/4002; 1000/5001; restriction to fewer than half | Same |
-| Exponential function | w(a+b)=w(a)w(b); 0.71, 0.35; 0.7, 0.24; linear counterexample 0.07 | Same |
-| Gas column | n(z); half-height formula; 5.7 km; 2.60·10⁻²¹ J; 2.67·10²⁰ J⁻¹; 3.75·10⁻²¹ J | Same |
-| β = 1/(k_BT) | Both pressure derivatives, their signs, and 3.77·10⁻²¹ J | Same |
-| Velocity component | Gaussian, prefactor, σ² = k_BT/m; 298 and 597 m/s; 422 m/s gives 600 K | Same |
-| Equipartition | Conditions, term counts, 4.14·10⁻¹⁵ m², 64 nm, restriction for fixed portions | Same |
-| Speed distribution | v² times Boltzmann factor; 4, 0.51, 2.0, 0.067, 0.27 | Same |
-| Spectral curve | 7.7 to 7.9; 79 and 184 µJ/m³; 58.8 THz; no energy at a single frequency | Same |
-| Temperature only | Filter band, three-step argument, second law, independence of shape and material | Same |
-| Three factors | Product formula; occupation example giving 1; 2.8·10¹⁶, 0.077, 3.64·10⁻²⁰ J, 2.2·10¹⁵ | Same |
-| Standing waves | Boundary condition, cosine derivation, r = 2Lf/c; 2.45, 2.45 µm, 122 THz | Same |
-| Shell counting | Polarization and zero-number rules; 1/8 and factor 2; 7.6·10⁸ and 7.62·10⁸ | Same |
-| Density of modes | 8πf²/c³; 2.8·10³; 2.8·10¹⁶; 7.6·10⁸; independence of oven size | Same |
+| 1 introduction | Temperature, $v=c/1.5$, two assumptions | Same |
+| 1a | All demands, including "a formula alone is not enough" | Same |
+| 1b | Program, limit, quoted opinion, both questions, consequences | Same |
+| 1c | Visible range, room temperature, question | Same |
+| 2 introduction and a | Einstein model, frequencies, one quarter, comparison, verdict, warming | Same |
+| 2b, 2c | Ratio to the ground state; equal freezing | Same |
+| 3 introduction and a | Objection; the imagined world; two demands | Same |
+| 3b | Two bands, three changes, neglect of two or more photons, ranges | Same |
+| Closing instructions and constants | Credit rules, slip limit of 0.5, calculator, time, $h$, $k_B$, $c$ | Same |
 
-### Closing task and model solution
+The English heading reads "Closing task · Closing task · …". The first label appears to belong to the packet frame, as in the German packet, so I did not count it.
 
-| Item | Checks | Result |
+## 3. Grader texts
+
+| Place | What I compared | Result |
 |---|---|---|
-| Instructions | Work and reasons required; equivalent methods accepted; rounding free; slip costs at most 0.5 in one step; follow-through credit; calculator allowed; no time limit; same constants | Same |
-| 1a | 300 K, mode density given, reason and size of the mean energy required; solution gives k_BT and the same law | Same |
-| 1b | 100–300 and 300–900 THz; width factor 3, height factor 9, energy factor 27; next range 900–2700 THz; unlimited energy | Same |
-| 1c | 400–750 THz; the room should glow by itself, but is dark | Same |
-| 2a | 30 THz, 300 K; x ≈ 1.99·10⁻²⁰/4.14·10⁻²¹ ≈ 4.8; e^(−4.8) ≈ 0.008; about 120 empty per single-photon observation | Same |
-| 2b | 100 MHz; x ≈ 1.6·10⁻⁵; 1/x ≈ 62 500, so "more than 60 000" holds in both | Same |
-| 2c | T = hf/k_B ≈ 1440 K | Same |
-| 3 | Explanations A and B are identical in meaning; both require refutation, the correct explanation and the mode-growth point | Same |
+| Catalog description | Three performances, pass mark | Same |
+| General grading principle | Partial credit, copied data, precedence of exclusions, misconceptions, own values | Same |
+| Solution 1a to 1c | Every step, formula and conclusion | Same |
+| Solution 2a to 2c | Numbers, verdicts, description of warming | Same |
+| Solution 3a, 3b | Argument chain, including "mindestens auf das $e^{-10}$-Fache" and "to at most $e^{-10}$ times" | Same bound |
+| `equal-share` | Core demand, deductions 0.25 / 0.5 / 0.25, all zero conditions | Same |
+| `growing-ranges` | Alternative methods, deduction 0.25, all zero conditions and their "or" structure | Same |
+| `bright-room` | 0.25 + 0.25, what is not required or not enough | Same |
+| `judge-modes` | "In between" conditions, equivalent answers, deductions, zero conditions | Same |
+| `step-ratio`, `matching-temperature` | Values and part points | Same |
+| `frozen-modes` | Both parts, accepted reasons, what does not count | Same |
+| `decay-beats-growth` | Six items of 0.25, sufficient argument, own factors, agreeing with the objection | Same |
+| Indispensable performances | Four titles, steps, goals, partial points 0 / 0.5 / 1 / 1.5, ceilings 9.75 | Same |
+| Three cards | Fronts and backs, sentence by sentence | Same |
 
-### Grading rules and scoring steps
+## 4. Recomputed numbers (identical in both editions apart from decimal marks)
 
-**General rules.** Both editions agree on each of these:
-- Evidence counts anywhere in the submission.
-- Partial credit exists only where a criterion names it.
-- Unsupported results and copied information earn nothing.
-- "No points without X" clauses override partial credit.
-- A maintained misconception is not a slip and also blocks steps that depend on it.
-- Values of the learner's own count where a criterion explicitly allows them.
-
-| Step | Points | Criterion checks | Result |
-|---|---|---|---|
-| `equal-share` | 2.25 | Two quadratic terms or equivalent, times mode density; bare k_BT or bare theorem earns zero for the whole step | Same |
-| `growing-ranges` | 2.25 | Factor 27, or higher and wider without a number, or integration; comparison and conclusion both required | Same |
-| `bright-room` | 0.5 | Visible glow inferred from the rising curve | Same |
-| `step-ratio` | 0.75 | Split 0.25 + 0.5; reciprocal accepted if correctly interpreted | Same |
-| `radio-mode` | 0.25 | Number required; same two examples | Same |
-| `matching-temperature` | 0.5 | From hf = k_BT, about 1440 K | Same |
-| `refute-a` | 0.25 | Growing mode density | Same |
-| `refute-b` | 0.5 | No upper limit; photon carries hf | Same |
-| `frozen-modes` | 2.25 | Both whole portions and the comparison with k_BT are required | Same |
-| `decay-beats-growth` | 0.5 | Boltzmann factor falls faster than the number of modes grows | Same |
-
-The points total 10 in both editions: 2.25 + 2.25 + 0.5 + 0.75 + 0.25 + 0.5 + 0.25 + 0.5 + 2.25 + 0.5.
-
-### Indispensable performances
-
-| Performance | Ceiling check (both editions) | Result |
+| Quantity | Stated | My value |
 |---|---|---|
-| `classical-law` | 10 − (2.25 + 0.25) + 0.25 = 7.75, below 8 | Same |
-| `classical-disaster` | 10 − (2.25 + 0.5) + 0.5 = 7.75, below 8 | Same |
-| `steps-against-kt` | Steps total 4.75; 10 − 4.75 + 2.5 = 7.75, below 8 | Same |
+| Classical at 1, 10, 100 THz, 1000 K | 0.0129; 1.29; 129 | 0.0129; 1.29; 129 |
+| Planck at 1, 10, 100 THz | 0.0126; 1.00; 5.1 | 0.0126; 1.00; 5.13 |
+| $f$ for $x=1$ at 1000 K | 20.8 THz | 20.84 THz |
+| $x$ for red light; modes from 430 to 480 THz | 21 to 23; about $10^{19}$ | 20.6 to 23.0; $9.7\cdot10^{18}$ |
+| Factor in glass | 3.4 | 3.375 |
+| Half-energy frequency | 790 THz | 794 THz |
+| Room at 430 THz; peak at 1000 K | 710; about 8 | about 713; 7.95 |
+| $x$ for lead and diamond | 0.24; 4.3 | 0.240; 4.32 |
+| Ratio and reciprocal | 0.013; 75 | 0.0133; 75 |
+| Matching temperature | 17 K | 16.7 K |
+| Second band relative to first | 0.0007 | $7.3\cdot10^{-4}$ |
+| Sum of step points | 12 | 12 |
 
-The step lists, linked goals and partial-point values are identical.
-
-### Grading scenarios
-
-- **Omitted performance:** the same ceiling of 7.75 applies, so both editions fail the script.
-- **Correct alternative:** integration, the comparison without a number, the reciprocal ratio and the step count are accepted alike.
-- **Minor slip:** the same cap of 0.5 applies, confined to the step where the slip occurs. In a step worth 0.25, no more than the step's value is at stake in either edition.
-
-### Cards
-
-| Card | Checks | Result |
-|---|---|---|
-| Mean classical energy | k_BT at every frequency, from two terms of ½k_BT | Same |
-| Ultraviolet catastrophe | Doubling ranges; width ×2, modes per hertz ×4, energy ×8; unlimited sum | Same |
-| Allowed energies and criterion | 0, hf, 2hf; x = hf/(k_BT); classical for small x, frozen for large x | Same |
+One point concerns both editions equally, so it is not a divergence. In `judge-modes`, "so fein, dass sie Energie aufnehmen" / "so fine that they take up energy" lets the pronoun point to the steps. "…dass die Schwingungen Energie aufnehmen" / "…that the vibrations take up energy" would be clearer.
 
 ## Divergences
-None.
+
+- **note** · closing task 1, introduction · „Ein großer Ofen mit der Temperatur $300\,\mathrm K$“ · "A large oven at the temperature $300\,\mathrm K$" · Same meaning, but the English follows German phrasing. Proposed: "A large oven at a temperature of $300\,\mathrm K$".
+- **note** · goal 1, "What classical physics expects" · „Gleich breite Abschnitte eines solchen Werts enthalten dabei gleich viele Zustände“ · "Equally wide intervals of such a value contain equally many states" · "Equally many" is stiff. Proposed: "Intervals of equal width in such a value contain the same number of states".
+- **note** · model solution 1a · „der klassisch jede Größe annehmen kann“ · "that classically can be anything" · The English is looser and more colloquial. Proposed: "that classically can take any value".
+- **note** · goal 3 and closing task 2b · „zu jeder Photonenzahl gehört genau ein Zustand der Mode“ / „Zu jeder Zahl von Portionen gehört genau ein Zustand.“ · "exactly one state of the mode belongs to each number of photons" / "Exactly one state belongs to each number of portions." · "Belongs to" is a literal rendering of „gehört zu“. Proposed: "each number of photons corresponds to exactly one state of the mode" / "Each number of portions corresponds to exactly one state."
 
 English edition: equivalent

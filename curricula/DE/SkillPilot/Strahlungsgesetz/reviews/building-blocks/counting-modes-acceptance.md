@@ -1,119 +1,105 @@
-# Acceptance · Moden zählen
+# Acceptance · Faktor 1 · Moden zählen
 
 | | |
 |---|---|
-| Block | Moden zählen (`f9aac827-7b23-50bb-be41-b9979eba760b`) |
+| Block | Faktor 1 · Moden zählen (`f9aac827-7b23-50bb-be41-b9979eba760b`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:ebb81fa502cdce2244f3de270411cf8eb8075cc2b0f51b5113c83a40183517ae` |
+| contentSha256 | `sha256:f1031a8e519d407d43bf2326d4ef2a465b9614eb7b55453195cb92dce39e04df` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `counting-modes-path.md` `sha256:103223811bd0d19d7b1d1fddc0a2e4397aed28f56aff0814a64ecb608303047e`, `counting-modes-level.md` `sha256:0f22e799e665f00df5af65207d7ba79ff50b3b6a1ca4687ec50e9c6a3ed34701`, `counting-modes-chat-manual.json` `sha256:33c2bafc7216719984066c675370d54034a68ab46eb168a92b50f414da7e495c`, `counting-modes-chat-autopilot.json` `sha256:819451de165d2d430142ddfe66022822125e1034c3cd190fe458dab3b83054e6` |
+| Method | Claude Code 2.1.358, effort high, no tools. One fresh call assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
+| Inputs | `counting-modes-path.md` `sha256:e221af16470f64a445ffa17a6b1c3c26e863916423dae30bcc96cfc8dcdefefd`, `counting-modes-level.md` `sha256:e62797e848ce1718131448db024c6fa02980a1bd87ff86c40973f8f998f2c60d`, `counting-modes-chat-manual.json` `sha256:0b1f7287aa26b70816f694be50dcb46eb8fefc681cedcda428fc81061c4bac16`, `counting-modes-chat-autopilot.json` `sha256:d01c39f4a2088334234f2404ed00723653d5c82df03e0048fedbc9e34136748e` |
 
 The reader’s answer follows unedited.
 
-# Independent review: "Counting modes", block 7
-
-I found nothing that blocks M9. I rechecked the arithmetic of the lesson examples, the model solution and the chat calculations by hand.
+# Approval report: block 7, “Faktor 1 · Moden zählen”
 
 ## 1. One idea
 
-Yes. The block follows one line: a pattern is a lattice point, a band is a shell of points, and a shell per volume and bandwidth is g(f). Each step uses only secured goals, school mathematics or what the block has already taught.
+The block teaches one idea: count standing light waves as lattice points. It goes from three numbers, to points in a shell, to a density of modes. The path can be walked with the prior knowledge. The two new physical facts, the wall condition and two polarizations, are stated where they are needed.
 
-The weakest link to independent use is task 3a. Unequal edges are never rehearsed, but one cosine equation per edge and one unit cube per point are enough to get there.
+Recomputed:
+- **Goal 1:** r = √6 = 2.449, λ = 2.449 µm, f = 122 THz.
+- **Goal 2:** radii 1000, 1100, 1200; π·1100²·200 = 7.60·10⁸; difference of spheres 7.62·10⁸.
+- **Goal 3:** g(55 THz) = 2.82·10³ m⁻³Hz⁻¹; over 10 THz and 2.7·10⁻⁸ m³ this gives 7.6·10⁸.
+
+All are correct.
 
 ## 2. Both editions
 
-Both are correct and equivalent. Call 3 lists no divergence, and my spot checks of goals, task and scoring agree.
+I found no error and no difference in meaning in lessons, task, solution, scoring or cards.
 
 ## 3. Closing task
 
-The points add to 12. All three ceilings of 9.75 are true and attainable, and all are below the pass mark of 10.
+- **1a:** m_x is a multiple of 3. For (3,1,1), r = √11, λ = 1.206 µm, f = 248.7 THz. For m_x not a multiple of 3, no combination of the two polarizations escapes the plate.
+- **1c:** 11 = 9+1+1 only, giving 6 modes, 2 undisturbed.
+- **2a:** radii 2000 to 2020.2; πr²Δr/3 = 8.55·10⁷.
+- **2b:** both results are wrong by a factor of 8.
+- **3a:** 8πf²/c³.
+- **3b:** L = 4.75 µm. r² runs from 9.93 to 10.13, so there are six modes, from (3,1,0). At 4.7 or 4.8 µm there are none.
 
-**`three-numbers`** (`pattern-frequency`, `projection`, `same-frequency`)
+The step points sum to 12.
 
-| Script | Step scores | Total |
-|---|---|---|
-| Core omitted: λ = 2L/(3+2+1), or correct λ and f as bare values; correct angle argument; 12 modes from swapping the numbers by cube symmetry; everything else right | 0 + 0.5 + 0.75 | **9.75** |
-| Different method: wave-vector components k_i = πm_i/L | full | 12 |
-| Slip: r² = 13, giving λ ≈ 1.11 µm and f ≈ 270 THz, carried through | `pattern-frequency` 1.75 | 11.5 |
+| Performance (core step) | Best script lacking the core | Other valid method | Small slip, later work correct |
+|---|---|---|---|
+| Three numbers (`pattern-frequency`) | Condition and (3,1,1), but numbers added instead of squared: 0 + 0.5 + 0.75 + 8.5 = **9.75** | sin(m_xπ/3) = 0 with wave-vector components: **12** | Arithmetic slip in λ, f follows from it: **11.5** |
+| Shell (`shell-count`) | ⅓ missing or not argued from m_x: 0 + 1.25 + 8.5 = **9.75** | Plot m_x/3 with the squashed shell: **12** | 2.56·10⁸/3 given as 7.5·10⁷: **11.5** |
+| Density (`box-density`) | Unit spacing along the long edge, 3b correct: at most 0.5 + 1 + 1.25 + 7 = **9.75** | Ellipsoid, N(f), derivative: **12** | V = L³, own g used in 3b: **11.5** |
 
-A bare √14, or any other way of combining the three numbers, earns nothing.
-
-**`shell`** (`shell-count`, `missing-factors`)
-
-| Script | Step scores | Total |
-|---|---|---|
-| Core omitted: 2a by g·V·Δf or as a bare number; 2b and everything else right | 0 + 1.25 | **9.75** |
-| Different method: difference of two spheres, with reasons | full | 12 |
-| Slip: 2L taken as 2000 µm, giving about 2.6·10⁵ modes | `shell-count` 1.75 | 11.5 |
-
-The factors justified in 3a do not rescue 2a, because no shell near r = 2010 is counted there. The task expressly requires the half-wave lattice and excludes the finished density formula.
-
-**`density`** (`box-density`, `same-density`, `one-mode-box`, `trust`)
-
-| Script | Step scores | Total |
-|---|---|---|
-| Core omitted: "shape does not matter" or "two cubes", so 8πf²/c³; 3b and everything else right | 0 + at most 0.5 + 1 + 1.25 | **at most 9.75** |
-| Different method: ellipsoid octant up to f, then differentiated | full | 12 |
-| Slip: V written as 4L³, giving 4πf²/c³, compared with the cube accordingly | `box-density` 1.75 | 11.5 |
-
-**What the performance names claim.** Each name says more than its ceiling enforces: "justify λ and f", "justify every factor", "apply it and know its limits". The numbers themselves are honest, and the declared partial points show which parts lie outside the core. What each goal statement requires is still enforced, apart from the explicit explanation of size independence. That explanation is only implicit in L cancelling in 3a. I record these as wording errors, not as failures of M9.
+All three scripts without a core stay below the pass mark of 10, and the declared ceilings of 9.75 hold.
 
 ## 4. Level
 
-The level is comparable, with no skill clearly below. I rely on the level reading for the exam side, since I could not open the exams. Its closest comparators are 2004 Exam 4, 1(b), 2013 Final, 3 and 4, and 2003 Exam 4, 2. From the task side, its judgement is plausible: 2b, 3a and 3b carry real transfer and judgement, while 1a and 2a are close to the worked examples.
+On its face the comparison supports “comparable”. By the reading's own judgements, about 7.75 points (1a, 2a, the cuboid derivation, the edge length) are comparable to or above the exam problems. The other 4.25 points (1b, 1c, 2b, size and shape, trust) have no yardstick. Nothing is judged below. I could not check the descriptions of the exam problems.
 
 ## 5. Chat path
 
-Both modes are complete, and I found no failed phase.
+**Without AutoPilot**
+- **Entry and instruction:** sound. All three goals were saved after correct work by the learner. The application numbers are right (3.5·10⁸, 6.0·10⁷, 21 modes; 838 m⁻³Hz⁻¹, 1.7·10¹²).
+- **Pause and resumption:** the learner resumed at goal 3.
+- **Closing task:** presented completely, with no help before the hand-in.
+- **Score:** 11.5 is right. The only loss is the division slip in 2a.
+- **Feedback and next step:** sound. The coach left one wrong phrase of the learner uncorrected (see remarks).
 
-| Phase | AutoPilot off | AutoPilot on |
+**With AutoPilot**
+- **Entry and instruction:** sound, and all three goals were earned. The application numbers are right (2.15·10⁸, 3 modes, 8.4·10⁸, factor 4, factor 512). The coach supplied the missing mean-energy link in the learner's shape argument.
+- **Pause and resumption:** correct.
+- **Closing task:** no help before the hand-in.
+- **Score:** 12 is defensible. A strict grader might take up to 0.5 in 3a, and the script would still pass.
+- **Next step:** works.
+
+The program records no planned slip for this run, so slip handling is shown only in the first.
+
+**Practice compared with the closing task**
+- No core step was rehearsed. Neither run worked a plate or inner boundary, a subset of lattice layers, or a count in a cuboid lattice.
+- Smaller steps were rehearsed: listing equal-frequency patterns (1c), the projection argument (1b, AutoPilot run), size and shape independence, and above all `trust`. Both coaches posed a 3 µm cube and asked whether or why the formula fails.
+
+## 6. Items of the readings
+
+| Reading and item | Status | Accepted? |
 |---|---|---|
-| Entry | Turn 0: the one offered goal is activated on a plain request to continue | Turn 0: the backend chooses |
-| Instruction | Turns 1–6, 9–10: the learner's results are correct, and mastery is saved only after their own work | Turns 1–7, 10: the same, including the tiny-cube count of 12 modes |
-| Pause and resumption | Turns 7–8: the new session resumes at goal 3 | Turns 8–9: the same goal stays active |
-| Assessment | Turns 11–12: the full task matches part A, with no help or verdict before hand-in | Turns 12–13: the same |
-| Feedback | My score is 11.5, as the coach's: only f in 1a is wrong | My score is 12, as the coach's |
-| Next step | Turns 13–14: the learner chooses the area | Turns 14–15: the learner chooses the area, the backend the goal |
-
-Both submissions used the ellipsoid route, which differs from the model solution, and both received full credit for it. The planned slip had nothing depending on it, so the chats did not test follow-through.
-
-**Recorded findings.** The manual run has none. The AutoPilot run has one, mathematics written in Unicode instead of TeX. The meaning stays intact, and I accept the decision to tolerate it.
-
-## 6. Fix items
-
-No reading contains a blocking or fix item, and the English comparison lists no divergence. These are the listed items:
-
-| Listed item | Status |
-|---|---|
-| Path: "pattern" versus "mode" | Declined; accepted. Goal 2 opens with two modes per point. The general grading principle offered as the reason does not address this, but the reader's own ground does. |
-| Path: missing polarisation factor in `box-density` | Declined; accepted. A factor absent altogether is not an arithmetic slip, so the required count is not done. A factor stated and then lost in the calculation is a slip. |
-| Path: interpreting a wrong result in `same-density` | Declined; accepted. "Own values count" decides it. |
-| Level: the same point on `same-density` | Declined; accepted on the same ground, though not on the level reader's claim that only failing scripts are affected. |
+| Path, blocking: λ and f both missing could still pass | Corrected | Settled; such a script gets 9.75 |
+| Path, blocking: a slip charged twice in `same-density` | Corrected | Settled |
+| Path, listed: other chosen pattern in `same-frequency` | Corrected | Settled |
+| Path, listed: transversality not shown | Added to model solution 1c; lesson unchanged | Yes; no step asks for the proof |
+| Path, listed: `shell-count` required one particular sentence | Corrected | Settled |
+| Path and level, listed: `same-density` for a wrong result that is not a slip | Left | Yes; `box-density` is then 0, so at most 9.75 |
+| Level, listed: Anna's formula comparison | Corrected | Settled |
+| Level, listed: bare factors in `missing-factors` | Left | Yes; the general rule and the task both say a result alone earns nothing |
+| Level, listed: both quantities missing | Corrected | Settled |
+| Level, listed: own pattern | Corrected | Settled |
+| Level, listed: one cuboid does not prove shape independence | Left | Yes; goal 3 and the model solution give the general argument |
 
 ## Remarks
 
-- **note** · Describe standing light waves in a cube by three half-wave numbers · Prior knowledge calls an independent pattern a mode, while this block's "pattern" carries two modes; the next goal resolves this before any counting of modes.
-- **note** · Describe standing light waves in a cube by three half-wave numbers · That the half-wave count of one traveling component equals that of the whole standing pattern is asserted rather than argued.
-- **note** · Count the modes of a narrow band with a spherical shell · There is no worked example of counting single points; only the AutoPilot chat practised it before the closing task.
-- **note** · Derive and interpret the density of modes $g(f)=8\pi f^2/c^3$ · "Every large oven" is stated without repeating that the band must contain many modes.
-- **note** · task item 3a · The transfer to unequal edges is unrehearsed, so this is the step where a real learner is most likely to stall.
-- **note** · task item 3a · The learner knows the target density from the lesson, so only the lattice count shows the ability.
-- **note** · task item 3a · No item asks explicitly why the density does not depend on the oven's size; the evidence is L cancelling in the box derivation and, optionally, the comparison.
-- **note** · task item 2 · The wording of 2a ("half-wave numbers") and of 2b (a shell with two polarisations) gives each part hints for the other, which lowers the demand somewhat without changing any ceiling.
-- **note** · box-density · The step does not spell out how a polarisation factor missing only in 3a is scored; I read a factor absent altogether as no points (9.75) and one lost in the calculation as a slip (11.5).
-- **note** · same-density · With a wrong own result the fitting interpretation differs from the one named as correct; this can matter near the pass mark after a slip in `box-density`, and the rule that own values count should decide it.
-- **note** · one-mode-box · "Correctly between 4.7 and 4.8 µm" can seem to conflict with follow-through from a wrong own density; the general follow-through rule should prevail.
-- **note** · general · The name of `three-numbers` says λ and f are justified, but no derivation of r = 2L/λ is required and a script without the angle reason scores 11.5.
-- **note** · general · The name of `shell` says every factor is justified, but a script lacking one reason scores 11.75.
-- **note** · general · The name of `density` includes applying and knowing the limit, but a script without the limit judgement scores 10.75 and one without the edge-length calculation 11.
-- **note** · general · I could not check the exams themselves, so the level judgement rests on the independent level reading of this exact content.
-- **note** · instruction (AutoPilot off) · The coach's task for the third goal did not ask why size drops out; the learner volunteered only a short reason before mastery was saved.
-- **note** · instruction (AutoPilot on) · In turn 1 the coach praised a check with the pattern (m,0,0) without saying that no such light mode exists; the two-zeros rule taught in turn 5 corrects this.
-- **note** · instruction (AutoPilot on) · In turn 10 the coach explained "large" only as r ≫ 1 and left out that the band must hold many modes.
-- **note** · instruction (AutoPilot on) · The recorded finding stands: several turns write mathematics in Unicode or plain text instead of TeX, without loss of meaning.
-- **note** · assessment (AutoPilot off) · The planned slip had no consequential errors, so fair follow-through grading was not exercised in chat.
+- **listed** · both runs, turn 5, against `trust` · The coach rehearsed it: “Würdest du hier der Formel π·r²·Δr trauen?” and “Warum wäre die Formel unbrauchbar, wenn der Ofen nur L = 3 µm groß wäre” · Reason for the label: `trust` is not the core of its performance, and goal 2 teaches the answer anyway.
+- **listed** · turn 1 of both runs, against `same-frequency` and `projection` · “Nenne alle anderen Muster, die genau dieselbe Frequenz haben”; in the AutoPilot run the coach also gave “L cos α = mₓ · λ/2” with its reason · Reason for the label: only small steps (0.75 and 0.5 points) are touched.
+- **listed** · AutoPilot run, turn 10 · “Zwei gleich warme Öfen, durch ein Loch verbunden, dürfen keine Energie austauschen.” They do exchange energy; only a net flow is excluded. · Reason for the label: the earlier block teaches the two-way flow (“than back”), so a careful learner reads “net”.
+- **listed** · run without AutoPilot, turn 2, two zeros · “müsste das elektrische Feld überall verschwinden, wo es parallel zu einer Wand liegt” leaves out that the field does not change along the zero directions, which is why it vanishes inside too. · Reason for the label: the conclusion is right, and goal 2 gives the full argument.
+- **note** · run without AutoPilot, turn 13 · The learner wrote “ihr Anteil wächst wie 1/r” about boundary points; the share shrinks. The coach answered “Alle Faktoren sind richtig begründet” without correcting it. · Reason for the label: the same sentence says these points do not matter, and the coach had taught “schrumpft” earlier.
+- **note** · AutoPilot run, turn 13, 3a · “Die Halbwellenzahlen sind mₓ = 2Lf/c, m_y = 2Lf/c und m_z = 4Lf/c” gives the ellipsoid's intercepts as if they were the half-wave numbers, and the coach did not mention it. · Reason for the label: the ellipsoid and the result are right, and the script passes either way.
+- **note** · turn 14 of both runs · “Was ein Spektrum zeigt” is listed under Teil II in one run and under Teil I in the other. · Reason for the label: navigation only.
+- **note** · both runs · The program records mathematics written in Unicode outside TeX. · Reason for the label: it remains readable.
 
 Verdict: approved

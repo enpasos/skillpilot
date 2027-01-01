@@ -4,134 +4,107 @@
 |---|---|
 | Block | Warum exponentiell? (`40d08abe-e486-5b74-a4fa-b62bbe7a70fe`) |
 | Criterion | M9 criterion 5 · independently reviewed |
-| contentSha256 | `sha256:b6db20223a86188eb80d2186c86e906fe3676f1c7d99d3a9782e6ddda4cf7b0d` |
+| contentSha256 | `sha256:c4efa915e8035f81a389a39ff08feb5c8f06d7272928f64ed2fa991b43e9c3c0` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | approved |
-| Method | Claude Code 2.1.332, effort high, no tools. One fresh call assessed the current German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
-| Inputs | `why-exponential-path.md` `sha256:587b9ed1202938a376d4000df1840a9c8a32d20e1b7af49dc7cde27d2e47c747`, `why-exponential-level.md` `sha256:052cecd1da19cdee8bcafea61749413eb996ceef40fd78afe5b182d2a3861d23`, `why-exponential-chat-manual.json` `sha256:b3bb588244962b3ad4b78988de9fc717f546ca08ce620ad1a632d8d75c48ae3a`, `why-exponential-chat-autopilot.json` `sha256:eb527f2ef65d0d06b340ada38a4f737024359b04b0abde87ab7589af6b009d8a` |
+| Method | Claude Code 2.1.358, effort high, no tools. One fresh call assessed the German and English packets, the full prior knowledge in both languages, the computed ceilings, both readings, both chat runs with every visible learner and coach turn, tool order, phases and findings, and the decisions on the remarks. |
+| Inputs | `why-exponential-path.md` `sha256:86c87dbc557cb979e66d2d36931cce7dec3b7edf0ca81810fec437266b09645d`, `why-exponential-level.md` `sha256:e801da20db8075d76616f84d6eff727d006b5dacac195b0c6a025f8d53a0a333`, `why-exponential-chat-manual.json` `sha256:785b74b86f7f510e426debe9af13e08889d8a371094427697d36f629c5204868`, `why-exponential-chat-autopilot.json` `sha256:9fd2a389228d7e4e87e9468e15251c13879d753db6619cf8f0ab4b861c79eb90` |
 
 The reader’s answer follows unedited.
 
-# Independent M9 review: "Warum exponentiell? / Why exponential?"
-
 ## 1. One idea
 
-Yes. The block teaches one chain:
+Yes. The block has one idea: count the ways left to the reservoir. A large reservoir then keeps the same fraction at every step, and equal fractions give the exponential function. The three goals build on each other, and the school mathematics assumed is enough. One step is demanded but not shown: in 1b the learner must replace "equally many givers and takers" by "at least" and "at most".
 
-1. Count the reservoir's ways, so that P₂/P₁ = Ω₂/Ω₁.
-2. Givers and takers show that a large reservoir keeps almost the same fraction at every step.
-3. Equal factors for equal steps give w(a+b) = w(a)·w(b), and hence the exponential function.
-
-Each step uses only what came before, the two prior goals and school mathematics (binomial coefficient, logarithm, roots). The link to temperature is openly deferred. No closing item needs it.
-
-The big question leaves out "for a large reservoir", although goals 1 and 2 show that a small reservoir behaves differently. The lesson itself makes the condition clear.
+Recomputed and correct:
+- Goal 1: 10, 5, 1, sum 16.
+- Goal 2: 20/4 = 5; 2000/4001 = 0.4999; 1999/4002 = 0.4995; 1000/5001 ≈ 0.2.
+- Goal 3: √½ = 0.71; (½)^¾ = 0.59; 0.7 and 0.24; the straight line gives 0.07.
 
 ## 2. Both editions
 
-They are correct and equivalent. I compared the goal texts, prior goals, task, model solution, scoring steps and cards, and recomputed the numbers. Call 3 lists no divergence, and I found none.
+Both are correct and mean the same. I compared goal texts, task, model solution, deductions, zero rules and cards, and found no difference in condition or number. "Every other energy" can be misheard as "every second", but context settles it.
 
 ## 3. Closing task
 
-The step points add to 12. All four ceilings (9.75) and partial-point values (0.25, 1, 0.25, 1.5) are exact and attainable. All ceilings are below the pass mark of 10.
+- **1a:** the counts for 1 to 5 portions are 5, 11, 14, 11, 5. The probabilities are 0.47, 0.37, 0.17, reversed in case B.
+- **1b:** at least 4 givers and at most 2 takers. There are 21 transitions from either side, and 11 ≥ 2·5.
+- **2:** the factor is right; 2/7 = ⅔·3/7. For 2c the exact bound is N ≥ 448, and the change is 1.49 % at N = 300 and 1.00 % at N = 450. Then 3/8 and 0.36/1.96 = 0.184.
+- **3:** w(3) = 0.421, w(1) = 0.751 ≈ 0.75, β = 2.9·10²⁰ J⁻¹, and 0.875² = 0.766 ≠ 0.75.
+- **Sum:** 5 × 2.25 + 0.5 + 5 × 0.25 = 13.
 
-In each omission script below, everything not mentioned is correct.
-
-| Performance | Script without the core | Score by step | Total |
+| Performance | Best script lacking the core | Other valid method | Small slip, later work correct |
 |---|---|---|---|
-| `count-the-reservoir` | 1a gives bare 0.60 and 0.30. 1b says every atomic state counts equally and the reservoir makes the difference. | `equal-likelihood` 0, `no-preference` 0.25 | 9.75 |
-| `givers-and-takers` | 1c divides 28/56, 8/28 and 1/8. 2a treats one reservoir atom as a two-state system, p/(1−p) = ¼. 2b is done. 1d is argued in words. | `givers-takers` 0, `excited-share` 0.5, `top-state` 0.5 | 9.75 |
-| `same-fraction` | 1d handles the small reservoir, then says only that the large one is so big that one portion hardly matters. | `small-reservoir` 0.25, `size-of-reservoir` 0 | 9.75 |
-| `product-rule` | 3b justifies 0.8ⁿ for whole steps and then asserts "likewise for fractions, so 0.8^(E/zJ)". | `product-check`, `beta-value`, `reject-line` 1.5; `every-energy` 0 | 9.75 |
+| Count the reservoir | right probabilities, no counting: **10.75** | listing, or mirror symmetry: **13** | one count wrong: **12.5** |
+| Why rarer, and when not | both sentences judged, argues with 5 → 11: **10.75** | average givers ≥ 4, takers ≤ 2, argued for all types: **13** | one bound unjustified: **12.5** |
+| Count from both sides | 2a by binomials: **10.75** | ordered pairs on both sides: **13** | N−m empty atoms, own value in 2b: **12.5** |
+| Same fraction | size without reason, or reason without size: **10.75** | 1/m + 1/(N−m) = 9/(2N): **13** | arithmetic slip giving N = 540: **12.5** |
+| Product rule to exponential | exponential only asserted, or 3d not refuted: **10.75** | derivative route plus 3d: **13** | w(1) = 0.70, carried on consistently: **12.75** |
 
-In the last row, one could try to read this as "only one statement missing" (−0.25). The zero clause for "only whole steps justified" takes precedence, so it scores 0.
-
-| Performance | Valid other method | Score | Small slip | Score |
-|---|---|---|---|---|
-| Counting | Ratios 1 : ½ : 1/7 : 1/56 from the step fractions, then normalised | 12 | Sum 95 instead of 93 (`equal-likelihood` −0.5) | 11.5 |
-| Givers and takers | Arrow balance 56·3 = 28·6, 28·2 = 8·7, 8·1 = 1·8 | 12 | Third fraction 1/9 (`givers-takers` −0.5) | 11.5 |
-| Same fraction | Compare m/(N−m+1) with (m−1)/(N−m+2) for large m and N−m | 12 | Takers written 6, 7, 9 (`small-reservoir` at most −0.25) | at least 11.75 |
-| Product rule | w′(E) = w′(0)·w(E) | 12 | 0.512/0.640 = 0.82, then carried through (`product-check` −0.5) | 11.5 |
-
-- **Required methods:** 1c expressly requires givers and takers, and dividing the counts is excluded. 3b requires a derivation. 2a and 2b require no particular method, so solving them another way is legitimate.
-- **Consistent wrong counting:** Takers counted before the step (3/5, 2/6, 1/7) is a maintained error, not a slip. It scores 9.75, which I consider right.
-- **One shortcut the step does not settle:** "ln w is additive, hence proportional to E" skips both whole steps and fractions. One grader may accept it as another way, another may call it assumed.
-- **Light parts of goals:** Leaving out β (11.5) or the 1b explanation (11.75) still passes. Both are asked and scored, and neither is the core of a declared performance.
-
-The task proves the ability.
+All omission scripts stay below 11 and match the declared ceilings.
 
 ## 4. Level
 
-Comparable. I rely on the level reading for the exam content, since the exams are only linked. It finds no direct MIT item for the block's main skills.
-
-- Counting, givers and takers, the large-reservoir explanation and the refutation are judged comparable. Some of these rest on indirect comparators such as 2013 Final, Problem 1 and 2004 Exam 3, Problem 2.
-- Deriving the exponential form is above the exams, which take it as given.
-- 2b alone is below, but it is a reused prerequisite step.
-
-Transfer is limited, because several items stay close to the lesson's own arguments.
+It supports the verdict, with a limit. A counterpart in kind is reported for 1a, 2c and 2d (5 points). For 1b, 2a–b and 3 (8 points) the reading itself reports no exam on the content, so "comparable" there is the reader's judgement and not a comparison. From the tasks themselves, I see nothing that puts them too low: 1b and 3d need an idea the learner has to find.
 
 ## 5. Chat path
 
-Both modes are complete, and I find no phase failure.
-
-| Phase | AutoPilot off | AutoPilot on |
+| Phase | Without AutoPilot | With AutoPilot |
 |---|---|---|
-| Entry | Goal 1 started on a plain request, with a question before any solution. | The backend chose goal 1; same quality. |
-| Instruction | Fresh cases (6 atoms, 9000 atoms, w(ε) = ⅓). Mastery came after the learner's own work. | Mastery came after the learner's own work, but several prompts reuse the goal card's printed examples. |
-| Pause and resumption | Two goals kept; goal 3 started in a new session. | Stopped at goal 3 and resumed there. |
-| Assessment | Full task, no help, no verdict before hand-in. | The same. I read the presented text against the task and it is complete, despite the recorded coverage of 0.941. |
-| Feedback | My score is 11.5, matching the coach. | My score is 12, matching the coach. |
-| Next step | The learner chose and a goal started, but the coach's reason was false. | The learner chose the area, the backend the goal. |
+| Entry | correct goal | correct goal |
+| Instruction | three goals saved after learner work; one overstatement on half filling | three goals saved after learner work; reversal above half filling practised well |
+| Pause and resumption | resumed at goal 3 | resumed at goal 3 |
+| Closing task | complete, no help, no early judgement | no help; I see no omission despite coverage 0.962 |
+| Feedback | 12.75; planned slip found; 0.25 generous | 13; 0.25 generous |
+| Next step | area chosen, next goal started | area chosen, next goal started |
 
-**Planned slip (manual).** β was given as 0.232 instead of 0.223 per zJ. Taking the whole 0.5-point step is within the stated cap, and the follow-on work in 3b kept its points.
+**Saved goals.** Neither learner counted transitions from both sides for goal 2, or justified the product rule for goal 3, while being taught. Both did show the central explanation or derivation, so I accept the saves.
 
-**Weak spots in the dialogue:**
-- **Manual, turn 2:** The coach answered "Alles richtig" although the learner gave the reservoir being "larger" as one cause of the higher ratio. Size at fixed energy would lower it. The counting was right, and turn 6 later ties the ratio to the filling.
-- **Goal 3, both modes:** The learner never argued the general-energy case themself. In the manual chat a conjecture was confirmed with no word on uniqueness. In the AutoPilot chat the coach supplied the monotonicity argument. The learner did show the product rule with its reason, whole and half steps, and β. The goal card holds the rest, and both learners then solved 3b.
-- **Manual, turn 14:** The coach called "Zwei Zustände im Vergleich" the next section after this block. It is the preceding block. It still has an open goal, so the destination is sensible, the learner chose it, and nothing in this block is affected. I therefore do not count it as a phase failure.
+**Score.** Neither hand-in says that all distributions are equally likely. The criterion deducts 0.25 for that, so strict scores are 12.5 and 12.75. Both still pass.
 
-**Recorded finding (Unicode outside TeX).** No meaning was lost, and I accept the decision to leave it. The follow-up also says first-round runs were discarded because the program did not recognise some tasks. I could check only the runs shown.
+**Practice against the task.**
+- **1a:** the coach practised a reservoir of identical atoms. The molecule is new.
+- **1b and 2a:** the bound argument and the pair counting were never practised.
+- **2c:** the explanation was practised almost as asked. Finding the size from a 1 % tolerance was not.
+- **3:** with AutoPilot, the coach's second exercise closely parallels 3a–d. The derivation is the learning goal. The 3d proposal, however, agrees at every whole number and at zero and never goes negative, so none of the three practised refutations works. The learner must test inside a piece.
 
-## 6. Listed and fix items
+No core step can therefore be earned just by repeating practised work with other numbers. Both learners are language models, so their ease says little about how hard human learners will find 1b.
 
-The readings contain no blocking or fix items, and the English comparison lists nothing. None of the listed items below is changed in the current content in a way that removes it. All are declined.
+## 6. Items of the readings
 
-The general grading principle, given as the reason for declining, does not by itself settle the wording points. I accept those for the specific reasons here.
+P = path reading, L = level reading.
 
-| Listed item | Disposition |
-|---|---|
-| Path and level: 3b needs continuity | Declined, accepted: the task names whole numbers and fractions, and no step demands continuity. |
-| Path: β asked in 3a before 3b derives the form | Declined, accepted: goal 3 defines β this way, so the value is unambiguous. |
-| Path and level: the "rule for two steps" is not written out in the task | Declined, accepted: the goal text and card 2 give it. |
-| Path: "Gewicht" in 1b | Declined, accepted: only the stated reason has to be rejected. |
-| Path: `small-reservoir` and a givers-only answer | Declined, accepted: the model solution argues this way, and only 0.25 points are at stake. |
-| Path: `size-of-reservoir`, numerical example or givers only | Declined, accepted: the step names both numbers and gives a usable criterion. |
-| Level: `every-energy` without a concluding sentence | Declined, accepted: the zero clause takes precedence. |
-| Level: 1d and 3c omit "only little energy is taken" | Declined, accepted: the lesson states it, and no answer changes. |
-| Level: `equal-likelihood` sentence costs 0.25 | Declined, accepted: the task asks for reasons. |
+| Item | Status | My view |
+|---|---|---|
+| P: no model for the bound proof in 1b (first blocking, later listed) | left | accept: elementary, and it keeps 1b a real test |
+| P: straight-piece argument in 3d (blocking) | settled | the third accepted reason covers it |
+| P: missing normalisation in 1a (blocking) | settled | now zero points |
+| P: ordinary case of "why rarer" not asked | partly settled by the gas consequence | accept: 1a uses the same link |
+| P: silence on a sentence of 1b | settled | both now have a deduction |
+| P: rule justification worth only 0.5 | left | accept: the core is the derivation |
+| P: earlier block's "never more common" against case B | left | accept: that rule concerns an ordinary heat reservoir; one sentence would still help |
+| P, L: formula reason plus mention of givers only | left | accept: the formula already suffices |
+| P, L: gas premise gives "never more common", scoring says "rarer" | left | accept: 0.25, and the reason asked for gives "rarer" |
+| P, L: "equal differences, not equal factors" | left | accept: falls under the third reason |
+| P: "why rarer" rests on two 0.25 items | left | accept, as for the ordinary case |
+| L: no reason required against sentence 1 | left | accept: case B is computed in 1a |
+| L: formula-only explanation in 2c | settled | now counts |
+| L: bare √0.75 = 0.866 | left | accept: it is the two-half-steps argument unless taken from the formula |
+| L: derivative route left open | settled | decided |
+| L: copied monotonicity hint suffices | left | accept: the specific rule governs; 0.25 |
+| L: proof without any word on rarity earns 1.25 | left | accept: the core is the transition proof |
 
 ## Remarks
 
-- **note** · general · The big question says the same fraction remains after every equal portion without saying that this holds for a large reservoir, although the block shows that a small one behaves differently.
-- **note** · general · A script may omit β (11.5 points) or the 1b explanation (11.75 points) and still pass, although each is a named part of a learning goal.
-- **note** · general · Items 1b, 1d and 3c stay close to the lesson's own arguments and examples, so transfer is tested weakly.
-- **note** · every-energy · The one-line argument "ln w is additive, hence proportional to E" is neither clearly accepted nor clearly excluded, and 2.25 points decide pass or fail.
-- **note** · every-energy · Whole steps and one fraction without a concluding sentence could be read two ways; the precedence of the zero clause settles it, so declining is acceptable.
-- **note** · excited-share · This step and top-state can be earned without givers and takers although they are grouped under that performance; the declared ceiling already allows for it.
-- **note** · beta-value · A transposed digit costs the whole 0.5-point step even with a correct approach and unit, which is within the stated cap.
-- **note** · size-of-reservoir · One largely rehearsed argument carries 2.25 points all or nothing, and a numerical-only or givers-only answer needs grader care; the step's wording is usable enough to accept declining.
-- **note** · small-reservoir · The step names givers and takers while the model solution argues with givers only; the effect is at most 0.25 points and declining is acceptable.
-- **note** · equal-likelihood · Item 1a does not itself ask for the equal-likelihood sentence that costs 0.25 if missing; the general demand for reasons covers it.
-- **note** · task item 1b · "Gewicht" in the quoted explanation can clash with the prior goal's unequal weights; declining is acceptable because only the reason must be rejected.
-- **note** · task item 1d · The wording of 1d, like that of 3c, leaves out that only little energy may be taken from the large reservoir; the lesson states it and no answer changes.
-- **note** · task item 3a · β is asked for before 3b derives the exponential form it belongs to; goal 3 defines it clearly enough to accept declining.
-- **note** · task item 3a · The "rule for two steps" is not written as a formula in the task; the goal text and card 2 give it, so declining is acceptable.
-- **note** · task item 3b · "Every other energy" strictly needs continuity or monotonicity, which the task does not state; no step demands it, so declining is acceptable.
-- **note** · chat instruction · Manual mode, turn 2: the coach called everything right although the learner named a larger reservoir as one cause of the higher ratio, which is false at fixed energy.
-- **note** · chat instruction · AutoPilot mode: several checks for goals 2 and 3 reuse the goal card's printed examples, so they are weak evidence, with only a little fresh application.
-- **note** · chat instruction · In both modes goal 3 was saved as mastered without the learner's own argument for general energies; the manual coach confirmed a conjecture without asking why or mentioning uniqueness.
-- **note** · chat next step · Manual mode, turn 14: the coach wrongly called the preceding block the next section after this one; the chosen destination still has an open goal and this block's state is unaffected.
-- **note** · general · The coach wrote some mathematics in Unicode instead of TeX in the AutoPilot chat; no meaning was lost and leaving it is acceptable.
-- **note** · general · The first-round chat runs are not shown, so only the confirmed reruns could be checked.
+- **listed** · Goal 2 against 1b · Only the equal-number case is taught: "denn vorher haben alle Verteilungen gleich viele Geber und nachher alle gleich viele Abnehmer". · Reason for the label: the task demands validity for every distribution, and the step to bounds is elementary.
+- **listed** · Turn 0, both conversations · The coach drops "gewöhnlich": "Mit weniger Energie hat der Speicher weniger Möglichkeiten, sie zu verteilen." and "Dann bleiben dem Speicher weniger Möglichkeiten, die restliche Energie zu verteilen." · Reason for the label: the goal card has the restriction, later teaching restores it, and both learners rejected the general claim.
+- **listed** · Turn 4, without AutoPilot · "erreicht genau bei halber Besetzung 1". At half filling the fraction is 4500/4501; it equals 1 at m = (N+1)/2. · Reason for the label: the table is marked as approximate and concerns a large reservoir.
+- **listed** · Turn 11, both conversations · Full marks without the required sentence: "Dein Satz „die Häufigkeit folgt allein aus der Zahl der Möglichkeiten“ sagt dasselbe wie „alle Verteilungen sind gleich wahrscheinlich“." · Reason for the label: it does not say that, but 0.25 changes neither result.
+- **listed** · Turn 11, with AutoPilot · "Das Gas-Argument mit der Pfeilzählung (n Abnehmer, höchstens n Geber) ist sogar strenger als in der Musterlösung." The argument models particles holding whole portions, not a gas with continuous kinetic energy. · Reason for the label: the conclusion and the points are right.
+- **listed** · Goal 2 saved, both conversations · The learner applied the ratio without deriving it: "Nachher halten 2 Atome eine Portion, also gibt es 7 − 2 = 5 Abnehmer." · Reason for the label: the goal's explanation of near-constancy was given, and 2a tests the two-sided count.
+- **listed** · Turn 3, without AutoPilot, against 2c · "von denen **3000** eine Portion halten. Berechne die Anteile für die ersten beiden Schritte. Erkläre, warum sie hier fast gleich bleiben" uses the same one-third filling. · Reason for the label: the size calculation was not practised, and the step earns nothing without it.
+- **listed** · Turn 7, with AutoPilot, against 3 · "Woran sieht man, dass die Gerade für einen Speicher nicht stimmen kann?" rehearses refuting a straight line. · Reason for the label: the 3d proposal survives the practised tests.
+- **note** · English goal 3 and model solution · "Every other energy" is ambiguous; "Any other energy" is clearer. · Reason for the label: context settles the meaning.
 
 Verdict: approved
