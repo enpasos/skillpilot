@@ -59,6 +59,8 @@ assert.deepEqual(goalPathRoute('/weg/induktionsgesetz-eb1ea150'), { name: 'induk
 assert.deepEqual(goalPathRoute('/path/law-of-induction-eb1ea150/'), { name: 'law-of-induction-eb1ea150', language: 'en' })
 for (const other of ['/weg', '/weg/', '/weg/a/b', '/wege/a', '/explorer/eb1ea150']) assert.equal(goalPathRoute(other), null, other)
 assert.equal(goalPathAddress('eb1ea150-ec6c-5000-bce3-f46c820dccf8', 'en'), '/path/eb1ea150')
+assert.equal(goalPathAddress('65ab1087-a09e-5da38-31a0-3fcb04718ac6', 'de'), '/weg/65ab1087', 'some goals of Politics and Economics have a longer third group')
+assert.equal(goalPathAddress('mem_de_gym_powi_democracy_law', 'de'), '/weg/mem_de_gym_powi_democracy_law', 'a deck with a name keeps it')
 assert.equal(shouldRunApplicationCore('/weg/induktionsgesetz-eb1ea150'), false)
 assert.equal(shouldRunApplicationCore('/explorer/eb1ea150'), true)
 
