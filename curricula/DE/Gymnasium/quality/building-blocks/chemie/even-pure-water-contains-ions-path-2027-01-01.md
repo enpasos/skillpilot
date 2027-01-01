@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:0c899cf9355fe02ee1b879105dc224ee4d84f915b91624ad9357d6799564b49e
+Closing task: Rinse water for microchips (2db0e4bc-5bff-5253-b13e-93c2ccaee26f)
+Read with its idea comics: q3-01-autoprotolyse-und-ionenprodukt
+The texts of the block are unchanged since the former reading (even-pure-water-contains-ions-path-2026-12-24.md); the comics are new or changed.
+
+Idea comics: Both pictures and both sheet texts give pH $7.0$ with $10^{-7}$ mol/L and pH $4.0$ with $10^{-4}$ mol/L oxonium ions, so $c(\mathrm{OH^-})=10^{-14}/10^{-4}=10^{-10}$ mol/L, as printed. The meter value $0.055$ µS/cm fits $10^{-7}$ mol/L of each ion: with textbook molar ionic conductivities of about $350$ and $199$ S·cm²/mol I get $0.055$ µS/cm. The value $c(\mathrm{H_2O})\approx55.4$ mol/L follows from $997/18.0=55.4$. For the washing-soda solution I get $c(\mathrm{H_3O^+})=10^{-11}$ mol/L, pOH $3.0$ and $c(\mathrm{OH^-})=10^{-3}$ mol/L; for $100$ °C $\sqrt{5.5\cdot10^{-13}}=7.42\cdot10^{-7}$ and pH $6.13$, all as on the sheets. In both drawings the dashed arrow runs from an H atom of the left water molecule (acid) to the O atom of the right one (base); the products show three H atoms with a plus sign and one H atom with a minus sign, so atoms and charges balance. The pictures contain no axes, plotted points or vectors to measure.
+
+Path: The prior goals supply proton transfer with water as ampholyte, $K_c$ with exponents, $n=m/M$, and the step from pH back to concentration ($10^{-2.3}\approx0.0050$). The lesson adds autoprotolysis, $K_\mathrm{W}=K_c\cdot c(\mathrm{H_2O})^2$, the square root for pure water and neutrality as equal ion concentrations at any temperature. The comic uses the same equation, symbols and $25$ °C values as the lesson in each language, and its $100$ °C question applies the lesson's statement that the neutral pH shifts with temperature. The exercise practises these steps: I recalculated $2.5\cdot10^{-11}$ mol/L and $3.0\cdot10^{12}$ hydroxide ions, pH $7.27\approx7.3$ at $10$ °C, $1.0\cdot10^9$ water molecules per oxonium ion and $K_c=9.4\cdot10^{-19}$. The closing task reverses two of these directions, from $K_c$ to $K_\mathrm{W}$ and from pH to $K_\mathrm{W}$, and uses the reverse reaction described in the lesson. The ion exchange in the filters is explained in the task itself, so no method is missing.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, German picture, subtitle: "Wie die Eigenprotolyse des Wassers das chemische Gleichgewicht bestimmt" uses a word that the lesson does not use and suggests that autoprotolysis determines an equilibrium, although it is itself the equilibrium reaction.
+- Comic, German picture, panel 3, heading "Wasser als Ampholyt": The descender of the letter p is cut off, so the key term is hard to read; this is also visible in the enlarged part.
+- Comic, German picture, panel 1, speech bubble: "Minimalste Restleitfähigkeit" puts a superlative on a word that already means smallest, and the label beside it calls the same quantity "Eigenleitfähigkeit".
+- Goal image description and comic panel 3, both languages: In the goal image the right water molecule gives the proton to the left one, in the comic the left one gives it to the right one. Both are correct, but they stand at the same goal without a comment.
+- Comic sheet texts, field prerequisites, both languages: The name is spelled "Brönsted" in German and "Bronsted" in English, while the prior goal uses "Brønsted".
