@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:0a362f6a7747972c4008224b53ec90221b3af6b784de0c83c8397a00024674e3
+Closing task: Nitrogen for the wheat (ef6269e8-85c0-56cf-be2f-260e9531a9ee)
+Read with its idea comics: e1-01-molare-masse-stoffmenge
+The texts of the block are unchanged since the former reading (from-mass-to-amount-of-substance-acceptance-2026-12-24.md); the comics are new or changed.
+
+Idea comics: Recalculated in both languages: $M(H_2O)=18$, $M(Ca(OH)_2)=40+2\cdot17=74$, $M(CaSO_4\cdot2\,H_2O)=136+36=172$ and $M(C_6H_{12}O_6)=72+12+96=180$, all in g/mol, and $207/18=11.5$; these match the pictures and sheet texts. The example $9.0/180=0.050$ mol is correct, and so is the closing question with $M(Mg(OH)_2)=24+34=58$ g/mol, $n=1.45/58=0.025$ mol and, after halving, $0.725$ g and $0.0125$ mol. In the enlarged German chart the bars measure about 54, 218, 506, 530 and 608 px from the axis, which is 2.9 to 3.0 px per g/mol for all five. In the enlarged English chart the heights are about 35, 142, 332, 347 and 400 px, which is 1.9 px per g/mol for all five, so both charts are to scale. One mole of lead fills $207/11.3\approx18.3$ cm³, which fits the 18 cm³ of water beside it, and the balance displays 18.0 g and 207.0 g match their labels. The formula triangle and $n=m/M \Leftrightarrow m=n\cdot M$ are correct.
+
+Acceptance: My results for A: $M(CO(NH_2)_2)=60$ g/mol and $M(NH_4NO_3)=80$ g/mol with 28 g of nitrogen per mole each, so $140/28=5$ gives 300 kg of urea and 400 kg of ammonium nitrate. The shares are $28/80=35\,\%$ and $28/60\approx46.7\,\%$, so the bag holds ammonium nitrate. For the crystals $4.99/0.0200=249.5$ g/mol, minus $159.5$ g/mol leaves $90$ g/mol, so $x=5$, and the check gives $0.0200\cdot249.5=4.99$ g. For B, $25/100=0.25$ mol, and the four is the number of 25 g portions in one mole. None of the substances of the closing task occurs in the comic, and it shows neither a nitrogen share, nor a search for an unknown number of water molecules, nor the meaning of an inverted quotient, so it hands over no performance. A learner who omits one of A1, A2, A3 or B and earns everything else reaches $12-3=9$ points, below the pass mark of 10. A learner who shows only the four cores reaches $4\cdot2.5=10$ points and just passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- German comic, panel 3, chart heading: The heading "Molare Masse M bei n = 1,0 mol" sounds as if $M$ depended on the amount, while rule 4 beside it says that $M$ stays constant. Only the masses in parentheses belong to $n=1.0$ mol.
+- Panel 1, board text in both languages: "11,5× schwerer" and "11.5× heavier" can be read as an increase by 11.5 times, which would be a factor of 12.5. The titles correctly say "11,5-mal so schwer" and "11.5 Times the Mass".
+- German comic, panel 1, labels below the balances: The labels "1,0 mol H₂O ·" and "1,0 mol Pb ·" end with a stray dot. In this block a dot after a formula means attached crystal water, as in $CaSO_4\cdot2\,H_2O$.
+- English comic, panel 3, text below the glucose bar: Four bars carry "1.0 mol → mass", but below the 180 g/mol bar stands $9.0\,g/(180\,g/mol)=0.050$ mol. The calculation is correct, but the row changes its meaning and the bar could be taken for the 9.0 g portion.
+- German comic, panel 3, chart and example: The picture says "Glucose", while the German lesson and the German sheet text say "Traubenzucker". The German lesson does not introduce the word "Glucose"; only the formula links the two.

@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:d64e2f8f38c13e564345226898f882ad4fae9946bf9bfbe115485e3bd0f8ba80
+Closing task: Air to breathe in a spacecraft (de48245d-5b16-559f-b693-c41b3c0992a5)
+Read with its idea comics: e1-03-stoffumsaetze-reaktionsgleichung
+The texts of the block are unchanged since the former reading (predicting-amounts-in-reactions-path-2026-12-24.md); the comics are new or changed.
+
+Idea comics: Both equations balance: $2\,\mathrm{C_8H_{18}}+25\,\mathrm{O_2}$ has 16 C, 36 H and 50 O on each side, and the methane equation has 1 C, 4 H and 4 O on each side. For octane I get $750/114=6.58$ mol, $52.6$ mol $\mathrm{CO_2}$, $82.2$ mol or $2.63$ kg $\mathrm{O_2}$, $1.07$ kg $\mathrm{H_2O}$ and about $1260$ L $\mathrm{CO_2}$; $52.6\cdot44$ g gives the printed $2.31$ kg, while unrounded values give $2.316$ kg, a pure rounding effect that the lesson shares. Measured in the enlarged parts, the octane segment takes about $22.4\,\%$ (German) and $22.1\,\%$ (English) of the bar and the $\mathrm{CO_2}$ segment about $68.5\,\%$ and $68.2\,\%$, which fits the labels $22/78\,\%$ and $68/32\,\%$; both bars of each pair have equal length. The step arrows in the German picture and the bridge sections in the English one carry the correct operations $\div114$ g/mol, $\times16/2$ and $\times44$ g/mol in the correct order. For $32$ g methane I get $2.0$ mol, $128$ g $\mathrm{O_2}$, $88$ g $\mathrm{CO_2}$, $72$ g $\mathrm{H_2O}$, the balance $160$ g $=160$ g and $48$ L $\mathrm{CO_2}$, as on the sheets in both languages.
+
+Path: The prior goals supply balanced equations, conservation of mass, amount of substance and molar mass including formula units of salts, which is what $\mathrm{LiOH}$ and $\mathrm{Li_2CO_3}$ need. The lesson teaches the way mass, amount, ratio, mass with octane, the total mass check, the gas volume with $24$ L/mol and the backward calculation from $1000$ g $\mathrm{CO_2}$ to $324$ g octane. The comic uses the same octane example and the same values as the lesson in each language and repeats the way with methane; its symbol $V_\mathrm{m}$ is given as $24$ L/mol in panel 4. The propane exercise practises amounts, volumes and water mass: $120$ L $\mathrm{O_2}$ used, $384$ L left, $72$ L $\mathrm{CO_2}$, about $16\,\%$ oxygen and $72$ g water are correct. The closing task transfers this to $\mathrm{LiOH}$ with all atomic masses given; the running time needs only a proportion with $3.0$ kg per $24$ h. No method in the task is missing from the path.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- English comic, panel 3, mass bars: The $\mathrm{O_2}$ segment ($2.63$ kg) and the $\mathrm{CO_2}$ segment ($2.31$ kg) have the same red fill, so the colour suggests the same substance before and after the reaction.
+- Comic in both languages, panel 3, note card, step 2: The ratio is written $n_2/n_1=\nu_2/\nu_1$, but $\nu$ is not explained on the card, does not occur in the lesson and looks like the letter v in the picture.
+- Comic in both languages, panel 1, last line on the board: The pressure is given as '1 atm', while the lesson says normal air pressure and panel 4 says 'Normaldruck' or 'normal pressure'; the unit atm is not introduced in the texts supplied.
+- English comic, panel 4, speech bubble of Pilot: The bubble has the American spelling 'liters', while the lesson and the closing task use 'litre' and 'litres'.
+- Coach description of the comic, both languages: The three steps are written $m_A\to n_A\to n_B\to m_B$, while the sheet and the note card use $m_1\to n_1\to n_2\to m_2$.
