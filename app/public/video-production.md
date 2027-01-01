@@ -70,15 +70,19 @@ npm run test:quickstart
 ```
 
 - Die Stimme ist „Sulafat“ von Gemini, dieselbe wie die Erzählerin der Lernszene. Das
-  Skript braucht einen Gemini-Schlüssel in `app/.env.local` (`GEMINI_API_KEY=…`) und
-  schickt nur die Sätze des Films an Google. Alle Sätze zusammen kosten wenige Cent.
+  Skript liest den Gemini-Schlüssel `GEMINI_API_KEY` aus der Umgebung oder aus
+  `app/.env.local` und schickt nur die Sätze des Films an Google. Alle Sätze zusammen
+  kosten wenige Cent.
 - **Jemand muss die Aufnahme anhören**, bevor sie veröffentlicht wird. Dieselben Worte
   klingen jedes Mal anders, manchmal wird eine Aussage zur Frage. Dann hilft eine
   weitere Aufnahme, und wenn sich das wiederholt, ein anderer Satz. Ein Modell, das
   hören kann, trifft eine gute Vorauswahl. Am 1. Januar 2027 war das Codex mit
   `gpt-6.3-astra`.
-- `app/public/media/quickstart-film/provenance.json` nennt Modell, Stimme und Aufnahmetag
-  und die Stelle jedes Satzes in der Tonspur.
+- Fehlt ein Satz im Ordner, schneidet das Mischskript ihn aus der fertigen Tonspur. Jede
+  solche Kopie klingt etwas schlechter. Hebe die Aufnahmen deshalb auf und lege sie beim
+  nächsten Mal mit in den Ordner.
+- `app/public/media/quickstart-film/provenance.json` nennt Modell, Stimme, den Tag der
+  letzten Aufnahme und die Stelle jedes Satzes in der Tonspur.
 
 ### Aufnahme und Vorschaubilder der README
 

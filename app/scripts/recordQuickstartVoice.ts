@@ -48,6 +48,8 @@ function wave(samples: Int16Array) {
 }
 
 const lines = (['de', 'en'] as const).flatMap(language => Object.entries(QUICKSTART_TIMELINES[language].lines).filter(([name]) => !only.length || only.includes(`${language}/${name}`)).map(([name, { text }]) => ({ language, name, text })))
+const unknown = only.filter(wanted => !lines.some(({ language, name }) => wanted === `${language}/${name}`))
+if (unknown.length) throw new Error(`The film has no line ${unknown.join(', ')}`)
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let line = lines.shift(); line; line = lines.shift()) {
     const { language, name, text } = line, samples = trimmed(await speak(text))

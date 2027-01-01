@@ -2,12 +2,13 @@
  * Builds the sound of a film from its recorded lines: `npx tsx scripts/makeCoachFilmSound.ts <coach|quickstart> <folder>`.
  * The folder holds one mono WAV file of 24 kHz for each line, in `de/` and `en/`. The lines were spoken by the
  * artificial voices that provenance.json beside the finished tracks names. A line that is not in the folder stays as it
- * is: it is taken from the present track, at the place that provenance.json names. First the length of every line is
+ * is: it is taken from the present track, at the place that provenance.json names. Such a copy of a copy loses a little,
+ * so the first recordings belong into the folder too, if they are still there. First the length of every line is
  * written, because the pictures take their moments from it, then the track is mixed to these moments.
  */
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { FilmLine } from '../src/components/coachFilm/filmReel'
@@ -22,8 +23,9 @@ const FILMS: Readonly<Record<string, { lengths: string; bits: string; timelines:
 const [name, folder, step] = process.argv.slice(2), film = FILMS[name]
 if (!film || !folder) throw new Error('Name the film (coach or quickstart) and the folder with its recorded lines.')
 const app = fileURLToPath(new URL('..', import.meta.url)), target = join(app, `public/media/${name}-film`), origin = join(target, 'provenance.json'), timelines = await film.timelines()
-/** `lines` says where each line stands in the track, and how long it is, in seconds. */
-const provenance = JSON.parse(readFileSync(origin, 'utf8')) as { sha256: Record<string, string>; lines?: Record<Language, Record<string, readonly [at: number, seconds: number]>> }
+/** `recorded` is the day of the newest recording. `lines` says where each line stands in the track, and how long it is, in seconds. */
+const provenance = JSON.parse(readFileSync(origin, 'utf8')) as { recorded: string; sha256: Record<string, string>; lines?: Record<Language, Record<string, readonly [at: number, seconds: number]>> }
+let newest = 0
 
 const samples = (bytes: Buffer) => new Int16Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length - bytes.length % 2))
 function recorded(language: Language, line: string) {
@@ -31,6 +33,7 @@ function recorded(language: Language, line: string) {
   if (!existsSync(file) && place) return samples(execFileSync('ffmpeg', ['-v', 'error', '-i', join(target, `${language}.m4a`), '-ss', String(place[0]), '-t', String(place[1]), '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-'], { maxBuffer: 2 ** 26 }))
   const bytes = readFileSync(file)
   if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.readUInt32LE(24) !== RATE || bytes.readUInt16LE(22) !== 1) throw new Error(`${file} is no mono WAV file of ${RATE} Hz`)
+  newest = Math.max(newest, statSync(file).mtimeMs)
   return samples(bytes.subarray(44))
 }
 
@@ -41,13 +44,15 @@ if (step !== 'mix') {
   execFileSync(process.execPath, [...process.execArgv, process.argv[1], name, folder, 'mix'], { stdio: 'inherit' })
 } else {
   const places = Object.fromEntries(LANGUAGES.map(language => {
-    const { lines, moments, end } = timelines[language], track = new Float32Array(Math.round(end * RATE))
+    const { lines, moments, end } = timelines[language], voices = Object.entries(lines).map(([line, { at }]) => ({ line, at, sound: recorded(language, line) }))
+    const found = Object.fromEntries(voices.map(({ line, at, sound }) => [line, [Number(at.toFixed(3)), Number((sound.length / RATE).toFixed(3))] as const]))
+    if (!existsSync(join(folder, language)) && JSON.stringify(found) === JSON.stringify(provenance.lines?.[language])) {
+      console.log(`${language}: nothing new, the track stays`)
+      return [language, found]
+    }
+    const track = new Float32Array(Math.round(end * RATE))
     const add = (sound: ArrayLike<number>, at: number) => { for (let index = 0, start = Math.round(at * RATE); index < sound.length && start + index < track.length; index++) track[start + index] += sound[index] }
-    const found = Object.fromEntries(Object.entries(lines).map(([line, { at }]) => {
-      const sound = recorded(language, line)
-      add(sound, at)
-      return [line, [Number(at.toFixed(3)), Number((sound.length / RATE).toFixed(3))] as const]
-    }))
+    for (const { at, sound } of voices) add(sound, at)
     // The shutter of Mia's phone: two short clicks of noise.
     let noise = 7, low = 0
     if (moments) for (const [at, length, loud] of [[0, .007, 5200], [.075, .011, 3800]] as const) add(Float32Array.from({ length: Math.round(length * 4 * RATE) }, (_, index) => {
@@ -59,11 +64,11 @@ if (step !== 'mix') {
     const pcm = Buffer.alloc(track.length * 2)
     track.forEach((value, index) => pcm.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(value))), index * 2))
     const file = join(target, `${language}.m4a`)
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-af', 'alimiter=limit=0.89:level=false', '-c:a', 'aac', '-b:a', film.bits, '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file], { input: pcm })
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-af', 'alimiter=limit=0.89:level=false:latency=true', '-c:a', 'aac', '-b:a', film.bits, '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', file], { input: pcm })
     provenance.sha256[`${language}.m4a`] = createHash('sha256').update(readFileSync(file)).digest('hex')
     console.log(`${language}: ${end.toFixed(1)} seconds, ${Math.round(readFileSync(file).length / 1024)} KB`)
     return [language, found]
   })) as NonNullable<typeof provenance.lines>
   // One line of the file for each line of the film.
-  writeFileSync(origin, `${JSON.stringify({ ...provenance, lines: places }, null, 2).replace(/\[\s+([\d.]+),\s+([\d.]+)\s+\]/gu, '[$1, $2]')}\n`)
+  writeFileSync(origin, `${JSON.stringify({ ...provenance, recorded: newest ? new Date(newest).toLocaleDateString('sv') : provenance.recorded, lines: places }, null, 2).replace(/\[\s+([\d.]+),\s+([\d.]+)\s+\]/gu, '[$1, $2]')}\n`)
 }
