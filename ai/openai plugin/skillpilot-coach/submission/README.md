@@ -28,7 +28,8 @@ node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission
 node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission/skillpilot-coach-1.2.3-submission.zip
 node scripts/openai_plugin_submission.mjs audit-export --export /exact/local/path/export.json
-node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/trace.json
+node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/trace.json \
+  --zip tmp/openai-submission/skillpilot-coach-1.2.3-submission.zip
 ```
 
 `prepare` writes `generated/portal-draft.json`, `generated/preparation.json`,
@@ -160,9 +161,19 @@ A trace JSON contains:
 - `manualReviews` per case associate `assertionId`, `status: "passed"`,
   nonempty `reviewer`, actual referenced `eventIds` and a 64-hex
   `evidenceSha256`. Incomplete or failed semantic/visual checks stay pending;
-- real ChatGPT layers additionally require `hostEvidence` with `sha256`,
-  `recordingReference`, `observedAt` and `reviewer`. A reference identifies a
-  separately retained sanitized recording; do not embed a signed download URL.
+- each `chatgpt-*` layer requires `hostEvidence`. Set `distribution` to
+  `directory-zip` only after verifying that ChatGPT loaded the directory
+  candidate with direct MCP. Record the 64 lowercase hex characters printed by
+  `audit-zip` for that archive in `archiveSha256`. Use `sha256` for the
+  separately retained sanitized recording. Include its `recordingReference`,
+  `observedAt` and `reviewer`. Keep signed download URLs out of the trace.
+
+Pass the exact ZIP used for the host run to `validate-trace --zip`. During
+validation the command compares its bytes with a fresh build and checks
+`hostEvidence.archiveSha256` against the verified archive. A changed ZIP
+requires a new run even if the version number stays the same. Keep private
+app and Git beta observations separate. The `backend-fixture` and
+`model-replay` layers can still run without `--zip`.
 
 Machine checks cover exact text where specified, required/forbidden tools,
 counts, ordering and error codes. Human reviews cover contextual correctness,

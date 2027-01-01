@@ -1836,6 +1836,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(step.path("dueCards").asInt()).as("card step after mastery: %s", step).isEqualTo(1);
         assertThat(step.path("boxCards").asInt()).isEqualTo(1);
         assertThat(step.path("proposeCheck").asBoolean()).isFalse();
+        assertThat(step.has("checkAction")).isFalse();
+        assertThat(step.path("instruction").asText()).contains("the check opens tomorrow");
 
         // The learner agrees to practise after the result feedback.
         JsonNode practiceContext = successfulTool(token, 4061, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
@@ -1873,8 +1875,12 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(afterPractice.at("/cardStep/proposeCheck").asBoolean()).isFalse();
         assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
 
-        // The goal was passed today: its card can be practised now and checked from tomorrow.
+        // P3 ends with a fresh context for the learner's request to check today's card.
         assertThat(afterPractice.path("cardStep").has("checkAction")).isFalse();
+        assertThat(afterPractice.at("/cardStep/instruction").asText()).contains("the check opens tomorrow");
+        assertThat(afterPractice.required("stateVersion").asLong()).isEqualTo(ratedVersion);
+
+        // Separate follow-up with the same learner on the next calendar day.
         com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbcOperations, sample.learnerId());
         JsonNode nextDay = successfulTool(token, 4090, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         JsonNode checkAction = nextDay.at("/cardStep/checkAction");

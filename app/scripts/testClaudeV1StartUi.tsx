@@ -53,7 +53,8 @@ assert.doesNotMatch(
 )
 assert.match(sessionSetupSource, /<PersonalCurriculumEditor/u)
 assert.match(sessionSetupSource, /sanitizeSkillpilotId\(skillpilotId\)/u)
-assert.match(sessionSetupSource, /onPrepare=\{prepareChatGptDesktopStart\}/u)
+assert.match(sessionSetupSource, /<ChatGptDesktopStart\b[^>]*mode=\{chatGptMode\}[^>]*onPrepare=\{prepareChatGptStart\}/u,
+  'the ChatGPT handoff uses the selected mode and the shared session preparation')
 assert.match(sessionSetupSource, /onClick=\{handleOpenClaudePluginSetup\}/u)
 assert.match(sessionSetupSource, /onClick=\{handleLaunchClaude\}/u)
 assert.match(sessionSetupSource, /disabled=\{!personalCurriculumReady \|\| claudeActionLoading\}/u)

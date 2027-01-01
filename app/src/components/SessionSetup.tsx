@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { TermsAcceptance } from './TermsAcceptance'
 import { CurriculumDropdown, type LandscapeSummary } from './CurriculumDropdown'
 import { ChatGptDesktopStart } from './ChatGptDesktopStart'
+import { chatGptDirectoryUrl } from '../coachVariants/openAiMcp/directory'
 import { GeminiStart } from './GeminiStart'
 import { PersonalCurriculumEditor } from './PersonalCurriculumEditor'
 import { SkillpilotIdFilePasswordDialog } from './SkillpilotIdFilePasswordDialog'
@@ -133,12 +134,19 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     catch { return { intent: null, invalid: true } }
   }, [location.search])
   const completionChoiceRequested = completionChoice.intent !== null || completionChoice.invalid
-  const completionRouteRequested = completionChoiceRequested || new URLSearchParams(location.search).has('completionRoute')
+  const search = new URLSearchParams(location.search)
+  const completionRouteRequested = completionChoiceRequested || search.has('completionRoute')
+  const requestedCoach = search.get('coach')
+  const desktopBetaRequested = requestedCoach === 'chatgpt-desktop' || search.get('chatgptTest') === '1'
+  const chatGptMode = completionRouteRequested || desktopBetaRequested ? 'desktop'
+    : chatGptDirectoryUrl ? 'directory'
+    : requestedCoach === 'chatgpt-mobile-test' ? 'mobile-test' : 'desktop'
+  const chatGptLabel = chatGptMode === 'directory' ? t.startPage.login.chatGptDirectory
+    : chatGptMode === 'mobile-test' ? t.startPage.login.chatGptMobileTest : null
   const [coachProvider, setCoachProvider] = useState<CoachProvider>(() => {
-    const params = new URLSearchParams(location.search)
-    if (params.has('completionProfile') || params.has('completionGoal') || params.has('completionRevision') || params.has('completionRoute')) return 'claude'
-    if (params.get('coach') === 'gemini') return 'gemini'
-    return params.get('coach') === 'chatgpt-desktop' || params.get('chatgptTest') === '1'
+    if (completionRouteRequested) return 'claude'
+    if (requestedCoach === 'gemini') return 'gemini'
+    return desktopBetaRequested || requestedCoach === 'chatgpt-mobile-test' || (chatGptMode === 'directory' && requestedCoach === 'chatgpt')
       ? 'chatgpt-desktop' : 'claude'
   })
   React.useEffect(() => {
@@ -267,6 +275,16 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     setClaudeActionState('idle')
     setClaudeInstallFallbackUrl(null)
     setCoachProvider(provider)
+    // A phone may reload this tab while the user connects the plugin in ChatGPT.
+    // Preserve the choice in this step, without storing any learner or session data.
+    if (chatGptMode === 'directory' && (provider === 'chatgpt-desktop' || requestedCoach === 'chatgpt')) {
+      const params = new URLSearchParams(location.search)
+      if (provider === 'chatgpt-desktop') params.set('coach', 'chatgpt')
+      else if (provider === 'gemini') params.set('coach', 'gemini')
+      else params.delete('coach')
+      navigate({ pathname: location.pathname, search: params.toString(), hash: location.hash },
+        { replace: true, state: location.state })
+    }
   }
   const learnerCockpitHref = React.useMemo(() => {
     const params = new URLSearchParams(location.search)
@@ -278,6 +296,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     if (learnerLandscapeId) {
       cockpitParams.set('l', learnerLandscapeId)
     }
+    if (chatGptMode !== 'desktop' && coachProvider === 'chatgpt-desktop') {
+      cockpitParams.set('coach', chatGptMode === 'directory' ? 'chatgpt' : 'chatgpt-mobile-test')
+    }
     const search = cockpitParams.toString()
     return `${path}${search ? `?${search}` : ''}`
   }, [
@@ -285,6 +306,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     location.search,
     learnerLandscapeId,
     sanitizedLearnerId,
+    chatGptMode,
+    coachProvider,
   ])
   const idAcquisitionBusy =
     loading
@@ -954,11 +977,12 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     }
   }, [finishDeletedLearnerSetup, validatedLearnerId])
 
-  const prepareChatGptDesktopStart = async () => {
+  const prepareChatGptStart = async () => {
     if (coachProvider !== 'chatgpt-desktop' || !personalCurriculumReady) return null
     if (completionRouteRequested) return null
     const effectiveId = sanitizeSkillpilotId(skillpilotId)
     return prepareOrdinaryChatGptStart({
+      client: chatGptMode === 'directory' ? 'chatgpt-directory' : chatGptMode === 'mobile-test' ? 'chatgpt-mobile-test' : 'chatgpt-desktop-beta',
       skillpilotId: effectiveId, language, selectCurriculum: () => persistLearnerStart(effectiveId),
     })
   }
@@ -1145,7 +1169,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
 
   const coachProviders = [
     ['claude', t.startPage.login.claudeBetaTitle, t.startPage.login.coachProviderCaptions.claude],
-    ['chatgpt-desktop', t.startPage.login.chatGptDesktop.title, t.startPage.login.coachProviderCaptions.chatGptDesktop],
+    ['chatgpt-desktop', chatGptLabel?.title ?? t.startPage.login.chatGptDesktop.title,
+      chatGptLabel?.caption ?? t.startPage.login.coachProviderCaptions.chatGptDesktop],
     ['gemini', getGeminiV1Copy(language).title, t.startPage.login.coachProviderCaptions.gemini],
   ] as const
 
@@ -1523,8 +1548,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                 )}
                 {coachProvider === 'chatgpt-desktop' && (
                   <ChatGptDesktopStart
-                    key={`${sanitizedLearnerId}:${learnerLandscapeId}:${language}`}
-                    onPrepare={prepareChatGptDesktopStart}
+                    key={`${sanitizedLearnerId}:${learnerLandscapeId}:${language}:${chatGptMode}`}
+                    mode={chatGptMode}
+                    onPrepare={prepareChatGptStart}
                   />
                 )}
                 {coachProvider === 'gemini' && (

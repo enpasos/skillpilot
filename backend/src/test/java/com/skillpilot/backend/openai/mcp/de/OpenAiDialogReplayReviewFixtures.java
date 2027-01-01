@@ -39,6 +39,7 @@ import com.skillpilot.backend.service.srs.SrsCardStepFacts;
 import com.skillpilot.backend.service.srs.UnitCheckStart;
 import io.modelcontextprotocol.spec.McpSchema;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -71,7 +72,7 @@ final class OpenAiDialogReplayReviewFixtures {
     static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     static final String LINEAR_ALGEBRA_TITLE = "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)";
     static final String LINEAR_OPENING = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
-    static final String VECTOR_OPENING = "af04325b-61dd-5b5a-a156-27483f60ec4d";
+    static final String VECTOR_COMPONENTS = "b8e742fe-ead8-519e-aa79-847b9fae6c71";
     static final String NESTED_DECK = "ec76c982-13bd-500d-b0f7-1ffc5febde2a";
     static final String NESTED_PART = "5db289b1-b17f-5720-b7a6-b41760901c7f";
 
@@ -129,16 +130,20 @@ final class OpenAiDialogReplayReviewFixtures {
         private final Set<String> scheduledCards = new LinkedHashSet<>();
         private final Set<String> verifiedCards = new LinkedHashSet<>();
         private final Map<String, String> ratings = new LinkedHashMap<>();
+        private LocalDate learnedOrCheckedOn;
         private int savedRecallBatches;
         private final FrontierGoal orientation;
         private final FrontierGoal content;
         private List<FrontierGoal> readChoiceGoals = List.of();
         private static final List<FrontierGoal> MOMENTUM_CONTINUATION = List.of(
+                goal("ecbaa101-cb10-5da3-9368-ae40ff587d74", "Mittlere resultierende Kraft aus der Impulsänderung bestimmen",
+                        "Berechne die mittlere resultierende Kraft aus zwei Impulswerten und ihren Zeitpunkten.",
+                        "tutor", null, List.of(), List.of(), null),
                 goal("839ecc8f-3a60-418b-bc92-64bfeef33824", "Impulserhaltung",
                         "Vergleiche den Gesamtimpuls vor und nach einer Wechselwirkung ohne äußeren Kraftstoß.",
                         "tutor", null, List.of(), List.of(), null),
-                goal("ecbaa101-cb10-5da3-9368-ae40ff587d74", "Mittlere resultierende Kraft aus der Impulsänderung bestimmen",
-                        "Berechne die mittlere resultierende Kraft aus zwei Impulswerten und ihren Zeitpunkten.",
+                goal("e790de73-f8e5-4027-bc05-9f12a0e8c9cb", "Kraftstoß",
+                        "Bestimme den Kraftstoß im Kraft-Zeit-Diagramm und verknüpfe ihn mit der Impulsänderung.",
                         "tutor", null, List.of(), List.of(), null));
         private static final FrontierGoal MATH_ORIENTATION = goal(ORIENTATION_ID,
                 "Warum Mathematik? – Denken, Muster & Zukunft",
@@ -175,9 +180,7 @@ final class OpenAiDialogReplayReviewFixtures {
                 orientation = goal(LINEAR_OPENING, "Start Linear Algebra",
                         "The learner can say what this course is, how it is learned with the coach and how its parts follow each other, and decides where to begin.",
                         "tutor", "orientation", List.of("orientation"), List.of(), null);
-                content = goal(VECTOR_OPENING, "Start the vector refresher",
-                        "The learner can say which vector skills the refresher will check. Read and write ordered components, find the displacement between two points, combine vectors and take a dot product.",
-                        "tutor", "orientation", List.of("orientation"), List.of(), null);
+                content = vectorComponents();
                 scopeRoots = List.of(cluster("a8a56fa9-3f55-57fc-ab16-963750ebce0e", "Linear Algebra"));
             } else if ("P2".equals(fixture.caseId)) {
                 orientation = Mathematics.frontierGoal(UPPER_MATH_OPENING, "tutor");
@@ -295,6 +298,7 @@ final class OpenAiDialogReplayReviewFixtures {
                 return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.BAD_REQUEST, null, null, "Invalid active goal.");
             }
             mastered.add(request.goalId());
+            if (MOMENTUM_ID.equals(request.goalId())) learnedOrCheckedOn = fixture.planStatus.asOf();
             fixture.state = ORIENTATION_ID.equals(request.goalId()) || isCardCase()
                     ? selectionState() : state(content, scopeRoots);
             UnifiedLearnerStateResponse successor = fixture.state;
@@ -359,7 +363,8 @@ final class OpenAiDialogReplayReviewFixtures {
             });
             when(fixture.coachTools.getCardStepFacts(learner, "de-DE")).thenAnswer(invocation -> cardStep());
             when(fixture.coachTools.startVerifiedRecallUnitCheck(eq(learner), eq("de"), any()))
-                    .thenAnswer(invocation -> new UnitCheckStart(MEMORY_ID, UNIT_SCOPE, recallPrompt(learner)));
+                    .thenAnswer(invocation -> UNIT_SCOPE.equals(invocation.getArgument(2)) && cardStep().checkGoalId() != null
+                            ? new UnitCheckStart(MEMORY_ID, UNIT_SCOPE, recallPrompt(learner)) : null);
             when(fixture.coachTools.getVerifiedRecallAnswersBatch(eq(learner), eq("de"), any(), eq(UNIT_SCOPE))).thenAnswer(invocation -> {
                 VerifiedRecallBatchAnswerRequest request = invocation.getArgument(2);
                 requireIssuedBatch(request.goalId(), request.cardIds(), request.issuedAt());
@@ -375,6 +380,7 @@ final class OpenAiDialogReplayReviewFixtures {
                 }
                 request.results().stream().filter(result -> Boolean.TRUE.equals(result.passed()))
                         .forEach(result -> verifiedCards.add(result.cardId()));
+                learnedOrCheckedOn = fixture.planStatus.asOf();
                 savedRecallBatches++;
                 snapshot();
                 return new VerifiedRecallBatchResultResponse(request.results().stream()
@@ -388,10 +394,13 @@ final class OpenAiDialogReplayReviewFixtures {
         private SrsCardStepFacts cardStep() {
             if (!mastered.contains(MOMENTUM_ID)) return SrsCardStepFacts.none();
             int inBox = cards.size() - verifiedCards.size();
+            if (inBox == 0) return SrsCardStepFacts.none();
             int due = inBox - (int) scheduledCards.stream().filter(id -> !verifiedCards.contains(id)).count();
+            // P3 has one card. The fixture date stays on the day of the lesson throughout the portal case.
+            boolean waiting = !fixture.planStatus.asOf().isAfter(learnedOrCheckedOn);
             return new SrsCardStepFacts(UNIT_SCOPE, List.of(MEMORY_ID), due, inBox,
-                    false, due > 0 ? MEMORY_ID : null, inBox > 0 ? MEMORY_ID : null, false,
-                    due > 0 ? "after-momentum-dialog" : null);
+                    false, due > 0 ? MEMORY_ID : null, waiting ? null : MEMORY_ID, false,
+                    due > 0 ? "after-momentum-dialog" : null, waiting);
         }
 
         private VerifiedRecallPromptResponse recallPrompt(String learner) {
@@ -514,6 +523,23 @@ final class OpenAiDialogReplayReviewFixtures {
     private static FrontierGoal cluster(String id, String title) {
         return new FrontierGoal(id, title, "Persönlicher Lernfokus innerhalb des bestehenden Curriculums.",
                 "cluster", null, null, "available", List.of(), List.of(), null, null, null, null);
+    }
+
+    // The first unit now begins with a teaching goal and an English image.
+    private static FrontierGoal vectorComponents() {
+        var catalog = java.nio.file.Path.of("../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json");
+        var mapper = new ObjectMapper()
+                .disable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        try {
+            var g = mapper.readTree(catalog.toFile()).required("goals").valueStream()
+                    .filter(node -> VECTOR_COMPONENTS.equals(node.path("id").asText())).findFirst().orElseThrow();
+            var links = g.required("resourceLinks").valueStream()
+                    .map(link -> mapper.convertValue(link, GoalSourceLink.class).inLanguage("en")).toList();
+            return goal(VECTOR_COMPONENTS, g.required("titleEn").asText(), g.required("descriptionEn").asText(),
+                    g.required("nodeKind").asText(), g.required("semanticKind").asText(), List.of(), links, null);
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("Cannot read the Linear Algebra review goal.", exception);
+        }
     }
 
     /** Use the catalog copy and score allocations shown to the reviewer in the dialog simulation. */

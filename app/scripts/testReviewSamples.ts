@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { reviewSamples, readReviewEntrance, reviewSignIn, reviewTokenKey, SampleError, type ReviewCase } from '../src/utils/reviewSample'
+import { withVerifiedSampleDeletion } from './lib/reviewSampleCleanup'
+import { orientationFindings } from './lib/reviewOrientation'
 
 const recipes = JSON.parse(readFileSync(new URL('../../ai/openai plugin/skillpilot-coach/submission/review-recipes.json', import.meta.url), 'utf8'))
 const exam: ReviewCase = { id: 'P4', title: 'Exam', preparedState: '', reviewPageDe: { title: 'Prüfung', preparedState: '' }, language: recipes.P4.language, recipe: recipes.P4 }
@@ -161,4 +163,49 @@ function fixture() {
   assert.equal(reviewSamples(storage, 'example', fetcher).stored('P4'), null)
   for (const [key, value] of Object.entries(ordinary)) assert.equal(storage.getItem(key), value)
 }
-console.log('Review entrance, preparation, readback, retries, reload and storage isolation passed.')
+{
+  const path = '/api/ui/learners/' + randomUUID()
+  const calls: string[] = []
+  const statuses = [502, 0, 204, 503, 404]
+  const fetcher = withVerifiedSampleDeletion(async (input, init) => {
+    assert.equal(input, path)
+    calls.push(init?.method ?? 'GET')
+    const status = statuses.shift()
+    if (!status) throw new Error('interrupted')
+    return new Response(null, { status })
+  }, [0, 0, 0])
+  assert.equal((await fetcher(path, { method: 'DELETE' })).status, 204)
+  assert.deepEqual(calls, ['DELETE', 'DELETE', 'DELETE', 'GET', 'GET'])
+
+  const missing = withVerifiedSampleDeletion(async () => new Response(null, { status: 404 }), [])
+  assert.equal((await missing(path, { method: 'DELETE' })).status, 404)
+  const retained = withVerifiedSampleDeletion(async (_, init) =>
+    new Response(null, { status: init?.method === 'DELETE' ? 204 : 200 }), [0])
+  await assert.rejects(retained(path, { method: 'DELETE' }), /verify sample deletion/)
+  await assert.rejects(retained('/api/ui/learners', { method: 'DELETE' }), /Unexpected/)
+  let attempts = 0
+  const unavailable = withVerifiedSampleDeletion(async () => {
+    attempts++
+    return new Response(null, { status: 502 })
+  }, [0])
+  assert.equal((await unavailable('/api/ui/learners', { method: 'POST' })).status, 502)
+  assert.equal(attempts, 1)
+  await assert.rejects(unavailable(path, { method: 'DELETE' }), /verify sample deletion/)
+  assert.equal(attempts, 3)
+}
+{
+  const save = { tool: 'set_skillpilot_mastery' }
+  const image = { tool: 'render_skillpilot_goal_visualization' }
+  const closure = { turn: 'closure', calls: [save, image] }
+  const early = { turn: 'continue', calls: [save, image] }
+  assert.deepEqual(orientationFindings('P1', [closure]), [])
+  assert.deepEqual(orientationFindings('P2', [{ turn: 'start', calls: [image] }, closure]), [])
+  assert.match(orientationFindings('P1', [early])[0], /separate closure reply/)
+  assert.match(orientationFindings('P2', [early, closure])[0], /separate closure reply/)
+  assert.match(orientationFindings('P1', [{ turn: 'closure', calls: [image, save] }])[0], /before saving/)
+  assert.match(orientationFindings('P1', [closure, closure])[0], /more than once/)
+  assert.match(orientationFindings('P2', [closure])[0], /opening image/)
+  assert.match(orientationFindings('P2', [{ turn: 'start', calls: [image] }, { turn: 'closure', calls: [save] }])[0], /successor image/)
+  assert.deepEqual(orientationFindings('P4', [{ turn: 'submission', calls: [save] }]), [])
+}
+console.log('Review entrance, preparation, readback, retries, verified deletion, orientation, reload and storage isolation passed.')

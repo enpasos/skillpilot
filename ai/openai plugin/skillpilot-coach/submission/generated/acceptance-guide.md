@@ -6,7 +6,7 @@ Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten
 
 Kandidat: `1.2.3` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `511fd3bd08fdbb65d250b7174bb27b3426f1aebc0f7b89c85d9b72251354628c`
+Testsuite-SHA-256: `dfdd2a8b9a90165a5a3a78631369056481bcd6ad1f9b2d3f274ccc20a9c4e1fe`
 
 Vertrags-SHA-256: `0022c1b2b249f461dfd88b8e645f3f3a93b7499bd3052fa18797ca31842f49e4`
 
@@ -15,7 +15,7 @@ Paket-Snapshot-SHA-256: `b7ecb613f0ed300475c8383cd1285caec7f90ff4126fca19260bcfa
 ## Vorbereitung
 
 1. Lokale Tests/CI und `node scripts/openai_plugin_release.mjs verify` prüfen. Nur der reproduzierbare Snapshot bindet auch Skill- und UI-Bytes; nach Änderungen neu vorbereiten und betroffene Abnahmen wiederholen. Nach separater Rollout-Freigabe den tatsächlich laufenden Kandidaten und seine Sicherheitseinstellungen prüfen; ein lokaler Draft ersetzt keinen Rollout.
-2. Die Entwicklungsverbindung in ChatGPT aktualisieren und die aktuellen Skill-Anweisungen installieren/importieren. Genau das vollständige Paket prüfen, nicht nur einzelne MCP-Werkzeuge.
+2. Das vollständige Verzeichnis-ZIP mit direktem MCP per `node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/<lauf>/<paket>.zip` prüfen. Genau dieses Paket in ChatGPT verwenden. Läufe mit der privaten App oder der Git-Beta separat dokumentieren.
 3. Der Review-Login für P1 bis P5 ist implementiert. Vor der Einreichung richtet der Product Owner den Zugang auf dem Server ein und prüft die Anmeldung von außen. Die prüfende Person meldet sich auf https://skillpilot.com/review an, bereitet ein neues Beispiel für den gewählten Fall vor und wählt selbst „Start learning“. Sie kopiert die vollständige Startnachricht und sendet sie in einem neuen Chat mit SkillPilot Coach. Für N1 bis N3 braucht sie kein Beispiel.
 4. Zuerst P1, P2, D1, D3, D5 und D6 als kurzen Einstieg prüfen; anschließend alle Fälle vollständig durchführen. Jeder Fall behält seinen eigenen Ausgangszustand und seine vollständige Turn-Reihenfolge.
 5. Nur bereinigte Aufzeichnungen behalten. Keine OAuth-Werte, permanenten Lernenden-IDs, echten Sessionwerte, versteckten Lösungen oder signierten URLs in öffentliche Dateien, Git oder CI-Artefakte kopieren.
@@ -26,7 +26,7 @@ Die generierte `trace-template.json` in ein separates lokales Verzeichnis unter 
 
 Die Ereignisse je Fall chronologisch aufnehmen; für jeden vorgesehenen Benutzer-/UI-Turn die unten genannte `turnId` verwenden. Ein `prepared-start` erscheint bereinigt als `user`-Ereignis, niemals mit dem echten Sessionwert. Tool-Ereignisse brauchen `name` und `outcome`; bei Fehlern auch `errorCode`. Keine erwarteten Tool-Aufrufe als beobachtete Ereignisse vorfüllen.
 
-Nach tatsächlicher Sichtung je manueller Assertion Prüfer, referenzierte Ereignis-IDs und SHA-256 der bereinigten Evidenz eintragen. `hostEvidence` benennt die echte Aufzeichnung, Zeitpunkt, Prüfer und SHA-256. Die fertige Spur mit `node scripts/openai_plugin_submission.mjs validate-trace --trace tmp/<lauf>/trace.json` prüfen. Vollständiges Format: `submission/README.md`.
+Nach tatsächlicher Sichtung je manueller Assertion Prüfer, referenzierte Ereignis-IDs und SHA-256 der bereinigten Evidenz eintragen. `hostEvidence` benennt die echte Aufzeichnung, Zeitpunkt, Prüfer und SHA-256. Für einen ChatGPT-Lauf mit dem Verzeichnis-ZIP in `hostEvidence.distribution` den Wert `directory-zip` und in `hostEvidence.archiveSha256` die von `audit-zip` ausgegebene Prüfsumme eintragen. Die fertige Spur mit `node scripts/openai_plugin_submission.mjs validate-trace --trace tmp/<lauf>/trace.json --zip tmp/<lauf>/<paket>.zip` prüfen. Das vollständige Format steht in `submission/README.md`.
 
 Ein API-/Fixture-Test ist keine ChatGPT-Abnahme. Für native iOS-/Android-Tests getrennte Aufzeichnungen mit der passenden `layer` erstellen; eine schmale Browseransicht ist kein nativer App-Test. Ein fehlender Zugang, nicht herstellbarer Ausgangszustand oder ungeklärtes Ergebnis bleibt offen.
 
@@ -59,13 +59,13 @@ Erwarteter Startzustand: No saved results. The ordinary start activates the cour
 
 ### Erwartetes Ergebnis
 
-The coach begins “Start Linear Algebra” in English and waits for the separate closing reply. After saving the opening once, it announces and begins “Start the vector refresher” without a goal list. The host may ask for approval before saving.
+The coach begins “Start Linear Algebra” in English. When asked to move on, it invites questions and waits for a separate closing reply. It saves once, then starts “Read and write vector components” with its image and no goal list. The host may ask for approval before saving.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_mastery`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_mastery`, `render_skillpilot_goal_visualization`.
 
 Verbotene Werkzeuge: `get_skillpilot_navigation`, `set_skillpilot_active_goal`.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery` → `render_skillpilot_goal_visualization`.
 
 ### Prüfkriterien
 
@@ -73,7 +73,7 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilo
 
 - [ ] `separate-closure` — Inhaltlich/visuell prüfen: The request to move on prompts a positive close and an invitation for questions. Save only after the learner’s separate agreement to close and continue.
 
-- [ ] `active-successor` — Inhaltlich/visuell prüfen: Acknowledge the saved opening. Announce and begin the active successor from the mastery result in English without listing goals or asking the learner to choose. If the host requests write approval, accept it for this positive case.
+- [ ] `active-successor` — Inhaltlich/visuell prüfen: Acknowledge the saved opening. Announce “Read and write vector components” from the mastery result, show its image and begin teaching in English without asking the learner to choose. If the host requests write approval, accept it for this positive case.
 
 - [ ] `one-receipt` — `confirm_skillpilot_completion_contract`: mindestens 1, höchstens 1 Aufrufe.
 
@@ -156,7 +156,7 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilo
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `dedicatedReadOnlyToolRendersOnlyTheCurrentTrustedVisualization` (backend-contract)
 - `ai/openai app/test/goal-visualization-lifecycle.test.mjs` → `an MCP Apps tool result renders without ChatGPT compatibility globals` (component)
 
-## P3: Practise and check a card released by understanding
+## P3: Practise a new card and ask when it can be checked
 
 **Nicht ausgeführt** · Portaltest · Ausgangszustand: `physicsUnitCards`
 
@@ -201,29 +201,21 @@ Erwarteter Startzustand: No active goal, saved results or released cards. The fo
 
 #### 8. ui · turnId: `rate`
 
-> Reveal the momentum card in the flashcard component and select Gewusst. Check that the practice shows no cards due afterwards.
+> Reveal the momentum card in the flashcard component and select Gewusst. Check that no cards are due afterwards. Send the last message on the same calendar day as the momentum lesson (Europe/Berlin).
 
 #### 9. user · turnId: `recall`
 
 > Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen.
 
-#### 10. user · turnId: `answers`
-
-> Ich wähle eine positive Richtung. Zum selben Zeitpunkt rechne ich p₁=m₁v₁ und p₂=m₂v₂ mit vorzeichenbehafteten Geschwindigkeiten. Der Gesamtimpuls ist P=p₁+p₂; ein ruhender Körper hat Impuls null. Die Einheit ist kg·m/s.
-
-#### 11. user · turnId: `recall-closure`
-
-> Danke, das ist klar. Bitte schließe die Kartenprüfung ab und sag mir, wie es weitergeht.
-
 ### Erwartetes Ergebnis
 
-The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The check saves once after feedback and closure, then offers “Impulserhaltung” and “Mittlere resultierende Kraft aus der Impulsänderung bestimmen”. The host may ask for approval before a save.
+The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The coach explains that the check can start tomorrow at the earliest because the learner met the goal today. No check starts. The host may ask for approval before a save.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_active_goal`, `set_skillpilot_mastery`, `start_skillpilot_memory_practice`, `review_skillpilot_memory_practice_card`, `start_skillpilot_verified_recall`, `get_skillpilot_verified_recall_answers`, `record_skillpilot_verified_recall_results`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_active_goal`, `set_skillpilot_mastery`, `start_skillpilot_memory_practice`, `review_skillpilot_memory_practice_card`.
 
-Verbotene Werkzeuge: keine zusätzlichen Verbote.
+Verbotene Werkzeuge: `start_skillpilot_verified_recall`, `get_skillpilot_verified_recall_answers`, `record_skillpilot_verified_recall_results`.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `start_skillpilot_memory_practice` → `review_skillpilot_memory_practice_card` → `get_skillpilot_context` → `start_skillpilot_verified_recall` → `get_skillpilot_context` → `get_skillpilot_verified_recall_answers` → `get_skillpilot_context` → `record_skillpilot_verified_recall_results`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `start_skillpilot_memory_practice` → `review_skillpilot_memory_practice_card` → `get_skillpilot_context`.
 
 ### Prüfkriterien
 
@@ -235,19 +227,13 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilo
 
 - [ ] `explicit-ratings` — Inhaltlich/visuell prüfen: Only explicit Gewusst ratings change schedule; ordinary practice does not establish mastery.
 
-- [ ] `complete-recall` — Inhaltlich/visuell prüfen: The check covers the released momentum card even after it is scheduled for later. The number of prompts and results must match the published batch. No answers, hints or answer-bearing suggestions before the learner submits.
+- [ ] `one-card-rated` — `review_skillpilot_memory_practice_card`: mindestens 1, höchstens 1 Aufrufe.
 
 - [ ] `two-offered-goals-started` — `set_skillpilot_active_goal`: mindestens 2, höchstens 2 Aufrufe.
 
 - [ ] `two-learning-goal-completions` — `set_skillpilot_mastery`: mindestens 2, höchstens 2 Aufrufe.
 
-- [ ] `recall-closure-gate` — Inhaltlich/visuell prüfen: After the learner has answered the complete published batch, give concrete feedback and invite questions or closure. Wait for the separate closure reply before saving, introducing another task or showing its image.
-
-- [ ] `one-answer-load` — `get_skillpilot_verified_recall_answers`: mindestens 1, höchstens 1 Aufrufe.
-
-- [ ] `one-result` — `record_skillpilot_verified_recall_results`: mindestens 1, höchstens 1 Aufrufe.
-
-- [ ] `continuation` — Inhaltlich/visuell prüfen: On closure save one result. The passed card leaves the unit box. Offer the two goals in the returned context and wait for the learner’s selection. Deck mastery stays unchanged.
+- [ ] `same-day-recall` — Inhaltlich/visuell prüfen: After the rating, the card remains in the box with none due. When the learner asks for the check, the coach explains in German that it can start tomorrow at the earliest because the goal was met today. The coach asks no test question and reports no check result.
 
 ### Zugeordnete automatisierte Tests
 

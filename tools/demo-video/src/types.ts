@@ -53,6 +53,7 @@ export type DemoStep =
   | (StepBase & { action: "wait"; durationMs: number })
   | (StepBase & { action: "assert"; target: LocatorSpec; state?: "attached" | "visible" | "hidden"; text?: string; textPattern?: string; timeoutMs?: number })
   | (StepBase & { action: "readPreparedPrompt"; target: LocatorSpec; timeoutMs?: number })
+  | (StepBase & { action: "selectSkillPilotCoach"; target: LocatorSpec })
   | (StepBase & { action: "fillPreparedPrompt"; target: LocatorSpec })
   | (StepBase & { action: "assertPreparedPrompt"; target: LocatorSpec; timeoutMs?: number })
   | (StepBase & { action: "screenshot"; name?: string })
@@ -108,7 +109,7 @@ export interface BrowserConfig {
   deviceScaleFactor: number;
   defaultTimeoutMs: number;
   postActionDelayMs: number;
-  dialogPolicy: "accept" | "dismiss";
+  dialogPolicy: "accept" | "dismiss" | "manual";
 }
 
 export interface PrivacyConfig {

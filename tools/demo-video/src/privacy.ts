@@ -87,7 +87,9 @@ export function createRedactorScript(
     const refreshStyle = () => {
       style.textContent = [...selectors].map((selector) => {
         try { document.querySelector(selector); } catch { return ''; }
-        return selector + ', ' + selector + ' * { color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }';
+        // Hide the source itself, including avatars and other non-text pixels.
+        // A scrolling or newly mounted control can move before its cover does.
+        return selector + ' { opacity: 0 !important; transition: none !important; }';
       }).join('\\n');
     };
     const mountStyle = () => {
@@ -189,7 +191,7 @@ export function createRedactorScript(
     // a self-sustaining MutationObserver loop. Child changes are sufficient;
     // scrolling, layout motion, and attribute-only visibility changes are
     // covered by the fixed 33 ms refresh below.
-    new MutationObserver(update).observe(document, { subtree: true, childList: true });
+    new MutationObserver(update).observe(document, { subtree: true, childList: true, characterData: true });
     addEventListener('scroll', update, true);
     addEventListener('resize', update);
     setInterval(update, 33);
@@ -299,14 +301,14 @@ export async function collectEvidence(
   const evidence: StepEvidence[] = [];
   for (const selector of config.evidenceSelectors) {
     const texts = await page.locator(selector).allTextContents().catch(() => []);
-    const joined = texts.map((text) => text.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n").slice(0, 8_000);
+    const joined = texts.map((text) => text.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
     if (!joined) continue;
     const exactMatch = exactValues.some((value) => value && joined.includes(value));
     const forbidden = findForbiddenText(joined, patterns);
     if ((exactMatch || forbidden.length > 0) && config.failOnForbiddenText) {
       throw new Error(`Privacy check failed for evidence selector ${selector}: sensitive content detected`);
     }
-    evidence.push({ selector, text: redactSensitiveText(joined, config, exactValues) });
+    evidence.push({ selector, text: redactSensitiveText(joined, config, exactValues).slice(0, 8_000) });
   }
   return evidence;
 }

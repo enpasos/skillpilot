@@ -157,11 +157,16 @@ step worked.
   machine, start message included. The runner removes the session of each
   case afterwards (`codex delete <thread> --force`).
 
-A sample is deleted in every case, also after a failure. A deletion that
-fails is reported: the sample check ends the case line with
-`cleanup INCOMPLETE`, the case runner adds the finding "the sample could not
-be deleted". A CLI session that could not be removed is the finding "the CLI
-session could not be removed"; the sample is deleted regardless.
+Both tools attempt cleanup even after a failure. They keep the sample ID in
+memory until an uncached GET returns 404. After a network error, 429 or 5xx,
+the deletion can be retried up to nine times over about five minutes. After
+DELETE returns 204 or 404 only the GET is retried. Creation, start and coach
+requests are never replayed by this mechanism. A prolonged outage or process
+exit can still leave a sample on the server.
+
+The sample check reports `cleanup INCOMPLETE` if deletion remains unconfirmed.
+The case runner reports "the sample could not be deleted". Both stop before
+creating another sample. Removal of the CLI session is checked separately.
 
 ## Privacy
 
@@ -209,9 +214,12 @@ Case runner on the console:
 A case passes when it has no finding: every turn ended without an error,
 every call went to the coach connection and succeeded, no forbidden tool was
 called, a negative case called no tool, every required tool was called, the
-sample was set up and deleted, and the CLI session was removed. "Order as in
-the case file" is reported beside the verdict and does not decide it: the
-coach tools were called exactly in one of the orders the case file lists.
+sample was set up and deleted, and the CLI session was removed. In P1 and P2
+the only save must occur on the separate closure turn and the successor image
+must follow it. P1 has no opening image. P2 requires one on its start turn.
+These checks use the turn and tool names. Inspect the displayed pictures in
+the client. Exact agreement with a complete order in the case file is
+reported separately.
 
 `report.json` in the output folder:
 
@@ -322,6 +330,47 @@ P2, P4 and P5 kept the tool order of the case file. Two cases differ from it:
   the context once more after the save. The check was recorded once.
 
 This is a model replay and no host acceptance.
+
+## P3 changed on 1 January 2027
+
+The [current P3](../deploy/openai-plugin-v1-submission.en.md) asks for a
+check on the day the card was learned. The coach must explain that the
+earliest check is tomorrow. Starting a check or saving a check result fails
+the case. The December runs used the previous case. The CLI skips the card
+rating, so verify that step separately in ChatGPT.
+
+<a id="web-20270101"></a>
+## ChatGPT Web and the P1 correction on 1 January 2027
+
+The personal SkillPilot Coach 1.2.3 used its registered app in Firefox
+against production `fab700a9eb1c`. Both examples started from separate
+personalised synthetic profiles through the normal website launch. Neither
+conversation required a restart.
+
+- P1 started in English with “Start Linear Algebra”. After “I'd like to move
+  on from the introduction.” the coach marked it complete and began “Read
+  and write vector components” with an image. The stored goal had already
+  changed. The test stopped before the separate closure reply. P1 failed.
+- P2 answered the graph question in German. The original goal was still
+  active before the fifth message. Only after explicit closure did the
+  stored goal change to “Warum Mathematik? – Entdecken, Muster & Alltag”.
+  Both image components appeared. The voice button was enabled at 500 CSS
+  pixels. Spoken tool use and the native mobile app remain untested.
+
+The corrected portal ZIP requires P1's actual successor and image. The local
+backend now gives separate instructions for orientation goals. Verify the
+timing of the save again after deployment. The personal plugin uses an app
+reference. Acceptance of the directory ZIP with direct MCP remains open.
+
+Earlier CLI runs with the prior ZIP passed six of eight cases. In P1 and P2
+the first follow-up context call omitted the session identifier, even on a
+repeat and in separate experiments with a reminder in the launch message
+or the coaching policy. Neither reminder was adopted. The successful web
+continuations do not establish which arguments the host sent.
+
+During the rollout, HTTP 502 interrupted setup and cleanup of one synthetic
+P1 profile. Its deletion remains unconfirmed. Both subsequent diagnostic
+profiles and both browser profiles returned 404 after cleanup.
 
 ## Related documents
 

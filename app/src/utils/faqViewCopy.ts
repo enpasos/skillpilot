@@ -1,3 +1,6 @@
+import { de } from '../locales/de'
+import { en } from '../locales/en'
+import { chatGptDirectoryUrl, chatGptSetupPath } from '../coachVariants/openAiMcp/directory'
 import type { LabelLanguage } from './filterLabels'
 
 export interface FaqQuestionCopy {
@@ -35,16 +38,60 @@ export interface FaqViewCopy {
   }
 }
 
+function chatGptHelp(language: LabelLanguage): FaqSectionCopy {
+  const english = language === 'en'
+  const { chatGptDirectory: setup, chatGptMobileTest: chat } = (english ? en : de).startPage.login
+  return {
+    id: 'chatgpt',
+    title: english ? 'Learning with ChatGPT' : 'Lernen mit ChatGPT',
+    intro: english ? 'Your learning session starts on SkillPilot.' : 'Deine Lernsession beginnt auf SkillPilot.',
+    questions: [
+      {
+        id: 'chatgpt-availability',
+        question: english ? 'How do I connect SkillPilot Coach?' : 'Wie verbinde ich SkillPilot Coach?',
+        paragraphs: [setup.guide],
+        link: { href: chatGptSetupPath, label: setup.openSetup },
+      },
+      {
+        id: 'chatgpt-start',
+        question: english ? 'I already connected the plugin. How do I start?' : 'Das Plugin ist schon verbunden. Wie starte ich?',
+        paragraphs: [
+          english ? `Choose “${setup.start}”, then “${chat.copy}” and “${chat.openChat}”.`
+            : `Wähle „${setup.start}“, dann „${chat.copy}“ und „${chat.openChat}“.`,
+          chat.send,
+        ],
+      },
+      {
+        id: 'chatgpt-app-voice',
+        question: english ? 'How can I talk to the coach?' : 'Wie kann ich mit dem Coach sprechen?',
+        paragraphs: [chat.speak],
+      },
+      {
+        id: 'chatgpt-work',
+        question: english ? 'Where is the Windows beta?' : 'Wo finde ich den Windows-Betatest?',
+        paragraphs: [english ? 'The separate desktop beta uses a local Codex chat.' : 'Die separate Desktop-Beta läuft im lokalen Codex-Chat.'],
+        link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT Desktop' },
+      },
+    ],
+  }
+}
+
 const germanCopy: FaqViewCopy = {
   title: 'Häufige Fragen zu SkillPilot',
-  subtitle: 'Mit Claude lernen, ChatGPT Desktop ausprobieren oder den Stand des kontrollierten Gemini-Betatests ansehen.',
+  subtitle: chatGptDirectoryUrl
+    ? 'Mit Claude oder ChatGPT lernen und den Stand des kontrollierten Gemini-Betatests ansehen.'
+    : 'Mit Claude lernen, ChatGPT Desktop ausprobieren oder den Stand des kontrollierten Gemini-Betatests ansehen.',
   reviewedLabel: 'Stand: 6. Oktober 2026',
   recommendation: {
     eyebrow: 'Jetzt mitlernen',
-    title: 'Claude, ChatGPT Desktop und Gemini',
+    title: chatGptDirectoryUrl
+      ? 'Claude, ChatGPT und Gemini'
+      : 'Claude, ChatGPT Desktop und Gemini',
     paragraphs: [
       'Starte mit Claude und hilf uns, den Lernbetrieb weiter zu verbessern. Im Beta-Test funktionieren auch die Claude-App und Voice Mode.',
-      'Zusätzlich kannst du den Windows-Betatest von ChatGPT Desktop ausprobieren, wenn dein Konto den Git-Marketplace unterstützt. Der Lernstart wurde in einem lokalen Codex-Chat in der Desktop-App bestätigt.',
+      chatGptDirectoryUrl
+        ? 'Für ChatGPT wählst du zuerst in SkillPilot deinen Kurs. Bei der Coachwahl kannst du SkillPilot Coach einmalig in ChatGPT verbinden.'
+        : 'Zusätzlich kannst du den Windows-Betatest von ChatGPT Desktop ausprobieren, wenn dein Konto den Git-Marketplace unterstützt. Der Lernstart wurde in einem lokalen Codex-Chat in der Desktop-App bestätigt.',
       'Gemini wird in einem kontrollierten Betatest erprobt. Lernen, gespeicherter Fortschritt und Fortsetzung in neuen Chats wurden mit einem Testkonto bestätigt. Ein öffentlicher Zugang ist noch nicht eingerichtet.',
     ],
     actionLabel: 'Jetzt in SkillPilot lernen',
@@ -99,7 +146,7 @@ const germanCopy: FaqViewCopy = {
         },
       ],
     },
-    {
+    chatGptDirectoryUrl ? chatGptHelp('de') : {
       id: 'chatgpt',
       title: 'Lernen mit ChatGPT',
       intro: 'Desktop-Betatest über den Git-Marketplace, wenn dein Konto diese Plugin-Einrichtung unterstützt.',
@@ -204,7 +251,9 @@ const germanCopy: FaqViewCopy = {
           id: 'provider-options',
           question: 'Welches Konto brauche ich für den Einstieg?',
           paragraphs: [
-            'Die Claude-Beta läuft weiter. Für den ChatGPT-Desktop-Betatest muss dein Konto die Plugin-Einrichtung über einen Git-Marketplace unterstützen; der Tarif allein garantiert das nicht. Gemini benötigt einen freigeschalteten Testzugang sowie Custom Apps und Skills. Die Einrichtungsübersicht erklärt die Voraussetzungen und Altersgrenzen der Anbieter.',
+            chatGptDirectoryUrl
+              ? 'Für ChatGPT muss dein Konto das Plugin SkillPilot Coach unterstützen. In einer Organisation kann dafür eine Freigabe nötig sein. Die Einrichtungsübersicht erklärt die Zugänge und Altersgrenzen aller Anbieter.'
+              : 'Die Claude-Beta läuft weiter. Für den ChatGPT-Desktop-Betatest muss dein Konto die Plugin-Einrichtung über einen Git-Marketplace unterstützen; der Tarif allein garantiert das nicht. Gemini benötigt einen freigeschalteten Testzugang sowie Custom Apps und Skills. Die Einrichtungsübersicht erklärt die Voraussetzungen und Altersgrenzen der Anbieter.',
           ],
           link: { href: '/faq/coach-setup', label: 'Zugang und Voraussetzungen ansehen' },
         },
@@ -276,14 +325,20 @@ const germanCopy: FaqViewCopy = {
 
 const englishCopy: FaqViewCopy = {
   title: 'Frequently asked questions about SkillPilot',
-  subtitle: 'Learn with Claude, try ChatGPT Desktop, or check the status of the controlled Gemini beta test.',
+  subtitle: chatGptDirectoryUrl
+    ? 'Learn with Claude or ChatGPT and check the status of the controlled Gemini beta.'
+    : 'Learn with Claude, try ChatGPT Desktop, or check the status of the controlled Gemini beta test.',
   reviewedLabel: 'Status: October 6, 2026',
   recommendation: {
     eyebrow: 'Join the learning',
-    title: 'Claude, ChatGPT Desktop, and Gemini',
+    title: chatGptDirectoryUrl
+      ? 'Claude, ChatGPT, and Gemini'
+      : 'Claude, ChatGPT Desktop, and Gemini',
     paragraphs: [
       'Start with Claude and help us improve the learning experience. The Claude app and voice mode also work in the ongoing beta.',
-      'You can also try the Windows beta for ChatGPT Desktop if your account supports the Git marketplace. Starting a learning session has been confirmed in a local Codex chat in the desktop app.',
+      chatGptDirectoryUrl
+        ? 'For ChatGPT, choose your course in SkillPilot first. At coach selection, connect SkillPilot Coach in ChatGPT once.'
+        : 'You can also try the Windows beta for ChatGPT Desktop if your account supports the Git marketplace. Starting a learning session has been confirmed in a local Codex chat in the desktop app.',
       'Gemini is being tried in a controlled beta test. Learning, saved progress, and continuation in new chats have been confirmed with one test account. Public access is not yet set up.',
     ],
     actionLabel: 'Start learning in SkillPilot',
@@ -338,7 +393,7 @@ const englishCopy: FaqViewCopy = {
         },
       ],
     },
-    {
+    chatGptDirectoryUrl ? chatGptHelp('en') : {
       id: 'chatgpt',
       title: 'Learning with ChatGPT',
       intro: 'Desktop beta through the Git marketplace, if your account supports this plugin setup.',
@@ -443,7 +498,9 @@ const englishCopy: FaqViewCopy = {
           id: 'provider-options',
           question: 'Which account do I need to get started?',
           paragraphs: [
-            'The Claude beta continues. For the ChatGPT desktop beta, your account must support plugin setup through a Git marketplace; your plan alone does not guarantee that. Gemini requires approved test access as well as custom apps and Skills. The setup overview explains the providers’ requirements and age limits.',
+            chatGptDirectoryUrl
+              ? 'Your ChatGPT account needs access to the SkillPilot Coach plugin. Your organization may need to approve it. The setup overview explains access and age limits for all providers.'
+              : 'The Claude beta continues. For the ChatGPT desktop beta, your account must support plugin setup through a Git marketplace; your plan alone does not guarantee that. Gemini requires approved test access as well as custom apps and Skills. The setup overview explains the providers’ requirements and age limits.',
           ],
           link: { href: '/faq/coach-setup', label: 'View access and requirements' },
         },

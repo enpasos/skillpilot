@@ -4,9 +4,11 @@ import { requestOpenAiMcpStart } from './request'
 
 export function prepareOrdinaryChatGptStart({
   skillpilotId, language, confirmationLanguage = language, selectCurriculum, eligibilityRuntime, apiBase,
+  client = 'chatgpt-desktop-beta',
 }: {
   skillpilotId: string
   language: Language
+  client?: 'chatgpt-desktop-beta' | 'chatgpt-mobile-test' | 'chatgpt-directory'
   confirmationLanguage?: Language
   selectCurriculum: () => string | null | undefined
   apiBase?: string
@@ -19,6 +21,6 @@ export function prepareOrdinaryChatGptStart({
   if (!curriculum) return Promise.resolve(null)
   return requestOpenAiMcpStart({
     skillpilotId, language, selectedCurriculum: curriculum,
-    client: 'chatgpt-desktop-beta', providerEligibilityConfirmed: true,
+    client, providerEligibilityConfirmed: true,
   }, { apiBase })
 }

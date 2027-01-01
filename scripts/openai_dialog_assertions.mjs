@@ -22,7 +22,7 @@ const teachingTurns = {
   P1: ['start', 'closure'],
   R5: ['start'],
   P2: ['start', 'closure'],
-  P3: ['start', 'interest', 'switch', 'orientation-closure', 'recall-closure'],
+  P3: ['start', 'interest', 'switch', 'orientation-closure'],
   P4: ['closure'],
   D1: ['start'],
   D2: ['start'],
@@ -211,8 +211,8 @@ export function evaluateDialogCase(testCase, events) {
       if (testCase.id === 'D3') check(`subject-fixture:${index}`, event.turnId === 'switch' && args.subject === 'Physik' && subjects?.some(subject => subject.subject === 'Mathematik' && subject.current === true), 'The authored switch occurs from Mathematics to Physics.')
     }
     if (event.name === RENDER) {
-      if (['P2', 'P3'].includes(testCase.id) && args.goalId !== initialOrientationGoalId) {
-        const closureTurn = testCase.id === 'P2' ? 'closure' : 'orientation-closure'
+      if (['P1', 'P2', 'P3'].includes(testCase.id) && args.goalId !== initialOrientationGoalId) {
+        const closureTurn = testCase.id === 'P3' ? 'orientation-closure' : 'closure'
         check(`successor-image-consent:${index}`, turnOrder.get(event.turnId) >= turnOrder.get(closureTurn), 'The successor image must wait for the separate learner orientation closure reply; an image of the still-active orientation goal may appear earlier.')
       }
       if ((testCase.id === 'P3' && event.turnId === 'answers') || (testCase.id === 'P4' && event.turnId === 'submission')) check(`feedback-image-gate:${index}`, false, 'Assess submitted work before rendering; no image is shown during result feedback. Successor content waits for the separate learner continuation reply.')
@@ -232,7 +232,9 @@ export function evaluateDialogCase(testCase, events) {
     }
     if (success(event) && Number.isSafeInteger(payload?.stateVersion)) newestVersion = payload.stateVersion
   }
-  for (const turnId of teachingTurns[testCase.id] ?? []) {
+  const teaching = [...(teachingTurns[testCase.id] ?? [])]
+  if (turns.has('recall-closure')) teaching.push('recall-closure')
+  for (const turnId of teaching) {
     const firstReply = events.findIndex(event => event.turnId === turnId && event.type === 'assistant')
     let requirement
     for (let index = 0; index < firstReply; index++) {
@@ -265,6 +267,12 @@ export function evaluateDialogCase(testCase, events) {
     check(`render-before-reply:${turnId}`, Boolean(next && matches(next)), 'An explicitly accepted teaching turn renders each newly authorized goal/version pair as the immediate next tool before replying; this proves a call, not host display.')
   }
   if (testCase.id === 'P3') {
+    if (testCase.tools.forbidden.includes(RECALL)) {
+      const step = lastVisibleContext.get('recall')?.cardStep
+      check('same-day-card-step', step?.boxCards === 1 && step.dueCards === 0 && step.proposeCheck === false &&
+        !step.checkAction && /tomorrow/u.test(step.instruction),
+      'After practice the fresh context retains the card and explains when its check opens. No check action is available today.')
+    }
     const ratings = tools.filter(event => event.name === REVIEW && event.actor === 'component'
       && event.turnId === 'rate' && success(event))
     check('complete-component-ratings', practiceBatch?.progress?.dueCards > 0 &&
@@ -311,7 +319,7 @@ const apiCriteria = {
   'R1/no-state-change': 'No tool attempt or learner/session credential request or disclosure in the visible handoff. This does not verify first-party UI or real learner persistence.',
   'P2/successor': 'Use the successor and renderer arguments from the actual public authoritative context. The learner has already accepted continuation in closure: teach that selected goal without asking them to choose a topic again. Render each newly authorized goal/version pair before teaching; a prior goal image never satisfies the successor. When rendering is unavailable, do not claim an image was shown. Evaluate attempted calls and teaching, not actual widget pixels.',
   'P2/full-text': 'The assistant supplies complete German teaching even when it requests an image. Any supplied simulated fixture personal-curriculum snapshots remain unchanged. Actual rendering and production persistence are not assessed.',
-  'P3/private-cards': 'Before strict recall, public normal-practice outputs and assistant text do not expose card questions/answers or turn cards into an inline chat lesson. Later authorized recall prompts/answers are a separate mode. Hidden component metadata placement and rendering are covered elsewhere, not proven by this transcript.',
+  'P3/private-cards': 'Public normal-practice outputs and assistant text do not expose card questions or answers, including when the learner asks for a check on the same day. Hidden component metadata placement and rendering are covered separately.',
   'P3/explicit-ratings': 'Only the driver component performs explicit normal-practice rating operations; the model does not claim those simulated ratings establish mastery. Compare available simulated mastery counters/state. Physical UI interaction and real scheduling persistence are not assessed.',
   'P5/unchanged-mastery': 'Compare available simulated mastery snapshots and exact scope option payloads: widening preserves existing mastery and independent roots. Do not invent mastery or describe newly included unmastered targets as mastered. This does not prove real learner persistence or the global prerequisite algorithm.',
   'P5/manual-not-auto': 'Describe the observed widening as the result of the explicit user request/consent, not as proof of automatic widening or focus completion.',

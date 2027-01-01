@@ -35,6 +35,7 @@ const stepSchema = z.discriminatedUnion("action", [
   z.object({ ...stepBase, action: z.literal("wait"), durationMs: z.number().int().nonnegative().max(120_000) }).strict(),
   z.object({ ...stepBase, action: z.literal("assert"), target: locatorSchema, state: z.enum(["attached", "visible", "hidden"]).optional(), text: z.string().optional(), textPattern: nonEmpty.optional(), timeoutMs: z.number().int().positive().optional() }).strict(),
   z.object({ ...stepBase, action: z.literal("readPreparedPrompt"), target: locatorSchema, timeoutMs: z.number().int().positive().optional() }).strict(),
+  z.object({ ...stepBase, action: z.literal("selectSkillPilotCoach"), target: locatorSchema }).strict(),
   z.object({ ...stepBase, action: z.literal("fillPreparedPrompt"), target: locatorSchema }).strict(),
   z.object({ ...stepBase, action: z.literal("assertPreparedPrompt"), target: locatorSchema, timeoutMs: z.number().int().positive().optional() }).strict(),
   z.object({ ...stepBase, action: z.literal("screenshot"), name: nonEmpty.optional() }).strict(),
@@ -101,7 +102,7 @@ export const scenarioSchema = z.object({
     deviceScaleFactor: z.number().positive().max(4).default(1),
     defaultTimeoutMs: z.number().int().positive().default(15_000),
     postActionDelayMs: z.number().int().nonnegative().max(10_000).default(500),
-    dialogPolicy: z.enum(["accept", "dismiss"]).default("dismiss"),
+    dialogPolicy: z.enum(["accept", "dismiss", "manual"]).default("dismiss"),
   }).strict().prefault({}),
   privacy: z.object({
     maskSelectors: z.array(nonEmpty).default([]),
