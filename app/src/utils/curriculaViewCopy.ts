@@ -1,121 +1,141 @@
-import { getCurriculumQualityCopy } from './curriculumQualityPresentation'
 import type { LabelLanguage } from './filterLabels'
-import type {
-  CurriculumQualityFilter,
-  CurriculumQualityStatus,
-} from './curriculumQualityTrafficLight'
 
 export interface CurriculaViewCopy {
   pageTitle: string
   pageSubtitle: string
   loadError: string
   retry: string
-  feedbackTitle: string
-  feedbackDescription: string
-  feedbackSteps: string
+  /** The way to a feedback, drawn as a path. */
+  feedbackSteps: readonly [string, string, string]
   feedbackAccessNote: string
-  feedbackSubjects: readonly { label: string; bookId: string }[]
+  subjectsTitle: string
   openGoals: string
-  feedbackNotAvailable: string
-  githubFallback: string
-  githubTitle: string
-  githubDescription: string
-  githubAction: string
-  otherCurriculaFeedback: string
-  championIntroTitle: string
-  championIntroDescription: string
+  comics: string
+  evidence: string
+  aboutCourse: string
+  inProgress: string
+  independentCourse: string
+  wholeCourse: string
+  /** What the bars of the cards say, once for all of them. */
+  subjectsDescription: string
+  levelsLink: string
+  learningProgress: (mastered: number, all: number | undefined) => string
+  practiceEvidence: (practiced: number, required: number) => string
+  learnerId: (masked: string) => string
+  trialScope: string
+  partialTrial: string
+  trialPaused: string
+  otherTitle: string
+  otherDescription: string
+  otherAction: string
+  levelsTitle: string
+  levelsDescription: string
+  levelsExtent: (goals: string, subjects: number) => string
+  humanTrialSign: string
+  statusLegend: string
+  noLevel: string
+  schoolChampions: string
+  otherCurricula: (count: number) => string
+  otherCurriculaDescription: string
+  goals: (count: string) => string
+  championTitle: string
+  championDescription: string
+  championComicAlt: string
   championPanels: readonly { title: string; text: string }[]
-  learningProgressLabel: string
-  topicsLabel: string
-  noTopicsAvailable: string
-  qualityFilterLabel: string
-  qualityFilterOptions: Record<CurriculumQualityFilter, string>
-  qualityStatusLabels: Record<CurriculumQualityStatus, string>
-  qualityStatusTitle: (status: CurriculumQualityStatus) => string
 }
 
 export const getCurriculaViewCopy = (language: LabelLanguage): CurriculaViewCopy => (
   language === 'en'
     ? {
         pageTitle: 'Improve curricula together',
-        pageSubtitle: 'Your experience with a learning goal helps improve its content, wording and clarity.',
+        pageSubtitle: 'Found an error, a gap or something unclear? Say so right at the learning goal.',
         loadError: 'The curricula could not be loaded. Please try again.',
         retry: 'Retry',
-        feedbackTitle: 'Feedback directly on a learning goal',
-        feedbackDescription: 'Found an error, a gap or something unclear? Send your feedback from the goal it concerns.',
-        feedbackSteps: 'Open an available goal book, choose a learning goal, then select “Feedback on this learning goal”. The feedback includes the goal and its current version.',
-        feedbackAccessNote: 'Public goal feedback does not require a GitHub account or Champion registration.',
-        feedbackSubjects: [
-          { label: 'Mathematics', bookId: 'de-gym-mathematik-bundesweit' },
-          { label: 'Physics', bookId: 'de-gym-physik-bundesweit' },
-          { label: 'Chemistry', bookId: 'de-gym-chemie-bundesweit' },
-          { label: 'Biology', bookId: 'de-gym-biologie-bundesweit' },
-          { label: 'Economics', bookId: 'de-gym-wirtschaftswissenschaften-bundesweit' },
-          { label: 'Linear Algebra', bookId: 'us-linear-algebra-mit-1806-aligned' },
-          { label: "Planck's Radiation Law", bookId: 'planck-radiation-law' },
-        ],
+        feedbackSteps: ['Open a subject', 'Choose a learning goal', 'Give feedback'],
+        feedbackAccessNote: 'You need neither a GitHub account nor a Champion role.',
+        subjectsTitle: 'What do you want to improve?',
         openGoals: 'Open learning goals',
-        feedbackNotAvailable: 'A direct goal-feedback entry is not available here yet.',
-        githubFallback: 'Give feedback on GitHub',
-        githubTitle: 'Larger ideas and technical topics',
-        githubDescription: 'Use GitHub for broader changes, topics spanning several goals and technical issues. Issues and pull requests are available there.',
-        githubAction: 'Discuss a larger topic on GitHub',
-        otherCurriculaFeedback: 'For other curricula without a direct goal-feedback entry, please also use GitHub and name the curriculum and topic.',
-        championIntroTitle: 'What is a Curriculum Champion?',
-        championIntroDescription: 'Champions provide long-term practical experience for a curriculum or a clearly scoped topic. You can give goal feedback without taking on this role.',
+        comics: 'Idea comics',
+        evidence: 'Evidence for M1 to M9',
+        aboutCourse: 'About the course',
+        inProgress: 'In progress',
+        independentCourse: 'Course',
+        wholeCourse: 'Whole course',
+        subjectsDescription: 'The bars show how many building blocks of a course have reached the highest level, M9.',
+        levelsLink: 'What the levels mean',
+        learningProgress: (mastered, all) => `Learning progress: ${mastered}${all ? ` / ${all}` : ''}`,
+        practiceEvidence: (practiced, required) => `Content-bound practice evidence: ${practiced} / ${required}`,
+        learnerId: (masked) => `SkillPilot ID: ${masked}`,
+        trialScope: 'Trial scope',
+        partialTrial: 'limited scope',
+        trialPaused: 'Trial paused or needs updating',
+        otherTitle: 'Something else?',
+        otherDescription: 'Larger ideas, technical problems and all other curricula have their place on GitHub.',
+        otherAction: 'Discuss on GitHub',
+        levelsTitle: 'How far the subjects have come',
+        levelsDescription: 'Every level answers a question. Only then does a subject climb on.',
+        levelsExtent: (goals, subjects) => `${goals} learning goals in ${subjects} Gymnasium subjects`,
+        humanTrialSign: 'Human QA in progress',
+        statusLegend: 'Below M5 a subject is experimental; from M5 on it has passed automated QA.',
+        noLevel: 'Quality evidence unavailable',
+        schoolChampions: 'Champions of the whole Gymnasium',
+        otherCurricula: (count) => count === 1 ? '1 more curriculum' : `${count} more curricula`,
+        otherCurriculaDescription: 'Other schools, degree programmes and languages. They stand on no level yet.',
+        goals: (count) => `${count} learning goals`,
+        championTitle: 'What is a Curriculum Champion?',
+        championDescription: 'Champions try out a subject themselves over a longer time and tell where it still falters. You can give feedback on a goal without this role.',
+        championComicAlt: 'Curriculum Champion comic',
         championPanels: [
           { title: 'Commit', text: 'Make the curriculum useful in the context you care about.' },
-          { title: 'Learn', text: 'Work through learning goals yourself and notice what works and what is unclear.' },
-          { title: 'Improve', text: 'Give feedback directly on a learning goal. Bring larger or technical topics to GitHub.' },
+          { title: 'Learn', text: 'Work through learning goals yourself and notice what works.' },
+          { title: 'Improve', text: 'Give feedback directly on a learning goal.' },
           { title: 'Connect', text: 'Bring teachers, learners and curriculum owners together.' },
         ],
-        learningProgressLabel: 'Learning progress',
-        topicsLabel: 'Topics',
-        noTopicsAvailable: 'No topics available.',
-        qualityFilterLabel: 'Quality status at least',
-        qualityFilterOptions: getCurriculumQualityCopy('en').filterOptions,
-        qualityStatusLabels: getCurriculumQualityCopy('en').statusLabels,
-        qualityStatusTitle: getCurriculumQualityCopy('en').statusTitle,
       }
     : {
         pageTitle: 'Curricula gemeinsam verbessern',
-        pageSubtitle: 'Deine Erfahrung mit einem Lernziel hilft, Inhalte, Formulierungen und Verständlichkeit zu verbessern.',
+        pageSubtitle: 'Ein Fehler, eine Lücke oder etwas unklar? Sag es direkt am Lernziel.',
         loadError: 'Die Curricula konnten nicht geladen werden. Bitte versuche es erneut.',
         retry: 'Erneut versuchen',
-        feedbackTitle: 'Feedback direkt am Lernziel',
-        feedbackDescription: 'Ein Fehler, eine Lücke oder etwas unklar? Sende deine Rückmeldung direkt bei dem Lernziel, um das es geht.',
-        feedbackSteps: 'Öffne ein verfügbares Lernzielbuch, wähle ein Lernziel und dort „Feedback zu diesem Lernziel“. Die Rückmeldung enthält das Ziel und seine aktuelle Fassung.',
-        feedbackAccessNote: 'Öffentliches Lernziel-Feedback braucht weder ein GitHub-Konto noch eine Champion-Registrierung.',
-        feedbackSubjects: [
-          { label: 'Mathematik', bookId: 'de-gym-mathematik-bundesweit' },
-          { label: 'Physik', bookId: 'de-gym-physik-bundesweit' },
-          { label: 'Chemie', bookId: 'de-gym-chemie-bundesweit' },
-          { label: 'Biologie', bookId: 'de-gym-biologie-bundesweit' },
-          { label: 'Wirtschaftswissenschaften', bookId: 'de-gym-wirtschaftswissenschaften-bundesweit' },
-          { label: 'Lineare Algebra', bookId: 'us-linear-algebra-mit-1806-aligned-de' },
-          { label: 'Das Plancksche Strahlungsgesetz', bookId: 'planck-radiation-law-de' },
-        ],
+        feedbackSteps: ['Fach öffnen', 'Lernziel wählen', 'Feedback geben'],
+        feedbackAccessNote: 'Dafür brauchst du weder ein GitHub-Konto noch eine Champion-Rolle.',
+        subjectsTitle: 'Was möchtest du verbessern?',
         openGoals: 'Lernziele öffnen',
-        feedbackNotAvailable: 'Hier gibt es noch keinen direkten Einstieg zum Lernziel-Feedback.',
-        githubFallback: 'Feedback auf GitHub geben',
-        githubTitle: 'Größere Ideen und technische Themen',
-        githubDescription: 'Für größere Änderungen, Themen über mehrere Lernziele hinweg und technische Probleme ist GitHub der passende Ort. Issues und Pull Requests sind dort möglich.',
-        githubAction: 'Größeres Thema auf GitHub besprechen',
-        otherCurriculaFeedback: 'Für weitere Curricula ohne direkten Feedbackeinstieg nutze ebenfalls GitHub und nenne das Curriculum und das Thema.',
-        championIntroTitle: 'Was ist ein Curriculum-Champion?',
-        championIntroDescription: 'Champions bringen langfristig Praxiserfahrung für ein Curriculum oder einen klaren Themen-Scope ein. Lernziel-Feedback kannst du auch ohne diese Rolle geben.',
+        comics: 'Ideen-Comics',
+        evidence: 'Nachweise zu M1 bis M9',
+        aboutCourse: 'Über den Kurs',
+        inProgress: 'In Arbeit',
+        independentCourse: 'Kurs',
+        wholeCourse: 'Ganzer Kurs',
+        subjectsDescription: 'Die Balken zeigen, wie viele Bausteine eines Kurses schon die höchste Stufe M9 haben.',
+        levelsLink: 'Was die Stufen bedeuten',
+        learningProgress: (mastered, all) => `Lernfortschritt: ${mastered}${all ? ` / ${all}` : ''}`,
+        practiceEvidence: (practiced, required) => `Inhaltsgebundene Praxisnachweise: ${practiced} / ${required}`,
+        learnerId: (masked) => `SkillPilot-ID: ${masked}`,
+        trialScope: 'Erprobungsumfang',
+        partialTrial: 'begrenzter Umfang',
+        trialPaused: 'Erprobung pausiert oder zu aktualisieren',
+        otherTitle: 'Etwas anderes?',
+        otherDescription: 'Größere Ideen, technische Probleme und alle weiteren Curricula haben ihren Platz auf GitHub.',
+        otherAction: 'Auf GitHub besprechen',
+        levelsTitle: 'So weit sind die Fächer',
+        levelsDescription: 'Jede Stufe beantwortet eine Frage. Erst dann steigt ein Fach weiter.',
+        levelsExtent: (goals, subjects) => `${goals} Lernziele in ${subjects} Fächern des Gymnasiums`,
+        humanTrialSign: 'Menschliche QS läuft',
+        statusLegend: 'Unter M5 ist ein Fach experimentell, ab M5 hat es die maschinelle QS bestanden.',
+        noLevel: 'Prüfstand nicht verfügbar',
+        schoolChampions: 'Champions für das ganze Gymnasium',
+        otherCurricula: (count) => count === 1 ? '1 weiteres Curriculum' : `${count} weitere Curricula`,
+        otherCurriculaDescription: 'Andere Schulformen, Studiengänge und Sprachen. Sie stehen noch auf keiner Stufe.',
+        goals: (count) => `${count} Lernziele`,
+        championTitle: 'Was ist ein Curriculum-Champion?',
+        championDescription: 'Champions probieren ein Fach über längere Zeit selbst aus und sagen, wo es noch hakt. Feedback zu einem Lernziel geht auch ohne diese Rolle.',
+        championComicAlt: 'Curriculum-Champion-Comic',
         championPanels: [
-          { title: 'Engagement', text: 'Mach das Curriculum in deinem Kontext praktisch nutzbar.' },
-          { title: 'Durchlernen', text: 'Lerne Ziele selbst durch und entdecke, was funktioniert und wo es noch hakt.' },
-          { title: 'Verbessern', text: 'Gib Feedback direkt am Lernziel. Größere oder technische Themen gehören auf GitHub.' },
+          { title: 'Engagement', text: 'Mach das Curriculum in deinem Umfeld praktisch nutzbar.' },
+          { title: 'Durchlernen', text: 'Lerne Ziele selbst durch und entdecke, was funktioniert.' },
+          { title: 'Verbessern', text: 'Gib Feedback direkt am Lernziel.' },
           { title: 'Vernetzen', text: 'Verbinde Lehrende, Lernende und Curriculum-Verantwortliche.' },
         ],
-        learningProgressLabel: 'Lernfortschritt',
-        topicsLabel: 'Themen',
-        noTopicsAvailable: 'Keine Themen verfügbar.',
-        qualityFilterLabel: 'Qualitätsstatus mindestens',
-        qualityFilterOptions: getCurriculumQualityCopy('de').filterOptions,
-        qualityStatusLabels: getCurriculumQualityCopy('de').statusLabels,
-        qualityStatusTitle: getCurriculumQualityCopy('de').statusTitle,
       }
 )
