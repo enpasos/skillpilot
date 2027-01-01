@@ -1,14 +1,16 @@
 # Politik und Wirtschaft bis M9
 
-*Arbeitsplan von Claude, 29. Dezember 2026. Das Ziel ist M9 für Politik und Wirtschaft in den Klassen 8 bis 10, im Grundkurs und im Leistungskurs, jeweils ohne Land.*
+*Arbeitsplan von Claude, 29. Dezember 2026, ergänzt am 1. Januar 2027. Das Ziel M9 ist in allen drei Kursen erreicht: in den Klassen 8 bis 10, im Grundkurs und im Leistungskurs, jeweils ohne Land.*
 
 Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im [Plan für Mathematik und Physik](m9-mathematik-physik.md) und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg hat [Wirtschaftswissenschaften](m9-wirtschaft.md) vorgemacht. Dieser Plan nennt nur, was für Politik und Wirtschaft eigen ist.
 
 ## 1. Wo wir stehen
 
-**Der Kurs ist gebaut.** Er hat 281 Bausteine mit 538 Lernzielen. 145 Bausteine teilt er mit Wirtschaftswissenschaften, und sie haben M9. Die 136 eigenen Bausteine zu Politik und Gesellschaft haben jetzt Lektion, Übung und Abschlussaufgabe auf Deutsch und Englisch, jedes ihrer 273 Lernziele hat ein Bild in beiden Sprachen. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und fünf Kartenstapel mit 89 Karten. Damit erreicht das Fach M7.
+**Der Kurs ist gebaut.** Er hat 281 Bausteine mit 538 Lernzielen. 145 Bausteine teilt er mit Wirtschaftswissenschaften. Die 136 eigenen Bausteine zu Politik und Gesellschaft haben Lektion, Übung und Abschlussaufgabe auf Deutsch und Englisch, jedes ihrer 273 Lernziele hat ein Bild in beiden Sprachen. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und fünf Kartenstapel mit 89 Karten.
 
-**Was zu M9 noch fehlt.** Zwei getrennte Läufe eines Modells, das nichts davon geschrieben hat, haben jeden eigenen Baustein ganz gelesen und seine Aufgabe gelöst. Danach ist er berichtigt, und was sich dabei geändert hat, ist noch einmal gelesen. Alle 136 sind in ihrer jetzigen Fassung bestätigt. Es fehlen noch der Durchlauf im Chat und die Bestätigung der ganzen Kurse (Abschnitt 4). Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-politik-und-wirtschaft.json`.
+**Jeder Baustein ist unabhängig gelesen und gelöst.** Zwei getrennte Läufe eines Modells, das nichts davon geschrieben hat, haben jeden eigenen Baustein ganz gelesen und seine Aufgabe gelöst. Danach ist er berichtigt, und was sich dabei geändert hat, ist noch einmal gelesen. Auch die Anforderungsliste, die Lernkarten, die drei Arbeiten und die drei Kurse als Ganzes sind unabhängig gelesen.
+
+**Jeder Baustein ist im Chat durchlaufen,** mit und ohne AutoPilot, ebenso jeder Übergang zwischen zwei Klassen oder Halbjahren und die drei Arbeiten. Damit haben alle 281 Bausteine M9 und die drei Kurse als Ganzes M8 und M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-politik-und-wirtschaft.json`.
 
 | Kursteil | Bausteine | davon gemeinsam mit Wirtschaft | Lernziele | davon neu |
 | --- | ---: | ---: | ---: | ---: |
@@ -150,7 +152,7 @@ Einzelne Bausteine: Q2: „Rechtsform und Haftung“, „Geld für das Unternehm
 
 Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-politik-und-wirtschaft.requirements.json): 126 für die Klassen 8 bis 10, 212 auf grundlegendem und 70 auf erhöhtem Niveau. Vier davon lehrt der Kurs nicht: die Nutzung digitaler Dienste, eine gesunde Lebensführung, die Auswahl der eigenen Medien und die Berufswahl in der Oberstufe. Bei 121 weiteren sagt die Liste, was in die Lektion gehört, was in einem anderen Kursteil steht oder was sich im Chat nicht prüfen lässt, zum Beispiel eine Umfrage mit echten Befragten.
 
-Zwei Modelle, die nichts an der Liste geschrieben haben, haben sie mit den Dokumenten verglichen: das eine vor dem Schreiben der Lektionen, das andere danach und dann auch mit den fertigen Lektionen, Übungen und Aufgaben. Jedes hat zuerst alle Zeilen gelesen und später die geänderten noch einmal. Über jeden Hinweis ist entschieden. 33 Zeilen haben sich nach dem letzten Vergleich noch geändert. Sie werden für M8 noch einmal verglichen.
+Zwei Modelle, die nichts an der Liste geschrieben haben, haben sie mit den Dokumenten verglichen: das eine vor dem Schreiben der Lektionen, das andere danach und dann auch mit den fertigen Lektionen, Übungen und Aufgaben. Jedes hat zuerst alle Zeilen gelesen und später die geänderten noch einmal. Über jeden Hinweis ist entschieden. Die letzten 33 geänderten Zeilen hat ein weiteres Modell verglichen, das ebenfalls nichts davon geschrieben hat.
 
 ### Was die Länder gemeinsam verlangen
 
@@ -294,9 +296,9 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 
 1. **Der Zuschnitt.** Fertig seit dem 29. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
 2. **Das Programm für gemeinsame Bausteine.** Fertig: Ein gemeinsames Lernziel zählt in jedem gewählten Fach, dessen Lernkarte es nennt, und sein Ergebnis wird einmal gespeichert.
-3. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle eigenen Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land. Dazu kommen die Nachweise für Weg, Niveau und Abnahme aller eigenen Bausteine.
-4. **Der Durchlauf im Chat** für jeden eigenen Baustein, mit und ohne AutoPilot. Dieses Paket berichtigt auch 30 gemeinsame Bausteine aus Wirtschaftswissenschaften, in denen die Lesung der ganzen Kurse Fehler gefunden hat. Sie brauchen danach eine neue Lesung und einen neuen Durchlauf. Bis dahin bleiben sie, wie sie sind, damit Wirtschaftswissenschaften M9 behält.
-5. **Die drei Kurse als Ganzes.** Ein Modell hat sie in Teilen gelesen und 136 Hinweise gegeben. Über jeden ist entschieden. Was noch nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+3. **Das Fundament.** Fertig: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle eigenen Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land. Dazu kommen die Nachweise für Weg, Niveau und Abnahme aller eigenen Bausteine.
+4. **Der Durchlauf im Chat.** Fertig seit dem 1. Januar 2027: jeder eigene Baustein mit und ohne AutoPilot, dazu die Übergänge zwischen den Klassen und Halbjahren und die drei Arbeiten. Die Lesung der ganzen Kurse hat auch in 31 gemeinsamen Bausteinen aus Wirtschaftswissenschaften Fehler gefunden. Sie sind berichtigt, neu gelesen und neu durchlaufen.
+5. **Die drei Kurse als Ganzes.** Fertig seit dem 1. Januar 2027. Ein Modell hat sie in Teilen gelesen und 136 Hinweise gegeben. Über jeden ist entschieden, und ein zweites Modell hat danach Lernkarte und Kurs bestätigt. Was nach einer Änderung zu erneuern ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
 6. **Die 29 Lernziele in Wirtschaftswissenschaften ruhen,** und die Wege der Länder dort übernehmen die Bausteine dieses Kurses.
 7. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 
@@ -359,3 +361,5 @@ Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Wir verweisen auf 
 **Wer geschrieben und wer gelesen hat.** Den Zuschnitt und die deutschen Zieltexte schrieb Claude Opus 5.6, die englischen GPT-6.2 Astra. Auch die erste Fassung der Voraussetzungen und der Anforderungsliste stammt von GPT-6.2 Astra. Die Lektionen, Übungen und Aufgaben schrieb GPT-6.3 Astra, drei erste Bausteine Claude Opus 5.6. Schon beim Schreiben prüften andere Läufe jeden Baustein.
 
 Danach las GPT-6.2 Sol jeden fertigen Baustein in zwei getrennten Läufen ganz, beim zweiten Mal mit den Bildern. Dabei löste das Modell auch die Abschlussaufgabe und verglich die der Oberstufe mit den Aufgaben der EPA. Die Berichtigungen schrieb GPT-6.3 Astra, einzelne Sätze Claude Opus 5.6. Was sich danach geändert hatte, las ein dritter Lauf von GPT-6.2 Sol noch einmal. 44 Bausteine waren danach noch offen, meist weil sie sich wieder geändert hatten, 13 davon mit einer schwereren Abschlussaufgabe. Sie las Claude Sonnet 5.6, 20 davon ganz. Es fand in 21 Bausteinen 55 Stellen. Claude Opus 5.6 hat sie berichtigt, und ein weiterer Lauf von Claude Sonnet 5.6 hat die geänderten Stellen geprüft. Einwände, die an einem Gesetz oder einer Tatsache hängen, sind vor der Berichtigung an der amtlichen Quelle geprüft. Die gemeinsamen Bausteine sind schon in Wirtschaftswissenschaften gelesen.
+
+Die drei Kurse las zuerst GPT-6.2 Astra Halbjahr für Halbjahr, zuletzt Claude Opus 5.6 von Anfang bis Ende, dazu die Lernkarten und die drei Arbeiten. Die 31 gemeinsamen und die acht eigenen Bausteine, die sich danach geändert haben, las Claude Sonnet 5.6. In den Durchläufen im Chat war Claude Sonnet 5.6 der Coach und in einem getrennten Lauf die lernende Person.
