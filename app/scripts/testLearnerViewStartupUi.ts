@@ -296,6 +296,7 @@ try {
     await h.page.route(`**/api/ui/learners/${learnerA}/personalization-plan`, (route) => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify(personalization),
     }))
+    await h.page.route(`**/api/ui/learners/${learnerA}/kept-curricula`, (route) => route.fulfill({ json: [] }))
   }
 
   // A single Cockpit click resumes the authoritative profile and reaches the

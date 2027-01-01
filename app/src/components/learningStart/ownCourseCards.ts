@@ -1,7 +1,7 @@
 import { GraduationCap, Layers, School, type LucideIcon } from 'lucide-react'
 import type { CourseWish } from '../../utils/courseWish'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../../utils/curriculumDisplay'
-import { formatRootFilterLabel, type LabelLanguage } from '../../utils/filterLabels'
+import { formatRootFilterLabel, listNames, type LabelLanguage } from '../../utils/filterLabels'
 import type { LearningStartCopy } from '../../utils/learningStartCopy'
 import { schoolLevels, startPageCourses, type CourseLook } from '../../utils/publicLearningMap'
 import { LEVEL_SIGNS } from '../courseBox/courseSigns'
@@ -21,16 +21,25 @@ export interface OwnCourseCard {
   sign: LucideIcon | string
 }
 
-/** What the learner has chosen, as boxes: each subject with its level, the Land and, where a Land has both, G8 or G9. As long as no subject is known, the Gymnasium itself. */
-export function ownCourseCards(wish: CourseWish, { language, copy, title, subjectName }: {
+interface CourseNames {
   language: LabelLanguage
   copy: LearningStartCopy
   /** The name of a curriculum that has no box on the start page. */
-  title: string
+  curriculumName: (id: string) => string
   subjectName: (id: string) => string
-}): OwnCourseCard[] {
+}
+
+/** A whole curriculum as one box: several subjects of the Gymnasium stand in it together. */
+export function curriculumCard(wish: CourseWish, names: CourseNames): OwnCourseCard | undefined {
+  const cards = ownCourseCards(wish, names), [first] = cards
+  if (cards.length < 2) return first && { ...first, place: [first.level, first.place].filter(Boolean).join(' · ') }
+  return { id: wish.curriculumId, name: listNames(cards.map(({ name }) => name), names.language), place: first.place, level: '', levelId: 'school', levelSign: School, sign: School }
+}
+
+/** What the learner has chosen, as boxes: each subject with its level, the Land and, where a Land has both, G8 or G9. As long as no subject is known, the Gymnasium itself. */
+export function ownCourseCards(wish: CourseWish, { language, copy, curriculumName, subjectName }: CourseNames): OwnCourseCard[] {
   if (wish.curriculumId !== CANONICAL_GYMNASIUM_ROOT_ID) {
-    const course = startPageCourses(language).find(({ landscapeId, level }) => landscapeId === wish.curriculumId && level === 'university'), name = course?.name ?? title
+    const course = startPageCourses(language).find(({ landscapeId, level }) => landscapeId === wish.curriculumId && level === 'university'), name = course?.name ?? curriculumName(wish.curriculumId)
     return name ? [{ id: wish.curriculumId, name, place: course?.place ?? '', level: course?.levelTitle ?? '', levelId: 'university', levelSign: GraduationCap,
       look: course?.look, picture: course?.look, sign: subjectSign(wish.curriculumId, name).sign }] : []
   }

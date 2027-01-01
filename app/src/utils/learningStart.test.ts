@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { CANONICAL_GYMNASIUM_ROOT_ID as ROOT } from './curriculumDisplay'
-import { answersOf, learningStartView, readHistoryState, toHistoryState, type LearningStartSituation } from './learningStart'
+import { answersOf, keepWaitingAnswer, learningStartView, readHistoryState, readWaitingAnswer, toHistoryState, type LearningStartSituation } from './learningStart'
 import type { PersonalizationOption, PersonalizationPlan } from './personalCurriculumEditorApi'
 
 const MATHS = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', LINEAR_ALGEBRA = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
@@ -11,7 +11,7 @@ const plan = (groupId: string | null, navigationOptions: PersonalizationOption[]
   currentSelectedOptions: [], currentRewindId: null, completedDecisions: [], preservedDecisions: [], pendingDecisions: [], canReopenMigratedPersonalization: false, problemCode: null })
 
 const visitor: LearningStartSituation = { entry: {}, counts: true, changeable: ['courses', 'editor'], wish: undefined, termsAccepted: true, opening: false, unopened: false, hasId: false, hasKey: false, confirmed: false, unseen: false, curriculumId: '', plan: null,
-  planFailed: false, closed: false, working: false, settled: false }
+  planFailed: false, othersOpen: false, closed: false, working: false, settled: false }
 const learner: LearningStartSituation = { ...visitor, hasId: true, hasKey: true, confirmed: true, curriculumId: ROOT, plan: plan(null) }
 const is = (situation: LearningStartSituation, expected: string, message?: string) => assert.equal(learningStartView(situation), expected, message)
 
@@ -53,10 +53,14 @@ is({ ...learner, plan: plan('extensionScope') }, 'editor', 'a question without a
 is({ ...learner, plan: null, planFailed: true }, 'editor')
 
 // Another curriculum is confirmed, and an old one is no dead end.
-is({ ...learner, entry: { view: 'switch' } }, 'switch')
-is({ ...learner, entry: { view: 'switch' }, plan: null }, 'opening', 'nobody gives up a setup that is not shown')
 is({ ...learner, plan: { ...plan(null), stage: 'INVALID', problemCode: 'personalization-root-unknown' } }, 'courses')
 is({ ...learner, plan: null, planFailed: true, closed: true }, 'closed')
+// The first page shows the own school, so it waits until the server has named what is set up besides the selected curriculum.
+for (const first of [{ entry: { view: 'courses' as const } }, { curriculumId: '', plan: null }, { plan: { ...plan(null), stage: 'INVALID' as const, problemCode: 'personalization-root-unknown' } }]) {
+  is({ ...learner, ...first, othersOpen: true }, 'opening')
+  is({ ...learner, ...first }, 'courses')
+}
+is({ ...learner, othersOpen: true }, 'start', 'no other page waits for it')
 is({ ...learner, plan: null, planFailed: true, closed: true, entry: { view: 'id' } }, 'id', 'another ID is the way out')
 
 // The way back shows the question again, with the answers that the stored plan still carries.
@@ -75,8 +79,6 @@ is({ ...passed, entry: { view: 'level' } }, 'start', 'the question of another co
 is({ ...passed, entry: { view: 'level' }, changeable: ['level', 'courses'] }, 'level')
 is({ ...passed, entry: { view: 'courses' } }, 'courses')
 is({ ...passed, entry: { view: 'id' } }, 'id')
-is({ ...passed, entry: { view: 'switch' } }, 'start', 'nobody is asked twice whether to leave the curriculum')
-is({ ...learner, entry: { view: 'switch' }, plan: null, planFailed: true }, 'switch', 'a plan that cannot be read does not keep the learner from another curriculum')
 
 // An ID that the server could not open is asked for again before anything else. Nobody may answer a question for it.
 const unopened = { ...visitor, hasId: true, unopened: true }
@@ -95,5 +97,21 @@ assert(!answersOf('11111111-1111-4111-8111-111111111111').includes('1111'), 'the
 
 assert.deepEqual(readHistoryState(toHistoryState({ depth: 2 })), { depth: 2 })
 for (const foreign of [null, undefined, 'text', { from: '/curricula' }]) assert.deepEqual(readHistoryState(foreign), {}, 'the state of another page is not ours')
+
+// The answer that waits in the tab
+const tab = new Map<string, string>()
+const storage = { getItem: (key: string) => tab.get(key) ?? null, setItem: (key: string, value: string) => { tab.set(key, value) }, removeItem: (key: string) => { tab.delete(key) } }
+const answer = { wish: course, of: answersOf('first') }
+assert.equal(readWaitingAnswer(), undefined, 'without storage the page still works')
+keepWaitingAnswer(answer)
+Object.assign(globalThis, { sessionStorage: storage })
+keepWaitingAnswer(answer)
+assert.deepEqual(readWaitingAnswer(), answer)
+for (const broken of ['{', '5', '{"of":"x"}', '{"of":"x","wish":{}}']) {
+  for (const key of tab.keys()) tab.set(key, broken)
+  assert.equal(readWaitingAnswer(), undefined, `${broken} is no answer`)
+}
+keepWaitingAnswer({ wish: course })
+assert.equal(tab.size, 0, 'an answer that belongs to nobody yet leaves with the page')
 
 console.log('learning start tests passed')

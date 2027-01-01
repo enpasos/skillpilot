@@ -479,8 +479,9 @@ class LearnerPersonalizationMutationContractTest {
 
         assertThat(learner.getPersonalCurriculum()).isEqualTo(originalPersonalCurriculum);
         assertThat(learner.getActiveGoalId()).isEqualTo("active-goal-a");
-        verify(plannedGoalRepository, never())
-                .deleteByLearner_SkillpilotId(LEARNER_ID);
+        PlannedGoal focus = new PlannedGoal(learner, "focus-a");
+        when(plannedGoalRepository.findByLearner_SkillpilotId(LEARNER_ID))
+                .thenReturn(List.of(focus), List.of(focus), List.of());
 
         learnerService.setCurriculum(LEARNER_ID, ALTERNATE_ROOT_LANDSCAPE_ID);
 
@@ -488,7 +489,7 @@ class LearnerPersonalizationMutationContractTest {
         assertThat(learner.getPersonalCurriculum()).isNull();
         assertThat(learner.getActiveGoalId()).isNull();
         assertThat(learner.getLearningState()).isEqualTo(LearningState.FRONTIER);
-        verify(plannedGoalRepository).deleteByLearner_SkillpilotId(LEARNER_ID);
+        verify(plannedGoalRepository).deleteAll(List.of(focus));
         verifyNoInteractions(masteryRepository);
     }
 

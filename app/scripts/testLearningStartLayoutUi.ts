@@ -1,7 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Page } from 'playwright'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import type { LearningStartView } from '../src/utils/learningStart'
-import { assert, noErrors, startLearnerPages } from './fixtures/learnerPages'
+import { assert, generatedLearnerId, LINEAR_ALGEBRA, noErrors, schoolOf, startLearnerPages } from './fixtures/learnerPages'
 
 // Every word of the way into learning stays inside its box and no page is wider than its screen, from the narrowest phone to a
 // wide window. Long names decide here: „Wirtschaftswissenschaften“, „Baden-Wuerttemberg“, „Advanced course“.
@@ -57,7 +58,7 @@ try {
     await fits('stage')
     await page.locator('.ls-answers button').nth(1).click()
     await shown(page, 'subject')
-    for (const subject of [/^Mathemati/u, /^Physi/u]) await page.locator('.ls-subjects button', { hasText: subject }).click()
+    for (const subject of [/^Mathemati/u, /^Physi/u, /^(?:Wirtschaft|Econom)/u]) await page.locator('.ls-subjects button', { hasText: subject }).click()
     await fits('subject')
     await next()
     await shown(page, 'levels')
@@ -67,6 +68,24 @@ try {
     await fits('key')
     await next()
     await fits('start')
+    // Beside another course the whole school stands in one box.
+    await page.locator('.ls-own-course button').last().click()
+    await shown(page, 'courses')
+    await page.locator('.lum-course', { hasText: /Linear/u }).click()
+    await next()
+    await page.getByTestId('kept-course').waitFor()
+    await fits('start')
+    // The other courses stand above the first choice as long as no curriculum is selected, and below a question of a setup that is not finished.
+    const fitsWithOthers = async (view: LearningStartView, ...selected: [curriculumId: string, setup?: ReturnType<typeof schoolOf>]) => {
+      learner.apiMetrics.elsewhere(generatedLearnerId, ...selected)
+      await page.goto(`${server.baseUrl}/?start=coach`)
+      await page.addStyleTag({ url: `${server.baseUrl}/src/index.css` })
+      await page.getByTestId('kept-course').first().waitFor()
+      await fits(view)
+    }
+    await fitsWithOthers('courses', '')
+    learner.apiMetrics.elsewhere(generatedLearnerId, LINEAR_ALGEBRA)
+    await fitsWithOthers('durationModel', CANONICAL_GYMNASIUM_ROOT_ID, schoolOf({ jurisdiction: 'DE-HE' }))
     noErrors(learner, `${language} layout`)
     await context.close()
     return found
@@ -77,4 +96,4 @@ try {
   await server.close()
 }
 
-console.log(`learning start layout UI tests passed (8 pages, ${WIDTHS.length} widths, 2 languages)`)
+console.log(`learning start layout UI tests passed (11 pages, ${WIDTHS.length} widths, 2 languages)`)

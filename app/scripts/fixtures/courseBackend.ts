@@ -4,23 +4,29 @@ import { CANONICAL_GYMNASIUM_ROOT_ID as ROOT } from '../../src/utils/curriculumD
 import type { PersonalizationOption, PersonalizationPlan } from '../../src/utils/personalCurriculumEditorApi'
 
 type Given = { groupId: string; selectedOptions: PersonalizationOption[] }
-export const MATHS = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', BIOLOGY = '08a43a1b-d97e-522c-9dfa-c950a493364e'
-const NAMES: Record<string, string> = { [MATHS]: 'Mathematik', [PHYSICS]: 'Physik', [BIOLOGY]: 'Biologie' }
+export const MATHS = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', BIOLOGY = '08a43a1b-d97e-522c-9dfa-c950a493364e', ECONOMICS = '605bdaf6-32d5-56fd-8d92-5a80c2fd2901'
+/** The subjects of this backend in its order. */
+const SUBJECTS = [MATHS, PHYSICS, BIOLOGY, ECONOMICS]
+const NAMES: Record<string, string> = { [MATHS]: 'Mathematik', [PHYSICS]: 'Physik', [BIOLOGY]: 'Biologie', [ECONOMICS]: 'Wirtschaftswissenschaften' }
 const option = (groupId: string, answer: string, extra: Partial<PersonalizationOption> = {}): PersonalizationOption => ({
   optionId: `${groupId}:${extra.landscapeId ?? ''}:${answer}`, stageId: groupId, groupId, groupInstanceId: groupId, landscapeId: ROOT, landscapeLabel: 'Gymnasium (Deutschland)',
   filterId: null, filterLabel: null, scopeKey: null, scopeValue: null, scopeLabel: null, kind: 'VALUE', ...extra })
 const scope = (groupId: string, answer: string) => option(groupId, answer, { kind: 'SCOPE_VALUE', scopeKey: groupId, scopeValue: answer, scopeLabel: answer })
+const place = ({ landscapeId }: PersonalizationOption) => SUBJECTS.indexOf(landscapeId ?? '')
+const named = ({ groupId, selectedOptions }: Given) => ({ stageId: groupId, stageLabel: groupId, groupId, groupLabel: groupId, groupInstanceId: groupId, selectedOptions })
 /** The Länder of this backend and the ways to the Abitur that they have. */
 export const durations: Record<string, string[]> = { 'DE-HE': ['G8', 'G9'], 'DE-NW': ['G9'], 'DE-SL': ['G9'], 'DE-BW': [] }
 
 /**
- * A backend in small: it asks the questions of the Gymnasium in its own order and reopens one with everything that follows. The
- * stage stays when an earlier answer changes, as in the real one.
+ * A backend in small: it asks the questions of the Gymnasium in its own order and reopens one with everything that depends on it. So
+ * the stage stays when an earlier answer changes, and a level stays when that of another subject does, as in the real one.
  */
 export class CourseBackend {
   /** With `asksMore` the last question is one that only the general editor knows. */
   private readonly asksMore: boolean
   constructor(asksMore = false) { this.asksMore = asksMore }
+  /** A setup of an earlier version: it counts as complete, and only the general editor can open it. */
+  legacy = false
   given: Given[] = []; selected: PersonalizationOption[] = []; keptStage: Given | null = null; calls: string[] = []
   private answerOf(groupId: string) { return this.given.find(entry => entry.groupId === groupId)?.selectedOptions[0] }
   private open(): { groupId: string; options: PersonalizationOption[] } | null {
@@ -31,7 +37,7 @@ export class CourseBackend {
     if (!this.answerOf('stage')) return { groupId: 'stage', options: ['SekI', 'SekII', 'CrossStage'].map(value => scope('stage', value)) }
     const upper = this.answerOf('stage')?.scopeValue !== 'SekI'
     if (!this.answerOf('subject')) {
-      const offered = [MATHS, PHYSICS, BIOLOGY].filter(id => !(id === BIOLOGY && land === 'DE-SL' && upper) && !this.selected.some(entry => entry.landscapeId === id))
+      const offered = SUBJECTS.filter(id => !(id === BIOLOGY && land === 'DE-SL' && upper) && !this.selected.some(entry => entry.landscapeId === id))
       return { groupId: 'subject', options: [...offered.map(id => option('subject', id, { landscapeId: id, landscapeLabel: NAMES[id] })),
         ...(this.selected.length ? [option('subject', 'finish', { kind: 'COMPLETE_GROUP', landscapeId: null, landscapeLabel: null })] : [])] }
     }
@@ -45,25 +51,36 @@ export class CourseBackend {
   plan(): PersonalizationPlan {
     const open = this.open()
     const given = new Set([...this.given.map(({ groupId }) => groupId), open?.groupId])
+    // The levels behind the one that is asked wait for their turn.
+    const isWaiting = ({ groupId, selectedOptions }: Given) => groupId === 'subjectProfile' && open?.groupId === groupId && place(selectedOptions[0]) > place(open.options[0])
+    const preserved = [...this.keptStage ? [this.keptStage] : [], ...this.given.filter(isWaiting)]
     this.asked = [...this.asked.filter(({ groupId }) => given.has(groupId ?? '')), ...open?.options.filter(({ kind }) => kind !== 'COMPLETE_GROUP') ?? []]
     return { stage: open ? 'SELECTION' : 'COMPLETE', stageId: open?.groupId ?? null, stageLabel: open?.groupId ?? null, groupId: open?.groupId ?? null, groupLabel: open?.groupId ?? null,
       groupInstanceId: open?.groupId ?? null, minSelections: open ? 1 : 0, maxSelections: open?.groupId === 'subject' ? 20 : open ? 1 : 0, selectedCount: this.selected.length,
       options: open?.options ?? [], displayOptions: open?.options ?? [], navigationOptions: this.asked, currentSelectedOptions: this.selected, currentRewindId: open ? `rewind-${open.groupId}` : null,
-      completedDecisions: this.given.map(({ groupId, selectedOptions }, index) => ({ rewindId: `${groupId}#${index}`, stageId: groupId, stageLabel: groupId, groupId, groupLabel: groupId, groupInstanceId: groupId, selectedOptions })),
-      preservedDecisions: this.keptStage ? [{ stageId: 'stage', stageLabel: 'stage', groupLabel: 'stage', groupInstanceId: 'stage', ...this.keptStage }] : [],
-      pendingDecisions: [], canReopenMigratedPersonalization: false, problemCode: null }
+      completedDecisions: this.given.flatMap((entry, index) => isWaiting(entry) ? [] : { rewindId: `${entry.groupId}#${index}`, ...named(entry) }),
+      preservedDecisions: preserved.map(named),
+      pendingDecisions: [], canReopenMigratedPersonalization: this.legacy, problemCode: null }
   }
   answer(optionId: string) {
     const open = this.open(), chosen = open?.options.find(entry => entry.optionId === optionId)
     assert(open && chosen, `the page may only send an offered answer: ${optionId}`)
     this.calls.push(chosen.kind === 'COMPLETE_GROUP' ? 'finish' : `${open.groupId}=${chosen.scopeValue ?? chosen.filterId ?? NAMES[chosen.landscapeId ?? '']}`)
-    if (open.groupId === 'subject' && chosen.kind !== 'COMPLETE_GROUP') { this.selected.push(chosen); return }
+    if (open.groupId === 'subject' && chosen.kind !== 'COMPLETE_GROUP') { this.selected = [...this.selected, chosen].sort((one, other) => place(one) - place(other)); return }
     this.given.push({ groupId: open.groupId, selectedOptions: open.groupId === 'subject' ? this.selected : [chosen] }); this.selected = []
+    const levels = this.given.filter(({ groupId }) => groupId === 'subjectProfile').sort((one, other) => place(one.selectedOptions[0]) - place(other.selectedOptions[0]))
+    this.given = this.given.map(entry => entry.groupId === 'subjectProfile' ? levels.shift()! : entry)
   }
   reopen(rewindId: string) {
     this.calls.push(`reopen ${rewindId.replace(/#.*/u, '')}`); this.selected = []
     if (rewindId.startsWith('rewind-')) return
-    const index = Number(rewindId.split('#')[1]), removed = this.given.splice(index)
+    const index = Number(rewindId.split('#')[1])
+    if (this.given[index].groupId === 'subjectProfile') {
+      // Only the last question depends on a level.
+      this.given = this.given.filter((entry, at) => at !== index && entry.groupId !== 'extensionScope')
+      return
+    }
+    const removed = this.given.splice(index)
     const stage = removed.find(({ groupId }) => groupId === 'stage')
     if (stage && removed[0] !== stage) this.keptStage = stage
   }

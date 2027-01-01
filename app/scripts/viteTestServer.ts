@@ -34,6 +34,9 @@ export const startViteTestServer = async (
         middlewareMode: true,
         hmr: false,
         ws: false,
+        // These isolated tests never reload source changes. Watching the
+        // full asset catalog can exhaust inotify before the first page loads.
+        watch: null,
       },
     })
   } catch (error) {
