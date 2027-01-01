@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>SkillPilot · sheets of the quickstart</title>
+<!--
+  What the quickstart shows beside the pages of SkillPilot itself: photos of Claude, and an excerpt from a recorded
+  session in our own layout. app/scripts/captureQuickstartImages.ts photographs these sheets for the guide and the film.
+  The chats quote two test sessions of 26 December 2026 with Claude as the coach and a simulated learner on a local
+  backend. "…" marks an omission, and the line between two bubbles stands for the problems in between. Their sources:
+  curricula/DE/Gymnasium/quality/building-blocks/mathematik/place-value-in-natural-numbers-chat-autopilot.json and, for
+  Linear Algebra, the session of linear-algebra-session.html.
+-->
+<link rel="stylesheet" href="../../../../app/node_modules/katex/dist/katex.min.css">
+<script src="../../../../app/node_modules/katex/dist/katex.min.js"></script>
+<style>
+  @font-face { font-family: Caveat; font-weight: 400 700; src: url(../../../../app/public/fonts/caveat-latin-wght.woff2) format('woff2') }
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1180px; height: 760px; overflow: hidden; color: #26323d; background: radial-gradient(#d9d2c2 1.7px, transparent 2px) 4px 6px / 44px 44px #f7f5f0; font: 500 25px/1.38 Lato, sans-serif }
+  main { position: absolute; inset: 0 }
+  svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+  .origin { position: absolute; left: 40px; right: 40px; bottom: 20px; color: #5d6873; font-size: 15.5px; line-height: 1.35 }
+
+  /* A photo of Claude and where in Claude it was taken. */
+  .photo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 0 40px 44px }
+  .photo ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; padding: 0; list-style: none }
+  .photo li { display: flex; align-items: center; gap: 13px; font: 700 39px/1.1 Caveat; color: #3b2b17 }
+  .photo li > svg { flex: none; width: 34px; height: 26px; margin: 4px -2px 0; stroke-width: 2.6 }
+  .photo li > i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); font: 800 22px/1 Lato }
+  .photo figure { padding: 13px; border-radius: 10px; background: #fff; box-shadow: 0 16px 40px -14px rgb(38 50 61 / 55%), 0 1px 3px rgb(38 50 61 / 25%); transform: rotate(-.7deg) }
+  .photo img { display: block; border-radius: 4px }
+  .photo figure > div { position: relative }
+  .photo b { position: absolute }
+
+  .chat { display: grid; grid-template-columns: 712px 350px; gap: 0 34px; align-content: start; padding: 32px 42px 0 }
+  /* In the film a line of words lies over the lower edge. */
+  .chat .origin { bottom: 78px }
+  .talk { display: grid; gap: 15px }
+  .turn { display: flex; align-items: flex-end; gap: 12px }
+  .turn > i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid #fff; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #3f8fd4, #1f6fb2); box-shadow: 0 5px 14px -5px rgb(38 50 61 / 55%) }
+  .turn > i > svg { width: 22px; height: 22px }
+  .turn > div { max-width: 620px; padding: 14px 21px 15px; border-radius: 24px 24px 24px 7px; color: #12355b; background: #dcebfb; box-shadow: 0 8px 22px -12px rgb(38 50 61 / 50%) }
+  .turn p + p { margin-top: 9px }
+  .turn b { font-weight: 800 }
+  .learner { flex-direction: row-reverse }
+  .learner > i { color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b) }
+  .learner > div { border-radius: 24px 24px 7px 24px; color: #3b2500; background: #ffe3a3 }
+  .later { display: flex; align-items: center; gap: 16px; padding: 0 60px; color: #6b6354; font: 700 25px/1 Caveat }
+  .later::before, .later::after { content: ''; flex: 1; border-top: 3px dotted #c9bfa9 }
+  .katex { font-size: 1.05em }
+  .keep { white-space: nowrap }
+
+  /* The card of the goal, as it lies on the map. */
+  .goal { position: relative; align-self: start; margin-top: 46px; border: 4px solid #f5a30b; border-radius: 22px; background: #fff; box-shadow: 0 9px 0 -1px #f7cd80, 0 22px 34px -14px rgb(38 50 61 / 50%) }
+  .goal img { display: block; width: 100%; height: 196px; border-radius: 17px 17px 0 0; object-fit: cover; object-position: var(--part, 50% 50%); background: #fffaf1 }
+  .goal strong { display: block; padding: 13px 18px 16px; font-size: 21px; line-height: 1.27; font-weight: 800 }
+  .goal small { position: absolute; left: 50%; top: -25px; padding: 7px 20px 8px; border-radius: 22px; white-space: nowrap; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); font-size: 18px; line-height: 1.2; font-weight: 800; transform: translateX(-50%) }
+  .goal > i { display: none; position: absolute; right: -19px; bottom: -19px; place-items: center; width: 58px; height: 58px; border: 5px solid #fff; border-radius: 50%; color: #fff; background: #2f9e44; box-shadow: 0 6px 16px -5px rgb(38 50 61 / 60%) }
+  .goal > i > svg { width: 30px; height: 30px; stroke-width: 3.4 }
+  .saved .goal { border-color: #2f9e44; box-shadow: 0 9px 0 -1px #a8d6b1, 0 22px 34px -14px rgb(38 50 61 / 50%) }
+  .saved .goal small { color: #fff; background: #2f9e44 }
+  .saved .goal > i { display: grid }
+</style>
+<main></main>
+<script>
+  const sign = path => `<svg viewBox="0 0 24 24">${path}</svg>`
+  const coach = sign('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>')
+  const learner = sign('<circle cx="12" cy="8" r="4.4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>')
+  const arrow = '<svg viewBox="0 0 34 26"><path d="M3 14c8-2 17-2 27-1M22 5c3 3 5 5 8 8-3 2-6 5-8 8"/></svg>'
+  const check = sign('<path d="m5 12.5 4.6 4.6L19.5 7.2"/>')
+  const tex = text => text.replace(/\$([^$]+)\$/gu, (_, formula) => katex.renderToString(formula, { throwOnError: true }))
+  const turn = (who, html) => `<div class="turn ${who === learner ? 'learner' : 'coach'}"><i>${who}</i><div>${tex(html)}</div></div>`
+
+  const texts = {
+    de: {
+      'claude-marketplace': { way: ['Einstellungen → Plugins → Hinzufügen', '„Marketplace hinzufügen“'], width: 830, here: [.776, .85, .18, .078] },
+      'claude-connector': { way: ['SkillPilot Coach hinzufügen', 'Konnektor „skillpilot“ verbinden'], width: 1040, here: [.02, .6, .36, .28] },
+      'claude-start-message': { way: ['Die Startnachricht ist schon da', 'Prüfen und absenden'], width: 1040, here: [.918, .8, .055, .147] },
+      host: 'Claude-Webansicht vom 13. September 2026', hidden: 'Claude-Webansicht vom 13. September 2026 · Die Sitzungskennung ist verdeckt.',
+      goal: 'Dezimalsystem als Stellenwertsystem erklären und vergleichen', now: 'Dein Lernziel', saved: 'Gespeichert',
+      picture: '../../../../curricula/DE/Gymnasium/visualizations/mathematik/624764d6-becd-5f9b-ada3-0d4f9d143073/624764d6-becd-5f9b-ada3-0d4f9d143073.jpg', part: '0% 50%',
+      origin: 'Aus einer Testsitzung vom 26. Dezember 2026 mit dem echten Coach und einer simulierten lernenden Person, gekürzt, in eigener Darstellung.',
+      turns: [
+        turn(coach, '<p>10 Marken kommen in eine Tüte, 10 Tüten in eine Schachtel und 10 Schachteln in eine Kiste. … Du hast <b class="keep">4 747</b> Marken und packst so viel wie möglich zusammen.</p><p><b>Wie viele Kisten, Schachteln, Tüten und einzelne Marken bekommst du?</b></p>'),
+        turn(learner, '<p>4747 Marken ergeben <b>4 Kisten, 7 Schachteln, 4 Tüten und 7 einzelne Marken</b>. …</p>'),
+        turn(coach, '<p>Alles richtig, und gut erklärt …</p>') + '<div class="later">eine Aufgabe später</div>'
+          + turn(coach, '<p>Sehr gut, alles richtig. … Du beherrschst das Lernziel …, und es ist <b>gespeichert</b>.</p>'),
+      ],
+    },
+    en: {
+      'claude-marketplace': { way: ['Settings → Plugins → Add', '“Add marketplace”'], width: 880, here: [.881, .83, .076, .087] },
+      'claude-connector': { way: ['Add SkillPilot Coach', 'Connect “skillpilot”'], width: 1040, here: [.02, .6, .36, .28] },
+      'claude-start-message': { way: ['Your start message is ready', 'Review it and send it'], width: 1040, here: [.918, .715, .055, .147] },
+      host: 'Claude Web, September 13, 2026', hidden: 'Claude Web, September 13, 2026 · The session ID is hidden.',
+      goal: 'Read and write vector components', now: 'Your goal', saved: 'Saved',
+      picture: '../../../../curricula/US/MIT_OCW/18.06-aligned/static/assets/goal-visualizations/mit-1806/u0-coordinates.png', part: '50% 50%',
+      origin: 'Excerpt from a test session with the real coach on December 26, 2026, shortened and set in our own layout. A simulated learner gave the answers.',
+      turns: [
+        turn(coach, '<p>An arrow that goes <b>2 units left and 3 units up</b> has components $(-2, 3)$. …</p><p><b>Your turn:</b> … An arrow starts at the origin and goes <b>4 units right and 1 unit down</b>. What are its components?</p>'),
+        turn(learner, '<p>$(4, 1)$</p>'),
+        turn(coach, '<p>… nearly there. … The arrow goes <b>1 unit down</b>, and down means a <b>negative</b> <span class="keep">$y$-component</span>. So the components are $(4, -1)$.</p>') + '<div class="later">a few problems later</div>'
+          + turn(coach, '<p>… “Read and write vector components” is mastered and <b>saved</b>.</p>'),
+      ],
+    },
+  }
+
+  const main = document.querySelector('main')
+  /** Shows a photo of Claude, or the chat with its first turns. The film points at the place that has `data-here`. */
+  window.show = async (scene, language) => {
+    const text = texts[language], turns = Number(/^chat-(\d)$/u.exec(scene)?.[1])
+    document.documentElement.lang = language
+    if (turns) {
+      main.className = `chat${turns === text.turns.length ? ' saved' : ''}`
+      main.innerHTML = `<div class="talk">${text.turns.slice(0, turns).join('').replace(/^(.*)<div>/su, '$1<div data-here>')}</div>
+        <div class="goal"><small>${turns === text.turns.length ? text.saved : text.now}</small><img src="${text.picture}" style="--part: ${text.part}" alt=""><strong>${text.goal}</strong><i>${check}</i></div>
+        <p class="origin">${text.origin}</p>`
+    } else {
+      const { way, width, here } = text[scene]
+      main.className = 'photo'
+      main.innerHTML = `<ol>${way.map((step, index) => `<li><i>${index + 1}</i>${step.replaceAll(' → ', arrow)}</li>`).join('')}</ol>
+        <figure><div><img src="../../../../docs/quickstart/quickstart-${scene}.${language}.webp" style="width: ${width}px" alt=""><b data-here style="${['left', 'top', 'width', 'height'].map((side, index) => `${side}: ${100 * here[index]}%`).join('; ')}"></b></div></figure>
+        <p class="origin">${scene === 'claude-start-message' ? text.hidden : text.host}</p>`
+    }
+    await Promise.all([...document.images].map(image => image.decode()))
+    await document.fonts.ready
+  }
+</script>
+</html>

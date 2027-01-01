@@ -22,7 +22,7 @@
 .film-line[data-who="coach"] .film-says { border-radius: 24px 24px 6px 24px; color: #12355b; background: #dcebfb; }
 .film-line[data-who="coach"] .film-face { color: #fff; background: linear-gradient(180deg, #3f8fd4, #1f6fb2); }
 .film-line[data-who="narrator"] { justify-content: center; }
-.film-line[data-who="narrator"] .film-says { border-radius: 24px; color: #26323d; background: rgb(255 255 255 / 92%); font: 700 clamp(26px, 2.4vw, 38px)/1.2 'Caveat', 'Segoe Print', cursive; text-align: center; }
+.film-line[data-who="narrator"] .film-says { border-radius: 24px; color: #26323d; background: rgb(255 255 255 / 92%); font: 700 clamp(26px, 2.4vw, 38px)/1.2 'Caveat', 'Segoe Print', cursive; text-align: center; text-wrap: balance; }
 
 .film-controls { position: absolute; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 10px; width: min(calc(100% - 32px), 720px); padding: 4px 6px; border-radius: 26px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); transform: translateX(-50%); }
 .film-toggle, .film-sound, .film-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #26323d; cursor: pointer; }
@@ -69,7 +69,9 @@
   .film-top:has(.film-link) { flex-wrap: wrap; }
   .film-link { padding: 0 12px; font-size: 13px; }
   .film-link ~ .film-title { order: 1; }
-  .film-title { gap: 8px; padding: 2px 12px 3px; font-size: 10.5px; }
+  .film-title { flex-wrap: wrap; gap: 0 8px; padding: 2px 12px 3px; font-size: 10.5px; }
+  /* Beside a long title there is no room for the origin, so it goes below. */
+  .film-title > span { flex: 1 1 160px; }
   .film-title > strong { font-size: 20px; }
   .film-words { bottom: 76px; padding: 0 12px; }
   .film-line { gap: 8px; }

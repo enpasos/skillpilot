@@ -707,8 +707,10 @@ Claude or about the curricula that happen to exist already. They are examples
   browser as well. There, opening a page of one language stores that language.
 - **Quickstart.** The English page leads to the first problem in Linear
   Algebra, the German one to the first problem at the Gymnasium. Their text,
-  pictures and videos therefore differ on purpose. How the English edition is
-  made stands in `docs/quickstart/video-production.md`.
+  pictures and films therefore differ on purpose. Since 1 January 2027 both
+  stand in the design of the home page, and the browser draws the film from
+  photos of the current pages. Whoever changes the home page or the setup takes
+  these photos anew (`docs/quickstart/video-production.md`).
 - **Honest pictures.** A picture of a learning session says where it comes
   from: a recorded session, its coach, a simulated learner, our own layout,
   waiting time cut. A drawn map shows real goals with all prerequisites the

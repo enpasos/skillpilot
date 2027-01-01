@@ -7,8 +7,7 @@ import { GeminiStart } from './GeminiStart'
 import { PersonalCurriculumEditor } from './PersonalCurriculumEditor'
 import { SkillpilotIdFilePasswordDialog } from './SkillpilotIdFilePasswordDialog'
 import { LearnerDataManagementDialog } from './LearnerDataManagementDialog'
-import { ThemeToggle } from './ThemeToggle'
-import { ArrowLeft, ArrowRight, Github, Layers, LoaderCircle, School, Send, Compass, ExternalLink, KeyRound, Bot, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Layers, LoaderCircle, School, Compass, ExternalLink, KeyRound, Bot, Plus } from 'lucide-react'
 import { asksForCurriculumChoice, courseOfAddress, schoolLevels, schoolSubjectTitle, startPageCourses } from '../utils/publicLearningMap'
 
 type Role = 'learner' | 'trainer' | 'explorer'
@@ -27,10 +26,10 @@ interface SessionSetupProps {
 }
 
 import { useTranslation } from '../hooks/useTranslation'
-import { LanguageToggle } from './LanguageToggle'
 import { useLanguage } from '../contexts/LanguageContext'
 import { PublicLandingPanels } from './PublicLandingPanels'
 import { PublicLandingFooter } from './PublicLandingFooter'
+import { StartPageBar } from './StartPageBar'
 import {
   hasAcceptedCurrentTerms,
 } from '../utils/legalTermsAcceptance'
@@ -1592,25 +1591,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
 
   return (
     <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative px-4 pt-3 pb-5 sm:px-8 sm:pt-4 lg:px-10 ${showsStartPage ? 'public-landing-page' : 'learning-start-page lum-palette'}`}>
-      <div className="w-full flex justify-between items-center mb-3 gap-2 max-w-[1440px] sm:mb-4">
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <Send size={30} strokeWidth={2} className="h-6 w-6 sm:h-[30px] sm:w-[30px] text-amber-500" aria-hidden="true" />
-          <h1 className="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-text-primary">SkillPilot</h1>
-        </div>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <a
-            href="https://github.com/enpasos/skillpilot"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-secondary hover:text-text-primary transition-colors"
-            title="SkillPilot on GitHub"
-          >
-            <Github size={20} />
-          </a>
-          <LanguageToggle />
-          <ThemeToggle />
-        </div>
-      </div>
+      <StartPageBar />
 
       <div className="flex-grow flex flex-col items-center w-full max-w-[1440px]">
         {showsStartPage ? (
