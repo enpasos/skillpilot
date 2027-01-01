@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:0c899cf9355fe02ee1b879105dc224ee4d84f915b91624ad9357d6799564b49e
+Closing task: Rinse water for microchips (2db0e4bc-5bff-5253-b13e-93c2ccaee26f)
+Read with its idea comics: q3-01-autoprotolyse-und-ionenprodukt
+The texts of the block are unchanged since the former reading (even-pure-water-contains-ions-acceptance-2026-12-24.md); the comics are new or changed.
+
+Idea comics: Both pictures and both sheet texts give pH $7.0$ with $10^{-7}$ mol/L and pH $4.0$ with $10^{-4}$ mol/L oxonium ions, so $c(\mathrm{OH^-})=10^{-14}/10^{-4}=10^{-10}$ mol/L, as printed. The meter value $0.055$ µS/cm fits $10^{-7}$ mol/L of each ion: with textbook molar ionic conductivities of about $350$ and $199$ S·cm²/mol I get $0.055$ µS/cm. The value $c(\mathrm{H_2O})\approx55.4$ mol/L follows from $997/18.0=55.4$. For the washing-soda solution I get $c(\mathrm{H_3O^+})=10^{-11}$ mol/L, pOH $3.0$ and $c(\mathrm{OH^-})=10^{-3}$ mol/L; for $100$ °C $\sqrt{5.5\cdot10^{-13}}=7.42\cdot10^{-7}$ and pH $6.13$, all as on the sheets. In both drawings the dashed arrow runs from an H atom of the left water molecule (acid) to the O atom of the right one (base); the products show three H atoms with a plus sign and one H atom with a minus sign, so atoms and charges balance. The pictures contain no axes, plotted points or vectors to measure.
+
+Acceptance: In part A the filter ions recombine to water in the reverse reaction and autoprotolysis forms new ones; $972/18.0=54.0$ mol/L gives $K_\mathrm{W}=8.6\cdot10^{-17}\cdot54.0^2=2.51\cdot10^{-13}$ mol²/L², so the table entry is $25$. For pH $6.5$ I get $K_\mathrm{W}=1.0\cdot10^{-13}$ mol²/L²; the table temperatures $40$, $50$, $60$, $70$ and $80$ °C correspond to neutral pH $6.77$, $6.63$, $6.51$, $6.40$ and $6.30$, so only $60$ °C fits the rounded reading. In part B $c(\mathrm{H_3O^+})=1.26\cdot10^{-7}$ and $c(\mathrm{OH^-})=4.37\cdot10^{-7}$ mol/L, so the water is alkaline, and pure water would have pH $6.63\approx6.6$. The comic hands over no performance: it does not mention $K_c$, the fate of the filter ions or the step from pH to temperature. Its $100$ °C case ends in neutral, whereas part B ends in alkaline, so copying that verdict fails the core of B. A learner who omits any one of A1, A2, A3 or B reaches at most $9$ of $12$ points, below the pass mark of $10$. A learner who shows only the four cores reaches $4\cdot2.5=10$ points and just passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, German picture, subtitle: "Wie die Eigenprotolyse des Wassers das chemische Gleichgewicht bestimmt" uses a word that the lesson does not use and suggests that autoprotolysis determines an equilibrium, although it is itself the equilibrium reaction.
+- Comic, German picture, panel 3, heading "Wasser als Ampholyt": The descender of the letter p is cut off, so the key term is hard to read; this is also visible in the enlarged part.
+- Comic, German picture, panel 1, speech bubble: "Minimalste Restleitfähigkeit" puts a superlative on a word that already means smallest, and the label beside it calls the same quantity "Eigenleitfähigkeit".
+- Goal image description and comic panel 3, both languages: In the goal image the right water molecule gives the proton to the left one, in the comic the left one gives it to the right one. Both are correct, but they stand at the same goal without a comment.
+- Comic sheet texts, field prerequisites, both languages: The name is spelled "Brönsted" in German and "Bronsted" in English, while the prior goal uses "Brønsted".

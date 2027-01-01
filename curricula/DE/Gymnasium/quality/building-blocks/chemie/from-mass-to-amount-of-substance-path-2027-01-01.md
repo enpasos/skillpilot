@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:0a362f6a7747972c4008224b53ec90221b3af6b784de0c83c8397a00024674e3
+Closing task: Nitrogen for the wheat (ef6269e8-85c0-56cf-be2f-260e9531a9ee)
+Read with its idea comics: e1-01-molare-masse-stoffmenge
+The texts of the block are unchanged since the former reading (from-mass-to-amount-of-substance-path-2026-12-24.md); the comics are new or changed.
+
+Idea comics: Recalculated in both languages: $M(H_2O)=18$, $M(Ca(OH)_2)=40+2\cdot17=74$, $M(CaSO_4\cdot2\,H_2O)=136+36=172$ and $M(C_6H_{12}O_6)=72+12+96=180$, all in g/mol, and $207/18=11.5$; these match the pictures and sheet texts. The example $9.0/180=0.050$ mol is correct, and so is the closing question with $M(Mg(OH)_2)=24+34=58$ g/mol, $n=1.45/58=0.025$ mol and, after halving, $0.725$ g and $0.0125$ mol. In the enlarged German chart the bars measure about 54, 218, 506, 530 and 608 px from the axis, which is 2.9 to 3.0 px per g/mol for all five. In the enlarged English chart the heights are about 35, 142, 332, 347 and 400 px, which is 1.9 px per g/mol for all five, so both charts are to scale. One mole of lead fills $207/11.3\approx18.3$ cm³, which fits the 18 cm³ of water beside it, and the balance displays 18.0 g and 207.0 g match their labels. The formula triangle and $n=m/M \Leftrightarrow m=n\cdot M$ are correct.
+
+Path: The prior goals supply the mole as a count of specified particles (about $6\cdot10^{23}$), the reading of symbols and indices, and constant mass ratios. The lesson introduces the unit u, $M=m/n$, the bracket rule, the formula unit, crystal water, the mass share $72/180=40\,\%$ and both directions $n=m/M$ and $m=n\cdot M$. The comic uses the same water and lead portions, the same examples $Ca(OH)_2$, gypsum and glucose and the same symbols, and adds only $Mg(OH)_2$ as a new case of the bracket rule. The exercise on iron tablets practises the way from salt mass through amount to element mass and share ($152$ mg, $56$ mg, $37\,\%$) and the comparison at equal amount ($446$ mg), which prepares the fertiliser part. The crystal part needs $M=m/n$ and the counting of water after the dot, both taught in the lesson. Part B rests on the lesson's size check that a portion lighter than one mole has $n<1$ mol and on its reading of 9 g as one twentieth of a mole.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- German comic, panel 3, chart heading: The heading "Molare Masse M bei n = 1,0 mol" sounds as if $M$ depended on the amount, while rule 4 beside it says that $M$ stays constant. Only the masses in parentheses belong to $n=1.0$ mol.
+- Panel 1, board text in both languages: "11,5× schwerer" and "11.5× heavier" can be read as an increase by 11.5 times, which would be a factor of 12.5. The titles correctly say "11,5-mal so schwer" and "11.5 Times the Mass".
+- German comic, panel 1, labels below the balances: The labels "1,0 mol H₂O ·" and "1,0 mol Pb ·" end with a stray dot. In this block a dot after a formula means attached crystal water, as in $CaSO_4\cdot2\,H_2O$.
+- English comic, panel 3, text below the glucose bar: Four bars carry "1.0 mol → mass", but below the 180 g/mol bar stands $9.0\,g/(180\,g/mol)=0.050$ mol. The calculation is correct, but the row changes its meaning and the bar could be taken for the 9.0 g portion.
+- German comic, panel 3, chart and example: The picture says "Glucose", while the German lesson and the German sheet text say "Traubenzucker". The German lesson does not introduce the word "Glucose"; only the formula links the two.
