@@ -1,3 +1,4 @@
+import { chatGptDirectoryUrl } from '../coachVariants/openAiMcp/directory'
 import type { LabelLanguage } from './filterLabels'
 
 export type CoachMatrixStatus =
@@ -604,7 +605,9 @@ const englishGroups: CoachMatrixGroup[] = [
 
 const germanCopy: CoachProviderMatrixCopy = {
   title: 'Welcher Zugang passt zu mir?',
-  intro: 'Die Claude-Beta läuft weiter. Zusätzlich kannst du den ChatGPT-Desktop-Betatest über den Git-Marketplace ausprobieren, wenn dein Konto die Plugin-Einrichtung unterstützt. Gemini ist als kontrollierter Web-Betatest mit eigens freigegebenem Zugang ergänzt; eine öffentliche Einrichtung für weitere Konten ist noch nicht bestätigt.',
+  intro: chatGptDirectoryUrl
+    ? 'Für ChatGPT öffnest du in SkillPilot „Jetzt lernen“ und wählst nach der Kurswahl „ChatGPT“. Der Vergleich unten beschreibt bei ChatGPT nur den separaten Windows-Betatest.'
+    : 'Die Claude-Beta läuft weiter. Zusätzlich kannst du den ChatGPT-Desktop-Betatest über den Git-Marketplace ausprobieren, wenn dein Konto die Plugin-Einrichtung unterstützt. Gemini ist als kontrollierter Web-Betatest mit eigens freigegebenem Zugang ergänzt; eine öffentliche Einrichtung für weitere Konten ist noch nicht bestätigt.',
   asOf: 'Stand: 6. Oktober 2026',
   featureHeading: 'Was du wissen möchtest',
   mobileFeatureHeading: 'Antworten für diesen Zugang',
@@ -620,10 +623,14 @@ const germanCopy: CoachProviderMatrixCopy = {
   },
   legendLabel: 'Bedeutung',
   startTitle: 'So startest du deine Lernsession',
-  startText: 'Installiere und verbinde das SkillPilot-Plugin nach der aktuellen Anleitung unter „Plugins“. Wähle in SkillPilot den passenden Coach und seine Startoption. Sende die vollständige Startnachricht bei Claude in einem neuen Chat. Öffne dafür bei ChatGPT Desktop einen lokalen Codex-Chat mit „Dieser Computer“ und ausgewähltem SkillPilot Coach. Für Gemini brauchst du den importierten Coach-Skill und die verbundene Custom App; aktiviere beide im neuen Chat mit „/“ und „@“. Deine Lernsession ist 24 Stunden gültig; bereite für Gemini spätestens nach 23 Stunden eine neue vor.',
+  startText: chatGptDirectoryUrl
+    ? 'Wähle in SkillPilot deinen Coach. Bei ChatGPT kannst du jetzt SkillPilot Coach einmalig installieren und verbinden. Kehre hierher zurück und starte die Lernsession. Sende die vollständige Startnachricht in einem neuen Chat mit dem gewählten Coach.'
+    : 'Installiere und verbinde das SkillPilot-Plugin nach der aktuellen Anleitung unter „Plugins“. Wähle in SkillPilot den passenden Coach und seine Startoption. Sende die vollständige Startnachricht bei Claude in einem neuen Chat. Öffne dafür bei ChatGPT Desktop einen lokalen Codex-Chat mit „Dieser Computer“ und ausgewähltem SkillPilot Coach. Für Gemini brauchst du den importierten Coach-Skill und die verbundene Custom App; aktiviere beide im neuen Chat mit „/“ und „@“. Deine Lernsession ist 24 Stunden gültig; bereite für Gemini spätestens nach 23 Stunden eine neue vor.',
   privacyTitle: 'Halte den Zugang zu deiner Lernsession privat',
   privacyText: 'Teile die vorbereitete Startnachricht und den Lernchat nicht mit anderen. Dein dauerhafter Lernstand bleibt bei SkillPilot.',
-  caveat: 'Der Windows-Vorabtest bestätigte den Lernstart im lokalen Codex-Chat. Lernen in Work und weitere Lernfunktionen werden separat erprobt. SkillPilot ist noch nicht im öffentlichen ChatGPT-App-Verzeichnis veröffentlicht. Browser, mobile App und automatische Updates für alle Konten sind nicht bestätigt. Der Gemini-Webtest bestätigt Lernkontext, Speichern und Fortsetzung für ein Google-Konto in einer separaten Testumgebung. Weitere Konten, mobile App, Voice und vollständige Karten-/Prüfungsabläufe sind noch nicht bestätigt. Anbieter können Tarife und Funktionen ändern.',
+  caveat: chatGptDirectoryUrl
+    ? 'Ob dein ChatGPT-Konto das Plugin anbietet, siehst du auf der Plugin-Seite in ChatGPT. Die Verfügbarkeit von Live kann je nach Konto und Gerät abweichen. Gemini bleibt ein kontrollierter Betatest.'
+    : 'Der Windows-Vorabtest bestätigte den Lernstart im lokalen Codex-Chat. Lernen in Work und weitere Lernfunktionen werden separat erprobt. SkillPilot ist noch nicht im öffentlichen ChatGPT-App-Verzeichnis veröffentlicht. Browser, mobile App und automatische Updates für alle Konten sind nicht bestätigt. Der Gemini-Webtest bestätigt Lernkontext, Speichern und Fortsetzung für ein Google-Konto in einer separaten Testumgebung. Weitere Konten, mobile App, Voice und vollständige Karten-/Prüfungsabläufe sind noch nicht bestätigt. Anbieter können Tarife und Funktionen ändern.',
   variants: germanVariants,
   groups: germanGroups,
   sourcesTitle: 'Offizielle Angaben der Anbieter',
@@ -641,7 +648,9 @@ const germanCopy: CoachProviderMatrixCopy = {
 
 const englishCopy: CoachProviderMatrixCopy = {
   title: 'Which access option fits me?',
-  intro: 'The Claude beta continues. You can also try the ChatGPT desktop beta through the Git marketplace if your account supports plugin setup. Gemini has been added as a controlled web beta with separately approved access; public setup for additional accounts is not yet confirmed.',
+  intro: chatGptDirectoryUrl
+    ? 'For ChatGPT, select “Start learning” on SkillPilot, choose your course and select ChatGPT. The ChatGPT columns below cover only the separate Windows beta.'
+    : 'The Claude beta continues. You can also try the ChatGPT desktop beta through the Git marketplace if your account supports plugin setup. Gemini has been added as a controlled web beta with separately approved access; public setup for additional accounts is not yet confirmed.',
   asOf: 'Status: October 6, 2026',
   featureHeading: 'What you want to know',
   mobileFeatureHeading: 'Answers for this access option',
@@ -657,10 +666,14 @@ const englishCopy: CoachProviderMatrixCopy = {
   },
   legendLabel: 'Meaning',
   startTitle: 'Start your learning session',
-  startText: 'Install and connect the SkillPilot plugin using the current guide under “Plugins”. Select the matching coach and its start option in SkillPilot. Send the complete start message in a new Claude chat. For ChatGPT Desktop, open a local Codex chat with “This Computer” and SkillPilot Coach selected. Gemini requires the imported coaching Skill and connected custom app; select both in a new chat with “/” and “@”. Your learning session is valid for 24 hours; for Gemini, prepare a new one after at most 23 hours.',
+  startText: chatGptDirectoryUrl
+    ? 'Select your coach in SkillPilot. For ChatGPT, install and connect SkillPilot Coach once. Return here to start your learning session. Send the entire start message in a new chat with the coach you chose.'
+    : 'Install and connect the SkillPilot plugin using the current guide under “Plugins”. Select the matching coach and its start option in SkillPilot. Send the complete start message in a new Claude chat. For ChatGPT Desktop, open a local Codex chat with “This Computer” and SkillPilot Coach selected. Gemini requires the imported coaching Skill and connected custom app; select both in a new chat with “/” and “@”. Your learning session is valid for 24 hours; for Gemini, prepare a new one after at most 23 hours.',
   privacyTitle: 'Keep access to your learning session private',
   privacyText: 'Do not share the prepared start message or your learning chat with other people. Your long-term learning record stays with SkillPilot.',
-  caveat: 'The initial Windows test confirmed the learning start in a local Codex chat. Learning in Work and further learning features are being tested separately. SkillPilot has not been published in the public ChatGPT app directory. Browser and mobile access, and automatic updates for every account, are not confirmed. The Gemini web test confirms learning context, saving and continuation for one Google account in a separate test environment. Additional accounts, mobile app, voice and full card/exam flows are not yet confirmed. Providers may change plans and features.',
+  caveat: chatGptDirectoryUrl
+    ? 'Check the plugin page in ChatGPT for availability in your account. Access to Live can vary by account and device. Gemini remains a controlled beta.'
+    : 'The initial Windows test confirmed the learning start in a local Codex chat. Learning in Work and further learning features are being tested separately. SkillPilot has not been published in the public ChatGPT app directory. Browser and mobile access, and automatic updates for every account, are not confirmed. The Gemini web test confirms learning context, saving and continuation for one Google account in a separate test environment. Additional accounts, mobile app, voice and full card/exam flows are not yet confirmed. Providers may change plans and features.',
   variants: englishVariants,
   groups: englishGroups,
   sourcesTitle: 'Official provider information',

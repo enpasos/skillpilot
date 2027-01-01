@@ -109,7 +109,7 @@ function CasePanel({ item, samples, checkAccess }: {
         <dt>{en ? 'Goal in progress' : 'Aktuelles Lernziel'}</dt><dd>{sample.goal ?? (en ? 'None' : 'Keines')}</dd>
         <dt>AutoPilot</dt><dd>{sample.autoPilot ? (en ? 'On' : 'Ein') : (en ? 'Off' : 'Aus')}</dd>
       </dl>
-      {terms ? <ChatGptDesktopStart webHandoff onPrepare={start} /> : <TermsAcceptance onAccepted={() => setTerms(true)} />}
+      {terms ? <ChatGptDesktopStart mode="review" onPrepare={start} /> : <TermsAcceptance onAccepted={() => setTerms(true)} />}
     </>}
     <div className="flex flex-wrap gap-2">
       {saved ? <>

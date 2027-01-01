@@ -7,7 +7,7 @@ import { createServer as createViteServer, type Plugin } from 'vite'
 export const startViteTestServer = async (
   root: string,
   fixtureEntry: string,
-  options: { plugins?: Plugin[]; mode?: string } = {},
+  options: { plugins?: Plugin[]; mode?: string; chatGptDirectoryUrl?: string } = {},
 ) => {
   const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-vite-test-'))
   let vite: Awaited<ReturnType<typeof createViteServer>>
@@ -16,6 +16,8 @@ export const startViteTestServer = async (
       root,
       cacheDir,
       configFile: false,
+      // Deployment settings must not change the availability assumed by a fixture.
+      define: { 'import.meta.env.VITE_CHATGPT_PUBLIC_PLUGIN_URL': JSON.stringify(options.chatGptDirectoryUrl ?? '') },
       mode: options.mode,
       plugins: options.plugins ?? [],
       appType: 'custom',
@@ -34,6 +36,9 @@ export const startViteTestServer = async (
         middlewareMode: true,
         hmr: false,
         ws: false,
+        // These isolated tests never reload source changes. Watching the
+        // full asset catalog can exhaust inotify before the first page loads.
+        watch: null,
       },
     })
   } catch (error) {

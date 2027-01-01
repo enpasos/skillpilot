@@ -14,6 +14,7 @@ import { Link, useLocation } from 'react-router-dom'
 
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ChatGptDesktopSetupGuide } from '../components/ChatGptDesktopSetupGuide'
+import { chatGptDirectoryUrl, chatGptSetupPath } from '../coachVariants/openAiMcp/directory'
 import { GeminiSetupGuide } from '../components/GeminiSetupGuide'
 import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
@@ -34,7 +35,9 @@ import {
 const copy = (version?: string) => ({
   de: {
     title: 'SkillPilot-Plugins',
-    subtitle: 'SkillPilot in Claude, ChatGPT Desktop oder im kontrollierten Gemini-Betatest einrichten und aktuell halten.',
+    subtitle: chatGptDirectoryUrl
+      ? 'SkillPilot in Claude, ChatGPT oder im kontrollierten Gemini-Betatest einrichten und aktuell halten.'
+      : 'SkillPilot in Claude, ChatGPT Desktop oder im kontrollierten Gemini-Betatest einrichten und aktuell halten.',
     cardTitle: 'SkillPilot Coach',
     betaNotice: version ? 'Claude-Beta ' + version : 'Claude-Beta',
     betaDescription: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED
@@ -152,7 +155,9 @@ const copy = (version?: string) => ({
   },
   en: {
     title: 'SkillPilot plugins',
-    subtitle: 'Set up SkillPilot in Claude, ChatGPT Desktop or the controlled Gemini beta and keep it current.',
+    subtitle: chatGptDirectoryUrl
+      ? 'Set up SkillPilot in Claude, ChatGPT or the controlled Gemini beta and keep it current.'
+      : 'Set up SkillPilot in Claude, ChatGPT Desktop or the controlled Gemini beta and keep it current.',
     cardTitle: 'SkillPilot Coach',
     betaNotice: version ? 'Claude beta ' + version : 'Claude beta',
     betaDescription: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED
@@ -634,7 +639,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
 export const PluginCatalogView: React.FC = () => {
   const { language } = useLanguage()
   const location = useLocation()
-  const chatGptCopy = useTranslation().startPage.login.chatGptDesktop
+  const { chatGptDesktop: chatGptCopy, chatGptDirectory: directory } = useTranslation().startPage.login
   const selectedLanguage: SupportedLanguage = language === 'en' ? 'en' : 'de'
   const [publication, setPublication] = useState<ClaudePluginPublicationIndex | null>(null)
   const text = copy(publication?.plugins[0]?.version)[selectedLanguage]
@@ -642,7 +647,7 @@ export const PluginCatalogView: React.FC = () => {
   const [requestVersion, setRequestVersion] = useState(0)
 
   useEffect(() => {
-    if (!['#claude-plugin', '#chatgpt-desktop', '#gemini'].includes(location.hash)) return
+    if (!['#claude-plugin', '#chatgpt', '#chatgpt-desktop', '#gemini'].includes(location.hash)) return
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' })
     })
@@ -682,7 +687,9 @@ export const PluginCatalogView: React.FC = () => {
 
         <nav aria-label={text.installationSurface} className="mt-6 flex flex-wrap gap-3">
           <a href="#claude-plugin" className="min-h-11 rounded-full border border-violet-400 px-4 py-2 text-sm font-semibold">Claude</a>
-          <a href="#chatgpt-desktop" className="min-h-11 rounded-full border border-sky-400 px-4 py-2 text-sm font-semibold">ChatGPT Desktop · Beta</a>
+          <a href={chatGptDirectoryUrl ? '#chatgpt' : '#chatgpt-desktop'} className="min-h-11 rounded-full border border-sky-400 px-4 py-2 text-sm font-semibold">
+            {chatGptDirectoryUrl ? directory.title : 'ChatGPT Desktop · Beta'}
+          </a>
           <a href="#gemini" className="min-h-11 rounded-full border border-teal-400 px-4 py-2 text-sm font-semibold">Gemini · {selectedLanguage === 'de' ? 'kontrollierter Betatest' : 'controlled beta'}</a>
         </nav>
 
@@ -700,6 +707,16 @@ export const PluginCatalogView: React.FC = () => {
             {text.publicationIndex}
           </a>
         </p>
+
+        {chatGptDirectoryUrl && (
+          <article id="chatgpt" className="mt-8 scroll-mt-6 space-y-4 rounded-3xl border border-sky-300 bg-sky-50/70 p-5 dark:border-sky-800 dark:bg-sky-950/25 sm:p-6">
+            <h2 className="text-xl font-semibold">{directory.title}</h2>
+            <p className="text-sm leading-relaxed text-text-secondary">{directory.guide}</p>
+            <Link to={chatGptSetupPath} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-700 px-4 py-2 text-sm font-semibold text-white">
+              {directory.openSetup}<ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </article>
+        )}
 
         <article id="chatgpt-desktop" data-testid="chatgpt-desktop-plugin-guide"
           aria-labelledby="chatgpt-desktop-plugin-title"

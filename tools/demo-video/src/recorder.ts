@@ -17,11 +17,17 @@ import {
   removeMaskSelector,
 } from "./privacy.js";
 import { invalidateRecordingCache, publishRecordingGeneration, readReusableRecording } from "./recording-cache.js";
+import {
+  coachMessage, insertCoachMessage, insertReviewReply, protectReviewChat, requireFreshChat, requireHiddenField,
+  revealReviewConversation,
+  reviewScenarioId, selectReviewCoach,
+} from "./review-handoff.js";
 import { runtimeEnvironmentValue, type RuntimeEnvironment } from "./runtime-environment.js";
 import type { DemoScenario, DemoStep, RecordingAdapter, RecordingContext, RecordingResult, TimelineEvent } from "./types.js";
 
 interface RecordingRuntimeState {
   preparedChatGptPrompt?: string;
+  verifiedForSend?: boolean;
 }
 
 const LEARNING_SESSION_ID_PATTERN = /(?<![A-Za-z0-9_-])sps_[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/gu;
@@ -179,14 +185,22 @@ export class PlaywrightRecordingAdapter implements RecordingAdapter {
       });
       browserVersion = session.browserVersion;
       page = session.page;
+      const review = scenario.id === reviewScenarioId;
+      if (review) await protectReviewChat(page, scenario);
       page.on("request", (request) => {
-        if (request.isNavigationRequest() && request.frame() === page?.mainFrame()) {
+        if (!review && request.isNavigationRequest() && request.frame() === page?.mainFrame()) {
           capturePreparedChatGptPrompt(runtimeState, request.url());
         }
       });
       page.setDefaultTimeout(scenario.browser.defaultTimeoutMs);
       page.on("dialog", async (dialog) => {
-        if (scenario.browser.dialogPolicy === "accept") await dialog.accept();
+        if (review || scenario.browser.dialogPolicy === "manual") {
+          // Leave the native decision to the operator. Time out without consent.
+          const timer = setTimeout(() => {
+            void dialog.dismiss().catch(() => undefined);
+          }, scenario.browser.defaultTimeoutMs);
+          timer.unref();
+        } else if (scenario.browser.dialogPolicy === "accept") await dialog.accept();
         else await dialog.dismiss();
       });
       video = page.video();
@@ -195,6 +209,8 @@ export class PlaywrightRecordingAdapter implements RecordingAdapter {
       const recordingStartedAt = Date.now();
 
       for (const chapter of scenario.chapters) {
+        delete runtimeState.preparedChatGptPrompt;
+        delete runtimeState.verifiedForSend;
         for (const step of chapter.steps) {
           const startedAtMs = Date.now() - recordingStartedAt;
           let click: { x: number; y: number } | undefined;
@@ -230,6 +246,8 @@ export class PlaywrightRecordingAdapter implements RecordingAdapter {
               secretInput,
             });
           } catch (error) {
+            // Playwright diagnostics can include the composer text or account menu.
+            if (review) throw new Error(`Review stopped at ${chapter.id}/${step.id} (${step.label})`);
             const failurePath = join(temporaryScreenshotsPath, `failure-${safeName(chapter.id)}-${safeName(step.id)}.png`);
             await page.screenshot({ path: failurePath, fullPage: false, animations: "disabled" }).catch(() => undefined);
             throw new Error(redactSensitiveText(
@@ -282,6 +300,7 @@ export async function executeStep(
   environment?: RuntimeEnvironment,
   runtimeState: RecordingRuntimeState = {},
 ): Promise<{ click?: { x: number; y: number }; secretInput: boolean }> {
+  const review = scenario.id === reviewScenarioId;
   switch (step.action) {
     case "goto":
       {
@@ -366,8 +385,15 @@ export async function executeStep(
         : step.value;
       if (value === undefined) throw new Error(`Missing environment variable ${step.valueFromEnv}`);
       const secretInput = step.secret ?? usesEnvironment;
-      if (secretInput) await maskLocator(locator, `secret-${step.id}`);
-      await locator.fill(value);
+      if (secretInput) {
+        if (review && new URL(page.url()).origin !== "https://skillpilot.com") {
+          throw new Error("Cannot enter a review profile outside SkillPilot");
+        }
+        await maskLocator(locator, `secret-${step.id}`);
+        if (review) await requireHiddenField(locator);
+      }
+      if (review && !secretInput) await insertReviewReply(page, locator, value);
+      else await locator.fill(value);
       return { secretInput };
     }
     case "type":
@@ -377,6 +403,20 @@ export async function executeStep(
       );
       return { secretInput: false };
     case "press":
+      if (review && (runtimeState.preparedChatGptPrompt || step.id.endsWith("-send-start"))) {
+        const prompt = runtimeState.preparedChatGptPrompt;
+        if (!runtimeState.verifiedForSend || !prompt || step.key !== "Enter" || !step.target || step.frame) {
+          throw new Error("Review start has not been verified");
+        }
+        const editor = resolveLocator(page, step.target);
+        await requireFreshChat(page, editor);
+        assertPreparedPromptContent(prompt, await coachMessage(editor));
+        delete runtimeState.preparedChatGptPrompt;
+        delete runtimeState.verifiedForSend;
+        await editor.press(step.key);
+        await revealReviewConversation(page, prompt);
+        return { secretInput: false };
+      }
       if (step.target) await resolveLocator(page, step.target, step.frame).press(step.key);
       else await page.keyboard.press(step.key);
       return { secretInput: false };
@@ -420,6 +460,13 @@ export async function executeStep(
         ...(step.timeoutMs !== undefined ? { timeout: step.timeoutMs } : {}),
       });
       await locator.scrollIntoViewIfNeeded();
+      if (review) {
+        if (new URL(page.url()).origin !== "https://skillpilot.com" || step.frame) {
+          throw new Error("Expected the first-party SkillPilot start");
+        }
+        await requireHiddenField(locator);
+        runtimeState.verifiedForSend = false;
+      }
       const prompt = await locator.inputValue();
       if ((prompt.match(LEARNING_SESSION_ID_PATTERN) ?? []).length !== 1) {
         throw new Error("The first-party start message does not contain exactly one learning session ID");
@@ -427,11 +474,23 @@ export async function executeStep(
       runtimeState.preparedChatGptPrompt = prompt;
       return { secretInput: false };
     }
+    case "selectSkillPilotCoach": {
+      if (!review || step.frame) throw new Error("Expected the review chat");
+      await selectReviewCoach(page, resolveLocator(page, step.target));
+      return { secretInput: false };
+    }
     case "fillPreparedPrompt": {
       if (!runtimeState.preparedChatGptPrompt) {
         throw new Error("No first-party start message was read for this chapter");
       }
-      await resolveLocator(page, step.target, step.frame).fill(runtimeState.preparedChatGptPrompt);
+      const editor = resolveLocator(page, step.target, step.frame);
+      if (review) {
+        if (step.frame) throw new Error("Expected the review chat");
+        await insertCoachMessage(page, editor, runtimeState.preparedChatGptPrompt);
+        assertPreparedPromptContent(runtimeState.preparedChatGptPrompt, await coachMessage(editor));
+      } else {
+        await editor.fill(runtimeState.preparedChatGptPrompt);
+      }
       return { secretInput: false };
     }
     case "assertPreparedPrompt": {
@@ -444,11 +503,14 @@ export async function executeStep(
         state: "visible",
         ...(step.timeoutMs !== undefined ? { timeout: step.timeoutMs } : {}),
       });
+      if (review) {
+        await requireFreshChat(page, locator);
+        assertPreparedPromptContent(expectedPrompt, await coachMessage(locator));
+        runtimeState.verifiedForSend = true;
+        return { secretInput: false };
+      }
       const actualPrompt = await locator.evaluate((element) => {
         const clone = element.cloneNode(true) as HTMLElement;
-        for (const chip of Array.from(clone.querySelectorAll("span[contenteditable='false']"))) {
-          if ((chip.textContent ?? "").trim() === "SkillPilot Coach v1") chip.remove();
-        }
         for (const block of Array.from(clone.querySelectorAll("br, div, li, p"))) {
           if (block.tagName === "BR") {
             block.replaceWith(document.createTextNode(" "));

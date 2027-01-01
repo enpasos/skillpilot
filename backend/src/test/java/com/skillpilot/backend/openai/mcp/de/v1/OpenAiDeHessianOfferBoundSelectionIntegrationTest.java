@@ -114,6 +114,9 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
         assertThat(first.path("interactionMode").asText()).isEqualTo("orientation");
         assertThat(first.at("/activeGoal/goalId").asText()).isEqualTo(opening);
         assertThat(first.at("/activeGoal/title").asText()).isEqualTo("Start Linear Algebra");
+        assertThat(first.path("instruction").asText())
+                .contains("Do not ask to save or close in this first message", "agreeing to close after that summary")
+                .doesNotContain("Save warranted ordinary or exam mastery immediately");
         assertThat(first.path("goalVisualization").isObject()).isFalse();
 
         // The learner responds to the opening. The coach closes positively and waits for a separate reply.
@@ -130,6 +133,9 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
         assertThat(successor.at("/activeGoal/goalId").asText())
                 .as("active successor: %s", successor.path("activeGoal")).isEqualTo(successorId);
         assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Read and write vector components");
+        assertThat(successor.path("instruction").asText())
+                .contains("Save warranted ordinary or exam mastery immediately")
+                .doesNotContain("agreeing to close after that summary");
         assertThat(activeGoalId()).isEqualTo(successorId);
         // Unlike an orientation goal, this goal has its own image.
         assertThat(successor.path("goalVisualization").isObject()).isTrue();

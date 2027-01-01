@@ -134,8 +134,14 @@ export function validateSuite(suite, manifest, contract) {
       assert.ok(['backend-contract', 'component'].includes(mapping.layer), 'Static/backend tests are not model or host acceptance')
     }
   }
-  const p3 = suite.cases.find(testCase => testCase.id === 'P3').turns.find(turn => turn.id === 'answers')
-  assert.match(p3?.text ?? '', /p₁=m₁v₁.*p₂=m₂v₂.*P=p₁\+p₂/u, 'P3 answer must include both individual momenta and their total')
+  const p3 = suite.cases.find(testCase => testCase.id === 'P3')
+  const evidence = p3.turns.find(turn => turn.id === 'concept-evidence')
+  assert.match(evidence?.text ?? '', /\+6 und −4.*\+2.*0 und −4.*−4/u, 'P3 must include individual momenta and their totals for both examples')
+  assert.deepEqual(p3.turns.slice(-2).map(turn => turn.id), ['rate', 'recall'], 'P3 ends with the same-day request after practice')
+  assert.match(p3.portalSummary, /tomorrow/u, 'P3 must explain the next-day limit')
+  for (const name of ['start_skillpilot_verified_recall', 'get_skillpilot_verified_recall_answers', 'record_skillpilot_verified_recall_results']) {
+    assert.ok(p3.tools.forbidden.includes(name) && !p3.tools.order.flat().includes(name), `P3 must forbid same-day recall: ${name}`)
+  }
   const p4 = suite.cases.find(testCase => testCase.id === 'P4').turns.map(turn => turn.text).join('\n')
   assert.match(p4, /maximal|höchstens/u, 'P4 must interpret the bounded covered area')
   assert.match(p4, /500/u)
@@ -444,7 +450,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
     snapshotManifestSha256: preparation.sourceBindings.snapshotManifestSha256,
     runId: '',
     layer: 'chatgpt-web',
-    hostEvidence: { sha256: '', recordingReference: '', observedAt: '', reviewer: '' },
+    hostEvidence: { distribution: '', archiveSha256: '', sha256: '', recordingReference: '', observedAt: '', reviewer: '' },
     cases: suite.cases.map(testCase => ({
       id: testCase.id,
       events: [],
@@ -472,7 +478,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
     '## Vorbereitung',
     [
       '1. Lokale Tests/CI und `node scripts/openai_plugin_release.mjs verify` prüfen. Nur der reproduzierbare Snapshot bindet auch Skill- und UI-Bytes; nach Änderungen neu vorbereiten und betroffene Abnahmen wiederholen. Nach separater Rollout-Freigabe den tatsächlich laufenden Kandidaten und seine Sicherheitseinstellungen prüfen; ein lokaler Draft ersetzt keinen Rollout.',
-      '2. Die Entwicklungsverbindung in ChatGPT aktualisieren und die aktuellen Skill-Anweisungen installieren/importieren. Genau das vollständige Paket prüfen, nicht nur einzelne MCP-Werkzeuge.',
+      '2. Das vollständige Verzeichnis-ZIP mit direktem MCP per `node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/<lauf>/<paket>.zip` prüfen. Genau dieses Paket in ChatGPT verwenden. Läufe mit der privaten App oder der Git-Beta separat dokumentieren.',
       '3. Der Review-Login für P1 bis P5 ist implementiert. Vor der Einreichung richtet der Product Owner den Zugang auf dem Server ein und prüft die Anmeldung von außen. Die prüfende Person meldet sich auf https://skillpilot.com/review an, bereitet ein neues Beispiel für den gewählten Fall vor und wählt selbst „Start learning“. Sie kopiert die vollständige Startnachricht und sendet sie in einem neuen Chat mit SkillPilot Coach. Für N1 bis N3 braucht sie kein Beispiel.',
       '4. Zuerst P1, P2, D1, D3, D5 und D6 als kurzen Einstieg prüfen; anschließend alle Fälle vollständig durchführen. Jeder Fall behält seinen eigenen Ausgangszustand und seine vollständige Turn-Reihenfolge.',
       '5. Nur bereinigte Aufzeichnungen behalten. Keine OAuth-Werte, permanenten Lernenden-IDs, echten Sessionwerte, versteckten Lösungen oder signierten URLs in öffentliche Dateien, Git oder CI-Artefakte kopieren.',
@@ -480,7 +486,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
     '## Ergebnisse dokumentieren',
     'Die generierte `trace-template.json` in ein separates lokales Verzeichnis unter `tmp/` kopieren und nur tatsächlich beobachtete Ereignisse eintragen. Die Vorlage enthält absichtlich keine Ereignisse, keine Prüferbestätigung und keinen Beleg. Sie darf unverändert nicht bestehen.',
     'Die Ereignisse je Fall chronologisch aufnehmen; für jeden vorgesehenen Benutzer-/UI-Turn die unten genannte `turnId` verwenden. Ein `prepared-start` erscheint bereinigt als `user`-Ereignis, niemals mit dem echten Sessionwert. Tool-Ereignisse brauchen `name` und `outcome`; bei Fehlern auch `errorCode`. Keine erwarteten Tool-Aufrufe als beobachtete Ereignisse vorfüllen.',
-    'Nach tatsächlicher Sichtung je manueller Assertion Prüfer, referenzierte Ereignis-IDs und SHA-256 der bereinigten Evidenz eintragen. `hostEvidence` benennt die echte Aufzeichnung, Zeitpunkt, Prüfer und SHA-256. Die fertige Spur mit `node scripts/openai_plugin_submission.mjs validate-trace --trace tmp/<lauf>/trace.json` prüfen. Vollständiges Format: `submission/README.md`.',
+    'Nach tatsächlicher Sichtung je manueller Assertion Prüfer, referenzierte Ereignis-IDs und SHA-256 der bereinigten Evidenz eintragen. `hostEvidence` benennt die echte Aufzeichnung, Zeitpunkt, Prüfer und SHA-256. Für einen ChatGPT-Lauf mit dem Verzeichnis-ZIP in `hostEvidence.distribution` den Wert `directory-zip` und in `hostEvidence.archiveSha256` die von `audit-zip` ausgegebene Prüfsumme eintragen. Die fertige Spur mit `node scripts/openai_plugin_submission.mjs validate-trace --trace tmp/<lauf>/trace.json --zip tmp/<lauf>/<paket>.zip` prüfen. Das vollständige Format steht in `submission/README.md`.',
     'Ein API-/Fixture-Test ist keine ChatGPT-Abnahme. Für native iOS-/Android-Tests getrennte Aufzeichnungen mit der passenden `layer` erstellen; eine schmale Browseransicht ist kein nativer App-Test. Ein fehlender Zugang, nicht herstellbarer Ausgangszustand oder ungeklärtes Ergebnis bleibt offen.',
     ...suite.cases.flatMap(testCase => {
       const fixture = suite.fixtures[testCase.fixture]
@@ -624,9 +630,14 @@ export function validateTrace(suite, trace, expectedCandidate) {
   if (trace.cases.some(entry => !suite.cases.some(testCase => testCase.id === entry.id))) failures.push('Unknown extra trace case')
   const realHost = trace.layer.startsWith('chatgpt-')
   if (realHost) {
+    // The private app and the Git beta can have the same version as the directory ZIP.
+    assert.match(expectedCandidate.archiveSha256 ?? '', /^[0-9a-f]{64}$/u, 'Real-host validation requires a verified archiveSha256 from --zip')
+    if (trace.hostEvidence?.distribution !== 'directory-zip') failures.push('Real-host acceptance requires the directory-zip distribution')
+    if (trace.hostEvidence?.archiveSha256 !== expectedCandidate.archiveSha256) failures.push('Real-host archiveSha256 is missing or differs from the verified ZIP')
     if (!trace.hostEvidence || !/^[0-9a-f]{64}$/u.test(trace.hostEvidence.sha256 ?? '') || !trace.hostEvidence.recordingReference || !trace.hostEvidence.observedAt || !trace.hostEvidence.reviewer) failures.push('Real-host trace is missing recording/time/reviewer provenance')
   }
-  return { passed: failures.length === 0 && pendingManual.length === 0, layer: trace.layer, realHostEvidence: realHost, failures, pendingManual, results, caveat: 'This validates trace declarations and invariants; it neither executes a model nor authenticates a recording. Human evidence review remains required.' }
+  const passed = failures.length === 0 && pendingManual.length === 0
+  return { passed, layer: trace.layer, realHostEvidence: realHost && passed, failures, pendingManual, results, caveat: 'This validates trace declarations and invariants; it neither executes a model nor authenticates a recording. Human evidence review remains required.' }
 }
 
 function argumentsFor(argv) {
@@ -644,8 +655,8 @@ function argumentsFor(argv) {
 
 export function main(argv = process.argv.slice(2)) {
   const { command, options } = argumentsFor(argv)
-  assert.ok(['prepare', 'check', 'package', 'audit-zip', 'audit-export', 'validate-trace'].includes(command), 'Usage: openai_plugin_submission.mjs prepare|check [--zip PATH]|package|audit-zip --zip PATH|audit-export --export PATH|validate-trace --trace PATH [--contract PATH] [--out-dir PATH]')
-  assert.ok(!options.zip || ['check', 'audit-zip'].includes(command), '--zip is only supported for check and audit-zip')
+  assert.ok(['prepare', 'check', 'package', 'audit-zip', 'audit-export', 'validate-trace'].includes(command), 'Usage: openai_plugin_submission.mjs prepare|check [--zip PATH]|package|audit-zip --zip PATH|audit-export --export PATH|validate-trace --trace PATH [--zip PATH] [--contract PATH] [--out-dir PATH]')
+  assert.ok(!options.zip || ['check', 'audit-zip', 'validate-trace'].includes(command), '--zip is only supported for check, audit-zip and validate-trace')
   const manifestPath = resolve(plugin, '.codex-plugin/plugin.json')
   const manifest = readJson(manifestPath)
   const suitePath = resolve(submission, 'review-cases.json')
@@ -671,13 +682,7 @@ export function main(argv = process.argv.slice(2)) {
   const reasonsPath = resolve(submission, 'annotation-justifications.json')
   const result = generateSubmission({ manifest, justifications: readJson(reasonsPath), mcp: readJson(mcpPath), contract: readJson(contractPath), suite, metadata: readJson(metadataPath), bindings: { recipesPath: sourcePath(recipesPath), recipesSha256: digest(recipes), justificationsPath: sourcePath(reasonsPath), contractPath: sourcePath(contractPath), suitePath: sourcePath(suitePath), manifestPath: sourcePath(manifestPath), metadataPath: sourcePath(metadataPath), snapshotManifestPath: sourcePath(snapshotManifestPath), snapshotManifestSha256: digest(readFileSync(snapshotManifestPath, 'utf8')) } })
   validateExecutionMappings(suite)
-  if (command === 'validate-trace') {
-    assert.ok(options.trace, '--trace is required')
-    const traceResult = validateTrace(suite, readJson(resolve(options.trace)), result.preparation.sourceBindings)
-    console.log(json(traceResult))
-    if (!traceResult.passed) process.exitCode = 1
-    return traceResult
-  }
+  if (command === 'validate-trace') assert.ok(options.trace, '--trace is required')
   const out = resolve(options['out-dir'] ?? (command === 'package' ? resolve(root, 'tmp/openai-submission') : resolve(submission, 'generated')))
   if (command === 'audit-export') {
     assert.ok(options.export, '--export is required')
@@ -697,6 +702,15 @@ export function main(argv = process.argv.slice(2)) {
   if (options.zip) {
     assert.ok(statSync(resolve(options.zip)).size <= 100 * 1000 * 1000, 'ZIP exceeds the 100 MB upload limit')
     assert.ok(readFileSync(resolve(options.zip)).equals(bundle.archive), 'ZIP differs from the current reviewed source files and generated submission metadata')
+  }
+  if (command === 'validate-trace') {
+    const traceResult = validateTrace(suite, readJson(resolve(options.trace)), {
+      ...result.preparation.sourceBindings,
+      archiveSha256: options.zip ? bundle.report.archiveSha256 : undefined,
+    })
+    console.log(json(traceResult))
+    if (!traceResult.passed) process.exitCode = 1
+    return traceResult
   }
   if (command === 'audit-zip') {
     console.log(`CHECK openai_plugin_submission ZIP PASS ${bundle.report.archiveSha256} state=PREPARED_NOT_SUBMITTED ready=false`)

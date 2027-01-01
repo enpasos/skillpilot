@@ -17,6 +17,8 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { requestOpenAiMcpStart } from '../src/coachVariants/openAiMcp/request'
 import { reviewSamples, type ReviewCase } from '../src/utils/reviewSample'
+import { withVerifiedSampleDeletion } from './lib/reviewSampleCleanup'
+import { orientationFindings } from './lib/reviewOrientation'
 // @ts-expect-error plain JavaScript module of the repository
 import { bindDialogSubmissionPackage } from '../../scripts/openai_dialog_eval.mjs'
 
@@ -189,7 +191,7 @@ function removeCodexSession(thread: string, cwd: string) {
 function judge(item: CaseFile, results: TurnResult[], uiSkipped: boolean) {
   const calls = results.flatMap(result => result.calls)
   const coach = calls.filter(call => call.server === server).map(call => call.tool)
-  const findings: string[] = []
+  const findings = orientationFindings(item.id, results)
   for (const result of results) if (result.error) findings.push(`turn ${result.turn}: ${result.error}`)
   for (const call of calls) {
     if (call.server !== server) findings.push(`call outside the coach connection: ${call.server} ${call.tool}`)
@@ -210,7 +212,8 @@ const storage = {
   setItem: (key: string, value: string) => { memory.set(key, value) },
   removeItem: (key: string) => { memory.delete(key) },
 }
-const fetcher: typeof fetch = (input, init) => fetch(origin + String(input), { ...init, signal: AbortSignal.timeout(60_000) })
+const fetcher = withVerifiedSampleDeletion((input, init) =>
+  fetch(origin + String(input), { ...init, redirect: 'error', signal: AbortSignal.timeout(60_000) }))
 const samples = reviewSamples(storage, 'automated-check', fetcher)
 
 const report: unknown[] = []
@@ -268,7 +271,7 @@ for (const item of cases) {
   } catch (error) {
     setupError = redact(error instanceof Error ? error.message : String(error))
   } finally {
-    if (review) {
+    if (review && samples.stored(review.id)) {
       try {
         await samples.run('delete', review)
         cleanup = samples.stored(item.id) ? 'INCOMPLETE' : 'deleted'
@@ -293,6 +296,7 @@ for (const item of cases) {
   const outcome = dryRun ? (passed ? 'DRY RUN' : 'DRY RUN FAILED') : passed ? 'PASSED' : 'FAILED'
   console.log(`${item.id} ${outcome}${dryRun || verdict.orderExact ? '' : ' (order differs from the case file)'}  cleanup: ${cleanup}`
     + (findings.length ? '\n   ' + findings.join('\n   ') : ''))
+  if (cleanup === 'INCOMPLETE') break
 }
 writeFileSync(join(outDir, 'report.json'), JSON.stringify({
   origin, endpoint, archiveSha256: packaged.report.archiveSha256, model: model ?? 'CLI default',

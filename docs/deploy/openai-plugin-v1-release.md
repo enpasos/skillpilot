@@ -1,11 +1,15 @@
 # SkillPilot Coach: Release, Rollback und Stilllegung
 
-**Stand:** 22. Dezember 2026
+**Stand:** 1. Januar 2027
 
 **Status:** Der aktuelle Paketstand ist **1.2.3**. Er ist seit dem 21. Dezember
 2026 im Git-Marketplace für die Desktop-Beta veröffentlicht, sein Backend läuft
-seit dem 8. Dezember 2026 auf der Produktion. Die Host-Abnahme von 1.2.3 steht
-aus. Die offizielle Einreichung bei OpenAI ist nicht erfolgt, und das Plugin
+seit dem 8. Dezember 2026 auf der Produktion. Im persönlichen Konto
+funktioniert der [Einstieg über die registrierte App in ChatGPT Web](#mobile-live).
+Der [Entwurf 1.2.3](openai-plugin-v1-submission.md#portal-check-123) hat die
+automatischen Prüfungen für Metadaten, Skill und MCP bestanden.
+Die Host-Abnahme des Verzeichnispakets steht aus.
+Die offizielle Einreichung bei OpenAI ist nicht erfolgt, und das Plugin
 steht nicht im OpenAI-Verzeichnis. Version 1.0.0 wurde abgelehnt; die
 anschließenden Entwicklungssperren sind aufgehoben. Die offenen Schritte stehen
 im [Submission-Dossier](openai-plugin-v1-submission.md), die Nachweise je
@@ -44,7 +48,7 @@ operativ um. Es gilt für die dauerhafte Identität `skillpilot-coach`; der inte
 | aktive MCP-Apps-UIs | genau zwei: Lernzielbild und Karteikartenlernen |
 | Support-URL | `https://skillpilot.com/imprint` |
 | Historisches Reviewvideo | `https://skillpilot.com/api/public/openai/review/skillpilot-coach-v1/1.0.0/sha256-20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb.mp4` (keine Abnahme des aktuellen Kandidaten) |
-| Veröffentlichungsstatus | Git-Beta `1.2.3` veröffentlicht; Portal-Draft `1.2.3-SNAPSHOT` nicht im OpenAI-Verzeichnis veröffentlicht; frühere veröffentlichte Git-Pakete und Snapshots bleiben erhalten |
+| Veröffentlichungsstatus | Git-Beta `1.2.3` veröffentlicht. Im Portal steht der unveröffentlichte Entwurf `1.2.3`. Der lokale Snapshot heißt `1.2.3-SNAPSHOT`. Frühere veröffentlichte Git-Pakete und Snapshots bleiben erhalten. |
 | Quellpaket | `ai/openai plugin/skillpilot-coach/` |
 
 Permanente SkillPilot-ID, CREATE/EXISTING, Providerhinweis sowie Curriculum,
@@ -152,12 +156,14 @@ nicht nötig. Review-Fälle und Release Notes werden im ZIP-Manifest unter
 | Weg | Verfügbarkeit und aktueller Nachweis |
 | --- | --- |
 | Bestehender Git-Marketplace | Desktop; Windows-Installation und Lernstart vom Owner bestätigt, vollständige Voice-Bildfolge weiter offen |
+| Persönliches Plugin „SkillPilot Coach Web QA“ | [Im Handybrowser verbunden und im Chat ausgewählt](#mobile-live). Lernstand und Bild über die verbundene App in Codex abgerufen. Die Abnahme im mobilen Chat und in Live steht aus. |
+| Persönliches Plugin „SkillPilot Coach“ 1.2.3 | [In ChatGPT Web verbunden und getestet](#mobile-live). Die private Variante nutzt die registrierte App. Am Handy und in Live noch zu prüfen. |
 | Benutzerdefiniertes Remote-MCP-Plugin im eigenen Konto | Dokumentierter Weg für gezielte Web-Verbindungstests; Kontoberechtigung, exaktes hosted OAuth-Profil und tatsächlich geladene Skillbytes prüfen |
 | Veröffentlichtes Remote-MCP-Verzeichnis-Plugin | Ziel für Desktop, Web und mobile ChatGPT-App; erst nach Review, Veröffentlichung und eigener Abnahme anbieten |
 | Lokale schmale Browseransichten | Technische Vorprüfung der UI, keine Abnahme von iOS, Android oder ChatGPT Web |
 
-OpenAI markiert über Git importierte Plugins mit einer direkten MCP-Deklaration
-als **Desktop only**, auch bei einer HTTPS-URL. Ein Workspace-Import desselben
+OpenAI kann über Git importierte Plugins mit einer direkten MCP-Deklaration
+als **Desktop only** markieren, auch bei einer HTTPS-URL. Ein Workspace-Import desselben
 Git-Pakets erweitert diesen Weg nicht auf Web oder Mobilgeräte. Die bestehende
 GUI-Auswahl bleibt deshalb bis zu nachgewiesener Verfügbarkeit
 **ChatGPT Desktop (Beta)**. Siehe
@@ -180,6 +186,142 @@ benennt offene Schritte. Eine fehlende aktuelle Demo leert den importierten
 Demo-Link ausdrücklich, damit das alte Video des abgelehnten Kandidaten nicht
 unbemerkt erhalten bleibt. CI baut und prüft dasselbe ZIP und stellt es als
 Artefakt bereit; die öffentliche Verzeichnis-Einreichung erfolgt dadurch nicht.
+
+<a id="mobile-live"></a>
+
+### Auf dem Handy mit ChatGPT Live testen
+
+**Aktueller Stand im persönlichen Konto.** Am 1. Januar 2027 hat das private
+Plugin **SkillPilot Coach** unter derselben Plugin-ID Version 1.2.3 erhalten.
+Es nutzt die verbundene App von **SkillPilot Coach Web QA**. Beide
+MCP-Konfigurationsdateien des privaten Vorgängers und die zusätzliche
+MCP-Abhängigkeit des Skills sind entfernt. Name, Startvorschlag und private
+Sichtbarkeit blieben erhalten. Web QA ist weiterhin auf 1.2.1.
+
+Die automatisierte Prüfung in ChatGPT Web (Firefox) ergab Folgendes.
+
+- Die Detailseite bot „Verbinden“ und danach „Im Chat ausprobieren“ an.
+  Im vorher leeren Eingabefeld stand `@SkillPilot Coach` mit einer englischen
+  Frage. Die Antwort darauf verlinkte SkillPilot, war aber länger als der im
+  Skill geforderte Ein-Satz-Hinweis.
+- In einem neuen Chat ersetzte die P2-Startnachricht die Frage. Der Coach
+  lud „Warum Mathematik? – Denken, Muster & Zukunft“ und zeigte das
+  eingebettete Lernbild im breiten und im schmalen Fenster. Das Bild trägt
+  den App-Namen „SkillPilot Coach Web QA“. Daneben erschien ein zweiter
+  Bildverweis mit dem Hinweis „Nicht verifiziertes Bild“.
+- Auf eine eingetippte Nachfrage folgte ein neuer Abruf des Lernstands.
+  „Sprachchat starten“ war bei leerem Eingabefeld in beiden Fenstergrößen
+  verfügbar. Mikrofon und Live blieben aus. Das Beispielprofil wurde
+  gelöscht und der anschließende Abruf ergab HTTP 404.
+- Ein weiterer Versuch mit einem frischen Beispielprofil prüfte den
+  Gerätewechsel bis zum Öffnen des Chats. Der QR-Code enthielt nur die
+  private Chatadresse ohne Parameter. Im selben Konto öffnete sie in einem
+  zweiten Firefox-Fenster die Frage zur Ankunftszeit beim Navigieren.
+  Frage und Taste „Sprachchat starten“ waren bei 500 CSS-Pixeln sichtbar.
+  Die Prüfung des Gerätewechsels auf ein echtes Handy steht aus.
+- Zwei [weitere Webchats mit Kontrolle des Lernstands](../qa-ci/openai-portal-cases-on-production.md#web-20270101)
+  liefen ohne Neustart. Im deutschen Beispiel P2 wechselte das Ziel erst
+  nach der Bestätigung. Im englischen Beispiel P1 speicherte der Coach zu
+  früh. Nach dem Ausrollen der geänderten Anweisung beide Fälle wiederholen.
+
+**Ausgangslage vor dem Update.**
+Am 1. Januar 2027 fand der Product Owner beide privaten Pakete über die
+Plugin-Suche am Handy. Einen Filter „Persönlich“ sah er dort nicht. Die
+Detailseiten wurden zusätzlich im selben angemeldeten Konto in Firefox
+automatisch ausgelesen. Das breite und das schmale Fenster zeigten dieselben
+Aktionen.
+
+| Privates Paket 1.2.1 | Handy | Automatische Prüfung in ChatGPT Web |
+| --- | --- | --- |
+| SkillPilot Coach | Sichtbar, nicht auswählbar | Ein MCP-Server. „In der Desktop-App öffnen“ führt zu `/codex/open-app`. Kein Einstieg in den Webchat. |
+| SkillPilot Coach Web QA | „Verbinden“ und „Im Chat testen“ separat. Verbunden und im Handybrowser ausgewählt. | Eine registrierte App. „Im Chat ausprobieren“ fügt die passende @-Auswahl ein. Lese- und Schreibrechte sowie alle 15 Modellwerkzeuge sind vorhanden. |
+
+Der direkte Coach deklariert HTTPS und fordert keine lokale Ausführung.
+Die interne Einstufung durch ChatGPT bleibt offen. Beim leeren Eingabefeld
+bot der Browser „Sprachchat starten“ an, mit der noch ungesendeten @-Auswahl
+„Senden“. Die Prüfung endete ohne Nachricht und ohne Mikrofonzugriff.
+Ein neuer Abruf in Live und die native App bleiben separat nachzuweisen.
+
+Am selben Tag las Codex über die verbundene Web-QA-App bei zwei frischen
+P2-Beispielprofilen auf Produktion (Build `36711af4f00c`) den Lernstand aus.
+Nach der Empfangsbestätigung kam jeweils „Warum Mathematik? – Denken, Muster
+& Zukunft“ zurück. Ein weiterer Abruf bestätigte Ziel und Stand. Im zweiten
+Lauf lieferte das Bildwerkzeug die Bildreferenz für dieses Ziel. Die Anzeige
+im Chat bleibt offen. Beide Profile wurden gelöscht und beim Nachlesen mit
+HTTP 404 bestätigt.
+
+Für den privaten Test bleibt Web QA verbunden. Für das öffentliche
+Verzeichnis verlangt [OpenAI](https://developers.openai.com/plugins/deploy/submission#automatically-provide-submission-and-review-information)
+den direkt konfigurierten MCP-Server. Die Web-QA-Referenz auf eine bestehende
+App ist dafür nicht zulässig. Die Verzeichnisversion 1.2.3 braucht einen
+eigenen Test.
+
+**Gerätetest für die jeweilige Version.**
+
+1. **Zugang prüfen.** Zuerst die Aktionen der Detailseite im angemeldeten
+   Browser vergleichen. Bei ausschließlichem Verweis auf die Desktop-App
+   entfällt der Handytest dieser privaten Variante. Für den Chat die
+   registrierte App verwenden und bei Bedarf „Verbinden“ wählen.
+2. **Beispiel starten.** [P2](https://skillpilot.com/review/P2) im Handybrowser
+   in einem zweiten Tab mit dem Prüfzugang öffnen. „Beispielprofil vorbereiten“
+   und „Lernen starten“ wählen, die private Nachricht kopieren. Mit „Im Chat
+   testen“ einen neuen Chat öffnen oder den bereits geöffneten leeren Chat
+   nutzen. `@SkillPilot Coach` beibehalten, eine etwaige vorausgefüllte
+   Frage durch die Startnachricht ersetzen und absenden.
+   Das erwartete Ziel ist der Mathematik-Einstieg. Den erfolgreichen
+   Kontextabruf und das sichtbare Lernbild einzeln prüfen.
+3. **Live einschalten.** Im selben Chat sagen „Lies meinen Lernstand bitte
+   noch einmal aus SkillPilot.“ Einen **neuen** erfolgreichen Abruf prüfen.
+   Eine Wiederholung aus dem Chatverlauf lässt das Ergebnis offen.
+   [Live](https://help.openai.com/en/articles/20001274-chatgpt-voice) verlangt
+   für erforderliche Freigaben einen Tipp auf dem Bildschirm. Fehlt Live im
+   Handybrowser, denselben Chat in der ChatGPT-App öffnen und die Ergebnisse
+   für Browser und App getrennt festhalten.
+4. **Speichern prüfen.** Den Einstieg im Gespräch abschließen und den
+   gespeicherten Stand in einer frischen Sitzung mit demselben Beispiel
+   kontrollieren. Danach „Beispielprofil löschen“ wählen.
+
+Für den Test mit eigenem Lernprofil öffnet nach dem Frontend-Deployment
+`/?start=coach&coach=chatgpt-mobile-test` die manuelle Übergabe.
+„Startnachricht kopieren“ und „ChatGPT öffnen“ sind getrennte Aktionen.
+Der Link führt immer zu `https://chatgpt.com/` und überträgt keine
+Startnachricht. Bei gesperrter Zwischenablage kann die markierte Nachricht
+von Hand kopiert werden. Der Weg über das Cockpit zurück zum Coach erhält
+die Auswahl für den Handytest. Der normale Desktop-Start bleibt unverändert.
+
+Pro Versuch Plattform, App-Version, Plugin und Version, Kontotyp,
+Verbindungsstatus, Textabruf, Live-Abruf und gespeicherten Stand getrennt
+festhalten. Keine IDs, Startnachrichten oder Zugangsdaten aufzeichnen.
+Mit der Verzeichnisversion auf iOS und Android über unabhängige persönliche
+Konten wiederholen, bei ausgeschaltetem Desktop.
+
+### Von SkillPilot zur öffentlichen Plugin-Seite
+
+1. Bis zur Veröffentlichung bleibt `VITE_CHATGPT_PUBLIC_PLUGIN_URL` leer.
+   Die normale Coachwahl bietet dann weiter die Desktop-Beta an.
+   Den Link des privaten Kontos auch ohne `?view=personal` weglassen.
+2. Sobald OpenAI den Kandidaten freigegeben und der Product Owner ihn
+   veröffentlicht hat, die Detailadresse aus dem öffentlichen Verzeichnis
+   in einem unabhängigen Konto am Handy öffnen. Installation, Verbindung
+   und Auswahl von „SkillPilot Coach“ im Chat prüfen. Die Form einer URL
+   allein sagt nichts über die Zugriffsrechte aus.
+3. Die geprüfte Adresse beim Frontend-Build als `VITE_CHATGPT_PUBLIC_PLUGIN_URL`
+   setzen. Erlaubt ist `https://chatgpt.com/plugins/<Kennung>` mit optionalem
+   Schrägstrich am Ende und optionalem `?open_in_app`. Gleichzeitig die
+   [freigegebenen Texte](../../ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
+   für den Veröffentlichungstag übernehmen und die öffentlich sichtbaren
+   Zugangshinweise prüfen. Zum Zurückschalten ohne Adresse neu bauen.
+4. „Jetzt lernen“ mit einer neuen und einer vorhandenen ID prüfen. Nach
+   abgeschlossener Personalisierung „ChatGPT“ wählen. `/?start=coach&coach=chatgpt`
+   wählt denselben Weg vor. Der Einrichtungslink öffnet nur die Plugin-Seite.
+   Nach der Rückkehr zur SkillPilot-Seite bereitet „Lernen mit ChatGPT starten“
+   die Nachricht vor. Wer schon verbunden ist, kann diesen Knopf sofort nutzen.
+   Für den bisherigen Desktop-Test bleiben `/?start=coach&coach=chatgpt-desktop`
+   und `/?start=coach&chatgptTest=1` erhalten.
+
+`npm --prefix app run test:chatgpt-mobile-start` prüft beide Konfigurationen
+mit simulierten Serverantworten in Chromium. Für die Abnahme von ChatGPT
+und Live gelten die Gerätetests oben.
 
 ### Hosted OAuth für Web und Mobil prüfen
 

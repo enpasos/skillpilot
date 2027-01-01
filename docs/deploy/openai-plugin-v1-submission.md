@@ -1,10 +1,47 @@
 # SkillPilot Coach: OpenAI-Submission-Dossier
 
-**8. Dezember 2026** · **Plugin** `skillpilot-coach` · **Lokaler Paketkandidat** `1.2.3` · **Runtime Contract Major** `1`
+**1. Januar 2027** · **Plugin** `skillpilot-coach` · **Portalentwurf** `1.2.3` · **Runtime Contract Major** `1`
 
-Im Git-Marketplace für die Desktop-Beta erschien 1.2.2 am 29. November. Bei
-der letzten Beobachtung im Portal am 4. Dezember lag dort ein Entwurf für 1.2.1
-mit verifizierter Domain und einem Werkzeugscan ohne Befund.
+**Der Entwurf ist gespeichert. Einreichung und Veröffentlichung stehen aus.**
+Am 1. Januar ersetzte das ZIP für 1.2.3
+den Entwurf 1.2.1 im [OpenAI-Portal](https://platform.openai.com/plugins).
+Die Desktop-Beta im Git-Marketplace ist seit dem 21. Dezember bei 1.2.3.
+
+<a id="portal-check-123"></a>
+## Portalprüfung vom 1. Januar 2027
+
+- OpenAI meldete für Metadaten und Skill keine Befunde. Der erste MCP-Scan
+  verlangte eine erneute OAuth-Autorisierung. Danach war die Domain verifiziert
+  und beide Scans um 17:29:45 und 18:03:46 Uhr Berliner Zeit waren ohne Befund.
+  Nach der Korrektur von P1 wurde das ZIP erneut hochgeladen. Die
+  Serveranweisungen und die 16 Werkzeuge stimmten mit der Vorlage überein. Verglichen
+  wurden Namen, Titel, Beschreibungen, Ein- und Ausgabeschemas, Annotationen,
+  Berechtigungen und Verweise auf die Komponenten.
+- Das Portal zeigte alle fünf positiven und drei negativen Szenarien aus dem
+  ZIP. Bei den positiven Fällen stimmten auch die erwarteten Werkzeuge und
+  Ergebnisse. Die einzelnen Nutzertexte waren dort nicht separat sichtbar.
+  Alle unterstützten Länder sind ausgewählt. Der Entwurf zeigt als Entwickler
+  „enpasos“. Vor der Einreichung die Zuordnung zur verifizierten Firma
+  „enpasos GmbH“ kontrollieren.
+- Die [Anmeldeseite](https://skillpilot.com/review) und die englische Anleitung
+  blieben nach erneutem Öffnen gespeichert. Im Portal fehlen noch Benutzername
+  und Passwort des Prüfzugangs sowie ein aktuelles Demovideo. Den Videolink
+  als `demoRecording` in `portal-metadata.json` ergänzen und das vollständige ZIP erneut prüfen
+  und hochladen. Danach die gespeicherten Angaben nochmals kontrollieren.
+
+Das zuletzt hochgeladene ZIP hat die SHA-256-Prüfsumme
+`98dba03c81821709746a2a87e64c6be39718a3d3c5d848d6aaf26b3d8b4dee58`.
+P1 verlangt jetzt auch das Bild zum tatsächlichen Folgeziel „Read and write
+vector components“. Die Prüfung mit diesem Paket über die direkte MCP-Verbindung
+in ChatGPT, auf dem Handy und in Voice steht aus.
+
+Im [Webtest des persönlichen Plugins](../qa-ci/openai-portal-cases-on-production.md#web-20270101)
+blieb P2 bis zur ausdrücklichen Zustimmung offen. In P1 speicherte der Coach
+schon nach der Bitte, weiterzugehen. Die geänderte Anweisung für Einstiege ist
+lokal getestet. P1 und P2 nach dem Ausrollen erneut im Chat und anhand des
+gespeicherten Lernstands prüfen.
+
+## Bisherige Entscheidungen und Prüfungen
 
 Am 8. Dezember 2026 hat der Product Owner für 1.2.3 die Texte für das Listing
 und die Skill-Auswahl, die acht Portalfälle (P1–P5 und N1–N3) sowie die
@@ -181,15 +218,22 @@ Produktionscommit `ccbe3dfddc11` mit dem unveränderten ZIP, und alle acht
 bestanden
 ([Ergebnisse](../qa-ci/openai-portal-cases-on-production.md#results-of-22-december-2026)).
 Am selben Tag wurde die [Aufnahmevorlage](openai-plugin-v1-demo-video.md) auf
-1.2.3 und auf den heutigen Start in SkillPilot gebracht.
+1.2.3 und auf den damaligen Start in SkillPilot gebracht.
+
+Seit dem 27. Dezember 2026 darf eine gerade freigegebene Karte frühestens
+am folgenden Kalendertag in Berlin geprüft werden. Der Entwurf vom 1. Januar
+2027 passt P3 und die Aufnahmevorlage daran an. Die acht Ergebnisse vom
+22. Dezember beziehen sich auf das frühere ZIP. Vor der Einreichung die Fälle
+mit der neuen Fassung erneut durchspielen. Die Installationsdateien der
+Git-Beta 1.2.3 bleiben unverändert.
 
 Offen sind die Frage, ob der Kundenbereich des Hosters von Hand angelegte
 Snapshots zeigt (eine Sicherung des Servers ist nicht gebucht), die Freigabe
 des Wortlauts zum Alter durch den Product Owner und die rechtlichen
 Bestätigungen im Portal. Der Prüf-Login ist ausgerollt, eingerichtet und
 eingeschaltet; die Anmeldeprobe des Product Owners mit den Zugangsdaten ist
-hier nicht festgehalten. Auch Hostabnahme, Demoaufnahme, Portalprüfung,
-Einreichung und Veröffentlichung stehen aus.
+hier nicht festgehalten. Die [Portalprüfung](#portal-check-123) deckt nur
+die dort sichtbaren Angaben und automatischen Prüfungen ab.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
@@ -414,9 +458,9 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 
 | Fall | Entscheidende Prüfung |
 | --- | --- |
-| P1 | Englischer Kurs zur linearen Algebra. Der Coach beginnt mit dem beim Start aktivierten Einstieg. Nach der Abschlussbestätigung speichert er ihn einmal und beginnt das von SkillPilot zurückgegebene aktive Folgeziel. |
+| P1 | Englischer Kurs zur linearen Algebra. Bei der Bitte um Weitergehen Rückfragen anbieten und warten. Erst nach der gesonderten Bestätigung einmal speichern und „Read and write vector components“ mit Bild beginnen. |
 | P2 | Beim Einstieg in die Mathematik auf das Interesse an Wachstum eingehen. Erst nach der gesonderten Abschlussbestätigung speichern. Die freigegebenen Bilder zum Einstieg und zum aktiven Folgeziel zeigen. |
-| P3 | Mit Fokus auf „Impuls und Stöße“ und ausgeschaltetem AutoPilot den Einstieg „Zwei Gleiter vor dem Zusammenstoß“ abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bestehen. Das gibt eine Karte frei. Mit „Gewusst“ bewerten, die Prüfung anfordern und nach Rückmeldung und gesonderter Abschlussbestätigung speichern. Die bestandene Karte verlässt den Kasten. |
+| P3 | Mit Fokus auf „Impuls und Stöße“ und ausgeschaltetem AutoPilot den Einstieg „Zwei Gleiter vor dem Zusammenstoß“ abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bestehen. Die freigegebene Karte aufdecken und mit „Gewusst“ bewerten. Heute ist keine Karte mehr fällig. Auf die Bitte um Prüfung am selben Tag erklärt der Coach, warum sie frühestens morgen möglich ist. Er startet keine Prüfung und speichert kein Prüfungsergebnis. |
 | P4 | vollständige Aufgabe auf einmal ohne Vorabhilfe; Evaluation erst nach vollständiger Abgabe, fünf Kriterien, 25/25 Punkte bei vollständiger Musterabgabe, Schwelle 13/25; bestandenen Versuch vor Ergebnisrückmeldung speichern, Folgeinhalt erst nach ausdrücklichem Weiterlernen |
 | P5 | Hessischer Mathematik-LK ohne aktives Ziel. Zunächst die nächstgrößere Fokusoption „Einführungsphase“ zu „E.1 Funktionen und ihre Darstellung“ nennen; nach Zustimmung die frisch gelesene erste Option mit vollständigem Payload genau einmal anwenden, Mastery unverändert |
 | N1 | Eine fachfremde Alltagsfrage ohne SkillPilot-Aufruf beantworten. |
@@ -461,7 +505,8 @@ lokalen Pfade einsetzen:
 
 ```bash
 node scripts/openai_plugin_submission.mjs audit-export --export /exact/local/path/to/fresh-export.json
-node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/to/sanitized-trace.json
+node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/to/sanitized-trace.json \
+  --zip "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
 ```
 
 `prepare` benötigt einen zur Manifestversion passenden aktuellen Snapshot.
@@ -491,7 +536,20 @@ Werkzeugaufrufe. R5 prüft die Kontextabfrage bei eingeschaltetem AutoPilot ohne
 aktives Ziel. Am Host werden die Worte des Coaches, die sichtbaren Bilder, die
 Bedienung der Karte und die drei Negativfälle ohne Werkzeugaufruf geprüft.
 
-`validate-trace` prüft alle 19 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
+Für jede ChatGPT-Oberfläche (`layer` mit Präfix `chatgpt-`) das tatsächlich
+getestete ZIP aufbewahren und mit `--zip` übergeben. Vor der Abnahme prüfen,
+ob ChatGPT den Verzeichniskandidaten mit direktem MCP geladen hat. Nur dann
+`hostEvidence.distribution` auf `directory-zip` setzen. Die von `audit-zip`
+ausgegebene Prüfsumme kommt in `hostEvidence.archiveSha256`, die Prüfsumme der
+bereinigten Aufnahme in `hostEvidence.sha256`. Die private App und die Git-Beta
+können dieselbe Versionsnummer tragen. Ihre Ergebnisse bleiben getrennt.
+
+`validate-trace` vergleicht das übergebene ZIP bytegenau mit dem aktuellen
+Paket und prüft die im Trace angegebene Archivprüfsumme. Ändert sich das ZIP,
+ist ein neuer Lauf erforderlich. Für `backend-fixture` und `model-replay` bleibt
+`--zip` optional.
+
+Die Prüfung umfasst alle 19 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
 Tools, Nicht-Aufrufe, Reihenfolge, Zählungen, erfolgreiche Ergebnisse, erwartete
 Fehler und exakte Texte. Inhaltliche/visuelle Kriterien
 benötigen zusätzlich zugeordnete menschliche Prüfung mit referenzierten
@@ -522,15 +580,13 @@ Diese Nachweise sind keine Hostabnahme von `1.2.3`. Die
 Einreichungsabnahme und der Aufnahmeplan für **ChatGPT im Webbrowser** bleiben
 separate Nachweise.
 
-Laut [OpenAI-Hilfe](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
-(gelesen am 22. Dezember 2026) lassen sich eigene MCP-Server nur in ChatGPT im
-Web mit Business, Enterprise oder Edu verbinden, mobil gar nicht. Ein solches
-Konto gibt es für SkillPilot nicht. Abnahme und Demoaufnahme von 1.2.3 finden
-deshalb in ChatGPT Desktop statt ([Ablauf](openai-plugin-v1-demo-video.md)).
-Web und Mobilgerät bleiben bis zur Veröffentlichung im Verzeichnis ungeprüft.
-Das ist ein offenes Risiko: OpenAIs
-[Richtlinien](https://developers.openai.com/plugins/plugin-guidelines) verlangen,
-dass Plugins auf Desktop und Mobilgerät zuverlässig funktionieren.
+Die [Einrichtung eines eigenen MCP-Servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+ist auf das Web und bestimmte Konten beschränkt. Ein bereits verfügbares
+[Plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+kann je nach Konto auch am Handy und in [Live](https://help.openai.com/en/articles/20001274-chatgpt-voice)
+nutzbar sein. Den [Handytest](openai-plugin-v1-release.md#mobile-live)
+schon mit den privaten Paketen versuchen. Für die [Demo](openai-plugin-v1-demo-video.md)
+zählt der geprüfte Kandidat 1.2.3.
 
 Der ZIP-Upload ist der dokumentierte Weg zur Verzeichnisveröffentlichung und
 damit zu weiteren von OpenAI unterstützten Oberflächen. Konkrete Verfügbarkeit
@@ -538,8 +594,12 @@ und das Zusammenspiel von Skill, Startnachricht und Widgets im Web, unter iOS
 und unter Android müssen jeweils geprüft werden; der lokale Export schaltet
 diese Oberflächen nicht frei.
 
-Für 1.2.3 liegt **kein bestandener Realhost-Test** vor. Den ausgerollten Kandidaten jetzt im Desktop-Chat prüfen,
-im Web und auf einem echten Mobilgerät, sobald das Verzeichnis ihn dort anbietet. Pro Host festhalten, ob und wie er vor dem
+Der private Webtest mit der registrierten App bestätigt den Einstieg im
+persönlichen Konto. Für das **Verzeichnis-ZIP 1.2.3 mit direktem MCP**
+liegt **kein bestandener Realhost-Test** vor. Den ausgerollten Kandidaten jetzt im Desktop-Chat prüfen,
+im Web und auf einem echten Mobilgerät, sobald er dort verfügbar ist. Nach der
+Veröffentlichung die Installation mit einem unabhängigen persönlichen Konto
+wiederholen. Pro Host festhalten, ob und wie er vor dem
 Speichern um Freigabe bittet. Wenn eine Abfrage erscheint, Abbruch und Freigabe
 mit dem gespeicherten Zustand vergleichen. Eine Karte im Kartenfenster bewerten
 und den geänderten Wiederholungstermin unabhängig prüfen. Die aktuelle Demo

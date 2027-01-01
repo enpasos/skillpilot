@@ -704,6 +704,11 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   }, [learnerDataManagementCopy.missingLearner, learnerDataManagementCopy.resumeFailed, learnerDataManagementCopy.title, onLogout, onNotify, skillpilotId])
 
   const queryParams = useMemo(() => new URLSearchParams(location.search), [location.search])
+  const completionRouteActive = hasActiveCompletionRoute(levelCompletion)
+  const requestedCoach = queryParams.get('coach')
+  const coachStartHref = !completionRouteActive && (requestedCoach === 'chatgpt-mobile-test' || requestedCoach === 'chatgpt')
+    ? '/?start=coach&coach=' + requestedCoach
+    : buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)
   const persistedCampaignContext = useMemo(() => loadAbi26CampaignContext(), [])
   const queryCampaignContext = useMemo(() => extractAbi26CampaignContext(queryParams), [queryParams])
   const hasAbi26Marker = useMemo(() => {
@@ -2512,9 +2517,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     // The ordinary entry also offers a provider to learners without a session.
     // Only the coach's established confirmed-result flow completes orientation.
     setIsLearningMapOpen(false)
-    navigate(buildCompletionRouteStartHref(hasActiveCompletionRoute(levelCompletion) ? levelCompletion?.profileId : undefined))
+    navigate(coachStartHref)
   }, [handleSetActiveGoal, effectiveActiveGoalId, learnerStateScopeKey, skillpilotId, rootLandscapeId, landscapeId,
-    currentRouteGoalId, learnerTreeScopeKey, visibleGoals, learnerStateLoadStatus, isPersonalConfigHydrating, navigate, levelCompletion])
+    currentRouteGoalId, learnerTreeScopeKey, visibleGoals, learnerStateLoadStatus, isPersonalConfigHydrating, navigate, coachStartHref])
 
   const togglePlan = useCallback(async (id: string) => {
     // Single-focus mode: a completed personal curriculum always keeps one
@@ -3636,7 +3641,6 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     }
   }, [learnerDataManagementCopy.deleteMissing, learnerDataManagementCopy.deleteSuccess, onLogout, onNotify, skillpilotId])
 
-  const completionRouteActive = hasActiveCompletionRoute(levelCompletion)
   const orientationGoalId = currentIntroduction?.unit.orientationGoalId
   const introductionCompleted = !!orientationGoalId && isMastered(getEffectiveMastery(orientationGoalId))
   const introductionCredited = !!orientationGoalId && completionTreeWaivers.get(orientationGoalId)?.reason === 'assessment'
@@ -3684,7 +3688,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     && !startFromIntroduction && !isGuidedPersonalizationRequired
   // Looking around without signing in offers no start: the map is there to explore.
   const coachStartLink = guest ? null : <Link
-    to={buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
+    to={coachStartHref} data-testid="learner-coach-start-link"
     title={t.startPage.login.coachProviderLabel}
     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-500 bg-sky-600 px-4 py-2 max-[420px]:px-2 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
     <Send size={16} aria-hidden="true" />{t.startPage.cards.gpt.title}

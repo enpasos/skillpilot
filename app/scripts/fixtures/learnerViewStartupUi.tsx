@@ -137,10 +137,13 @@ const Fixture = () => {
 
 const element = document.getElementById('root')
 if (!element) throw new Error('missing fixture root')
+const cockpitParams = new URLSearchParams()
+if (fixtureParams.get('completionShortcuts') === '1') cockpitParams.set('completionShortcuts', '1')
+if (fixtureParams.get('coach') === 'chatgpt-mobile-test') cockpitParams.set('coach', 'chatgpt-mobile-test')
 // Production mount semantics: StrictMode's development-only effect replay is
 // deliberately not counted as an independent duplicate fetch here.
 createRoot(element).render(
-  <MemoryRouter initialEntries={[`/learner/${fixtureEntryGoalId}${fixtureParams.get('completionShortcuts') === '1' ? '?completionShortcuts=1' : ''}`]}>
+  <MemoryRouter initialEntries={[`/learner/${fixtureEntryGoalId}${cockpitParams.size ? '?' + cockpitParams : ''}`]}>
     <LanguageProvider><ThemeProvider><Fixture /></ThemeProvider></LanguageProvider>
   </MemoryRouter>,
 )
