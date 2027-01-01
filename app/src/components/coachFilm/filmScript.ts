@@ -1,4 +1,5 @@
 import type { LabelLanguage } from '../../utils/filterLabels'
+import type { FilmCopy, FilmLine } from './filmReel'
 import { VOICE_SECONDS } from './filmVoices'
 
 export type FilmSpeaker = 'narrator' | 'mia' | 'coach'
@@ -36,9 +37,8 @@ const SCRIPT = {
 export type FilmLineName = keyof typeof SCRIPT
 export const LINE_NAMES = Object.keys(SCRIPT) as FilmLineName[]
 /** These two lines stand in the chat that the film shows. */
-export const IN_CHAT: ReadonlySet<FilmLineName> = new Set(['asks', 'notYet'])
+export const IN_CHAT: ReadonlySet<string> = new Set<FilmLineName>(['asks', 'notYet'])
 
-export interface FilmLine { at: number; until: number; who: FilmSpeaker; text: string }
 /** All moments of the film in one language, in seconds. */
 function timelineOf(language: LabelLanguage) {
   let time = 0
@@ -46,7 +46,7 @@ function timelineOf(language: LabelLanguage) {
     const { pause, least, who, [language]: text } = SCRIPT[name], at = time + pause
     time = at + Math.max(least, VOICE_SECONDS[language][name])
     return [name, { at, until: time, who, text }]
-  })) as Readonly<Record<FilmLineName, FilmLine>>
+  })) as Readonly<Record<FilmLineName, FilmLine<FilmSpeaker>>>
   /** The moment at which this part of a line has been spoken. */
   const inside = (name: FilmLineName, part: number) => lines[name].at + (lines[name].until - lines[name].at) * part
   const { tries, finished, notYet, point, value, aha, again, right, mistake, empty } = lines
@@ -67,12 +67,6 @@ function timelineOf(language: LabelLanguage) {
 export type FilmTimeline = ReturnType<typeof timelineOf>
 export const TIMELINES: Readonly<Record<LabelLanguage, FilmTimeline>> = { de: timelineOf('de'), en: timelineOf('en') }
 
-interface FilmCopy {
-  /** The button that opens the film. */
-  open: string
-  title: string; origin: string; scenes: readonly string[]
-  play: string; pause: string; close: string; soundOn: string; soundOff: string; again: string; start: string; path: string; coach: string
-}
 export const FILM_COPY: Readonly<Record<LabelLanguage, FilmCopy>> = {
   de: {
     open: 'Lernszene ansehen · 70 Sek.',

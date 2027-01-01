@@ -6,8 +6,8 @@ Follow a first session from the home page to a maths problem in the coach chat. 
 
 ## First Run
 
-- [From “Learn now” to your first problem](story.en.md)
-- [Watch the English walkthrough](https://skillpilot.com/quickstart/en#video)
+- [Your first problem in five minutes](story.en.md)
+- [Watch the film](https://skillpilot.com/quickstart/en#video)
 - [Coach setup guides](https://skillpilot.com/plugins)
 - [Gemini setup and current availability](https://skillpilot.com/plugins#gemini)
 
@@ -17,7 +17,7 @@ Follow a first session from the home page to a maths problem in the coach chat. 
 
 ## Maintenance
 
-- [Quickstart video production and publication (DE)](video-production.md)
+- [How the film and the pictures are made (DE)](video-production.md)
 - Keep learner-facing quickstarts short and current.
 - `cd app && npm run check:docs-indexes` fails if a direct Markdown child of `docs/quickstart/` is missing from this index.
 
@@ -31,8 +31,8 @@ Die Anleitung begleitet dich von der Startseite bis zur ersten Matheaufgabe im C
 
 ## Erster Einstieg
 
-- [Von „Jetzt lernen“ zur ersten Aufgabe](story.de.md)
-- [Deutschsprachiges Video ansehen](https://skillpilot.com/quickstart/de#video)
+- [In fünf Minuten zur ersten Aufgabe](story.de.md)
+- [Film ansehen](https://skillpilot.com/quickstart/de#video)
 - [Coach-Einrichtungsanleitungen](https://skillpilot.com/plugins)
 - [Gemini-Einrichtung und aktuelle Verfügbarkeit](https://skillpilot.com/plugins#gemini)
 
@@ -42,7 +42,7 @@ Die Anleitung begleitet dich von der Startseite bis zur ersten Matheaufgabe im C
 
 ## Pflegehinweise
 
-- [Videoproduktion und Veröffentlichung für den Schnellstart](video-production.md)
+- [So entstehen Film und Bilder](video-production.md)
 - Schnellstarts für Lernende kurz und aktuell halten.
 - `cd app && npm run check:docs-indexes` schlägt fehl, wenn eine direkte Markdown-Datei unter `docs/quickstart/` in diesem Index fehlt.
 

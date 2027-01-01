@@ -18,7 +18,7 @@ export const mix = (from: number, to: number, part: number) => from + (to - from
 export const share = (time: number, from: number, to: number) => clamp((time - from) / (to - from))
 
 /** A smooth curve through the points, sampled so that equal shares are equal distances. */
-function curve(points: readonly StoryPoint[]) {
+export function curve(points: readonly StoryPoint[]) {
   const at = (index: number) => points[clamp(index, 0, points.length - 1)]
   const samples: StoryPoint[] = []
   for (let index = 0; index < points.length - 1; index++) {

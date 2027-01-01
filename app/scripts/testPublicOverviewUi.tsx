@@ -9,7 +9,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser, type Page } from 'playwright'
 import { createServer as createViteServer } from 'vite'
-import { getQuickstartVideo } from '../src/config/quickstartVideo'
 import { getMarkdownDocumentViewCopy } from '../src/utils/markdownDocumentViewCopy'
 
 type Language = 'de' | 'en'
@@ -224,11 +223,6 @@ const fixtureHtml = `<!doctype html>
           default: module.PublicVideoView,
         })),
       )
-      const LazyStoryView = React.lazy(() =>
-        import('/src/views/StoryView.tsx').then((module) => ({
-          default: module.StoryView,
-        })),
-      )
       const RootOverview = () => {
         const { language } = useLanguage()
         return e('main', null, e(SkillPilotOverviewCard, { language }))
@@ -252,10 +246,6 @@ const fixtureHtml = `<!doctype html>
         e(Route, {
           path: '/presentation/:lang?',
           element: e(React.Suspense, { fallback: null }, e(LazyFilmView, { route: '/presentation' })),
-        }),
-        e(Route, {
-          path: '/quickstart/:lang?',
-          element: e(React.Suspense, { fallback: e('p', null, 'Loading quickstart') }, e(LazyStoryView)),
         }),
       )
       const app = e(
@@ -283,9 +273,6 @@ const http = createHttpServer((request, response) => {
         || pathname === '/whitepaper/de'
         || pathname === '/whitepaper/en'
         || /^\/presentation\/(de|en)$/u.test(pathname)
-        || pathname === '/quickstart'
-        || pathname === '/quickstart/de'
-        || pathname === '/quickstart/en'
       if (!isOverviewRoute) {
         response.statusCode = 404
         response.end('Not found')
@@ -850,7 +837,7 @@ try {
     const switchLink = page.getByRole('link', { name: expected.switchLabel, exact: true })
     assert.equal(await switchLink.getAttribute('href'), `/whitepaper/${oppositeLanguage}?source=preview&view=story#whitepaper`)
     await switchLink.click()
-    await page.locator('#whitepaper').getByText(getMarkdownDocumentViewCopy(oppositeLanguage, 'whitepaper').loading, { exact: true }).waitFor()
+    await page.locator('#whitepaper').getByText(getMarkdownDocumentViewCopy(oppositeLanguage).loading, { exact: true }).waitFor()
     assert.equal(await page.locator('#whitepaper .prose').count(), 0, 'old-language story is hidden while the new language loads')
     await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
     assert.equal((await readBrowserProbe(page)).scrollCalls.length, scrollsBeforeLanguageSwitch,
@@ -879,7 +866,7 @@ try {
     const storyRequest = page.waitForRequest((request) => request.url().endsWith(`/storyboard.${language}.md`))
     await page.getByTestId('whitepaper-reading-mode-story').click()
     await storyRequest
-    await page.locator('#whitepaper').getByText(getMarkdownDocumentViewCopy(language, 'whitepaper').loading, { exact: true }).waitFor()
+    await page.locator('#whitepaper').getByText(getMarkdownDocumentViewCopy(language).loading, { exact: true }).waitFor()
     assert.equal(await page.locator('#whitepaper .prose').count(), 0, 'full text is hidden while story mode loads')
     await page.getByTestId('whitepaper-reading-mode-full').click()
     await page.locator('#whitepaper .prose table').waitFor()
@@ -912,88 +899,10 @@ try {
     await page.getByText(`Visual story ${language}`, { exact: true }).waitFor()
     await assertPlaybackState(page, null)
 
-    // Both languages present the same walkthrough with localized media.
-    const quickstartCopy = getMarkdownDocumentViewCopy(language, 'story')
-    const quickstartAsset = getQuickstartVideo(language)
-    const otherLanguage = language === 'en' ? 'de' : 'en'
-    const otherAsset = getQuickstartVideo(otherLanguage)
-    assert(quickstartAsset, `${language}: a completed localized Quickstart export is required`)
-    assert(otherAsset, `${otherLanguage}: the other language keeps its own completed export`)
-    assert.match(quickstartAsset.url, new RegExp(`^/media/quickstart/learning/[^/]+/${language}/`, 'u'))
-    assert.notEqual(quickstartAsset.url, otherAsset.url, 'English never falls back to the German video')
-    assert.notEqual(quickstartAsset.poster, otherAsset.poster, 'each language has its own recorded poster')
-    assert.notEqual(quickstartAsset.tracks[0].src, otherAsset.tracks[0].src, 'captions follow their own narration')
-    for (const width of [375, 1280]) {
-      await page.setViewportSize({ width, height: 900 })
-      await page.goto(`${origin}/quickstart/${language}`)
-      await page.getByRole('heading', { level: 2, name: quickstartCopy.videoTitle, exact: true }).waitFor()
-      const quickstartVideo = page.locator('video')
-      assert.equal(await quickstartVideo.count(), 1, `${language}: quickstart exposes exactly one player`)
-      assert.equal(await quickstartVideo.getAttribute('src'), quickstartAsset.url)
-      assert.equal(await quickstartVideo.getAttribute('poster'), quickstartAsset.poster)
-      assert.notEqual(await quickstartVideo.getAttribute('controls'), null)
-      assert.notEqual(await quickstartVideo.getAttribute('playsinline'), null)
-      assert.equal(await quickstartVideo.getAttribute('autoplay'), null, 'quickstart playback is user-initiated')
-      assert.equal(await quickstartVideo.getAttribute('preload'), 'metadata')
-      const caption = quickstartVideo.locator('track')
-      assert.equal(await caption.count(), 1)
-      assert.equal(await caption.getAttribute('src'), quickstartAsset.tracks[0].src)
-      assert.equal(await caption.getAttribute('srclang'), language)
-      assert.equal(await caption.getAttribute('label'), language === 'en' ? 'English' : 'Deutsch')
-      assert.equal(await caption.getAttribute('kind'), 'captions')
-      assert.equal(await caption.getAttribute('default'), null, 'quickstart captions are opt-in')
-      assert.equal(await caption.evaluate((track: HTMLTrackElement) => track.track.mode), 'disabled')
-      await caption.evaluate((track: HTMLTrackElement) => { track.track.mode = 'showing' })
-      assert.equal(await caption.evaluate((track: HTMLTrackElement) => track.track.mode), 'showing',
-        'captions remain selectable in the player')
-      const descriptionId = await quickstartVideo.getAttribute('aria-describedby')
-      assert(descriptionId, 'video exposes the language and recording disclosure accessibly')
-      assert.equal(await page.locator(`[id="${descriptionId}"]`).textContent(), quickstartCopy.videoDescription)
-      const guide = page.locator('.prose')
-      assert.equal(await guide.getByRole('heading', { level: 1 }).textContent(), language === 'de'
-        ? 'Von „Jetzt lernen“ zur ersten Aufgabe'
-        : 'From “Learn now” to your first problem')
-      assert.equal(await guide.locator('h2').first().textContent(), quickstartCopy.videoTitle)
-      const guideText = await guide.innerText()
-      assert.match(guideText, /ChatGPT Desktop/u)
-      assert.match(guideText, /Gemini/u)
-      // German leads to the first Gymnasium problem, English to the first one in Linear Algebra.
-      for (const wording of language === 'de'
-        ? [/Zahlenstrahl/u, /407 und 470/u]
-        : [/Choose Linear Algebra and select Continue/u, /4 units right and 1 unit down/u]) assert.match(guideText, wording)
-      assert.match(guideText, /https:\/\/github\.com\/enpasos\/skillpilot-claude-marketplace/u)
-      assert.match(guideText, language === 'de' ? /Konnektoren → skillpilot/u : /Connectors → skillpilot/u)
-      for (const scene of ['home', 'start', 'curriculum', 'provider', 'claude-marketplace', 'claude-connector', 'claude-start-message', 'chat']) {
-        const picture = guide.locator(`img[src="/quickstart-${scene}.${language}.webp"]`)
-        await picture.scrollIntoViewIfNeeded()
-        await picture.evaluate((img: HTMLImageElement) => img.decode())
-        assert(await picture.getAttribute('alt'), `${scene} has localized alternative text`)
-      }
-      const bounds = await quickstartVideo.boundingBox()
-      assert(bounds && Math.abs(bounds.width / bounds.height - 16 / 9) < 0.02)
-      await assertNoHorizontalOverflow(page, `${language}: quickstart fits a ${width}px viewport`)
-      assert.equal(
-        await page.getByRole('link', { name: quickstartCopy.videoOpen, exact: true }).first().getAttribute('href'),
-        quickstartAsset.url,
-      )
-      // A real in-app language switch must replace the already-mounted player,
-      // not merely translate its heading while the original media keeps playing.
-      await page.getByRole('link', { name: quickstartCopy.switchLabel, exact: true }).click()
-      await page.getByRole('heading', {
-        level: 2, name: getMarkdownDocumentViewCopy(otherLanguage, 'story').videoTitle, exact: true,
-      }).waitFor()
-      assert.equal(new URL(page.url()).pathname, `/quickstart/${otherLanguage}`)
-      assert.equal(await page.locator('video').getAttribute('src'), otherAsset.url)
-      assert.equal(await page.locator('video track').getAttribute('srclang'), otherLanguage)
-      assert.equal(await page.locator('video track').getAttribute('default'), null)
-      assert.equal(await page.locator('video track').evaluate((track: HTMLTrackElement) => track.track.mode), 'disabled',
-        'the other language also starts with captions off')
-    }
-
     await context.close()
   }
 
-  console.log('Public SkillPilot overview and quickstart UI tests passed')
+  console.log('Public SkillPilot overview UI tests passed')
 } finally {
   await browser?.close()
   await new Promise<void>((resolve, reject) => {

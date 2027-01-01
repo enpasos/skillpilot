@@ -564,11 +564,11 @@ const App: React.FC = () => {
         description = overview.description
       } else if (isQuickstartPath) {
         title = metadataLanguage === 'en'
-          ? `From Learn now to your first problem | ${baseTitle}`
-          : `Von „Jetzt lernen“ zur ersten Aufgabe | ${baseTitle}`
+          ? `Your first problem in five minutes | ${baseTitle}`
+          : `In fünf Minuten zur ersten Aufgabe | ${baseTitle}`
         description = metadataLanguage === 'en'
-          ? 'Follow a first session with Claude, from saving your SkillPilot ID and choosing a curriculum to practising in the coach chat. Includes a video and illustrated steps.'
-          : 'Vom Sichern deiner SkillPilot-ID über die Wahl des Curriculums bis zur ersten Aufgabe im Coach-Chat mit Claude. Mit Video und bebilderter Anleitung.'
+          ? 'Four steps with pictures and a short film: choose your course, keep your SkillPilot ID, set up your coach in Claude and solve your first problem in the chat.'
+          : 'Vier Schritte mit Bildern und einem kurzen Film: Kurs wählen, SkillPilot-ID sichern, Coach in Claude einrichten und die erste Aufgabe im Chat lösen.'
       } else if (path === '/users') {
         const usersTitle = t.usersPage?.title || 'SkillPilot IDs'
         title = `${usersTitle} | ${baseTitle}`

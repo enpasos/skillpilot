@@ -1,17 +1,20 @@
-import { useEffect, useRef } from 'react'
-import { X } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { LabelLanguage } from '../../utils/filterLabels'
-import { FilmStage } from './FilmStage'
-import { FILM_COPY } from './filmScript'
+import { storyPathAddress } from '../../utils/publicLearningMap'
+import { FilmDialog } from './FilmDialog'
+import { COACH_FILMS } from './filmFlight'
 import type { FilmSound } from './filmSound'
 
 interface CoachFilmProps { language: LabelLanguage; sound: FilmSound; onClose: () => void; onStart: () => void }
 
-/** The film above the start page. */
-export default function CoachFilm({ language, sound, onClose, onStart }: CoachFilmProps) {
-  const { title, close } = FILM_COPY[language], dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => { if (dialog.current && !dialog.current.open) dialog.current.showModal() }, [])
-  return <dialog ref={dialog} className="film" aria-label={title} data-testid="coach-film-dialog" onClose={onClose}>
-    <FilmStage language={language} sound={sound} onStart={onStart} after={<button type="button" className="film-close" data-testid="coach-film-close" aria-label={close} title={close} onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>} />
-  </dialog>
+/** Mia's scene above the start page. */
+export default function CoachFilm({ language, ...rest }: CoachFilmProps) {
+  return <FilmDialog film={COACH_FILMS[language]} {...rest} onward={<CoachFilmPath language={language} />} />
+}
+
+/** Leads to the path that Mia is on. */
+export function CoachFilmPath({ language }: { language: LabelLanguage }) {
+  const path = storyPathAddress(language)
+  return path && <Link className="story-action" to={path}><span>{COACH_FILMS[language].copy.path}</span><ArrowRight size={16} aria-hidden="true" /></Link>
 }

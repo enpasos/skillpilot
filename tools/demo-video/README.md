@@ -64,18 +64,21 @@ change the default or the historical review scenario.
 
 ### Public Quickstart from setup to the first learning question
 
-The November 24, 2026 edition uses the local SkillPilot web interface with
-synthetic profile data. It shows the Claude setup steps with dated, privacy-reviewed
+Since January 1, 2027 the quickstart page shows no video file. The browser draws its film from
+photos of the current pages, and `assets/quickstart/quickstart-sheets.html` holds its photos of Claude and its
+chats; see [how the film and the pictures are made](../../docs/quickstart/video-production.md).
+The editions below keep their addresses.
+
+The November 24, 2026 edition used the local SkillPilot web interface with
+synthetic profile data. It showed the Claude setup steps with dated, privacy-reviewed
 Claude Web stills and labelled chat examples for both Autopilot settings. The German and English scenarios
 are `scenarios/skillpilot-learning-quickstart.de.yaml` and
 `scenarios/skillpilot-learning-quickstart.en.yaml`. The capture server, build
 commands and export paths are documented in the
 [Quickstart video instructions](../../docs/quickstart/video-production.md#deutsche-fassung-vom-24-november-2026).
 
-Since December 26, 2026 the English page shows a silent walkthrough to the first Linear Algebra problem.
-`app/scripts/renderLinearAlgebraSession.ts` builds it from `assets/quickstart/linear-algebra-session.html`
-without this tool; see the
-[instructions for the English edition](../../docs/quickstart/video-production.md#englische-fassung-vom-26-dezember-2026).
+`app/scripts/renderLinearAlgebraSession.ts` builds the learning session in the README of the repository from
+`assets/quickstart/linear-algebra-session.html` without this tool.
 
 ### Claude-first public Quickstart from September 2026
 
@@ -353,9 +356,10 @@ constitute a real Claude installation recording.
 
 Export each completed build separately with `quickstart-export.ts`. The exporter
 derives `/media/quickstart/claude/2026-09-13/de/` or `/en/` from the validated
-scenario locale and verifies its ID and localized voice notice. Bind only
-completed, reviewed exports in `app/src/config/quickstartVideo.ts`; existing
-content-addressed German and historical review files remain unchanged.
+scenario locale and verifies its ID and localized voice notice. Until January 1, 2027
+the page read the addresses of completed, reviewed exports from
+`app/src/config/quickstartVideo.ts`, which no longer exists; existing content-addressed
+German and historical review files remain unchanged.
 
 Official speech references:
 
