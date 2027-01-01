@@ -99,6 +99,13 @@ async function wholeLevel(page: Page, scope: string) {
   await settled(page, scope, true)
 }
 
+/** A small picture loads after its box. A screenshot shows the level as a learner sees it, so it waits until every picture is drawn. */
+async function screenshot(page: Page, path: string) {
+  await page.waitForFunction(() => Promise.all([...document.querySelectorAll<HTMLImageElement>('.lum-node-picture')]
+    .map(picture => picture.decode().catch(() => undefined))).then(() => true))
+  await page.screenshot({ path })
+}
+
 /** The number of boxes the level announces to a screen reader, drawn or not. */
 const boxesOf = (page: Page) => page.evaluate(() => Number(document.querySelector('.lum-sr-only[role="status"]')?.textContent?.match(/(\d+)\D*$/u)?.[1]))
 
@@ -174,13 +181,13 @@ async function main() {
           await page.mouse.move(size.width / 2, 4)
           const picture = join(out ?? '', `${screen}-${language}-${level.ids.length ? level.ids.map(id => id.slice(-8)).join('-') : 'start'}`)
           const sight = await page.evaluate(measureLevel, smallestTitle), announced = await boxesOf(page)
-          if (pictures) await page.screenshot({ path: `${picture}.png` })
+          if (pictures) await screenshot(page, `${picture}.png`)
           let measure = { ...sight, outside: announced - sight.boxes + sight.outside }
           if (measure.outside) {
             await wholeLevel(page, here.at(-1) ?? rootScope)
             const whole = await page.evaluate(measureLevel, smallestTitle)
             measure = { ...whole, titlePx: sight.titlePx, smallTitles: sight.smallTitles, outside: measure.outside, hiddenArrows: [...new Set([...sight.hiddenArrows, ...whole.hiddenArrows])] }
-            if (pictures) await page.screenshot({ path: `${picture}-whole.png` })
+            if (pictures) await screenshot(page, `${picture}-whole.png`)
           }
           levels.push({ language, screen, path: level.titles, ...(pictures && { picture: `${basename(picture)}.png` }), ...measure, findings: findingsOf(measure) })
           const below = await page.locator('.lum-node').evaluateAll(nodes => nodes.flatMap(node => ['unit', 'cluster'].includes((node as HTMLElement).dataset.entryKind!)
