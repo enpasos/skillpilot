@@ -10,17 +10,23 @@ Du startest auf der SkillPilot-Webseite und lernst im Chat deines Coaches. Hier 
 
 ![Auf der Startseite führt die Schaltfläche „Jetzt lernen“ zum Lernstart.](quickstart-home.de.webp)
 
-Wähle **Neue SkillPilot-ID erstellen**. Mit der ID kannst du später genau hier weiterlernen. Über **SkillPilot-ID geschützt speichern** kannst du sie als Datei mit Passwort sichern. Hast du schon eine ID, gib sie ein oder lade deine geschützte Datei.
+Hast du schon eine SkillPilot-ID? Gib sie ganz oben unter **Schon eine SkillPilot-ID?** ein und wähle **Weiterlernen**. Dein Kurs ist schon gespeichert, also geht es gleich mit Schritt 3 weiter.
 
-![Das ID-Feld mit den Optionen zum Erstellen und Laden sowie der Wahl zwischen „Sicher“ und „Bequem“.](quickstart-start.de.webp)
+## 2. Kurs wählen und die SkillPilot-ID aufbewahren
+
+Wähle, was du lernen möchtest. Am Gymnasium kannst du mehrere Fächer auf einmal wählen. Für unser Beispiel wählst du **Mathematik** und **Weiter**.
+
+![Die Kurswahl mit den Fächern des Gymnasiums. Mathematik ist ausgewählt.](quickstart-curriculum.de.webp)
+
+Danach kommen drei kurze Fragen. Im Beispiel sind die Antworten **Bis Klasse 10 → Hessen → Abitur nach 13 Jahren**.
+
+Jetzt bekommst du deine **SkillPilot-ID**. Nur mit ihr kannst du später genau hier weiterlernen. Kopiere sie oder sichere sie über **Geschützt speichern** als Datei mit Passwort.
+
+![Die neue SkillPilot-ID mit den Schaltflächen „Kopieren“ und „Geschützt speichern“ und der Wahl zwischen „Sicher“ und „Bequem“.](quickstart-start.de.webp)
 
 **Sicher** merkt sich die ID nur im offenen Tab. **Bequem** merkt sie sich für den nächsten Besuch. Wähle **Bequem** nur auf deinem eigenen Gerät, denn wer diesen Browser nutzt, kann deinen Lernstand öffnen.
 
-## 2. Wählen, was du lernen möchtest
-
-Wähle **Weiter zu Schritt 2: Curriculum wählen**. Für unser Beispiel wählst du **Gymnasium (DE)**. Unter **Persönliches Curriculum festlegen** gehst du durch **Hessen → G9 → Sekundarstufe I → Mathematik** und wählst **Diese Auswahl abschließen**. Wenn du mit derselben ID zurückkehrst, ist diese Auswahl schon gespeichert.
-
-![Einrichtung des persönlichen Curriculums am Beispiel Gymnasium.](quickstart-curriculum.de.webp)
+Mit **Weiter zum Lerncoach** bist du bereit für den Coach.
 
 ## 3. Den Coach einmalig in Claude installieren
 

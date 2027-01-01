@@ -12,6 +12,8 @@ import { sanitizeSkillpilotId } from './skillpilotId'
  * Cockpit are separate browser data.
  */
 const SKILLPILOT_ID_KEY = 'skillpilot_id'
+/** A new ID whose learner has not gone on from the screen that shows it. */
+const UNSEEN_ID_KEY = 'skillpilot_id_unseen'
 
 type ReadableStorage = Pick<Storage, 'getItem'>
 type WritableStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -35,6 +37,25 @@ export const readTabSkillpilotId = (session: ReadableStorage) => readId(session)
 export const readActiveSkillpilotId = (local: ReadableStorage, session: ReadableStorage) => (
   readTabSkillpilotId(session) || readRememberedSkillpilotId(local)
 )
+
+/** The new ID that this tab still has to show, or an empty string. */
+export const readUnseenSkillpilotId = (session: ReadableStorage) => {
+  try {
+    return sanitizeSkillpilotId(session.getItem(UNSEEN_ID_KEY))
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Notes a new ID that its learner has not gone on with yet. So a reload in the middle of the setup does not lose the only
+ * key to it, and an ID that is active already stays active until the learner decides for the new one.
+ */
+export const noteNewSkillpilotId = (session: WritableStorage, skillpilotId: string) => (
+  session.setItem(UNSEEN_ID_KEY, sanitizeSkillpilotId(skillpilotId))
+)
+
+export const settleNewSkillpilotId = (session: WritableStorage) => session.removeItem(UNSEEN_ID_KEY)
 
 export const isSkillpilotIdRemembered = (local: ReadableStorage, skillpilotId: string) => {
   const id = sanitizeSkillpilotId(skillpilotId)
@@ -72,4 +93,5 @@ export const storeActiveSkillpilotId = (
 export const clearActiveSkillpilotId = (local: WritableStorage, session: WritableStorage) => {
   local.removeItem(SKILLPILOT_ID_KEY)
   session.removeItem(SKILLPILOT_ID_KEY)
+  settleNewSkillpilotId(session)
 }

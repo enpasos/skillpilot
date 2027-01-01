@@ -5,15 +5,13 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Locator, type Page } from 'playwright'
+import { chromium, type Locator } from 'playwright'
 
 // Start serveQuickstartCapture.ts first. The optional port must point to that
 // loopback fixture server, the optional second argument captures one language
 // only: npx tsx scripts/captureQuickstartImages.ts 4177 en. ffmpeg converts the
 // unretouched pixels to WebP.
 const origin = `http://127.0.0.1:${process.argv[2] ?? '4177'}`
-const gymnasium = 'a0e13c56-c25f-4742-9272-3a1a603ee52e'
-const linearAlgebra = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
 // Linux has neither Inter nor Segoe UI. Lato (Debian and Ubuntu: fonts-lato) is
 // closer to what visitors see than the fallback of the system.
 const typeface = 'html, body, button, input, select, textarea { font-family: Lato, sans-serif }'
@@ -40,21 +38,16 @@ const claudeFrames = {
 const copy = {
   de: {
     locale: 'de-DE', start: 'Jetzt lernen', acceptance: /Ich akzeptiere die Nutzungsbedingungen/u,
-    accept: 'Akzeptieren & Fortfahren', newId: 'Neue SkillPilot-ID erstellen',
-    idStep: 'Schritt 1: SkillPilot-ID festlegen', next: 'Weiter zu Schritt 2: Curriculum wählen',
-    curriculum: 'Schritt 3: Persönliches Curriculum festlegen',
-    state: 'Hessen', level: 'Sekundarstufe I', subject: 'Mathematik', finish: 'Diese Auswahl abschließen',
-    completed: 'Dein persönlicher Lehrplan ist eingerichtet.',
-    coachStart: 'Lernen mit Claude starten', cockpit: 'Cockpit öffnen', chat: 'Beispielchat',
+    accept: 'Akzeptieren & Fortfahren', course: 'Mathematik', next: 'Weiter',
+    answers: [/^Bis Klasse 10/u, /^Hessen/u, /^Abitur nach 13 Jahren/u],
+    toCoach: 'Weiter zum Lerncoach', coachStart: 'Lernen mit Claude starten', cockpit: 'Cockpit öffnen', chat: 'Beispielchat',
   },
   en: {
     locale: 'en-GB', start: 'Learn now', acceptance: /I accept the Terms of Use/u,
-    accept: 'Accept & Continue', newId: 'Create a new SkillPilot ID',
-    idStep: 'Step 1: Set your SkillPilot ID', next: 'Continue to step 2: Choose curriculum',
-    choice: 'Step 2: Choose curriculum', category: 'University & Higher Ed',
-    curriculum: 'Step 3: Set your personal curriculum',
-    completed: 'Your personal curriculum is configured.',
-    coachStart: 'Start learning with Claude', cockpit: 'Open Cockpit',
+    accept: 'Accept & Continue', course: /Linear Algebra$/u, next: 'Continue',
+    // One choice is enough for this course.
+    answers: [],
+    toCoach: 'Continue to the learning coach', coachStart: 'Start learning with Claude', cockpit: 'Open Cockpit',
   },
 }
 
@@ -63,7 +56,8 @@ const images = new Map<string, Buffer>()
 function encodeWebp(name: string, inputArgs: string[], input?: Buffer) {
   const target = join(scratch, name)
   // A seekable output lets the encoder fill the RIFF container length.
-  const quality = name.startsWith('quickstart-home.') ? ['-quality', '90'] : ['-lossless', '1']
+  // Two screens carry pictures, the others are text and plain colour.
+  const quality = /^quickstart-(?:home|curriculum)\./u.test(name) ? ['-quality', '90'] : ['-lossless', '1']
   execFileSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', ...inputArgs,
     '-c:v', 'libwebp', ...quality, '-compression_level', '6', '-frames:v', '1', target,
@@ -75,35 +69,22 @@ function encodeWebp(name: string, inputArgs: string[], input?: Buffer) {
   images.set(name, image)
 }
 
-async function capture(target: Locator, name: string, privacyStyle = '') {
-  await target.page().evaluate(() => document.fonts.ready)
-  const png = await target.screenshot({ animations: 'disabled', caret: 'hide', style: typeface + privacyStyle })
+/** A target without a frame of its own keeps some of the page around it. */
+async function capture(target: Locator, name: string, { privacyStyle = '', margin = 0 } = {}) {
+  const page = target.page()
+  await page.evaluate(() => document.fonts.ready)
+  const options = { animations: 'disabled', caret: 'hide', style: typeface + privacyStyle } as const
+  // A new screen glides in, so its place counts only when it has arrived.
+  if (margin) await page.waitForFunction(() => document.getAnimations().length === 0)
+  const box = await target.evaluate((element) => {
+    const { left, top, width, height } = element.getBoundingClientRect()
+    return { x: left + scrollX, y: top + scrollY, width, height }
+  })
+  const png = margin
+    ? await page.screenshot({ ...options, fullPage: true, clip: { x: box.x - margin, y: box.y - margin, width: box.width + 2 * margin, height: box.height + 2 * margin } })
+    : await target.screenshot(options)
   encodeWebp(name, ['-f', 'image2pipe', '-i', 'pipe:0'], png)
   console.log(`Captured ${name}`)
-}
-
-/** Photographs neighbouring regions as one picture with a small margin. */
-async function captureRegions(page: Page, names: string[], target: string) {
-  await page.addStyleTag({ content: typeface })
-  await page.evaluate(() => document.fonts.ready)
-  // The regions still move while their transitions run.
-  await page.waitForFunction(() => document.getAnimations().length === 0)
-  const boxes = await Promise.all(names.map((name) => page.getByRole('region', { name }).evaluate((region) => {
-    const { left, top, right, bottom } = region.getBoundingClientRect()
-    return { left, right, top: top + scrollY, bottom: bottom + scrollY }
-  })))
-  const x = Math.min(...boxes.map((box) => box.left)) - 6
-  const y = Math.min(...boxes.map((box) => box.top)) - 6
-  const png = await page.screenshot({
-    animations: 'disabled', caret: 'hide', fullPage: true,
-    clip: {
-      x, y,
-      width: Math.max(...boxes.map((box) => box.right)) + 6 - x,
-      height: Math.max(...boxes.map((box) => box.bottom)) + 6 - y,
-    },
-  })
-  encodeWebp(target, ['-f', 'image2pipe', '-i', 'pipe:0'], png)
-  console.log(`Captured ${target}`)
 }
 
 function captureClaudeFrames(language: typeof languages[number]) {
@@ -133,14 +114,17 @@ try {
     await context.addInitScript(({ locale, fixtureOrigin }) => {
       if (location.origin === fixtureOrigin) localStorage.setItem('skillpilot_lang', locale)
     }, { locale: language, fixtureOrigin: origin })
-    const captureForLanguage = (target: Locator, name: string, privacyStyle?: string) => (
-      capture(target, `quickstart-${name}.${language}.webp`, privacyStyle)
+    const captureForLanguage = (target: Locator, name: string, options?: Parameters<typeof capture>[2]) => (
+      capture(target, `quickstart-${name}.${language}.webp`, options)
     )
 
     const page = await context.newPage()
     const healthCheck = await page.request.get(`${origin}/__quickstart_capture__`)
     assert.equal(await healthCheck.text(), '"skillpilot-local-quickstart-fixtures"', 'Start the local Quickstart fixture server before capturing')
     await page.goto(origin, { waitUntil: 'domcontentloaded' })
+    // A picture of the whole page has no scrollbar, so the page must not move when it goes away.
+    await page.addStyleTag({ content: `${typeface} html { scrollbar-width: none }` })
+    const question = page.locator('.ls-view')
     const start = page.getByRole('button', { name: labels.start, exact: true })
     await start.waitFor()
     await captureForLanguage(page.getByTestId('public-landing-panel-learning'), 'home')
@@ -150,36 +134,29 @@ try {
     const creation = page.waitForResponse((response) => (
       response.url() === `${origin}/api/ui/learners` && response.request().method() === 'POST'
     ))
-    await page.getByRole('button', { name: labels.newId, exact: true }).click()
+    const course = page.getByRole('button', typeof labels.course === 'string' ? { name: labels.course, exact: true } : { name: labels.course })
+    await course.click()
+    // The pointer would leave the chosen box in its hover state.
+    await page.mouse.move(0, 0)
+    await captureForLanguage(question, 'curriculum', { margin: 16 })
+    await page.getByRole('button', { name: labels.next, exact: true }).click()
+    for (const name of labels.answers) await page.getByRole('button', { name }).click()
     const { state: { skillpilotId } } = await (await creation).json()
     assert.match(skillpilotId, /^00000000-0000-4000-8000-\d{12}$/u)
 
-    const id = page.locator('#skillpilotIdInput')
+    // The ID comes with the last answer and is shown once as a step of its own.
+    const id = page.getByTestId('new-skillpilot-id')
     await page.getByTestId('skillpilot-id-retention').waitFor()
-    assert.equal(await id.inputValue(), skillpilotId)
-    await captureForLanguage(page.getByRole('region', { name: labels.idStep }), 'start',
-      '#skillpilotIdInput { -webkit-text-security: disc; }')
-    await page.getByRole('button', { name: labels.next, exact: true }).click()
-    if ('category' in labels) {
-      await page.getByRole('button', { name: labels.category, exact: true }).click()
-      await page.locator('#sessionCurriculumSelect').selectOption(linearAlgebra)
-      await page.getByText(labels.completed, { exact: true }).waitFor()
-      // One choice is enough, so steps 2 and 3 share a picture.
-      await captureRegions(page, [labels.choice, labels.curriculum], `quickstart-curriculum.${language}.webp`)
-    } else {
-      await page.locator('#sessionCurriculumSelect').selectOption(gymnasium)
-      for (const name of [labels.state, 'G9', labels.level, labels.subject, labels.finish]) {
-        await page.getByRole('button', { name, exact: true }).click()
-      }
-      await page.getByText(labels.completed, { exact: true }).waitFor()
-      await captureForLanguage(page.getByRole('region', { name: labels.curriculum }), 'curriculum')
-    }
+    assert.equal(await id.textContent(), skillpilotId)
+    await page.mouse.move(0, 0)
+    await captureForLanguage(question, 'start', { margin: 16, privacyStyle: '[data-testid="new-skillpilot-id"] { -webkit-text-security: disc; }' })
+    await page.getByRole('button', { name: labels.toCoach, exact: true }).click()
 
     const provider = page.getByTestId('coach-provider-choice')
     assert.equal(await provider.getByRole('radio').count(), 3)
     await page.getByRole('button', { name: labels.coachStart, exact: true }).waitFor()
     await page.getByRole('link', { name: labels.cockpit, exact: true }).waitFor()
-    await captureForLanguage(provider.locator('xpath=../..'), 'provider')
+    await captureForLanguage(provider.locator('xpath=..'), 'provider', { margin: 16 })
     const response = await page.request.delete(`${origin}/api/ui/learners/${skillpilotId}`)
     assert.equal(response.status(), 204)
 

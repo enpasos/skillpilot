@@ -12,6 +12,8 @@ Im Katalog führen Bereiche wie **Schule**, **Hochschule** oder **Sprachen und W
 
 Gewählt wird genau ein veröffentlichtes Wurzel-Curriculum, das den vollständigen Zielraum bereitstellt, ohne kanonische Lernziele zu kopieren oder umzubenennen (z. B. `Gymnasium (DE)`, ein Studiengangskatalog oder eine CEFR-Sprach-Skill-Landschaft).
 
+Eine Person lernt zur selben Zeit mit einem Basis-Curriculum und wählt darin ein oder mehrere Fächer. Wechselt sie das Basis-Curriculum, beginnt ihr persönlicher Lehrplan neu. Bestandene Ziele bleiben erhalten.
+
 Nur in `curricula/curriculum_manifest.json` deklarierte Wurzel-Curricula sind in der Oberfläche wählbar und für Champion-Registrierungen zulässig:
 
 ```json
@@ -34,11 +36,13 @@ Der persönliche Lehrplan legt den längerfristigen Lernumfang innerhalb des Bas
 4. **Fächer**
 5. **Kursprofil** je gewähltem Fach, sofern einschlägig
 
+**Jetzt lernen** fragt zuerst nach den Fächern und ihrem Niveau und danach nach dem Bundesland, weil das für Lernende leichter ist. Gespeichert wird in der Reihenfolge oben.
+
 Mathematik im Leistungskurs (`LK`) und Physik im Grundkurs (`GK`) sind gleichzeitig möglich. Das gespeicherte Kursprofil gilt jeweils für ein Fach. Aus `LK` folgt keine Stufe. Fehlt die Stufenangabe, bleibt sie offen.
 
 Die Auswahl liefert die atomaren Ausgangsziele $S$. Die persönliche Lernbasis $L$ umfasst diese Ziele und ihre direkt oder mittelbar benötigten Voraussetzungen. Für eine Aufgabe gilt zuerst die [Kursregel](repo:docs/concept/skill-graph/context-and-views.en.md#sec-four-levels). Eine ausgeschlossene Aufgabe kommt auch über eine Voraussetzungskette nicht zurück. Braucht ein Physikziel etwa das Ablesen von Funktionswerten, kann dieses Mathematikziel zur Lernbasis gehören. Weitere Ziele seiner Einheit und deren Prüfung kommen nur bei eigenem Bedarf hinzu.
 
-Nur in der Weboberfläche von SkillPilot lässt sich diese Auswahl ändern. Vor dem Start steht die Auswahl auf der Startseite, später im Cockpit. Das Backend prüft und speichert sie. Eine Änderung führt zur erneuten Prüfung von Fokus und aktivem Ziel (`activeGoal`). Ziel-IDs und gespeicherte Erfolge bleiben erhalten. Der OpenAI-Coach liest die bestätigte Auswahl. Bei unvollständiger Einrichtung verweist er vor dem Fachunterricht auf die Weboberfläche. Danach muss die Person allein im Chat lernen können (@ref{sec:learning-workflow}).
+Nur in der Weboberfläche von SkillPilot lässt sich diese Auswahl ändern. Vor dem Start steht die Auswahl unter **Jetzt lernen**, später im Cockpit. Das Backend prüft und speichert sie. Eine Änderung führt zur erneuten Prüfung von Fokus und aktivem Ziel (`activeGoal`). Ziel-IDs und gespeicherte Erfolge bleiben erhalten. Der Coach liest die bestätigte Auswahl. Bei unvollständiger Einrichtung verweist er vor dem Fachunterricht auf die Weboberfläche. Danach muss die Person allein im Chat lernen können (@ref{sec:learning-workflow}).
 
 ### Ebene 3: Lernfokus und aktives Lernziel {#sec:personalization-level3}
 

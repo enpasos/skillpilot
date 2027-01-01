@@ -208,6 +208,7 @@ export const clearDeletedLearnerBrowserState = (
   removeMatchingTrainerStudents(local, id)
 
   if (wasTabLearner) session.removeItem('skillpilot_id')
+  if (session.getItem('skillpilot_id_unseen') === id) session.removeItem('skillpilot_id_unseen')
   if (wasRememberedLearner) local.removeItem('skillpilot_id')
   if (wasCurrentLearner) {
     // Another learner's remembered access keeps its role and curriculum.

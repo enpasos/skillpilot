@@ -29,7 +29,6 @@ export interface PersonalCurriculumEditorProps {
   reopen: () => Promise<unknown> | unknown
   rewind: (rewindId: string) => Promise<unknown> | unknown
   reload: () => Promise<unknown> | unknown
-  onPlanChanged?: (plan: PersonalizationPlan | null) => void
   qualityFilter?: CurriculumQualityFilter
   className?: string
 }
@@ -69,7 +68,6 @@ export const PersonalCurriculumEditor: React.FC<PersonalCurriculumEditorProps> =
   reopen,
   rewind,
   reload,
-  onPlanChanged,
   qualityFilter = 'all',
   className,
 }) => {
@@ -178,27 +176,13 @@ export const PersonalCurriculumEditor: React.FC<PersonalCurriculumEditorProps> =
     questionHeadingRef.current?.focus({ preventScroll: staysInSameGroup })
   }, [plan])
 
-  const applyAndNotify = async (
-    action: () => Promise<unknown> | unknown,
-  ) => {
-    const nextPlan = await action()
-    if (
-      nextPlan
-      && typeof nextPlan === 'object'
-      && 'stage' in nextPlan
-    ) {
-      onPlanChanged?.(nextPlan as PersonalizationPlan)
-    }
-    return nextPlan
-  }
-
   const handleSelectionMutation = async (
     action: () => Promise<unknown> | unknown,
     focusIntent: MutationFocusIntent,
   ) => {
     focusAfterMutation.current = focusIntent
     try {
-      const nextPlan = await applyAndNotify(action)
+      const nextPlan = await action()
       if (
         !nextPlan
         || typeof nextPlan !== 'object'
@@ -369,7 +353,7 @@ export const PersonalCurriculumEditor: React.FC<PersonalCurriculumEditorProps> =
             <p className="mt-1 break-words text-sm text-red-800/80 dark:text-red-200/80">{error.message}</p>
             <button
               type="button"
-              onClick={() => { void applyAndNotify(reload) }}
+              onClick={() => { void reload() }}
               disabled={busy || loading}
               className="mt-3 rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-800 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200 dark:hover:bg-red-900/40"
             >
@@ -394,7 +378,7 @@ export const PersonalCurriculumEditor: React.FC<PersonalCurriculumEditorProps> =
             )}
             <button
               type="button"
-              onClick={() => { void applyAndNotify(reload) }}
+              onClick={() => { void reload() }}
               disabled={busy || loading}
               className="mt-3 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100 dark:hover:bg-amber-900/40"
             >

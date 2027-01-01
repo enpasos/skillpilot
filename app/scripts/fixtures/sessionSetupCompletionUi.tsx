@@ -6,6 +6,7 @@ import App from '../../src/App'
 import { SessionSetup } from '../../src/components/SessionSetup'
 import { LanguageProvider } from '../../src/contexts/LanguageContext'
 import { ThemeProvider } from '../../src/contexts/ThemeContext'
+import { readActiveSkillpilotId } from '../../src/utils/skillpilotIdBrowserStorage'
 
 type Role = 'learner' | 'trainer' | 'explorer'
 
@@ -20,9 +21,15 @@ declare global {
   }
 }
 
+/** The test also serves this page at „/“. There it has the address and the history of a real browser, so going back and a reload can be tested. */
+const FixtureRouter = ({ children }: { children: React.ReactNode }) => window.location.pathname === '/'
+  ? <BrowserRouter>{children}</BrowserRouter>
+  : <MemoryRouter initialEntries={[`/${window.location.search}`]}>{children}</MemoryRouter>
+
 const Fixture = () => {
-  const [role, setRole] = useState<Role | null>(null)
-  const [skillpilotId, setSkillpilotId] = useState('')
+  // The App begins with the access of this tab and the last role, too.
+  const [role, setRole] = useState<Role | null>(() => localStorage.getItem('skillpilot_role') as Role | null)
+  const [skillpilotId, setSkillpilotId] = useState(() => readActiveSkillpilotId(localStorage, sessionStorage))
 
   const handleRoleChange = (nextRole: Role | null) => {
     if (nextRole) {
@@ -34,7 +41,7 @@ const Fixture = () => {
   }
 
   return (
-    <MemoryRouter initialEntries={[`/${window.location.search}`]}>
+    <FixtureRouter>
       <LanguageProvider>
         <ThemeProvider>
           <SessionSetup
@@ -50,7 +57,7 @@ const Fixture = () => {
           />
         </ThemeProvider>
       </LanguageProvider>
-    </MemoryRouter>
+    </FixtureRouter>
   )
 }
 

@@ -819,8 +819,9 @@ const App: React.FC = () => {
     setSkillpilotId(sanitizedId)
     setHasSession(true)
     setRole(activeRole) // Explicitly set role to avoid redirect race
-    // An access the learner keeps with this tab only stays out of the durable storage.
-    if (activeRole !== 'learner' || readTabSkillpilotId(sessionStorage) !== sanitizedId) {
+    // An access the learner keeps with this tab only stays out of the durable storage. A start without an ID, as the course
+    // planning or the map of a curriculum, leaves the ID that this browser remembers.
+    if (sanitizedId && (activeRole !== 'learner' || readTabSkillpilotId(sessionStorage) !== sanitizedId)) {
       localStorage.setItem('skillpilot_id', sanitizedId)
     }
     localStorage.setItem('skillpilot_role', activeRole)
