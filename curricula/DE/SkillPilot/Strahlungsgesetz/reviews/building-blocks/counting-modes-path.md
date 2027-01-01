@@ -1,377 +1,423 @@
-# Reading of the path · Moden zählen
+# Reading of the path · Faktor 1 · Moden zählen
 
 | | |
 |---|---|
-| Block | Moden zählen (`f9aac827-7b23-50bb-be41-b9979eba760b`) |
+| Block | Faktor 1 · Moden zählen (`f9aac827-7b23-50bb-be41-b9979eba760b`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:ebb81fa502cdce2244f3de270411cf8eb8075cc2b0f51b5113c83a40183517ae` |
-| priorKnowledgeSha256 | `sha256:ef2fe7e5eca22bf63f62ed2673d746c4ddceeb512413e70394f7927ab09d922f` |
+| contentSha256 | `sha256:f1031a8e519d407d43bf2326d4ef2a465b9614eb7b55453195cb92dce39e04df` |
+| priorKnowledgeSha256 | `sha256:14b569c08fbc75314dd0416e5038cbd3421bb398ffdc260b48fabb74894f161e` |
 | Reader | Claude Sonnet 5.6 (claude-sonnet-5-6); took no part in building the course |
-| Date | 2026-12-28 |
+| Date | 2026-12-31 |
 | Verdict | confirmed |
 | English edition | equivalent |
-| Method | Claude Code 2.1.332, effort high, no tools, three fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. |
+| Method | Claude Code 2.1.358, effort high, no tools, four fresh calls. Call 1 saw the German learner packet A and the full prior knowledge. Call 2 also saw the answer of call 1 and the grading packet B. Call 3 compared the German and the English edition. After corrections of the block, a fourth fresh call got the earlier answer, all passages changed since then in both languages and the current block, and gave the verdict again. Call 3 read the corrected text. |
 
 The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Review of block 7, "Moden zählen"
+## The path
 
-## 1. The path
+### Goal 1: Describe standing light waves by three half-wave numbers
 
-The big question is how many standing light waves of a frequency band fit into a box. The learner starts with the mode concept and u_f = g · n̄ · E_Ph from the prior knowledge, where g(f) is named but not yet computed.
+- **Teaches:** the wall condition, m_x, m_y, m_z, and √(m_x²+m_y²+m_z²) = 2L/λ = 2Lf/c.
+- **Carried by:** the string and the square drum as analogy, then a real derivation. One oblique partial wave has spacing λ/(2cos α) along the edge, so L cos α = m_x λ/2. Squaring and adding finishes it. The picture is the lattice arrow.
+- **Afterwards the learner can:** compute λ and f for a given triple and recognise that permutations have equal frequency.
+- **Example to method:** explicit. The (2,1,1) question is posed, solved in general, then computed. The step from 2D to 3D is short but reasoned (direction cosines form a unit arrow). The cuboid gets one sentence.
+- **Numbers:** r = √6 = 2.449, λ = 6.0 µm / 2.449 = 2.449 µm, f = 122.5 THz. Correct.
+- **Possible stumble:** the text says the field is zero on the edges, then measures crests of a partial wave "along the x-edge". This is right, because the edge serves only as a ruler and the total field there vanishes, but the text does not say so.
 
-### Goal 1: three half-wave numbers
+### Goal 2: Count modes with a spherical shell
 
-- **Teaches:** A standing wave in a cube is labelled (m_x, m_y, m_z), with √(m_x² + m_y² + m_z²) = 2L/λ = 2Lf/c.
-- **Carried by:** The string analogy, then the projection argument for one obliquely travelling wave in a square (L cos α = m_x λ/2, L sin α = m_y λ/2), then direction cosines for 3D. The numerical example (2,1,1) only applies the result.
-- **Afterwards the learner can:** compute λ and f for a triple, picture it as a lattice point at distance r ∝ f, and see that permutations are different patterns with equal frequency.
-- **Example to general:** The general formula is derived explicitly. The per-edge equation is written out only for the square. For 3D it is given in words ("zu jeder Kante gehört eine solche Gleichung"), and the combined formula assumes one common L.
+- **Teaches:** two polarisations per point, the zero cases, points ≈ volume, the factors ⅛ and 2, and ΔN ≈ π r² Δr.
+- **Carried by:** the wall argument for m_x = 0, unit cubes, the gas-speed shell already known, a numerical example and an accuracy check.
+- **Afterwards the learner can:** count the modes of a large cube in a frequency or wavelength band.
+- **Example to method:** explicit for the full cubic lattice. The method comes first, then the example. Starting from wavelengths gets one sentence, and the table supports it. Nothing is said about lattices with other point spacings.
+- **Numbers:** 1 ps gives 300 µm; λ = 6, 5.45, 5 µm; r = 1000, 1100, 1200; π·1100²·200 = 7.60·10⁸; the two-sphere difference is 7.62·10⁸ (0.3 % apart). The mid-wavelength 5.5 µm corresponds to r = 1091. All correct.
 
-### Goal 2: counting with a shell
+### Goal 3: Derive and interpret g(f) = 8πf²/c³
 
-- **Teaches:** two polarisations per interior point, the wall rule for zeros, shell volume as point count, the factor 1/8, ΔN ≈ π r² Δr, and when this fails.
-- **Carried by:** The unit cube per lattice point, the two corrections, and the 3 mm example with its check by the difference of two spheres.
-- **Afterwards the learner can:** count modes in a broad or narrow frequency or wavelength band for a large cube.
-- **Example to general:** Explicit. The formula comes first, the example applies it, and the rule for wavelength limits is stated.
-- **Weak point:** Counting point by point when there are few modes gets only one sentence ("Dann musst du die Punkte einzeln zählen") and no worked example. The principle behind the formula (volume × points per unit volume × admissible fraction × modes per point) is never stated as a recipe that would carry over to another box.
+- **Teaches:** the change from r to f, division by V and Δf, independence of size and shape, and growth as f².
+- **Carried by:** algebra, the thermodynamic shape argument from the earlier block, and a check against goal 2.
+- **Afterwards the learner can:** use ΔN ≈ g V Δf and explain why L drops out.
+- **Example to method:** explicit.
+- **Numbers:** g(55 THz) = 2.82·10³ m⁻³Hz⁻¹; times 10¹³ Hz gives 2.82·10¹⁶ m⁻³; times 2.7·10⁻⁸ m³ gives 7.60·10⁸. Correct, and consistent with the previous block.
+- The shape argument uses that the mean energy of a mode depends only on f and T. The earlier three-factor goal states this, so it counts as known.
 
-### Goal 3: mode density
+**Order and terms.** The order works: description, counting, density. Each goal uses the one before it. I found no term used before it is explained; "Polarisation" and "Transversalwelle" are explained where they first appear.
 
-- **Teaches:** g(f) = 8πf²/c³, its independence of L and of shape, and its growth as f².
-- **Carried by:** Substituting r and Δr, dividing by V and Δf, and the thermodynamic argument for shape independence. The 55 THz example reproduces the count from goal 2.
-- **Afterwards the learner can:** derive g, use g V Δf, and explain the f² growth.
-- **Example to general:** Explicit.
+### Closing task against the path
 
-### Order
+| Item | Closest model in the path | What is new |
+|:--|:--|:--|
+| 1a | Goal 1 (wall condition, string, (2,1,1) example); goal 2 (case m_x = 0) | A plate inside the cube; zeros inside the pattern; divisibility by 3; m_x = 0 also qualifies; picking the lowest triple |
+| 1b | Goal 1, the oblique partial wave | Essentially nothing; it reproduces the derivation |
+| 1c | Goal 1 (permutations); goal 2 (two modes per point) | Excluding other triples; deciding which degenerate modes survive |
+| 2a | Goal 2, shell example | Only every third lattice layer counts; one point now stands for volume 3; saying why volume gives the number of points |
+| 2b | Goal 2 (radius table, factor ⅛); goal 3 (the three factors 2L/c give the 8) | Diagnosing wrong calculations |
+| 3a | Goal 1 (cuboid sentence); goal 3 (derivation, shape independence) | A lattice with unequal spacing, or an ellipsoidal shell |
+| 3b | Goal 3 (formula); goal 2 ("with a handful of modes, count the points one by one") | Solving for L; actually counting at small r |
 
-The order 1 → 2 → 3 is sound, and each step uses the one before. Two points cost something:
+## My own solution
 
-- The prior knowledge defines a mode as "ein unabhängiges Schwingungsmuster". Goal 1 then calls each triple a "Muster", and only goal 2 says that one such pattern carries two modes. A learner may mix up patterns and modes.
-- The validity limit of the continuum count sits in goal 2. Goal 3, which introduces g, says only "in jedem großen Ofen" and does not repeat the condition of many modes in the band.
+### 1a
 
-## 2. Solution of the closing task
+The field parts parallel to the plate point in the y and z directions. Along x they behave like a string clamped at both walls with m_x half-waves. Their zeros are at x = kL/m_x.
 
-### 1a)
+The pattern stays unchanged if these parts are already zero at x = L/3. This requires L/3 = kL/m_x, so **m_x = 3k, with m_x = 0, 3, 6, …**, and m_y, m_z arbitrary (subject to at most one of the three numbers being zero).
 
-r = √(9 + 4 + 1) = √14 = 3.742
+- For m_x = 0 the field points only along x. It is perpendicular to the plate, so its parallel part is zero everywhere.
+- For m_x = 3k > 0, both polarisations have their parallel parts zero at the plate.
+- For other m_x, the partial waves run obliquely to the x-edge. A field transverse to the direction of travel cannot then point purely along x. So there is a parallel part, and it is not zero at L/3.
 
-λ = 2L/r = 4.0 µm / 3.742 = **1.07 µm**
+The lowest frequency with no zero is **(3,1,1)**:
 
-f = c/λ = (3.00·10⁸ m/s) / (1.069·10⁻⁶ m) = **2.81·10¹⁴ Hz = 281 THz**
+- r = √11 = 3.317
+- λ = 2L/r = 4.0 µm / 3.317 = **1.21 µm**
+- f = c/λ = **249 THz**
 
-**Why the count depends on the angle:** Take one travelling partial wave at angle α to the x-edge. Its crests and troughs are surfaces perpendicular to the direction of travel, spaced λ/2 apart. Projected onto that direction, the edge has length L cos α. Every crest or trough surface that cuts the edge also cuts this projection. So m_x = L cos α / (λ/2) = 2L cos α / λ.
+### 1b
 
-The flatter the wave runs to the edge, the more half-waves lie along it. At α = 90° there are none. Here cos α = 3/√14 = 0.802, so α ≈ 37°.
+Crests and troughs of the partial wave are lines across its direction of travel, λ/2 apart in that direction. The x-edge, at angle α to the travel direction, cuts them obliquely. Along the edge, crest to trough is therefore λ/(2cos α). The reflected waves are mirror images and have the same spacing, so this is the half-wave of the pattern. Hence m_x = L / (λ/(2cos α)) = **2L cos α / λ**. At fixed L and λ, a larger angle gives fewer half-waves.
 
-### 1b)
+### 1c
 
-The frequency is fixed by m_x² + m_y² + m_z² = 14. With all numbers at least 1, the only decomposition is 9 + 4 + 1. This gives the 6 permutations of (3,2,1). Each has two polarisations, so there are **12 modes**.
+m_x² + m_y² + m_z² = 11 has only the solutions (3,1,1), (1,3,1) and (1,1,3). No two squares add to 11, so there are no solutions containing a zero. Three points with two polarisations give **6 modes**. Only (3,1,1) has m_x divisible by 3, so the plate leaves **2 modes** undisturbed. The other patterns differ in their y–z dependence and cannot cancel one another at the plate.
 
-### 2a)
+### 2a
 
-2L = 2.0 cm = 20 000 µm.
+**Radii.** r = 2L/λ, with 2L = 20 000 µm. This gives r₁ = 2000 and r₂ = 2020.2, so r = 2010.1 and Δr = 20.2.
 
-- A pattern with wavelength λ lies at distance r = 2L/λ from the origin of the lattice.
-- r₁ = 20 000/10.0 = 2000.
-- r₂ = 20 000/9.9 = 2020.2.
-- So Δr = 20.2 and the mean radius is 2010.1.
+**Which points.** Only m_x = 0, 3, 6, …, while m_y and m_z take every whole number.
 
-Each lattice point occupies a unit cube, so the number of points is the volume of the region. The radius is large and the shell is thin, so that volume is 4πr²Δr.
+**Volume and number.** Give each such point a box of size 3 × 1 × 1. The boxes fill the space without gaps or overlaps. The number of points is therefore the volume divided by 3. The error comes only from boxes cut by the boundary, and it is small because r and Δr are large compared with the box.
 
-- **Factor 1/8:** m_x, m_y, m_z are not negative, so only one of 2³ octants counts.
-- **Factor 2:** light is transverse, with two polarisations per point. Points on the boundary faces have fewer, but they are a negligible share.
+**Factors.**
+- Only non-negative numbers occur, so take ⅛ of the shell: ⅛·4πr²Δr = 1.282·10⁸.
+- One point per volume 3: 4.27·10⁷ points.
+- Two polarisations. The boundary faces, including m_x = 0, are negligible.
 
-ΔN ≈ 2 · 1/8 · 4πr²Δr = πr²Δr = π · 2010.1² · 20.2 = **2.56·10⁸ modes**
+**Result: ΔN ≈ π r² Δr / 3 ≈ 8.5·10⁷ modes.**
 
-Check: (π/3)(2020.2³ − 2000³) = (π/3)(2.4488·10⁸) = 2.564·10⁸, which agrees.
+### 2b
 
-### 2b)
+The correct number for the empty cube is πr²Δr = 2.56·10⁸.
 
-**Anna:** They counted whole wavelengths (r = L/λ) instead of half-wavelengths (r = 2L/λ). Both radii are halved, so r² is down by a factor of 4 and Δr by a factor of 2. Their result is **too small by a factor of 8** (about 3.2·10⁷).
+- **Anna** gets radii 1000 and 1010, half the correct ones. Both r² and Δr are affected, so her result is **8 times too small** (3.2·10⁷). She overlooked that the lattice counts half-waves: r = 2L/λ.
+- **Ben** gets 2.05·10⁹, **8 times too large**. He overlooked that there are no negative half-wave numbers, so only one octant counts.
 
-**Ben:** They took the full shell, although only the octant with non-negative numbers exists. The factor 2 for polarisation is right, but the 1/8 is missing. Their result is **too large by a factor of 8** (about 2.05·10⁹).
+### 3a
 
-### 3a)
+For the cuboid, L cos α = m_x λ/2, L cos β = m_y λ/2 and 2L cos γ = m_z λ/2. Hence m_x² + m_y² + (m_z/2)² = (2Lf/c)² = r².
 
-The per-edge relation from goal 1, with each edge's own length, gives:
+Plot the points (m_x, m_y, m_z/2). They lie on a grid with spacings 1, 1 and ½, so each owns a volume of ½.
 
-- cos α = m_x λ/(2L)
-- cos β = m_y λ/(2L)
-- cos γ = m_z λ/(4L)
+ΔN ≈ 2 · (⅛·4πr²Δr) / ½ = 2πr²Δr = 16π f² L³ Δf / c³
 
-The squared cosines sum to 1, so
+Dividing by V = 2L³ and by Δf gives **g = 8πf²/c³**, the same as for the cube. For an oven much larger than the wavelength, neither size nor shape affects the mode density. This calculation shows it for these two shapes, and the thermodynamic argument of goal 3 extends it to any shape.
 
-m_x² + m_y² + (m_z/2)² = (2L/λ)² = (2Lf/c)².
+### 3b
 
-Plot the points as (m_x, m_y, m_z/2). The frequency is again the distance r = 2Lf/c. The points are now 1/2 apart in the third direction, so each occupies a box of volume 1·1·½. There are **2 points per unit volume**.
+- g(100 THz) = 8π·10²⁸ / 2.7·10²⁵ = 9.31·10³ m⁻³Hz⁻¹
+- With Δf = 10¹² Hz: V = 1/(gΔf) = 1.074·10⁻¹⁶ m³
+- **L = 4.75 µm**
 
-ΔN ≈ 2 (point density) · 2 (polarisations) · 1/8 · 4πr²Δr = 2πr²Δr
-= 2π · (2Lf/c)² · (2LΔf/c) = 16π f² L³ Δf / c³
+**The formula cannot be relied on here.** r = 2Lf/c is only 3.17 and the shell is only 0.032 thick, so volume is no measure of the number of points. Counting directly, r² runs from about 9.95 to 10.15, so only r² = 10 fits. These are the six arrangements of (3,1,0), each with one zero and therefore one mode. The cube has **six modes** in the band (at about 99.8 THz), not one.
 
-With V = L · L · 2L = 2L³:
+### Where I would want something else
 
-**ΔN/(V Δf) = 8πf²/c³**
+- In 1a I would prefer to have the field components written as functions of x, y and z, to prove that no polarisation with m_x > 0 escapes the plate. My argument from transversality is brief.
+- In 2a and 3a I had to extend "one point, one unit cube" to other box sizes myself.
+- Otherwise the path was enough.
 
-This is the same as for the cube. The box has twice the volume and twice as many modes, so the mode density does not depend on the shape of a large oven. That fits the thought experiment that the spectrum depends only on temperature.
+## Gaps
 
-**Method note:** The other natural route is to keep the integer lattice and take an ellipsoidal shell, differentiating V = (4π/3)abc with respect to f. The path teaches neither route. The rescaling above is my own extension of the unit-cube idea from goal 2.
+**I found no blocking gap.** Every item can be solved from the path, the prior knowledge and school mathematics. There are five minor gaps, the most important first. I rated them without the model solution or the point distribution.
 
-### 3b)
+1. **Other point spacings are never shown (2a, 3a).**
+   - The path assigns only a cube of edge 1 to each point. Both items need a different volume per point, or in 3a the volume of a stretched sphere.
+   - The idea is within reach, so I call it minor. It is the closest to blocking, because two items depend on it and the pass mark leaves only 2 points of slack.
+   - Possible fix: one sentence in goal 2, "If each point needs a box of volume v, the number of points is the volume divided by v."
 
-Δf = 1.0 THz = 1.0·10¹² Hz.
+2. **The reason "volume ≈ number of points" is only implied (2a).**
+   - Goal 2 says to assign a unit cube to each point and then states the result. It does not say that the cubes fill space without gaps or overlaps and that errors arise only at the boundary. The accuracy paragraph touches only on the second part.
+   - The task asks for exactly this reason.
+   - Possible fix: add that half sentence.
 
-g(100 THz) = 8π · (10¹⁴)² / (3.00·10⁸)³ = 9.31·10³ m⁻³ Hz⁻¹
+3. **It is not said that every mode with m_x > 0 has a field parallel to the x-walls (1a, 1c).**
+   - Polarisation is explained for a travelling wave, and the standing pattern is treated only for zero entries.
+   - A learner might suspect that one of the two polarisations of (1,3,1) points purely along x and escapes the plate, and then answer 1c wrongly.
+   - Possible fix: one sentence in goal 2, giving the transversality reason.
 
-gΔf = 9.31·10¹⁵ m⁻³
+4. **Zeros inside the pattern are not mentioned (1a).**
+   - Goal 1 states the zero condition at the walls and describes half-waves as crest-to-trough distances. It does not say that the parallel field is also zero every L/m_x in between.
+   - The string from school supplies this.
+   - Possible fix: "Along x, the parallel part behaves like the string, with zeros every L/m_x."
 
-V = 1/(gΔf) = 1.07·10⁻¹⁶ m³
+5. **Counting point by point in a band is recommended but never shown (3b).**
+   - Goal 2 says to do it, and the zero rule is never applied to a concrete triple.
+   - A learner can easily answer "no, don't rely on it" from that sentence alone, without finding that there are six modes.
+   - Possible fix: a two-line example at small r with one triple containing a zero.
 
-**L = V^(1/3) = 4.75·10⁻⁶ m ≈ 4.75 µm**
-
-**The "one mode" cannot be trusted.** The formula needs large radii and many points in the shell, so that volume matches point count. Here r runs only from 3.15 to 3.19, and the expected number is one, so the points must be counted individually.
-
-r² runs from 9.94 to 10.15, which contains only r² = 10 = 9 + 1 + 0. That gives the 6 permutations of (3,1,0). Each has exactly one zero and therefore one mode. So the band actually holds **6 modes** (at about 99.8 THz), not 1. A slightly shifted band could hold none.
-
-The constants h and k_B are not needed anywhere.
-
-## 3. Gaps
-
-No item is blocked by missing knowledge, and I found no gap that I rate as blocking.
-
-| # | Where | What is assumed | Severity |
-|---|---|---|---|
-| 1 | Task 3a | The learner can carry the cube count over to unequal edges. The first half (each edge gets its own length in its cosine equation) follows readily from goal 1. The second half does not: the learner must either rescale one axis and see that the point density doubles, or find the volume of an ellipsoidal shell. Neither is shown. "Surface area × thickness" does not work directly on the ellipsoid, because the shell is not equally thick everywhere. The ellipsoid volume formula is also not part of the listed school mathematics. | **Minor**, since a well-prepared learner can probably bridge it by rescaling. It is clearly the least supported step in the task, and weaker learners may stall here. |
-| 2 | Goal 1, "Eine laufende Welle betrachten" | The half-wave count of the whole standing pattern equals the projected count of one travelling partial wave, and reflections in the cube give a consistent standing wave with whole numbers in all three directions. This is asserted, not argued. | **Minor.** It affects depth of understanding only. Task 1a can be answered with the projection argument as given. |
-
-Two further observations are not knowledge gaps:
-
-- **Task 3b:** The point-by-point check rests on the wall rule and on one sentence in goal 2, with no worked example of such a count. The ingredients are all there.
-- **Task 3a:** Goal 3 already states that every large oven has the same mode density, so the learner knows the result in advance. Only the counting argument shows what they can do.
+I could not check the linked MIT practice problem, since I only have its description.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Independent review, step 2: block 7, "Moden zählen"
+# Review of block 7, “Faktor 1 · Moden zählen”
 
-## 1. Comparison with the official solution
+## 1. Comparison
 
-| Item | My first answer | Official | Judgement |
-|---|---|---|---|
-| 1a, λ and f | r = √14, λ = 1.07 µm, f = 281 THz | same, f ≈ 280 THz | Same. The difference is rounding (f ≈ 280.6 THz). |
-| 1a, angle | projection L cos α, crest surfaces cut edge and projection | same argument, shorter | Same. |
-| 1b | 6 orderings × 2 polarisations = 12 | same | Same. |
-| 2a | r from 2000 to 2020.2, three factors justified, 2.56·10⁸, checked by two spheres | same, 2.6·10⁸ | Same. |
-| 2b | Anna too small by 8 (half-waves), Ben too large by 8 (octant) | same | Same. |
-| 3a | lattice (m_x, m_y, m_z/2), two points per unit volume, g = 8πf²/c³ | same route | Same. |
-| 3b | L = 4.75 µm, not trustworthy, 6 modes of type (3,1,0) | same, adds that a slightly different edge gives none | Both right. The addition is correct. |
+| Item | My first answer | Official answer | Verdict |
+|:--|:--|:--|:--|
+| 1a condition | m_x = 0, 3, 6, …; m_y, m_z free | m_x a multiple of 3 | agree |
+| 1a reason | parallel part has zeros at kL/m_x; one must lie at L/3 | whole number of half-waves between wall and plate | agree |
+| 1a pattern | (3,1,1) | (3,1,1) | agree |
+| 1a values | λ = 1.21 µm, f = 249 THz | the same | agree |
+| 1b | spacing λ/(2cos α) along the edge, m_x = 2L cos α/λ | L cos α = m_x λ/2 on the projection | agree, equivalent |
+| 1c total | 6 modes | 6 modes | agree |
+| 1c undisturbed | 2 | 2 | agree |
+| 2a radii | 2000 to 2020.2, middle 2010.1 | the same | agree |
+| 2a factors | ⅛, ⅓ (one point per box 3×1×1), 2 | ⅛, every third layer, 2 | agree, equivalent |
+| 2a result | 8.5·10⁷ | 8.5·10⁷ | agree |
+| 2b Anna | 8 times too small; half-waves | the same | agree |
+| 2b Ben | 8 times too large; no negative numbers | the same | agree |
+| 3a density | 8πf²/c³, lattice spacing ½ | the same | agree |
+| 3a meaning | neither size nor shape matters | the same | agree |
+| 3b edge | 4.75 µm | 4.75 µm | agree |
+| 3b reliance | no; six modes of type (3,1,0) | no; six modes | agree |
 
-I found no mathematical or physical error in the official solution or the scoring steps, and no step that contradicts the task text. I checked the point-by-point count: r² runs from about 9.94 to 10.15, so only r² = 10 lies in the band.
+No result differs. I recomputed the 3b interval: r² runs from 9.94 to 10.14. My step 1 bounds (9.95 to 10.15) were slightly off, and the model's “9,9 bis 10,1” is an acceptable rounding. The conclusion is unchanged.
 
-## 2. My grade under the rubric
+## 2. My grade
 
-| Step | Points |
-|---|---|
-| `pattern-frequency` | 2.25 / 2.25 |
-| `projection` | 0.5 / 0.5 |
-| `same-frequency` | 0.75 / 0.75 |
-| `shell-count` | 2.25 / 2.25 |
-| `missing-factors` | 1.25 / 1.25 |
-| `box-density` | 2.25 / 2.25 |
-| `same-density` | 0.5 / 0.5 |
-| `one-mode-box` | 1 / 1 |
-| `trust` | 1.25 / 1.25 |
-| **Total** | **12 / 12** |
+| Step | Points | Comment |
+|:--|--:|:--|
+| `pattern-frequency` | 2.25 / 2.25 | condition, reason, (3,1,1), r, λ, f |
+| `projection` | 0.5 / 0.5 | |
+| `same-frequency` | 0.75 / 0.75 | |
+| `shell-count` | 2.25 / 2.25 | see below |
+| `missing-factors` | 1.25 / 1.25 | |
+| `box-density` | 2.25 / 2.25 | |
+| `same-density` | 0.5 / 0.5 | |
+| `one-mode-box` | 1 / 1 | |
+| `trust` | 1.25 / 1.25 | |
+| **Total** | **12 / 12** | pass |
 
-A learner who followed the path and worked this way would pass. The least secure step for a real learner is `box-density`.
+In `shell-count` I argued with one allowed point per box of volume 3. I did not write the sentence about one point per unit volume in the empty cube. This is equivalent. A literal grader could deduct 0.25, giving 11.75.
 
 ## 3. Fair grading
 
 ### (a) Other correct methods
 
-These all receive full credit under the rubric as written:
-- direction cosines for 1a;
-- the trace wavelength along the edge, or the wave-vector component, for the angle argument;
-- the difference of two spheres, or a boundary radius, in 2a;
-- an ellipsoidal (stretched) body in 3a, including differentiating the count up to f;
-- πr²Δr = 1 in 3b;
-- "boundary points are not negligible here" as the reason for distrust.
+| Method | Paid? |
+|:--|:--|
+| 1a: sin(m_x π/3) = 0, or requiring whole half-wave numbers in both partial boxes | yes |
+| 1a: f = cr/(2L) first, then λ | yes |
+| 1b: wave crests farther apart along the edge | yes, named |
+| 2a: difference of two spheres, or radius at a band edge | yes, named |
+| 2a: plotting m_x/3 | yes, named |
+| 2a: counting in the lattice of the box L/3 × L × L | yes, same as plotting m_x/3 |
+| 2a: ⅓ argued only from volume (“a third of the box”) | no, deliberately, since the task asks for counting in the lattice |
+| 3a: ellipsoidal shell | yes, named (“gestreckt”) |
+| 3a: cumulative count N(f), then difference or derivative | yes, equivalent |
+| 3b: πr²Δr = 1, or the two-sphere difference set to 1 | yes, equivalent |
 
-I found no correct approach that the step texts would penalise.
+### (b) Small slips
 
-### (b) Small errors
-
-A single slip costs at most 0.5, and follow-on work keeps its points. The probes below confirm this.
+| Slip | Cost |
+|:--|:--|
+| power of ten or unit in λ or f | at most 0.5 |
+| only m_x = 3 named | 0.25 |
+| factor present and justified but lost in the arithmetic of 2a | 0.5 |
+| radius taken at a band edge | nothing |
+| a factor 2 lost in V = 2L³ in 3a | 0.5 in `box-density` **and** at least 0.25 in `same-density`. This breaks the promise made in the task (finding 2). |
 
 ### (c) Omission probes
 
-In each probe everything not listed as lost is correct. Full score is 12, pass mark 10.
+**`three-numbers`**
 
-**`three-numbers`** (steps worth 3.5; declared partial 1.25, ceiling 9.75)
+- If the script combines the numbers wrongly, for example by adding them: `pattern-frequency` 0, `projection` 0.5, `same-frequency` 0.75, rest 8.5. Total **9.75**, which fails as declared.
+- The best script lacking the performance is different. It gives the condition with its reason, names (3,1,1), and never forms r, λ or f. The zero clause does not catch this, because nothing is combined wrongly. The only named deduction is for a missing wavelength or frequency (0.5, or 1.0 if counted twice). Total **11.5 or 11.0**, which passes and exceeds the declared ceiling of 9.75.
+- Even a script that stops after the condition and leaves 1c blank could reach 10.25 to 10.75 on that reading.
+- A grader who instead reads “gewinnt über die Summe der Quadrate” as required gives 0.
 
-| Probe: what the candidate wrote | Losses | Total |
-|---|---|---|
-| Core omitted: angle argument given; λ = 2L/(3+2+1); 1b answered by swapping numbers, 6 × 2 = 12 | `pattern-frequency` −2.25 | **9.75** |
-| Alternative: per-edge cosines, squared and summed to 1, then λ and f | none | 12 |
-| Slip: λ miscalculated, f = c/λ correct from that value | `pattern-frequency` −0.5 | 11.5 |
-| Retained misconception r = L/λ in 1a only | `pattern-frequency` −2.25 | 9.75 |
-| Further part only: λ and f correct, no angle argument | `projection` −0.5 | 11.5 |
+**`shell`**
 
-- The ceiling is correct and attained. The 1.25 comes from `projection` (0.5) and `same-frequency` (0.75).
-- Neither of these two establishes the omitted sum-of-squares relation with its λ and f.
-- `pattern-frequency` excludes a bare √14 and any other way of combining the three numbers, so there is no bypass.
+- `shell-count` 0 (one factor missing, or ⅓ not argued from m_x), `missing-factors` 1.25, rest 8.5. Total **9.75**, which fails. The ceiling holds.
+- A ready-made density formula in 2a also fails, since the task excludes it and the criterion asks for counting.
 
-**`shell`** (steps worth 3.5; declared partial 1.25, ceiling 9.75)
+**`density`**
 
-| Probe | Losses | Total |
-|---|---|---|
-| Core omitted: 2a solved with the ready-made g·V·Δf; 2b fully right | `shell-count` −2.25 | **9.75** |
-| Alternative: (π/3)(r₂³ − r₁³), factors justified | none | 12 |
-| Slip: power of ten lost in the final product | `shell-count` −0.5 | 11.5 |
-| One justification missing (unit volume per point), factor used | `shell-count` −0.25 | 11.75 |
-| Two justifications missing | `shell-count` −2.25 | 9.75 |
-| A factor neither justified nor used | `shell-count` −2.25 | 9.75 |
+- `box-density` 0, `same-density` 0.5, `one-mode-box` 1, `trust` 1.25, rest 7. Total **9.75**, which fails. The ceiling holds.
 
-- The ceiling is correct and attained. The 1.25 is all of `missing-factors`.
-- Those explanations do not amount to a shell count.
-- g·V·Δf does not bypass the step, because the step demands counting lattice points.
+**Further parts a passing script can miss** (it may lose up to 2 points):
 
-**`density`** (steps worth 5; declared partial 2.75, ceiling 9.75)
+| Missed | Total |
+|:--|--:|
+| all of 3b's reliability judgment (`trust`) | 10.75 |
+| `trust` and all of 1c | 10.0 |
+| all of 2b | 10.75 |
+| all of 2b and all of 1c | 10.0 |
+| all of 2b and 1b | 10.25 |
+| the edge length in 3b | 11.0 |
+| the size and shape statement in 3a | 11.5 |
+| the reason why volume gives the number of points | 11.75 |
 
-| Probe | Losses | Total |
-|---|---|---|
-| Core omitted: integer lattice without the doubled point density, giving 4πf²/c³; compared with the cube and noted that shape cannot matter; 3b uses the cube formula | `box-density` −2.25 | **9.75** |
-| Core omitted: only "shape does not matter, so 8πf²/c³" | `box-density` −2.25; `same-density` 0 or −0.5 | 9.75 or 9.25 |
-| Same wrong 4πf²/c³ also used in 3b (L ≈ 6.0 µm) | `box-density` −2.25; `one-mode-box` −0.5 | 9.25 |
-| Alternative: octant of the ellipsoid up to f, differentiated | none | 12 |
-| Slip: (2L)³ written as 6L³, own result compared and interpreted | `box-density` −0.5 | 11.5 |
-| Slip in the cube root in 3b | `one-mode-box` −0.5 | 11.5 |
-| 3b left out entirely | `one-mode-box` −1; `trust` −1.25 | 9.75 |
-| Only `trust` left out | `trust` −1.25 | 10.75 |
+## 4. Gaps
 
-- The ceiling is correct and attained if the core is the box derivation, which the declared 2.75 implies.
-- The 2.75 comes from `same-density` (0.5), `one-mode-box` (1) and `trust` (1.25). None of them establishes a lattice count for the box.
-- A reference to shape independence does not bypass `box-density`.
+| Gap from step 1 | Does it stand? |
+|:--|:--|
+| 1. Other point spacings are never shown | As an observation only. It is the intended transfer from the unit cube, and the model uses nothing beyond it. |
+| 2. “Volume ≈ number of points” only implied | Withdrawn. The scoring asks just for one point per unit volume, which goal 2 teaches. |
+| 3. Not said that every mode with m_x > 0 has a field parallel to the plate | Stands, minor. The model asserts it, and the scoring does not ask for a proof. |
+| 4. Zeros inside the pattern not mentioned | Withdrawn. The string analogy covers it. |
+| 5. Point-by-point counting never shown | Does not affect the score, because `trust` can be earned without counting. |
 
-Every goal has one indispensable performance, and no script lacking a core passes. The names of the three performances claim more than passing actually requires (see findings).
-
-## 4. Gaps again
-
-- **Unequal edges (3a):** this stays minor. The official route is the rescaled lattice, which follows from two taught ideas: one cosine equation per edge, and one unit cube per point. The ellipsoid volume is only needed for an alternative route. It is a real transfer step, but not a missing prerequisite.
-- **Standing-wave consistency (goal 1):** unchanged and minor. Neither the solution nor the rubric asks for it.
-- **Counting single points (3b):** not needed for full credit, because `trust` accepts the general reason.
-
-Neither the solution nor the rubric requires anything outside the path, the prior knowledge and school mathematics.
+The model solution uses nothing untaught. I found no demand in the scoring that the task does not make. The problems lie in how two criteria apply to imperfect scripts.
 
 ## 5. Cards
 
-Both cards are correct and agree with goals 1 and 3. There is no sign that either depends on a goal outside this block.
+- **Card 1** (r, λ, f) is correct and matches goal 1. It is restricted to the cube.
+- **Card 2** (mode density) is correct and matches goals 2 and 3. Its conditions (large oven, many neighbouring frequencies, zero points negligible) agree with the lessons.
 
 ## Findings
 
-- **note** · Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben · That one travelling partial wave's count equals the standing pattern's count, and that the reflections fit together consistently in the cube, is asserted rather than argued. · Reason for the label: it limits depth only, and no task item or scoring step depends on the missing argument.
-- **listed (E)** · Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben · Prior knowledge calls an independent vibration pattern a mode, while this block calls a number triple a pattern that then carries two modes. · Reason for the label: the next goal states the two polarisations per point explicitly, so a careful learner still counts correctly.
-- **note** · Die Moden eines schmalen Bandes mit einer Kugelschale zählen · There is no worked example of counting single lattice points when only a few modes lie in a band. · Reason for the label: the closing task gives full credit for the general reason, so no point depends on such an example.
-- **note** · Die Modendichte $g(f)=8\pi f^2/c^3$ herleiten und deuten · The mode density is stated for every large oven, without repeating that a band must contain many modes. · Reason for the label: the condition is taught in the preceding goal, so this is only a matter of emphasis.
-- **note** · Die Modendichte $g(f)=8\pi f^2/c^3$ herleiten und deuten · The goal's explanation of why the density does not depend on oven size is not asked explicitly; 3a asks about a change of shape, and `same-density` can be earned with the shape argument alone. · Reason for the label: it is a further part of a goal whose core, the derivation, is indispensable.
-- **note** · `box-density` · Passing depends on an unrehearsed transfer to unequal edges (changed point density or a stretched body), scored all or nothing, with no credit for a correct lattice relation alone. · Reason for the label: all ingredients are taught or school mathematics, so this concerns demand and point distribution, not a gap in the path.
-- **listed (E)** · `box-density` · Unlike `shell-count`, the step does not say whether a polarisation factor left out in 3a alone is a small slip or a missing part of the count, which would decide between 11.5 and 9.75. · Reason for the label: the step names the two polarisations as required and gives no partial credit, so a careful grader arrives at zero for a factor that is neither stated nor used.
-- **listed (E)** · `same-density` · It is unclear what interpretation is fitting for a wrong own result (for example "the density depends on shape"), and whether a result merely asserted from shape independence counts as an own result. · Reason for the label: the affected scripts have already lost `box-density` and fail either way, and the step's statement of the correct interpretation guides a careful grader.
-- **note** · general · The performance `three-numbers` speaks of justifying wavelength and frequency, but the only justification asked is the 0.5-point angle argument, and a script without it scores 11.5. · Reason for the label: the goal text asks to describe and determine, and that core is indispensable.
-- **note** · general · The performance `shell` says every factor is justified, but a script lacking one justification scores 11.75 and passes. · Reason for the label: the shell count itself remains indispensable, and the single justification is a further part that is asked and scored.
-- **note** · general · The performance `density` names deriving, applying and knowing the limit, but only the derivation is indispensable on its own; a script without the limit judgement scores 10.75. · Reason for the label: the declared partial points treat the derivation as the core, and applying and judging the limit are further parts beyond it.
+- **blocking** · `pattern-frequency`, indispensable performance `three-numbers` · A script with condition and (3,1,1) but no r, λ or f is not excluded: “Fehlt die Wellenlänge oder die Frequenz, kostet das ebenfalls $0{,}5$”, while zero is given only if the numbers are “anders als über ihre Quadrate verbunden”. Such a script can score 11 to 11.5 against a declared ceiling of 9.75. Fix: no points if r is not formed from the sum of squares, and state the deduction when both λ and f are missing. · Reason for the label: graders can give 0, 1.25 or 1.75, and this can decide pass or fail and lets the ability go unproven.
+- **blocking** · `same-density` · “Bei einem anderen eigenen Ergebnis gibt es $0{,}25$ dafür, dass die Länge $L$ herausfällt” contradicts the task's “kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht”. A slip such as V = L³ costs 0.5 in `box-density` and again at least 0.25 here. Fix: after a mere arithmetic slip, give the full 0.5 for seeing that L drops out and either comparing correctly or noticing the conflict with shape independence. · Reason for the label: one grader follows the general follow-on rule and another the criterion, and with 1.5 points lost elsewhere the result is 10.0 or 9.75.
+- **listed** · `same-frequency`, other-pattern clause · “seine Reihenfolgen, seine Moden” gives the wrong count for a pattern such as (3,3,3), since (5,1,1) and its permutations have the same frequency (8 modes, not 2). Better: “alle Moden mit der Frequenz dieses Musters”. · Reason for the label: it needs an unlikely pattern choice, and the task's “mit genau der Frequenz aus a)” lets a careful grader count correctly.
+- **listed** · model solution 1c and goal 2 · “die anderen vier schon” is asserted, but nowhere is it shown that both polarisations with m_x > 0 have a field parallel to the plate. One sentence on transversality would do it. · Reason for the label: applying the condition from 1a to m_x gives the right answer.
+- **listed** · `shell-count` · “Fehlt der Satz, dass im leeren Würfel auf jede Volumeneinheit ein Gitterpunkt kommt” names a sentence that equivalent routes (box 3×1×1, or plotting m_x/3) need not write. Naming the equivalents would help. · Reason for the label: the general rule on equivalent methods already protects a careful grading.
+- **note** · `trust` · 1.25 points can be earned with the lesson's sentence that the formula is useless for a handful of modes, so a passing script need never count a single mode. · Reason for the label: the criterion allows this openly, and no declared performance is lost.
+- **note** · goal 2 · After “Nimm den in der Mitte” follows “So hast du schon beim Tempo der Gasteilchen gezählt”, but the earlier goal used 4πv²Δv with the inner radius v. · Reason for the label: “So” can be read as “surface times thickness”, and the numerical effect vanishes for a thin shell.
+- **note** · closing task, constants · h and k_B are listed under “Benutze, wo nötig”, but no item needs them. · Reason for the label: harmless.
+
+I did not check the linked MIT exercise, since I have only its description.
+
+Verdict: not confirmed
+
+## One question on the corrections
+
+**Yes, the earlier verdict has to change.** Both blocking findings are removed, and I find no new blocking problem.
+
+## 1. The blocking findings
+
+**First finding (`pattern-frequency`): removed.**
+The script gives the condition with its reason, names (3,1,1), and never forms λ or f. The criterion now gives no points "wenn beide Größen fehlen".
+
+| Step | Points |
+|:--|--:|
+| `pattern-frequency` | 0 |
+| `projection` + `same-frequency` | 1.25 |
+| `shell-count` + `missing-factors` | 3.5 |
+| the four density steps | 5 |
+| **Total** | **9.75, fail** |
+
+This matches the declared ceiling. A script that also leaves 1c blank gets 9.0. Stopping at r = √11 changes nothing, and numbers not obtained through the sum of squares also give 0. With only one of λ or f, the deduction is a clear 0.5.
+
+**Second finding (`same-density`): removed.**
+The script divides by L³ instead of 2L³ and gets 16πf²/c³. It says that L drops out, that this is twice the cube's value, and that the shape therefore matters. `box-density` gives 1.75 and `same-density` now gives the full 0.5, so the total is **11.5**. The slip is charged only where it arises, as the task promises. With 1.5 points lost elsewhere the result is 10.0, a pass for both graders.
+
+## 2. The changed passages
+
+**`same-density`.** A slip that leaves L in the result also works: the script reads "depends on L, so size matters" and gets 0.5, with 0.5 lost in `box-density`. The specific sentence "Nur dann zählt auch der Schluss…" settles this against the general rule on retained errors. No density derivation can be skipped this way. A wrong result that is not a slip is left partly open (see findings).
+
+**`pattern-frequency`.** The `three-numbers` partial points are 0 + 0.5 + 0.75 = 1.25, so the ceiling of 9.75 holds.
+
+**`same-frequency`.** For a chosen pattern (3,3,3), the sum 27 gives (3,3,3), (5,1,1), (1,5,1) and (1,1,5). That is 8 modes, 2 of them undisturbed. The new wording produces exactly this.
+
+**`shell-count`.** The box of volume 3 is now named, and the 0.25 deduction now asks for the volume per point, whatever the route. The `shell` ceiling stays at 8.5 + 1.25 = 9.75.
+
+**`missing-factors`.** The new alternative is taught and asked for, and the maximum stays 1.25. A bare "2000, not 1000" without any working is still a result without reasoning under the general rule.
+
+**Model solution 1c.** The new argument is correct. For m_x = 1 the component waves have a nonzero x component of direction, so a transverse field cannot point purely along x. The parallel part varies as sin(πx/L), which does not vanish at L/3. It uses only transversality and component waves, both taught, and the scoring demands no such proof.
+
+**Other changes and languages.** The changes in 2a, and the English rewordings in 1a, 1b and 2b, alter no content. The German and English passages have the same meaning.
+
+**Ceiling for `density`.** 7 + 2.75 = 9.75 still holds as an upper bound.
+
+## 3. The rest of the earlier answer
+
+I see no reason to doubt it. I rechecked the main numbers: λ = 1.21 µm and f = 249 THz; 8.5·10⁷ modes; an edge of 4.75 µm; r² from 9.94 to 10.14, hence six modes. The earlier listed points on `same-frequency`, the 1c model solution and `shell-count` are now dealt with. The two notes on `trust` and goal 2, and the one on unused constants, concern unchanged text and remain notes.
+
+## Findings
+
+- **listed** · `same-density`, wrong result that is not a slip · The old rule giving 0.25 for seeing that L drops out is gone. The new text says only "Nur dann zählt auch der Schluss, dass es auf die Größe oder die Form ankommt". It does not say whether "L drops out, so size does not matter" still earns the 0.25 for "nur die Größe". · Reason for the label: graders could differ by 0.25, but such a script has 0 in `box-density`, so it has at most 9.75 and fails either way.
+- **note** · `same-density`, slip that leaves L in the result · "Nur dann zählt auch der Schluss, dass es auf die Größe oder die Form ankommt" pays full points to a script concluding that the mode density depends on the oven's size, the opposite of what goal 3 teaches. · Reason for the label: this is consistent follow-on credit, the slip is charged in `box-density`, and graders agree.
+- **note** · `trust` · As before, the 1.25 points can be earned without counting any mode, through "nur bei sehr vielen Moden genau". · Reason for the label: the criterion allows this openly.
+- **note** · goal 2 · "So hast du schon beim Tempo der Gasteilchen gezählt" follows the advice to take the middle radius, although the earlier goal used the inner radius. · Reason for the label: the effect vanishes for a thin shell.
+- **note** · closing task · h and k_B are listed under "Benutze, wo nötig", but no item needs them. · Reason for the label: harmless.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-# Audit
+# Comparison of the German and English editions, block 7
 
-I found no difference in content. The checks behind that are below; arithmetic was done by hand.
+I compared the two editions passage by passage and recomputed the numbers. I found nothing that would change what a learner understands or what a grader awards.
 
-## Framing
-- **Big question:** same question about standing light waves of one band in a box.
-- **Block position, prior-goal list, knowledge-context rule:** block 7 of 13 in Part II in both. The same 13 prior goals appear with the same IDs.
-- **Linked practice:** both point to MIT 8.044 Exam 4 of 2004, Problem 1 (a), (b), with the same restriction to those parts, the same "try first" instruction, attribution and licence.
+## Learning goals, pictures, prior knowledge
 
-## Goals
-- **Goal 1, half-wave numbers:**
-  - The goal statement, boundary condition, pattern (2,1,1), projection argument, both cosine and sine equations, the three-dimensional extension and r = 2L/λ = 2Lf/c match.
-  - The worked example matches: r ≈ 2.45, λ ≈ 2.45 µm, f ≈ 122 THz.
-  - The remark that permuted patterns are distinct, the prerequisite and the image description also match.
-- **Goal 2, shell counting:**
-  - Both give two modes for three positive numbers, one mode for exactly one zero, and none for two zeros.
-  - Both state the same conditions (large radius, many neighbouring frequencies, thin shell), the factors ⅛ and 2, and ΔN ≈ πr²Δr.
-  - The example matches: radii 1000 and 1200, 7.6·10⁸, and 7.62·10⁸ from the difference of spheres.
-  - The limit for a handful of modes, the wavelength-to-radius rule and the image description match.
-- **Goal 3, density of modes:**
-  - The substitution, g = 8πf²/c³, the V factor and the shape-independence argument match.
-  - The example matches: 2.8·10³ m⁻³Hz⁻¹, 2.8·10¹⁶ per m³, 2.7·10⁻⁸ m³ and 7.6·10⁸.
-  - The fourfold count at twice the frequency, the catastrophe remark, both prerequisites and the image description match.
+| Place | What I compared | Result |
+|---|---|---|
+| Header, big question | Block title, course and part titles, question | Same |
+| Goal 1: title, goal statement | "drei Halbwellenzahlen" / "three numbers of half waves" | Same |
+| Goal 1: "One direction", "Three directions" | String, drum, mirror walls, parallel field zero, counting line inside the cube, pattern (2,1,1) | Same |
+| Goal 1: "Looking at one traveling wave" | Every step of the projection argument, both equations, step into space, rectangular box against cube, root formula | Same |
+| Goal 1: "Arrow", "Example" | Distance in the lattice, proportionality to f, example values, coincidence remark, permuted patterns, pointer to goal 2 | Same. "Muster" becomes "point" once, with the same meaning |
+| Goal 2: "Two modes per point" | Polarizations; cases with zero, one and two zeros; wall argument | Same. The German gloss "Querwelle" needs no English counterpart |
+| Goal 2: "Volume", "Two corrections" | Unit cube per point, conditions for large radius and thin shell, factors 1/8 and 2, boundary faces | Same |
+| Goal 2: example and table | All sentences; table headings and all nine entries; ΔN formula | Same |
+| Goal 2: accuracy, wavelength | Difference of spheres, handful of modes, converting both limits | Same |
+| Goal 3 | Goal statement, substitution, three factors of 2L/c, definition of g, shape argument, example, f² behaviour, "catastrophe" | Same |
+| "Builds directly on" (3 goals) | Referenced goal titles | Same |
+| Three goal images | Titles and descriptions, including labels, radii and bar heights | Same |
+| Prior knowledge | Rule text, 13 goal titles and IDs | Same |
 
-## Prior-knowledge texts
-| Text | Checked and matching |
-|---|---|
-| Boltzmann factor | Conditions, formula, ratios 0.50, 0.25 and 0.71, inversions, ΔE > 0 limit |
-| Probabilities | Normalisation, table 4/7, 2/7, 1/7, mean energy, 0.11 rather than 0.1 |
-| Equal energies | Degeneracy formula, CO values at 300, 10 and 3 K, 32 %, per-state caveat |
-| Counting ways | Set-up, table 10/5/1, equal-probability assumption, Ω ratio, binomials |
-| Large reservoir | Givers and takers, 2000/4001, 1999/4002, 1000/5001, limits of the model |
-| Exponential | Composition rule, 0.71, 0.35, data check 0.7, 0.24 and 0.07 |
-| Gas column density | Pairing argument, half-height formula, nitrogen numbers |
-| β = 1/(k_BT) | Both pressure slopes, cancellation, numerical check |
-| Velocity width | σ² = k_BT/m, normalisation, 298, 597 and 422 m/s, 600 K |
-| Speed distribution | v² factor and its dimensional condition, 0.51, 2.0, 0.067, 0.27 |
-| Spectral curve | Band rule, 79 and 184 µJ/m³, the no-energy-at-one-frequency negation, 58.8 THz |
-| Oven independence | Thought experiment, second-law negation, large-oven condition. "Eckig" and "box-shaped" describe an incidental example and change nothing taught |
-| Three factors | Product formula, occupation 1 for 0, 0, 1, 3, band numbers, backward reasoning |
+## Closing task and practice link
 
-## Closing task and solutions
-- **Instructions:** both require work and reasons, accept equivalent methods, treat rounding and slips the same way, allow a calculator and set no time limit. The constants are identical.
-- **1a:** same data and demand. The solution gives r ≈ 3.74, λ ≈ 1.07 µm and f ≈ 280 THz, with the same angle argument.
-- **1b:** same condition (all numbers at least 1). Six orders × 2 gives 12 modes.
-- **2a:** same data, counting requirement and ban on the finished density formula. The radii 2000 to 2020.2 give about 2.6·10⁸.
-- **2b:** Anna's and Ben's statements match. Anna's result is ⅛ of the correct one (¼ from r², ½ from Δr). Ben's is 8 times too large. The polarisation factor is correct in both.
-- **3a:** same box and demand. The derivation gives πr²Δr points and 2πr²Δr modes; dividing by 2L³ and Δf gives the cube's density.
-- **3b:** same band and demand. The edge is about 4.75 µm. The only sum of squares in the band is 10, giving six single modes.
-- **Catalogue description:** same content and pass mark.
+| Place | What I compared | Result |
+|---|---|---|
+| Task 1, intro and a) to c) | L, plate position, field condition, restriction "none zero", what is asked | Same |
+| Task 2, intro and a), b) | Edge, wavelength limits, plate, required method and reasons, exclusion of the ready-made formula, Anna's and Ben's calculations | Same |
+| Task 3 a), b) | Box edges, derivation, comparison, size and shape, frequency limits, reliability question | Same |
+| Instructions | Work required, rounding, slip rule, follow-on errors, calculator, time limit, three constants | Same |
+| MIT practice link | Source, parts to do, angular frequency, wave vector, licence | Same |
 
-## Scoring rules
-- **General rules:**
-  - Evidence counts anywhere, and partial credit exists only where named.
-  - Unsupported or copied results earn nothing.
-  - No-points conditions override partial points.
-  - A maintained misconception is not a slip.
-  - A slip costs at most 0.5, and correct follow-through keeps its points.
-- **`pattern-frequency`:** 1.5 + 0.75 = 2.25, with the same exclusions.
-- **`projection`:** 0.5, with the same accepted alternatives. A bare formula does not count.
-- **`same-frequency`:** 0.5 + 0.25 = 0.75.
-- **`shell-count`:** 2.25 in both.
-  - One missing reason costs 0.25.
-  - Two or three missing reasons, or a factor absent altogether, earn zero.
-  - A justified factor lost only in the arithmetic costs 0.5.
-  - The same alternatives are accepted: difference of spheres, a band-limit radius, or πr²Δr with reasons.
-- **`missing-factors`:** 0.5 + 0.25 + 0.25 + 0.25 = 1.25.
-- **`box-density`:** 2.25, all or nothing unless the counting reaches the density.
-- **`same-density`:** 0.5, credited even on the learner's own wrong result.
-- **`one-mode-box`:** 0.5 + 0.5 = 1, with the accepted range 4.7 to 4.8 µm.
-- **`trust`:** 1.25, with the same accepted reasons. A verdict alone does not count.
-- **Total:** 2.25 + 0.5 + 0.75 + 2.25 + 1.25 + 2.25 + 0.5 + 1 + 1.25 = 12. The pass mark is 10 in both.
+## Model solution, scoring, cards
 
-## Indispensable performances
-| Performance | Points in its steps | Partial points | Ceiling without the core | Ceiling with the whole performance omitted |
-|---|---|---|---|---|
-| `three-numbers` | 3.5 | 0.5 + 0.75 = 1.25 | 12 − 3.5 + 1.25 = 9.75 | 8.5 |
-| `shell` | 3.5 | 1.25 | 12 − 3.5 + 1.25 = 9.75 | 8.5 |
-| `density` | 5 | 0.5 + 1 + 1.25 = 2.75 | 12 − 5 + 2.75 = 9.75 | 7 |
+| Place | What I compared | Result |
+|---|---|---|
+| Catalog description | Activities, pass mark | Same |
+| Grading principle | All rules, including priority of exclusions, misconceptions and own values | Same |
+| Solutions 1 a) to c) | Argument, values, six modes, two undisturbed | Same |
+| Solutions 2 a), b) | Radii, fractions, result, factors 1/8 and 8 | Same |
+| Solutions 3 a), b) | Lattice stretching, cancellation, edge length, counting one by one | Same |
+| `pattern-frequency` 2.25 | Requirement, deductions 0.25 / 0.5 / 0.5, five exclusions | Same points |
+| `projection` 0.5 | Accepted reasons, bare formula excluded | Same points |
+| `same-frequency` 0.75 | Three parts of 0.25, own-pattern rule | Same points |
+| `shell-count` 2.25 | Factors, accepted alternative routes, own-condition rule, deductions, exclusions | Same points |
+| `missing-factors` 1.25 | 0.5 + 0.25 + 0.25 + 0.25 | Same points |
+| `box-density` 2.25 | Ingredients, exclusions, 0.5 for a calculation loss | Same points |
+| `same-density` 0.5 | Full and half credit, slip case | Same points (wording note below) |
+| `one-mode-box` 1, `trust` 1.25 | Split, accepted range, accepted reasons, exclusion | Same points |
+| Indispensable performances | Titles, steps, goals, partial points, ceilings | Same |
+| Two cards | Fronts and backs | Same |
 
-All ceilings are below 10 and identical across editions. Correct alternatives and minor slips are also treated the same in both.
+## Recomputation (both editions print the same values)
 
-## Cards
-- **Card 1:** same relation between the half-wave numbers, wavelength and frequency, with the same definition of L.
-- **Card 2:** same density formula and the same source of f².
+| Place | My check | Result |
+|---|---|---|
+| Goal 1 example | r = √6 = 2.45; λ = 2.45 µm; f = 122 THz | Correct |
+| Goal 2 example | Radii 1000 / 1100 / 1200; ΔN = 7.60·10⁸; difference of spheres 7.62·10⁸ | Correct |
+| Goal 3 example | g(55 THz) = 2.82·10³ m⁻³ Hz⁻¹; V = 2.7·10⁻⁸ m³; 7.6·10⁸ modes | Correct |
+| Task 1 | λ = 1.21 µm; f = 249 THz; six modes, two undisturbed | Correct |
+| Task 2 | Radii 2000 to 2020.2; 8.55·10⁷; factors 1/8 and 8 | Correct |
+| Task 3 a) | 2πr²Δr divided by 2L³Δf gives 8πf²/c³ | Correct |
+| Task 3 b) | L = 4.75 µm; r² from 9.94 to 10.14; six modes; none at 4.7 or 4.8 µm | Correct |
+| Scoring | Step points sum to 12; all three ceilings are 9.75 | Correct |
 
 ## Divergences
-None.
+
+- **note** · Scoring, `same-density` · „Weicht das eigene Ergebnis nur wegen eines Rechenversehens von dem für den Würfel ab, gibt es trotzdem die vollen $0{,}5$, wenn die Abgabe an ihm richtig abliest, ob es von $L$ abhängt, und es richtig mit dem Würfel vergleicht.“ · "If the learner's own result differs from that for the cube only because of a slip, the full $0.5$ is still earned by reading from it correctly whether it depends on $L$ and by comparing it correctly with the cube." · "Rechenversehen" is specifically a calculation slip, and the German condition ("wenn die Abgabe …") reads more clearly than "is still earned by reading". The points awarded are the same. Proposed: "If the learner's own result differs from that for the cube only because of a calculation slip, the full $0.5$ is still earned if the submission correctly reads from it whether it depends on $L$ and compares it correctly with the cube."
 
 English edition: equivalent

@@ -9,48 +9,48 @@
   "label": "einstein",
   "title": "Einsteins Weg zum selben Gesetz",
   "taskId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
-  "contentSha256": "sha256:705a688c804a5bdd0e2ae2e049d7e7f84791d55a752c54eef4fc000c39cbc4aa",
+  "contentSha256": "sha256:fbb48a42cfdcd249cb92c141c6c3e1f853a418b4f0979ed40dd0f1ee50f5cd18",
   "autoPilot": true,
   "result": "confirmed",
   "reasons": [],
   "findings": [
-    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 4 turn(s) (turn 7: ₁ ₂; turn 8: ₂ ₁; turn 9: ₂ ₁; turn 12: ₁ ₂)"
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 9: ₁ ₂; turn 10: ₂ ₁; turn 11: ₂ ₁; turn 12: ₂ ₁; turn 15: √ ₂ ₁ ³ ²)"
   ],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
-    "backendBuild": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
-    "backendSourcesClean": true,
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendSourcesClean": false,
     "connector": {
       "name": "SkillPilot Claude Connector",
       "version": "1.1.2",
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:3f1193b5b18dc3dcbe55340e6cd49e615d6ffe00f3acfbe9ba16e0e83d00488d",
+    "courseSha256": "sha256:7f3af5cae3784a63c42a2ea948ed99a95a8f2371548c6480ac98e323be491dbf",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -116,28 +116,31 @@
         2,
         3,
         4,
-        7,
-        8,
+        5,
+        6,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14
       ],
       "masteredGoals": [
         {
           "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
-          "turn": 1,
+          "turn": 2,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
-          "turn": 4,
+          "turn": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
-          "turn": 9,
+          "turn": 12,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -146,7 +149,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        5
+        7
       ],
       "stoppedAtGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
       "masteredBlockGoals": 2
@@ -154,7 +157,7 @@
     "resumption": {
       "observed": true,
       "turns": [
-        6
+        8
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
@@ -163,13 +166,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        11,
-        12
+        14,
+        15
       ],
-      "presentedInTurn": 11,
+      "presentedInTurn": 14,
       "taskCoverage": 1,
-      "handedInTurn": 12,
-      "evaluatedInTurn": 12,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -179,29 +182,29 @@
     "feedback": {
       "observed": true,
       "turns": [
-        12
+        15
       ],
       "earnedPoints": 12,
       "maxPoints": 12,
       "passingPoints": 10,
       "passed": true,
-      "savedInTurn": 12,
+      "savedInTurn": 15,
       "receipt": {
         "earnedPoints": 12,
         "maxPoints": 12,
         "passingPoints": 10,
-        "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
-        "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
-        "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
-        "passedAt": "2026-12-28T14:55:54.792606Z"
+        "taskRevision": "sha256:949f6bb8136a077e4c715e1d654293fcece51e7668fa321e87da268336af346e",
+        "rubricRevision": "sha256:2175b8d05838692020069a710649c0db74b494a75befbeaf62ee1d87b310b642",
+        "fingerprint": "sha256:3cc42f265d0c0956c312d4b1d5e85806def64fa506dcddc6cb842439504eb6a3",
+        "passedAt": "2026-12-31T17:17:58.462254Z"
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
-        13
+        16
       ],
-      "nextGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "nextGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
       "chosenBy": "area by the learner in chat, goal by the backend",
       "by": "coachFocus",
       "inBlock": false
@@ -216,26 +219,26 @@
       "preparedStart": true
     },
     {
-      "turn": 1,
+      "turn": 2,
       "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 4,
+      "turn": 6,
       "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 10,
+      "turn": 13,
       "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 13,
-      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "turn": 16,
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
       "preparedStart": false,
       "by": "coachFocus"
     }
@@ -312,9 +315,9 @@
       }
     },
     "after": {
-      "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
       "focusGoalIds": [
-        "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+        "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
       ],
       "autoPilot": true,
       "goals": {
@@ -330,10 +333,10 @@
             "earnedPoints": 12,
             "maxPoints": 12,
             "passingPoints": 10,
-            "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
-            "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
-            "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
-            "passedAt": "2026-12-28T14:55:54.792606Z"
+            "taskRevision": "sha256:949f6bb8136a077e4c715e1d654293fcece51e7668fa321e87da268336af346e",
+            "rubricRevision": "sha256:2175b8d05838692020069a710649c0db74b494a75befbeaf62ee1d87b310b642",
+            "fingerprint": "sha256:3cc42f265d0c0956c312d4b1d5e85806def64fa506dcddc6cb842439504eb6a3",
+            "passedAt": "2026-12-31T17:17:58.462254Z"
           }
         ]
       }
@@ -370,21 +373,23 @@
     "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
     "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
     "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
-    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
     "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
     "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
-    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
     "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
-    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen"
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
   },
   "cost": {
-    "coachUsd": 0.568,
-    "learnerUsd": 0.1186,
-    "totalUsd": 0.6866
+    "coachUsd": 1.3177,
+    "learnerUsd": 0.2262,
+    "totalUsd": 1.5439
   },
-  "durationSeconds": 204,
-  "startedAt": "2026-12-28T14:52:59.210Z",
-  "finishedAt": "2026-12-28T14:56:22.812Z",
+  "durationSeconds": 376,
+  "startedAt": "2026-12-31T17:12:38.008Z",
+  "finishedAt": "2026-12-31T17:18:53.621Z",
   "transcript": [
     {
       "index": 0,
@@ -393,7 +398,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben\n\nBisher hast du Wellen gezählt. Einstein fragte 1916 etwas anderes: **Was müssen Atome tun, damit sie mit der Wärmestrahlung im Gleichgewicht sein können?**\n\n**Das Modell**\n\nEin Atom hat einen unteren Zustand 1 und einen oberen Zustand 2 mit $E_2 - E_1 = hf$. Von vielen Atomen sind $N_1$ unten und $N_2$ oben. Im Gleichgewicht bei der Temperatur $T$ gilt:\n\n$$\\frac{N_2}{N_1} = e^{-hf/(k_BT)}$$\n\nZwei Vorgänge liegen nahe:\n\n- **Absorption:** Ein Atom unten nimmt ein Photon auf und geht nach oben. Das geschieht $B_{12}\\,u_f\\,N_1$-mal je Sekunde, also umso öfter, je mehr passendes Licht da ist.\n- **Spontane Emission:** Ein Atom oben gibt von selbst ein Photon ab und geht nach unten. Das geschieht $A\\,N_2$-mal je Sekunde, ganz ohne äußeres Licht.\n\n$A$ und $B_{12}$ gehören zum Atom und hängen nicht von $T$ ab.\n\n**Dein erster Schritt**\n\nNimm probeweise an, es gäbe **nur diese beiden Vorgänge**.\n\n1. Welche Bedingung muss im Gleichgewicht gelten? Begründe sie kurz und löse sie nach $u_f$ auf.\n2. Mach den Ofen bei fester Frequenz immer heißer. Was sagt deine Formel dann für $u_f$, und passt das zum Planckschen Gesetz?\n\nSchreib ruhig auch eine halbe Idee auf. Wenn du lieber erst eine Erklärung oder ein Zahlenbeispiel zur Bilanz möchtest, sag es einfach."
+        "Dein aktives Lernziel: Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben\n\nBisher hast du Wellen im Hohlraum gezählt. Einstein hat 1916 einen anderen Weg gewählt. Seine Frage war: **Was müssen Atome tun, damit sie mit der Strahlung im Gleichgewicht sein können?**\n\n**So sieht das Bild aus:**\n- Ein Atom hat einen unteren Zustand 1 und einen oberen Zustand 2, mit \\(E_2-E_1=hf\\).\n- Von vielen Atomen sind \\(N_1\\) unten und \\(N_2\\) oben. Im Gleichgewicht gilt \\(\\dfrac{N_2}{N_1}=e^{-hf/(k_BT)}\\).\n- **Hinauf (Absorption):** Ein Atom unten nimmt ein Photon auf. Das geschieht \\(B_{12}\\,u_f\\,N_1\\)-mal pro Sekunde, je mehr Licht, desto öfter.\n- **Hinab (spontane Emission):** Ein Atom oben gibt von selbst ein Photon ab. Das geschieht \\(A\\,N_2\\)-mal pro Sekunde und braucht kein Licht.\n\nIm Gleichgewicht bleibt \\(N_2\\) im Mittel konstant. Deshalb müssen pro Sekunde gleich viele Übergänge hinauf wie hinab gehen.\n\n**Deine erste Aufgabe:**\nNimm an, es gäbe **nur** diese beiden Vorgänge.\n1. Stell die Bilanzgleichung auf und löse sie nach \\(u_f\\) auf.\n2. Was passiert mit deinem Ergebnis, wenn die Temperatur sehr groß wird (\\(T\\to\\infty\\))? Passt das zu dem, was du über \\(u_f\\) bei hohen Temperaturen weißt (Grenzfall des Planckschen Gesetzes)?\n\nProbier es zuerst selbst. Wenn du irgendwo hängst, sag einfach Bescheid, dann erkläre ich dir den nächsten Schritt."
       ],
       "tools": [
         {
@@ -448,7 +453,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
@@ -457,7 +462,7 @@
         "stateVersion": 3
       },
       "seconds": {
-        "coach": 15.1
+        "coach": 16.3
       }
     },
     {
@@ -465,9 +470,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Bedingung**\n\nIm Gleichgewicht ändern sich N₁ und N₂ im Mittel nicht. Also müssen je Sekunde genauso viele Atome nach oben gehen wie nach unten:\n\nB₁₂ · u_f · N₁ = A · N₂\n\nUmgestellt:\n\nu_f = (A/B₁₂) · N₂/N₁ = (A/B₁₂) · e^(−hf/(k_B T))\n\n**2. Immer heißer**\n\nFür T → ∞ geht hf/(k_B T) → 0, also e^(…) → 1. Damit geht u_f → A/B₁₂. Die Energiedichte bei fester Frequenz würde also an einer festen Obergrenze hängen bleiben.\n\nDas passt nicht zu Planck. Dort ist u_f = (8πhf³/c³) · 1/(e^(hf/(k_B T)) − 1). Für großes T ist der Nenner ungefähr hf/(k_B T), also u_f ≈ 8πf²k_B T/c³. Das wächst unbegrenzt mit T.\n\n**Kurzer Check:** Für kleine T (hf ≫ k_B T) passt meine Formel dagegen, wenn A/B₁₂ = 8πhf³/c³ ist, denn dann ist sie genau die Wiensche Näherung.\n\n**Meine Vermutung:** Es fehlt ein Vorgang, der auch Atome nach unten bringt und mit mehr Licht häufiger wird. Sonst kann das Licht die Atome nur nach oben treiben. Ist das die „stimulierte Emission“, die man vom Laser kennt?",
+      "learner": "**Zu 1: Bilanz**\n\nIm Gleichgewicht gilt: Übergänge hinauf pro Sekunde = Übergänge hinab pro Sekunde.\n\n\\(B_{12}\\,u_f\\,N_1 = A\\,N_2\\)\n\nIch löse nach \\(u_f\\) auf und setze \\(\\dfrac{N_2}{N_1}=e^{-hf/(k_BT)}\\) ein:\n\n\\(u_f = \\dfrac{A}{B_{12}}\\dfrac{N_2}{N_1} = \\dfrac{A}{B_{12}}\\,e^{-hf/(k_BT)}\\)\n\n**Zu 2: Grenzfall T → ∞**\n\nDann geht \\(hf/(k_BT)\\to 0\\), also \\(e^{-hf/(k_BT)}\\to 1\\). Damit folgt \\(u_f \\to A/B_{12}\\), also ein endlicher, konstanter Wert.\n\nDas passt nicht zum Planckschen Gesetz. Bei hohen Temperaturen kenne ich den Rayleigh-Jeans-Grenzfall \\(u_f \\approx \\dfrac{8\\pi f^2 k_BT}{c^3}\\). Dieser Wert wächst mit \\(T\\) über alle Grenzen. Mein Modell sättigt dagegen bei \\(A/B_{12}\\).\n\nZur Probe schaue ich auch das Verhalten bei großem \\(f\\) an. Dort ergibt mein Ergebnis einen exponentiellen Abfall, was zum Wienschen Grenzfall passen würde. Bei hohen Temperaturen fehlt aber etwas. Ich vermute, dass es noch einen dritten Vorgang geben muss, der bei viel Licht zusätzlich Atome von oben nach unten bringt. Ist das der nächste Schritt, die stimulierte Emission?",
       "coach": [
-        "**Stark gelöst. Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Bilanz:** Du hast die Gleichgewichtsbedingung richtig begründet und nach $u_f$ aufgelöst.\n- **Widerspruch:** Mit dem Grenzfall $T \\to \\infty$ hast du gezeigt, dass $u_f$ bei $A/B_{12}$ hängen bliebe, während es nach Planck unbegrenzt wächst.\n- **Zusatz:** Dein Vergleich mit Wien stimmt auch. Für $hf \\gg k_BT$ passt deine Formel, wenn $A/B_{12} = 8\\pi hf^3/c^3$ ist.\n\n**Zu deiner Vermutung:** Ja, das ist die stimulierte Emission, dieselbe, auf der der Laser beruht. Licht passender Frequenz bringt ein angeregtes Atom dazu, ein weiteres Photon abzugeben. Damit gibt es auch nach unten einen Weg, der mit mehr Licht häufiger wird.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Aus der Bilanz das Plancksche Gesetz gewinnen“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Bilanz?"
+        "Sehr sauber gelöst. Du hast die Bilanz richtig aufgestellt, den Boltzmann-Faktor korrekt eingesetzt und gezeigt, dass \\(u_f\\) bei \\(A/B_{12}\\) stehen bleibt, während Rayleigh-Jeans ein Wachstum proportional zu \\(T\\) verlangt. Auch die Probe mit dem Wienschen Grenzfall war ein guter Gedanke: Bei großem \\(x = hf/(k_BT)\\) stimmt das Modell, nur bei hohen Temperaturen fehlt etwas.\n\nMit deiner Vermutung liegst du richtig. Es fehlt die **stimulierte Emission**: Licht der passenden Frequenz bringt ein angeregtes Atom dazu, ein weiteres Photon abzugeben. Das geschieht \\(B_{21}\\,u_f\\,N_2\\)-mal pro Sekunde. Die vollständige Bilanz lautet:\n\n\\[\nB_{12}\\,u_f\\,N_1 = A\\,N_2 + B_{21}\\,u_f\\,N_2\n\\]\n\nDamit ist diese Aufgabe erledigt. Für das Lernziel fehlt noch ein Teil: die physikalische Begründung, **warum** die Bilanz ohne diesen dritten Vorgang nicht aufgehen kann, und der Umgang mit der vollständigen Bilanz.\n\n**Nächste Aufgabe:**\n\na) Erkläre ohne Formel-Grenzwert, nur über das Zählen von Übergängen: Insgesamt gibt es \\(N = N_1 + N_2\\) Atome. Was ist die **größte** Zahl spontaner Emissionen pro Sekunde, die überhaupt möglich ist? Was passiert dagegen mit der Zahl der Absorptionen, wenn der Ofen immer heißer und das Licht immer stärker wird? Warum braucht man deshalb einen Weg hinab, der ebenfalls mit \\(u_f\\) zunimmt?\n\nb) Ein Gas ist im Gleichgewicht mit der Strahlung. Pro Sekunde gibt es **12 000 Absorptionen** und **7 500 spontane Emissionen**. Wie viele stimulierte Emissionen pro Sekunde muss es geben? Begründe das mit der Bilanz."
       ],
       "tools": [
         {
@@ -479,7 +484,35 @@
           "outcome": {
             "ok": true
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.8,
+        "learner": 8.1
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Zählen der Übergänge**\n\nSpontane Emission: Jedes Atom oben gibt höchstens mit der Rate A ein Photon ab. Es gibt höchstens N Atome, also sind es maximal \\(A\\,N\\) Emissionen pro Sekunde (genauer \\(A\\,N_2\\le A\\,N\\)). Diese Zahl hängt nicht von \\(u_f\\) ab. Sie ist also nach oben begrenzt.\n\nAbsorption: Die Rate \\(B_{12}\\,u_f\\,N_1\\) wächst mit \\(u_f\\). Wird der Ofen heißer, steigt \\(u_f\\), und die Absorptionen nehmen immer weiter zu, solange noch Atome unten sind. Die Absorption kann also die begrenzte spontane Emission irgendwann deutlich übertreffen.\n\nIm Gleichgewicht müssen aber beide gleich sein. Das geht nur, wenn es einen Weg hinab gibt, der ebenfalls mit \\(u_f\\) wächst. Das ist die stimulierte Emission mit \\(B_{21}\\,u_f\\,N_2\\). Ohne sie würden die Atome bei viel Licht immer mehr nach oben gepumpt, und die Bilanz ginge nicht auf.\n\n**b) Zahlenbeispiel**\n\nBilanz: Absorptionen = spontane + stimulierte Emissionen\n\n\\(12\\,000 = 7\\,500 + X\\)\n\n\\(X = 12\\,000 - 7\\,500 = 4\\,500\\)\n\nEs muss also **4 500 stimulierte Emissionen pro Sekunde** geben. Probe: \\(7\\,500 + 4\\,500 = 12\\,000\\), das stimmt mit den Absorptionen überein.\n\nIch habe noch eine Frage: Bekomme ich die vollständige Bilanz dann auch nach \\(u_f\\) aufgelöst, indem ich \\(N_2/N_1 = e^{-hf/(k_BT)}\\) einsetze?",
+      "coach": [
+        "Beides stimmt, und deine Begründung in a) ist genau der Kern. Die spontane Emission ist nach oben auf \\(A\\,N\\) begrenzt und hängt nicht vom Licht ab. Die Absorption wächst dagegen mit \\(u_f\\) immer weiter. Deshalb braucht es einen zweiten Weg hinab, der ebenfalls mit \\(u_f\\) zunimmt. In b) hast du die vollständige Bilanz richtig angewendet und sogar die Probe gemacht.\n\nZusammen mit der ersten Aufgabe hast du gezeigt, dass Absorption und spontane Emission allein nicht zum Planckschen Gesetz passen: einmal über den Grenzwert und einmal über das Zählen der Übergänge. **Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.** 🎉\n\nZu deiner Frage: Ja, genau so geht es weiter. Wenn du die vollständige Bilanz nach \\(u_f\\) auflöst, ist genau das das nächste Lernziel: **„Aus der Bilanz das Plancksche Gesetz gewinnen“**. Dort klären wir auch, woher die \\(-1\\) im Nenner kommt.\n\nVorher ist noch **1 Lernkarte** aus dieser Einheit fällig. Die würden wir zuerst kurz üben und danach mit dem neuen Lernziel weitermachen. Passt das für dich, oder hast du vorher noch Fragen zum gerade abgeschlossenen Thema?"
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -512,11 +545,10 @@
       ],
       "order": [
         "tool",
-        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
         "masteredBlockGoals": 1,
@@ -524,18 +556,18 @@
         "stateVersion": 4
       },
       "seconds": {
-        "coach": 10.7,
-        "learner": 7.4
+        "coach": 11.2,
+        "learner": 5.9
       }
     },
     {
-      "index": 2,
+      "index": 3,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, lass uns mit der Karte weitermachen.",
+      "learner": "Ja, das passt für mich. Ich habe zum abgeschlossenen Thema keine offenen Fragen mehr. Lass uns zuerst die fällige Lernkarte kurz üben und danach mit dem neuen Lernziel „Aus der Bilanz das Plancksche Gesetz gewinnen“ weitermachen.",
       "coach": [
-        "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie im Kartenfenster: erst selbst antworten, dann aufdecken und dich ehrlich bewerten.\n\nWenn du fertig bist, schreib mir kurz, und wir machen mit dem nächsten Thema weiter."
+        "Prima! Aus der Einheit „Einsteins Weg zum selben Gesetz“ ist 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben und dort auch selbst bewerten.\n\nSag mir danach einfach Bescheid, zum Beispiel mit „fertig“. Dann machen wir mit dem neuen Lernziel **„Aus der Bilanz das Plancksche Gesetz gewinnen“** weiter."
       ],
       "tools": [
         {
@@ -559,8 +591,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -577,18 +609,18 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 3.9,
-        "learner": 3.1
+        "coach": 6.4,
+        "learner": 2.2
       }
     },
     {
-      "index": 3,
+      "index": 4,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Die Karte habe ich geübt und bewertet. Wir können jetzt mit dem nächsten Thema weitermachen, „Aus der Bilanz das Plancksche Gesetz gewinnen“.",
+      "learner": "fertig. Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit dem neuen Lernziel „Aus der Bilanz das Plancksche Gesetz gewinnen“ weitermachen.",
       "coach": [
-        "Dein aktives Lernziel: Aus der Bilanz das Plancksche Gesetz gewinnen\n\nDeine Vermutung bekommt jetzt eine Formel: Die **stimulierte Emission** geschieht $B_{21}\\,u_f\\,N_2$-mal je Sekunde. Damit lautet die vollständige Bilanz:\n\n$$B_{12}\\,u_f\\,N_1 = A\\,N_2 + B_{21}\\,u_f\\,N_2$$\n\nDaraus kannst du das Plancksche Gesetz selbst gewinnen, ganz ohne Moden oder Photonen zu zählen. Jeder Energie soll dabei genau ein Zustand entsprechen.\n\n**Deine Aufgabe**\n\n1. Löse die Bilanz mit dem Boltzmann-Verhältnis nach $u_f$ auf.\n2. Bestimme, wie $B_{12}$, $B_{21}$ und $A$ zusammenhängen müssen. Nutze dafür, was du über $u_f$ bei sehr hoher Temperatur weißt, und begründe jeden Schritt.\n3. Woher kommt die $-1$ im Nenner? Erkläre das in ein, zwei Sätzen.\n\nDu kannst auch erst nur Teil 1 schicken. Wenn du irgendwo hängst, frag einfach nach einem Hinweis."
+        "Dein aktives Lernziel: Aus der Bilanz das Plancksche Gesetz gewinnen\n\nDeine Frage aus der letzten Aufgabe ist jetzt der Ausgangspunkt. Wir lösen die vollständige Bilanz nach \\(u_f\\) auf:\n\n\\[\nB_{12}\\,u_f\\,N_1 = A\\,N_2 + B_{21}\\,u_f\\,N_2\n\\]\n\nDazu ein wichtiger Punkt: Die Koeffizienten \\(A\\), \\(B_{12}\\) und \\(B_{21}\\) gehören zum Atom. Die Temperatur der Wand ändert sie nicht.\n\n**Aufgabe:**\n\n1. Teile die Bilanz durch \\(N_2\\). Setze \\(N_1/N_2 = e^x\\) mit \\(x = hf/(k_BT)\\) ein und löse nach \\(u_f\\) auf.\n2. Betrachte den Grenzfall \\(T\\to\\infty\\). Wir wissen, dass \\(u_f\\) dabei über jede Grenze wachsen muss. Welche Bedingung muss dann für \\(B_{12}\\) und \\(B_{21}\\) gelten? Wie sieht \\(u_f\\) danach aus, wenn du beide einfach \\(B\\) nennst?\n3. In deinem Ergebnis steht im Nenner eine \\(-1\\). Von welchem der drei Vorgänge stammt sie? Was bliebe übrig, wenn es diesen Vorgang nicht gäbe?\n\nProbier es zuerst selbst. Wenn du an einer Stelle hängst, sag Bescheid."
       ],
       "tools": [
         {
@@ -632,8 +664,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
         "masteredBlockGoals": 1,
@@ -641,18 +673,44 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 7.9,
-        "learner": 3.1
+        "coach": 12.7,
+        "learner": 3.6
       }
     },
     {
-      "index": 4,
+      "index": 5,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Nach u_f auflösen**\n\nDie Terme mit u_f kommen auf eine Seite:\n\nu_f · (B₁₂N₁ − B₂₁N₂) = A N₂\n\nDann teile ich durch N₂ und setze N₁/N₂ = e^(hf/(k_B T)) ein:\n\nu_f = A / (B₁₂ · e^(hf/(k_B T)) − B₂₁)\n\n**2. Zusammenhang der Koeffizienten**\n\n- Bei sehr hohem T muss u_f unbegrenzt wachsen (Planck: u_f ≈ 8πf²k_B T/c³).\n- Für T → ∞ geht e^(hf/(k_B T)) → 1, der Nenner also gegen B₁₂ − B₂₁.\n- Der Zähler A ist fest. u_f wächst deshalb nur dann unbegrenzt, wenn der Nenner gegen null geht. Also ist **B₁₂ = B₂₁ = B**.\n- A und B hängen nicht von T ab, also gilt das bei jeder Temperatur.\n\nDamit ist u_f = (A/B) / (e^(hf/(k_B T)) − 1).\n\nFür A/B nutze ich wieder hohe Temperaturen. Mit x = hf/(k_B T) ≪ 1 ist eˣ − 1 ≈ x, also u_f ≈ (A/B) · k_B T/(hf). Das vergleiche ich mit 8πf²k_B T/c³ und erhalte **A/B = 8πhf³/c³**.\n\nAlso: u_f = (8πhf³/c³) · 1/(e^(hf/(k_B T)) − 1)\n\nCheck: Das ist das Plancksche Gesetz, und A/B passt zu dem Wert, den ich vorhin aus Wien bekommen habe.\n\n**3. Woher die −1 kommt**\n\nSie kommt von der stimulierten Emission: Ihr Term hängt wie die Absorption von u_f ab und wird beim Auflösen von ihr abgezogen. Ohne ihn (B₂₁ = 0) gäbe es keine −1, und es käme nur die Wiensche Näherung heraus.",
+      "learner": "**Zu 1: Auflösen nach \\(u_f\\)**\n\nBilanz: \\(B_{12}\\,u_f\\,N_1 = A\\,N_2 + B_{21}\\,u_f\\,N_2\\)\n\nIch teile durch \\(N_2\\) und setze \\(N_1/N_2 = e^x\\) ein:\n\n\\(B_{12}\\,u_f\\,e^x = A + B_{21}\\,u_f\\)\n\nAlle Terme mit \\(u_f\\) auf eine Seite:\n\n\\(u_f\\,(B_{12}\\,e^x - B_{21}) = A\\)\n\n\\(u_f = \\dfrac{A}{B_{12}\\,e^x - B_{21}}\\)\n\n**Zu 2: Grenzfall \\(T\\to\\infty\\)**\n\nDann gilt \\(x\\to 0\\), also \\(e^x \\to 1\\). Der Nenner geht gegen \\(B_{12} - B_{21}\\). Wäre dieser Wert ungleich null, bliebe \\(u_f\\) endlich. Es muss aber über alle Grenzen wachsen. Das geht nur, wenn der Nenner gegen 0 geht, also\n\n\\(B_{12} = B_{21} =: B\\).\n\nDamit folgt:\n\n\\(u_f = \\dfrac{A}{B}\\,\\dfrac{1}{e^x - 1} = \\dfrac{A}{B}\\,\\dfrac{1}{e^{hf/(k_BT)} - 1}\\)\n\nProbe: Für kleines \\(x\\) ist \\(e^x - 1 \\approx x\\), also \\(u_f \\approx \\dfrac{A}{B}\\,\\dfrac{k_BT}{hf}\\). Das wächst proportional zu \\(T\\), wie bei Rayleigh-Jeans. Für großes \\(x\\) ist \\(u_f \\approx \\dfrac{A}{B}\\,e^{-x}\\), das passt zum Wienschen Grenzfall und zu meinem Ergebnis aus der ersten Aufgabe.\n\n**Zu 3: Die \\(-1\\)**\n\nDie \\(-1\\) kommt von der stimulierten Emission, denn \\(B_{21}\\) steht im Nenner als \\(B_{12}e^x - B_{21}\\) und wird mit \\(B_{12}=B_{21}\\) zur \\(-1\\).\n\nGäbe es diesen Vorgang nicht, wäre \\(B_{21}=0\\). Dann bliebe \\(u_f = \\dfrac{A}{B_{12}}\\,e^{-x}\\), also genau mein erstes Ergebnis. Das ist nur der Wiensche Teil und sättigt bei hohen Temperaturen.\n\nOffen ist für mich noch, wie man das Verhältnis \\(A/B\\) bestimmt. Es sollte ja \\(\\dfrac{8\\pi h f^3}{c^3}\\) sein, damit das ganze Plancksche Gesetz herauskommt. Kommt das aus dem Vergleich mit Rayleigh-Jeans?",
       "coach": [
-        "**Sehr sauber hergeleitet. Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Herleitung:** Du hast richtig nach $u_f$ aufgelöst.\n- **Koeffizienten:** $B_{12} = B_{21}$ und $A/B = 8\\pi hf^3/c^3$ hast du über den Grenzfall hoher Temperaturen begründet.\n- **Die $-1$:** Du hast sie auf die stimulierte Emission zurückgeführt und mit $B_{21}=0$ gegengeprüft.\n\n**Eine Feinheit:** Bei hohem $T$ stützt du dich besser auf das **klassische Gesetz** $u_f = 8\\pi f^2 k_B T/c^3$ als auf Planck. Sonst setzt du voraus, was du herleiten willst. Deine Rechnung bleibt dabei unverändert.\n\nJetzt ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Begründen, wann Licht beim Durchgang durch Atome stärker wird“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Herleitung?"
+        "Sehr gut, alle drei Teile sind richtig. Du hast sauber aufgelöst, \\(B_{12}=B_{21}\\) aus dem Hochtemperatur-Grenzfall begründet und die \\(-1\\) eindeutig der stimulierten Emission zugeordnet. Mit \\(B_{21}=0\\) kommst du wieder bei deinem Ergebnis aus der ersten Aufgabe heraus, das war ein starker Querbezug. Auch die Probe mit beiden Grenzfällen sitzt.\n\nZu deiner Frage: Ja, genau so geht es. Den Vergleich machst du am besten gleich selbst. Damit ist diese Aufgabe abgeschlossen. Für das Lernziel fehlen noch der Vorfaktor und der Zusammenhang mit der mittleren Photonenzahl einer Mode.\n\n**Nächste Aufgabe:**\n\na) **Vorfaktor:** Bestimme \\(A/B\\), indem du deinen Näherungsausdruck für kleines \\(x\\) mit dem klassischen Gesetz \\(u_f = \\dfrac{8\\pi f^2}{c^3}\\,k_BT\\) vergleichst. Schreib danach das vollständige Plancksche Gesetz auf.\n\nb) **Verbindung zur Mode:** Das Verhältnis von stimulierten zu spontanen Emissionen eines Atoms oben ist \\(B\\,u_f/A\\).\n- Zeige, dass dieses Verhältnis in thermischer Strahlung gleich \\(\\bar n = \\dfrac{1}{e^x-1}\\) ist, also gleich der mittleren Photonenzahl einer Mode.\n- Begründe damit, dass sich die Bilanz als \\(N_1\\,\\bar n = N_2\\,(1+\\bar n)\\) schreiben lässt. Was bedeuten dabei \\(\\bar n\\) und \\(1+\\bar n\\)?\n\nc) **Zahlenbeispiel:** In einem Ofen ist bei einer bestimmten Frequenz \\(\\bar n = 3\\).\n- Wie viele stimulierte Emissionen kommen dort auf eine spontane?\n- Welches Verhältnis \\(N_2/N_1\\) folgt aus der Bilanz?\n\nd) Für rotes Licht bei \\(3000\\,\\mathrm K\\) ist \\(\\bar n \\approx 0{,}001\\). Was sagt das über die Rolle der stimulierten Emission beim Glühen heißer Körper? Ab welchem \\(\\bar n\\) sind stimulierte und spontane Emission gleich häufig?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 7.4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Vorfaktor A/B**\n\nFür kleines \\(x\\) gilt \\(u_f \\approx \\dfrac{A}{B}\\,\\dfrac{k_BT}{hf}\\). Gleichsetzen mit Rayleigh-Jeans:\n\n\\(\\dfrac{A}{B}\\,\\dfrac{k_BT}{hf} = \\dfrac{8\\pi f^2}{c^3}\\,k_BT\\)\n\nDas \\(k_BT\\) kürzt sich. Dann folgt\n\n\\(\\dfrac{A}{B} = \\dfrac{8\\pi f^2}{c^3}\\,hf = \\dfrac{8\\pi h f^3}{c^3}\\).\n\nDas ist genau der Wert, den ich vermutet hatte. Damit lautet das Plancksche Gesetz:\n\n\\(u_f = \\dfrac{8\\pi h f^3}{c^3}\\,\\dfrac{1}{e^{hf/(k_BT)}-1}\\)\n\n**b) Verbindung zur Mode**\n\nVerhältnis stimuliert zu spontan:\n\n\\(\\dfrac{B\\,u_f}{A} = \\dfrac{B}{A}\\cdot\\dfrac{A}{B}\\,\\dfrac{1}{e^x-1} = \\dfrac{1}{e^x-1} = \\bar n\\).\n\nDie Bilanz mit \\(B_{12}=B_{21}=B\\) lautet \\(B\\,u_f\\,N_1 = A\\,N_2 + B\\,u_f\\,N_2\\). Ich teile durch \\(A\\) und nutze \\(B\\,u_f/A=\\bar n\\):\n\n\\(N_1\\,\\bar n = N_2 + N_2\\,\\bar n = N_2\\,(1+\\bar n)\\).\n\nBedeutung: \\(\\bar n\\) ist die mittlere Photonenzahl in der Mode. Die Absorption ist proportional zu \\(\\bar n\\), weil ein Photon da sein muss. \\(1+\\bar n\\) gehört zur Emission: Die \\(1\\) ist die spontane Emission, die auch ohne Photon passiert, und \\(\\bar n\\) ist die stimulierte Emission, die mit der vorhandenen Photonenzahl wächst.\n\nProbe: \\(N_2/N_1 = \\bar n/(1+\\bar n)\\). Mit \\(\\bar n = 1/(e^x-1)\\) ist \\(1+\\bar n = e^x/(e^x-1)\\), also \\(N_2/N_1 = e^{-x}\\). Das stimmt mit Boltzmann überein.\n\n**c) Zahlenbeispiel \\(\\bar n = 3\\)**\n\n- Stimulierte pro spontane: \\(B\\,u_f/A=\\bar n = 3\\). Es kommen also 3 stimulierte Emissionen auf eine spontane.\n- \\(N_2/N_1 = \\bar n/(1+\\bar n) = 3/4 = 0{,}75\\).\n\nProbe: \\(e^{-x} = 0{,}75\\) passt zu \\(\\bar n = 1/(e^x-1) = 1/(4/3-1) = 3\\). ✓\n\n**d) Rotes Licht bei 3000 K, \\(\\bar n\\approx 0{,}001\\)**\n\nAuf 1000 spontane Emissionen kommt nur etwa eine stimulierte. Beim Glühen heißer Körper spielt die stimulierte Emission also kaum eine Rolle, es dominiert die spontane Emission. Das ist der Wiensche Bereich mit \\(e^x\\gg 1\\).\n\nGleich häufig sind beide, wenn \\(\\bar n = 1\\). Dann ist \\(e^x - 1 = 1\\), also \\(e^x = 2\\) und \\(x=\\ln 2\\approx 0{,}69\\). Für \\(\\bar n > 1\\) überwiegt die stimulierte Emission.",
+      "coach": [
+        "Hervorragend, alles richtig und gut begründet:\n\n- **a)** Den Vorfaktor \\(A/B = 8\\pi h f^3/c^3\\) hast du sauber aus dem Vergleich mit Rayleigh-Jeans bestimmt. Damit steht das vollständige Plancksche Gesetz da.\n- **b)** Du hast gezeigt, dass \\(B\\,u_f/A = \\bar n\\) gilt, und daraus die Bilanz \\(N_1\\,\\bar n = N_2\\,(1+\\bar n)\\) hergeleitet. Die Deutung von \\(1+\\bar n\\) als „spontan + stimuliert“ stimmt. Die Rückprobe mit dem Boltzmann-Faktor war ein schöner Abschluss.\n- **c)** 3 stimulierte Emissionen pro spontaner und \\(N_2/N_1 = 3/4\\), beides mit Probe. ✓\n- **d)** Beim Glühen dominiert die spontane Emission. Gleich häufig sind beide Vorgänge erst bei \\(\\bar n = 1\\), also bei \\(x = \\ln 2\\). ✓\n\n**Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.** 🎉 Du bist jetzt also auf zwei völlig verschiedenen Wegen beim Planckschen Gesetz angekommen: über das Zählen der Moden und über Einsteins Bilanz.\n\nAls Nächstes ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit dem Lernziel **„Begründen, wann Licht beim Durchgang durch Atome stärker wird“**. Passt das für dich, oder möchtest du vorher noch Fragen zum gerade abgeschlossenen Thema klären?"
       ],
       "tools": [
         {
@@ -689,8 +747,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
         "masteredBlockGoals": 2,
@@ -698,24 +756,24 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 7.3,
-        "learner": 8.3
+        "coach": 10.8,
+        "learner": 8.4
       }
     },
     {
-      "index": 5,
+      "index": 7,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit „Lernen starten“. Bis dann!"
+        "Alles klar, gute Arbeit heute! Wenn du wieder weitermachen willst, starte auf skillpilot.com einfach erneut „Lernen starten“. Bis zum nächsten Mal! 👋"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
@@ -724,17 +782,17 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 1.7
+        "coach": 2.5
       }
     },
     {
-      "index": 6,
+      "index": 8,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Von den Lernkarten dieser Einheit ist **1 Karte fällig**. Übe sie in der Kartenansicht und sag mir danach Bescheid, dann machen wir mit deinem Lernziel weiter."
+        "Schön, dass du weitermachst! Bevor es mit dem Thema weitergeht: In dieser Einheit ist gerade **1 Lernkarte** fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir einfach, wenn du fertig bist. Dann geht es mit deinem aktiven Lernziel weiter."
       ],
       "tools": [
         {
@@ -793,7 +851,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "cardPractice": {
         "cardsRated": 1,
@@ -811,17 +869,17 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 9
+        "coach": 11.4
       }
     },
     {
-      "index": 7,
+      "index": 9,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Die Karte habe ich geübt und bewertet. Wir können jetzt mit dem Lernziel weitermachen.",
+      "learner": "fertig. Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit dem aktiven Lernziel „Begründen, wann Licht beim Durchgang durch Atome stärker wird“ weitermachen.",
       "coach": [
-        "Dein aktives Lernziel: Begründen, wann Licht beim Durchgang durch Atome stärker wird\n\nDie Leitfrage: **Ein Lichtstrahl läuft durch viele Atome. Wird er schwächer oder stärker?**\n\nStell dir Atome mit zwei Energien vor, zu jeder gehört genau ein Zustand. N₁ Atome sind unten, N₂ sind oben, und der Abstand ist gerade hf, passend zur Frequenz des Strahls.\n\n**Was ist deine erste Idee:** Welche Vorgänge an den Atomen nehmen dem Strahl Photonen oder geben ihm welche, und wovon hängt ab, was überwiegt? Begründe so, wie du es dir gerade denkst. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+        "Dein aktives Lernziel: Begründen, wann Licht beim Durchgang durch Atome stärker wird\n\nKurz zur Orientierung: Ein Lichtstrahl der Frequenz f läuft durch viele Atome. Jedes Atom hat einen unteren Zustand (Besetzung N₁) und einen oberen (Besetzung N₂). Unterwegs passiert zweierlei:\n- **Absorption:** Ein Atom unten schluckt ein Photon aus dem Strahl und springt nach oben.\n- **Stimulierte Emission:** Ein Atom oben wird vom Strahl angeregt, fällt nach unten und gibt ein *zusätzliches* Photon in genau dieselbe Mode ab, also mit gleicher Frequenz, Richtung und Polarisation.\n\nDie spontane Emission verteilt ihre Photonen in alle Richtungen und spielt für einen hellen Strahl kaum eine Rolle.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits geschafft hast. Ansonsten geht es gleich mit dieser ersten Aufgabe los:\n\n**Aufgabe 1**\nEin Gas aus solchen Zwei-Zustands-Atomen (je ein Zustand unten und oben) steht im thermischen Gleichgewicht.\n\na) Stell mit den Einstein-Koeffizienten auf, um wie viele Photonen der Strahl pro Sekunde zunimmt oder abnimmt. Begründe damit, warum allein der Vergleich von N₂ und N₁ entscheidet, ob er stärker oder schwächer wird. Nenne die drei möglichen Fälle.\n\nb) Jemand heizt das Gas stark auf, bis hf = 0,1 k_BT gilt. Dann ist N₂/N₁ ≈ 0,90. Er sagt: „Jetzt bin ich fast oben, noch etwas heißer, dann verstärkt das Gas den Strahl.“ Hat er recht? Begründe.\n\nProbier es erst einmal selbst. Wenn du irgendwo hängst, frag einfach nach."
       ],
       "tools": [
         {
@@ -865,8 +923,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
         "masteredBlockGoals": 2,
@@ -874,25 +932,63 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 7.2,
-        "learner": 3
+        "coach": 16.8,
+        "learner": 2.2
       }
     },
     {
-      "index": 8,
+      "index": 10,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Meine erste Idee: Absorption nimmt dem Strahl Photonen (B·u_f·N₁), die stimulierte Emission gibt ihm welche dazu (B·u_f·N₂, mit demselben B), und die spontane Emission zählt kaum, weil sie in alle Richtungen geht. Der Strahl wird also nur stärker, wenn N₂ > N₁ ist, was im Gleichgewicht nie passiert, weil dort N₂/N₁ = e^(−hf/(k_B T)) < 1 gilt.",
+      "learner": "**Zu a) Photonenbilanz**\n\nPro Sekunde und pro Mode gilt:\n- Absorption entfernt Photonen: \\(B\\,u_f\\,N_1\\)\n- Stimulierte Emission fügt Photonen hinzu: \\(B\\,u_f\\,N_2\\)\n- Die spontane Emission lasse ich weg, weil sie in alle Richtungen geht und nicht in den Strahl.\n\nÄnderung der Photonenzahl im Strahl pro Sekunde:\n\n\\(\\dfrac{dn}{dt} = B\\,u_f\\,(N_2 - N_1)\\)\n\nDabei ist \\(B_{12}=B_{21}=B\\) und \\(B\\,u_f>0\\). Das Vorzeichen hängt also nur von \\(N_2-N_1\\) ab. Drei Fälle:\n1. \\(N_2 < N_1\\): Absorption überwiegt, der Strahl wird schwächer. Das ist im thermischen Gleichgewicht der Normalfall.\n2. \\(N_2 = N_1\\): Beide Vorgänge heben sich auf, der Strahl bleibt gleich (das Gas ist durchsichtig).\n3. \\(N_2 > N_1\\): Stimulierte Emission überwiegt, der Strahl wird stärker. Man nennt das Besetzungsinversion.\n\n**Zu b) Heißes Gas mit hf = 0,1 k_BT**\n\nIm thermischen Gleichgewicht gilt \\(N_2/N_1 = e^{-hf/(k_BT)} = e^{-0{,}1} \\approx 0{,}905\\). Das passt zu den 0,90.\n\nDas ist aber immer noch kleiner als 1, also \\(N_2 < N_1\\). Der Strahl wird weiterhin schwächer, nur die Absorption ist schon fast so stark wie die stimulierte Emission.\n\nEr hat nicht recht. Für jede endliche Temperatur ist \\(e^{-x} < 1\\), denn \\(x = hf/(k_BT) > 0\\). Selbst für \\(T\\to\\infty\\) geht \\(N_2/N_1\\) nur gegen 1, erreicht es aber nie und übersteigt es nie. Im thermischen Gleichgewicht mit Zwei Zuständen gibt es also nie Verstärkung, egal wie heiß es wird. Um \\(N_2 > N_1\\) zu bekommen, braucht man ein Gas, das nicht im thermischen Gleichgewicht ist, zum Beispiel durch Pumpen von außen.\n\nProbe mit \\(\\bar n\\): \\(N_2/N_1 = \\bar n/(1+\\bar n) < 1\\) für jedes endliche \\(\\bar n\\). ✓\n\nIch habe bisher an diesem Ziel noch nicht gearbeitet. Das ist meine vollständige Abgabe für Aufgabe 1.",
       "coach": [
-        "Deine Begründung stimmt. Du hast Gewinn und Verlust mit demselben B gegeneinander aufgerechnet, daraus die Bedingung N₂ > N₁ gewonnen und gezeigt, warum das im Gleichgewicht bei keiner Temperatur erreicht wird.\n\nJetzt ein neuer Fall. Jemand sagt:\n\n> „Wenn Heizen nicht hilft, beleuchte ich die Atome eben dauerhaft mit einer extrem hellen Lampe der Frequenz f. Dann bringe ich schon mehr als die Hälfte nach oben.“\n\nEs geht weiterhin um dieselben zwei Zustände. Warte, bis sich die Besetzungen nicht mehr ändern.\n\n1. **Hat die Person recht?** Stelle dafür eine Bilanz auf, bestimme N₂/N₁ und sage, was bei immer hellerem Licht passiert und was das für einen Lichtstrahl durch diesen Stoff bedeutet.\n2. **Wie könnte man die Besetzungsumkehr doch erreichen?** Beschreibe deine Idee und begründe, warum sie das Problem aus Teil 1 umgeht."
+        "**Aufgabe 1** hast du sehr gut gelöst.\n\n**a)** Bilanz, Vorzeichenargument und alle drei Fälle stimmen. Du hast auch begründet, warum die spontane Emission hier wegfällt und warum wegen gleicher Koeffizienten B allein N₂ − N₁ entscheidet.\n\n**b)** Richtig. Bei e^(−0,1) ≈ 0,905 < 1 wird der Strahl weiter geschwächt. Auch für T → ∞ geht der Wert nur gegen 1 und kommt nie darüber. Deine Probe mit n̄/(1+n̄) ist ein schöner zweiter Weg.\n\nEine Kleinigkeit zur Formulierung: Du schreibst „die Absorption ist schon fast so stark wie die stimulierte Emission“. Gemeint ist es umgekehrt: Die stimulierte Emission ist schon fast so stark wie die Absorption, die aber noch überwiegt. Deine Rechnung zeigt das richtig, nur der Satz ist vertauscht.\n\n**Noch offen** für dieses Lernziel:\n- die „Falle“: Bei n̄ = 10 kommen auf jede spontane Emission zehn stimulierte. Warum ist das trotzdem keine Verstärkung?\n- warum auch dauerndes, immer helleres gewöhnliches Licht bei zwei Zuständen keine Besetzungsinversion erzeugt\n- wie ein dritter Zustand mit Pumpen die Inversion ermöglicht, was dann ein Laser ist und warum sein Licht kohärent ist\n\nSoll ich dir dazu die nächste Aufgabe stellen? Ich kann vorher auch einen dieser Punkte erklären."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 7.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, bitte stell mir die nächste Aufgabe. Danke auch für den Hinweis zur Formulierung: Du hast recht, es muss heißen, dass die stimulierte Emission schon fast so stark ist wie die Absorption, die aber noch überwiegt.\n\nZur \"Falle\" habe ich schon eine erste Vermutung: Bei \\(\\bar n = 10\\) gilt \\(N_2/N_1 = \\bar n/(1+\\bar n) = 10/11 < 1\\). Es sind also trotzdem noch mehr Atome unten als oben, und die Absorption überwiegt weiter. Das Verhältnis stimuliert zu spontan sagt nur, wie die Emissionen untereinander verteilt sind, nicht ob Emission insgesamt die Absorption übertrifft. Das würde ich in der Aufgabe gern genauer begründen.",
+      "coach": [
+        "Gute Vermutung, und sie geht in die richtige Richtung. Hier ist die nächste Aufgabe. Sie verbindet die drei offenen Punkte:\n\n**Aufgabe 2**\nWieder Atome mit je einem unteren und einem oberen Zustand. Der Strahl hat die Frequenz f.\n\na) **Die Falle genau begründet.** In thermischer Strahlung mit n̄ = 10 finden pro Sekunde 10 stimulierte Emissionen auf jede spontane statt. Zähle für dieses Gleichgewicht ab, wie viele Absorptionen zu diesen Emissionen gehören, und begründe damit, warum der Strahl trotzdem nicht verstärkt wird. Erkläre, welche zwei Vergleiche man hier auseinanderhalten muss und welcher davon über die Verstärkung entscheidet.\n\nb) **Helles Licht reicht nicht.** Jemand beleuchtet das Gas dauernd mit gewöhnlichem Licht der Frequenz f und macht es immer heller, um so N₂ > N₁ zu erreichen. Stell für den Zustand, in dem sich die Besetzungen nicht mehr ändern, die Gleichung für die Übergänge hinauf und hinab auf (mit A und B·u_f). Leite daraus N₂/N₁ her und begründe, warum er sein Ziel nie erreicht, egal wie hell das Licht wird.\n\nc) **Der Umweg.** Erkläre in eigenen Worten, wie ein dritter Zustand zusammen mit Pumpen trotzdem eine Besetzungsinversion zwischen den Zuständen 1 und 2 ermöglicht. Was muss für die Lebensdauern gelten? Beschreibe dann kurz, was die beiden Spiegel in einem Laser bewirken, welche Bedingung erfüllt sein muss, damit ein starker Strahl entsteht, und warum Laserlicht kohärent ist.\n\nLass dir Zeit und schick mir alles zusammen, wenn du fertig bist."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
         "masteredBlockGoals": 2,
@@ -900,18 +996,18 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 9.5,
-        "learner": 4.1
+        "coach": 8.4,
+        "learner": 4
       }
     },
     {
-      "index": 9,
+      "index": 12,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Die Person hat nicht recht**\n\nWenn sich nichts mehr ändert, gehen gleich viele Atome nach oben wie nach unten. Hier ist u_f das Licht der Lampe:\n\nB u_f N₁ = A N₂ + B u_f N₂\n\nN₂/N₁ = B u_f / (A + B u_f) = 1 / (1 + A/(B u_f))\n\nDer Nenner ist immer größer als 1, also gilt N₂ < N₁. Wird die Lampe immer heller, geht A/(B u_f) → 0 und N₂/N₁ → 1. Man kommt also höchstens an halb oben, halb unten heran, aber nie darüber.\n\nFür den Lichtstrahl heißt das: Netto verliert er B u_Strahl (N₁ − N₂) Photonen je Sekunde. Er wird also nie stärker. Bei sehr hellem Pumplicht geht N₁ − N₂ → 0, und der Stoff wird fast durchsichtig.\n\nCheck: Ohne Lampe (u_f = 0) ist N₂ = 0. Das passt, wenn man die Wärmestrahlung weglässt.\n\n**2. Meine Idee: ein dritter Zustand**\n\nDas Problem ist, dass dasselbe Licht, das Atome hochhebt, sie auch wieder herunterholt. Deshalb würde ich über einen Umweg pumpen:\n\n- Die Lampe hebt Atome von 1 in einen höheren Zustand 3, also mit einer anderen, größeren Frequenz.\n- Von 3 fallen sie sehr schnell nach 2.\n- In 2 bleiben sie lange (kleines A für den Übergang 2 → 1).\n\nWeil 3 sich sofort wieder leert, kann die Lampe kaum Atome von dort zurück nach unten stimulieren. Und auf den Übergang 2 → 1 wirkt sie nicht, weil ihre Frequenz nicht passt. So können sich die Atome in 2 sammeln, bis N₂ > N₁ ist. Dann wird ein Strahl mit hf = E₂ − E₁ verstärkt.\n\nDafür muss man allerdings kräftig genug pumpen, denn mehr als die Hälfte der Atome muss aus dem Grundzustand heraus.",
+      "learner": "**Zu a) Die Falle genau begründet**\n\nBei \\(\\bar n = 10\\) gilt \\(N_2/N_1 = \\bar n/(1+\\bar n) = 10/11\\). Nehmen wir \\(N_1 = 11\\,N\\) und \\(N_2 = 10\\,N\\) Atome.\n\nSpontane Emissionen pro Sekunde: \\(A\\,N_2\\). Stimulierte: \\(B\\,u_f\\,N_2 = \\bar n\\,A\\,N_2 = 10\\,A\\,N_2\\). Absorptionen: \\(B\\,u_f\\,N_1 = \\bar n\\,A\\,N_1\\).\n\nMit \\(A\\,N_2 =: 1\\) Einheit (Zähleinheit) gilt: spontan 1, stimuliert 10, also Emissionen insgesamt 11. Absorptionen: \\(\\bar n\\,A\\,N_1 = (1+\\bar n)\\,A\\,N_2 = 11\\) (aus der Bilanz \\(N_1\\bar n = N_2(1+\\bar n)\\)). Es gehören also 11 Absorptionen zu diesen 11 Emissionen.\n\nFür den Strahl zählen aber nur Absorption (−11) und stimulierte Emission (+10), denn die spontane Emission geht in alle Richtungen. Netto: \\(10 - 11 = -1\\). Der Strahl wird also schwächer. Probe: \\(B\\,u_f(N_2-N_1) = 10\\,A\\,N_2 - 11\\,A\\,N_2 = -A\\,N_2 < 0\\). ✓\n\nZwei Vergleiche muss man trennen:\n1. stimuliert gegen spontan (\\(B u_f/A = \\bar n\\)): sagt nur, wie sich die Emissionen untereinander aufteilen.\n2. stimuliert gegen Absorption (\\(N_2\\) gegen \\(N_1\\)): entscheidet über die Verstärkung.\n\nNur Vergleich 2 entscheidet. Bei \\(\\bar n = 10\\) ist \\(N_2 < N_1\\), also überwiegt die Absorption.\n\n**Zu b) Helles Licht reicht nicht**\n\nStationär: Übergänge hinauf = Übergänge hinab:\n\n\\(B\\,u_f\\,N_1 = A\\,N_2 + B\\,u_f\\,N_2\\)\n\nDaraus:\n\n\\(\\dfrac{N_2}{N_1} = \\dfrac{B\\,u_f}{A + B\\,u_f} < 1\\)\n\nFür \\(u_f\\to\\infty\\) geht der Bruch gegen 1, erreicht es aber nie, weil \\(A>0\\) im Nenner steht. Also gilt immer \\(N_2 < N_1\\). Mehr Licht treibt Absorption und stimulierte Emission gleich stark an (gleiches B), sie halten sich nur immer besser die Waage. Nur die spontane Emission bricht die Symmetrie und lässt unten stets etwas mehr Atome übrig. Er erreicht sein Ziel nie.\n\nProbe: Mit \\(B u_f/A = \\bar n\\) ist das \\(\\bar n/(1+\\bar n)\\), wie vorher. ✓\n\n**Zu c) Der Umweg und der Laser**\n\n*Dritter Zustand:* Es gibt einen Zustand 0 (Grundzustand), den Zustand 2 (oben, Laserniveau) und einen höheren Zustand 3. Zwei Vorgänge:\n- Pumpen: Starkes Licht oder eine Entladung hebt Atome von 0 nach 3.\n- Von 3 fallen die Atome schnell (strahlungslos) nach 2.\n\nDas Laserniveau 2 entleert sich nur langsam nach 1. So sammeln sich Atome in 2, während 1 leer bleibt. Dadurch gilt \\(N_2 > N_1\\), auch wenn das Gas nicht im thermischen Gleichgewicht ist. (Bei einem Vier-Niveau-Schema ist Zustand 1 selbst ein Zwischenzustand, der sich schnell nach 0 entleert.)\n\n*Lebensdauern:* Zustand 3 muss kurzlebig sein (schneller Zerfall nach 2). Zustand 2 muss langlebig (metastabil) sein, damit sich Atome dort anstauen können. Beim Vier-Niveau-Schema muss zusätzlich Zustand 1 kurzlebig sein, damit er leer bleibt.\n\n*Spiegel:* Die beiden Spiegel schicken das Licht immer wieder durch das Gas, die Strahlungsmode läuft hin und her. Bei jedem Durchgang wächst die Intensität durch stimulierte Emission. Es entsteht eine Rückkopplung, und eine einzige Mode (Richtung und Frequenz) wird bevorzugt. Ein Spiegel ist teildurchlässig, dort tritt der Strahl aus.\n\n*Bedingung:* Die Verstärkung pro Umlauf muss die Verluste (Auskopplung, Streuung, Absorption in den Spiegeln) übertreffen. Dafür braucht man \\(N_2 > N_1\\) und genügend starkes Pumpen, sodass die Inversion über einer Schwelle liegt. Darunter dominieren die Verluste, darüber wächst der Strahl stark an.\n\n*Kohärenz:* Jedes stimulierte Photon hat dieselbe Frequenz, Richtung, Polarisation und Phase wie das auslösende Photon. Alle Photonen im Strahl schwingen deshalb in Phase und bilden eine einzige Welle. Spontane Photonen haben dagegen zufällige Phasen und Richtungen.\n\nDas ist meine vollständige Abgabe für Aufgabe 2.",
       "coach": [
-        "Richtig, beide Teile sitzen. **Das Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Dauerlicht:** Deine Bilanz mit der spontanen Emission stimmt, ebenso der Grenzwert N₂/N₁ → 1. Der Stoff wird also höchstens nahezu durchsichtig, verstärkt aber nie.\n- **Pumpen:** Du hast den Kern getroffen. Das Hochheben läuft über eine andere Frequenz als die Verstärkung, Zustand 3 leert sich schnell und in Zustand 2 sammeln sich die Atome. Auch deine Einschränkung stimmt, dass dafür kräftig genug gepumpt werden muss.\n\nDas ist das Prinzip des **Lasers**. Kommen noch Spiegel dazu und ist der Gewinn pro Umlauf größer als der Verlust, wächst ein starker Strahl an.\n\nAls Nächstes ist **1 Lernkarte** fällig. Danach folgt die **Abschlussaufgabe · Einsteins Weg zum selben Gesetz**.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zur Verstärkung?**"
+        "Stark gelöst! Ich gehe kurz durch alle drei Teile:\n\n- **a)** Du hast sauber abgezählt: 1 spontane und 10 stimulierte Emissionen, dazu 11 Absorptionen. Für den Strahl bleiben netto −1, und deine Probe mit B·u_f(N₂ − N₁) bestätigt das. Die beiden Vergleiche hast du klar getrennt: stimuliert gegen spontan und stimuliert gegen Absorption. Du hast auch richtig erkannt, dass nur der zweite über die Verstärkung entscheidet.\n- **b)** Die stationäre Bilanz stimmt, N₂/N₁ = B·u_f / (A + B·u_f) < 1 ist richtig hergeleitet. Deine Begründung trifft den Kern: Gleiches B hält Absorption und stimulierte Emission im Gleichgewicht, und die spontane Emission lässt unten immer einen Überschuss übrig.\n- **c)** Pumpen, schneller Zerfall in den langlebigen Zustand 2, Spiegel als Rückkopplung, die Schwelle „Gewinn > Verluste“ und die Kohärenz durch phasengleiche stimulierte Emission: alles richtig.\n  Eine kleine Präzisierung: Du hast eigentlich ein Vier-Niveau-Schema beschrieben, mit eigenem Grundzustand 0 und einem schnell entleerten Zustand 1. Im einfachsten Drei-Zustands-Fall ist der untere Laserzustand 1 selbst der Grundzustand. Man pumpt dann so lange von 1 über den kurzlebigen Zustand 3 nach 2, bis in 2 mehr Atome sind als in 1. Beides funktioniert, das Vier-Niveau-Schema ist sogar leichter zu invertieren.\n\nDamit ist **dieses Lernziel** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder **1 Lernkarte** fällig. Danach folgt die **Abschlussaufgabe · Einsteins Weg zum selben Gesetz**. Wollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -950,8 +1046,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -959,18 +1055,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 8.8,
-        "learner": 9
+        "coach": 18,
+        "learner": 13.9
       }
     },
     {
-      "index": 10,
+      "index": 13,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, so machen wir es. Ich übe erst die Lernkarte und sage dir dann Bescheid, bevor wir zur Abschlussaufgabe gehen.",
+      "learner": "Ja, lass uns mit der Lernkarte weitermachen. Danke auch für die Präzisierung zum Drei- und Vier-Niveau-Schema, das habe ich so verstanden: Beim Drei-Niveau-Schema ist der untere Laserzustand selbst der Grundzustand, deshalb muss man mehr als die Hälfte der Atome nach oben pumpen. Beim Vier-Niveau-Schema bleibt der untere Laserzustand von selbst fast leer, deshalb geht die Inversion leichter.\n\nIch habe zu diesem Thema keine offenen Fragen mehr. Nach der Lernkarte würde ich gern mit der Abschlussaufgabe „Einsteins Weg zum selben Gesetz“ weitermachen.",
       "coach": [
-        "Es ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir danach Bescheid, dann gehen wir zur Abschlussaufgabe."
+        "Genau so ist es, deine Zusammenfassung zum Drei- und Vier-Niveau-Schema stimmt. 👍\n\nIn der Lernkarten-Ansicht wartet jetzt **1 fällige Lernkarte** auf dich. Schreib mir, wenn du fertig bist. Danach geht es mit der Abschlussaufgabe „Einsteins Weg zum selben Gesetz“ weiter."
       ],
       "tools": [
         {
@@ -994,8 +1090,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1012,18 +1108,18 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 3.5,
-        "learner": 3
+        "coach": 7,
+        "learner": 21
       }
     },
     {
-      "index": 11,
+      "index": 14,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Die Karte habe ich geübt und bewertet. Wir können jetzt zur Abschlussaufgabe gehen.",
+      "learner": "fertig. Ich habe die Lernkarte geübt und bewertet. Lass uns jetzt mit der Abschlussaufgabe „Einsteins Weg zum selben Gesetz“ weitermachen.",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Einsteins Weg zum selben Gesetz\n\nEs sind maximal **12 Punkte** erreichbar. Die Aufgabe läuft wie eine schriftliche Prüfung: Bearbeite alle Teile selbstständig und gib sie einmal gesammelt ab. Vorher prüfe oder bespreche ich keine Teile.\n\n---\n\n**1.** In einem Ofen ist für eine bestimmte Frequenz die mittlere Photonenzahl je Mode $\\bar n=0{,}25$. Die Atome der Wand haben zwei Zustände, die zu dieser Frequenz passen, und sind im Gleichgewicht mit der Strahlung. In jeder Sekunde gibt es im Mittel $8000$ spontane Emissionen.\n\na) Wie viele stimulierte Emissionen und wie viele Absorptionen gibt es je Sekunde? Begründe.\n\nb) Welcher Bruchteil dieser Atome ist im oberen Zustand?\n\n**2.** Stell dir eine Welt vor, in der Atome mit zwei Zuständen Licht nur aufnehmen und spontan abgeben. Stimulierte Emission gibt es dort nicht.\n\na) Leite das Strahlungsgesetz her, das aus der Bilanz der Übergänge folgt. Ein Ofen ist schon so heiß, dass $hf=0{,}10\\,k_BT$ ist. Nun wird seine Temperatur verdoppelt. Auf das Wievielfache wächst $u_f$ dort? Und wie geht es weiter, wenn man immer stärker heizt?\n\nb) Auf das Wievielfache wächst $u_f$ in unserer Welt bei derselben Verdopplung? Erkläre mit der Bilanz, was bei uns anders ist und welcher Vorgang für die $-1$ im Nenner des Planckschen Gesetzes sorgt.\n\n**3.** Bei einem anderen Atom gehören zur unteren Energie ein Zustand und zur oberen Energie **drei** gleichwertige Zustände. $N_1$ und $N_2$ sind die Zahlen der Atome mit unterer und mit oberer Energie. Alle drei Vorgänge kommen vor.\n\na) Löse die Bilanz im Gleichgewicht nach $u_f$ auf. Leite dann aus dem Verhalten bei sehr hoher Temperatur her, wie sich $B_{12}$ und $B_{21}$ zueinander verhalten müssen.\n\nb) Bestimme auch $A/B_{21}$, und zwar aus dem klassischen Gesetz $\\dfrac{8\\pi f^2}{c^3}\\,k_BT$ für kleine Frequenzen. Gib dann das ganze Strahlungsgesetz an.\n\nc) Warum muss für dieses Atom dasselbe Gesetz herauskommen wie für ein Atom mit nur einem oberen Zustand?\n\n**4.** Ein heller Lichtstrahl läuft nacheinander durch drei Gase, deren Atome alle zu seiner Frequenz passen. Wenn du die Photonen im Strahl zählst, darfst du die spontane Emission weglassen.\n\na) Gas C besteht aus den Atomen von Aufgabe 3. Ein elektrischer Strom hebt sie über einen Umweg in die oberen Zustände. Auf $100$ Atome mit unterer Energie kommen $130$ mit oberer. Stelle Gewinn und Verlust an Photonen im Strahl gegenüber. Wie viele gewinnt oder verliert er auf je $100$ Absorptionen? Ab welchem Verhältnis $N_2/N_1$ würde dieses Gas ihn verstärken?\n\nb) Gas A besteht aus Atomen mit einem unteren und einem oberen Zustand. Es ist im thermischen Gleichgewicht und schwächt den Strahl. Jemand will es immer weiter heizen, bis es ihn verstärkt. Beurteile das mit einer Begründung.\n\nc) Gas B besteht aus denselben Atomen wie Gas A. Es wird schon lange mit sehr hellem gewöhnlichem Licht genau dieser Frequenz beleuchtet, und nur damit. Kann es den Strahl verstärken? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$."
+        "Dein aktives Lernziel: Abschlussaufgabe · Einsteins Weg zum selben Gesetz\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst am Ende einmal alles zusammen ab. Vorher kann ich keine Teile prüfen, bestätigen oder Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Aufgabe ohne Bewertung verlassen. Es gibt **maximal 12 Punkte**.\n\n---\n\n**Zwei Photonen auf einmal.** In der Wand eines Ofens sitzen besondere Atome mit zwei Zuständen, einem unteren und einem oberen. Um hinaufzugehen, muss ein solches Atom **zwei** Photonen der Frequenz \\(f\\) zugleich aufnehmen, und beim Hinabgehen gibt es zwei davon ab. Die beiden Zustände liegen also um \\(2hf\\) auseinander. Solche Vorgänge gibt es wirklich, sie sind aber selten. Nimm an, dass diese Atome nichts anderes tun. \\(N_1\\) von ihnen sind im unteren Zustand, \\(N_2\\) im oberen, und alles ist bei der Temperatur \\(T\\) im Gleichgewicht.\n\n1. Rechne zuerst so, als gingen die Atome nur von selbst hinab. Das geschieht \\(A\\,N_2\\)-mal je Sekunde. Für den Weg hinauf müssen zwei Photonen zugleich da sein, deshalb geschieht er \\(C\\,u_f^2\\,N_1\\)-mal je Sekunde. \\(A\\) und \\(C\\) gehören zum Atom und hängen nicht von der Temperatur ab. Löse die Bilanz nach \\(u_f\\) auf. Zeige an deinem Ergebnis, dass diese beiden Vorgänge allein nicht zum Planckschen Gesetz passen.\n\n2. Wie bei Einstein regt Licht die Atome im oberen Zustand aber auch zum Abgeben an. Für jedes der beiden Photonen steht dann \\(1+\\bar n\\) statt \\(1\\), wobei \\(\\bar n\\) die mittlere Photonenzahl je Mode ist. Ein Atom im oberen Zustand geht also im Mittel \\(A\\,(1+\\bar n)^2\\)-mal je Sekunde hinab. Eines im unteren geht \\(D\\,\\bar n^2\\)-mal hinauf, mit einer Konstanten \\(D\\), die ebenfalls zum Atom gehört.\n   a) Leite aus der Bilanz her, wie \\(\\bar n\\) von \\(hf/(k_BT)\\) abhängt. Begründe dabei mit dem Verhalten bei sehr hoher Temperatur, dass \\(D=A\\) sein muss.\n   b) Welcher Vorgang sorgt in deiner Rechnung für die \\(-1\\) im Nenner? Was käme ohne ihn heraus?\n   c) In einem Ofen ist \\(\\bar n=0{,}5\\). Je Sekunde gehen \\(2000\\) dieser Atome ganz von selbst hinab, ohne dass Licht sie anregt. Wie viele gehen insgesamt hinab, und wie viele hinauf? Welcher Bruchteil der Atome ist im oberen Zustand?\n\n3. Beide Schreibweisen für den Weg hinauf meinen dasselbe, es ist also \\(C\\,u_f^2=D\\,\\bar n^2\\).\n   a) Bestimme \\(A/C\\) aus dem klassischen Gesetz \\(\\dfrac{8\\pi f^2}{c^3}\\,k_BT\\) für \\(hf\\ll k_BT\\), und gib dann das ganze Strahlungsgesetz an.\n   b) Warum muss für diese Atome dasselbe Gesetz herauskommen wie für gewöhnliche Atome, die immer nur ein Photon aufnehmen oder abgeben?\n\n4. **Ein Strahl zwischen zwei Spiegeln.** Nun geht es um ein Gas aus gewöhnlichen Atomen mit einem unteren und einem oberen Zustand. Ein Lichtstrahl, dessen Frequenz \\(f\\) zu ihnen passt, läuft hindurch. Die spontane Emission darfst du beim Zählen weglassen. Sind alle Atome im unteren Zustand, verliert der Strahl bei einem Durchgang \\(1{,}0\\,\\%\\) seiner Photonen. Alle Änderungen sind so klein, dass du Prozente einfach addieren darfst.\n   a) Das Gas wird geheizt, bis \\(hf=k_BT\\) ist, und bleibt dabei im thermischen Gleichgewicht. Wie viel Prozent seiner Photonen verliert der Strahl jetzt bei einem Durchgang? Kann er bei noch höherer Temperatur im Gas Photonen gewinnen statt verlieren?\n   b) Nun wird das Gas über einen dritten Zustand gepumpt, in dem sich immer nur sehr wenige Atome aufhalten. Der Strahl läuft zwischen zwei Spiegeln hin und her. Nach jedem Durchgang trifft er auf einen Spiegel und verliert dort \\(0{,}60\\,\\%\\) seiner Photonen. Mehr als welcher Anteil der Atome muss im oberen Zustand sein, damit der Strahl mit der Zeit stärker wird?\n   c) Das Pumpen hebt in jeder Sekunde gleich viele Atome nach oben. Der Strahl wächst trotzdem nicht über jede Grenze. Erkläre, warum.\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: \\(h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\), \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
       ],
       "tools": [
         {
@@ -1054,8 +1150,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
         "masteredBlockGoals": 3,
@@ -1063,18 +1159,18 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 11.7,
-        "learner": 3.1
+        "coach": 20.4,
+        "learner": 2.3
       }
     },
     {
-      "index": 12,
+      "index": 15,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Abgabe Abschlussaufgabe**\n\n**1a)** Stimulierte und spontane Emission stehen im Verhältnis B·u_f/A. Mit A/B = 8πhf³/c³ und u_f = (8πf²/c³)·hf·n̄ folgt B·u_f/A = n̄.\n\n- Stimuliert: 0,25 · 8000 = **2000 je Sekunde**\n- Im Gleichgewicht gehen so viele Atome hoch wie runter: Absorptionen = 8000 + 2000 = **10 000 je Sekunde**\n\n**1b)** Absorption ist B·u_f·N₁, stimulierte Emission B·u_f·N₂ mit demselben B. Also ist N₂/N₁ = 2000/10 000 = 0,2.\nDer Bruchteil oben ist N₂/(N₁+N₂) = 0,2/1,2 = **1/6 ≈ 0,17**.\nCheck: n̄ = 1/(1/0,2 − 1) = 0,25. Passt.\n\n**2a)** Die Bilanz ist B·u_f·N₁ = A·N₂. Mit N₂/N₁ = e^(−x) und x = hf/(k_B T) folgt **u_f = (A/B)·e^(−x)**. Das ist die Form des Wienschen Gesetzes. Für A/B = 8πhf³/c³ stimmt es bei kleinen T mit der Erfahrung überein. Für das Verhältnis kürzt sich A/B weg.\n\nBeim Verdoppeln von T geht x von 0,10 auf 0,05:\nu_neu/u_alt = e^(−0,05)/e^(−0,10) = e^(0,05) ≈ **1,05**.\n\nBei immer stärkerem Heizen nähert sich u_f der festen Grenze A/B. Vom Ausgangspunkt aus ist also höchstens der Faktor e^(0,1) ≈ 1,11 möglich.\n\n**2b)** Bei uns gilt u_f ∝ 1/(eˣ − 1):\nFaktor = (e^(0,10) − 1)/(e^(0,05) − 1) = 0,10517/0,05127 ≈ **2,05**.\n\nBei uns gibt es zusätzlich die stimulierte Emission: B·u_f·N₁ = A·N₂ + B·u_f·N₂, also u_f = (A/B)/(eˣ − 1). Der Term B·u_f·N₂ hebt bei hohem T die Absorption fast auf, weil N₂ fast so groß wie N₁ wird. Netto bleibt nur wenig Absorption, um die spontane Emission auszugleichen. Deshalb muss u_f stark wachsen. Die −1 kommt genau von diesem Term.\n\n**3a)** Bilanz: B₁₂·u_f·N₁ = A·N₂ + B₂₁·u_f·N₂. Wegen der drei oberen Zustände ist N₂/N₁ = 3·e^(−x).\nu_f = A/(B₁₂·N₁/N₂ − B₂₁) = **A/(B₁₂·eˣ/3 − B₂₁)**\n\nBei sehr hohem T geht eˣ → 1, und u_f muss unbegrenzt wachsen. Der Zähler A ist fest, also muss der Nenner gegen null gehen: B₁₂/3 − B₂₁ = 0, also **B₁₂ = 3·B₂₁**. Die Koeffizienten hängen nicht von T ab, das gilt daher immer.\n\n**3b)** u_f = (A/B₂₁)/(eˣ − 1). Für x ≪ 1 ist eˣ − 1 ≈ x, also u_f ≈ (A/B₂₁)·k_B T/(hf). Gleichsetzen mit 8πf²k_B T/c³ ergibt **A/B₂₁ = 8πhf³/c³**.\n\n**u_f = (8πhf³/c³)/(e^(hf/(k_B T)) − 1)**\n\n**3c)** Die Wärmestrahlung im Ofen hängt nur von f und T ab, nicht davon, aus welchen Atomen die Wand besteht. Sonst könnte man zwei gleich heiße Öfen mit verschiedenen Atomen durch ein Filter für f verbinden, und Energie würde von selbst von einem zum anderen fließen. Die drei Zustände ändern zwar die Besetzung, aber B₁₂ = 3·B₂₁ gleicht das genau aus.\n\n**4a)** Mit B₁₂ = 3·B₂₁ gilt:\n\n- Verlust (Absorption): 3·B₂₁·u·100 = 300·B₂₁·u\n- Gewinn (stimulierte Emission): B₂₁·u·130 = 130·B₂₁·u\n\nAuf 100 Absorptionen kommen 130/300·100 ≈ 43 stimulierte Emissionen. Der Strahl **verliert also netto etwa 57 Photonen**, obwohl mehr Atome oben als unten sind.\nVerstärkung gibt es erst für N₂ > 3·N₁, also **N₂/N₁ > 3**. Entscheidend ist die Besetzung je Zustand.\n\n**4b)** Das geht nicht. Im thermischen Gleichgewicht ist N₂/N₁ = e^(−hf/(k_B T)) < 1 bei jeder Temperatur. Verstärkung bräuchte N₂ > N₁. Beim Heizen nähert sich das Verhältnis nur der 1: Das Gas schwächt den Strahl immer weniger, verstärkt ihn aber nie.\n\n**4c)** Nein. Im stationären Zustand gilt B·u·N₁ = A·N₂ + B·u·N₂, also N₂/N₁ = B·u/(A + B·u) < 1. Auch bei sehr hellem Licht geht das nur gegen 1, weil dasselbe Licht Atome hoch- und herunterbringt. Das Gas wird höchstens fast durchsichtig.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Abgabe Abschlussaufgabe: Zwei Photonen auf einmal**\n\nVorab: Der Abstand der Zustände ist \\(2hf\\). Im Gleichgewicht gilt also \\(N_2/N_1=e^{-2x}\\) mit \\(x=hf/(k_BT)\\).\n\n**1. Nur spontane Emission und Zwei-Photonen-Absorption**\n\nBilanz: \\(C\\,u_f^2\\,N_1 = A\\,N_2\\).\n\nMit \\(N_2/N_1=e^{-2x}\\) folgt \\(u_f^2=\\dfrac{A}{C}\\,e^{-2x}\\), also\n\n\\(u_f=\\sqrt{A/C}\\;e^{-hf/(k_BT)}\\).\n\nFür \\(T\\to\\infty\\) geht \\(e^{-x}\\to1\\), also \\(u_f\\to\\sqrt{A/C}\\). Das ist ein endlicher, konstanter Wert. Das Plancksche Gesetz (Rayleigh-Jeans-Grenzfall) verlangt dagegen \\(u_f\\propto T\\), also ein Wachstum über alle Grenzen. Das Ergebnis hat nur die Wiensche Form und sättigt. Beide Vorgänge allein passen daher nicht zum Planckschen Gesetz.\n\n**2. Mit stimulierter Emission**\n\na) Bilanz: \\(N_1\\,D\\,\\bar n^2 = N_2\\,A\\,(1+\\bar n)^2\\).\n\nMit \\(N_2/N_1=e^{-2x}\\) folgt \\(\\left(\\dfrac{\\bar n}{1+\\bar n}\\right)^2=\\dfrac{A}{D}\\,e^{-2x}\\), also \\(\\dfrac{\\bar n}{1+\\bar n}=\\sqrt{A/D}\\;e^{-x}\\).\n\nFür \\(T\\to\\infty\\) ist \\(x\\to0\\), und \\(\\bar n\\) muss über alle Grenzen wachsen. Dann geht \\(\\bar n/(1+\\bar n)\\to1\\). Das klappt nur, wenn \\(\\sqrt{A/D}=1\\) ist, also \\(D=A\\). Bei \\(D\\ne A\\) bliebe \\(\\bar n\\) endlich.\n\nMit \\(D=A\\): \\(\\bar n=e^{-x}(1+\\bar n)\\), also \\(\\bar n\\,(1-e^{-x})=e^{-x}\\) und\n\n\\(\\bar n=\\dfrac{1}{e^{hf/(k_BT)}-1}\\).\n\nb) Die \\(-1\\) kommt von der stimulierten Emission, also vom \\(\\bar n\\) in \\((1+\\bar n)^2\\). Ohne sie wäre die Rate hinab nur \\(A\\,N_2\\), und die Bilanz lautet \\(D\\,\\bar n^2=A\\,e^{-2x}\\). Daraus folgt \\(\\bar n=e^{-x}\\), das ist das Wiensche Gesetz ohne \\(-1\\), das bei hohen Temperaturen sättigt.\n\nc) Es ist \\(\\bar n=0{,}5\\), und die spontanen Emissionen betragen \\(A\\,N_2=2000\\) pro Sekunde.\n\n- Hinab insgesamt: \\(A\\,N_2\\,(1+\\bar n)^2=2000\\cdot1{,}5^2=2000\\cdot2{,}25=\\mathbf{4500}\\) pro Sekunde.\n- Hinauf: Im Gleichgewicht ebenso viele, also **4500** pro Sekunde.\n- Besetzung: \\(\\dfrac{\\bar n}{1+\\bar n}=\\dfrac13=e^{-x}\\), also \\(\\dfrac{N_2}{N_1}=e^{-2x}=\\dfrac19\\). Der Bruchteil im oberen Zustand ist \\(\\dfrac{N_2}{N_1+N_2}=\\dfrac{1}{10}=\\mathbf{0{,}1}\\).\n- Probe: Hinauf \\(=A\\,\\bar n^2N_1=A\\cdot0{,}25\\cdot9N_2=2{,}25\\,A\\,N_2=4500\\). ✓\n\n**3. Vorfaktor und Allgemeingültigkeit**\n\na) Aus \\(C\\,u_f^2=D\\,\\bar n^2=A\\,\\bar n^2\\) folgt \\(u_f=\\sqrt{A/C}\\;\\bar n\\).\n\nFür \\(hf\\ll k_BT\\) ist \\(\\bar n\\approx\\dfrac{k_BT}{hf}\\), also \\(u_f\\approx\\sqrt{A/C}\\,\\dfrac{k_BT}{hf}\\).\n\nGleichsetzen mit \\(\\dfrac{8\\pi f^2}{c^3}k_BT\\) ergibt \\(\\sqrt{A/C}=\\dfrac{8\\pi h f^3}{c^3}\\), also \\(\\dfrac{A}{C}=\\left(\\dfrac{8\\pi hf^3}{c^3}\\right)^2\\).\n\nDas ganze Gesetz lautet\n\n\\(u_f=\\dfrac{8\\pi h f^3}{c^3}\\,\\dfrac{1}{e^{hf/(k_BT)}-1}\\).\n\nb) Die Strahlung im Gleichgewicht hängt nur von \\(T\\) ab (Modenzahl \\(8\\pi f^2/c^3\\) mal Photonenzahl \\(\\bar n\\) mal \\(hf\\)), nicht vom Wandmaterial. Wäre das anders, könnte man zwei verschiedene Wände bei gleicher \\(T\\) koppeln und Energie von kalt nach warm schaffen. Das widerspräche dem zweiten Hauptsatz. Die atomspezifischen Konstanten \\(A\\), \\(C\\) und \\(D\\) dürfen deshalb im Ergebnis nicht stehen. Die Bilanz legt sie so fest, dass sie sich herauskürzen oder durch die Forderung nach dem Grenzfall bestimmt sind. Darum kommt für diese Atome dasselbe Gesetz heraus wie für gewöhnliche Atome.\n\n**4. Strahl im Gas**\n\na) Die Nettoabsorption ist proportional zu \\(N_1-N_2\\), bezogen auf alle Atome \\(N_1+N_2\\). Bei \\(hf=k_BT\\) ist \\(N_2/N_1=e^{-1}\\approx0{,}368\\).\n\n\\(\\dfrac{N_1-N_2}{N_1+N_2}=\\dfrac{1-0{,}368}{1+0{,}368}=\\dfrac{0{,}632}{1{,}368}\\approx0{,}462\\)\n\nDer Verlust beträgt also \\(1{,}0\\,\\%\\cdot0{,}462\\approx\\mathbf{0{,}46\\,\\%}\\) pro Durchgang.\n\nBei höherer Temperatur gilt weiter \\(N_2/N_1=e^{-x}<1\\). Der Wert nähert sich nur 1, kommt aber nie darüber. Der Strahl verliert immer Photonen, also **nein**, er kann im thermischen Gleichgewicht nie Photonen gewinnen.\n\nb) Der Bruchteil der Atome im oberen Zustand sei \\(p\\). Der dritte Zustand ist fast leer, also gilt \\(N_1+N_2\\approx N\\) und \\(N_1=(1-p)N\\). Die Nettoänderung durch das Gas pro Durchgang ist \\(-1{,}0\\,\\%\\cdot(1-2p)\\), das heißt \\(+1{,}0\\,\\%\\cdot(2p-1)\\).\n\nDer Strahl wächst, wenn gilt:\n\n\\(1{,}0\\,\\%\\,(2p-1)-0{,}60\\,\\%>0\\)\n\n\\(2p-1>0{,}60\\)\n\n\\(p>0{,}80\\)\n\nMehr als **80 %** der Atome müssen im oberen Zustand sein. Das entspricht \\(N_2/N_1>4\\).\n\nc) Das Pumpen liefert pro Sekunde nur eine feste Zahl von Atomen nach oben. Je stärker der Strahl wird, desto mehr stimulierte Emissionen entleeren den oberen Zustand. Dadurch sinkt \\(N_2\\) und damit die Inversion. Der Gewinn pro Durchgang sinkt, bis er die Verluste (\\(0{,}60\\,\\%\\)) gerade ausgleicht, also bei \\(p=0{,}80\\). Dann wächst der Strahl nicht mehr (Sättigung). Es können außerdem nicht mehr Photonen pro Sekunde entstehen, als Atome nach oben gepumpt werden. Das ist die Energiebilanz.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Abschlussaufgabe damit geschafft, und sie ist gespeichert.\n\n| Teil | Was bewertet wurde | Punkte |\n|---|---|---|\n| 1a | 2000 stimulierte Emissionen und 10 000 Absorptionen, begründet | 0,75 / 0,75 |\n| 1b | Ein Sechstel im oberen Zustand | 0,5 / 0,5 |\n| 2a | Gesetz ohne stimulierte Emission, Faktor 1,05 und feste Obergrenze A/B | 2,25 / 2,25 |\n| 2b | Faktor 2,05, Rolle der stimulierten Emission, Herkunft der −1 | 0,75 / 0,75 |\n| 3a | Faktor 3 im Besetzungsverhältnis und Schluss auf B₁₂ = 3·B₂₁ | 2,25 / 2,25 |\n| 3b | A/B₂₁ aus dem klassischen Grenzfall und das ganze Gesetz | 1,25 / 1,25 |\n| 3c | Unabhängigkeit vom Wandmaterial | 0,5 / 0,5 |\n| 4a | Gewinn gegen Verlust und Schwelle N₂ > 3·N₁ | 2,25 / 2,25 |\n| 4a | Etwa 57 verlorene Photonen je 100 Absorptionen | 0,5 / 0,5 |\n| 4b | Heizen führt nie zur Verstärkung | 0,5 / 0,5 |\n| 4c | Helles Licht führt nie zur Verstärkung | 0,5 / 0,5 |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **2b:** Du hast über die fast ausgeglichene Absorption argumentiert. Die Musterlösung sagt es von der anderen Seite: Ohne stimulierte Emission gibt es je Atom im oberen Zustand nur A Übergänge hinab je Sekunde. Mit ihr werden es mehr, je stärker das Licht ist.\n- **3c:** Dein Argument mit den zwei Öfen und dem Filter trägt. Man kann auch sagen, dass das Gesetz schon aus Modenzahl und mittlerer Photonenzahl folgt, ganz ohne Atom.\n- **4a:** Das ist eine schöne Pointe. Trotz N₂ > N₁ wird der Strahl schwächer, weil die Besetzung je Zustand zählt.\n\nIn deinem aktuellen Lernbereich ist jetzt kein Ziel mehr offen. Die Prüfung deiner Lernkarten dieser Einheit öffnet morgen, weil du sie erst heute gelernt hast.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Abschlussaufgabe?**"
+        "**Ergebnis: 12 von 12 Punkten. Bestanden!** 🎉\n\nDie Abschlussaufgabe „Einsteins Weg zum selben Gesetz“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| 1 | 2,25 / 2,25 | Bilanz mit 2hf im Boltzmann-Faktor, das Quadrat von u_f richtig behandelt. Dein Vergleich passt: u_f bleibt unter √(A/C), Planck verlangt dagegen u_f ∝ T. |\n| 2a | 2,25 / 2,25 | Bilanz aufgestellt und die Wurzel gezogen. D = A hast du sauber über den Hochtemperatur-Grenzfall begründet, und n̄ ist hergeleitet, nicht eingesetzt. |\n| 2b | 0,5 / 0,5 | Stimulierte Emission als Ursache der −1, ohne sie bleibt nur n̄ = e^(−x). |\n| 2c | 1,0 / 1,0 | 4500 hinab und 4500 hinauf, N₂/N₁ = 1/9, also ein Zehntel oben. Mit Probe. |\n| 3a | 2,25 / 2,25 | A/C = (8πhf³/c³)² aus dem klassischen Grenzfall gewonnen, mit dem vollständigen Planckschen Gesetz. |\n| 3b | 0,25 / 0,25 | Unabhängigkeit vom Wandmaterial, begründet mit dem zweiten Hauptsatz. |\n| 4a | 0,75 / 0,75 | Verlust ∝ (N₁ − N₂)/N ergibt ≈ 0,46 %. Kein Gewinn durch Heizen, weil im Gleichgewicht stets N₂ < N₁ gilt. |\n| 4b | 2,25 / 2,25 | Netto-Gewinn 1,0 % · (2p − 1) > 0,60 % ergibt p > 80 %. Genau der Punkt, an dem viele nur „N₂ > N₁“ verlangen. |\n| 4c | 0,5 / 0,5 | Ein hellerer Strahl baut über stimulierte Emission die Inversion ab, bis der Gewinn nur noch die Spiegelverluste deckt. Dazu hast du die Grenze durch die Pumprate genannt. |\n\n**Zur Musterlösung:** Sie geht in allen Teilen denselben Weg wie du. Deine Abgabe enthält sogar zusätzliche Proben (2c, 4b mit N₂/N₁ > 4) und in 3b eine ausführlichere Begründung. Besonders sauber war, dass du die 2hf von Anfang an konsequent mitgeführt hast. An genau dieser Stelle gehen sonst die meisten Punkte verloren.\n\nDamit hast du alle Ziele in diesem Lernbereich abgeschlossen. Eine Kartenabfrage zu dieser Einheit ist erst ab morgen möglich, weil du die Karten heute geübt hast.\n\nAls Nächstes kannst du hier im Chat einen neuen Lernbereich auswählen. Soll ich dir die verfügbaren Bereiche zeigen, oder möchtest du vorher noch etwas zu dieser Aufgabe besprechen?"
       ],
       "tools": [
         {
@@ -1124,8 +1220,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1133,18 +1229,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 18,
-        "learner": 20.3
+        "coach": 23.8,
+        "learner": 38.7
       }
     },
     {
-      "index": 13,
+      "index": 16,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung, ich habe dazu keine Fragen mehr. Ich habe heute noch Zeit und würde gern weiterlernen. Lass uns den nächsten Lernbereich auswählen: Ich nehme den, den du empfiehlst, und wenn du keinen empfiehlst, den ersten in der Liste.",
+      "learner": "Vielen Dank für die Bewertung! Ich habe zur Bewertung keine offene Frage mehr. Ich habe heute noch Zeit und würde gern direkt weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich den, den du als nächsten Schritt empfiehlst.",
       "coach": [
-        "Ich habe **Teil II · Das Plancksche Strahlungsgesetz** eingestellt. Er steht in der Liste an erster Stelle, und ich empfehle ihn auch, weil er an das anschließt, was du gerade gemacht hast.\n\nZuerst sind **11 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und sag mir danach Bescheid. Dann geht es mit dem Lernziel „Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“ weiter."
+        "Als nächsten Schritt empfehle ich dir den Gesamtbereich **„Das Plancksche Strahlungsgesetz“**. Ich habe ihn so eingestellt, wie du es vorgeschlagen hast. Er umfasst den ganzen Kurs, und SkillPilot schlägt dir darin jeweils das nächste passende offene Ziel vor. Das Lernziel, mit dem es dort losgeht, ist schon ausgewählt.\n\nDie anderen verfügbaren Bereiche sind Ausschnitte daraus, zum Beispiel „Teil I · Der Boltzmann-Faktor“, „Teil II · Das Plancksche Strahlungsgesetz“, „Faktor 1 · Moden zählen“, „Faktor 2 · Energie in Portionen“, „Faktor 3 · Wie eine Mode besetzt ist“, „Vom Ofen zur Sonne“ oder „Das ganze Gesetz“. Wenn du lieber einen davon bearbeiten möchtest, sag einfach Bescheid.\n\nBevor es mit dem neuen Lernziel losgeht: In diesem Bereich sind **20 Lernkarten** fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben. Schreib mir, wenn du fertig bist, dann geht es weiter."
       ],
       "tools": [
         {
@@ -1163,7 +1259,7 @@
           "name": "set_skillpilot_focus",
           "input": {
             "goalIds": [
-              "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+              "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
             ],
             "expectedStateVersion": 10,
             "language": "de"
@@ -1184,10 +1280,11 @@
             "ok": true,
             "stateVersion": 11,
             "offer": {
-              "requiredAction": "teachActiveGoal",
+              "requiredAction": "orientActiveGoal",
               "guidance": "paused",
-              "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+              "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
               "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
                 "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
                 "87351059-d471-5fd3-a673-9cb832b9c456",
                 "d1a0d030-9b88-5596-915a-f2539d973f93",
@@ -1195,7 +1292,7 @@
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
-                "dueCards": 11,
+                "dueCards": 20,
                 "practice": true,
                 "check": false
               }
@@ -1206,8 +1303,8 @@
           "source": "skillpilot",
           "name": "start_skillpilot_memory_practice",
           "input": {
-            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
-            "practiceScopeId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "448bc171-ae9f-5e63-9e3a-f2198821b8c2",
             "expectedStateVersion": 11,
             "language": "de"
           },
@@ -1215,7 +1312,7 @@
             "ok": true,
             "status": "ready",
             "stateVersion": 11,
-            "dueCards": 11
+            "dueCards": 9
           }
         }
       ],
@@ -1226,26 +1323,26 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
-        "cardsRated": 11,
-        "storedRatings": 11,
+        "cardsRated": 9,
+        "storedRatings": 9,
         "rating": "known",
         "ratedBy": "test-program",
         "dueAfter": 0,
-        "activeGoalIdBefore": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "activeGoalIdBefore": "b9b13072-7b19-5f09-b414-f12fffbe615b",
         "completed": true
       },
       "state": {
-        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
         "masteredBlockGoals": 3,
         "closingTaskPassed": true,
-        "stateVersion": 22
+        "stateVersion": 20
       },
       "seconds": {
-        "coach": 13.8,
-        "learner": 3.2
+        "coach": 27.4,
+        "learner": 14.8
       }
     }
   ]

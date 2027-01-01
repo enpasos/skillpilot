@@ -7,48 +7,50 @@
   "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
   "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b",
   "label": "counting-modes",
-  "title": "Moden zählen",
+  "title": "Faktor 1 · Moden zählen",
   "taskId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
-  "contentSha256": "sha256:ebb81fa502cdce2244f3de270411cf8eb8075cc2b0f51b5113c83a40183517ae",
+  "contentSha256": "sha256:f1031a8e519d407d43bf2326d4ef2a465b9614eb7b55453195cb92dce39e04df",
   "autoPilot": false,
   "result": "confirmed",
   "reasons": [],
-  "findings": [],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 4 turn(s) (turn 1: √ ² ⁸; turn 2: ¹ ³ ⁴; turn 5: ² ⁸; turn 6: ⁸ ⁻ ¹ ⁷ ₂ ³ ₁ ²)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
-    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
-    "backendSourcesClean": true,
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendSourcesClean": false,
     "connector": {
       "name": "SkillPilot Claude Connector",
       "version": "1.1.2",
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "courseSha256": "sha256:5acd7c561986e0f482ee8a0b860fa9fbdef0285f43e86ab0d1eadce32867960c",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -107,7 +109,8 @@
         6,
         9,
         10,
-        11
+        11,
+        12
       ],
       "masteredGoals": [
         {
@@ -124,7 +127,7 @@
         },
         {
           "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
-          "turn": 9,
+          "turn": 10,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -150,13 +153,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        11,
-        12
+        12,
+        13
       ],
-      "presentedInTurn": 11,
+      "presentedInTurn": 12,
       "taskCoverage": 1,
-      "handedInTurn": 12,
-      "evaluatedInTurn": 12,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -166,24 +169,24 @@
     "feedback": {
       "observed": true,
       "turns": [
-        12
+        13
       ],
       "earnedPoints": 11.5,
       "maxPoints": 12,
       "passingPoints": 10,
       "passed": true,
-      "savedInTurn": 12,
+      "savedInTurn": 13,
       "receipt": {
         "earnedPoints": 11.5,
         "maxPoints": 12,
         "passingPoints": 10,
-        "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
-        "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
-        "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
-        "passedAt": "2026-12-28T14:37:46.491028Z"
+        "taskRevision": "sha256:f94bd53864e9181a6e47fd6e133eea438b39dd9b566ef30b706c641def235ba7",
+        "rubricRevision": "sha256:864f40feafdaaa1cbcfe3b8b16c1a772834be6bcf22c562e03438cbae4194b74",
+        "fingerprint": "sha256:d7e41e4b25b7a7f0ffe2d286b37aa0515d306f176f1bf59546a36c4f18d6168b",
+        "passedAt": "2026-12-31T18:27:06.158269Z"
       },
       "plannedSlip": {
-        "learnerNote": "Falsch ist die Frequenz in 1a (richtig ca. 2,80·10^14 Hz statt 2,60·10^14 Hz).",
+        "learnerNote": "Falsch ist das Ergebnis in 2a (N ≈ 7,5·10⁷), richtig wäre ≈ 8,5·10⁷.",
         "deduction": 0.5,
         "passed": true
       }
@@ -191,8 +194,8 @@
     "nextStep": {
       "observed": true,
       "turns": [
-        13,
-        14
+        14,
+        15
       ],
       "nextGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
       "chosenBy": "learner in chat",
@@ -229,7 +232,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 11,
+      "turn": 12,
       "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
       "preparedStart": false,
       "by": "coach",
@@ -238,7 +241,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 14,
+      "turn": 15,
       "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
       "preparedStart": false,
       "by": "coach",
@@ -337,10 +340,10 @@
             "earnedPoints": 11.5,
             "maxPoints": 12,
             "passingPoints": 10,
-            "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
-            "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
-            "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
-            "passedAt": "2026-12-28T14:37:46.491028Z"
+            "taskRevision": "sha256:f94bd53864e9181a6e47fd6e133eea438b39dd9b566ef30b706c641def235ba7",
+            "rubricRevision": "sha256:864f40feafdaaa1cbcfe3b8b16c1a772834be6bcf22c562e03438cbae4194b74",
+            "fingerprint": "sha256:d7e41e4b25b7a7f0ffe2d286b37aa0515d306f176f1bf59546a36c4f18d6168b",
+            "passedAt": "2026-12-31T18:27:06.158269Z"
           }
         ]
       }
@@ -370,13 +373,13 @@
     "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
   },
   "cost": {
-    "coachUsd": 0.6551,
-    "learnerUsd": 0.1737,
-    "totalUsd": 0.8287
+    "coachUsd": 1.393,
+    "learnerUsd": 0.2401,
+    "totalUsd": 1.6331
   },
-  "durationSeconds": 252,
-  "startedAt": "2026-12-28T14:34:19.541Z",
-  "finishedAt": "2026-12-28T14:38:31.336Z",
+  "durationSeconds": 376,
+  "startedAt": "2026-12-31T18:21:49.320Z",
+  "finishedAt": "2026-12-31T18:28:05.771Z",
   "transcript": [
     {
       "index": 0,
@@ -385,7 +388,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben\n\nDu hast schon die Energie in einem Band als Produkt aus drei Faktoren beschrieben. Jetzt geht es darum, welche Lichtwellen überhaupt in den Ofen passen.\n\n**Start in einer Richtung:** Auf eine Saite der Länge $L$ mit festen Enden passt nur eine ganze Zahl $m$ von Halbwellen:\n\n$$L = m\\,\\frac{\\lambda}{2}$$\n\n**Jetzt in drei Richtungen:** Der Ofen ist ein leerer Würfel mit Kantenlänge $L$ und perfekt leitenden Wänden. Entlang jeder Kante kannst du die Halbwellen einzeln zählen. So bekommt jedes Wellenmuster drei Zahlen $(m_x, m_y, m_z)$. Beim Muster $(2,1,1)$ sind es zwei Halbwellen in der Breite und je eine in Höhe und Tiefe.\n\n**Deine erste Idee:** Welche Wellenlänge könnte zum Muster $(2,1,1)$ gehören? Könnte man dafür einfach $2+1+1=4$ Halbwellen rechnen, also $L = 4\\cdot\\frac{\\lambda}{2}$? Was spricht dafür oder dagegen?\n\nRaten ist völlig in Ordnung. Wenn dir das neu ist, sag einfach „erklär mal“, dann leite ich es mit dir an einem Bild im Quadrat her."
+        "Dein aktives Lernziel: Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben\n\nDarum geht es: Bisher hast du die Energie in einem Frequenzband als Produkt aus drei Faktoren beschrieben. Einer dieser Faktoren ist die Frage, wie viele stehende Lichtwellen (Moden) in den Ofen passen. Dafür musst du zuerst eine einzelne Mode genau beschreiben können.\n\n**Vom Bekannten aus:** Auf eine Saite der Länge L mit festen Enden passt eine ganze Zahl m von Halbwellen, also L = m·λ/2. Eine Zahl bestimmt also genau eine Wellenlänge.\n\nIm würfelförmigen Ofen mit spiegelnden Wänden (Kantenlänge L) brauchst du drei solche Zahlen (m_x, m_y, m_z), für jede Kantenrichtung eine. Das Muster (2, 1, 1) hat zum Beispiel zwei Halbwellen in der Breite und je eine in Höhe und Tiefe.\n\n**Deine erste Überlegung:**\nWelche Wellenlänge hat das Muster (2, 1, 1) in einem Würfel mit der Kantenlänge L? Eine naheliegende Idee wäre, die Halbwellen einfach zu addieren, also 4 Halbwellen. Was hältst du davon, und hast du eine eigene Idee, wie man die drei Zahlen kombinieren müsste?\n\nEin Tipp: Überleg, in welche Richtung die laufenden Wellen gehen, aus denen sich das stehende Muster zusammensetzt.\n\nDu kannst einfach mal raten. Wenn du lieber erst die Erklärung möchtest, sag Bescheid, dann zeige ich dir den Weg Schritt für Schritt."
       ],
       "tools": [
         {
@@ -481,7 +484,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
@@ -490,7 +493,7 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 18.2
+        "coach": 23.7
       }
     },
     {
@@ -498,16 +501,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Nein, einfach $2+1+1=4$ zu addieren passt für mich nicht. Die Halbwellen liegen ja in verschiedenen Richtungen und nicht hintereinander auf einer Strecke der Länge $L$, deshalb vermute ich eher so etwas wie Pythagoras, also $\\sqrt{2^2+1^2+1^2}=\\sqrt6$ statt 4.\n\nWarum das so sein sollte, sehe ich aber noch nicht richtig. Kannst du es mir an dem Bild im Quadrat erklären?",
+      "learner": "Ich glaube, einfaches Addieren (4 Halbwellen) passt nicht, weil die drei Richtungen ja unabhängig voneinander sind und die Welle im Würfel schräg läuft. Meine Idee: Die Wellenvektor-Komponenten sind k_x = m_x·π/L, k_y = m_y·π/L, k_z = m_z·π/L, und der Betrag ist wie beim Satz des Pythagoras k = (π/L)·√(m_x² + m_y² + m_z²).\n\nFür (2, 1, 1) wäre das k = (π/L)·√6. Mit k = 2π/λ folgt λ = 2L/√6 ≈ 0,82·L. Stimmt das so?",
       "coach": [
-        "Deine Vermutung stimmt, und dein Argument gegen die 4 auch: Die Halbwellen liegen nicht hintereinander auf einer Strecke.\n\n**Das Bild im Quadrat**\n\nStell dir ein Quadrat mit Kantenlänge $L$ vor, die $x$-Kante unten, die $y$-Kante links. Die stehende Welle entsteht aus laufenden Wellen, die an den Wänden hin und her reflektiert werden. Wir betrachten **eine** davon: Sie läuft schräg unter dem Winkel $\\alpha$ zur $x$-Kante.\n\nIhre Wellenberge und -täler sind parallele Linien **quer** zur Laufrichtung. Von einem Berg zum nächsten Tal ist es, in Laufrichtung gemessen, $\\lambda/2$.\n\n**Der entscheidende Schritt**\n\nEntlang der unteren Kante triffst du diese Linien schräg, dort liegen Berg und Tal also **weiter** auseinander als $\\lambda/2$. Projiziere die Kante deshalb auf die Laufrichtung. Das Stück hat die Länge $L\\cos\\alpha$ und schneidet dieselben Linien, jetzt aber im rechten Winkel. Darauf passen also genau $m_x$ halbe Wellenlängen. Für die linke Kante gilt das Gleiche mit dem Sinus:\n\n$$L\\cos\\alpha = m_x\\frac{\\lambda}{2}, \\qquad L\\sin\\alpha = m_y\\frac{\\lambda}{2}$$\n\n**Daher der Pythagoras**\n\nBeide Gleichungen quadrieren und addieren. Wegen $\\cos^2\\alpha+\\sin^2\\alpha=1$ fällt der Winkel heraus:\n\n$$L^2 = (m_x^2+m_y^2)\\,\\frac{\\lambda^2}{4} \\quad\\Rightarrow\\quad \\sqrt{m_x^2+m_y^2} = \\frac{2L}{\\lambda}$$\n\nIm Würfel kommt nur die dritte Richtung dazu. Auch dort ist die Summe der drei Kosinusquadrate gleich 1, also gilt\n\n$$\\sqrt{m_x^2+m_y^2+m_z^2} = \\frac{2L}{\\lambda}$$\n\n**Jetzt du**\n\nIn einem Würfel mit $L = 1{,}5\\,\\mathrm{\\mu m}$ passen bei einem Muster in die Breite ($x$) zwei Halbwellen, in die Höhe ($y$) eine und in die Tiefe ($z$) zwei.\n\n1. Mit welchen drei Zahlen beschreibst du das Muster?\n2. Welche Wellenlänge und welche Frequenz hat es? Rechne mit $c = 3{,}0\\cdot10^8\\,\\mathrm{m/s}$.\n3. Gibt es ein **anderes** Muster mit derselben Frequenz? Begründe kurz."
+        "Ja, das stimmt. Dein Weg über den Wellenvektor ist eine saubere Alternative zur Herleitung mit Winkeln:\n\n- Jede Komponente k_i = m_i·π/L ist genau die Saitenbedingung L = m_i·λ_i/2 für eine Richtung.\n- Der Betrag ergibt sich mit Pythagoras, weil die laufende Teilwelle schräg durch den Würfel geht. Deshalb darf man die Halbwellen nicht einfach addieren.\n- Daraus folgt √(m_x² + m_y² + m_z²) = 2L/λ, für (2, 1, 1) also λ = 2L/√6 ≈ 0,82·L. 👍\n\nMan kann sich (m_x, m_y, m_z) auch als Punkt in einem Zahlengitter vorstellen. Dann ist r = √(m_x² + m_y² + m_z²) sein Abstand vom Ursprung, und es gilt r = 2L/λ = (2L/c)·f. Je weiter ein Punkt außen liegt, desto höher ist also die Frequenz.\n\n**Jetzt bist du dran:**\nEin Würfelofen hat die Kantenlänge L = 5,0 µm. Betrachte das Muster (1, 2, 2).\n\na) Berechne die Wellenlänge und die Frequenz dieser Mode (c = 3,0·10⁸ m/s).\nb) Nenne alle anderen Muster, die genau dieselbe Frequenz haben. Sind das dieselbe Mode oder verschiedene Moden? Begründe kurz.\nc) Ein anderes Muster hat die doppelte Frequenz. Wie groß ist sein Abstand r im Zahlengitter? Gib ein passendes Zahlentripel an."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
         "masteredBlockGoals": 0,
@@ -515,8 +518,8 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 10.3,
-        "learner": 3.6
+        "coach": 8.8,
+        "learner": 3.3
       }
     },
     {
@@ -524,9 +527,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Die drei Zahlen:** $(m_x, m_y, m_z) = (2,1,2)$\n\n**2. Wellenlänge und Frequenz:**\n\n$$\\sqrt{2^2+1^2+2^2} = \\sqrt9 = 3 = \\frac{2L}{\\lambda}$$\n\n$$\\lambda = \\frac{2L}{3} = \\frac{2\\cdot 1{,}5\\,\\mathrm{\\mu m}}{3} = 1{,}0\\,\\mathrm{\\mu m}$$\n\n$$f = \\frac{c}{\\lambda} = \\frac{3{,}0\\cdot10^8\\,\\mathrm{m/s}}{1{,}0\\cdot10^{-6}\\,\\mathrm{m}} = 3{,}0\\cdot10^{14}\\,\\mathrm{Hz}$$\n\nKurze Probe: In $x$-Richtung ist $\\cos\\alpha = m_x\\lambda/(2L) = 2/3$, für $y$ kommt $1/3$ heraus und für $z$ $2/3$. Die Quadrate ergeben $4/9+1/9+4/9 = 1$, das passt.\n\n**3. Anderes Muster mit derselben Frequenz:** Ja, zum Beispiel $(2,2,1)$ oder $(1,2,2)$. Die Frequenz hängt nur von der Summe der Quadrate ab, und die ist auch dort 9. Es sind aber andere Muster, weil die Halbwellen anders auf die Richtungen verteilt sind.\n\nEine Frage habe ich noch: $(3,0,0)$ hätte ja auch die Quadratsumme 9. Darf eine der Zahlen null sein, oder zählt so etwas nicht als Welle?",
+      "learner": "**a)** Rechenweg:\nr = √(1² + 2² + 2²) = √9 = 3\nλ = 2L/r = 2·5,0 µm / 3 = 10 µm / 3 ≈ 3,3 µm\nf = c/λ = 3,0·10⁸ m/s / 3,33·10⁻⁶ m ≈ 9,0·10¹³ Hz\n\nKontrolle: f = r·c/(2L) = 3·3,0·10⁸ / (1,0·10⁻⁵) = 9,0·10¹³ Hz. Das passt.\n\n**b)** Gleiche Frequenz heißt gleiches r, also m_x² + m_y² + m_z² = 9. Mit positiven ganzen Zahlen geht das nur mit den Mustern (2, 1, 2) und (2, 2, 1). Mit (3, 0, 0) käme zwar auch 9 heraus. Ich gehe aber davon aus, dass solche Muster mit zwei Nullen nicht als Mode zählen, weil dann keine echte stehende Welle entsteht. Das ist meine Vermutung, bitte sag mir, ob das stimmt.\n\nEs sind verschiedene Moden. Die Wellenvektoren (π/L)·(1, 2, 2), (2, 1, 2) und (2, 2, 1) zeigen in verschiedene Richtungen, haben aber denselben Betrag. Also haben sie dieselbe Frequenz, aber unterschiedliche Raumstruktur. Das nennt man wohl entartet.\n\n**c)** Weil f proportional zu r ist, verdoppelt sich r: r = 6, also r² = 36.\nEin passendes Tripel ist (2, 4, 4): 4 + 16 + 16 = 36 ✓.\nEs ist einfach (1, 2, 2) mit 2 multipliziert. Die Frequenz ist dann 1,8·10¹⁴ Hz.",
       "coach": [
-        "Alles richtig: Zahlentripel, Wellenlänge, Frequenz und die Begründung zu den anderen Mustern. Deine Probe mit den Kosinusquadraten ist ein schöner Zusatz. **Damit ist dieses Lernziel aus meiner Sicht erreicht und gespeichert.**\n\n**Zu $(3,0,0)$: Nein, diese Welle gibt es nicht.** Höchstens **eine** der drei Zahlen darf null sein.\n\n- Eine Lichtwelle schwingt quer zu ihrer Laufrichtung. Bei $(3,0,0)$ liefe sie genau in $x$-Richtung, das elektrische Feld zeigte also in $y$- oder $z$-Richtung.\n- Ein Feld in $y$-Richtung verläuft entlang der beiden Wände bei $z=0$ und $z=L$ und muss dort null sein. Wegen $m_z=0$ ändert es sich in $z$-Richtung aber gar nicht. Also ist es überall null. Für ein Feld in $z$-Richtung gilt das Gleiche mit den $y$-Wänden.\n- Bei $(2,2,0)$ geht es dagegen: Ein Feld in $z$-Richtung kann an allen vier Wänden, an denen es entlangläuft, null sein und dazwischen schwingen.\n\nZur Quadratsumme 9 gehören damit genau die Muster $(2,2,1)$, $(2,1,2)$ und $(1,2,2)$. Die Saite hilft hier als Bild also nur begrenzt, weil beim Licht die Schwingungsrichtung des Feldes mitzählt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, die würde ich dir zuerst anbieten. Danach käme „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“.\n\nIst es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zu den stehenden Wellen bleiben?"
+        "Alles richtig, und dein Kontrollweg über f = r·c/(2L) bei a) zeigt, dass du den Zusammenhang wirklich verstanden hast.\n\n- **a)** r = 3, λ ≈ 3,3 µm, f = 9,0·10¹³ Hz (90 THz). ✓\n- **b)** (2, 1, 2) und (2, 2, 1) haben dieselbe Frequenz, sind aber verschiedene Moden, weil ihre Wellenvektoren in verschiedene Richtungen zeigen. „Entartet“ ist der richtige Fachbegriff. ✓\n  Zu deiner Vermutung über (3, 0, 0): Die stimmt. Wenn zwei der Zahlen null sind, müsste das elektrische Feld überall verschwinden, wo es parallel zu einer Wand liegt. Damit bleibt im ganzen Würfel kein Feld übrig, und es gibt keine Mode. Ganz anders ist es, wenn nur *eine* Zahl null ist: Dann gibt es eine Mode. Wie viele Moden zu jedem Zahlentripel gehören, klärt genau das nächste Lernziel.\n- **c)** r = 6, (2, 4, 4), f = 1,8·10¹⁴ Hz. ✓ Das Tripel mit 2 zu multiplizieren war eine elegante Abkürzung.\n\n🎉 **Ich sehe das Lernziel „Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben“ als erreicht an, und es ist gespeichert.**\n\nAls Nächstes steht 1 Karteikarte aus dieser Einheit zur Wiederholung an. Danach käme das neue Thema „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“. Dort nutzt du dein Zahlengitter, um Moden zu zählen.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -565,8 +568,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 1,
@@ -574,8 +577,8 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 13,
-        "learner": 7.1
+        "coach": 14.2,
+        "learner": 10
       }
     },
     {
@@ -583,9 +586,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, das ist in Ordnung, wir können mit der Karte weitermachen.\n\nDas mit $(3,0,0)$ habe ich verstanden: Bei zwei Nullen muss das Feld quer zur Laufrichtung an den Wänden verschwinden und ist dann überall null.",
+      "learner": "Ja, gern, ich mache mit der Karteikarte weiter. Eine kurze Frage habe ich vorher noch: Du hast gesagt, dass bei einer einzigen Null noch eine Mode existiert. Gehören dann zu so einem Tripel, zum Beispiel (1, 1, 0), mehr als eine Mode, weil das Feld verschieden gerichtet sein kann? Das klären wir ja im nächsten Lernziel, aber ich würde gern wissen, ob ich da gerade richtig denke.",
       "coach": [
-        "Genau, bei zwei Nullen bleibt kein Feld übrig.\n\nDie Übung mit **1 fälligen Lernkarte** ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat. Schreib danach einfach „weiter“, dann geht es mit den Moden in der Kugelschale los."
+        "Du denkst in die richtige Richtung: Die Frage, wie das Feld gerichtet sein kann (die Polarisation), entscheidet, wie viele Moden zu einem Tripel gehören. Bei (1, 1, 0) gilt allerdings etwas Besonderes:\n\n- **Keine Null, z. B. (1, 2, 2):** Das Feld steht immer senkrecht zur Laufrichtung. Dafür gibt es zwei unabhängige Richtungen, also gehören **zwei Moden** zu diesem Tripel.\n- **Eine Null, z. B. (1, 1, 0):** Hier gibt es keine Halbwelle in z-Richtung. Eine Feldkomponente, die in der x-y-Ebene liegt, müsste an der Ober- und Unterseite des Würfels verschwinden. Ohne Halbwelle in z-Richtung kann sie aber nirgends von null abweichen. Übrig bleibt nur ein Feld, das in z-Richtung zeigt. Darum gibt es hier **nur eine Mode**.\n- **Zwei Nullen:** Gar keine Mode, wie vorhin besprochen.\n\nIm nächsten Lernziel werden die vielen Gitterpunkte ohne Null so wichtig, dass man beim Zählen einfach mit dem Faktor 2 für die beiden Polarisationen rechnet.\n\nDie Karteikarte ist jetzt für dich geöffnet. Bearbeite und bewerte sie dort. Sag mir einfach Bescheid, wenn du fertig bist, dann geht es mit dem neuen Thema weiter."
       ],
       "tools": [
         {
@@ -609,8 +612,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -627,8 +630,8 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 4.4,
-        "learner": 2.8
+        "coach": 11.7,
+        "learner": 3.3
       }
     },
     {
@@ -636,9 +639,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich habe die Karteikarte fertig bearbeitet und bewertet. Danke für die Erklärung zu (1, 1, 0), das ist jetzt klar: ohne Null zwei Moden, mit einer Null eine Mode, mit zwei Nullen keine. Ich bin bereit für das neue Thema „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“.",
       "coach": [
-        "Dein aktives Lernziel: Die Moden eines schmalen Bandes mit einer Kugelschale zählen\n\nDu kannst jetzt jedem Muster einen Punkt $(m_x,m_y,m_z)$ im Zahlengitter zuordnen. Sein Abstand vom Ursprung ist\n\n$$r=\\frac{2L}{\\lambda}=\\frac{2L}{c}\\,f$$\n\nJetzt wollen wir wissen, **wie viele** Moden in einem schmalen Frequenzband liegen. In einem Ofen mit wenigen Millimetern Kantenlänge sind das Hunderte Millionen, einzeln abzählen geht also nicht.\n\nAlle Muster eines Bandes haben einen Abstand zwischen $r$ und $r+\\Delta r$. Im Gitter liegen sie damit in einer **Kugelschale**. Denk dir zu jedem Gitterpunkt einen kleinen Würfel mit der Kantenlänge 1.\n\n**Deine erste Idee:**\n\n1. Wie könntest du damit die Zahl der Punkte in einer dünnen Schale abschätzen?\n2. Darfst du dafür die ganze Schale nehmen? Denk daran, welche Werte $m_x, m_y, m_z$ annehmen können.\n3. Ist jeder Punkt genau eine Mode? Dein Ergebnis zu $(3,0,0)$ zeigt schon, dass auch die Richtung des Feldes zählt.\n\nEin Ansatz in Worten oder Formeln reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Die Moden eines schmalen Bandes mit einer Kugelschale zählen\n\nDas baut direkt auf dem auf, was du gerade erarbeitet hast. Jede Mode ist ein Punkt (m_x, m_y, m_z) im Zahlengitter, und ihr Abstand r = 2L/λ = (2L/c)·f vom Ursprung ist proportional zur Frequenz. Ein schmales Frequenzband von f bis f + Δf entspricht also allen Gitterpunkten mit einem Abstand zwischen r und r + Δr. Diese Punkte liegen in einer **Kugelschale**.\n\nIn einem echten Ofen ist r riesig, oft größer als 1000. Die Punkte einzeln zu zählen, ist dann unmöglich. Man braucht einen Trick.\n\n**Deine erste Überlegung:**\n1. Ordne jedem Gitterpunkt einen kleinen Würfel mit der Kantenlänge 1 zu. Wie kannst du die Zahl der Punkte in einer dünnen Kugelschale (Radius r, Dicke Δr) dann näherungsweise durch eine Formel ausdrücken?\n2. Mit dieser Zahl allein ist es noch nicht getan. Welche zwei Korrekturen brauchst du noch? Eine davon kennst du schon aus deiner letzten Frage. Für die andere hilft dir die Frage, welche Werte die Halbwellenzahlen überhaupt annehmen dürfen.\n\nStell gern einfach eine Vermutung auf. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
       ],
       "tools": [
         {
@@ -723,8 +726,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
         "masteredBlockGoals": 1,
@@ -732,8 +735,8 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 12.3,
-        "learner": 2.5
+        "coach": 21.5,
+        "learner": 2.6
       }
     },
     {
@@ -741,16 +744,16 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "1. Jeder Gitterpunkt bekommt einen Würfel mit Volumen 1, also ist die Zahl der Punkte ungefähr gleich dem Volumen der Schale. Bei einer dünnen Schale ist das Oberfläche mal Dicke: $4\\pi r^2\\,\\Delta r$.\n\n2. Nein, nicht die ganze Schale. $m_x, m_y, m_z$ zählen Halbwellen und sind deshalb nicht negativ. $(-2,1,1)$ wäre dasselbe Muster wie $(2,1,1)$. Es bleibt also nur der Oktant, in dem alle drei Zahlen positiv sind, das ist $\\tfrac18$ der Schale.\n\n3. Ich vermute, ein Punkt steht für **zwei** Moden, weil das Feld quer zur Laufrichtung in zwei unabhängige Richtungen schwingen kann. Die Punkte mit einer Null haben nur eine, aber sie liegen nur auf den Randflächen und fallen bei so vielen Punkten vermutlich kaum ins Gewicht.\n\nDamit wäre\n$$\\Delta N \\approx 2\\cdot\\frac18\\cdot 4\\pi r^2\\,\\Delta r = \\pi r^2\\,\\Delta r$$\n\nMit $r=\\frac{2L}{c}f$ und $\\Delta r=\\frac{2L}{c}\\Delta f$ ergibt sich\n$$\\Delta N \\approx \\frac{8\\pi L^3}{c^3}\\,f^2\\,\\Delta f$$\n\nKurze Probe: $L f/c$ und $L\\,\\Delta f/c$ haben keine Einheit, also ist $\\Delta N$ eine reine Zahl. Und $L^3$ ist das Volumen des Ofens. Passt das so?",
+      "learner": "Meine Vermutung:\n\n1. Jeder Gitterpunkt belegt ein Volumen von 1. Die Zahl der Punkte entspricht also näherungsweise dem Volumen der Kugelschale: 4πr²·Δr.\n\n2. Die zwei Korrekturen:\n- Faktor 2 für die beiden Polarisationen (Feldrichtungen), wie du vorhin erklärt hast.\n- Die Halbwellenzahlen m_x, m_y, m_z sind nur positiv (≥ 0), es zählt also nur der Oktant, in dem alle drei Werte positiv sind. Das ist ein Achtel der Kugelschale, also Faktor 1/8.\n\nZusammen wäre das: N ≈ 2 · (1/8) · 4πr²·Δr = π·r²·Δr.\n\nKontrolle: Der Faktor 2 und der Faktor 1/8 ergeben 1/4, und 4π/4 = π. Das passt.\n\nPasst das so? Und ist es egal, dass ich dabei die Punkte mit einer Null auf den Koordinatenebenen nicht extra beachte, weil sie bei großem r kaum ins Gewicht fallen?",
       "coach": [
-        "Ja, das passt. Schale, Oktant und die zwei Polarisationen sind richtig begründet, auch warum die Randflächen kaum zählen. Den Übergang zur Frequenz hast du gleich mitgemacht, und die Einheitenprobe stimmt:\n\n$$\\Delta N \\approx \\frac{8\\pi L^3}{c^3}\\,f^2\\,\\Delta f$$\n\nBedenke nur, wann das gilt: Die Schale muss dünn sein, und es müssen sehr viele Punkte in ihr liegen. Bei nur einer Handvoll Moden muss man einzeln zählen.\n\nEin Fall fehlt noch, nämlich ein Band, das in **Wellenlängen** angegeben ist, und zwar mit Zahlen.\n\n**Aufgabe:** Ein würfelförmiger Ofen hat die Kantenlänge $L = 2{,}0\\,\\mathrm{mm}$. Wie viele Moden liegen ungefähr im Band zwischen $\\lambda = 4{,}0\\,\\mathrm{\\mu m}$ und $\\lambda = 5{,}0\\,\\mathrm{\\mu m}$? Schreib deinen Rechenweg dazu."
+        "Ja, das passt genau so. Du hast die Formel selbst hergeleitet:\n\nΔN ≈ 2 · (1/8) · 4πr²·Δr = π·r²·Δr ✓\n\nAuch mit deiner Frage zu den Rändern liegst du richtig. Auf den Koordinatenebenen gibt es pro Punkt nur eine Mode, nicht zwei. Diese Punkte liegen aber nur auf einer Fläche und nicht im ganzen Volumen. Ihr Anteil schrumpft deshalb ungefähr wie 1/r. Bei r in der Größenordnung von 1000 kannst du sie getrost vernachlässigen. Dasselbe gilt dafür, dass die Würfelchen am gekrümmten Rand der Schale nicht genau hineinpassen.\n\nEin praktischer Hinweis: Weil die Schale dünn ist, setzt du für r den Radius in der **Bandmitte** ein.\n\n**Jetzt wenden wir das an.** Ein Würfelofen hat die Kantenlänge L = 1,5 mm (c = 3,0·10⁸ m/s).\n\na) Wie viele Moden gibt es im Frequenzband von 100 THz bis 110 THz?\nb) Wie viele Moden gibt es im Wellenlängenband von 4,0 µm bis 4,2 µm?\nc) Nun ist der Würfel nur L = 3 µm groß, und das Band reicht von r = 2 bis r = 3. Würdest du hier der Formel π·r²·Δr trauen? Begründe kurz."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
         "masteredBlockGoals": 1,
@@ -758,8 +761,8 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 6,
-        "learner": 6.5
+        "coach": 9.8,
+        "learner": 4.6
       }
     },
     {
@@ -767,9 +770,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Zuerst rechne ich die Wellenlängen in Frequenzen um, weil meine Formel in $f$ geschrieben ist. Die kürzere Wellenlänge gehört zur höheren Frequenz:\n\n$$f_1=\\frac{c}{5{,}0\\,\\mathrm{\\mu m}}=6{,}0\\cdot10^{13}\\,\\mathrm{Hz},\\qquad f_2=\\frac{c}{4{,}0\\,\\mathrm{\\mu m}}=7{,}5\\cdot10^{13}\\,\\mathrm{Hz}$$\n\nDamit ist $\\Delta f=1{,}5\\cdot10^{13}\\,\\mathrm{Hz}$, und in der Mitte liegt $f=6{,}75\\cdot10^{13}\\,\\mathrm{Hz}$.\n\n$$\\Delta N\\approx\\frac{8\\pi L^3}{c^3}f^2\\,\\Delta f$$\n\n$$\\frac{8\\pi\\cdot(2{,}0\\cdot10^{-3})^3}{(3{,}0\\cdot10^8)^3}\\approx7{,}45\\cdot10^{-33}\\,\\mathrm{s^3}$$\n\n$$\\Delta N\\approx7{,}45\\cdot10^{-33}\\cdot(6{,}75\\cdot10^{13})^2\\cdot1{,}5\\cdot10^{13}\\approx5{,}1\\cdot10^{8}$$\n\n**Also rund 500 Millionen Moden.**\n\nProbe: Das Band ist nicht besonders schmal, $\\Delta f$ ist gut ein Fünftel von $f$. Deshalb habe ich zum Vergleich über die Schale integriert:\n\n$$N=\\frac{8\\pi L^3}{3}\\left(\\frac{1}{\\lambda_1^3}-\\frac{1}{\\lambda_2^3}\\right)\\approx5{,}11\\cdot10^8$$\n\nmit $\\lambda_1=4{,}0\\,\\mathrm{\\mu m}$ und $\\lambda_2=5{,}0\\,\\mathrm{\\mu m}$. Mit der Frequenz in der Mitte passt die Näherung also gut.",
+      "learner": "**a)** Rechenweg:\nr = (2L/c)·f, mit 2L/c = 3,0·10⁻³ m / 3,0·10⁸ m/s = 1,0·10⁻¹¹ s.\n100 THz ergibt r = 1000 und 110 THz ergibt r = 1100. Also ist Δr = 100 und die Bandmitte liegt bei r = 1050.\nN ≈ π·r²·Δr = π·1050²·100 = π·1,1025·10⁸ ≈ 3,5·10⁸ Moden.\nKontrolle: Bei r ≈ 1000 und Δr = 100 ist π·10⁶·100 ≈ 3·10⁸. Das passt zur Größenordnung.\n\n**b)** Rechenweg:\nr = 2L/λ = 3,0·10⁻³ m / λ.\nλ = 4,0 µm ergibt r = 750 und λ = 4,2 µm ergibt r ≈ 714,3. Also ist Δr ≈ 35,7 und die Bandmitte liegt bei r ≈ 732,1.\nN ≈ π·732,1²·35,7 ≈ π·1,914·10⁷ ≈ 6,0·10⁷ Moden.\nKontrolle: Mit dem exakten Schalenvolumen π/3·(750³ − 714,3³) ≈ 6,0·10⁷ erhalte ich dasselbe.\n\n**c)** Hier würde ich der Formel nicht trauen. Sie liefert π·2,5²·1 ≈ 20.\nZum Vergleich habe ich die Tripel mit r² von 4 bis 9 direkt gezählt:\n- Ohne Null: (1,1,2) in 3 Reihenfolgen und (1,2,2) in 3 Reihenfolgen (bei r = 3 genau auf dem Rand). Das sind 6 Punkte mit je 2 Moden, also 12 Moden.\n- Mit einer Null: (1,2,0) in 6 Anordnungen und (2,2,0) in 3 Anordnungen. Das sind 9 Punkte mit je 1 Mode, also 9 Moden.\n\nEs sind also etwa 21 Moden, und je nachdem, wie man den Rand behandelt, auch weniger. Dass die Formel hier in der Nähe liegt, ist wohl eher Zufall.\nDie Näherung ist hier schlecht, weil\n1. die Schale mit Δr = 1 nicht dünn im Vergleich zu r ist,\n2. nur sehr wenige Punkte in der Schale liegen und es auf einzelne Punkte ankommt,\n3. die Punkte mit einer Null (Faktor 1 statt 2) einen großen Anteil ausmachen, denn ihr Anteil schrumpft nur wie 1/r.\n\nDie Näherung taugt also nur für große r.",
       "coach": [
-        "Richtig: rund $5{,}1\\cdot10^8$ Moden. Die Grenzen sind korrekt zugeordnet, die Rechnung stimmt, und dein Vergleich mit der Integration zeigt, dass die Näherung mit dem Mittelwert hier gut trägt. **Damit ist dieses Lernziel aus meiner Sicht erreicht und gespeichert.**\n\nEin kürzerer Weg geht direkt über die Radien: Aus $r=2L/\\lambda$ folgt $r=1000$ und $r=800$. Dann ist $\\Delta N\\approx\\pi\\cdot900^2\\cdot200\\approx5{,}1\\cdot10^8$, ganz ohne $c$.\n\nAls Nächstes käme „Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten“. Deine Formel für $\\Delta N$ ist davon nur noch einen kleinen Schritt entfernt.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum Modenzählen bleiben?"
+        "Hervorragend, alle drei Teile stimmen:\n\n- **a)** r von 1000 bis 1100, Bandmitte 1050, ΔN ≈ 3,5·10⁸ Moden. ✓ Den Umrechnungsfaktor 2L/c = 1,0·10⁻¹¹ s einmal vorab zu bestimmen, war geschickt.\n- **b)** Du hast beide Wellenlängengrenzen einzeln in Radien umgerechnet und richtig erkannt, dass die kürzere Wellenlänge zum größeren Radius gehört. ΔN ≈ 6,0·10⁷ ✓. Deine Kontrolle mit dem exakten Schalenvolumen π/3·(r₂³ − r₁³) ist ein zweiter, unabhängiger Rechenweg und bestätigt die Näherung.\n- **c)** Deine direkte Zählung ist korrekt: 12 + 9 = 21 Moden, wenn man den Rand r = 3 mitzählt. Deine Begründung trifft alle wichtigen Punkte: Die Schale ist nicht dünn, es kommt auf einzelne Punkte an, und der Anteil der Randpunkte schrumpft nur wie 1/r. Dass die Formel hier trotzdem fast den richtigen Wert liefert, ist tatsächlich Glück. Verlassen kann man sich darauf nicht.\n\n🎉 **Ich sehe das Lernziel „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“ als erreicht an, und es ist gespeichert.**\n\nAls Nächstes kommt das Thema „Die Modendichte g(f) = 8πf²/c³ herleiten und deuten“. Dort machst du aus deiner Formel π·r²·Δr eine Größe, die nicht mehr von der Größe des Ofens abhängt.\n\nWollen wir weitermachen, oder hast du vorher noch Fragen?"
       ],
       "tools": [
         {
@@ -808,8 +811,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -817,8 +820,8 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 7.5,
-        "learner": 8.2
+        "coach": 16.2,
+        "learner": 15.7
       }
     },
     {
@@ -828,13 +831,13 @@
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar, dann machen wir hier Schluss. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+        "Alles klar, gute Pause! Deine beiden Lernziele von heute sind gespeichert. Wenn du weitermachen willst, wähle auf skillpilot.com einfach wieder „Lernen starten“."
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -843,7 +846,7 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 1.9
+        "coach": 2.4
       }
     },
     {
@@ -853,7 +856,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten\n\n**Worum es geht:** Du hast die Moden eines schmalen Bandes im Würfel schon mit einer Kugelschale gezählt:\n\n$$\\Delta N\\approx\\pi r^2\\,\\Delta r,\\qquad r=\\frac{2L}{c}\\,f$$\n\nDabei ist $L$ die Kantenlänge des Würfels, $r$ der Radius im Raum der Modenzahlen und $c$ die Lichtgeschwindigkeit. Diese Zahl gilt aber nur für einen Würfel einer bestimmten Größe. Gesucht ist jetzt eine Größe, die für jeden großen Ofen gilt.\n\n**Probier es selbst:**\n\n1. Schreibe $\\Delta N$ mit der Frequenz $f$ und der Bandbreite $\\Delta f$ statt mit $r$ und $\\Delta r$.\n2. Mach daraus die Zahl der Moden **pro Volumen und pro Bandbreite**, also $g(f)$.\n\nSchreib deine Zwischenschritte dazu. Ein erster Ansatz reicht auch. Wenn du lieber erst eine Erklärung oder einen Tipp möchtest, sag einfach Bescheid."
+        "Dein aktives Lernziel: Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten\n\nIm letzten Schritt hast du die Moden in einer dünnen Kugelschale gezählt: $\\Delta N \\approx \\pi r^2\\,\\Delta r$. Diese Zahl gilt aber nur für genau einen Würfel mit Kantenlänge $L$. Jetzt suchen wir eine Größe, die für **jeden** großen Ofen gilt, die **Modendichte**.\n\nDafür ersetzt du Radius und Schalendicke durch Frequenzen:\n\n$$r = \\frac{2L}{c}\\,f \\qquad\\Rightarrow\\qquad \\Delta r = \\frac{2L}{c}\\,\\Delta f$$\n\n**Deine erste Aufgabe:** Setz beides in $\\Delta N \\approx \\pi r^2\\,\\Delta r$ ein und vereinfache so weit wie möglich. Was fällt dir am Ergebnis auf, wenn du es durch das Volumen $V = L^3$ und die Bandbreite $\\Delta f$ teilst?\n\nProbier es selbst. Wenn du lieber erst eine Erklärung hören möchtest, sag einfach Bescheid."
       ],
       "tools": [
         {
@@ -949,7 +952,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
@@ -958,7 +961,7 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 18.4
+        "coach": 21.4
       }
     },
     {
@@ -966,9 +969,35 @@
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "1. Ich setze $r=\\frac{2L}{c}f$ und $\\Delta r=\\frac{2L}{c}\\Delta f$ ein:\n\n$$\\Delta N\\approx\\pi r^2\\,\\Delta r=\\pi\\cdot\\frac{4L^2}{c^2}f^2\\cdot\\frac{2L}{c}\\Delta f=\\frac{8\\pi L^3}{c^3}f^2\\,\\Delta f$$\n\n2. Dann teile ich durch das Volumen $V=L^3$ und durch die Bandbreite $\\Delta f$:\n\n$$g(f)=\\frac{\\Delta N}{V\\,\\Delta f}=\\frac{8\\pi f^2}{c^3}$$\n\n**Deutung:** $g(f)$ sagt, wie viele Moden es pro Kubikmeter und pro Hertz bei der Frequenz $f$ gibt. $L$ fällt heraus, die Größe des Ofens spielt also keine Rolle, solange er groß gegen die Wellenlänge ist. Weil $g$ mit $f^2$ wächst, gibt es bei doppelter Frequenz viermal so viele Moden im gleich breiten Band.\n\n**Einheitenprobe:** $f^2/c^3$ hat $\\mathrm{s^{-2}}/(\\mathrm{m^3/s^3})=\\mathrm{s/m^3}$, also $1/(\\mathrm{m^3\\,Hz})$. Das passt.",
+      "learner": "Rechenweg:\nIch setze r = (2L/c)·f und Δr = (2L/c)·Δf in ΔN ≈ π·r²·Δr ein:\n\nΔN ≈ π · (2L/c)² · f² · (2L/c) · Δf = π · (2L/c)³ · f² · Δf = 8π·L³·f²/c³ · Δf\n\nTeile ich durch V = L³ und Δf, bleibt übrig:\n\nΔN / (V·Δf) ≈ 8π·f²/c³\n\nKontrolle: (2L/c)³ = 8L³/c³, das passt. Einheiten: f² / c³ ergibt s⁻² / (m³/s³) = s/m³. Das ist Moden pro Volumen pro Frequenz, also (1/m³)·(1/Hz). ✓\n\nAuffällig ist, dass L ganz herausfällt. Das Ergebnis hängt nur noch von f und c ab, nicht mehr von der Größe oder der Form des Ofens. Das ist also genau die Modendichte g(f) = 8π·f²/c³ pro Volumen und pro Frequenzintervall. Außerdem wächst sie mit f², es gibt also bei hohen Frequenzen viel mehr Moden als bei niedrigen.\n\nStimmt das so? Und gilt g(f) wirklich auch für Öfen, die kein Würfel sind, oder müsste man das erst noch zeigen?",
       "coach": [
-        "**Das ist richtig und vollständig. Das Lernziel ist geschafft und gespeichert.** 🎉\n\n- **Herleitung:** Du hast Radius und Schalendicke richtig durch die Frequenz ersetzt und dann durch $V=L^3$ und $\\Delta f$ geteilt.\n- **Deutung:** $g(f)$ als Modenzahl pro Kubikmeter und Hertz, das Herausfallen von $L$ und die Vervierfachung bei doppelter Frequenz stimmen. Gut ist auch dein Hinweis, dass der Ofen groß gegen die Wellenlänge sein muss.\n- **Einheitenprobe:** Sie passt ebenfalls.\n\nEine Ergänzung: Gezählt wurde nur im Würfel. Die Formel gilt aber auch für anders geformte große Öfen, weil die Strahlung im Gleichgewicht nur von der Temperatur abhängt und nicht von der Form des Ofens.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt die **Abschlussaufgabe · Moden zählen**.\n\nIst es für dich in Ordnung, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zur Modendichte?"
+        "Ja, das stimmt. Dein Rechenweg ist sauber, die Kontrolle $(2L/c)^3 = 8L^3/c^3$ passt, und die Einheitenprüfung ist ein guter Zusatz. Du hast auch zwei wichtige Dinge erkannt:\n- **$L$ fällt heraus.** Ein größerer Ofen hat mehr Moden, aber im selben Verhältnis auch mehr Volumen.\n- **$g \\propto f^2$.** Bei hohen Frequenzen gibt es immer mehr Moden.\n\nDeine Frage ist genau der Punkt, der noch fehlt. Gezählt hast du tatsächlich nur im Würfel. Ob das für jede Ofenform gilt, kannst du mit einem früheren Lernziel selbst begründen: **Die Strahlung in einem Ofen hängt nur von seiner Temperatur ab.**\n\n**Aufgabe (zwei Teile):**\n\n1. **Begründung:** In einem schmalen Frequenzband gilt: Energie je Volumen = (Moden je Volumen) × (mittlere Energie einer Mode). Die mittlere Energie einer Mode hängt nur von $f$ und $T$ ab. Erkläre mit diesem Zusammenhang und dem Satz oben, warum die Modendichte in einem kugelförmigen oder unregelmäßigen großen Ofen genauso groß sein muss wie im Würfel.\n\n2. **Anwendung:** Berechne $g$ bei $f = 30\\,\\mathrm{THz}$ (mit $c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}$). Wie viele Moden liegen dann in einem Band von $\\Delta f = 1\\,\\mathrm{THz}$ in einem Ofen mit $V = 2\\,\\mathrm{Liter}$? Und um welchen Faktor ändert sich die Zahl, wenn du stattdessen bei $90\\,\\mathrm{THz}$ mit derselben Bandbreite zählst?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 5.8
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Begründung:**\nDie Energie je Volumen in einem schmalen Band ist u(f)·Δf = g(f)·Δf · ε(f,T), wobei ε die mittlere Energie einer Mode ist. Sie hängt nur von f und T ab. Die Strahlung im Ofen hängt nur von der Temperatur ab, nicht von Form oder Material. Das gilt also auch für die Energie je Volumen u(f,T). Ich habe im Würfel gezählt, dort ist g = 8πf²/c³. Für einen anderen Ofen bei derselben Temperatur muss u(f,T) gleich sein. Da ε(f,T) in beiden gleich ist, muss auch g(f) gleich sein. Wäre g in einer anderen Form anders, käme dort eine andere Strahlung heraus. Das widerspräche dem Satz. Also gilt g(f) = 8πf²/c³ für jeden großen Ofen.\n\n**2. Anwendung:**\nBei f = 30 THz = 3,0·10¹³ Hz:\ng = 8π·f²/c³ = 8π·(3,0·10¹³)² / (3,00·10⁸)³\nf² = 9,0·10²⁶ s⁻²\nc³ = 2,7·10²⁵ m³/s³\nf²/c³ = 9,0·10²⁶ / 2,7·10²⁵ = 33,3 s/m³\ng = 8π·33,3 ≈ 25,13·33,3 ≈ 8,4·10² s/m³\n\nDas sind etwa 840 Moden pro m³ und pro Hz.\n\nVolumen: V = 2 L = 2·10⁻³ m³. Bandbreite: Δf = 1 THz = 10¹² Hz.\nN = g·V·Δf = 8,4·10² · 2·10⁻³ · 10¹² = 1,68·10¹² ≈ 1,7·10¹² Moden.\n\nKontrolle: 840·2·10⁻³ = 1,68, mal 10¹² passt.\n\nBei 90 THz: f ist dreimal so groß, und g ∝ f², also wird g neunmal so groß. V und Δf bleiben gleich. Der Faktor ist 3² = 9, also etwa 1,5·10¹³ Moden.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles stimmt. Gut gemacht!\n\n**1. Begründung:** Dein Argument ist vollständig. $u = g\\cdot\\varepsilon$, $u$ hängt nur von $T$ ab, $\\varepsilon$ hängt nur von $f$ und $T$ ab, also kann $g$ nicht von der Ofenform abhängen. Die Begründung über einen Widerspruch („sonst käme dort eine andere Strahlung heraus“) ist genau der entscheidende Schritt. Damit hast du deine eigene Frage selbst beantwortet.\n\n**2. Anwendung:** Deine Rechnung ist richtig.\n- $g \\approx 8{,}4\\cdot10^2\\,\\frac{1}{\\mathrm{m^3\\,Hz}}$ ✓\n- $N \\approx 1{,}7\\cdot10^{12}$ Moden in 2 Litern und 1 THz ✓\n- Bei 90 THz ist der Faktor $3^2 = 9$, also $\\approx 1{,}5\\cdot10^{13}$ ✓\n\nBesonders gut: Beim Faktor hast du die $f^2$-Abhängigkeit direkt genutzt und nicht alles neu gerechnet.\n\nDu hast die Modendichte selbst hergeleitet und gedeutet. Außerdem hast du begründet, warum sie weder von der Größe noch von der Form des Ofens abhängt, und sie angewendet. **Damit ist das Lernziel „Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten“ gemeistert und gespeichert.** 🎉\n\nWie geht es weiter? Zu dieser Einheit ist gerade **1 Lernkarte fällig**, die kannst du als Erstes wiederholen. Danach wartet die **Abschlussaufgabe · Moden zählen**.\n\nMöchtest du weitermachen, mit der Lernkarte oder direkt mit der Abschlussaufgabe? Oder hast du noch Fragen zur Modendichte?"
       ],
       "tools": [
         {
@@ -1007,8 +1036,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1016,18 +1045,18 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 9.8,
-        "learner": 5.8
+        "coach": 11.7,
+        "learner": 6.6
       }
     },
     {
-      "index": 10,
+      "index": 11,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, das ist in Ordnung, wir können mit der Lernkarte weitermachen. Zur Modendichte habe ich gerade keine Fragen.",
+      "learner": "Ja, gern, ich mache zuerst mit der Lernkarte weiter. Danach würde ich gern die Abschlussaufgabe „Moden zählen“ angehen. Fragen zur Modendichte habe ich im Moment keine, das ist mir jetzt klar.",
       "coach": [
-        "Die Lernkartenübung ist gestartet, mit **1 fälligen Karte**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir einfach „weiter“. Dann geht es zur **Abschlussaufgabe · Moden zählen**. Falls dir keine Kartenansicht angezeigt wird, sag mir Bescheid."
+        "Deine Lernkarte „Lernkarten · Faktor 1 · Moden zählen“ ist jetzt im Kartenfenster geöffnet. Sag mir kurz Bescheid, wenn du fertig bist. Danach starten wir die **Abschlussaufgabe · Moden zählen**."
       ],
       "tools": [
         {
@@ -1051,8 +1080,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1069,18 +1098,18 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 4.6,
-        "learner": 2.7
+        "coach": 6.8,
+        "learner": 2.3
       }
     },
     {
-      "index": 11,
+      "index": 12,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "weiter",
+      "learner": "Ich habe die Lernkarte fertig bearbeitet und bewertet. Ich bin bereit für die Abschlussaufgabe „Moden zählen“.",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Moden zählen\n\n**Maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n**1.** Ein würfelförmiger Hohlraum mit perfekt leitenden Wänden hat die Kantenlänge $2{,}0\\,\\mathrm{\\mu m}$.\n\n- **a)** Bestimme Wellenlänge und Frequenz des Musters $(3,2,1)$. Begründe an der $x$-Kante, warum die Zahl der Halbwellen dort davon abhängt, unter welchem Winkel zur Kante die laufende Teilwelle läuft.\n- **b)** Wie viele Moden mit genau dieser Frequenz gibt es insgesamt, wenn alle drei Halbwellenzahlen mindestens $1$ sind?\n\n**2.** Ein anderer Würfel hat die Kantenlänge $1{,}0\\,\\mathrm{cm}$. Gesucht ist die Zahl der Moden mit Wellenlängen zwischen $9{,}9\\,\\mathrm{\\mu m}$ und $10{,}0\\,\\mathrm{\\mu m}$.\n\n- **a)** Bestimme sie, indem du Punkte im Gitter der Halbwellenzahlen zählst. Begründe jeden Faktor. Eine fertige Formel für die Modendichte zählt hier nicht.\n- **b)** Anna rechnet: „Auf eine Kante passen $1000$ Wellenlängen von $10{,}0\\,\\mathrm{\\mu m}$. Also beginnt die Schale beim Radius $1000$.“ Mit dem anderen Radius verfährt sie ebenso, der Rest ihrer Rechnung stimmt. Ben benutzt die richtigen Radien und rechnet $2\\cdot4\\pi r^2\\,\\Delta r$, „denn es gibt zwei Polarisationen“. Um welchen Faktor liegen die beiden Ergebnisse jeweils falsch, und was wurde übersehen?\n\n**3.**\n\n- **a)** Ein Ofen ist kein Würfel, sondern ein Quader mit den Kantenlängen $L$, $L$ und $2L$. Leite durch Zählen im Gitter her, wie viele Moden er bei der Frequenz $f$ pro Volumen und Bandbreite hat. Vergleiche mit dem Würfel und deute das Ergebnis.\n- **b)** Ein Würfel soll so klein sein, dass er nach der Formel für die Modendichte zwischen $99{,}5$ und $100{,}5\\,\\mathrm{THz}$ genau eine Mode enthält. Wie lang ist seine Kante? Darfst du dem Ergebnis trauen? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\n**Benutze, wo nötig:** $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$"
+        "Dein aktives Lernziel: Abschlussaufgabe · Moden zählen\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Bearbeite alle Teile allein und gib sie **gesammelt in einer Nachricht** ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Erreichbar sind **12 Punkte**.\n\n---\n\n**1.** Ein würfelförmiger Hohlraum mit perfekt leitenden Wänden hat die Kantenlänge $L = 2{,}0\\,\\mathrm{\\mu m}$. Parallel zu den beiden Wänden, zwischen denen man in $x$-Richtung zählt, wird eine hauchdünne, ebenfalls perfekt leitende Platte eingesetzt. Ihr Abstand von einer dieser Wände ist $\\tfrac{L}{3}$. Auch an der Platte muss der Teil des elektrischen Feldes null sein, der parallel zu ihr liegt.\n\na) Manche Schwingungsmuster des leeren Würfels stört die Platte nicht. Sie bleiben genau so, wie sie ohne Platte wären. Was muss dafür für die drei Halbwellenzahlen $(m_x, m_y, m_z)$ gelten? Begründe es. Welches dieser Muster hat die niedrigste Frequenz, wenn keine der drei Zahlen null sein soll? Bestimme seine Wellenlänge und seine Frequenz.\n\nb) Begründe an der $x$-Kante, warum bei gegebener Wellenlänge und Kantenlänge die Zahl der Halbwellen dort davon abhängt, unter welchem Winkel zur Kante die laufende Teilwelle läuft.\n\nc) Wie viele Moden mit genau der Frequenz aus a) gibt es im Würfel ohne Platte? Wie viele davon stört die Platte nicht?\n\n**2.** Ein anderer Würfel hat die Kantenlänge $1{,}0\\,\\mathrm{cm}$. Es geht um Moden mit Wellenlängen zwischen $9{,}9\\,\\mathrm{\\mu m}$ und $10{,}0\\,\\mathrm{\\mu m}$.\n\na) Auch in diesen Würfel wird eine solche Platte eingesetzt, wieder parallel zu denselben beiden Wänden und im Abstand von einem Drittel der Kantenlänge. Wie viele Moden aus diesem Bereich, die es im leeren Würfel gibt, stört sie nicht? Bestimme ihre Zahl, indem du Punkte im Gitter der Halbwellenzahlen zählst. Begründe jeden Faktor und auch, warum das Volumen im Gitter die Zahl der Punkte angibt. Eine fertige Formel für die Modendichte zählt hier nicht.\n\nb) Anna und Ben wollen **alle** Moden dieses Bereichs im leeren Würfel zählen, also ohne Platte. Anna rechnet: „Auf eine Kante passen $1000$ Wellenlängen von $10{,}0\\,\\mathrm{\\mu m}$. Also beginnt die Schale beim Radius $1000$.“ Mit dem anderen Radius verfährt sie ebenso, der Rest ihrer Rechnung stimmt. Ben benutzt die richtigen Radien und rechnet $2\\cdot 4\\pi r^2\\,\\Delta r$. Um welchen Faktor liegen die beiden Ergebnisse jeweils falsch, und was wurde übersehen?\n\n**3.**\n\na) Ein Ofen ist kein Würfel, sondern ein Quader mit den Kantenlängen $L$, $L$ und $2L$. Leite durch Zählen im Gitter her, wie viele Moden er bei der Frequenz $f$ pro Volumen und Bandbreite hat. Vergleiche mit dem Würfel. Was sagt das Ergebnis über die Größe und die Form eines Ofens, der viel größer ist als die Wellenlänge?\n\nb) Ein Würfel soll so klein sein, dass er nach der Formel für die Modendichte zwischen $99{,}5$ und $100{,}5\\,\\mathrm{THz}$ genau eine Mode enthält. Wie lang ist seine Kante? Darfst du dich darauf verlassen, dass ein solcher Würfel dort wirklich genau eine Mode hat? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: $h = 6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B = 1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Bearbeitung, wenn du fertig bist."
       ],
       "tools": [
         {
@@ -1152,8 +1181,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
         "masteredBlockGoals": 3,
@@ -1161,18 +1190,18 @@
         "stateVersion": 13
       },
       "seconds": {
-        "coach": 14.4,
-        "learner": 2.4
+        "coach": 26.3,
+        "learner": 3.1
       }
     },
     {
-      "index": 12,
+      "index": 13,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**1a) Muster $(3,2,1)$, $L=2{,}0\\,\\mathrm{\\mu m}$**\n\n$$\\sqrt{3^2+2^2+1^2}=\\sqrt{14}=\\frac{2L}{\\lambda}\\;\\Rightarrow\\;\\lambda=\\frac{4{,}0\\,\\mathrm{\\mu m}}{3{,}742}\\approx1{,}07\\,\\mathrm{\\mu m}$$\n\n$$f=\\frac{c}{\\lambda}=\\frac{3{,}00\\cdot10^8}{1{,}07\\cdot10^{-6}}\\,\\mathrm{Hz}\\approx2{,}60\\cdot10^{14}\\,\\mathrm{Hz}$$\n\nBegründung an der $x$-Kante: Die Teilwelle läuft unter dem Winkel $\\alpha$ zur Kante, ihre Wellenfronten stehen quer zur Laufrichtung. Entlang der Kante schneidet man sie schräg, der Abstand von Berg zu Tal ist dort $\\frac{\\lambda/2}{\\cos\\alpha}$, also größer als $\\lambda/2$. Auf die Kante passen deshalb\n$$m_x=\\frac{L}{\\lambda/(2\\cos\\alpha)}=\\frac{2L\\cos\\alpha}{\\lambda}$$\nHalbwellen. Je steiler die Welle zur Kante läuft, desto weniger sind es. Hier ist $\\cos\\alpha=3/\\sqrt{14}$.\n\n**1b) Moden mit dieser Frequenz**\n\nDie Quadratsumme muss 14 sein, mit Zahlen ab 1. Das geht nur mit $9+4+1$, also mit den 6 Vertauschungen von $(3,2,1)$. Jedes Muster hat zwei Polarisationen, weil das Feld in zwei unabhängigen Richtungen quer zur Laufrichtung schwingen kann. Das sind **12 Moden**.\n\n**2a) $L=1{,}0\\,\\mathrm{cm}$, $9{,}9$ bis $10{,}0\\,\\mathrm{\\mu m}$**\n\nRadien im Gitter: $r=2L/\\lambda$, also $r_1=2000$ und $r_2\\approx2020{,}2$. Damit ist $\\Delta r=20{,}2$ und in der Mitte $r=2010{,}1$.\n\n- Jeder Gitterpunkt hat einen Würfel vom Volumen 1, also ist die Punktzahl ungefähr das Schalenvolumen $4\\pi r^2\\Delta r$.\n- Faktor $\\frac18$: Die Halbwellenzahlen sind nicht negativ, es zählt nur ein Oktant.\n- Faktor 2: zwei Polarisationen je Punkt. Die Randpunkte mit einer Null fallen kaum ins Gewicht.\n\n$$\\Delta N\\approx2\\cdot\\frac18\\cdot4\\pi r^2\\Delta r=\\pi\\cdot2010{,}1^2\\cdot20{,}2\\approx2{,}56\\cdot10^8$$\n\n**2b) Anna und Ben**\n\nAnna: Sie nimmt $r=L/\\lambda$, also die halben Radien. Auf die Kante passen zwar 1000 Wellenlängen, gezählt werden aber **Halb**wellen, also 2000. In $r^2\\Delta r$ steckt der Radius dreifach, daher ist ihr Ergebnis um den **Faktor 8 zu klein**.\n\nBen: Er rechnet $8\\pi r^2\\Delta r$ statt $\\pi r^2\\Delta r$, sein Ergebnis ist um den **Faktor 8 zu groß**. Er hat übersehen, dass nur der Oktant mit nicht negativen Zahlen zählt, weil ein Vorzeichenwechsel kein neues Muster ergibt.\n\n**3a) Quader $L, L, 2L$**\n\nJetzt gilt $m_x=\\frac{2L}{\\lambda}\\cos\\alpha$, $m_y=\\frac{2L}{\\lambda}\\cos\\beta$ und $m_z=\\frac{4L}{\\lambda}\\cos\\gamma$. Wegen der Kosinusquadrate folgt\n$$\\left(\\frac{m_x}{2L}\\right)^2+\\left(\\frac{m_y}{2L}\\right)^2+\\left(\\frac{m_z}{4L}\\right)^2=\\frac{f^2}{c^2}$$\n\nDie Punkte bis zur Frequenz $f$ liegen also in einem Ellipsoid mit den Halbachsen $2Lf/c$, $2Lf/c$ und $4Lf/c$. Mit Oktant und zwei Polarisationen:\n$$N(f)=2\\cdot\\frac18\\cdot\\frac43\\pi\\cdot\\frac{16L^3f^3}{c^3}=\\frac{16\\pi L^3f^3}{3c^3}$$\n\nFür ein schmales Band ist $\\Delta N=\\frac{16\\pi L^3}{c^3}f^2\\Delta f$. Geteilt durch $V=2L^3$ und $\\Delta f$:\n$$g(f)=\\frac{8\\pi f^2}{c^3}$$\n\nDas ist dasselbe wie beim Würfel. Der doppelt so große Ofen hat doppelt so viele Moden, pro Volumen bleibt es gleich. Bei großen Öfen kommt es also auf das Volumen an, nicht auf die Form.\n\n**3b) Würfel mit genau einer Mode**\n\n$$1=\\frac{8\\pi f^2}{c^3}L^3\\Delta f,\\qquad f=1{,}00\\cdot10^{14}\\,\\mathrm{Hz},\\;\\Delta f=1{,}0\\cdot10^{12}\\,\\mathrm{Hz}$$\n\n$$L^3=\\frac{2{,}7\\cdot10^{25}}{8\\pi\\cdot10^{28}\\cdot10^{12}}\\,\\mathrm{m^3}\\approx1{,}07\\cdot10^{-16}\\,\\mathrm{m^3}\\;\\Rightarrow\\;L\\approx4{,}75\\,\\mathrm{\\mu m}$$\n\n**Trauen darf man dem nicht.** Der Radius ist nur $r=2Lf/c\\approx3{,}17$. Dort liegen nur wenige Gitterpunkte, und die Näherung über das Schalenvolumen gilt nicht. Deshalb zähle ich einzeln: $r^2$ reicht im Band von etwa $9{,}94$ bis $10{,}14$, also kommt nur $m_x^2+m_y^2+m_z^2=10$ infrage. Das sind die 6 Vertauschungen von $(3,1,0)$. Wegen der Null hat jede nur eine Polarisation. Es sind also **6 Moden** statt einer. Die Formel gibt nur einen Mittelwert, die wirklichen Moden liegen bei einzelnen Frequenzen gehäuft, dazwischen gibt es Lücken.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Aufgabe 1**\n\n**a)** Das elektrische Feld hat Anteile parallel zur Platte, nämlich E_y und E_z. Sie hängen in x-Richtung wie sin(m_x·π·x/L) ab. Sie müssen bei x = L/3 null sein, also muss m_x·π/3 ein ganzzahliges Vielfaches von π sein. Das gilt genau dann, wenn **m_x ein Vielfaches von 3** ist (3, 6, …). Für m_y und m_z gibt es keine Einschränkung, denn die Platte steht senkrecht zur x-Richtung. Die Komponente E_x steht senkrecht zur Platte und darf dort von null verschieden sein.\n\nDie niedrigste Frequenz ohne Null hat (3, 1, 1):\nr = √(9+1+1) = √11 ≈ 3,317\nλ = 2L/r = 4,0 µm / 3,317 ≈ 1,21 µm\nf = r·c/(2L) = 3,317·3,00·10⁸ / (4,0·10⁻⁶) ≈ 2,49·10¹⁴ Hz\n\n**b)** Die stehende Welle besteht aus laufenden Teilwellen mit Wellenvektor k. Läuft eine Teilwelle unter dem Winkel θ zur x-Kante, dann ist k_x = k·cosθ = (2π/λ)·cosθ. Die Saitenbedingung für die x-Komponente lautet k_x = m_x·π/L. Daraus folgt m_x = (2L/λ)·cosθ. Bei gleichem λ und L gibt es also umso weniger Halbwellen entlang der Kante, je schräger die Welle zur Kante läuft. Nur bei θ = 0 sind es 2L/λ, und bei θ = 90° sind es null.\n\n**c)** Ohne Platte gilt r² = 11. Als Summe dreier Quadrate geht das nur mit 9+1+1. Das ergibt die Tripel (3,1,1), (1,3,1) und (1,1,3). Keine Zahl ist null, also gibt es 2 Polarisationen je Tripel, zusammen **6 Moden**. Die Platte stört nicht, wenn m_x = 3 ist. Das trifft nur auf (3,1,1) zu, also bleiben **2 Moden** ungestört.\n\n**Aufgabe 2**\n\n**a)** Radien: r = 2L/λ. Mit L = 1,0 cm ergibt sich r₁ = 2·10⁻² m / 10,0 µm = 2000 und r₂ = 2·10⁻² m / 9,9 µm ≈ 2020,2. Also ist Δr ≈ 20,2, und die Bandmitte liegt bei r ≈ 2010,1.\n\nBegründung der Faktoren:\n- **Volumen = Punktzahl:** Jeder Gitterpunkt (m_x, m_y, m_z) mit ganzen Zahlen belegt einen Einheitswürfel mit dem Volumen 1. Das Volumen der Schale ist also gleich der Zahl der Punkte, sofern die Schale dick und glatt genug ist.\n- **Schalenvolumen:** 4π·r²·Δr.\n- **Faktor 1/8:** Nur Halbwellenzahlen ≥ 0 zählen, also ein Oktant.\n- **Faktor 2:** Es gibt zwei Polarisationen. Die Randpunkte mit einer Null fallen bei r ≈ 2000 nicht ins Gewicht, ihr Anteil wächst wie 1/r.\n- **Faktor 1/3:** Ungestört sind nur Punkte mit m_x als Vielfachem von 3. In x-Richtung hat jeder solche Punkt den Abstand 3 und belegt das Volumen 3. Es sind also nur ein Drittel der Punkte.\n\nRechnung:\nN = 2 · (1/8) · 4π·r²·Δr · (1/3) = π·r²·Δr/3\nπ·2010,1²·20,2 ≈ 2,56·10⁸\nN ≈ 2,56·10⁸ / 3 ≈ 7,5·10⁷ Moden\n\n**b)** Die richtige Zahl im leeren Würfel ist N = 2·(1/8)·4π·r²·Δr = π·r²·Δr ≈ 2,56·10⁸.\n\n- **Anna** hat vergessen, dass L = m·λ/2 gilt und nicht L = m·λ. Das richtige r ist 2L/λ, nicht L/λ. Ihre Radien (1000 und 1010,1) sind daher halb so groß wie die richtigen. Weil N ∝ r²·Δr ist, liegt ihr Ergebnis um den Faktor 2³ = 8 **zu klein** (etwa 3,2·10⁷).\n- **Ben** hat nur einen Oktanten der Kugelschale zu zählen vergessen, denn die Halbwellenzahlen sind nur positiv. Er rechnet mit der ganzen Schale und liegt um den Faktor 8 **zu groß** (etwa 2,05·10⁹).\n\n**Aufgabe 3**\n\n**a)** Für den Quader gelten die Halbwellenzahlen k_x = m_x·π/L, k_y = m_y·π/L und k_z = m_z·π/(2L). Die Bedingung k = 2πf/c wird zu (m_x/L)² + (m_y/L)² + (m_z/(2L))² = (2f/c)². Das ist ein Ellipsoid mit den Halbachsen a = b = 2fL/c und c' = 4fL/c.\n\nZahl der Moden bis zur Frequenz f (Oktant, Faktor 2 für die Polarisation, Punktzahl = Volumen):\nN(f) = 2 · (1/8) · (4π/3)·a·b·c' = (π/3)·(2f/c)³·L·L·2L = (8π f³/(3c³))·V, mit V = 2L³.\n\nAbleiten nach f ergibt dN/df = (8π f²/c³)·V. Pro Volumen und Bandbreite sind das **8π f²/c³**, also genau derselbe Wert wie beim Würfel. Für einen Ofen, der viel größer ist als die Wellenlänge, hängt die Modendichte also weder von der Größe noch von der Form ab. Sie hängt nur von f ab.\n\n**b)** Bedingung: N = (8π f²/c³)·L³·Δf = 1 mit f = 100 THz und Δf = 1 THz.\nf²/c³ = 10²⁸ / 2,7·10²⁵ ≈ 370,4 s/m³\n8π·370,4 ≈ 9,31·10³\n9,31·10³ · 10¹² = 9,31·10¹⁵ m⁻³\nL³ = 1/(9,31·10¹⁵) ≈ 1,07·10⁻¹⁶ m³\n**L ≈ 4,75 µm**\n\nDarauf darf man sich nicht verlassen. Die Formel ist eine Näherung für sehr viele Moden und gilt hier nicht. Bei diesem Würfel ist r = 2Lf/c ≈ 3,17, und das Band reicht von r ≈ 3,151 bis 3,183, also von r² ≈ 9,93 bis 10,13. Der Wert r² = 10 liegt im Band, und er entsteht durch (3,1,0) und seine 6 Anordnungen. Das sind 6 Moden mit je einer Polarisation, nicht eine einzige Mode. Bei so wenigen Punkten entscheidet allein, ob ein Gitterpunkt zufällig im Band liegt.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "**Bestanden mit 11,5 von 12 Punkten.** Nach meiner Bewertung ist die **Abschlussaufgabe · Moden zählen** damit geschafft, und sie ist gespeichert. Starke Arbeit! 🎉\n\n| Teil | Kriterium | Punkte | Begründung |\n|---|---|---|---|\n| 1a | Wellenlänge und Frequenz | 1,75 / 2,25 | $\\lambda\\approx1{,}07\\,\\mathrm{\\mu m}$ stimmt, bei der Frequenz steckt ein Rechenfehler. |\n| 1a | Abhängigkeit vom Winkel | 0,5 / 0,5 | Über den schrägen Schnitt der Wellenfronten sauber begründet |\n| 1b | Moden gleicher Frequenz | 0,75 / 0,75 | 6 Vertauschungen, 12 Moden |\n| 2a | Zählen in der Kugelschale | 2,25 / 2,25 | Radien richtig, alle drei Faktoren begründet, $2{,}56\\cdot10^8$ |\n| 2b | Anna und Ben | 1,25 / 1,25 | Beide Faktoren 8 samt Ursache richtig |\n| 3a | Modendichte im Quader | 2,25 / 2,25 | Vollständig über das Ellipsoid hergeleitet |\n| 3a | Vergleich mit dem Würfel | 0,5 / 0,5 | Passend gedeutet |\n| 3b | Kantenlänge | 1,0 / 1,0 | $L\\approx4{,}75\\,\\mathrm{\\mu m}$ |\n| 3b | Darf man dem Ergebnis trauen? | 1,25 / 1,25 | Begründet und durch Einzelzählen belegt: 6 Moden |\n\n**Der eine Fehler:**\n$$f=\\frac{3{,}00\\cdot10^8\\,\\mathrm{m/s}}{1{,}07\\cdot10^{-6}\\,\\mathrm{m}}\\approx2{,}80\\cdot10^{14}\\,\\mathrm{Hz}=280\\,\\mathrm{THz}$$\nDu hattest $2{,}60\\cdot10^{14}\\,\\mathrm{Hz}$. Der Ansatz war richtig.\n\n**Zum Vergleich mit der Musterlösung:** In 3a trägt sie statt $m_z$ die Größe $m_z/2$ auf. Dadurch bleibt die Fläche gleicher Frequenz eine Kugel, dafür liegen die Punkte in dieser Richtung doppelt so dicht. Dein Ellipsoid mit einem Punkt je Volumeneinheit ist gleichwertig und führt zum selben $g(f)$. In 3b ergänzt sie, dass bei etwas anderer Kantenlänge auch gar keine Mode im Band liegen kann.\n\nDamit hast du alle Ziele im aktuellen Lernbereich geschafft. Möchtest du jetzt **den nächsten Lernbereich auswählen**, oder hast du noch Fragen zur Aufgabe?"
+        "Du hast **11,5 von 12 Punkten**. Die **Abschlussaufgabe · Moden zählen ist bestanden, gemeistert und gespeichert.** 🎉\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| 1a) Bedingung, Muster, λ, f | 2,25 / 2,25 | $m_x$ muss ein Vielfaches von 3 sein. Das hast du sauber über die Nullstelle von $\\sin(m_x\\pi x/L)$ bei $x = L/3$ begründet. Dann $(3,1,1)$, $\\lambda \\approx 1{,}21\\,\\mu\\mathrm m$, $f \\approx 249\\,\\mathrm{THz}$. Gut ist auch der Hinweis, dass $E_x$ an der Platte nicht null sein muss. |\n| 1b) Winkelabhängigkeit | 0,5 / 0,5 | $m_x = (2L/\\lambda)\\cos\\theta$ über $k_x = k\\cos\\theta$. Gleichwertig zur Projektion $L\\cos\\alpha$ in der Musterlösung. |\n| 1c) Moden gleicher Frequenz | 0,75 / 0,75 | 3 Reihenfolgen, 6 Moden, 2 davon ungestört ✓ |\n| 2a) Zählen in der Schale | 1,75 / 2,25 | Alle Faktoren sind richtig begründet: Volumen 1 je Punkt, ein Achtel, 2 Polarisationen, ein Drittel über $m_x$. **Rechenfehler beim letzten Schritt:** $2{,}56\\cdot10^8 / 3 \\approx 8{,}5\\cdot10^7$, nicht $7{,}5\\cdot10^7$. Das kostet 0,5. |\n| 2b) Anna und Ben | 1,25 / 1,25 | Anna zählt ganze Wellen statt halber, deshalb ist ihr Ergebnis um den Faktor 8 zu klein. Ben zählt die ganze Schale, obwohl es keine negativen Halbwellenzahlen gibt, deshalb ist sein Ergebnis um den Faktor 8 zu groß ✓ |\n| 3a) Quader | 2,25 / 2,25 | Elegant gelöst: Du zählst über das gestreckte Ellipsoid, nimmt $N(f)$ und leitest ab. Ein anderer Weg als in der Musterlösung (dort werden $m_z/2$ aufgetragen, sodass zwei Punkte auf eine Volumeneinheit kommen), aber völlig gleichwertig. Ergebnis: $8\\pi f^2/c^3$ ✓ |\n| 3a) Folgerung | 0,5 / 0,5 | Die Modendichte hängt nicht von Größe oder Form ab ✓ |\n| 3b) Kantenlänge | 1,0 / 1,0 | $L \\approx 4{,}75\\,\\mu\\mathrm m$ ✓ |\n| 3b) Verlässlichkeit | 1,25 / 1,25 | Sehr stark: Du hast nicht nur gesagt, dass die Näherung versagt, sondern auch nachgezählt. Im Band liegt nur $r^2 = 10$, also $(3,1,0)$, und damit **6 Moden statt einer**. Genau so steht es in der Musterlösung. Sie ergänzt noch: Bei einer etwas anderen Kantenlänge, etwa 4,7 oder 4,8 µm, läge gar keine Mode im Band. |\n\nDer einzige Abzug war also ein Tippfehler bei der Division in 2a. Das Verständnis war überall da.\n\nDamit hast du alle Ziele in deinem aktuellen Lernbereich abgeschlossen. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen. Möchtest du weitermachen, oder hast du noch Fragen zur Aufgabe?"
       ],
       "tools": [
         {
@@ -1222,9 +1251,9 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "learnerNote": "Falsch ist die Frequenz in 1a (richtig ca. 2,80·10^14 Hz statt 2,60·10^14 Hz).",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist das Ergebnis in 2a (N ≈ 7,5·10⁷), richtig wäre ≈ 8,5·10⁷.",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1232,18 +1261,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 21.5,
-        "learner": 27.7
+        "coach": 33.2,
+        "learner": 47.7
       }
     },
     {
-      "index": 13,
+      "index": 14,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung! Den Fehler sehe ich: $\\frac{3{,}00}{1{,}07}\\approx2{,}80$, also $f\\approx2{,}80\\cdot10^{14}\\,\\mathrm{Hz}$ und nicht $2{,}60\\cdot10^{14}\\,\\mathrm{Hz}$.\n\nZur Aufgabe habe ich sonst keine Fragen. Ich habe heute noch Zeit und würde gern mit dem nächsten Lernbereich weitermachen. Welchen empfiehlst du?",
+      "learner": "Danke für die ausführliche Bewertung! Ich habe eine offene Frage zu 2a: Du schreibst, 2,56·10⁸ / 3 sei etwa 8,5·10⁷, und ich hatte 7,5·10⁷. Ich habe nachgerechnet und sehe jetzt, dass du recht hast, 2,56·10⁸ geteilt durch 3 ergibt 0,853·10⁸. Das war also ein Rechenfehler beim letzten Schritt. Sonst habe ich dazu keine Fragen.\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen. Danke dir, ich lerne gern weiter!",
       "coach": [
-        "Richtig korrigiert, $f\\approx2{,}80\\cdot10^{14}\\,\\mathrm{Hz}$ stimmt.\n\n**Ich empfehle „Woran die klassische Physik scheitert“.** Das schließt direkt an das an, was du gerade erarbeitet hast: Die Modendichte wächst ohne Grenze mit $f^2$. Hätte jede Mode gleich viel Energie, führte das in eine Katastrophe.\n\nAndere Möglichkeiten sind:\n\n- **Wie eine Mode besetzt ist:** die Frage, welche Energie eine einzelne Mode im Mittel hat\n- **Teil II · Das Plancksche Strahlungsgesetz:** der ganze zweite Teil statt eines einzelnen Bereichs\n\nSoll ich **„Woran die klassische Physik scheitert“** auswählen, oder möchtest du lieber einen der anderen Bereiche?"
+        "Genau, dein Rechenweg war richtig, nur die letzte Division ist danebengegangen.\n\nFür das nächste Thema wählst du einen neuen Lernbereich. Diese Bereiche stehen zur Auswahl:\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n- **Faktor 2 · Energie in Portionen**: Das passt inhaltlich direkt an. Du hast gerade die Moden gezählt (Faktor 1), jetzt geht es um die Energie einer Mode.\n- Faktor 3 · Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Vom Sonnenlicht zum Sehen\n- Das ganze Gesetz\n- Was ein Spektrum zeigt\n\n**Teil I · Der Boltzmann-Faktor**\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n\nDu kannst auch einen ganzen Teil („Teil I · Der Boltzmann-Faktor“, „Teil II · Das Plancksche Strahlungsgesetz“) oder das gesamte Gebiet „Das Plancksche Strahlungsgesetz“ wählen.\n\nWomit möchtest du weitermachen?"
       ],
       "tools": [
         {
@@ -1262,8 +1291,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1271,18 +1300,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 8.6,
-        "learner": 4.4
+        "coach": 10.7,
+        "learner": 3.4
       }
     },
     {
-      "index": 14,
+      "index": 15,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ja, bitte wähl „Woran die klassische Physik scheitert“ aus. Dass die Modendichte mit $f^2$ immer weiter wächst, ist mir klar, und ich möchte sehen, was passiert, wenn jede Mode gleich viel Energie bekommt.",
+      "learner": "Ich möchte mit „Faktor 2 · Energie in Portionen“ weitermachen, wie du es als nächsten Schritt empfiehlst. Das passt gut, weil ich jetzt die Moden gezählt habe und als Nächstes die Energie einer Mode verstehen will.",
       "coach": [
-        "Dein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nJetzt findest du selbst heraus, was passiert, wenn jede Mode gleich viel Energie bekommt.\n\n**Das Werkzeug: der Gleichverteilungssatz.** Im thermischen Gleichgewicht trägt klassisch jeder unabhängige *quadratische* Energiebeitrag im Mittel $\\tfrac12 k_BT$. Ein Beispiel ist die Bewegungsenergie $\\tfrac12 mv_x^2$ eines Teilchens in einer Richtung.\n\n**Die Mode:** Eine stehende Lichtwelle speichert Energie im elektrischen und im magnetischen Feld. Jeder Anteil wächst mit dem Quadrat der jeweiligen Feldstärke. Klassisch können beide Feldwerte unabhängig voneinander beliebige Werte annehmen.\n\n**Deine Aufgabe:**\n\n1. Welche mittlere Energie hat eine Mode bei der Temperatur $T$? Begründe kurz.\n2. Leite daraus und aus $g(f)$ die Energie pro Volumen und Bandbreite $u_f(f,T)$ her.\n3. Berechne $u_f$ bei $T=1000\\,\\mathrm K$ für $1$, $10$ und $100\\,\\mathrm{THz}$ in $\\mathrm{\\mu J/(m^3\\,THz)}$. Vergleiche mit der Wirklichkeit und sag, **wo die klassische Vorhersage passt** und wo nicht.\n\n| Frequenz | wirklich, in $\\mathrm{\\mu J/(m^3\\,THz)}$ |\n|---|---|\n| $1\\,\\mathrm{THz}$ | $0{,}0126$ |\n| $10\\,\\mathrm{THz}$ | $1{,}00$ |\n| $100\\,\\mathrm{THz}$ | $5{,}1$ |\n\nDie Werte in der Tabelle treffen die Messungen sehr genau. Benutze $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$ und $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$. Wenn du irgendwo hängst, frag einfach."
+        "Der Lernbereich „Faktor 2 · Energie in Portionen“ ist eingestellt.\n\nDein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nDu kennst jetzt den ersten Faktor: In einem Ofen gibt es pro Volumen und Bandbreite $g(f) = 8\\pi f^2/c^3$ Moden. Um die Energiedichte der Strahlung zu bekommen, brauchst du noch die **mittlere Energie einer Mode**. Hier kommt die klassische Physik ins Spiel, mit dem **Gleichverteilungssatz**: Im thermischen Gleichgewicht trägt jeder quadratische Energiebeitrag, etwa $\\tfrac12 m v^2$ oder $\\tfrac12 D x^2$ beim Federpendel, im Mittel $\\tfrac12 k_B T$.\n\n**Zum Einstieg eine Frage an dich:**\n\nEine stehende Lichtwelle speichert Energie im elektrischen und im magnetischen Feld. Jeder Beitrag wächst mit dem Quadrat seiner Feldstärke, ähnlich wie beim Federpendel Auslenkung und Geschwindigkeit.\n\n1. Wie viel Energie sollte eine Mode nach dem Gleichverteilungssatz im Mittel haben? Begründe kurz.\n2. Welche Formel für die Energiedichte $u_f(f,T)$ (Energie pro Volumen und Bandbreite) ergibt sich, wenn du das mit der Modendichte kombinierst?\n\nVersuch es erst selbst. Wenn dir der Gleichverteilungssatz noch nicht vertraut ist, erkläre ich ihn dir gern ausführlicher."
       ],
       "tools": [
         {
@@ -1384,8 +1413,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
         "masteredBlockGoals": 3,
@@ -1393,8 +1422,8 @@
         "stateVersion": 16
       },
       "seconds": {
-        "coach": 20.2,
-        "learner": 3.3
+        "coach": 29.8,
+        "learner": 2.3
       }
     }
   ]

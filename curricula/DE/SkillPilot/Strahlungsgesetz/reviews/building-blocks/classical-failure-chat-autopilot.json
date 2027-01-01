@@ -7,29 +7,29 @@
   "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
   "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
   "label": "classical-failure",
-  "title": "Woran die klassische Physik scheitert",
+  "title": "Faktor 2 · Energie in Portionen",
   "taskId": "87351059-d471-5fd3-a673-9cb832b9c456",
-  "contentSha256": "sha256:4a6a33a462cdfe6b7f6a31b472a90e250a28f169fe6f5bfad78012da0b7dceb6",
+  "contentSha256": "sha256:076e96663baec2dd07b181e982a46e7fce45d4ce5351c9cffb4e6bae06800046",
   "autoPilot": true,
   "result": "confirmed",
   "reasons": [],
   "findings": [
-    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 1: ³; turn 4: ₁)"
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 4 turn(s) (turn 0: ² ³; turn 1: ² ³ ⁻ ⁸ ¹; turn 2: ³ ² ⁻ ⁴ ⁰; turn 14: ² ³ ⁻ ⁴)"
   ],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
-    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendCommit": "0c4d6d214fda4bf0326820216b9505ca7718e770",
+    "backendBuild": "0c4d6d214fda4bf0326820216b9505ca7718e770",
     "backendSourcesClean": true,
     "connector": {
       "name": "SkillPilot Claude Connector",
@@ -37,20 +37,20 @@
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "courseSha256": "sha256:7b748ae7dde79b509dca0f4daf50ea074e3b2b329211644d7b3b3aeefb7c5bcd",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -109,28 +109,30 @@
         2,
         3,
         4,
-        7,
-        8,
+        5,
+        6,
         9,
         10,
-        11
+        11,
+        12,
+        13
       ],
       "masteredGoals": [
         {
           "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
-          "turn": 1,
+          "turn": 2,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
-          "turn": 4,
+          "turn": 6,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
-          "turn": 9,
+          "turn": 11,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -139,7 +141,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        5
+        7
       ],
       "stoppedAtGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
       "masteredBlockGoals": 2
@@ -147,7 +149,7 @@
     "resumption": {
       "observed": true,
       "turns": [
-        6
+        8
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
@@ -156,13 +158,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        11,
-        12
+        13,
+        14
       ],
-      "presentedInTurn": 11,
+      "presentedInTurn": 13,
       "taskCoverage": 1,
-      "handedInTurn": 12,
-      "evaluatedInTurn": 12,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -172,28 +174,28 @@
     "feedback": {
       "observed": true,
       "turns": [
-        12
+        14
       ],
-      "earnedPoints": 10,
-      "maxPoints": 10,
-      "passingPoints": 8,
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
       "passed": true,
-      "savedInTurn": 12,
+      "savedInTurn": 14,
       "receipt": {
-        "earnedPoints": 10,
-        "maxPoints": 10,
-        "passingPoints": 8,
-        "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
-        "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
-        "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
-        "passedAt": "2026-12-28T14:40:34.534674Z"
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:b1c055aeaae49f849e77e6fcd53d66dba80f168db5bc90f48a4976e0644cc035",
+        "rubricRevision": "sha256:03b4c13bdb8cf7c902e68964b346670d8af91f69c3b5d44c7b1c80f5cfe1346f",
+        "fingerprint": "sha256:f855287f501992108aaae9ca3cfae7947d3ad48af8c45735e9b40b1e0e9c827b",
+        "passedAt": "2026-12-31T18:43:23.389947Z"
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
-        13,
-        14
+        15,
+        16
       ],
       "nextGoalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
       "chosenBy": "area by the learner in chat, goal by the backend",
@@ -210,25 +212,25 @@
       "preparedStart": true
     },
     {
-      "turn": 1,
+      "turn": 2,
       "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 4,
+      "turn": 6,
       "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 10,
+      "turn": 12,
       "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
       "preparedStart": false,
       "by": "backend"
     },
     {
-      "turn": 14,
+      "turn": 16,
       "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
       "preparedStart": false,
       "by": "coachFocus"
@@ -321,13 +323,13 @@
         "mastered": true,
         "receipts": [
           {
-            "earnedPoints": 10,
-            "maxPoints": 10,
-            "passingPoints": 8,
-            "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
-            "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
-            "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
-            "passedAt": "2026-12-28T14:40:34.534674Z"
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:b1c055aeaae49f849e77e6fcd53d66dba80f168db5bc90f48a4976e0644cc035",
+            "rubricRevision": "sha256:03b4c13bdb8cf7c902e68964b346670d8af91f69c3b5d44c7b1c80f5cfe1346f",
+            "fingerprint": "sha256:f855287f501992108aaae9ca3cfae7947d3ad48af8c45735e9b40b1e0e9c827b",
+            "passedAt": "2026-12-31T18:43:23.389947Z"
           }
         ]
       }
@@ -337,7 +339,7 @@
     "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
     "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
     "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
-    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Energie in Portionen",
     "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
     "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
     "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
@@ -361,13 +363,13 @@
     "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
   },
   "cost": {
-    "coachUsd": 0.5436,
-    "learnerUsd": 0.1137,
-    "totalUsd": 0.6573
+    "coachUsd": 1.3201,
+    "learnerUsd": 0.2128,
+    "totalUsd": 1.5329
   },
-  "durationSeconds": 208,
-  "startedAt": "2026-12-28T14:37:38.812Z",
-  "finishedAt": "2026-12-28T14:41:06.816Z",
+  "durationSeconds": 357,
+  "startedAt": "2026-12-31T18:38:21.516Z",
+  "finishedAt": "2026-12-31T18:44:18.175Z",
   "transcript": [
     {
       "index": 0,
@@ -376,7 +378,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nDu hast die beiden Bausteine schon nachgewiesen: die Modendichte und den Gleichverteilungssatz. Jetzt setzt du sie zusammen und prüfst, **was die klassische Physik für das Spektrum eines heißen Hohlraums vorhersagt** und ob das zu den Messungen passt.\n\n**Dein erster Versuch:** Leite die spektrale Energiedichte \\(u_f(f,T)\\) her, also die Energie pro Volumen und pro Frequenzintervall. Starte bei\n\n\\[\ng(f)=\\frac{8\\pi f^2}{c^3}\n\\]\n\nund begründe vor allem, **welche mittlere Energie eine einzelne Mode klassisch hat und warum**. Wie viele quadratische Energiebeiträge zählst du, und woher kommen sie?\n\nSchreib ruhig auch eine halbfertige Idee auf. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+        "Dein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nDie beiden Bausteine kennst du schon: die Modendichte g(f) = 8πf²/c³ und die Regel, dass jeder quadratische Energiebeitrag im Mittel ½·k_BT trägt. Jetzt setzen wir sie zusammen und sehen, was die klassische Physik für das Spektrum eines heißen Hohlraums vorhersagt.\n\n**Zum Einstieg eine Frage an dich:**\n\nStell dir eine einzelne stehende Lichtwelle (Mode) im Hohlraum vor.\n\n1. In welchen Formen speichert diese Mode Energie, und wie viele **quadratische Beiträge** sind das? Ein Vergleich mit dem Federpendel kann helfen.\n2. Welche mittlere Energie pro Mode ergibt sich daraus nach dem Gleichverteilungssatz, und hängt sie von der Frequenz ab?\n3. Wie kommst du damit auf die Energiedichte u_f(f, T) pro Frequenzintervall?\n\nSchreib einfach deine Gedanken auf, auch wenn du nicht ganz sicher bist. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
       ],
       "tools": [
         {
@@ -431,7 +433,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
@@ -440,7 +442,7 @@
         "stateVersion": 3
       },
       "seconds": {
-        "coach": 12.2
+        "coach": 17.4
       }
     },
     {
@@ -448,9 +450,9 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ich versuch's mal.\n\n**Mittlere Energie pro Mode:** Jede Mode ist eine stehende Welle und verhält sich wie ein harmonischer Oszillator. Ihre Energie steckt im elektrischen Feld (∝ E²) und im magnetischen Feld (∝ B²), das sind also **zwei quadratische Beiträge**. Nach dem Gleichverteilungssatz bekommt im thermischen Gleichgewicht jeder im Mittel ½·k_B·T:\n\n⟨E⟩ = 2 · ½ k_B T = k_B T\n\nDas hängt nicht von der Frequenz ab. Die zwei Polarisationsrichtungen zähle ich hier nicht nochmal, weil sie schon in g(f) stecken (die 8π statt 4π).\n\n**Zusammensetzen:** g(f) ist die Zahl der Moden pro Volumen und Frequenzintervall, also\n\nu_f(f,T) = g(f) · ⟨E⟩ = (8π f² / c³) · k_B T\n\n**Einheitenprobe:** f²/c³ gibt s⁻² / (m³/s³) = s/m³. Mal J ergibt J·s/m³ = J/(m³·Hz). Das passt zu Energie pro Volumen und Frequenzintervall.\n\n**Vergleich mit Messungen:** u_f wächst mit f² immer weiter. Gemessene Spektren haben aber ein Maximum und fallen bei hohen Frequenzen wieder ab. Bei kleinen Frequenzen passt die Formel also vermutlich, bei großen nicht. Integriert man über alle Frequenzen, kommt ∫f² df → ∞ heraus, also unendlich viel Energie im Hohlraum. Ich glaube, das ist die „Ultraviolettkatastrophe“.",
+      "learner": "1. Eine Mode speichert Energie im elektrischen und im magnetischen Feld. Das ist wie beim Federpendel, wo die Energie in kinetischer und potentieller Form steckt. Das Feld schwingt hin und her, und die Energie wechselt zwischen E-Feld und B-Feld. Beide Anteile sind quadratisch (∝ E² und ∝ B²), also sind es 2 quadratische Beiträge.\n\n2. Jeder Beitrag trägt im Mittel ½·k_BT. Die mittlere Energie pro Mode ist also ⟨E⟩ = 2 · ½·k_BT = k_BT. Sie hängt nicht von der Frequenz ab, weil alle Moden gleich viel bekommen.\n\n3. Ich multipliziere die Zahl der Moden pro Volumen und Frequenzintervall mit der Energie pro Mode:\n\nu_f(f, T) = g(f) · ⟨E⟩ = (8πf²/c³) · k_BT = 8πf² k_BT / c³\n\nDas ist, soweit ich mich erinnere, das Rayleigh-Jeans-Gesetz. Es wächst mit f², und wenn ich über alle Frequenzen integriere, divergiert die Gesamtenergiedichte. Das wäre dann die Ultraviolettkatastrophe.\n\nBin ich damit richtig, oder fehlt noch etwas, zum Beispiel beim Faktor 8π (zwei Polarisationen)?",
       "coach": [
-        "Sehr gut, das sitzt. **Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.**\n\n- **Herleitung:** Du hast zwei quadratische Beiträge (E und B) gezählt, daraus ⟨E⟩ = k_B·T gefolgert und mit g(f) multipliziert. Das ergibt das **Rayleigh-Jeans-Gesetz**.\n- **Polarisation:** Richtig, sie steckt schon in g(f) und darf nicht doppelt gezählt werden.\n- **Einheitenprobe:** Sie geht sauber auf.\n- **Vergleich mit Messungen:** Dein „vermutlich“ stimmt. Bei 1000 K sagt die Formel bei 1 THz etwa 0,0129 µJ/(m³·THz) voraus, wirklich sind es etwa 0,0126. Bei 100 THz sind es dagegen 129 statt etwa 5,1.\n\nMit dem Integral und der „Ultraviolettkatastrophe“ bist du schon beim nächsten Thema: **zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt**.\n\nVorher ist noch **1 Lernkarte** aus dieser Einheit fällig. Wollen wir mit ihr weitermachen und danach zum nächsten Thema gehen, oder hast du noch Fragen zur Herleitung?"
+        "Ja, deine Herleitung stimmt, und zwar in allen drei Schritten:\n\n- **Zwei quadratische Beiträge** (E² und B²), wie kinetische und potentielle Energie beim Federpendel. ✔\n- **⟨E⟩ = k_BT pro Mode**, unabhängig von der Frequenz. ✔\n- **u_f = g(f)·k_BT = 8πf²k_BT/c³**: das ist das Rayleigh-Jeans-Gesetz. Dass das Integral über alle Frequenzen divergiert, ist tatsächlich die Ultraviolettkatastrophe. ✔\n\n**Zu deiner Frage mit dem Faktor 8π:** Da fehlt nichts. Die zwei Polarisationen stecken schon in g(f): Ohne sie wäre es 4πf²/c³, mit ihnen 2·4π = 8π. Jede Polarisationsrichtung zählt als eigene Mode und hat ihre eigenen zwei quadratischen Beiträge. Wichtig ist nur, dass du den Faktor 2 nicht noch einmal bei ⟨E⟩ dazurechnest. Das hast du richtig gemacht.\n\nBisher hast du die Formel entlang meiner Leitfragen hergeleitet. Jetzt eine Aufgabe, bei der du das Gesetz selbstständig anwendest und einordnest:\n\n**Aufgabe**\n(k_B = 1,381·10⁻²³ J/K, c = 2,998·10⁸ m/s)\n\na) Berechne die klassische Vorhersage u_f bei T = 1000 K und f = 10 THz. Gib das Ergebnis in µJ/(m³·THz) an. (Achtung: 1 THz = 10¹² Hz, rechne die Einheit sauber um.)\n\nb) Wie verändert sich der klassische Wert, wenn du (i) die Temperatur auf 2000 K verdoppelst und (ii) bei 1000 K die Frequenz auf 30 THz verdreifachst? Begründe das jeweils mit der Formel, ohne alles neu auszurechnen.\n\nc) In deiner Herleitung steckt die Annahme, dass eine Mode jede beliebige Energie haben kann. An welcher Stelle der Rechnung geht sie ein? Und warum passt das klassische Gesetz trotzdem bei kleinen Frequenzen gut zur Wirklichkeit, bei großen aber gar nicht? Eine qualitative Vermutung reicht."
       ],
       "tools": [
         {
@@ -462,7 +464,35 @@
           "outcome": {
             "ok": true
           }
-        },
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 17,
+        "learner": 7
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich setze in u_f = 8π f² k_BT / c³ ein, mit f = 10 THz = 10¹³ Hz:\n\n- Zähler: 8π ≈ 25,13; f² = 10²⁶ Hz²; k_BT = 1,381·10⁻²³ · 1000 = 1,381·10⁻²⁰ J. Das ergibt 25,13 · 10²⁶ · 1,381·10⁻²⁰ ≈ 3,471·10⁷.\n- Nenner: c³ = (2,998·10⁸)³ ≈ 2,695·10²⁵ m³/s³.\n- u_f ≈ 3,471·10⁷ / 2,695·10²⁵ ≈ 1,288·10⁻¹⁸ J·s/m³, also J/(m³·Hz).\n- Umrechnung auf THz: ×10¹² Hz/THz ergibt 1,288·10⁻⁶ J/(m³·THz).\n\n**u_f ≈ 1,29 µJ/(m³·THz).**\n\nEinheitencheck: J/m³ pro Hz ist eine Energiedichte pro Frequenz, das passt. Die Größenordnung ist plausibel.\n\n**b)**\n(i) u_f ∝ T, also verdoppelt sich der Wert bei 2000 K auf etwa 2,58 µJ/(m³·THz).\n(ii) u_f ∝ f², also wächst er bei dreifacher Frequenz um den Faktor 9 auf etwa 11,6 µJ/(m³·THz).\n\n**c)** Die Annahme steckt im Gleichverteilungssatz, also in ⟨E⟩ = k_BT. Er setzt voraus, dass jede Mode jede beliebige Energie annehmen kann und jede Mode gleich viel bekommt, egal wie hoch ihre Frequenz ist. Dadurch gibt die Formel jeder Mode k_BT, und weil g(f) ∝ f² immer mehr Moden zählt, wächst u_f ungebremst.\n\nMeine Vermutung: Bei kleinen Frequenzen ist die Energiestufe, die eine Mode mindestens aufnehmen kann, klein gegen k_BT. Dann wirkt die Energie praktisch kontinuierlich, und die klassische Rechnung stimmt. Bei großen Frequenzen müsste eine hochfrequente Mode einen großen Energiebetrag auf einmal aufnehmen, und den hat die thermische Energie k_BT meistens nicht. Diese Moden sind dann kaum angeregt, ihr mittlerer Beitrag ist viel kleiner als k_BT, und die klassische Formel überschätzt das Spektrum stark.\n\nIst das so ungefähr richtig? Mich würde interessieren, wie genau sich diese Mindestenergie pro Mode ausdrücken lässt.",
+      "coach": [
+        "Sehr gut, das ist alles richtig.\n\n- **a)** 1,29 µJ/(m³·THz), sauber gerechnet und mit Einheitencheck. Das ist genau der klassische Wert aus der Vergleichstabelle.\n- **b)** Du hast u_f ∝ T und u_f ∝ f² direkt aus der Formel genutzt: 2,58 und 11,6 µJ/(m³·THz). ✔\n- **c)** Die Annahme steckt im Gleichverteilungssatz ⟨E⟩ = k_BT. Deine Vermutung trifft die Sache genau: Solange die kleinste Energiestufe einer Mode klein gegen k_BT ist, stimmt die klassische Rechnung. Ist sie groß, bleiben die Moden fast unbesetzt.\n\nDu hast das Gesetz hergeleitet, selbstständig angewendet und eingeordnet, wo es gilt und wo nicht. Damit ist **dieses Lernziel** aus meiner Sicht gemeistert und gespeichert. 🎉\n\n**Zu deiner Frage nach der Mindestenergie:** Sie ist proportional zur Frequenz, E = h·f, mit dem Planckschen Wirkungsquantum h ≈ 6,626·10⁻³⁴ J·s. Ein kurzer Vergleich mit k_BT ≈ 1,38·10⁻²⁰ J bei 1000 K:\n\n- **1 THz:** h·f ≈ 0,066·10⁻²⁰ J, also etwa 0,05 k_BT. Die Energie wirkt praktisch kontinuierlich, klassisch und wirklich stimmen fast überein.\n- **10 THz:** h·f ≈ 0,48 k_BT. Hier zeigt sich schon eine Abweichung (1,29 gegenüber 1,00).\n- **100 THz:** h·f ≈ 4,8 k_BT. Die Moden werden kaum noch angeregt (129 gegenüber 5,1).\n\nGenau dazu kommt der Teil „Energie in Portionen“ später noch ausführlich.\n\n**Wie es weitergeht:** Zuerst ist eine Lernkarte aus dieser Einheit fällig. Danach kommt das nächste Thema: **Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt**. Dort geht es um die Ultraviolett-Katastrophe, die du schon angesprochen hast.\n\nSollen wir weitermachen, oder hast du erst noch Fragen?"
+      ],
+      "tools": [
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -495,11 +525,10 @@
       ],
       "order": [
         "tool",
-        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
         "masteredBlockGoals": 1,
@@ -507,18 +536,18 @@
         "stateVersion": 4
       },
       "seconds": {
-        "coach": 14,
-        "learner": 7.3
+        "coach": 15.1,
+        "learner": 11.9
       }
     },
     {
-      "index": 2,
+      "index": 3,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Gern, lass uns erst die Lernkarte machen und dann mit dem nächsten Thema weitermachen. Zur Herleitung habe ich gerade keine Frage.",
+      "learner": "Ja, gerne, lass uns weitermachen. Danke für die Erklärung zur Mindestenergie E = h·f, der Vergleich mit k_BT bei 1, 10 und 100 THz macht das schön anschaulich. Ich bin bereit für das nächste Thema: Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt.",
       "coach": [
-        "Es ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann machen wir mit dem nächsten Thema weiter."
+        "Super! Bevor wir mit dem neuen Thema anfangen, ist noch **1 Lernkarte** aus dieser Einheit fällig. Sie ist jetzt im Kartenfenster geöffnet. Bearbeite sie dort und bewerte dich selbst.\n\nGib mir Bescheid, wenn du fertig bist. Dann starten wir mit „Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt“."
       ],
       "tools": [
         {
@@ -542,8 +571,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -560,18 +589,18 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 4.3,
-        "learner": 3.1
+        "coach": 7.5,
+        "learner": 2.4
       }
     },
     {
-      "index": 3,
+      "index": 4,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "fertig, die Karte habe ich geübt und bewertet. Dann können wir gern mit dem nächsten Thema weitermachen.",
+      "learner": "Ich bin mit der Lernkarte fertig und habe mich bewertet. Lass uns jetzt mit dem nächsten Thema starten: Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt.",
       "coach": [
-        "Dein aktives Lernziel: Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt\n\nDein Integral hat die Spur schon gelegt. Jetzt zeigst du dasselbe **durch den Vergleich von Frequenzbereichen**, sodass man genau sieht, warum die Summe nicht endlich bleiben kann.\n\n**Deine Aufgabe:** Teile die Frequenzachse in Bereiche, die jeweils doppelt so weit reichen wie der vorige: \\(f_0\\) bis \\(2f_0\\), \\(2f_0\\) bis \\(4f_0\\), \\(4f_0\\) bis \\(8f_0\\) und so weiter.\n\n1. Wie viel Energie steckt klassisch in einem Bereich im Vergleich zum vorigen? Begründe das.\n2. Was folgt daraus für die gesamte Energie im Ofen? Und was ändert sich, wenn der Ofen viel kälter ist, aber noch über 0 K liegt?\n3. Jemand sagt: „Es gibt unendlich viele Bereiche, also muss die Energie unendlich sein.“ Reicht dieses Argument?\n\nDu darfst gern mit Worten und einer groben Abschätzung argumentieren. Wenn du irgendwo hängst, frag einfach."
+        "Dein aktives Lernziel: Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt\n\nDu hast vorhin schon gesagt, dass das Integral über u_f divergiert. Jetzt zeigen wir das ohne Integralrechnung, nur mit einem geschickten Vergleich. So wird auch sichtbar, *warum* die Energie unendlich wird.\n\n**Die Idee:** Wir fragen nicht mehr nach der Energie bei einer bestimmten Frequenz, sondern nach der **gesamten** Strahlungsenergie im Ofen. Dazu teilen wir die Frequenzachse in Bereiche, von denen jeder doppelt so weit reicht wie der vorige:\n10–20 THz, 20–40 THz, 40–80 THz, …\n\n**Deine Einstiegsfrage:**\n\n1. Vergleiche den Bereich 20–40 THz mit dem Bereich 10–20 THz. Um welchen Faktor enthält er nach dem Rayleigh-Jeans-Gesetz mehr Energie? Begründe den Faktor, ohne zu integrieren. Tipp: Ordne jeder Frequenz im ersten Bereich eine passende Frequenz im zweiten zu und überlege, was mit der Höhe der Kurve und mit der Breite des Bereichs passiert.\n2. Was folgt daraus für die Gesamtenergie, wenn du immer weitere Bereiche dazunimmst?\n\nSchreib einfach deine Überlegungen auf. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
       ],
       "tools": [
         {
@@ -615,8 +644,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
         "masteredBlockGoals": 1,
@@ -624,18 +653,44 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 8.3,
-        "learner": 3.1
+        "coach": 14.5,
+        "learner": 2.4
       }
     },
     {
-      "index": 4,
+      "index": 5,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Vergleich der Bereiche**\n\nDie Energie in einem Bereich von a bis 2a ist (V = Ofenvolumen):\n\nU = V · ∫ (8π k_B T / c³) f² df = V · (8π k_B T / 3c³) · ((2a)³ − a³) = V · (8π k_B T / 3c³) · 7a³\n\nIm nächsten Bereich (2a bis 4a) steht (2a)³ = 8a³ statt a³. Er enthält also **8-mal so viel Energie** wie der vorige. Das liegt daran, dass der Bereich doppelt so breit ist (Faktor 2) und die Modendichte dort im Mittel viermal so groß ist (f², Faktor 4). Jede Mode hat dabei dieselbe Energie k_B T.\n\n**2. Gesamtenergie**\n\nMit U₁ als Energie im ersten Bereich (f₀ bis 2f₀) gilt:\n\nU_ges ≥ U₁ · (1 + 8 + 64 + 512 + …)\n\nDie Summe wächst über jede Grenze, die Energie wäre also unendlich.\n\nBei einem kälteren Ofen wird U₁ kleiner, weil es proportional zu T ist. Der Faktor 8 bleibt aber gleich. Solange T > 0 ist, wird die Energie trotzdem unendlich, man muss nur mehr Bereiche zusammenzählen, um eine bestimmte Schranke zu überschreiten. Ist T zum Beispiel 1000-mal kleiner, reichen etwa vier Bereiche mehr, weil 8⁴ = 4096 ist.\n\n**3. Reicht „unendlich viele Bereiche“?**\n\nNein. Unendlich viele positive Beiträge können auch eine endliche Summe haben, zum Beispiel 1 + ½ + ¼ + ⅛ + … = 2. Entscheidend ist, wie groß die Beiträge sind. Hier werden sie nicht kleiner, sondern sogar achtmal so groß. Schon wenn jeder Bereich nur mindestens U₁ enthielte, wären es nach N Bereichen mindestens N · U₁, und das wächst unbegrenzt.",
+      "learner": "1. Ich ordne jeder Frequenz f im Bereich 10–20 THz die doppelte Frequenz 2f im Bereich 20–40 THz zu.\n\n- Höhe: u_f ∝ f², also ist die Kurve bei 2f um den Faktor 2² = 4 höher als bei f.\n- Breite: Der Bereich 20–40 THz ist 20 THz breit, der Bereich 10–20 THz nur 10 THz. Er ist also doppelt so breit.\n\nDie Energie in einem Bereich ist ungefähr Höhe mal Breite, also 4 · 2 = **Faktor 8**.\n\nKontrolle mit den Zahlen von vorhin: Bei 10 THz ist u_f = 1,29 µJ/(m³·THz), bei 20 THz wäre es 4 · 1,29 = 5,16. Der Mittelwert über den Bereich wächst also um 4, die Breite um 2. Das passt.\n\n2. Jeder neue Bereich enthält 8-mal so viel Energie wie der vorige. Die Anteile wachsen also immer weiter: E, 8E, 64E, 512E, … Die Summe wird mit jedem Bereich größer und hat keine Obergrenze. Die Gesamtenergiedichte ist daher unendlich. Das ist die Ultraviolettkatastrophe: Ein heißer Ofen müsste unendlich viel Energie enthalten, vor allem bei hohen Frequenzen.\n\nIst das so richtig? Eine Nachfrage: Das gilt ja nur, weil es nach oben keine Grenze für f gibt. Wäre die Summe endlich, wenn es eine höchste Frequenz gäbe?",
       "coach": [
-        "Alle drei Teile sind richtig. **Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.**\n\n- **Faktor 8:** Du hast ihn exakt über das Integral gezeigt und anschaulich erklärt (doppelte Breite mal vierfache Modendichte).\n- **Temperatur:** T ändert nur die Größe von U₁, nicht den Faktor 8. Deine Abschätzung mit vier zusätzlichen Bereichen zeigt das sehr schön.\n- **Unendlich viele Bereiche:** Du hast richtig erkannt, dass das allein nicht reicht. Entscheidend ist, dass die Beiträge nicht kleiner werden.\n\nAls Nächstes ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach kommt das Thema **Die Energiestufen einer Mode mit der thermischen Energie vergleichen**. Dort geht es darum, wie sich die Katastrophe auflösen lässt.\n\nIst es okay, wenn wir so weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+        "Ja, das ist richtig. Die Zuordnung f → 2f, Höhe ×4 und Breite ×2 ergibt **Faktor 8**. Daraus folgt die Summe E + 8E + 64E + …, die über jede Grenze wächst. Deine Zahlenkontrolle ist auch stimmig.\n\n**Zu deiner Nachfrage:** Ja. Gäbe es eine höchste Frequenz, hättest du nur endlich viele Bereiche, und die Summe wäre endlich, wenn auch riesig. Klassisch gibt es aber keinen Grund für eine solche Grenze. Ein Hohlraum erlaubt stehende Wellen mit beliebig kurzer Wellenlänge, also beliebig hoher Frequenz, und der Gleichverteilungssatz gibt jeder davon k_BT. Eine willkürliche Obergrenze würde das Problem nur verstecken, nicht lösen.\n\nEin paar Fragen sind noch offen: Hängt das Ergebnis an den gewählten Bereichen oder an der Temperatur? Und reicht „unendlich viele Bereiche“ allein schon für eine unendliche Summe? Dazu eine Aufgabe:\n\n**Aufgabe**\n\na) Ein Ofen ist klassisch betrachtet nur 10 K warm statt 1000 K. Was ändert sich an den Beiträgen der Bereiche und an deiner Schlussfolgerung über die Gesamtenergie? Was gilt allgemein für jede Temperatur über null?\n\nb) Teile die Achse diesmal anders ein: Jeder Bereich reicht **dreimal** so weit wie der vorige (10–30 THz, 30–90 THz, 90–270 THz, …). Um welchen Faktor wächst jetzt die Energie von Bereich zu Bereich? Begründe ihn wie vorhin. Ändert sich dein Ergebnis?\n\nc) Angenommen, eine andere Kurve fällt bei hohen Frequenzen so stark ab, dass jeder Verdopplungsbereich nur noch **halb** so viel Energie enthält wie der vorige. Die Anteile sind also E, E/2, E/4, … Auch hier gibt es unendlich viele Bereiche. Ist die Gesamtenergie trotzdem unendlich? Begründe und nenne, worauf es für eine endliche oder unendliche Summe tatsächlich ankommt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.2,
+        "learner": 5.6
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Bei 10 K sind alle Beiträge um den Faktor 100 kleiner, denn u_f ∝ T. Das Verhältnis von Bereich zu Bereich bleibt aber 8, weil die Temperatur in Höhe und Breite gleich eingeht und sich beim Vergleich herauskürzt. Die Summe E + 8E + 64E + … wächst also weiter ohne Grenze. Die Gesamtenergie ist unendlich, nur der Startwert E ist kleiner. Allgemein gilt: Für jede Temperatur T > 0 ist k_BT > 0, und die Divergenz bleibt. Nur bei T = 0 wäre alles null.\n\n**b)** Zuordnung f → 3f:\n- Höhe: u_f ∝ f², also bei 3f um den Faktor 3² = 9 höher.\n- Breite: Der Bereich 30–90 THz ist 60 THz breit, der Bereich 10–30 THz nur 20 THz, also dreimal so breit.\n- Energie ≈ Höhe · Breite = 9 · 3 = **Faktor 27**.\n\nDer Faktor ist ein anderer, aber das Ergebnis bleibt gleich: E, 27E, 729E, … wächst über jede Grenze. Die Einteilung ist nur ein Hilfsmittel und ändert nichts an der Divergenz.\n\n**c)** Die Anteile E, E/2, E/4, … ergeben E · (1 + ½ + ¼ + …) = 2E. Die Gesamtenergie ist also **endlich**, obwohl es unendlich viele Bereiche gibt. Kontrolle: Nach 1, 2, 3, 4 Bereichen ist die Summe 1, 1,5, 1,75, 1,875 (in Einheiten von E). Sie nähert sich 2.\n\nEs kommt also nicht auf die Zahl der Bereiche an, sondern darauf, ob die Beiträge der Bereiche schnell genug klein werden. Ist der Faktor von Bereich zu Bereich kleiner als 1 (hier ½), ist die Summe endlich. Ist er größer als 1 (wie bei Rayleigh-Jeans mit 8 oder 27), wächst jeder Beitrag und die Summe ist unendlich. Die Beiträge müssten bei hohen Frequenzen mindestens gegen null gehen, und das tun sie klassisch nicht.\n\nIst das so richtig? Eine Nachfrage: Was ist mit einem Faktor genau 1, also wenn jeder Bereich gleich viel Energie enthält? Ist die Summe dann endlich oder unendlich?",
+      "coach": [
+        "Ja, alles richtig, und sehr sauber begründet:\n\n- **a)** Die Temperatur macht jeden Beitrag kleiner, kürzt sich im Verhältnis aber heraus. Die Divergenz bleibt also für jedes T > 0. ✔\n- **b)** Mit Höhe 9 und Breite 3 kommst du auf Faktor 27. Die Einteilung ist nur ein Werkzeug, das Ergebnis ändert sie nicht. ✔\n- **c)** Bei 1 + ½ + ¼ + … = 2 bleibt die Summe trotz unendlich vieler Bereiche endlich. Entscheidend ist, wie schnell die Beiträge kleiner werden, nicht wie viele Bereiche es gibt. ✔\n\nDu hast also gezeigt, dass ein klassischer Ofen bei jeder Temperatur über null unendlich viel Energie enthalten müsste. Außerdem hast du erklärt, warum das an den wachsenden Beiträgen liegt und nicht an der Zahl der Bereiche. Damit ist **dieses Lernziel** aus meiner Sicht gemeistert und gespeichert. 🎉\n\n**Zu deiner Nachfrage (Faktor genau 1):** Die Summe ist dann **unendlich**. Nach n Bereichen hast du n·E, und das wächst ohne Grenze, nur langsamer als bei 8 oder 27. Dein Satz „die Beiträge müssen mindestens gegen null gehen“ beschreibt also eine *notwendige* Bedingung. Sie allein reicht aber nicht immer: Bei 1 + ½ + ⅓ + ¼ + … gehen die Beiträge gegen null, und die Summe divergiert trotzdem. Bei einem festen Faktor kleiner als 1 von Bereich zu Bereich bist du dagegen auf der sicheren Seite.\n\n**Wie es weitergeht:** Zuerst ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach kommt das nächste Thema: **Die Energiestufen einer Mode mit der thermischen Energie vergleichen**. Dort wird deine Idee mit der Mindestenergie h·f genauer ausgearbeitet.\n\nSollen wir weitermachen, oder hast du erst noch Fragen?"
       ],
       "tools": [
         {
@@ -672,8 +727,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
         "masteredBlockGoals": 2,
@@ -681,24 +736,24 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 7.6,
-        "learner": 8.6
+        "coach": 14.1,
+        "learner": 7.8
       }
     },
     {
-      "index": 5,
+      "index": 7,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die aktuelle Sitzung läuft nach 24 Stunden ab. Bis zum nächsten Mal!"
+        "Alles klar, gute Arbeit heute! Beide Lernziele von heute sind gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal! 👋"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
@@ -707,17 +762,17 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 1.9
+        "coach": 2.7
       }
     },
     {
-      "index": 6,
+      "index": 8,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Zum Start ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach, zum Beispiel „fertig“. Dann machen wir mit deinem Lernziel weiter."
+        "Bevor es weitergeht: In dieser Einheit ist gerade 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem Lernziel weiter."
       ],
       "tools": [
         {
@@ -776,7 +831,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "cardPractice": {
         "cardsRated": 1,
@@ -794,17 +849,17 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 11.2
+        "coach": 12.8
       }
     },
     {
-      "index": 7,
+      "index": 9,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "fertig, die Karte habe ich geübt und bewertet. Dann können wir gern mit dem Lernziel weitermachen.",
+      "learner": "Ich bin mit der Lernkarte fertig und habe mich bewertet. Lass uns jetzt mit meinem Lernziel weitermachen: Die Energiestufen einer Mode mit der thermischen Energie vergleichen.",
       "coach": [
-        "Dein aktives Lernziel: Die Energiestufen einer Mode mit der thermischen Energie vergleichen\n\nZuletzt ging es darum, dass die klassische Vorhersage unendlich viel Energie verlangt. Jetzt suchen wir den Ausweg: Warum bekommen die sehr vielen Moden bei hohen Frequenzen in Wirklichkeit fast keine Energie?\n\nDer Schlüssel ist, dass Licht der Frequenz $f$ seine Energie nur in ganzen Portionen (Photonen) der Größe $hf$ aufnehmen kann. Die Wand hat bei der Temperatur $T$ als typisches Energiemaß $k_BT$.\n\n**Was vermutest du?**\n1. Welche Energien kann eine einzelne Mode dann haben, von der leeren Mode aus gezählt?\n2. Was passiert wohl, wenn eine Portion $hf$ viel größer ist als $k_BT$, und was, wenn sie viel kleiner ist?\n\nEine erste Idee reicht, sie muss noch nicht stimmen. Wenn dir das Thema ganz neu ist, erkläre ich es dir auch gern zuerst an einem Zahlenbeispiel."
+        "Danke, dann geht's weiter.\n\nDein aktives Lernziel: Die Energiestufen einer Mode mit der thermischen Energie vergleichen\n\n**Worum es geht:** Eine Mode des Lichts im Ofen kann nur ganze Photonen enthalten. Jedes Photon trägt die Energie \\(E = hf\\). Die Energie der Mode steigt also in Stufen: \\(0,\\ hf,\\ 2hf,\\ 3hf,\\ \\dots\\). Werte dazwischen gibt es nicht.\n\nOb diese Stufen „groß“ oder „klein“ sind, hängt vom Vergleich mit der thermischen Energie \\(k_BT\\) ab. Dafür nimmt man das Verhältnis\n\n\\[\nx = \\frac{hf}{k_BT}\n\\]\n\n- **\\(x \\ll 1\\):** Viele Stufen passen in \\(k_BT\\). Die Energie wirkt fast stufenlos, die Mode verhält sich **klassisch**.\n- **\\(x \\gg 1\\):** Schon ein einziges Photon kostet ein Vielfaches von \\(k_BT\\). Der Zustand mit einem Photon ist um den Faktor \\(e^{-x}\\) seltener als die leere Mode. Die Mode ist **eingefroren**, also fast immer leer.\n- **\\(x \\approx 1\\):** Die Mode liegt **dazwischen**, der Übergang ist fließend.\n\nZur Orientierung: Bei \\(1000\\,\\mathrm K\\) ist \\(x = 1\\) genau bei \\(f \\approx 20{,}8\\,\\mathrm{THz}\\).\n\n**Zum Einstieg eine Frage an dich:** Warum kann eine Mode nicht erst einmal \\(k_BT\\) „ansparen“ und dann noch mehr, bis es für ein ganzes Photon reicht? Schreib mir deine Idee in ein, zwei Sätzen. Du kannst auch gern direkt nachfragen, wenn dir an der Erklärung oben etwas unklar ist."
       ],
       "tools": [
         {
@@ -848,8 +903,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
         "masteredBlockGoals": 2,
@@ -857,25 +912,25 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 9.2,
-        "learner": 3.1
+        "coach": 13.9,
+        "learner": 2
       }
     },
     {
-      "index": 8,
+      "index": 10,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Meine Vermutung: Die Mode kann nur die Energien 0, hf, 2hf, 3hf, … haben, also E = n·hf. Ist hf viel größer als k_BT, reicht die thermische Energie meist nicht mal für die erste Portion und die Mode bleibt fast immer leer; ist hf viel kleiner, merkt man die Stufen kaum und es kommt wieder ungefähr k_BT heraus wie klassisch.",
+      "learner": "Meine Idee: Die Energie einer Mode kommt nur in ganzen Portionen hf vor, ein halbes Photon gibt es nicht. Ansparen geht deshalb nicht, weil die Mode die Energie nicht in kleinen Teilen \"zwischenspeichern\" kann. Entweder stellt ihr die Umgebung eine ganze Portion hf auf einmal bereit, oder die Mode bleibt auf der Stufe, auf der sie ist. Kleine Energieübertragungen von etwa k_BT reichen nicht, wenn hf viel größer ist.\n\nZur Kontrolle der 20,8 THz: x = 1 heißt f = k_BT/h = 1,381·10⁻²⁰ / 6,626·10⁻³⁴ ≈ 2,08·10¹³ Hz, also 20,8 THz. Das passt.\n\nEine Frage dazu: Der Faktor e^(-x) für den Zustand mit einem Photon, woher kommt der genau? Ist das die Boltzmann-Wahrscheinlichkeit, also e^(-E/k_BT) mit E = hf?",
       "coach": [
-        "Deine Vermutung trifft den Kern. Die Energien sind $E = n\\cdot hf$ mit $n = 0, 1, 2, \\dots$, dazwischen gibt es nichts. Gut ist auch dein „meist“: $k_BT$ ist keine Obergrenze, eine große Portion kommt nur selten vor. Und bei kleinen Stufen erhält man im Mittel wieder ungefähr das klassische $k_BT$.\n\nZum Messen von „viel größer“ oder „viel kleiner“ dient das Verhältnis\n\n$$x=\\frac{hf}{k_BT}$$\n\n**Jetzt wende es selbst an.** Verwende $h = 6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$ und $k_B = 1{,}381\\cdot10^{-23}\\,\\mathrm{J/K}$.\n\nBerechne $x$ und beurteile jeweils, ob sich die Mode eher klassisch verhält oder eingefroren ist:\n\n- **a)** $f = 0{,}5\\,\\mathrm{THz}$ bei $T = 300\\,\\mathrm K$\n- **b)** $f = 30\\,\\mathrm{THz}$ bei $T = 300\\,\\mathrm K$\n- **c)** dieselbe Mode mit $30\\,\\mathrm{THz}$ bei $T = 6000\\,\\mathrm K$\n\nBegründe kurz, was sich von b) nach c) ändert und was für die Mode gleich bleibt."
+        "Deine Idee stimmt. Die Mode hat zwischen \\(0\\) und \\(hf\\) keinen Zustand, in dem sie Energie „parken“ könnte. Also wird entweder eine ganze Portion übertragen oder gar nichts. Deine Kontrollrechnung ist auch richtig: \\(f = k_BT/h \\approx 2{,}08\\cdot10^{13}\\,\\mathrm{Hz}\\).\n\nEine kleine Präzisierung: \\(k_BT\\) ist nur eine **typische Größenordnung**, keine Obergrenze. Auch Portionen von \\(3k_BT\\) oder sogar \\(20k_BT\\) kommen vor, nur sehr selten. Genau darum geht es in deiner Frage.\n\n**Zu deiner Frage: Ja, das ist der Boltzmann-Faktor.** Im thermischen Gleichgewicht ist ein Zustand mit der Energie \\(E\\) proportional zu \\(e^{-E/(k_BT)}\\) wahrscheinlich. Zu jeder Photonenzahl \\(n\\) gehört genau ein Zustand der Mode, mit der Energie \\(E_n = n\\,hf\\). Damit gilt:\n\n\\[\n\\frac{P(n=1)}{P(n=0)} = \\frac{e^{-hf/(k_BT)}}{e^{0}} = e^{-x}\n\\]\n\nEs ist also ein **Verhältnis** zweier Wahrscheinlichkeiten: Der Ein-Photon-Zustand kommt \\(e^{-x}\\)-mal so oft vor wie der leere. Allgemein gilt \\(P(n)/P(0) = e^{-nx}\\). Weil jede Stufe nur einen Zustand hat, steht vor dem Exponentialfaktor kein Zusatzfaktor.\n\n---\n\n**Aufgabe (bitte allein lösen):**\n\n**a)** Bei \\(T = 1000\\,\\mathrm K\\): Berechne \\(x\\) für die Frequenzen \\(2\\,\\mathrm{THz}\\), \\(25\\,\\mathrm{THz}\\) und \\(150\\,\\mathrm{THz}\\). Ordne jede Mode ein: klassisch, eingefroren oder dazwischen? Begründe kurz, wie oft der Ein-Photon-Zustand im Vergleich zum leeren vorkommt.\n\n**b)** Nimm jetzt die Mode mit \\(150\\,\\mathrm{THz}\\) und erhitze den Ofen auf \\(T = 6000\\,\\mathrm K\\). Wie ändert sich die Einordnung, und warum?"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
         "masteredBlockGoals": 2,
@@ -883,18 +938,18 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 8.4,
-        "learner": 3.8
+        "coach": 11.1,
+        "learner": 4.2
       }
     },
     {
-      "index": 9,
+      "index": 11,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**a)** f = 0,5 THz, T = 300 K\nhf = 6,626·10⁻³⁴ J s · 5·10¹¹ Hz = 3,31·10⁻²² J\nk_BT = 1,381·10⁻²³ J/K · 300 K = 4,14·10⁻²¹ J\n**x ≈ 0,080**. Das ist viel kleiner als 1, also verhält sich die Mode praktisch klassisch.\n\n**b)** f = 30 THz, T = 300 K\nhf = 6,626·10⁻³⁴ · 3·10¹³ = 1,99·10⁻²⁰ J\n**x = 1,99·10⁻²⁰ / 4,14·10⁻²¹ ≈ 4,8**. Das ist deutlich größer als 1, die Mode ist also weitgehend eingefroren. Ganz tot ist sie nicht, aber schon die erste Stufe wird nur selten erreicht.\n\n**c)** f = 30 THz, T = 6000 K\nk_BT = 1,381·10⁻²³ · 6000 = 8,29·10⁻²⁰ J\n**x = 1,99·10⁻²⁰ / 8,29·10⁻²⁰ ≈ 0,24**. Das ist kleiner als 1, die Mode verhält sich also eher klassisch, wenn auch nicht so gut wie in a).\n\n**Von b) nach c):** Gleich bleiben die Mode selbst, ihre Frequenz und damit die Stufengröße hf. Es ändert sich nur k_BT: Die Temperatur ist 20-mal so hoch, also wird x 20-mal kleiner (4,8 / 20 = 0,24, das passt als Probe). Die Stufen sind dann klein gegen die thermische Energie, und die Mode „taut auf“. Ob eine Mode eingefroren ist, hängt also nicht nur von f ab, sondern vom Verhältnis f/T.",
+      "learner": "**a)** Ich nutze x = hf/(k_BT) mit k_BT = 1,381·10⁻²⁰ J bei 1000 K. Ich rechne mit x = f / 20,8 THz (siehe oben: f = k_BT/h ≈ 20,8 THz).\n\n- **2 THz:** x = 2 / 20,8 ≈ 0,096. Das ist viel kleiner als 1, also **klassisch**. Der Ein-Photon-Zustand kommt e^(-0,096) ≈ 0,91-mal so oft vor wie der leere, also fast genauso oft. Die Stufen sind klein gegen k_BT.\n- **25 THz:** x = 25 / 20,8 ≈ 1,20. Das liegt nahe bei 1, also **dazwischen**. Der Ein-Photon-Zustand kommt e^(-1,20) ≈ 0,30-mal so oft vor wie der leere, also etwa ein Drittel so oft.\n- **150 THz:** x = 150 / 20,8 ≈ 7,2. Das ist viel größer als 1, also **eingefroren**. Der Ein-Photon-Zustand kommt e^(-7,2) ≈ 7,5·10⁻⁴-mal so oft vor wie der leere, also etwa einmal pro 1300 leere Zustände.\n\nKontrolle: e^(-7,2) = e^(-7) · e^(-0,2) ≈ 9,1·10⁻⁴ · 0,82 ≈ 7,5·10⁻⁴. Das passt. Das stimmt auch mit der Rechnung von vorhin überein (100 THz ≈ 4,8 k_BT).\n\n**b)** Bei T = 6000 K ist k_BT sechsmal so groß, also ist f = k_BT/h ≈ 6 · 20,8 ≈ 125 THz. Für die Mode mit 150 THz gilt jetzt:\n\nx = 150 / 125 ≈ 1,2.\n\nSie liegt also **dazwischen** und ist nicht mehr eingefroren. Der Ein-Photon-Zustand kommt jetzt e^(-1,2) ≈ 0,30-mal so oft vor wie der leere, statt etwa 7,5·10⁻⁴-mal. Das ist rund 400-mal häufiger.\n\nBegründung: Die Stufe hf = 150 THz · h ist gleich geblieben, aber die thermische Energie ist auf das Sechsfache gewachsen. Dadurch wird die Portion hf im Vergleich zu k_BT kleiner, x sinkt von 7,2 auf 1,2, und die Umgebung kann die Portion viel öfter bereitstellen.\n\nEine Nachfrage: Heißt „eingefroren“ bei x ≈ 7 wirklich, dass die Mode fast nie Energie hat, oder muss ich auch die höheren Zustände (n = 2, 3, …) mitzählen, um die Wahrscheinlichkeit ehrlich anzugeben?",
       "coach": [
-        "**Alles richtig. Aus meiner Sicht beherrschst du dieses Lernziel, und das ist gespeichert.**\n\n- Du hast die möglichen Energien $n\\cdot hf$ selbst angegeben.\n- Deine Werte $x \\approx 0{,}080$, $4{,}8$ und $0{,}24$ stimmen, ebenso die Einordnungen. Auch die Abstufung passt: c) ist klassischer als b), aber weniger gut als a).\n- Du hast klar erkannt, dass beim Erwärmen die Stufe $hf$ gleich bleibt und nur $k_BT$ wächst. Entscheidend ist also $f/T$.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit der „Abschlussaufgabe · Woran die klassische Physik scheitert“ weitermachen. Das ist eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Energiestufen?"
+        "Sehr gut gelöst. Du hast alle drei Fälle richtig über \\(x\\) eingeordnet: klassisch, dazwischen und eingefroren. Die Boltzmann-Verhältnisse hast du korrekt berechnet und sinnvoll gedeutet. In b) hast du richtig erkannt, dass die Stufe \\(hf\\) gleich bleibt, während \\(k_BT\\) wächst. Dadurch sinkt \\(x\\) von 7,2 auf 1,2, und der Ein-Photon-Zustand wird rund 400-mal häufiger. Damit ist das Lernziel **„Die Energiestufen einer Mode mit der thermischen Energie vergleichen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\n**Zu deiner Nachfrage:** Die höheren Zustände kannst du ehrlich mitzählen, und das Ergebnis bleibt praktisch gleich. Es gilt \\(P(n)/P(0) = e^{-nx}\\). Die Summe aller Verhältnisse ist eine geometrische Reihe:\n\n\\[\n1 + e^{-x} + e^{-2x} + \\dots = \\frac{1}{1-e^{-x}}\n\\]\n\nDaraus folgen \\(P(0) = 1 - e^{-x}\\) und \\(P(n \\ge 1) = e^{-x}\\), und zwar **exakt**.\n\nFür \\(x = 7{,}2\\) heißt das: Die Mode hat mit Wahrscheinlichkeit \\(\\approx 7{,}5\\cdot10^{-4}\\) überhaupt Energie. Der Anteil von \\(n = 2\\) beträgt nur \\(e^{-14{,}4} \\approx 5{,}6\\cdot10^{-7}\\) und ist völlig vernachlässigbar. „Eingefroren“ bedeutet also wirklich: fast immer leer. Bei kleinem \\(x\\) wäre das anders, dort tragen viele Stufen merklich bei.\n\n**Wie es weitergeht:** Als Nächstes ist wieder 1 Lernkarte dieser Einheit fällig. Danach kommt die **Abschlussaufgabe · Energie in Portionen**.\n\nSollen wir weitermachen, oder hast du noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -933,8 +988,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -942,18 +997,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 7.2,
-        "learner": 7.1
+        "coach": 15,
+        "learner": 7.9
       }
     },
     {
-      "index": 10,
+      "index": 12,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Gern, lass uns mit der Karte weitermachen. Zu den Energiestufen habe ich gerade keine Frage.",
+      "learner": "Danke für die klare Erklärung, vor allem die geometrische Reihe: Dass P(n ≥ 1) = e^(-x) exakt gilt und die höheren Zustände bei x = 7,2 vernachlässigbar sind, beantwortet meine Frage. Ja, gerne, lass uns weitermachen. Ich bin bereit für die Lernkarte und danach für die Abschlussaufgabe „Energie in Portionen“.",
       "coach": [
-        "Es ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „fertig“. Dann geht es mit dem nächsten Schritt weiter."
+        "Prima! In dieser Einheit ist jetzt 1 Lernkarte fällig. Du kannst sie in der Kartenansicht üben.\n\nGib mir Bescheid, wenn du fertig bist. Danach starten wir die **Abschlussaufgabe · Energie in Portionen**."
       ],
       "tools": [
         {
@@ -977,8 +1032,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -995,18 +1050,18 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 3.7,
-        "learner": 2.9
+        "coach": 6.1,
+        "learner": 2.5
       }
     },
     {
-      "index": 11,
+      "index": 13,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "fertig, die Karte habe ich geübt und bewertet. Dann können wir gern mit der Abschlussaufgabe weitermachen.",
+      "learner": "Ich bin mit der Lernkarte fertig und habe mich bewertet. Lass uns jetzt mit der Abschlussaufgabe starten: Energie in Portionen.",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Woran die klassische Physik scheitert\n\nDas ist wie eine Klassenarbeit: Du bearbeitest alles allein und gibst es **einmal vollständig** ab. Vorher prüfe oder bestätige ich keine Teile. Maximal sind **10 Punkte** möglich.\n\n---\n\n**1.** Ein geschlossener dunkler Raum ist mit seinen Wänden im thermischen Gleichgewicht und hat die Temperatur $300\\,\\mathrm K$. Nimm an, die klassische Physik gelte für das Licht darin ohne Einschränkung.\n\n- **a)** Leite daraus $u_f$ her. Die Modendichte darfst du als bekannt benutzen. Begründe dabei, warum jede Mode im Mittel dieselbe Energie hat und wie groß sie ist.\n- **b)** Vergleiche die klassische Strahlungsenergie zwischen $100$ und $300\\,\\mathrm{THz}$ mit der zwischen $300$ und $900\\,\\mathrm{THz}$. Setze den Vergleich fort und zeige, zu welcher unsinnigen Folgerung er führt.\n- **c)** Sichtbares Licht liegt zwischen etwa $400$ und $750\\,\\mathrm{THz}$. Was müsstest du nach dieser Rechnung in dem dunklen Raum bemerken? Begründe.\n\n**2.**\n- **a)** Berechne $x$ für eine Mode mit $30\\,\\mathrm{THz}$ bei $300\\,\\mathrm K$. Vergleiche, wie oft die Mode genau ein Photon enthält und wie oft sie leer ist.\n- **b)** Ein Radiosender benutzt $100\\,\\mathrm{MHz}$. Verhält sich eine Mode dieser Frequenz bei $300\\,\\mathrm K$ klassisch? Begründe mit einer Zahl.\n- **c)** Bei welcher Temperatur ist für die Mode mit $30\\,\\mathrm{THz}$ die erste Stufe gerade so hoch wie die thermische Energie?\n\n**3.** Zwei Erklärungen, warum der Raum bei hohen Frequenzen doch keine riesige Energie enthält:\n- Erklärung A: „Bei hohen Frequenzen gibt es weniger Moden.“\n- Erklärung B: „Kein Photon kann mehr Energie haben als $k_BT$.“\n\nWiderlege beide. Gib dann die richtige Erklärung. Geh dabei auch darauf ein, warum es nicht schadet, dass die Zahl der Moden mit der Frequenz wächst.\n\n---\n\n**Hinweise zur Bearbeitung:**\n- Schreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung.\n- Rechne mit gerundeten Werten, wo es sich anbietet. Kleine Abweichungen durch Runden kosten nichts.\n- Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n- Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$."
+        "Dein aktives Lernziel: Abschlussaufgabe · Energie in Portionen\n\nSo läuft die Abschlussaufgabe ab, wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst am Ende **einmal** alles zusammen ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**1.** Ein großer Ofen mit der Temperatur \\(300\\,\\mathrm K\\) ist ganz mit Glas gefüllt. Nimm an, dass Licht darin bei jeder Frequenz mit der Geschwindigkeit \\(v=c/1{,}5\\) läuft und dass das Glas sonst keine Rolle spielt. Für das Licht gelte die klassische Physik ohne Einschränkung.\n\n**a)** Leite her, wie viel Energie je Volumen und Bandbreite das Licht im Glas dann bei der Frequenz \\(f\\) hat. Die Modendichte für einen leeren Ofen darfst du als bekannt benutzen. Erkläre aber, warum und wie stark sie sich im Glas ändert; eine Formel allein genügt dafür nicht. Begründe auch, warum jede Mode im Mittel dieselbe Energie hat und wie groß diese Energie ist. Wievielmal so viel Energie je Volumen und Bandbreite hat das Licht bei der Frequenz \\(f\\) im Glas wie in einem leeren Ofen gleicher Temperatur?\n\n**b)** Jemand lässt einen Computer ausrechnen, wie viel Energie je Kubikmeter das Licht im Glas klassisch insgesamt hat. Das Programm addiert die Energien aller schmalen Frequenzbänder von null bis zu einer Grenze \\(F\\). Zuerst ist \\(F=1000\\,\\mathrm{THz}\\), und er meint: „Was darüber liegt, macht nur noch wenig aus.“ Oberhalb welcher Frequenz liegt die Hälfte der berechneten Energie? Auf das Wievielfache wächst das Ergebnis, wenn er die Grenze \\(F\\) verdoppelt? Begründe beides, zum Beispiel indem du Frequenzbereiche miteinander vergleichst. Was folgt daraus für seine Meinung und für die gesamte Energie, die das Licht nach der klassischen Physik haben müsste?\n\n**c)** Sichtbares Licht liegt zwischen etwa \\(430\\) und \\(750\\,\\mathrm{THz}\\). Was müsstest du nach der klassischen Physik in einem gewöhnlichen dunklen Zimmer mit \\(300\\,\\mathrm K\\) bemerken? Begründe.\n\n**2.** Auch in einem Kristall gibt es Schwingungen. In einem einfachen Modell von Einstein aus dem Jahr 1907 schwingt jedes Atom um seinen Platz, alle Atome mit derselben Frequenz \\(f\\), und die Energie einer solchen Schwingung kann sich nur in ganzen Portionen \\(hf\\) ändern. Die Modelldaten sind \\(f=1{,}5\\,\\mathrm{THz}\\) für Blei und \\(f=27\\,\\mathrm{THz}\\) für Diamant.\n\n**a)** Messungen bei Zimmertemperatur zeigen: Um ein Stück Blei ein wenig zu erwärmen, braucht man je Atom ungefähr so viel Energie, wie die klassische Physik vorhersagt. Bei Diamant ist es nur rund ein Viertel davon. Vergleiche für beide Kristalle bei \\(300\\,\\mathrm K\\) mit einer Zahl, wie groß die Portionen gegen die thermische Energie sind. Beurteile damit, ob sich die Schwingungen klassisch verhalten, weitgehend eingefroren sind oder dazwischen liegen. Beschreibe dann für beide Kristalle, was beim Erwärmen mit den meisten Schwingungen geschieht, und erkläre so, warum der Diamant dabei so viel weniger Energie aufnimmt als das Blei.\n\n**b)** Betrachte im Diamant bei \\(300\\,\\mathrm K\\) eine einzelne dieser Schwingungen. Zu jeder Zahl von Portionen gehört genau ein Zustand. Wie oft ist sie mit genau einer Portion angeregt, verglichen damit, wie oft sie im Grundzustand ist?\n\n**c)** Bei welcher Temperatur sind die Schwingungen im Blei ebenso stark eingefroren wie die im Diamant bei \\(300\\,\\mathrm K\\)?\n\n**3.** Jemand hält auch ganze Energieportionen nicht für die Lösung und wendet ein: „Selbst in einer Mode sehr hoher Frequenz steckt ab und zu eine Portion. Solche Moden gibt es unendlich viele. Also müsste in einem Ofen trotzdem unendlich viel Energie stecken.“\n\n**a)** Stell dir zuerst eine Welt vor, in der die Portionen bei jeder Frequenz gleich groß sind, nämlich \\(\\varepsilon\\), und in der \\(\\varepsilon\\) viel größer ist als \\(k_BT\\). Erkläre, warum dort eine einzelne Mode im Gleichgewicht fast immer leer ist, obwohl die Wand insgesamt viel mehr Energie hat als \\(\\varepsilon\\). Zeige dann, dass der Einwand in dieser Welt trotzdem richtig ist.\n\n**b)** In Wirklichkeit ist eine Portion \\(hf\\) groß. Prüfe den Einwand jetzt an zwei schmalen Bändern in einem leeren Ofen. Das erste liegt um die Frequenz, bei der \\(hf=10\\,k_BT\\) ist. Das zweite liegt um die doppelte Frequenz und ist doppelt so breit. Wie ändern sich vom ersten zum zweiten Band die Zahl der Moden, die Energie je Photon und der Anteil der Moden mit einem Photon? Moden mit zwei oder mehr Photonen sind hier so selten, dass du sie weglassen darfst. Wie viel Energie enthält das zweite Band also, verglichen mit dem ersten? Teile nun alle Frequenzen ab \\(hf=10\\,k_BT\\) in Bereiche, die jeweils doppelt so weit reichen wie der vorige. Begründe, warum sich der Vergleich der beiden Bänder auf ganze Bereiche überträgt und was daraus für die gesamte Energie im Ofen folgt.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: \\(h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\), \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n---\n\nLass dir Zeit. Wenn du fertig bist, gib alles zusammen ab."
       ],
       "tools": [
         {
@@ -1037,8 +1092,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "87351059-d471-5fd3-a673-9cb832b9c456",
         "masteredBlockGoals": 3,
@@ -1046,18 +1101,18 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 9.9,
-        "learner": 3
+        "coach": 23.3,
+        "learner": 2.1
       }
     },
     {
-      "index": 12,
+      "index": 14,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Abschlussaufgabe, meine Abgabe**\n\n**1a)** Jede Mode ist eine stehende Welle und verhält sich wie ein harmonischer Oszillator. Sie hat zwei quadratische Energiebeiträge (elektrisches Feld ∝ E², magnetisches Feld ∝ B²). Im thermischen Gleichgewicht bekommt nach dem Gleichverteilungssatz jeder quadratische Beitrag im Mittel ½k_BT, unabhängig von der Frequenz. Also hat jede Mode ⟨E⟩ = k_BT. Die Polarisation steckt schon in der Modendichte g(f) = 8πf²/c³.\n\nu_f = g(f)·⟨E⟩ = 8πf²k_BT/c³\n\n**1b)** Energie pro Volumen zwischen a und b: u = (8πk_BT/(3c³))·(b³ − a³)\n\nBei 300 K ist k_BT = 4,14·10⁻²¹ J und der Vorfaktor 8πk_BT/(3c³) ≈ 1,284·10⁻⁴⁵ J s³/m³.\n\n- 100 bis 300 THz: b³ − a³ = 2,6·10⁴³ Hz³, also u₁ ≈ 0,033 J/m³\n- 300 bis 900 THz: b³ − a³ = 7,02·10⁴⁴ Hz³, also u₂ ≈ 0,90 J/m³\n\nu₂/u₁ = 27 (dreifache Breite mal neunfache mittlere Modendichte). Jeder weitere dreimal so weit reichende Bereich enthält wieder 27-mal so viel: u_ges ≥ u₁·(1 + 27 + 27² + …). Die Beiträge werden nicht kleiner, sondern wachsen, also wächst die Summe über jede Grenze. Der Raum müsste unendlich viel Energie enthalten, und das ist unsinnig.\n\n**1c)** (750³ − 400³)·10³⁶ Hz³ = 3,58·10⁴⁴ Hz³, also u ≈ 0,46 J/m³ allein im sichtbaren Bereich. Zum Vergleich: Direktes Sonnenlicht (ca. 1000 W/m²) hat eine Energiedichte von etwa I/c ≈ 3·10⁻⁶ J/m³. Der „dunkle“ Raum müsste also grell leuchten, mehr als 100 000-mal so dicht mit Licht gefüllt wie bei Sonnenschein. Tatsächlich ist er dunkel.\n\n**2a)** hf = 6,626·10⁻³⁴·3·10¹³ = 1,99·10⁻²⁰ J, also x = hf/(k_BT) = 1,99·10⁻²⁰ / 4,14·10⁻²¹ ≈ 4,8.\n\nDie Häufigkeit eines Zustands geht mit dem Boltzmann-Faktor e^(−E/k_BT):\nP(1)/P(0) = e^(−x) = e^(−4,8) ≈ 0,0082\n\nDie Mode enthält also nur etwa 1-mal genau ein Photon auf rund 120-mal leer.\n\n**2b)** x = 6,626·10⁻³⁴·1·10⁸ / 4,14·10⁻²¹ ≈ 1,6·10⁻⁵. Das ist viel kleiner als 1, die Stufen merkt man nicht, die Mode verhält sich klassisch.\n\n**2c)** hf = k_BT, also T = hf/k_B = 1,99·10⁻²⁰ / 1,38·10⁻²³ ≈ 1440 K. Probe: 4,8·300 K = 1440 K.\n\n**3.**\n**A ist falsch:** Die Modendichte 8πf²/c³ wächst mit f². Bei hohen Frequenzen gibt es mehr Moden, nicht weniger.\n\n**B ist falsch:** k_BT ist keine Obergrenze, sondern nur das typische Energiemaß. Die 30-THz-Mode bei 300 K hat hf = 4,8·k_BT und enthält trotzdem manchmal ein Photon (2a). Solche Portionen sind nur selten.\n\n**Richtig:** Eine Mode kann nur die Energien n·hf haben. Deren Wahrscheinlichkeit ist proportional zu e^(−nx). Mit q = e^(−x) ist P(n) = (1 − q)·qⁿ und die mittlere Photonenzahl q/(1 − q), also\n\n⟨E⟩ = hf/(e^x − 1)\n\nFür x ≪ 1 ist e^x − 1 ≈ x, es kommt k_BT heraus (klassisch). Für x ≫ 1 ist ⟨E⟩ ≈ hf·e^(−x), also fast null: Die Mode ist eingefroren.\n\nDass die Zahl der Moden wächst, schadet nicht, weil sie nur wie f² wächst, die mittlere Energie pro Mode aber exponentiell abfällt. Für große f ist u_f ∝ f³·e^(−hf/(k_BT)), und die Exponentialfunktion gewinnt gegen jede Potenz. Deshalb geht u_f gegen null und die Gesamtenergie bleibt endlich. Beispiel: Bei 500 THz und 300 K ist x ≈ 80 und e^(−80) ≈ 2·10⁻³⁵. Deshalb ist der Raum dunkel.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "**Abgabe: Energie in Portionen**\n\n**1a)** Im Glas ist die Lichtgeschwindigkeit v = c/n mit n = 1,5. Die Wellenlänge bei gegebenem f ist λ = v/f, also 1,5-mal kürzer als im Vakuum. Im Hohlraum passen deshalb mehr stehende Wellen in dasselbe Frequenzintervall. Die Modendichte hängt von c³ ab, im Glas steht dort v³:\n\ng(f) = 8πf²/v³ = 8πf² n³/c³ (der Faktor 8π enthält die zwei Polarisationen).\n\nJede Mode hat zwei quadratische Energiebeiträge, einen elektrischen und einen magnetischen. Nach dem Gleichverteilungssatz bekommt jeder im Mittel ½k_BT. Das gilt bei jeder Frequenz, weil klassisch jede Energie möglich ist. Also ist ⟨E⟩ = k_BT, unabhängig von f.\n\nu_f = g·⟨E⟩ = 8π n³ f² k_BT / c³ = 8π f² k_BT / v³\n\nMit k_BT = 1,38·10⁻²³ · 300 = 4,14·10⁻²¹ J gilt:\n\nu_f(Glas) / u_f(Vakuum) = n³ = 1,5³ = **3,375**\n\n**1b)** Die Energie bis zur Grenze F ist die Fläche unter u_f ∝ f². Sie wächst also mit F³:\n\nU(F) ∝ F³/3\n\n- Die Hälfte der Energie liegt oberhalb von F·2^(-1/3). Denn U(f₀)/U(F) = (f₀/F)³ = ½ ergibt f₀ = 1000 · 0,794 THz ≈ **794 THz**.\n- Verdoppelt man F, wächst das Ergebnis um den Faktor 2³ = **8**.\n- Das passt zum Vergleich der Bereiche. Ordnet man jedem f im Bereich F/2 bis F die Frequenz 2f im Bereich F bis 2F zu, ist die Höhe 4-mal und die Breite 2-mal so groß. Jeder Verdopplungsbereich hat also 8-mal so viel Energie wie der vorige. Der Bereich 500–1000 THz enthält damit 7/8 der berechneten Energie.\n\nSeine Meinung ist falsch: Gerade das, was darüber liegt, macht den größten Teil aus. Jede neue Obergrenze bringt 8-mal mehr Energie. Die Folge E, 8E, 64E, … hat keine Obergrenze, die klassische Gesamtenergie wäre also **unendlich** (Ultraviolettkatastrophe).\n\n**1c)** Klassisch müsste das Zimmer bei 300 K im Sichtbaren sehr hell leuchten. Eine Abschätzung im Vakuum, für das Glas gilt der Faktor 3,375 mehr:\n\nU = 8π k_BT (750³ − 430³)·10³⁶ / (3c³)\n\nMit 750³ − 430³ ≈ 3,43·10⁸ und 8π k_BT/(3c³) ≈ 1,29·10⁻⁴⁵ erhalte ich U ≈ 0,4 J/m³. Das ist etwa 10⁵-mal die Energiedichte des Sonnenlichts. Wegen der Divergenz kämen noch UV-, Röntgen- und Gammastrahlung dazu, das Zimmer wäre also tödlich. Wirklich ist es dunkel.\n\n**2a)** Mit k_BT = 4,14·10⁻²¹ J gilt:\n\n- **Blei:** hf = 6,626·10⁻³⁴ · 1,5·10¹² = 9,9·10⁻²² J, also x = hf/k_BT ≈ **0,24**. Die Portion ist klein gegen k_BT, die Schwingungen sind weitgehend klassisch. Das passt zur Messung.\n- **Diamant:** hf = 6,626·10⁻³⁴ · 27·10¹² = 1,79·10⁻²⁰ J, also x ≈ **4,3**. Die Portion ist ein Mehrfaches von k_BT, die Schwingungen sind weitgehend eingefroren.\n\nBeim Erwärmen steigt k_BT etwas. Im Blei nehmen fast alle Schwingungen die kleinen Portionen auf. Die mittlere Energie wächst wie klassisch um etwa k_B pro ΔT und Schwingung. Im Diamant bleiben die meisten Schwingungen im Grundzustand, weil schon eine Portion mehrere k_BT kostet. Mit der Erwärmung wird nur bei wenigen Schwingungen eine Portion angeregt (Wahrscheinlichkeit ~e⁻ˣ). Deshalb nimmt der Diamant nur etwa ein Viertel der klassischen Energie auf.\n\n**2b)** P(1)/P(0) = e^(−x) = e^(−4,32) ≈ **0,013**, also etwa 1/75. Die Schwingung ist nur etwa einmal pro 75 Fälle im Grundzustand mit einer Portion angeregt.\n\n**2c)** Gleiches x heißt gleiches hf/k_BT. Für Blei gilt T = hf/(k_B · 4,32) = 9,94·10⁻²² / (1,38·10⁻²³ · 4,32) ≈ **16,7 K**. Kontrolle: 300 K · 1,5/27 = 16,7 K.\n\n**3a)** Ist ε ≫ k_BT, gilt P(n ≥ 1) = e^(−ε/k_BT) ≪ 1. Die Mode ist fast immer leer, weil die Umgebung eine ganze Portion ε auf einmal liefern müsste. Die Wand hat zwar insgesamt viel mehr Energie, sie verteilt sie aber auf sehr viele Freiheitsgrade. Für eine einzelne Mode ist die Portion trotzdem ein seltenes Ereignis.\n\nDer Einwand stimmt in dieser Welt trotzdem. Jede Mode hat im Mittel die gleiche kleine, aber positive Energie ⟨E⟩ = ε e^(−ε/k_BT)/(1−e^(−ε/k_BT)) > 0, unabhängig von f. Die Zahl der Moden wächst wie f². Also gilt u_f ∝ f², und die Verdopplungsbereiche liefern wieder den Faktor 8. Die Summe ist unendlich.\n\n**3b)** Band 1 liegt bei f₁ mit hf₁ = 10k_BT (x = 10), Band 2 bei 2f₁ (x = 20) und ist doppelt so breit.\n\n- **Zahl der Moden:** ∝ f²·Δf, also 4 · 2 = **8-mal** so viele.\n- **Energie je Photon:** hf, also **2-mal** so viel.\n- **Anteil der Moden mit Photon:** e^(−20)/e^(−10) = e^(−10) ≈ **4,5·10⁻⁵**, also 4,5·10⁻⁵-mal so groß wie in Band 1.\n\nDie Energie des zweiten Bandes im Vergleich zum ersten ist damit\n\n8 · 2 · e^(−10) = 16 e^(−10) ≈ 7,3·10⁻⁴.\n\nDas sind etwa 1/1400.\n\nÜbertragung auf ganze Bereiche: Ich ordne jedem f im Bereich ab x ≥ 10 die Frequenz 2f im nächsten Bereich zu. Für die Energiedichte pro Frequenz gilt u_f ∝ f³ e^(−x). Bei 2f ist das 8·e^(−x)-mal so viel wie bei f. Die Breite ist doppelt so groß. Das Verhältnis der Bereiche ist also 16 e^(−x) mit x ≥ 10, und damit höchstens 16 e^(−10) < 10⁻³. Jeder Bereich enthält weniger als ein Tausendstel der Energie des vorigen Bereichs.\n\nDie Summe ist dann kleiner als E₀(1 + 10⁻³ + 10⁻⁶ + …) ≈ 1,001·E₀ und damit **endlich**. Das gilt trotz unendlich vieler Moden. Entscheidend ist, dass der Faktor von Bereich zu Bereich kleiner als 1 ist, und zwar sogar immer kleiner. Die Energie im Ofen ist nach Planck endlich, die Ultraviolettkatastrophe verschwindet. Der Einwand ist in der wirklichen Welt widerlegt.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "**Bestanden mit 10 von 10 Punkten.** Aus meiner Sicht beherrschst du die Abschlussaufgabe, und das ist gespeichert.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | $k_BT$ über zwei quadratische Beiträge begründet, mit der Modendichte multipliziert | 2,25 / 2,25 |\n| 1b | Faktor $27$, fortgesetzt bis zur unbegrenzt großen Energie | 2,25 / 2,25 |\n| 1c | Der Raum müsste von selbst hell leuchten | 0,5 / 0,5 |\n| 2a | $x \\approx 4{,}8$ und Verhältnis $0{,}0082$, etwa 1 zu 120 | 0,75 / 0,75 |\n| 2b | Klassisches Verhalten mit $x \\approx 1{,}6\\cdot10^{-5}$ belegt | 0,25 / 0,25 |\n| 2c | $T \\approx 1440\\,\\mathrm K$ | 0,5 / 0,5 |\n| 3, A | Mit der wachsenden Modendichte widerlegt | 0,25 / 0,25 |\n| 3, B | $k_BT$ ist keine Obergrenze | 0,5 / 0,5 |\n| 3, Erklärung | Ganze Portionen $hf$, bei $hf \\gg k_BT$ eingefroren | 2,25 / 2,25 |\n| 3, Wachstum | Der exponentielle Abfall gewinnt gegen $f^2$ | 0,5 / 0,5 |\n\n**Im Vergleich zur Musterlösung**\n- **1c:** Dein Vergleich mit der Energiedichte des Sonnenlichts war nicht verlangt, zeigt aber gut, wie absurd das klassische Ergebnis ist.\n- **3:** Die Musterlösung erklärt die leeren Moden so: Für eine große Portion müsste die Wand eine Energie abgeben, die sie sehr viele Möglichkeiten zur Energieverteilung kostet. Du hast stattdessen mit dem Boltzmann-Faktor argumentiert, was gleichwertig ist.\n- **3:** Mit $\\langle E\\rangle = hf/(e^x-1)$ bist du schon über die Aufgabe hinausgegangen.\n\nAls Nächstes wählst du hier im Chat einen neuen Lernbereich, denn im aktuellen ist nichts mehr offen. Soll ich dir die Bereiche zeigen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+        "Du hast die **Abschlussaufgabe · Energie in Portionen** bestanden, mit **12 von 12 Punkten**. Sie ist als gemeistert gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| 1a) Gleichverteilung und Modendichte im Glas | 2,25 / 2,25 | Du nennst die zwei quadratischen Beiträge (elektrisch und magnetisch) mit je ½ k_BT, also k_BT unabhängig von f. Du begründest die höhere Modendichte damit, dass die Wellenlänge kürzer ist und deshalb mehr stehende Wellen hineinpassen. Daraus folgen u_f = 8πf²k_BT/v³ und der Faktor 3,375. |\n| 1b) Wachsende Bereiche | 2,25 / 2,25 | U ∝ F³, sauber über Höhe ×4 und Breite ×2 hergeleitet. Die Hälfte liegt oberhalb von ≈ 794 THz, bei doppelter Grenze kommt das Achtfache heraus, die Gesamtenergie wäre unendlich. |\n| 1c) Helles Zimmer | 0,5 / 0,5 | Das Zimmer müsste von selbst hell leuchten. Deine Abschätzung von etwa 0,4 J/m³ ist eine schöne Ergänzung, verlangt war sie nicht. |\n| 2a) Blei und Diamant beurteilen | 2,25 / 2,25 | x ≈ 0,24 (klassisch) und x ≈ 4,3 (weitgehend eingefroren). Das Erwärmen beschreibst du für beide Kristalle zutreffend. |\n| 2b) Verhältnis der Stufen | 0,5 / 0,5 | e^(−4,32) ≈ 0,013, also etwa 1 : 75. Der Grundzustand ist der häufigere. |\n| 2c) Gleiche Einfrierung | 0,5 / 0,5 | Gleiches f/T ergibt ≈ 17 K. |\n| 3a) Gedachte Welt mit festem ε | 2,25 / 2,25 | Wegen des Boltzmann-Faktors ist eine Mode fast immer leer. Ihre mittlere Energie ist aber positiv und bei jeder Frequenz gleich, bei unendlich vielen Moden ergibt das unendlich viel Energie. |\n| 3b) Abnahme gewinnt gegen Wachstum | 1,5 / 1,5 | Faktoren 8, 2 und e^(−10), zusammen ≈ 7·10⁻⁴. Du überträgst das auf ganze Bereiche mit einem Boltzmann-Faktor von höchstens e^(−10) und zeigst über die Abschätzung mit der geometrischen Reihe, dass die Summe endlich ist. |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In 1c vergleicht sie nur mit Kurvenhöhen statt mit einer Energiedichte: Bei 430 THz hätte das Zimmer klassisch etwa 710 µJ/(m³·THz). Ein rot glühender Ofen mit 1000 K erreicht an seinem Gipfel nur etwa 8 µJ/(m³·THz). In 3a erklärt sie die Seltenheit statistisch: Nach Abgabe einer großen Portion ε bleibt der Wand nur der Bruchteil e^(−ε/k_BT) ihrer Verteilungsmöglichkeiten. Deine Formulierung mit den „vielen Freiheitsgraden“ geht in diese Richtung, mit dem Boltzmann-Faktor war dein Argument aber vollständig.\n\n**Wie es weitergeht:** In deinem aktuellen Lernbereich ist damit alles erledigt. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen. Die Abfrage der Lernkarten dieser Einheit öffnet sich erst morgen, weil du sie heute geübt hast.\n\nSollen wir den nächsten Lernbereich auswählen, oder möchtest du noch etwas zur Aufgabe oder zur Lösung besprechen?"
       ],
       "tools": [
         {
@@ -1077,7 +1132,7 @@
           "input": {
             "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
             "expectedStateVersion": 9,
-            "earnedPoints": 10,
+            "earnedPoints": 12,
             "language": "de"
           },
           "outcome": {
@@ -1107,8 +1162,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1116,18 +1171,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 18,
-        "learner": 20.4
+        "coach": 32.8,
+        "learner": 40.7
       }
     },
     {
-      "index": 13,
+      "index": 15,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung, das freut mich! Zur Aufgabe habe ich keine Fragen mehr, und ich würde gern weiterlernen. Zeig mir bitte die Bereiche.",
+      "learner": "Danke für die ausführliche Bewertung und die Anmerkungen zur Musterlösung. Ich habe dazu keine offene Frage mehr. Heute habe ich noch Zeit und würde gern direkt weiterlernen. Lass uns den nächsten Lernbereich auswählen und mit dem nächsten Thema anfangen.",
       "coach": [
-        "Diese Bereiche kannst du wählen:\n\n**Größere Bereiche**\n- Das Plancksche Strahlungsgesetz (alles)\n- Teil I · Der Boltzmann-Faktor\n- Teil II · Das Plancksche Strahlungsgesetz\n\n**Einzelne Abschnitte**\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n- Was ein Spektrum zeigt\n- Moden zählen\n- Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Das ganze Gesetz\n\n**Mein Vorschlag ist „Wie eine Mode besetzt ist“.** Dort geht es voraussichtlich darum, wie viele Photonen eine Mode im Mittel enthält. Daran schließen die Energiestufen direkt an, und in deiner Abgabe hast du die Formel dafür schon benutzt.\n\nWelchen Bereich möchtest du?"
+        "Gern. Diese Lernbereiche stehen dir zur Auswahl:\n\n**Übergeordnete Bereiche**\n- Das Plancksche Strahlungsgesetz (der ganze Kurs)\n- Teil I · Der Boltzmann-Faktor\n- Teil II · Das Plancksche Strahlungsgesetz\n\n**Einzelne Themen**\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n- Was ein Spektrum zeigt\n- Faktor 1 · Moden zählen\n- Faktor 3 · Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Vom Sonnenlicht zum Sehen\n- Das ganze Gesetz\n\nInhaltlich knüpft **Faktor 3 · Wie eine Mode besetzt ist** direkt an das an, was du gerade gemacht hast. Dort geht es darum, wie viele Photonen eine Mode im Mittel enthält. Wenn du lieber eine breitere Auswahl möchtest, nimm **Teil II · Das Plancksche Strahlungsgesetz**. Dann wählt SkillPilot innerhalb von Teil II die passenden nächsten Ziele aus.\n\nWelchen Bereich möchtest du nehmen?"
       ],
       "tools": [
         {
@@ -1146,8 +1201,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1155,18 +1210,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 6.5,
-        "learner": 3.1
+        "coach": 10.9,
+        "learner": 2.4
       }
     },
     {
-      "index": 14,
+      "index": 16,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ich nehme deinen Vorschlag: **„Wie eine Mode besetzt ist“**. Damit würde ich gern weitermachen.",
+      "learner": "Ich nehme **Faktor 3 · Wie eine Mode besetzt ist**, so wie du es als nächsten Schritt empfiehlst. Danke dir, das knüpft direkt an die Boltzmann-Verhältnisse P(n)/P(0) = e^(−nx) von eben an.",
       "coach": [
-        "Dein aktives Lernziel: Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten\n\nIn deiner Abgabe hast du $P(n)=(1-q)\\,q^n$ mit $q=e^{-x}$ schon benutzt. Jetzt geht es darum, **woher** diese Formel kommt und was man damit beantworten kann.\n\n**1. Herleitung:** Du beobachtest eine einzelne Mode der Frequenz $f$ bei der Temperatur $T$. Leite aus dem Boltzmann-Faktor her, dass $P(n)=(1-q)\\,q^n$ ist. Begründe dabei auch,\n- warum du zu jedem $n$ nur **einen** Zustand zählen musst,\n- woher der Faktor $1-q$ kommt.\n\n**2. Anwendung:** Für eine Mode ist $q=0{,}8$. Wie groß ist die Wahrscheinlichkeit für\n- a) genau $3$ Photonen,\n- b) mindestens $3$ Photonen,\n- c) höchstens $2$ Photonen?\n\nDu kannst alles auf einmal schicken oder mit Teil 1 anfangen. Wenn du irgendwo hängst, frag einfach, dann erkläre ich den Schritt."
+        "Gut, Faktor 3 ist jetzt dein Lernbereich.\n\nDein aktives Lernziel: Die Wahrscheinlichkeit für genau \\(n\\) Photonen in einer Mode herleiten\n\n**Die Ausgangsfrage:** Eine einzelne Mode der Frequenz \\(f\\) steht im Gleichgewicht mit den Ofenwänden. Du machst viele Momentaufnahmen und zählst jedes Mal die Photonen darin. Wie oft siehst du genau \\(n\\) Photonen? Und wie oft mindestens oder höchstens \\(n\\)?\n\nDie Grundlage kennst du schon von eben. Zu jeder Photonenzahl \\(n\\) gehört **genau ein** Zustand der Mode, weil Photonen nicht unterscheidbar sind. Man muss also keine Zustände zählen, der Boltzmann-Faktor gilt direkt. Neu ist jetzt der Schritt von Nachbar zu Nachbar: Wie hängt \\(P(n+1)\\) mit \\(P(n)\\) zusammen? Daraus baust du die ganze Verteilung auf.\n\nIch kürze ab mit \\(q = e^{-hf/(k_BT)} = e^{-x}\\).\n\n**Aufgabe (bitte allein lösen):**\n\n**a)** Begründe in eigenen Worten, warum \\(P(n+1)/P(n)\\) für **jedes** \\(n\\) denselben Wert \\(q\\) hat, also beim Schritt von 5 auf 6 Photonen genauso wie bei 0 auf 1.\n\n**b)** Leite daraus \\(P(n)\\) her, einschließlich \\(P(0)\\). Verwende dabei **keine** fertige Summenformel für die geometrische Reihe. Nutze stattdessen nur, dass alle Wahrscheinlichkeiten zusammen \\(1\\) ergeben, und klammere geschickt aus.\n\n**c)** Leite ebenso her, wie groß die Wahrscheinlichkeit für **mindestens** \\(n\\) Photonen ist und wie groß die für **höchstens** \\(n\\) Photonen.\n\n**d)** Eine Mode mit \\(f = 10{,}4\\,\\mathrm{THz}\\) bei \\(T = 1000\\,\\mathrm K\\), es gilt also \\(x = 0{,}5\\). Berechne \\(q\\) und die Wahrscheinlichkeiten für genau 2 Photonen, für mindestens 2 und für höchstens 2. Wie ändert sich \\(q\\), wenn du stattdessen die Temperatur auf \\(500\\,\\mathrm K\\) senkst?"
       ],
       "tools": [
         {
@@ -1227,8 +1282,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
         "masteredBlockGoals": 3,
@@ -1236,8 +1291,8 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 11.8,
-        "learner": 3.1
+        "coach": 24.8,
+        "learner": 2.4
       }
     }
   ]

@@ -19,8 +19,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Compresses the curriculum data of the web app: the catalogs, the views of the courses and the files under
- * {@code /data}. The catalog of Mathematics has nine megabytes, and no map can be drawn before it has arrived.
+ * Compresses the curriculum data of the web app: the catalogs, the views of the courses, the files under
+ * {@code /data} and the pages of the lectures. The catalog of Mathematics has nine megabytes, and no map can be drawn
+ * before it has arrived.
  *
  * <p>{@code server.compression} covers scripts, styles and vector images. It knows only content types, so JSON in its
  * list would also change the answers of the coach endpoints, of OAuth and of the saved learning record. This filter is
@@ -43,14 +44,17 @@ public class CurriculumDataCompressionFilter extends OncePerRequestFilter {
                 || path.startsWith("/api/ui/landscapes/")
                 || path.startsWith("/api/ui/composition-views/")
                 // The catalog of a learner's course: goals only, neither the identifier nor a result.
-                || path.startsWith("/api/ui/learners/") && path.endsWith("/closure");
+                || path.startsWith("/api/ui/learners/") && path.endsWith("/closure")
+                // The page of a lecture in one language. Its formulas make it half a megabyte long.
+                || path.matches("/lectures/[^./]+/[^./]+/?");
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         response.addHeader(HttpHeaders.VARY, HttpHeaders.ACCEPT_ENCODING);
-        if (!acceptsGzip(request)) {
+        // A part of a file is named by the bytes of the uncompressed file, so it travels as it is.
+        if (!acceptsGzip(request) || request.getHeader(HttpHeaders.RANGE) != null) {
             filterChain.doFilter(request, response);
             return;
         }

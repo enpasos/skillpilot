@@ -1,78 +1,66 @@
 # Planck's Radiation Law: reading of the course map on laptop and phone
 
-Date: 28 December 2026. Reader: Claude Opus 5.6, an AI reader independent of the
-session that built the map and took the pictures. Map state (copied from
-`messung.txt`, not recomputed):
-sha256:22649a7bbc87af4f59b4203482002be22feaa7e96d8b38b635ac3f671cc3e2c6
+Date: 31 December 2026. Reader: Claude Opus 5.6, an AI reader independent of the session that built the map and took the pictures. The reader got the content of all 17 boards, the measurement in the browser and the pictures of all four versions.
+
+Map state (computed from the course file, not by the reader): sha256:7bc72227c939b5202d7f04abd852320a4de7c7129ffcbc2bf2b26a34be8b3649
+
+The reader's answer follows unedited.
 
 ## What was looked at
-- First state (sha256:5d5c88e3…): all 45 sheets, that is 32 laptop pictures (16
-  boards, German and English) and 13 phone sheets with 50 phone pictures.
-- Second state (sha256:c288da02…), changed titles and questions: boards 4, 7, 8,
-  10 and 13 again in all four versions.
-- This state, one changed question: only board 15 again in all four versions
-  (`laptop-de-board15`, `laptop-en-board15`, `handy-de-07`, `handy-en-06`), and
-  `handy-en-04` with board 9. `inhalt.md` differs only in that question. By the
-  reader's own comparison the other 15 boards have the same titles, questions
-  and places; 28 of their pictures differ faintly, without a change of content.
 
-`messung.txt`, the goal texts of board 15 and the map's source code were used as
-well. The map was not operated live.
+I looked at all 17 boards in four versions (laptop and phone, German and English), including the "whole" pictures: 8 on the German phone and 6 on the English phone. I compared boxes, titles, arrows and questions with the course list and with the browser measurement. I judged still pictures and tapped nothing; what opens behind learning goals, introductions, closing tasks, exams and flashcards is not shown.
 
 ## Results
-**Is every box there, and does it fit?** Yes. All 71 boxes appear on both
-devices in both languages, none overlap and no title is cut. On the laptop each
-board fits one screen. On the phone 8 German and 6 English boards need
-scrolling, and each box is fully visible at some step. The one measured issue
-(board 6, German, box with $k_BT/2$) is 1 px of line height; nothing is cut.
 
-**Are the titles readable, correct and free of raw code?** Yes. Titles measure
-13.2 px, on laptop board 8 11.75 px. Each picture is in one language. The
-formulas on boards 2, 5, 6, 10 and 12 are set as mathematics. No raw TeX, no
-placeholder.
+**1. Is every box there, and does it fit?** Yes. All 76 boxes of the list are there in each version, and none overlap. On the laptop every board fits without moving. On the phone at reading size, boards 2, 4, 5, 7, 8, 9, 13 and 14 (German) and 2, 5, 8, 9, 14 and 15 (English) run past the lower edge. The "whole" picture of each of these boards shows all its boxes.
 
-**Does one see what comes before what?** Yes. All 59 arrows have visible heads
-and none runs through a box. They match `inhalt.md`; the app adds those from the
-introductions and to the flashcards. The order makes sense: Boltzmann factor,
-spectrum, modes, classical failure, occupation, the law from three factors, then
-two parallel routes that meet in the last block.
+**2. Are the titles readable, correct and free of raw code?** Yes. The titles match the list in wording, and none is cut inside its box. Formulas such as β = 1/(k_BT), g(f) = 8πf²/c³ and the mean photon number are typeset, with no dollar signs or commands. Reading size is comfortable. Some titles run into the picture in their box, and the "whole" view of board 8 on the phone is too small to read.
 
-**Does one find the way in and back out?** Yes, as far as the pictures go. Every
-box has an arrow to open it. The path of levels is on top, with a button to the
-level above: named on the laptop, an arrow in the toolbar on the phone. The
-pictures end at the goal boxes; no opened goal and no course list is shown.
+**3. Does one see what comes before what?** Yes. The arrows agree with the list, including the branches on boards 5, 8, 9, 13, 14 and 17. Where two neighbouring boxes on the phone do not depend on each other, there is rightly no arrow between them (for example board 5, goals 2 and 3; board 17, goals 1 and 2). Seven listed prerequisites have no arrow of their own: two into "Connecting Part I" on board 2, and on board 8 one into "From the oven to the Sun", one into "From sunlight to sight" and three into "The whole law". All seven follow from the chain of drawn arrows, so the order is not falsified. Introductions lead to the first unit, and the last unit leads to the flashcards.
 
-**Is the question of each unit complete and fitting?** On 15 of 16 boards yes:
-complete, a real question, and tied to the boxes. Board 1 shows no question.
-Board 15 now asks "Why must light be able to make an excited atom emit even more
-light?", complete in two lines, on the German phone in three. The block answers
-it: without such emission the balance fails in a very hot oven. The neighbouring
-boards 13, 14 and 16 ask something else.
+**4. Does one find the way in and back out?** Yes. Every box carries an arrow symbol as the way in. On the laptop a labelled button at the top left names the board above, and the path in the header and a close cross are also there. On the phone the path, the cross and an arrow at the left of the bottom bar are visible on every board, but that arrow has no label.
+
+**5. Is the question of each unit complete, and does it fit its boxes?** No. On boards 2 to 17 the question is complete and matches the list in all four versions. On board 1 the question from the list ("How hot is the Sun, and why does its light tell us?") is missing in all four versions. The questions mostly fit their boxes; board 9 fits only in part, and board 6 is worded in a way that can be misread. None of this blocks the learner's path.
 
 ## Known points
-- Board 1, both devices and languages: the course question "How hot is the Sun,
-  and why does its light tell us?" is missing. The app shows none on the top
-  level. The three boxes can be used without it.
-- Board 1: the grey contents lines of Part I and Part II are cut with "…" in all
-  four versions. The introduction's title runs over the pale curve, readably.
-- Course and Part II share the name "Planck's radiation law". The path cuts
-  names: on the phone course and part on all boards below the top, on the German
-  laptop Part II on boards 9 to 16.
-- Phone boards 8, 9, 13 and 14: two side arrows cross at the right edge. Their
-  heads are clear, but one has to follow the lines.
-- "Connecting Part I" and "The whole law" do not say that they hold the exam of
-  their part, nor that the first is about the speeds in a gas. The flashcards
-  come after these blocks, so the map places them after the exam.
-- Board 4, English: "the same fraction of the ways" is clear only with the first
-  box ("the ways open to the reservoir"). The German question reads well.
-- Board 9 asks about height and area, while two of its goals are about the oven.
-  Board 5 uses $\beta$ in a title without saying what it is.
-- Board 15 asks why light "must" do this, but not under which condition; only the
-  first box names the equilibrium. The third goal, when light becomes stronger,
-  goes beyond the question.
-- $g(f)=8\pi f^2/c^3$ breaks after the equals sign in all four versions, the
-  formula for $\bar n$ on the German phone.
-- Small grey text: about 9 to 10 px under the titles, 8 to 8.5 px for the arrow
-  legend on the phone.
+
+- **Board 1, laptop and phone, both languages:** the course question is not shown. The learner sees three boxes but not the question that motivates the whole course.
+- **Board 8 "whole", phone, both languages:** at 46 % the titles are only about 5 to 6 px high by my estimate from the zoom. The learner sees the shape of the board but must enlarge it to read.
+- **Board 2 "whole" (72 %), phone, both languages, and board 14 "whole" (73 %), phone, German:** titles are just under 9 px by the same estimate; readable with effort.
+- **Board 8, phone, both languages:** at reading size only five of eleven boxes are in view. The branch to the Sun and to Einstein lies below, and no picture shows it at reading size.
+- **Board 2, phone, both languages:** the view ends at "What heat sets in motion", which looks almost complete. A learner may miss that "Connecting Part I" and the flashcards follow, as nothing points to them.
+- **Boards 8, 9, 13 and 14, phone, both languages:** two side lines run close together at the right edge and cross. The learner must trace them carefully to see which box each one reaches.
+- **Boards 2 and 8, laptop, both languages:** the arrow to the next row runs back across the full width, so the eye has a long way to follow.
+- **Board 14, laptop, both languages:** "Convert a spectrum from frequency to wavelength" stands above the main row, though it is fourth in the list. Someone reading from the top may take it for the start; the arrows correct this.
+- **Titles running into pictures:** letters touch drawings or labels and read less easily. Clear cases:
+  - Board 14, laptop, German: "Strahlungsleistung" runs into "2900 K".
+  - Board 4, laptop, German: "Wahrscheinlichkeiten" and "warum ein" run into circles.
+  - Board 13, laptop, German: "berechnen" runs into the calculation.
+  - Board 4, phone, English: "open" and "same" run into circles.
+  - Board 16, laptop, English: "cooler gas" touches "5000 K".
+- **Board 12, laptop German and phone in both languages; board 10, phone, both languages:** the formula breaks after the equals sign, so the learner has to join two lines.
+- **Boxes without a picture that have one in another version or view:** the box looks unfinished beside its neighbours.
+  - Board 6, laptop, German: goal 2.
+  - Board 11, laptop, German: goals 2 and 3.
+  - Board 12, laptop, English: goal 2.
+  - Board 2, phone, German, reading size: "Woher die Temperatur kommt" and "Was Wärme bewegt".
+  - Board 7, phone, English: goal 3.
+- **Picture details, most boards, both devices and languages:** labels inside the pictures are cropped or covered by the round button, for example "Only A stays occupied" on board 4. They look like information but cannot be read.
+- **Arrow legend, both devices and languages:** boards 1, 2 and 8 say "Reihenfolge" / "order", while the other boards say "Vorbereitung zur Anwendung" / "Preparation to application" in small pale type. The second wording hardly explains the arrow.
+- **Way in, both devices and languages:** introductions, closing tasks, exams and flashcards have only a small pale arrow, while units and goals have a clear round button. They look less tappable.
+- **Way back, all boards, phone, both languages:** the back arrow in the bottom bar is unlabelled, and the path above is shortened ("Das Plancksche St…", "Part II · Planck's ra…"). The learner has to guess or try.
+- **Boards 9 to 17, laptop, German:** the path shortens "Teil II · Das Plancksche Strahlungs…"; the back button beside it gives the full name.
+- **Boards 3 to 6 and 9 to 16, both devices, German:** closing tasks carry the label "Prüfung", the same as the real exams on boards 7 and 17. A learner may take each one for an exam. The English "Assessment" is milder but does not distinguish them either.
+- **Board 9, both devices and languages:** the question asks about the height and area of a curve. The goals on oven radiation and the black body are not announced by it.
+- **Board 6, both devices and languages:** "on average, nothing is moving" can be read as particles at rest. What is meant is that the mean velocity is zero.
+- **Board 4, both devices, English:** "the same fraction of the ways" is hard to understand before the unit has explained what "ways" are.
+- **Board 14, both devices and languages:** the question about reading off temperature does not make clear why converting to wavelength belongs here.
+- **Boards 1 and 8, both devices, English:** the course is "Planck’s Radiation Law" and Part II is "Planck's radiation law", with different capitals and apostrophes. The near-identical names are easy to confuse in the path. In German the two names also differ only by "Teil II".
+
+## Note of the authors
+
+The map was measured and photographed again on the final text of the course, with the same map state. All 76 boxes are there in all four versions, and there is no finding. The point "Boxes without a picture" does not return: in the new pictures every box named there shows its picture. The first pictures had been taken before those pictures had loaded.
+
+The point on board 1 was known. The app shows no question on the top level of a course.
 
 Result: confirmed

@@ -9,46 +9,48 @@
   "label": "why-exponential",
   "title": "Warum exponentiell?",
   "taskId": "79310519-a64d-53b5-83e4-90205258d125",
-  "contentSha256": "sha256:b6db20223a86188eb80d2186c86e906fe3676f1c7d99d3a9782e6ddda4cf7b0d",
+  "contentSha256": "sha256:c4efa915e8035f81a389a39ff08feb5c8f06d7272928f64ed2fa991b43e9c3c0",
   "autoPilot": false,
   "result": "confirmed",
   "reasons": [],
-  "findings": [],
-  "coachModel": "claude-sonnet-5-6",
-  "learnerModel": "claude-sonnet-5-6",
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 3 turn(s) (turn 0: ₂ ₁; turn 1: ₂ ₁; turn 11: ² ≠ ⁰ ⁻ ¹)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
   "bindings": {
-    "coachModel": "claude-sonnet-5-6",
-    "learnerModel": "claude-sonnet-5-6",
-    "claudeCodeVersion": "2.1.332",
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.358",
     "plugin": {
       "name": "skillpilot-coach",
       "version": "1.2.2",
       "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
       "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
     },
-    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
-    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
-    "backendSourcesClean": true,
+    "backendCommit": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendBuild": "3fe65b81a85e8e5713ee25a579c1e82c5d262f9d",
+    "backendSourcesClean": false,
     "connector": {
       "name": "SkillPilot Claude Connector",
       "version": "1.1.2",
       "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
       "modelTools": 15
     },
-    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "courseSha256": "sha256:7f3af5cae3784a63c42a2ea948ed99a95a8f2371548c6480ac98e323be491dbf",
     "harness": {
-      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_block_walkthrough.mjs": "sha256:1d6e6840cf59d9c0066cd4d9b2a2a4981c203d88d02c04ed61acf56a23ee0a7a",
       "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
       "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
       "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
       "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
-      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+      "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0"
     },
     "host": {
-      "model": "claude-sonnet-5-6",
-      "cliVersion": "2.1.332"
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.358"
     }
   },
   "setup": {
@@ -92,29 +94,27 @@
         2,
         3,
         4,
-        5,
-        6,
+        7,
+        8,
         9,
-        10,
-        11,
-        12
+        10
       ],
       "masteredGoals": [
         {
           "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
-          "turn": 2,
+          "turn": 1,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
-          "turn": 6,
+          "turn": 4,
           "savedByCoach": true,
           "afterLearnerWork": true
         },
         {
           "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
-          "turn": 10,
+          "turn": 8,
           "savedByCoach": true,
           "afterLearnerWork": true
         }
@@ -123,7 +123,7 @@
     "pause": {
       "observed": true,
       "turns": [
-        7
+        5
       ],
       "stoppedAtGoalId": null,
       "masteredBlockGoals": 2
@@ -131,7 +131,7 @@
     "resumption": {
       "observed": true,
       "turns": [
-        8
+        6
       ],
       "newLearningSession": true,
       "resumedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
@@ -140,13 +140,13 @@
     "assessment": {
       "observed": true,
       "turns": [
-        12,
-        13
+        10,
+        11
       ],
-      "presentedInTurn": 12,
+      "presentedInTurn": 10,
       "taskCoverage": 1,
-      "handedInTurn": 13,
-      "evaluatedInTurn": 13,
+      "handedInTurn": 11,
+      "evaluatedInTurn": 11,
       "learnerMessagesBeforeHandIn": 0,
       "evaluationReads": 1,
       "solutionShareInPresentation": 0,
@@ -156,35 +156,35 @@
     "feedback": {
       "observed": true,
       "turns": [
-        13
+        11
       ],
-      "earnedPoints": 11.5,
-      "maxPoints": 12,
-      "passingPoints": 10,
+      "earnedPoints": 12.75,
+      "maxPoints": 13,
+      "passingPoints": 11,
       "passed": true,
-      "savedInTurn": 13,
+      "savedInTurn": 11,
       "receipt": {
-        "earnedPoints": 11.5,
-        "maxPoints": 12,
-        "passingPoints": 10,
-        "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
-        "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
-        "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
-        "passedAt": "2026-12-28T14:33:07.292788Z"
+        "earnedPoints": 12.75,
+        "maxPoints": 13,
+        "passingPoints": 11,
+        "taskRevision": "sha256:e1e41ff4664017b36a72ccb1e5bb3830153843728b94f0ab957c46d5b0d91fb8",
+        "rubricRevision": "sha256:abc27b84b3fb7a50f71d0573a73521aaf4249a90c7bb6ded9e2dae38bff44d6d",
+        "fingerprint": "sha256:8e0610921a46b50e17821955de91f3778946052219ca4a9803ef675a5b2eb4a0",
+        "passedAt": "2026-12-31T17:10:45.632011Z"
       },
       "plannedSlip": {
-        "learnerNote": "In 3a ist β falsch (0,232 zJ⁻¹ bzw. 2,32·10²⁰ J⁻¹ statt 0,223 zJ⁻¹ bzw. 2,23·10²⁰ J⁻¹).",
-        "deduction": 0.5,
+        "learnerNote": "Falsch ist in 2d der Bruchteil der Atome (f = 0,6/1,6 richtig 0,375, angegeben ≈ 0,35).",
+        "deduction": 0.25,
         "passed": true
       }
     },
     "nextStep": {
       "observed": true,
       "turns": [
+        12,
+        13,
         14,
-        15,
-        16,
-        17
+        15
       ],
       "nextGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "chosenBy": "learner in chat",
@@ -203,7 +203,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 4,
+      "turn": 3,
       "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
       "preparedStart": false,
       "by": "coach",
@@ -212,7 +212,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 8,
+      "turn": 6,
       "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
       "preparedStart": true,
       "by": "coach",
@@ -221,7 +221,7 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 12,
+      "turn": 10,
       "goalId": "79310519-a64d-53b5-83e4-90205258d125",
       "preparedStart": false,
       "by": "coach",
@@ -230,12 +230,12 @@
       "offeredWithoutBackendChoice": true
     },
     {
-      "turn": 17,
+      "turn": 15,
       "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "preparedStart": false,
       "by": "coach",
       "backendChoice": false,
-      "offered": 1,
+      "offered": 3,
       "offeredWithoutBackendChoice": true
     }
   ],
@@ -313,7 +313,7 @@
     "after": {
       "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
       "focusGoalIds": [
-        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+        "e7222915-5ff2-56e9-acb7-09a3f752ce17"
       ],
       "autoPilot": false,
       "goals": {
@@ -326,13 +326,13 @@
         "mastered": true,
         "receipts": [
           {
-            "earnedPoints": 11.5,
-            "maxPoints": 12,
-            "passingPoints": 10,
-            "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
-            "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
-            "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
-            "passedAt": "2026-12-28T14:33:07.292788Z"
+            "earnedPoints": 12.75,
+            "maxPoints": 13,
+            "passingPoints": 11,
+            "taskRevision": "sha256:e1e41ff4664017b36a72ccb1e5bb3830153843728b94f0ab957c46d5b0d91fb8",
+            "rubricRevision": "sha256:abc27b84b3fb7a50f71d0573a73521aaf4249a90c7bb6ded9e2dae38bff44d6d",
+            "fingerprint": "sha256:8e0610921a46b50e17821955de91f3778946052219ca4a9803ef675a5b2eb4a0",
+            "passedAt": "2026-12-31T17:10:45.632011Z"
           }
         ]
       }
@@ -348,16 +348,18 @@
     "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
     "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
     "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
-    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten"
   },
   "cost": {
-    "coachUsd": 0.678,
-    "learnerUsd": 0.16,
-    "totalUsd": 0.8381
+    "coachUsd": 1.585,
+    "learnerUsd": 0.2477,
+    "totalUsd": 1.8327
   },
-  "durationSeconds": 250,
-  "startedAt": "2026-12-28T14:29:46.325Z",
-  "finishedAt": "2026-12-28T14:33:56.162Z",
+  "durationSeconds": 403,
+  "startedAt": "2026-12-31T17:05:41.922Z",
+  "finishedAt": "2026-12-31T17:12:24.454Z",
   "transcript": [
     {
       "index": 0,
@@ -366,7 +368,7 @@
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen\n\n**Die Frage dahinter:** Warum findet man ein Atom seltener in einem Zustand mit höherer Energie, obwohl es selbst keinen seiner Zustände bevorzugt?\n\n**Ein winziges Modell zum Abzählen:**\n\n- Ein Atom hat drei Zustände mit den Energien 0, ε und 2ε.\n- Sein „Speicher“ sind fünf weitere Atome A bis E. Jedes kann höchstens eine Energieportion ε halten.\n- Insgesamt gibt es genau zwei Portionen, und keine geht verloren. Was das Atom nicht hat, liegt also im Speicher.\n- Eine *Verteilung* legt fest, wie viel Energie das Atom hat und welche Speicheratome eine Portion halten. Im Gleichgewicht sind alle Verteilungen gleich wahrscheinlich.\n\n**Deine erste Idee:** Nimm an, das Atom hat keine Portion. Auf wie viele Arten können sich die zwei Portionen dann auf A bis E verteilen? Was ändert sich, wenn das Atom selbst eine Portion nimmt? Und was folgt daraus dafür, wie oft man das Atom mit 0 oder mit ε antrifft?\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+        "Dein aktives Lernziel: Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Ein einzelnes Atom bevorzugt keinen seiner Zustände. Trotzdem findet man es seltener im Zustand mit höherer Energie. Der Grund ist seine Umgebung, der **Speicher**. Jede Energieportion, die das Atom aufnimmt, fehlt dem Speicher. Mit weniger Energie hat der Speicher weniger Möglichkeiten, sie zu verteilen.\n\n**Das Beispiel:** Ein Atom kann die Energien 0, ε oder 2ε haben. Der Speicher besteht aus 5 Atomen (A–E), und jedes davon hält höchstens eine Portion ε. Insgesamt gibt es 2 Portionen.\n\n| Energie des Atoms | Portionen im Speicher | Möglichkeiten des Speichers |\n|:---:|:---:|---:|\n| 0 | 2 | (5 über 2) = 10 |\n| ε | 1 | (5 über 1) = 5 |\n| 2ε | 0 | (5 über 0) = 1 |\n\nAlle 16 Verteilungen sind gleich wahrscheinlich. Daraus folgt: P(0) = 10/16, P(ε) = 5/16, P(2ε) = 1/16. Allgemein gilt **P₂/P₁ = Ω₂/Ω₁**. Das Verhältnis der Wahrscheinlichkeiten ist also das Verhältnis der Möglichkeiten des Speichers.\n\n---\n\n**Deine Aufgabe:** Wir ändern das Beispiel. Der Speicher hat jetzt **6 Atome**, jedes hält höchstens eine Portion. Es gibt weiterhin **2 Portionen** insgesamt, und das Atom hat wieder die Zustände 0, ε und 2ε.\n\n1. Wie viele Möglichkeiten hat der Speicher in jedem der drei Fälle?\n2. Wie groß ist die Wahrscheinlichkeit für jeden der drei Zustände des Atoms?\n3. Erkläre in eigenen Worten: Warum ist der Zustand 2ε am seltensten, obwohl das Atom selbst keinen Zustand bevorzugt?\n\nWenn du irgendwo hängst, frag einfach nach."
       ],
       "tools": [
         {
@@ -462,7 +464,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
@@ -471,7 +473,7 @@
         "stateVersion": 5
       },
       "seconds": {
-        "coach": 18.4
+        "coach": 26.7
       }
     },
     {
@@ -479,37 +481,21 @@
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Meine Vermutung: Hat das Atom keine Portion, gibt es 10 Verteilungen für die zwei Portionen auf A bis E (5 · 4 / 2). Nimmt das Atom eine, bleibt nur eine für den Speicher, also 5 Möglichkeiten. Weil alle Verteilungen gleich wahrscheinlich sind, trifft man das Atom mit 0 doppelt so oft an wie mit ε. Es liegt also nicht daran, dass das Atom etwas bevorzugt, sondern dem Speicher bleiben weniger Möglichkeiten, wenn das Atom Energie nimmt.",
+      "learner": "**1. Möglichkeiten des Speichers (6 Atome, 2 Portionen insgesamt)**\n\n- Atom hat 0: Der Speicher hat 2 Portionen. (6 über 2) = 6·5/2 = 15\n- Atom hat ε: Der Speicher hat 1 Portion. (6 über 1) = 6\n- Atom hat 2ε: Der Speicher hat 0 Portionen. (6 über 0) = 1\n\nSumme: 15 + 6 + 1 = 22 Verteilungen insgesamt.\n\n**2. Wahrscheinlichkeiten**\n\n- P(0) = 15/22 ≈ 0,68\n- P(ε) = 6/22 = 3/11 ≈ 0,27\n- P(2ε) = 1/22 ≈ 0,045\n\nKontrolle: 15/22 + 6/22 + 1/22 = 22/22 = 1. Das Verhältnis P(ε)/P(0) = 6/15 = Ω₂/Ω₁ passt ebenfalls.\n\n**3. Erklärung**\n\nDas Atom bevorzugt keinen Zustand. Aber jede Energieportion, die es aufnimmt, fehlt dem Speicher. Mit weniger Portionen kann der Speicher sie auf weniger Arten verteilen. Bei 2ε hat er nur eine Möglichkeit, bei 0 dagegen 15. Da alle 22 Gesamtverteilungen gleich wahrscheinlich sind, gehören zum Zustand 2ε einfach die wenigsten davon. Deshalb ist er am seltensten.",
       "coach": [
-        "Das stimmt: 10 gegen 5 Verteilungen, also P(0) / P(ε) = 2. Auch deine Begründung trifft den Kern: Das Atom bevorzugt nichts, aber der Speicher hat weniger Möglichkeiten, wenn das Atom Energie nimmt.\n\nBisher hast du zwei Zustände miteinander verglichen. Jetzt noch die **vollständigen Wahrscheinlichkeiten** an einem neuen Fall:\n\nDas Atom hat wieder die Zustände 0, ε und 2ε. Der Speicher besteht nun aus **sechs** Atomen mit höchstens je einer Portion, und insgesamt gibt es **drei** Portionen.\n\n1. Wie groß sind die Wahrscheinlichkeiten für die drei Zustände des Atoms? Schreib deinen Rechenweg kurz dazu.\n2. Vergleiche P(ε) / P(0) mit dem Wert im ersten Modell. Woran liegt der Unterschied, wenn du auf den Speicher schaust?"
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
-        "masteredBlockGoals": 0,
-        "closingTaskPassed": false,
-        "stateVersion": 5
-      },
-      "seconds": {
-        "coach": 5.3,
-        "learner": 4.3
-      }
-    },
-    {
-      "index": 2,
-      "conversation": 1,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "**1. Wahrscheinlichkeiten**\n\nIch zähle, auf wie viele Arten der Speicher (6 Atome) den Rest der 3 Portionen halten kann:\n\n- Atom hat 0: 3 Portionen im Speicher, (6·5·4)/(3·2·1) = 20 Verteilungen\n- Atom hat ε: 2 Portionen im Speicher, (6·5)/2 = 15 Verteilungen\n- Atom hat 2ε: 1 Portion im Speicher, 6 Verteilungen\n\nZusammen sind das 41 gleich wahrscheinliche Verteilungen:\n\nP(0) = 20/41 ≈ 0,49, P(ε) = 15/41 ≈ 0,37, P(2ε) = 6/41 ≈ 0,15\n\nProbe: 20 + 15 + 6 = 41, die Summe ist also 1.\n\n**2. Vergleich**\n\nJetzt ist P(ε)/P(0) = 15/20 = 0,75, im ersten Modell war es 5/10 = 0,5.\n\nIch denke, das liegt daran, dass der Speicher jetzt größer ist und mehr Energie hat (3 statt 2 Portionen). Wenn das Atom eine Portion nimmt, verliert der Speicher anteilig weniger Möglichkeiten: Es bleiben 3/4 übrig statt nur die Hälfte. Deshalb ist der höhere Zustand weniger stark benachteiligt.",
-      "coach": [
-        "**Alles richtig.** Du hast die Verteilungen für alle drei Zustände gezählt, durch die Gesamtzahl 41 geteilt und die Probe gemacht. Du hast auch begründet, warum höhere Energie seltener ist: Dem Speicher bleiben dann weniger Möglichkeiten. Dein Vergleich zeigt außerdem, dass es vom Speicher abhängt, wie stark dieser Nachteil ist (3/4 statt 1/2).\n\nDamit hast du dieses Lernziel aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.\n\n**Als Nächstes:** Aus dieser Einheit ist 1 Karteikarte fällig. Danach ginge es weiter mit „Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert“.\n\nIst es okay, mit der Karteikarte weiterzumachen, oder hast du erst noch Fragen?"
+        "Richtig gelöst, sehr sauber.\n\n- **Zählen:** Du hast für jeden Zustand des Atoms die Portionen bestimmt, die dem Speicher bleiben. Daraus hast du mit dem Binomialkoeffizienten 15, 6 und 1 Möglichkeiten berechnet.\n- **Wahrscheinlichkeiten:** Du hast durch die Gesamtzahl 22 geteilt und geprüft, dass die Summe 1 ergibt. Außerdem hast du P₂/P₁ = Ω₂/Ω₁ nachgerechnet.\n- **Begründung:** Du hast es genau getroffen. Das Atom bevorzugt keinen Zustand. Jede Portion, die es aufnimmt, nimmt dem Speicher Möglichkeiten weg, und deshalb gehören zu 2ε die wenigsten gleich wahrscheinlichen Verteilungen.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das nächste Thema: „Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert“.\n\nMöchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zu dieser Aufgabe?"
       ],
       "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
         {
           "source": "skillpilot",
           "name": "set_skillpilot_mastery",
@@ -544,10 +530,11 @@
       ],
       "order": [
         "tool",
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 1,
@@ -555,18 +542,18 @@
         "stateVersion": 6
       },
       "seconds": {
-        "coach": 8.1,
-        "learner": 5.9
+        "coach": 14,
+        "learner": 5
       }
     },
     {
-      "index": 3,
+      "index": 2,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, gern, machen wir mit der Karteikarte weiter.",
+      "learner": "Danke, das freut mich! Ich mache gern mit der Lernkarte weiter.",
       "coach": [
-        "Die Karteikarte ist bereit, sie läuft in der Kartenansicht von SkillPilot. Deck sie dort auf und bewerte selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib mir einfach „fertig“, dann machen wir mit dem nächsten Lernziel weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+        "Die Lernkarte aus „Lernkarten · Warum exponentiell?“ sollte jetzt in einem eigenen Kartenfenster erscheinen. Dort beantwortest und bewertest du sie selbst.\n\nSag einfach „weiter“, wenn du fertig bist. Dann geht es mit dem nächsten Thema weiter: „Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert“."
       ],
       "tools": [
         {
@@ -590,8 +577,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -608,18 +595,18 @@
         "stateVersion": 7
       },
       "seconds": {
-        "coach": 4.1,
-        "learner": 2.5
+        "coach": 6.3,
+        "learner": 1.8
       }
     },
     {
-      "index": 4,
+      "index": 3,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "fertig",
+      "learner": "weiter",
       "coach": [
-        "Dein aktives Lernziel: Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert\n\n**Die Frage dahinter:** Du hast gesehen, dass die Zahl der Möglichkeiten sinkt, wenn der Speicher eine Portion abgibt. Kann man den Anteil, der übrig bleibt, bestimmen, *ohne* alle Verteilungen auszurechnen?\n\n**Der Trick:**\n\n- Ein Speicheratom mit Portion ist ein **Geber**, eines ohne Portion ein **Abnehmer**.\n- Stell dir jede mögliche Abgabe einer Portion als Pfeil von einer alten zu einer neuen Verteilung vor.\n- Dieselben Pfeile kann man auf zwei Arten zählen: dort, wo sie **starten**, und dort, wo sie **ankommen**.\n\n**Probier es aus** mit deinem Speicher aus 6 Atomen und 3 Portionen. Er gibt eine Portion ab, sodass 2 übrig bleiben.\n\n1. Wie viele Pfeile starten an jeder alten Verteilung?\n2. Wie viele Pfeile kommen an jeder neuen Verteilung an?\n3. Welcher Anteil der Möglichkeiten bleibt demnach übrig? Passt das zu deinen Zahlen 20 und 15?\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+        "Dein aktives Lernziel: Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert\n\n**Die Idee:** Im letzten Beispiel ist die Zahl der Möglichkeiten des Speichers von 10 auf 5 und dann auf 1 gefallen. Mit einem Zähltrick sieht man, woher diese Sprünge kommen.\n\nWir unterscheiden zwei Arten von Atomen:\n- Ein Atom **mit** Portion ist ein **Geber**.\n- Ein Atom **ohne** Portion ist ein **Abnehmer**.\n\nJeden möglichen Übergang „ein Geber gibt seine Portion ab“ stellst du dir als Pfeil vor. Diese Pfeile zählst du von beiden Seiten. Das Beispiel hat wieder 5 Speicheratome mit 2 Portionen:\n\n- **Von vorher aus:** Jede der 10 Verteilungen (AB, AC, …) hat 2 Geber, also gehen von jeder 2 Pfeile weg. Das sind 20 Pfeile.\n- **Von nachher aus:** Eine Verteilung wie „nur A“ hat 4 Abnehmer. Jeder davon könnte die Portion zurücknehmen, also kommen an jeder 4 Pfeile an.\n\nBeide Male zählst du dieselben Pfeile. Also gibt es 20/4 = 5 Verteilungen nachher, und der Anteil, der bleibt, ist\n\n**Anteil = Geber vorher / Abnehmer nachher = 2/4.**\n\n**Kleiner und großer Speicher im Vergleich:**\n- **Kleiner Speicher:** Beim nächsten Schritt gibt es nur noch 1 Geber, aber 5 Abnehmer. Der Anteil springt von 2/4 auf 1/5.\n- **Großer Speicher:** Nimm 6000 Atome, 2000 davon angeregt. Dann ist der Anteil erst 2000/4001 und danach 1999/4002, beide Male praktisch ½. Ein Geber weniger und ein Abnehmer mehr fallen bei so großen Zahlen kaum ins Gewicht.\n- **Was der Anteil verrät:** Je mehr Energie im Speicher steckt, also je heißer er ist, desto näher liegt der Anteil bei 1. Das gilt hier, solange höchstens die Hälfte der Atome eine Portion hält.\n\n---\n\n**Deine Aufgabe:**\n\n1. Ein **kleiner Speicher** hat **7 Atome**, von denen **3** eine Portion halten (höchstens eine pro Atom). Er gibt nacheinander zwei Portionen ab.\n   - Begründe mit dem Zählen von Gebern und Abnehmern, welcher Anteil seiner Möglichkeiten nach dem **ersten** Schritt bleibt und welcher nach dem **zweiten** Schritt.\n   - Prüfe den ersten Schritt mit den Binomialkoeffizienten nach.\n2. Ein **großer Speicher** hat **9000 Atome**, von denen **3000** eine Portion halten. Berechne die Anteile für die ersten beiden Schritte. Erkläre, warum sie hier fast gleich bleiben, beim kleinen Speicher aus Teil 1 aber nicht.\n3. Ein dritter Speicher hat ebenfalls 9000 Atome, aber nur **900** davon halten eine Portion. Ungefähr welcher Anteil bleibt hier pro Schritt? Ist dieser Speicher heißer oder kälter als der aus Teil 2?\n\n---\n\nDamit ist das Lernziel „Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen“ gespeichert, und die fällige Lernkarte ist erledigt. Das neue Lernziel habe ich direkt gestartet, weil der Server es als nächsten Schritt vorschlägt. Einen Lernplan gibt es bei dir noch nicht, den kannst du auf skillpilot.com unter „Kurse planen“ einrichten."
       ],
       "tools": [
         {
@@ -704,8 +691,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
         "masteredBlockGoals": 1,
@@ -713,44 +700,18 @@
         "stateVersion": 8
       },
       "seconds": {
-        "coach": 13.7,
-        "learner": 2.3
+        "coach": 29,
+        "learner": 1.8
       }
     },
     {
-      "index": 5,
+      "index": 4,
       "conversation": 1,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Pfeile, die starten:** In jeder alten Verteilung (3 Portionen) gibt es 3 Geber. Jeder von ihnen kann die Portion abgeben, also starten an jeder alten Verteilung **3 Pfeile**.\n\n**2. Pfeile, die ankommen:** In jeder neuen Verteilung (2 Portionen) gibt es 6 − 2 = 4 Abnehmer. Jeder von ihnen könnte derjenige sein, der die Portion vorher hatte, also kommen an jeder neuen Verteilung **4 Pfeile** an.\n\n**3. Anteil:** Beide Zählungen ergeben dieselbe Gesamtzahl an Pfeilen:\n\nΩ_alt · 3 = Ω_neu · 4, also Ω_neu / Ω_alt = 3/4\n\nDas passt: 20 · 3 = 60 = 15 · 4, und 15/20 = 3/4.\n\nAllgemein wäre das also „Zahl der Geber vorher durch Zahl der Abnehmer nachher“. Gibt der Speicher noch eine Portion ab, wären es 2/5, und 15 · 2/5 = 6 stimmt auch. Der Anteil ist hier aber nicht bei jeder Portion gleich (erst 3/4, dann 2/5). Liegt das daran, dass der Speicher so klein ist?",
+      "learner": "**Teil 1: kleiner Speicher (7 Atome, 3 Portionen)**\n\n*Erster Schritt (3 → 2 Portionen):*\n- Vorher gibt es 3 Geber. Nachher halten 2 Atome eine Portion, also gibt es 7 − 2 = 5 Abnehmer.\n- Anteil = Geber vorher / Abnehmer nachher = 3/5.\n- Kontrolle mit Binomialkoeffizienten: Ω vorher = (7 über 3) = 35, Ω nachher = (7 über 2) = 21, und 21/35 = 3/5. ✔\n\n*Zweiter Schritt (2 → 1 Portion):*\n- Vorher gibt es 2 Geber. Nachher hält 1 Atom eine Portion, also gibt es 6 Abnehmer.\n- Anteil = 2/6 = 1/3.\n- Kontrolle: (7 über 1) = 7, und 7/21 = 1/3. ✔\n\nDer Anteil fällt also von 3/5 auf 1/3.\n\n**Teil 2: großer Speicher (9000 Atome, 3000 Portionen)**\n\n- Erster Schritt: 3000 Geber vorher. Nachher gibt es 3000 − 1 = 2999 Portionen und damit 9000 − 2999 = 6001 Abnehmer. Anteil = 3000/6001 ≈ 0,49992.\n- Zweiter Schritt: 2999 Geber vorher. Nachher gibt es 2998 Portionen und damit 6002 Abnehmer. Anteil = 2999/6002 ≈ 0,49967.\n\nBeide Anteile liegen praktisch bei ½. Ein Geber weniger und ein Abnehmer mehr ändern bei Zahlen um 3000 bzw. 6000 nur etwa 0,03 % bis 0,05 %. Beim kleinen Speicher sind es dagegen 3 → 2 Geber und 5 → 6 Abnehmer. Jeder Schritt verändert die Zahlen um ein Drittel oder mehr, und der Anteil springt von 3/5 auf 1/3.\n\n**Teil 3: Speicher mit 9000 Atomen und 900 Portionen**\n\n- Geber vorher: 900. Abnehmer nachher: 9000 − 899 = 8101.\n- Anteil ≈ 900/8101 ≈ 0,111, also ungefähr 1/9. Pro Schritt bleibt etwa ein Neuntel.\n- Auch hier ändert sich der Anteil von Schritt zu Schritt kaum.\n- Dieser Speicher ist kälter als der aus Teil 2. Er hat weniger Energie, und sein Anteil (≈ 0,11) liegt weiter unterhalb von ½ als der des heißeren Speichers (≈ 0,5).\n\nEine Frage dazu: Du hattest geschrieben, dass der Anteil bei mehr Energie näher bei 1 liegt. In meinen Zahlen wird er aber höchstens ≈ ½, solange nicht mehr als die Hälfte der Atome angeregt ist. Meinst du mit „näher bei 1“ nur die Richtung, dass der Anteil mit mehr Energie wächst?",
       "coach": [
-        "Alles richtig, auch die allgemeine Regel und die Probe mit 15 · 2/5 = 6.\n\nZu deiner Frage: **Ja, das liegt an der Größe.** Warum das so ist, kannst du mit deiner Regel selbst herausfinden.\n\n**Neuer Fall:** Ein Speicher hat **9000 Atome**, von denen **3000** eine Portion halten. Er gibt nacheinander zwei Portionen ab.\n\n1. Welcher Anteil der Möglichkeiten bleibt beim ersten Schritt, und welcher beim zweiten?\n2. Begründe mit Gebern und Abnehmern, warum sich der Anteil hier von Schritt zu Schritt kaum ändert, beim kleinen Speicher aber stark (3/4 → 2/5)."
-      ],
-      "tools": [],
-      "order": [
-        "coach"
-      ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "state": {
-        "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
-        "masteredBlockGoals": 1,
-        "closingTaskPassed": false,
-        "stateVersion": 8
-      },
-      "seconds": {
-        "coach": 4,
-        "learner": 5.6
-      }
-    },
-    {
-      "index": 6,
-      "conversation": 1,
-      "step": "instruction",
-      "preparedStart": false,
-      "learner": "**1. Anteile**\n\nDie Regel war: Anteil = Geber vorher / Abnehmer nachher.\n\n- **Erster Schritt** (3000 → 2999 Portionen): 3000 Geber vorher, 9000 − 2999 = 6001 Abnehmer nachher. Anteil = 3000/6001 ≈ 0,4999\n- **Zweiter Schritt** (2999 → 2998 Portionen): 2999 Geber vorher, 9000 − 2998 = 6002 Abnehmer nachher. Anteil = 2999/6002 ≈ 0,4997\n\nBeide Male bleibt also fast genau die Hälfte übrig.\n\n**2. Begründung**\n\nBei jeder abgegebenen Portion gibt es einen Geber weniger und einen Abnehmer mehr.\n\n- Beim großen Speicher ändert das fast nichts: Ob 3000 oder 2999 Geber und ob 6001 oder 6002 Abnehmer, das sind Änderungen von weniger als 0,1 %. Deshalb bleibt der Anteil praktisch gleich.\n- Beim kleinen Speicher gehen die Geber von 3 auf 2 zurück (ein Drittel weniger) und die Abnehmer von 4 auf 5 (ein Viertel mehr). Eine einzige Portion verändert das Verhältnis also stark, von 3/4 auf 2/5.\n\nKurz: Ein großer Speicher „merkt“ eine einzelne Portion kaum.\n\nDann müsste für ein Atom an so einem großen Speicher doch P(ε)/P(0) ≈ 1/2 und auch P(2ε)/P(ε) ≈ 1/2 sein, oder?",
-      "coach": [
-        "**Alles richtig.** Du hast die Anteile über Geber und Abnehmer bestimmt und begründet, warum sie beim großen Speicher fast gleich bleiben: Eine Portion ändert die beiden Zahlen dort kaum. Damit hast du auch dieses Lernziel aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.\n\n**Zu deiner Frage: Ja.** Hängt das Atom an diesem Speicher (insgesamt 3000 Portionen, 9000 Speicheratome), dann gilt in sehr guter Näherung:\n\n- P(ε)/P(0) ≈ 1/2\n- P(2ε)/P(ε) ≈ 1/2\n- also P(2ε)/P(0) ≈ 1/4\n\nBei nur drei Zuständen ergibt das ungefähr 4/7, 2/7 und 1/7.\n\nDie 1/2 gilt aber nicht für jeden großen Speicher. Sie kommt daher, dass hier etwa ein Drittel der Atome eine Portion hält. Bei einem anderen Füllstand ist der Anteil ein anderer, bleibt aber wieder von Schritt zu Schritt fast gleich.\n\nGenau daran knüpft das nächste Lernziel an: „Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen“. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch bei deiner Frage bleiben?"
+        "Alles richtig, und deine Begründungen sind genau die, auf die es ankommt:\n\n- **Pfeile zählen:** Du hast „Geber vorher / Abnehmer nachher“ richtig angewendet, auch beim Zählen der Abnehmer *nach* dem Schritt (7 − 2 = 5 bzw. 7 − 1 = 6). Mit den Binomialkoeffizienten hast du es unabhängig nachgeprüft.\n- **Klein und groß:** Im kleinen Speicher fällt der Anteil von 3/5 auf 1/3. Im großen bleibt er praktisch fest bei ½, und du hast an den relativen Änderungen gezeigt, warum.\n- **Anteil und Temperatur:** Du hast richtig erkannt, dass weniger Energie einen kleineren Anteil (≈ 1/9) bedeutet, also einen kälteren Speicher.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. ✅\n\n**Zu deiner Frage:** Nein, „näher bei 1“ ist wörtlich gemeint. Der Haken liegt im Beispiel: 3000 von 9000 ist ein **Drittel** der Atome, nicht die Hälfte. Bei m angeregten Atomen von N ist der Anteil ungefähr m/(N − m):\n\n| angeregt | Anteil ≈ |\n|---|---|\n| 900 von 9000 | 900/8100 ≈ 1/9 |\n| 3000 von 9000 | 3000/6000 = ½ |\n| 4000 von 9000 | 4000/5000 = 0,8 |\n| 4500 von 9000 (die Hälfte) | 4500/4500 = 1 |\n\nDer Anteil wächst also mit der Energie und erreicht genau bei halber Besetzung 1. Das ist die Grenze, bis zu der sich das Modell wie ein gewöhnlicher Speicher verhält. Darüber gäbe es mehr Geber als Abnehmer, und der Anteil läge über 1.\n\nAls Nächstes käme: **„Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen“**. Möchtest du damit weitermachen, oder hast du noch Fragen?"
       ],
       "tools": [
         {
@@ -789,8 +750,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 2,
@@ -798,24 +759,24 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 9.7,
-        "learner": 6.2
+        "coach": 18.5,
+        "learner": 14.5
       }
     },
     {
-      "index": 7,
+      "index": 5,
       "conversation": 1,
       "step": "pause",
       "preparedStart": false,
       "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
       "coach": [
-        "Alles klar. Deine beiden Lernziele von heute sind gespeichert.\n\nBeim nächsten Mal geht es mit der Exponentialfunktion weiter. Starte dafür auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald!"
+        "Kein Problem, danke für die konzentrierte Arbeit! Deine beiden Lernziele von heute sind gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
       ],
       "tools": [],
       "order": [
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": null,
@@ -824,17 +785,17 @@
         "stateVersion": 9
       },
       "seconds": {
-        "coach": 2
+        "coach": 2.6
       }
     },
     {
-      "index": 8,
+      "index": 6,
       "conversation": 2,
       "step": "resumption",
       "preparedStart": true,
       "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
       "coach": [
-        "Dein aktives Lernziel: Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen\n\nDu weißt schon, dass ein großer Speicher bei jeder gleich großen Energieportion denselben Anteil seiner Möglichkeiten verliert. Jetzt geht es darum, welche Funktion daraus folgt, auch für Werte *zwischen* den Portionen.\n\nWir nennen $w(E)$ den Anteil der Möglichkeiten, der dem Speicher bleibt, nachdem er die Energie $E$ abgegeben hat.\n\n**Ein Gedankenexperiment zum Einstieg:** Gibt der Speicher die Energie $\\varepsilon$ ab, bleibt ein Drittel: $w(\\varepsilon)=\\tfrac13$.\n\n1. Was bleibt nach $2\\varepsilon$?\n2. Was bleibt nach einem *halben* Schritt $\\tfrac12\\varepsilon$? Der Speicher kann auch so kleine Mengen abgeben.\n\nSchreib zu beiden kurz dein „Weil“ dazu. Eine erste Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+        "Dein aktives Lernziel: Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Du weißt schon, dass ein großer Speicher bei jeder Energieportion denselben *Anteil* seiner Möglichkeiten verliert. Heute zeigen wir, dass daraus zwingend eine Exponentialfunktion folgt, und zwar nur diese eine.\n\nNenne $w(E)$ den Anteil der Möglichkeiten, der dem Speicher nach Abgabe der Energie $E$ bleibt. Der Kern ist eine einzige Bedingung:\n\n$$w(a+b) = w(a)\\,w(b)$$\n\nGibt der Speicher erst $a$ und dann $b$ ab, bleibt vom Anteil $w(a)$ noch der Anteil $w(b)$. Gibt er $a+b$ auf einmal ab, muss dasselbe herauskommen, denn am Ende fehlt in beiden Fällen dieselbe Energie.\n\n**Ein Beispiel:** Angenommen, $w(\\varepsilon) = \\tfrac12$.\n- Ganze Schritte: $w(2\\varepsilon) = \\tfrac14$, $w(3\\varepsilon) = \\tfrac18$\n- Halber Schritt: Zwei halbe Schritte müssen $\\tfrac12$ ergeben, also gilt $w(\\tfrac12\\varepsilon) = \\sqrt{\\tfrac12} \\approx 0{,}71$.\n\nSo geht es mit jedem Bruchteil weiter. Weil $w$ nie steigt, wenn mehr Energie abgegeben wird, füllt sich auch alles dazwischen. Am Ende steht $w(E) = e^{-\\beta E}$, wobei $\\beta$ sagt, wie steil die Kurve fällt.\n\n**Erste Aufgabe:** Bei einem idealen Wärmespeicher bleibt nach Abgabe von $\\varepsilon$ der Anteil $q = \\tfrac13$.\n\n1. Wie groß ist $w(2\\varepsilon)$, und wie groß ist $w(\\tfrac12\\varepsilon)$? Begründe beides mit der Bedingung $w(a+b) = w(a)\\,w(b)$.\n2. Gib $\\beta$ in Abhängigkeit von $\\varepsilon$ an.\n\nProbier es zuerst selbst. Wenn du irgendwo hängst oder lieber noch eine Erklärung möchtest, sag einfach Bescheid."
       ],
       "tools": [
         {
@@ -930,7 +891,7 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
       "learnerModel": null,
       "state": {
         "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
@@ -939,24 +900,36 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 17.1
+        "coach": 23.9
       }
     },
     {
-      "index": 9,
+      "index": 7,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. Nach 2ε:** Es bleibt **1/9**. Beim großen Speicher bleibt bei jedem gleich großen Schritt derselbe Anteil. Nach dem ersten ε ist 1/3 übrig, und davon bleibt nach dem zweiten wieder 1/3: w(2ε) = 1/3 · 1/3 = 1/9.\n\n**2. Nach ½ε:** Es bleibt **1/√3 ≈ 0,58**. Zwei halbe Schritte sind gleich groß, also bleibt bei jedem derselbe Anteil a. Zusammen ergeben sie einen ganzen Schritt: a · a = 1/3, also a = √(1/3). Probe: 0,577² ≈ 0,333.\n\nZuerst hätte ich fast 2/3 gesagt (beim halben Schritt geht nur halb so viel verloren). Das passt aber nicht, denn 2/3 · 2/3 = 4/9 und nicht 1/3.\n\nMeine Vermutung für beliebige Energien wäre dann w(E) = (1/3)^(E/ε).",
+      "learner": "**1. w(2ε) und w(½ε)**\n\n- Mit a = b = ε gilt w(2ε) = w(ε + ε) = w(ε)·w(ε) = (1/3)·(1/3) = 1/9.\n- Für den halben Schritt gilt w(½ε + ½ε) = w(ε) = w(½ε)². Also ist w(½ε)² = 1/3 und damit w(½ε) = √(1/3) = 1/√3 ≈ 0,577. Die negative Wurzel entfällt, weil ein Anteil nicht negativ sein kann.\n- Kontrolle: 0,577² ≈ 0,333 ✔. Außerdem liegt 0,577 zwischen w(0) = 1 und w(ε) = 1/3, das passt dazu, dass w mit mehr abgegebener Energie fällt.\n\n**2. β**\n\nEs soll w(E) = e^(−βE) gelten, also w(ε) = e^(−βε) = 1/3.\n- Logarithmus: −βε = ln(1/3) = −ln 3\n- Also β = ln 3 / ε ≈ 1,10/ε\n\nKontrolle mit den Ergebnissen aus 1:\n- w(2ε) = e^(−2 ln 3) = 1/9 ✔\n- w(½ε) = e^(−½ ln 3) = 1/√3 ✔",
       "coach": [
-        "Das stimmt beides, und deine Begründungen tragen. Besonders gut ist, dass du die 2/3 selbst geprüft und verworfen hast: Gleiche Schritte bedeuten **gleiche Faktoren**, nicht gleiche Abzüge. Auch deine Vermutung $w(E)=\\left(\\tfrac13\\right)^{E/\\varepsilon}$ ist richtig.\n\nÜblicherweise schreibt man diese Funktion als\n\n$$w(E)=e^{-\\beta E}$$\n\nDie Konstante $\\beta$ sagt, wie steil die Kurve fällt. Jetzt kommt ein neuer Speicher mit anderen Zahlen:\n\n**Gibt er $2\\,\\mathrm{zJ}$ ab, bleibt der Anteil $0{,}6$** ($1\\,\\mathrm{zJ}=10^{-21}\\,\\mathrm J$).\n\n1. Bestimme $\\beta$, mit Rechenweg und Einheit.\n2. Bisher waren deine Schritte immer gleich groß. Nun gibt der Speicher erst eine beliebige Energie $a$ ab und dann eine andere Energie $b$. Welche Gleichung muss für $w$ gelten, und warum?"
+        "Diese Aufgabe hast du komplett richtig gelöst, und zwar sauber begründet:\n\n- **Ganzer Schritt:** Du hast $w(2\\varepsilon) = \\tfrac19$ direkt mit $a = b = \\varepsilon$ aus der Bedingung geholt.\n- **Halber Schritt:** Du bist rückwärts gegangen, $w(\\tfrac12\\varepsilon)^2 = \\tfrac13$. Gut, dass du begründet hast, warum die negative Wurzel wegfällt, und mit der Monotonie kontrolliert hast.\n- **β:** $\\beta = \\ln 3/\\varepsilon$ stimmt, und die Probe gegen Teil 1 ist genau richtig.\n\nFür das ganze Lernziel fehlen noch zwei Dinge. Erstens der Schritt von „halben Schritten“ zu **beliebigen Energien**, also warum es keine andere Funktion als die Exponentialfunktion geben kann. Zweitens das **Prüfen von Messwerten**. Dazu eine zweite Aufgabe:\n\n**Aufgabe 2**\n\na) Es bleibt bei $w(\\varepsilon) = \\tfrac13$. Bestimme $w(\\tfrac23\\varepsilon)$ nur mit der Bedingung $w(a+b) = w(a)\\,w(b)$, also ohne die fertige Formel $e^{-\\beta E}$ einzusetzen.\n\nb) Eine Energie wie $E = \\varepsilon/\\sqrt2 \\approx 0{,}707\\,\\varepsilon$ ist kein Bruchteil $\\tfrac jk\\,\\varepsilon$. Erkläre in eigenen Worten, warum trotzdem $w(E) = \\bigl(\\tfrac13\\bigr)^{E/\\varepsilon}$ gelten muss. Warum folgt daraus, dass es keine andere Funktion als die Exponentialfunktion gibt?\n\nc) An einem Speicher misst jemand $w(1\\,\\mathrm{zJ}) = 0{,}80$ und $w(2\\,\\mathrm{zJ}) = 0{,}64$.\n   - Welchen Wert sagt die Exponentialfunktion für $w(4\\,\\mathrm{zJ})$ voraus? Welchen Wert ergäbe stattdessen eine Gerade durch die beiden Messpunkte?\n   - Eine dritte Messung liefert $w(4\\,\\mathrm{zJ}) = 0{,}41$. Welches Modell passt?"
       ],
-      "tools": [],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
       "order": [
+        "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
         "masteredBlockGoals": 2,
@@ -964,18 +937,18 @@
         "stateVersion": 10
       },
       "seconds": {
-        "coach": 6.8,
-        "learner": 5
+        "coach": 17,
+        "learner": 4.8
       }
     },
     {
-      "index": 10,
+      "index": 8,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "**1. β bestimmen**\n\nw(2 zJ) = e^(−β · 2 zJ) = 0,6\n\nAuf beiden Seiten den ln nehmen: −β · 2 zJ = ln 0,6 ≈ −0,511\n\nβ = 0,511 / (2 zJ) ≈ **0,255 zJ⁻¹ = 2,55 · 10²⁰ J⁻¹**\n\nDie Einheit ist 1/Energie, damit der Exponent βE keine Einheit hat. Probe: e^(−0,255 · 2) = e^(−0,51) ≈ 0,60.\n\n**2. Erst a, dann b**\n\n**w(a + b) = w(a) · w(b)**\n\nNach der Abgabe von a bleibt der Anteil w(a) der Möglichkeiten. Gibt der Speicher dann noch b ab, bleibt von diesem Rest der Anteil w(b). Insgesamt hat er a + b abgegeben, und die Anteile multiplizieren sich.\n\nDass beim zweiten Schritt wieder w(b) gilt, obwohl schon a weg ist, geht nur, weil der Speicher groß ist und das a kaum „merkt“.\n\nDie Exponentialfunktion erfüllt das: e^(−β(a+b)) = e^(−βa) · e^(−βb).",
+      "learner": "**a) w(⅔ε)**\n\nIch schreibe x = w(⅓ε). Dann gilt:\n- w(⅔ε) = w(⅓ε + ⅓ε) = x².\n- w(ε) = w(⅓ε + ⅓ε + ⅓ε) = x³ = 1/3, also x = (1/3)^(1/3) ≈ 0,693.\n- Damit w(⅔ε) = x² = (1/3)^(2/3) = 1/∛9 ≈ 0,481.\n\nKontrolle: Der Wert liegt zwischen w(½ε) ≈ 0,577 und w(ε) = 0,333, und ⅔ liegt zwischen ½ und 1. ✔\n\n**b) Beliebige Energien**\n\nFür jeden Bruch j/k folgt mit derselben Überlegung w((j/k)ε) = (1/3)^(j/k). Denn k Schritte von (1/k)ε ergeben ε, also ist w((1/k)ε)^k = 1/3, und j solche Schritte ergeben den Faktor hoch j.\n\nDie Energie E = ε/√2 ist kein Bruch, aber man kann sie beliebig genau durch Brüche j/k annähern, von unten und von oben. Weil w nie steigt, wenn mehr Energie abgegeben wird, liegt w(E) immer zwischen den Werten (1/3)^(j₁/k) und (1/3)^(j₂/k) der benachbarten Brüche. Je feiner die Brüche, desto enger wird diese Klammer, und sie schrumpft auf (1/3)^(E/ε) zusammen. Also bleibt für w(E) nur dieser Wert übrig.\n\nDaraus folgt: Die Bedingung w(a+b) = w(a)·w(b) zusammen mit \"w fällt nicht\" lässt für gegebenes w(ε) keinen Spielraum. Jede solche Funktion ist (1/3)^(E/ε) = e^(−βE) mit β = ln 3/ε. Eine andere Funktion gibt es nicht.\n\n**c) Messwerte**\n\n- Exponentialfunktion: Aus w(1 zJ) = 0,80 folgt w(2 zJ) = 0,80² = 0,64. ✔ Das passt zur Messung. Dann ist w(4 zJ) = w(2 zJ)² = 0,64² ≈ 0,41.\n- Gerade durch (1 | 0,80) und (2 | 0,64): Die Steigung ist −0,16 pro zJ. Bei 4 zJ ergibt sich 0,64 − 2·0,16 = 0,32.\n- Die dritte Messung w(4 zJ) = 0,41 passt zur Exponentialfunktion (0,4096) und nicht zur Geraden (0,32). Das Modell ist also exponentiell, mit β = −ln 0,80 / zJ ≈ 0,223 pro zJ.\n\nKontrolle: e^(−0,223·4) = e^(−0,892) ≈ 0,41 ✔",
       "coach": [
-        "Alles richtig. **Dieses Lernziel ist damit gemeistert und gespeichert.**\n\n- **β:** Dein Rechenweg, der Wert $\\beta\\approx 2{,}55\\cdot10^{20}\\,\\mathrm J^{-1}$, die Einheit und die Probe stimmen.\n- **$w(a+b)=w(a)\\,w(b)$:** Du hast auch den entscheidenden Grund genannt. Der Anteil für $b$ hängt nicht davon ab, ob vorher schon $a$ abgegeben wurde. Exakt gilt das im Grenzfall eines sehr großen Speichers.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt die **Abschlussaufgabe · Warum exponentiell?**.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen?"
+        "Hervorragend, alles richtig und gut begründet:\n\n- **a)** Du hast den Drittelschritt über $x^3 = \\tfrac13$ hergeleitet und dann quadriert: $w(\\tfrac23\\varepsilon) = (\\tfrac13)^{2/3} \\approx 0{,}48$. Du hast also nur die Bedingung benutzt, nicht die fertige Formel.\n- **b)** Das ist der Kern der Herleitung. Zuerst gilt die Form für alle Brüche $\\tfrac jk$. Dann kommt die Einklammerung von unten und oben, die durch die Monotonie immer enger wird. Daraus hast du richtig geschlossen, dass es keine andere Funktion gibt.\n- **c)** Du hast „gleicher Schritt, gleicher Faktor“ angewendet und $0{,}41$ gegen $0{,}32$ verglichen. Damit ist das Modell klar entschieden. Dazu kam sogar noch $\\beta \\approx 0{,}223$ pro zJ mit Probe.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist als gemeistert gespeichert. 🎉\n\nWie geht es weiter? Zuerst ist **1 Lernkarte** dieser Einheit fällig. Danach kommt die **Abschlussaufgabe · Warum exponentiell?** als Abschluss der Einheit.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
       ],
       "tools": [
         {
@@ -1014,8 +987,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1023,18 +996,18 @@
         "stateVersion": 11
       },
       "seconds": {
-        "coach": 7.3,
-        "learner": 5.9
+        "coach": 10.4,
+        "learner": 8.2
       }
     },
     {
-      "index": 11,
+      "index": 9,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "Ja, gern, machen wir mit der Lernkarte weiter.",
+      "learner": "Danke, das freut mich! Ich habe keine offenen Fragen zu diesem Thema und mache gern mit der Lernkarte weiter.",
       "coach": [
-        "Die fällige Lernkarte ist bereit. Beantworte sie im Lernkarten-Fenster zuerst für dich, decke dann die Lösung auf und bewerte dich dort.\n\nSchreib mir, wenn du fertig bist. Dann geht es mit der **Abschlussaufgabe · Warum exponentiell?** weiter."
+        "Gern! Die Lernkarte von **Lernkarten · Warum exponentiell?** sollte jetzt im Lernkarten-Fenster für dich bereitliegen. Dort beantwortest und bewertest du sie selbst.\n\nSag mir Bescheid, wenn du fertig bist. Danach geht es mit der **Abschlussaufgabe · Warum exponentiell?** weiter."
       ],
       "tools": [
         {
@@ -1058,8 +1031,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 1,
         "storedRatings": 1,
@@ -1076,18 +1049,18 @@
         "stateVersion": 12
       },
       "seconds": {
-        "coach": 3.8,
-        "learner": 2.5
+        "coach": 6.2,
+        "learner": 2.2
       }
     },
     {
-      "index": 12,
+      "index": 10,
       "conversation": 2,
       "step": "instruction",
       "preparedStart": false,
-      "learner": "fertig",
+      "learner": "weiter",
       "coach": [
-        "Dein aktives Lernziel: Abschlussaufgabe · Warum exponentiell?\n\nDiese Aufgabe läuft wie eine Klausur. Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. **Maximal 12 Punkte.**\n\n---\n\n**1.** Ein Atom hat vier Zustände mit den Energien $0$, $\\varepsilon$, $2\\varepsilon$ und $3\\varepsilon$. Sein Speicher besteht aus acht Atomen, von denen jedes höchstens eine Portion $\\varepsilon$ halten kann. Atom und Speicher teilen sich insgesamt drei Portionen.\n\na) Bestimme, mit welcher Wahrscheinlichkeit das Atom keine Portion hält und mit welcher es genau eine hält.\n\nb) Jemand erklärt das Ergebnis so: „Das Atom gibt Energie lieber ab, als sie zu behalten. Sein Grundzustand hat deshalb mehr Gewicht als die anderen Zustände.“ Nimm Stellung.\n\nc) Bestimme durch Zählen von Gebern und Abnehmern, welcher Anteil der Möglichkeiten dem Speicher beim ersten, beim zweiten und beim dritten Schritt bleibt.\n\nd) Die drei Anteile sind sehr verschieden. Bei einem Speicher aus sehr vielen Atomen mit sehr vielen Portionen bleibt dagegen bei jedem Schritt fast derselbe Anteil übrig. Begründe beides damit, was ein Schritt an der Zahl der Geber und der Abnehmer ändert.\n\n**2.** Ein großer Speicher besteht aus $10\\,000$ Atomen, die ebenfalls höchstens eine Portion $\\varepsilon$ halten. Nach Abgabe einer Portion bleibt ihm ungefähr ein Viertel seiner Möglichkeiten.\n\na) Wie viele seiner Atome halten eine Portion? Ein ungefährer Wert genügt.\n\nb) Ein kleines System mit drei Zuständen der Energien $0$, $\\varepsilon$ und $2\\varepsilon$ steht mit diesem Speicher im Gleichgewicht. Wie wahrscheinlich ist sein oberster Zustand?\n\n**3.** An einem anderen großen Speicher wurde gemessen, welcher Anteil $w(E)$ der Möglichkeiten nach Abgabe der Energie $E$ bleibt. Dabei ist $1\\,\\mathrm{zJ}=10^{-21}\\,\\mathrm J$.\n\n| $E$ | $2\\,\\mathrm{zJ}$ | $3\\,\\mathrm{zJ}$ | $5\\,\\mathrm{zJ}$ |\n|:---|:---:|:---:|:---:|\n| $w(E)$ | $0{,}640$ | $0{,}512$ | $0{,}328$ |\n\na) Benutze die Regel für zwei Schritte hintereinander. Bestimme mit ihr $w(1\\,\\mathrm{zJ})$ und prüfe, ob alle drei Messwerte zu diesem einen Wert passen. Bestimme dann $\\beta$.\n\nb) Leite aus dieser Regel her, wie aus $w(1\\,\\mathrm{zJ})$ der Anteil für jede andere Energie folgt, für ganze Zahlen von Zeptojoule und für Bruchteile wie $\\tfrac13\\,\\mathrm{zJ}$. Die Exponentialfunktion sollst du dabei erhalten und nicht voraussetzen.\n\nc) Ein Vorschlag lautet, der Anteil nehme mit jedem Zeptojoule um $0{,}2$ ab, also $w(E)=1-0{,}2\\,E/\\mathrm{zJ}$. Widerlege ihn auf zwei Arten: mit einem Messwert und mit der Regel für zwei Schritte, die für jeden großen Speicher gelten muss.\n\n---\n\n**Hinweise zur Bearbeitung**\n- Schreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung.\n- Rechne mit gerundeten Werten, wo es sich anbietet. Kleine Abweichungen durch Runden kosten nichts.\n- Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n- Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe."
+        "Dein aktives Lernziel: Abschlussaufgabe · Warum exponentiell?\n\nDas ist die Abschlussaufgabe der Einheit. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vor der Abgabe kann ich nichts prüfen und keine Hinweise geben. Maximal gibt es **13 Punkte**.\n\n---\n\n**1.** Ein kleines System hat drei Zustände mit den Energien $0$, $\\varepsilon$ und $2\\varepsilon$. Sein Speicher besteht aus vier Atomen A bis D und einem Molekül. Jedes Atom hält keine oder genau eine Portion $\\varepsilon$, das Molekül hält keine, eine oder zwei. Zu jeder dieser drei Zahlen gehört genau ein Zustand des Moleküls. Das kleine System und sein Speicher sind im thermischen Gleichgewicht, und keine Portion geht verloren. Betrachte zwei Fälle:\n- Fall A: Zusammen haben sie drei Portionen.\n- Fall B: Zusammen haben sie fünf Portionen.\n\na) Mit welcher Wahrscheinlichkeit ist das kleine System in jedem seiner drei Zustände? Zähle dafür in beiden Fällen, wie viele Möglichkeiten dem Speicher jeweils bleiben.\n\nb) Jemand sagt: „Ein Zustand mit höherer Energie ist immer seltener. Das kleine System hält eben am liebsten wenig Energie.“ Beurteile beide Sätze. Zeige dann nur an den möglichen Übergängen, also ohne die Zahlen aus a): Hält der Speicher in Fall B alle fünf Portionen und gibt eine davon ab, hat er danach mindestens doppelt so viele Möglichkeiten wie davor. Geber und Abnehmer können dabei die Atome sein, aber auch das Molekül. Deine Begründung muss für jede Verteilung gelten, ein einzelnes Beispiel genügt nicht. Ist der Speicher ein Gas, hat er nach einer Abgabe nie mehr Möglichkeiten als davor. Warum nicht? Was folgt daraus für die Zustände des kleinen Systems?\n\n**2.** Ein anderer Speicher besteht aus $N$ Atomen und enthält kein Molekül. Von den Atomen halten $m$ eine Portion $\\varepsilon$. Auch hier kann ein Atom höchstens eine halten.\n\na) Ein anderes System nimmt diesem Speicher in einem einzigen Vorgang zwei Portionen ab, und zwar von zwei verschiedenen Atomen. Leite für beliebige Zahlen $N$ und $m$ her, mit welchem Faktor sich die Zahl seiner Möglichkeiten dabei ändert. Zähle dafür die möglichen Übergänge zweimal, einmal von den Verteilungen vorher und einmal von den Verteilungen nachher aus. Der Vorgang hat keine Zwischenstufe. Zwei einzelne Schritte hintereinander oder eine Rechnung mit Binomialkoeffizienten ersetzen dieses Zählen deshalb nicht, sie können aber als Probe dienen.\n\nb) Berechne damit, welcher Anteil einem Speicher aus neun Atomen bleibt, der vier Portionen hält und zwei davon auf einmal abgibt. Vergleiche das mit zwei einzelnen Schritten hintereinander.\n\nc) In einem Speicher hält ein Drittel der Atome eine Portion. Er gibt jetzt einzelne Portionen ab, eine nach der anderen. Der Anteil, der ihm bleibt, soll sich vom ersten zum zweiten Schritt höchstens um ein Hundertstel seines Werts ändern. Wie viele Atome muss er dafür ungefähr mindestens haben? Erkläre an deiner Rechnung, warum ein großer Speicher bei beiden Schritten fast denselben Anteil behält und ein kleiner nicht.\n\nd) Einem sehr großen Speicher aus solchen Atomen bleiben nach Abgabe einer Portion $60\\,\\%$ seiner Möglichkeiten. Welcher Bruchteil seiner Atome hält ungefähr eine Portion? Ein kleines System mit drei Zuständen, deren Energien $0$, $\\varepsilon$ und $2\\varepsilon$ sind, steht mit diesem Speicher im Gleichgewicht. Wie wahrscheinlich ist sein oberster Zustand?\n\n**3.** An einem weiteren Speicher wurde gemessen, welcher Anteil $w(E)$ seiner Möglichkeiten nach Abgabe der Energie $E$ bleibt. Er ist so groß, dass du ihn als idealen Wärmespeicher behandeln darfst. Es gibt nur zwei Messwerte, $w(4\\,\\mathrm{zJ}) = 0{,}316$ und $w(7\\,\\mathrm{zJ}) = 0{,}133$. Dabei ist $1\\,\\mathrm{zJ} = 10^{-21}\\,\\mathrm J$.\n\na) Für einen solchen Speicher gilt $w(a+b) = w(a)\\,w(b)$. Begründe diese Regel. Bestimme mit ihr aus den beiden Messwerten zuerst $w(3\\,\\mathrm{zJ})$ und dann $w(1\\,\\mathrm{zJ})$.\n\nb) Leite aus der Regel und aus $w(1\\,\\mathrm{zJ})$ her, welcher Anteil nach Abgabe einer beliebigen Energie $E$ bleibt. Betrachte dafür ganze Zahlen von Zeptojoule, dann Bruchteile wie $\\tfrac13\\,\\mathrm{zJ}$ und zuletzt jede andere Energie. Für den letzten Schritt darfst du benutzen, dass diesem Speicher nie ein größerer Anteil bleibt, wenn er mehr Energie abgibt. Die Exponentialfunktion sollst du dabei erhalten und nicht voraussetzen.\n\nc) Schreibe dein Ergebnis als $e^{-\\beta E}$ und bestimme $\\beta$.\n\nd) Jemand schlägt vor: Bei ganzen Zahlen von Zeptojoule hat $w$ die Werte aus b), und dazwischen verläuft $w(E)$ geradlinig von einem Wert zum nächsten. Dieser Vorschlag passt zu beiden Messwerten. Widerlege ihn trotzdem, und zwar nur mit der Regel aus a) und den Werten des Vorschlags, ohne die Formel aus b).\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nViel Erfolg! Schick mir deine vollständige Lösung, sobald du fertig bist."
       ],
       "tools": [
         {
@@ -1159,8 +1132,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "79310519-a64d-53b5-83e4-90205258d125",
         "masteredBlockGoals": 3,
@@ -1168,18 +1141,18 @@
         "stateVersion": 13
       },
       "seconds": {
-        "coach": 15.6,
-        "learner": 2.5
+        "coach": 29.4,
+        "learner": 1.8
       }
     },
     {
-      "index": 13,
+      "index": 11,
       "conversation": 2,
       "step": "assessment",
       "preparedStart": false,
-      "learner": "**Aufgabe 1**\n\n**a)** Ich zähle, wie viele Verteilungen der Speicher (8 Atome) für den Rest der 3 Portionen hat:\n\n- Atom hat 0: (8·7·6)/6 = 56\n- Atom hat ε: (8·7)/2 = 28\n- Atom hat 2ε: 8\n- Atom hat 3ε: 1\n\nDie Summe ist 93, und alle Verteilungen sind gleich wahrscheinlich.\n\n**P(0) = 56/93 ≈ 0,60** und **P(ε) = 28/93 ≈ 0,30**\n\n**b)** Die Erklärung stimmt nicht. Das Atom bevorzugt nichts, jede einzelne Gesamtverteilung ist gleich wahrscheinlich. Der Grundzustand kommt nur öfter vor, weil dann alle 3 Portionen im Speicher sind und er dafür die meisten Möglichkeiten hat (56). Nimmt das Atom Energie, bleiben dem Speicher weniger Möglichkeiten. Es liegt also am Speicher und nicht am Atom.\n\n**c)** Alle Pfeile von alten zu neuen Verteilungen zählen: Ω_alt · (Geber vorher) = Ω_neu · (Abnehmer nachher). Der Anteil ist also Geber vorher / Abnehmer nachher.\n\n- 1. Schritt (3 → 2 Portionen): 3 Geber, 6 Abnehmer, Anteil **1/2**\n- 2. Schritt (2 → 1): 2 Geber, 7 Abnehmer, Anteil **2/7**\n- 3. Schritt (1 → 0): 1 Geber, 8 Abnehmer, Anteil **1/8**\n\nProbe: 56 · 1/2 = 28, 28 · 2/7 = 8, 8 · 1/8 = 1.\n\n**d)** Jeder Schritt nimmt einen Geber weg und fügt einen Abnehmer hinzu. Beim kleinen Speicher ist das viel: Die Geber gehen von 3 auf 2 auf 1, die Abnehmer von 6 auf 7 auf 8. Deshalb ändert sich der Anteil stark. Bei sehr vielen Gebern und Abnehmern (z. B. Tausenden) ändert ±1 das Verhältnis kaum, also bleibt der Anteil fast gleich.\n\n**Aufgabe 2**\n\n**a)** N sei die Zahl der Atome mit Portion. Anteil = Geber vorher / Abnehmer nachher = N / (10 000 − N + 1) ≈ N / (10 000 − N) = 1/4.\n\n4N = 10 000 − N, also **N ≈ 2000**.\n\n**b)** Beim großen Speicher bleibt bei jedem Schritt fast derselbe Anteil 1/4. Die Gewichte für 0, ε, 2ε sind daher 1 : 1/4 : 1/16 = 16 : 4 : 1.\n\n**P(2ε) = 1/21 ≈ 0,048**\n\n**Aufgabe 3**\n\n**a)** Zwei Schritte: w(a+b) = w(a)·w(b). Daraus folgt w(2 zJ) = w(1 zJ)², also **w(1 zJ) = √0,640 = 0,8** (positiv, weil es ein Anteil ist).\n\n- 3 zJ: 0,8³ = 0,512, passt\n- 5 zJ: 0,8⁵ = 0,32768 ≈ 0,328, passt\n\nβ: e^(−β · 1 zJ) = 0,8, also β = −ln 0,8 / zJ ≈ **0,232 zJ⁻¹ = 2,32 · 10²⁰ J⁻¹**\n\n**b)** Sei q = w(1 zJ).\n\n- Ganze Zahlen: n zJ sind n Schritte zu 1 zJ hintereinander. Mit der Regel folgt w(n zJ) = q·q·…·q = qⁿ.\n- Bruchteile: Drei Schritte zu ⅓ zJ ergeben 1 zJ, also w(⅓ zJ)³ = q und damit w(⅓ zJ) = q^(1/3).\n- Allgemein: n Schritte zu 1/n zJ geben w(1/n zJ) = q^(1/n). Davon m Stück geben w(m/n zJ) = q^(m/n).\n\nFür jedes Bruchvielfache x = E/zJ gilt also w = qˣ. Für alle anderen Werte folgt das auch, weil w sich nicht sprunghaft ändert (man kann sie beliebig genau durch Brüche annähern).\n\nJetzt schreibe ich q = e^(ln q). Dann ist qˣ = e^(x · ln q). Mit β = −ln q / zJ folgt **w(E) = e^(−βE)**. β ist positiv, weil q < 1 ist.\n\n**c)**\n\n- Messwert: Der Vorschlag gibt w(5 zJ) = 1 − 0,2·5 = 0, gemessen sind aber 0,328. (Auch bei 2 zJ: 0,6 statt 0,640.)\n- Regel: Nach dem Vorschlag ist w(1 zJ) = 0,8. Zwei solche Schritte müssten 0,8 · 0,8 = 0,64 ergeben, der Vorschlag liefert für 2 zJ aber 0,6. Er verletzt also w(a+b) = w(a)·w(b). Gleiche Schritte bedeuten gleiche Faktoren und nicht gleiche Abzüge.\n\nDas ist meine vollständige Abgabe.",
+      "learner": "# Abgabe: Abschlussaufgabe · Warum exponentiell?\n\n## Aufgabe 1\n\n**a)** Der Speicher besteht aus 4 Atomen (je 0 oder 1 Portion) und dem Molekül (0, 1 oder 2 Portionen). Ich zähle die Möglichkeiten als Summe über den Zustand k des Moleküls. Dabei gilt: Atome halten (Rest − k) Portionen, also C(4, Rest − k).\n\n**Fall A (3 Portionen insgesamt):**\n- System in 0, Speicher hat 3: k=0: C(4,3)=4; k=1: C(4,2)=6; k=2: C(4,1)=4. Summe 14.\n- System in ε, Speicher hat 2: k=0: 6; k=1: 4; k=2: 1. Summe 11.\n- System in 2ε, Speicher hat 1: k=0: 4; k=1: 1; k=2: 0, weil dann −1 Portionen auf den Atomen liegen müssten. Summe 5.\n\nGesamt: 30. Also P(0) = 14/30 ≈ 0,47, P(ε) = 11/30 ≈ 0,37, P(2ε) = 5/30 ≈ 0,17.\n\n**Fall B (5 Portionen insgesamt):**\n- System in 0, Speicher hat 5: k=0: 0, weil 5 Atome fehlen; k=1: C(4,4)=1; k=2: C(4,3)=4. Summe 5.\n- System in ε, Speicher hat 4: k=0: 1; k=1: 4; k=2: 6. Summe 11.\n- System in 2ε, Speicher hat 3: k=0: 4; k=1: 6; k=2: 4. Summe 14.\n\nGesamt: 30. Also P(0) = 5/30 ≈ 0,17, P(ε) = 11/30 ≈ 0,37, P(2ε) = 14/30 ≈ 0,47.\n\n**b)** Beide Sätze sind falsch. In Fall A ist der höhere Zustand tatsächlich seltener, in Fall B aber ist 2ε der wahrscheinlichste Zustand. Das System bevorzugt keinen Zustand. Die Häufigkeit folgt allein aus der Zahl der Möglichkeiten des Speichers, und die kann mit weniger Energie auch kleiner werden.\n\n**Beweis für Fall B:** Der Speicher hat 5 Portionen und insgesamt Platz für 6 (4 Atome + 2 im Molekül). Ich zähle die Pfeile „ein Geber gibt eine Portion ab“ von beiden Seiten.\n\n*Vorher (5 Portionen):* Es gibt zwei Typen von Verteilungen.\n- 4 Atome voll, Molekül k=1: Geber sind 4 Atome und das Molekül, also 5.\n- 3 Atome voll, Molekül k=2: Geber sind 3 Atome und das Molekül, also 4.\n\nJede Verteilung hat also mindestens 4 Geber, und es gehen mindestens 4 Pfeile von ihr aus.\n\n*Nachher (4 Portionen):* Es gibt drei Typen.\n- 4 Atome voll, k=0: Abnehmer ist nur das Molekül, also 1.\n- 3 Atome voll, k=1: Abnehmer sind das leere Atom und das Molekül, also 2.\n- 2 Atome voll, k=2: Abnehmer sind die 2 leeren Atome. Das Molekül ist voll. Also 2.\n\nJede Verteilung hat also höchstens 2 Abnehmer, und es kommen höchstens 2 Pfeile an.\n\nDaraus folgt: Anzahl der Pfeile ≥ 4·Ω_vorher und Anzahl der Pfeile ≤ 2·Ω_nachher. Also gilt Ω_nachher ≥ 2·Ω_vorher für jede Verteilung.\n\n*Probe:* Ω vorher = 5, Ω nachher = 11, und 11 ≥ 10 ✔. Die Pfeile stimmen auch: 1·5 + 4·4 = 21 = 1·1 + 4·2 + 6·2 ✔.\n\n**Gas:** Jedes Teilchen eines Gases kann immer noch eine Portion aufnehmen, es gibt keine Obergrenze. Nachher ist also jedes der N Teilchen ein Abnehmer. Vorher gibt es höchstens N Geber, weil nur die Teilchen mit Energie abgeben können. Daher gilt Ω_nachher/Ω_vorher = (Geber vorher)/(Abnehmer nachher) ≤ N/N = 1. Der Speicher hat nach einer Abgabe nie mehr Möglichkeiten.\n\n**Folge:** Für die Zustände des kleinen Systems gilt P₂/P₁ = Ω₂/Ω₁ ≤ 1. Ein höherer Zustand ist also nie wahrscheinlicher als ein tieferer. Die Umkehrung wie in Fall B gibt es beim Gas nicht.\n\n## Aufgabe 2\n\n**a)** Ich zähle Pfeile „zwei verschiedene Geber geben gleichzeitig ab“.\n- *Vorher:* Jede Verteilung hat m Geber, also C(m,2) = m(m−1)/2 Paare und damit so viele Pfeile.\n- *Nachher:* Es halten m−2 Atome eine Portion, also gibt es N−m+2 Abnehmer. Jede Verteilung hat C(N−m+2, 2) = (N−m+2)(N−m+1)/2 Paare und damit so viele ankommende Pfeile.\n\nDieselben Pfeile gezählt: Ω_vor·C(m,2) = Ω_nach·C(N−m+2, 2). Der Anteil, der bleibt, ist\n\n**Ω_nach/Ω_vor = m(m−1) / [(N−m+2)(N−m+1)]**.\n\n**b)** N=9, m=4: Faktor = 4·3/(7·6) = 12/42 = 2/7 ≈ 0,29.\n\n*Zwei Einzelschritte als Probe:* Schritt 1 ergibt 4/(9−3) = 4/6. Schritt 2 ergibt 3/(9−2) = 3/7. Das Produkt ist 12/42 = 2/7 ✔. Mit Binomialkoeffizienten gilt C(9,2)/C(9,4) = 36/126 = 2/7 ✔.\n\n**c)** Es sei m = N/3.\n- Schritt 1: q₁ = m/(N−m+1) = (N/3)/(2N/3+1) = N/(2N+3).\n- Schritt 2: q₂ = (m−1)/(N−m+2) = (N/3−1)/(2N/3+2) = (N−3)/(2N+6).\n\nDas Verhältnis ist q₂/q₁ = (N−3)(2N+3)/[N(2N+6)] = (2N²−3N−9)/(2N²+6N).\n\nDie relative Änderung ist daher 1 − q₂/q₁ = (9N+9)/(2N²+6N) ≈ 4,5/N für großes N.\n\nAus 4,5/N ≤ 0,01 folgt N ≳ 450. Die genaue Rechnung gibt N ≈ 448, also etwa **450 Atome**.\n\n*Probe:* N=450, m=150: q₁ = 150/301 = 0,49834, q₂ = 149/302 = 0,49338. Die Änderung ist 0,00496/0,49834 ≈ 1,0 % ✔.\n\n*Erklärung:* Die relative Änderung geht wie 4,5/N. Bei großem N ändern ein Geber weniger und ein Abnehmer mehr die Zahlen nur um einen winzigen Bruchteil. Bei kleinem N (z. B. N=9, m=3: 3/7 → 2/8) ändern sie die Zahlen um ein Viertel oder mehr, und der Anteil springt stark.\n\n**d)** Für einen sehr großen Speicher ist der Anteil ≈ m/(N−m) = 0,6. Mit f = m/N gilt f/(1−f) = 0,6, also f = 0,6/1,6 ≈ **0,35**. Etwa 35 % der Atome halten eine Portion.\n\nFür das kleine System gilt P ∝ w^n mit w = 0,6, also P(0) : P(ε) : P(2ε) = 1 : 0,6 : 0,36. Die Summe ist 1,96. Damit ist **P(2ε) = 0,36/1,96 ≈ 0,18**.\n\n## Aufgabe 3\n\n**a)** *Begründung der Regel:* Gibt der Speicher erst a und dann b ab, bleibt vom Anteil w(a) noch der Anteil w(b), also insgesamt w(a)·w(b). Gibt er a+b in einem Zug ab, fehlt ihm am Ende dieselbe Energie und er hat dieselben Möglichkeiten. Das gilt, weil der Speicher groß ist und der Anteil nur von der abgegebenen Energie abhängt, nicht von der Vorgeschichte. Also gilt w(a+b) = w(a)·w(b).\n\n*Rechnung:*\n- w(7) = w(4)·w(3), also w(3) = 0,133/0,316 ≈ 0,421.\n- w(4) = w(3)·w(1), also w(1) = 0,316/0,421 ≈ 0,751, also **w(1 zJ) ≈ 0,75**.\n\n**b)** Es sei q = w(1 zJ) = 0,75.\n- *Ganze Zahlen:* w(n zJ) = w(1)^n = 0,75^n.\n- *Bruchteile:* k Schritte von (1/k) zJ ergeben 1 zJ, also w(1/k)^k = 0,75 und damit w(1/k) = 0,75^(1/k). Für j/k gilt dann w(j/k zJ) = 0,75^(j/k). Das gilt für alle Brüche. Zum Beispiel ist w(⅓ zJ) = 0,75^(1/3) ≈ 0,909.\n- *Beliebige Energien:* Jede Energie E (in zJ) liegt zwischen zwei Brüchen j₁/k ≤ E ≤ j₂/k, die beliebig eng beieinander liegen. Weil w mit mehr abgegebener Energie nicht steigt, gilt 0,75^(j₂/k) ≤ w(E) ≤ 0,75^(j₁/k). Für k → ∞ schrumpft diese Klammer auf 0,75^E zusammen. Es bleibt kein Spielraum.\n\nErgebnis: **w(E) = 0,75^(E/zJ)**. Das ist eine Exponentialfunktion, die hier aus der Regel gefolgt ist und nicht vorausgesetzt wurde.\n\n**c)** Aus 0,75^(E/zJ) = e^(E/zJ · ln 0,75) folgt β = −ln 0,75 / zJ ≈ **0,288 pro zJ** = 2,88·10²⁰ J⁻¹.\n\n*Probe:* e^(−0,288·4) = e^(−1,152) ≈ 0,316 ✔. e^(−0,288·7) = e^(−2,016) ≈ 0,133 ✔.\n\n**d)** Der Vorschlag lautet: w(0) = 1, w(1) = 0,75, und dazwischen verläuft w geradlinig. Dann ist w(½ zJ) = (1 + 0,75)/2 = 0,875.\n\nDie Regel verlangt aber w(½ + ½) = w(½)², also 0,875² = 0,766. Das müsste gleich w(1) = 0,75 sein, ist es aber nicht (0,766 ≠ 0,75). Der Vorschlag verletzt die Regel und ist damit widerlegt, obwohl er beide Messwerte trifft. Die Regel verlangt w(½) = √0,75 ≈ 0,866, also einen Wert unterhalb der Geraden.\n\nDas ist meine vollständige Abgabe.",
       "coach": [
-        "# Bestanden: 11,5 von 12 Punkten\n\nDie Abschlussaufgabe ist **gemeistert und gespeichert**. Das ist eine sehr starke Arbeit.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | Möglichkeiten 56, 28, 8, 1 gezählt, Wahrscheinlichkeiten 0,60 und 0,30 | 2,25 / 2,25 |\n| 1b | Erklärung zurückgewiesen, Ursache liegt beim Speicher | 0,25 / 0,25 |\n| 1c | Anteile ½, 2/7, ⅛ aus Gebern und Abnehmern | 2,25 / 2,25 |\n| 1d | Kleiner Speicher: Ein Schritt ändert viel | 0,25 / 0,25 |\n| 1d | Großer Speicher: ±1 ändert den Quotienten kaum | 2,25 / 2,25 |\n| 2a | Rund 2000 Atome | 0,5 / 0,5 |\n| 2b | Oberster Zustand 1/21 | 0,5 / 0,5 |\n| 3a | w(1 zJ) = 0,8, alle Messwerte geprüft | 0,5 / 0,5 |\n| 3a | Wert von β | **0 / 0,5** |\n| 3b | Exponentialfunktion aus der Regel hergeleitet | 2,25 / 2,25 |\n| 3c | Gerade auf zwei Arten widerlegt | 0,5 / 0,5 |\n\n**Der einzige Abzug** ist ein Zahlendreher bei β. Dein Ansatz $\\beta=-\\ln 0{,}8/\\mathrm{zJ}$ ist richtig, aber $-\\ln 0{,}8 = 0{,}223$ und nicht $0{,}232$. Richtig ist also\n\n$$\\beta\\approx 2{,}23\\cdot10^{20}\\,\\mathrm J^{-1}$$\n\n**Zum Vergleich mit der Musterlösung:**\n- **3a:** Sie bestimmt $w(1\\,\\mathrm{zJ})$ als $0{,}512/0{,}640$. Dein Weg über $\\sqrt{0{,}640}$ ist genauso gut.\n- **3b:** Du bist über $q^{m/n}$ und die Stetigkeit zu $e^{-\\beta E}$ gekommen, ohne die Exponentialfunktion vorauszusetzen. Genau das war verlangt.\n\nIm aktuellen Lernbereich ist damit kein Ziel mehr offen. Die Prüfung deiner Lernkarten aus dieser Einheit ist ab morgen möglich.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?"
+        "# Bestanden: 12,75 von 13 Punkten 🎉\n\nDu hast die **Abschlussaufgabe · Warum exponentiell?** bestanden. Sie ist als gemeistert gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| 1a) Zählen und Wahrscheinlichkeiten | 2,25 / 2,25 | Alle Anzahlen stimmen (14, 11, 5 und 5, 11, 14). Du hast das Molekül richtig als einen Zustand mit 0, 1 oder 2 Portionen gezählt und durch 30 geteilt. Dein Satz „die Häufigkeit folgt allein aus der Zahl der Möglichkeiten“ sagt dasselbe wie „alle Verteilungen sind gleich wahrscheinlich“. |\n| 1b) Beurteilung und Übergänge | 2,25 / 2,25 | Du hast beide Sätze zurückgewiesen und gesagt, dass das System selbst nichts bevorzugt. Die Grenzen „mindestens 4 Geber“ und „höchstens 2 Abnehmer“ hast du für *jede* Verteilung begründet und daraus richtig „mindestens doppelt so viele“ geschlossen. Die Pfeilprobe 21 = 21 ist ein schöner Zusatz. Auch das Gasargument und die Folge für die Zustände sind vollständig. |\n| 2a) Paare zählen | 2,25 / 2,25 | Du hast beide Zählungen aufgeschrieben, gleichgesetzt und den richtigen Faktor erhalten. |\n| 2b) Neun Atome | 0,25 / 0,25 | 2/7, mit Einzelschritten und Binomialkoeffizienten geprüft. |\n| 2c) Größe des Speichers | 2,25 / 2,25 | Die Näherung 4,5/N ist elegant und führt auf etwa 450 Atome, mit Probe. Auch der Vergleich mit dem kleinen Speicher ist überzeugend. |\n| 2d) Anteil der Atome mit Portion | 0 / 0,25 | Hier liegt der einzige Abzug. Aus f/(1−f) = 0,6 folgt f = 0,6/1,6 = **0,375**, also 3/8. Bei dir steht ≈ 0,35. Das ist keine Rundung mehr, sondern ein kleiner Rechenfehler. |\n| 2d) Oberster Zustand | 0,25 / 0,25 | 0,36/1,96 ≈ 0,18 ✔ |\n| 3a) Regel und w(3), w(1) | 0,75 / 0,75 | Die Regel ist sauber begründet, die Werte 0,42 und 0,75 stimmen. |\n| 3b) + d) Herleitung und Widerlegung | 2,25 / 2,25 | Du bist über ganze Schritte, Bruchteile und die Einklammerung zur Formel gekommen und hast die Exponentialfunktion erhalten, nicht vorausgesetzt. Die Widerlegung 0,875² ≈ 0,766 ≠ 0,75 nutzt nur die Regel. |\n| 3c) β | 0,25 / 0,25 | 2,88·10²⁰ J⁻¹ ✔ |\n\n**Im Vergleich zur Musterlösung:** Du bist fast überall denselben Weg gegangen. In 1b hast du das Gasargument sogar mit dem Verhältnis Geber zu Abnehmer formalisiert, während die Musterlösung nur sagt: „Mehr Energie, mehr Möglichkeiten“. In 2c rechnet die Musterlösung konkrete Werte für m = 100 und m = 150 durch, du hast stattdessen die allgemeine Näherung 4,5/N hergeleitet. Beides ist gleichwertig.\n\nDamit sind alle Lernziele dieses Bereichs abgeschlossen. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen.\n\nMöchtest du dir die Bereiche anzeigen lassen, oder hast du vorher noch Fragen zur Bewertung oder zur Aufgabe?"
       ],
       "tools": [
         {
@@ -1199,7 +1172,7 @@
           "input": {
             "goalId": "79310519-a64d-53b5-83e4-90205258d125",
             "expectedStateVersion": 13,
-            "earnedPoints": 11.5,
+            "earnedPoints": 12.75,
             "language": "de"
           },
           "outcome": {
@@ -1229,9 +1202,9 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
-      "learnerNote": "In 3a ist β falsch (0,232 zJ⁻¹ bzw. 2,32·10²⁰ J⁻¹ statt 0,223 zJ⁻¹ bzw. 2,23·10²⁰ J⁻¹).",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist in 2d der Bruchteil der Atome (f = 0,6/1,6 richtig 0,375, angegeben ≈ 0,35).",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1239,18 +1212,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 21.4,
-        "learner": 23.2
+        "coach": 35.9,
+        "learner": 51.9
       }
     },
     {
-      "index": 14,
+      "index": 12,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Danke für die Bewertung! Stimmt, −ln 0,8 = 0,223 und nicht 0,232, also β ≈ 2,23 · 10²⁰ J⁻¹. Da habe ich die Ziffern vertauscht.\n\nIch habe heute noch Zeit und würde gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Welchen empfiehlst du?",
+      "learner": "Danke für die ausführliche Bewertung! Eine offene Frage habe ich noch zu 2d): Du schreibst, dass f/(1−f) = 0,6 auf f = 0,6/1,6 = 0,375 führt. Ich habe 0,6/1,6 mit ≈ 0,35 notiert. Stimmt es, dass 0,6/1,6 genau 3/8 ist und mein Wert nur ein Rechenfehler war? Dann wäre der Anteil ja 37,5 %, und ich habe mich beim Dividieren vertan.\n\nDanach möchte ich gern mit dem nächsten Thema weitermachen und mir die Bereiche anzeigen lassen.",
       "coach": [
-        "Genau, $\\beta \\approx 2{,}23\\cdot10^{20}\\,\\mathrm J^{-1}$ stimmt. An deiner gespeicherten Bewertung ändert die Korrektur nichts, bestanden hast du ohnehin.\n\n**Ich empfehle „Zwei Zustände im Vergleich“.** In der Liste ist es der nächste Abschnitt innerhalb von Teil I, nach dem, was du gerade abgeschlossen hast. Vom Titel her passt er gut zum bisherigen Stoff: Dort hast du $w(E)$ auch als Verhältnis $P_2/P_1$ zweier Zustände kennengelernt.\n\nDanach stehen in Teil I noch diese Abschnitte an:\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n\nDu kannst auch einen davon oder einen Abschnitt aus Teil II wählen.\n\nSoll ich mit **„Zwei Zustände im Vergleich“** weitermachen?"
+        "**Zu 2d):** Ja, genau. $\\dfrac{0{,}6}{1{,}6} = \\dfrac{6}{16} = \\dfrac{3}{8} = 0{,}375$, also **37,5 %**. Dein Ansatz $f/(1-f) = 0{,}6$ war richtig, du hast dich nur beim Dividieren vertan.\n\nDie Probe zeigt es auch: Mit $f = 0{,}375$ ist $1 - f = 0{,}625$ und $0{,}375/0{,}625 = 0{,}6$ ✔. Mit $0{,}35$ hättest du $0{,}35/0{,}65 \\approx 0{,}54$ erhalten. Dein nächster Schritt, $P(2\\varepsilon) \\approx 0{,}18$, hat den Faktor $0{,}6$ direkt benutzt und ist deshalb vom Fehler nicht betroffen.\n\n---\n\n**Diese Lernbereiche kannst du wählen:**\n\n**Teil I · Der Boltzmann-Faktor**\n- Zwei Zustände im Vergleich\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n- Was ein Spektrum zeigt\n- Faktor 1 · Moden zählen\n- Faktor 2 · Energie in Portionen\n- Faktor 3 · Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Vom Sonnenlicht zum Sehen\n- Das ganze Gesetz\n\nDu kannst auch einen ganzen Teil („Teil I · Der Boltzmann-Faktor“ oder „Teil II · Das Plancksche Strahlungsgesetz“) oder den ganzen Kurs („Das Plancksche Strahlungsgesetz“) als Bereich wählen.\n\nWelchen Bereich möchtest du als Nächstes?"
       ],
       "tools": [
         {
@@ -1269,8 +1242,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1278,18 +1251,18 @@
         "stateVersion": 14
       },
       "seconds": {
-        "coach": 6.7,
-        "learner": 3.8
+        "coach": 12.7,
+        "learner": 4.9
       }
     },
     {
-      "index": 15,
+      "index": 13,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ja, gern, machen wir mit **„Zwei Zustände im Vergleich“** weiter.",
+      "learner": "Danke, das hat meine Frage geklärt: 0,6/1,6 = 3/8 = 37,5 %, mein Wert war ein Rechenfehler beim Dividieren. Ich möchte gern weiterlernen und wähle den Bereich **Teil I · Der Boltzmann-Faktor**, weil er als Erstes genannt ist.",
       "coach": [
-        "„Zwei Zustände im Vergleich“ ist jetzt dein Lernbereich.\n\nVorab sind **2 Lernkarten** dieser Einheit fällig. Danach folgt das erste Lernziel: **Zustände gleicher Energie richtig zusammenzählen**.\n\nMöchtest du zuerst die Karten machen (meine Empfehlung), oder direkt mit dem Lernziel starten?"
+        "Gern, du lernst jetzt im Bereich **Teil I · Der Boltzmann-Faktor**.\n\nZuerst sind in diesem Bereich **2 Lernkarten** fällig.\n\nDanach kannst du mit einem dieser Lernziele weitermachen:\n1. **Zustände gleicher Energie richtig zusammenzählen** (der Vorschlag für den nächsten Schritt)\n2. Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt\n3. Den Boltzmann-Faktor aus der Entropie des Speichers herleiten\n\nMöchtest du zuerst die beiden Lernkarten machen, oder lieber gleich mit einem der Lernziele anfangen?"
       ],
       "tools": [
         {
@@ -1297,7 +1270,7 @@
           "name": "set_skillpilot_focus",
           "input": {
             "goalIds": [
-              "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+              "e7222915-5ff2-56e9-acb7-09a3f752ce17"
             ],
             "expectedStateVersion": 14,
             "language": "de"
@@ -1322,7 +1295,9 @@
               "guidance": "paused",
               "activeGoalId": null,
               "frontierGoalIds": [
-                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c"
+                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+                "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
@@ -1339,8 +1314,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": null,
         "masteredBlockGoals": 3,
@@ -1348,18 +1323,18 @@
         "stateVersion": 15
       },
       "seconds": {
-        "coach": 6,
-        "learner": 3.6
+        "coach": 12.5,
+        "learner": 10.8
       }
     },
     {
-      "index": 16,
+      "index": 14,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "Ja, gern, ich mache zuerst die 2 Lernkarten, wie du empfiehlst.",
+      "learner": "Ich möchte zuerst die beiden Lernkarten machen. Danach starte ich gern mit dem Lernziel „Zustände gleicher Energie richtig zusammenzählen“, das du als nächsten Schritt vorschlägst.",
       "coach": [
-        "Deine 2 Lernkarten sind bereit. Beantworte jede im Lernkarten-Fenster zuerst selbst, decke dann die Lösung auf und bewerte dich dort.\n\nSchreib mir „fertig“, wenn du durch bist. Dann starten wir mit **Zustände gleicher Energie richtig zusammenzählen**."
+        "Die beiden Lernkarten von **Lernkarten · Teil I · Der Boltzmann-Faktor** liegen jetzt im Lernkarten-Fenster für dich bereit. Dort beantwortest und bewertest du sie selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit **Zustände gleicher Energie richtig zusammenzählen**."
       ],
       "tools": [
         {
@@ -1367,7 +1342,7 @@
           "name": "start_skillpilot_memory_practice",
           "input": {
             "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
-            "practiceScopeId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+            "practiceScopeId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
             "expectedStateVersion": 15,
             "language": "de"
           },
@@ -1383,8 +1358,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "cardPractice": {
         "cardsRated": 2,
         "storedRatings": 2,
@@ -1401,18 +1376,18 @@
         "stateVersion": 17
       },
       "seconds": {
-        "coach": 3.5,
-        "learner": 2.4
+        "coach": 7.8,
+        "learner": 2.1
       }
     },
     {
-      "index": 17,
+      "index": 15,
       "conversation": 2,
       "step": "nextStep",
       "preparedStart": false,
-      "learner": "fertig",
+      "learner": "weiter",
       "coach": [
-        "Dein aktives Lernziel: Zustände gleicher Energie richtig zusammenzählen\n\nBisher hast du einzelne Zustände verglichen. Oft haben aber mehrere verschiedene Zustände **dieselbe Energie**. Zusammen bilden sie ein **Energieniveau**.\n\n**Ein Einstieg zum Ausprobieren:** Ein kleines System hat zwei Energieniveaus:\n\n- **unten:** 2 Zustände\n- **oben:** 6 Zustände\n\nEin **einzelner** oberer Zustand ist $0{,}4$-mal so wahrscheinlich wie ein einzelner unterer.\n\n1. Wie oft findet man das System im oberen Niveau, verglichen mit dem unteren?\n2. Mit welcher Wahrscheinlichkeit ist es oben?\n\nSchreib kurz dein „Weil“ dazu. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+        "Dein aktives Lernziel: Zustände gleicher Energie richtig zusammenzählen\n\n**Worum es geht:** Der Boltzmann-Faktor $e^{-\\Delta E/(k_BT)}$ vergleicht immer **einzelne Zustände**. Oft gehören aber mehrere verschiedene Zustände zur selben Energie. Zusammen bilden sie ein **Energieniveau**. Wenn du wissen willst, wie oft das System diese Energie hat, addierst du die Wahrscheinlichkeiten aller Zustände des Niveaus. Bei gleicher Energie sind sie alle gleich wahrscheinlich, also genügt es zu multiplizieren:\n\n$$\\frac{P(\\text{oberes Niveau})}{P(\\text{unteres Niveau})} = \\frac{g_2}{g_1}\\,e^{-\\Delta E/(k_BT)}$$\n\nDabei ist $g_1$ die Zahl der Zustände im unteren Niveau und $g_2$ die im oberen.\n\n**Beispiel Kohlenmonoxid (CO):** Ohne Drehung hat das Molekül 1 Zustand. Zur langsamsten Drehung gehören 3 Zustände, die alle gleich hoch liegen.\n- Bei 10 K ist der Boltzmann-Faktor 0,57. Jeder obere Zustand ist also seltener als der untere. Das ganze obere Niveau ist trotzdem $3 \\cdot 0{,}57 \\approx 1{,}7$-mal so häufig.\n- Bei 3 K ist der Faktor 0,158. Jetzt ist auch das ganze Niveau seltener: $3 \\cdot 0{,}158 = 0{,}47$.\n\nZwei Einflüsse arbeiten hier gegeneinander. Der Boltzmann-Faktor macht jeden einzelnen Zustand seltener, die Zahl der Zustände kann das mehr als ausgleichen.\n\n**Vom Niveau zum Anteil:** Das Gewicht eines Niveaus ist die Zahl seiner Zustände mal dem Boltzmann-Faktor. Den Anteil bekommst du, indem du durch die Summe aller Gewichte teilst. Bei 3 K zählen praktisch nur diese beiden Niveaus, mit den Gewichten 1 und 0,47. Oben sind also $0{,}47/1{,}47 \\approx 32\\,\\%$ der Moleküle.\n\n---\n\n**Erste Aufgabe:** Ein System hat zwei Energieniveaus. Das untere besteht aus **2 Zuständen**, das obere aus **6 Zuständen**. Bei der betrachteten Temperatur ist der Boltzmann-Faktor zwischen den beiden Niveaus **0,4**. Höhere Niveaus spielen keine Rolle.\n\na) Wie oft ist das obere Niveau im Vergleich zum unteren besetzt? Ist es häufiger oder seltener, obwohl jeder einzelne obere Zustand seltener ist?\n\nb) Welcher Anteil der Systeme ist im oberen Niveau?\n\nc) Bei welchem Boltzmann-Faktor wären beide Niveaus gleich häufig besetzt?\n\nVersuch es zuerst selbst. Wenn du hängst, frag gern nach."
       ],
       "tools": [
         {
@@ -1429,7 +1404,9 @@
               "guidance": "paused",
               "activeGoalId": null,
               "frontierGoalIds": [
-                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c"
+                "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+                "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
               ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
@@ -1467,7 +1444,10 @@
               "requiredAction": "teachActiveGoal",
               "guidance": "paused",
               "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
-              "frontierGoalIds": [],
+              "frontierGoalIds": [
+                "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
               "autopilotChoiceGoalId": null,
               "cardStep": {
                 "dueCards": 0,
@@ -1497,8 +1477,8 @@
         "tool",
         "coach"
       ],
-      "coachModel": "claude-sonnet-5-6",
-      "learnerModel": "claude-sonnet-5-6",
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
       "state": {
         "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
         "masteredBlockGoals": 3,
@@ -1506,8 +1486,8 @@
         "stateVersion": 18
       },
       "seconds": {
-        "coach": 11.4,
-        "learner": 2.5
+        "coach": 30.1,
+        "learner": 2.7
       }
     }
   ]

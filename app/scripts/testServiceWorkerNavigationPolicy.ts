@@ -50,6 +50,9 @@ const networkOnlyNavigations = [
   '/comics/linear-algebra/u1/row-picture',
   '/comics/linear-algebra/u1/row-picture/en?via=qr',
   '/comics/linear-algebra/u1/no-such-comic',
+  '/lectures/planck',
+  '/lectures/planck/de',
+  '/lectures/planck/en',
   '/privacy',
   '/privacy?lang=en',
   '/privacy/',
@@ -187,6 +190,10 @@ assert.ok(
 assert.ok(
   serviceWorkerPrecacheGlobIgnores.includes('comics/**'),
   'comic pages, images and printable sheets must stay outside the application-shell precache',
+)
+assert.ok(
+  serviceWorkerPrecacheGlobIgnores.includes('lectures/**'),
+  'lecture pages, pictures and formula fonts must stay outside the application-shell precache',
 )
 
 assert.ok(serviceWorkerPrecacheGlobIgnores.includes('assets/LearnerGoalNavigationMap-*.{js,css}'),
