@@ -18,11 +18,11 @@ const SCRIPT: Readonly<Record<string, ScriptLine>> = {
   id: { step: 1, shows: [['id', 'save', 'ring'], ['id', 'on', 'press']], de: 'Nur mit deiner SkillPilot-ID geht es später weiter. Bewahre sie gut auf!', en: 'You’ll need your SkillPilot ID to pick up where you left off. Keep it safe!' },
   coach: { step: 2, shows: [['coach', 'setup', 'press']], de: 'Jetzt kommt dein Coach. Das Plugin richtest du nur einmal ein.', en: 'Now for your coach. You only need to set up the plugin once.' },
   marketplace: { step: 2, shows: [['claude-marketplace', 'here', 'press']], de: 'In Claude fügst du den SkillPilot-Marketplace hinzu.', en: 'Open Claude and add the SkillPilot Marketplace.' },
-  connector: { step: 2, shows: [['claude-connector', 'here', 'ring']], de: 'Dann fügst du den SkillPilot Coach hinzu. Sobald dort „Verbunden“ steht, ist alles bereit.', en: 'Then add the SkillPilot Coach. Once it says “Connected”, you’re all set.' },
+  connector: { step: 2, shows: [['claude-connector', 'here', 'ring']], de: 'Dann fügst du den SkillPilot Coach hinzu und verbindest ihn. „Verbunden“ heißt: Alles ist bereit.', en: 'Then add the SkillPilot Coach and connect it. Once it says “Connected”, you’re all set.' },
   back: { step: 3, shows: [['coach', 'start', 'press']], de: 'Zurück bei SkillPilot startest du das Lernen mit Claude.', en: 'Back in SkillPilot, select “Start learning with Claude”.' },
   message: { step: 3, shows: [['claude-start-message', 'here', 'press']], de: 'Die Startnachricht steht schon im Chat. Du prüfst sie und schickst sie ab.', en: 'Your start message is already in the chat. Check it, then send it.' },
   problem: { step: 3, shows: [['chat-1', 'here', 'look']], de: 'Nach einer kurzen Einführung stellt dir dein Coach die erste Aufgabe.', en: 'After a short introduction, your coach gives you the first problem.' },
-  answer: { step: 3, shows: [['chat-2', 'here', 'look']], de: 'Du antwortest mit deinen eigenen Worten. Ein Fehler ist kein Problem: Dein Coach erklärt ihn dir.', en: 'Type your answer. A mistake is no problem: your coach explains it.' },
+  answer: { step: 3, shows: [['chat-2', 'here', 'look']], de: 'Du antwortest mit eigenen Worten. Und wenn du dich mal irrst, erklärt es dir dein Coach.', en: 'Type your answer. A mistake is no problem: your coach explains it.' },
   saved: { step: 3, shows: [['chat-3', 'here', 'look']], de: 'Sobald du es kannst, ist dein Lernziel gespeichert. Und weiter geht’s!', en: 'Once you can do it, your progress is saved. On to the next one!' },
   ending: { step: 3, shows: [], de: 'Und jetzt du!', en: 'Now it’s your turn!' },
 }
