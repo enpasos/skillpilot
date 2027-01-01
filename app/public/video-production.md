@@ -4,8 +4,8 @@
 
 Die englische Seite führt seit dem 26. Dezember 2026 zur ersten Aufgabe der
 Linearen Algebra. Seit dem 1. Januar 2027 zeigen Text, Bilder und Video die
-Einrichtung mit einer Frage pro Seite. Das Video hat keinen Ton. Die Untertitel geben die Schritte
-und die Lernstunde als Text wieder.
+Einrichtung mit einer Frage pro Seite. Das Video hat keinen Ton. Die Untertitel
+geben die Schritte und die Lernstunde als Text wieder.
 
 Die Karten der Lernstunde sind wörtliche Auszüge aus einer echten Sitzung vom
 26. Dezember 2026. Der Coach stellte jeweils zwei Aufgaben auf einmal, gezeigt
