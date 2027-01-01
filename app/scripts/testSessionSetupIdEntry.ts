@@ -8,6 +8,10 @@ const sessionSetupSource = readFileSync(
   new URL('../src/components/SessionSetup.tsx', import.meta.url),
   'utf8',
 )
+const idEntrySource = readFileSync(
+  new URL('../src/components/learningStart/SkillpilotIdEntry.tsx', import.meta.url),
+  'utf8',
+)
 const germanLocaleSource = readFileSync(
   new URL('../src/locales/de.ts', import.meta.url),
   'utf8',
@@ -35,11 +39,10 @@ const openLearnerStart = sessionSetupSource.match(
 
 assert(openLearnerStart, 'learner start handler exists')
 assert(
-  openLearnerStart.includes('readRememberedSkillpilotId(window.localStorage)')
-    && openLearnerStart.includes('setAutoResumeLearnerId(rememberedId)')
-    && !openLearnerStart.includes("localStorage.getItem('skillpilot_id')")
-    && !openLearnerStart.includes('sessionStorage'),
-  'learner start brings back only an ID the learner let this browser remember',
+  openLearnerStart.includes('readActiveSkillpilotId(window.localStorage, window.sessionStorage)')
+    && openLearnerStart.includes('setAutoResumeLearnerId(activeId)')
+    && !openLearnerStart.includes("Storage.getItem("),
+  'learner start brings back only the ID of this tab or one that the learner let this browser remember',
 )
 assert(
   sessionSetupSource.includes(
@@ -49,8 +52,8 @@ assert(
   'starting stores the SkillPilot ID only according to the learner\'s secure or convenient choice',
 )
 assert(
-  sessionSetupSource.includes('forgetRememberedSkillpilotId(window.localStorage, sanitizedLearnerId)'),
-  'choosing secure removes the remembered copy at once',
+  sessionSetupSource.includes('storeActiveSkillpilotId(window.localStorage, window.sessionStorage, sanitizedLearnerId, false)'),
+  'choosing secure moves the remembered copy into the tab at once',
 )
 assert(
   !sessionSetupSource.includes('localSkillpilotLogin')
@@ -63,7 +66,7 @@ assert(
   'legacy saved-access copy is absent in both languages',
 )
 
-const skillpilotIdInput = sessionSetupSource.match(
+const skillpilotIdInput = idEntrySource.match(
   /<input\s+id="skillpilotIdInput"([\s\S]*?)\/>/u,
 )?.[1] ?? ''
 
@@ -75,7 +78,7 @@ assert(
 )
 
 const learnerCockpitLink = sessionSetupSource.match(
-  /<a\b([^>]*)>\s*<Compass size=\{16\} \/>\s*\{t\.startPage\.login\.cockpitButton\}\s*<\/a>/u,
+  /<a\b([^>]*)>\s*<Compass size=\{16\} aria-hidden="true" \/>\s*\{t\.startPage\.login\.cockpitButton\}\s*<\/a>/u,
 )?.[1] ?? ''
 
 assert(learnerCockpitLink, 'learner cockpit control is a link')
@@ -100,13 +103,22 @@ assert(
   'learner resume is an explicit opt-in boundary of the ID check',
 )
 
-const continueHandler = sessionSetupSource.slice(
-  sessionSetupSource.indexOf('const handleContinueToCurriculum = async () => {'),
-  sessionSetupSource.indexOf('React.useEffect(() => {', sessionSetupSource.indexOf('const handleContinueToCurriculum = async () => {')),
+const openLearnerHandler = sessionSetupSource.match(/const handleOpenLearner = async \(\) => \{([\s\S]*?)\n {2}\}\n/u)?.[1] ?? ''
+assert(
+  openLearnerHandler.includes('checkLearner(sanitizedId, true)'),
+  'continuing with a confirmed ID records successful resume activity',
+)
+
+const adoptNewId = sessionSetupSource.match(/const adoptNewId = \(id: string, remember = false\) => \{([\s\S]*?)\n {2}\}\n/u)?.[1] ?? ''
+assert(
+  adoptNewId.includes('setRememberId(remember)')
+    && sessionSetupSource.includes('storeActiveSkillpilotId(window.localStorage, window.sessionStorage, sanitizedLearnerId, rememberId)'),
+  'a new ID starts as secure, and every confirmed ID stays with its tab at once',
 )
 assert(
-  continueHandler.includes('checkLearner(sanitizedId, true)'),
-  'continuing with a confirmed ID records successful resume activity',
+  sessionSetupSource.split('requestNewId()').length === 2
+    && sessionSetupSource.split('createSkillpilotId()').length === 3,
+  'only the answered questions or „Neue ID erstellen“ create an ID',
 )
 
 const idFileHandlers = sessionSetupSource.slice(

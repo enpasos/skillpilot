@@ -143,3 +143,6 @@ export const getDisplayCourseProfileFilters = <T extends { id: string; label?: s
 
   return effectiveFilters
 }
+
+/** „Mathematik, Physik und Chemie“. */
+export const listNames = (names: readonly string[], language: LabelLanguage): string => new Intl.ListFormat(language, { type: 'conjunction' }).format(names)

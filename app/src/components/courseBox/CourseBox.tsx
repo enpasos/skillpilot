@@ -20,9 +20,9 @@ export function CourseBox({ look, sign, place, name, level, levelSign: LevelSign
     {look && <CourseArt look={look} />}
     <span className="lum-course-sign"><SubjectSign sign={look ? COURSE_SIGNS[look] : sign ?? name.slice(0, 2)} size={30} /></span>
     <span className="lum-course-copy">
-      <small>{place}</small>
+      {place && <small>{place}</small>}
       <strong>{breakableName(name)}</strong>
-      <span className="lum-course-level"><LevelSign size={16} strokeWidth={2} aria-hidden="true" />{level}</span>
+      {level && <span className="lum-course-level"><LevelSign size={16} strokeWidth={2} aria-hidden="true" />{level}</span>}
     </span>
   </>
 }
