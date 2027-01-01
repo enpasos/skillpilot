@@ -338,7 +338,11 @@ const scenarios = [
     await question(page, LAND)
     await page.getByRole('button', { name: 'Nordrhein-Westfalen' }).click()
     await question(page, KEY)
-    assert(apiMetrics.createRequests === 1 && apiMetrics.course(generatedLearnerId) === OTHER, `who goes on without it gets a new one: ${apiMetrics.course(generatedLearnerId)}`)
+    assert(apiMetrics.createRequests === 1, 'who goes on without it gets a new one')
+    // The key is shown while the last answers are still being stored.
+    await press(page, 'Weiter zum Lerncoach')
+    await ready(page)
+    assert(apiMetrics.course(generatedLearnerId) === OTHER, `with the course that was chosen: ${apiMetrics.course(generatedLearnerId)}`)
   }, { expected: /status of 404/u }),
 
   () => scenario('the first page keeps an ID that the server could not open', async ({ page, apiMetrics }) => {

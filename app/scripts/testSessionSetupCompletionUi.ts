@@ -673,6 +673,8 @@ try {
   await switching.page.getByRole('button', { name: 'Alle', exact: true }).first().click()
   const curriculumSelect = switching.page.locator('#sessionCurriculumSelect')
   await curriculumSelect.selectOption(alternativeLandscape.curriculumId)
+  // The list may still be loading when it can already be used.
+  await switching.page.waitForTimeout(150)
   const landscapeRequests = switching.apiMetrics.landscapeRequests
   await press(switching.page, 'Damit lernen')
   await question(switching.page, `Zu „${alternativeLandscape.title}“ wechseln?`)
