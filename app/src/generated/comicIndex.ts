@@ -3312,13 +3312,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "750 g Benzin ergeben 2,3 kg CO₂? Stoffumsätze über die Stoffmenge",
+        "title": "750 g Benzin ergeben 2,3 kg Kohlenstoffdioxid? Stoffumsätze über die Stoffmenge",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.thumb.webp"
       },
       "en": {
-        "title": "750 g of Petrol Makes 2.3 kg of CO₂? Stoichiometry via Moles",
+        "title": "750 g of Petrol Makes 2.3 kg of Carbon Dioxide? Stoichiometry via Moles",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen/en",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.thumb.webp"
