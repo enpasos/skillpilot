@@ -21,7 +21,7 @@ const germanLocaleSource = readFileSync(new URL('../src/locales/de.ts', import.m
 const englishLocaleSource = readFileSync(new URL('../src/locales/en.ts', import.meta.url), 'utf8')
 const claudeSetupHandlerStart = sessionSetupSource.indexOf('const handleOpenClaudePluginSetup = async () => {')
 const claudeHandlerStart = sessionSetupSource.indexOf('const handleLaunchClaude = async () => {')
-const claudeHandlerEnd = sessionSetupSource.indexOf('const handleSubmit = async', claudeHandlerStart)
+const claudeHandlerEnd = sessionSetupSource.indexOf('const handleSubmit = (', claudeHandlerStart)
 const claudeUiStart = sessionSetupSource.indexOf('data-testid="claude-v1-start-options"')
 const learnerCockpitHref = 'href={personalCurriculumReady ? learnerCockpitHref : undefined}'
 const learnerCockpitHrefIndex = sessionSetupSource.indexOf(learnerCockpitHref, claudeUiStart)

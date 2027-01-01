@@ -12,6 +12,8 @@ Catalog areas such as **school**, **higher education** and **languages and conti
 
 The learner selects one published root curriculum providing the complete goal universe from which subsequent levels narrow without copying or altering canonical goals (for example `Gymnasium (DE)`, a university degree catalog, or a CEFR language skill landscape).
 
+A learner works with one Base Curriculum at a time and selects one or more subjects within it. After a change of the Base Curriculum the Personal Curriculum starts anew. Goals that have been passed are kept.
+
 Only root curricula explicitly listed in `curricula/curriculum_manifest.json` are selectable in the UI and eligible for Champion registration:
 
 ```json
@@ -34,11 +36,13 @@ The Personal Curriculum defines the learner’s longer-term scope within the Bas
 4. **Subjects**
 5. **Course profile** for each selected subject where applicable
 
+**Learn now** first asks for the subjects and their level and then for the federal state, because that is easier for learners. The answers are stored in the order above.
+
 A learner can take advanced Mathematics (`LK`) and basic Physics (`GK`) at the same time. The stored profile applies to one subject. An `LK` selection implies no particular stage. If the stage is missing, it stays unspecified.
 
 The selection supplies the atomic seed goals $S$. The personal learning basis $L$ includes them and their direct and indirect prerequisites. Tasks are subject to the [course rule](repo:docs/concept/skill-graph/context-and-views.en.md#sec-four-levels) first. A prerequisite chain cannot bring back an excluded task. For example, a physics goal may bring reading function values from a graph into scope as a mathematics goal. Other goals in that unit and its assessment enter scope only if independently required.
 
-Learners edit these settings exclusively in SkillPilot’s web interface, on the start screen before launch and in the Cockpit later. The backend validates and saves them. Changes trigger a new check of the focus and active goal (`activeGoal`). Goal IDs and recorded achievements remain intact. The OpenAI coach reads the confirmed selection. If setup is incomplete, it directs the learner to the web interface before teaching. Once setup is complete, the learner must be able to study entirely in chat (@ref{sec:learning-workflow}).
+Learners edit these settings exclusively in SkillPilot’s web interface, under **Learn now** before launch and in the Cockpit later. The backend validates and saves them. Changes trigger a new check of the focus and active goal (`activeGoal`). Goal IDs and recorded achievements remain intact. The coach reads the confirmed selection. If setup is incomplete, it directs the learner to the web interface before teaching. Once setup is complete, the learner must be able to study entirely in chat (@ref{sec:learning-workflow}).
 
 ### Level 3: Learning Focus and Active Goal {#sec:personalization-level3}
 

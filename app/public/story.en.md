@@ -10,23 +10,25 @@ Open [skillpilot.com](https://skillpilot.com/) and select **Learn now**. Read an
 
 ![The Learn now button on the home page opens the learning setup.](quickstart-home.en.webp)
 
-Select **Create a new SkillPilot ID**. Your ID gives you access to your learning record. Select **Save SkillPilot ID securely** to download a password-protected copy. Already have an ID? Enter it or load your protected file.
+Already have a SkillPilot ID? Enter it at the top under **Already have a SkillPilot ID?** and select **Continue learning**. Your course is saved with it, so you can go straight to step 3.
 
-![The ID field with options to create an ID or load a file and the Secure and Convenient browser settings.](quickstart-start.en.webp)
+## 2. Choose your course and keep your SkillPilot ID
+
+Choose **Linear Algebra** and select **Continue**. That’s all the course needs.
+
+![The choice of courses. Linear Algebra is selected.](quickstart-curriculum.en.webp)
+
+Now you get your **SkillPilot ID**. Only this ID brings you back to your learning record later. Copy it, or select **Save protected** to download a password-protected copy.
+
+![The new SkillPilot ID with the buttons Copy and Save protected and the choice between Secure and Convenient.](quickstart-start.en.webp)
 
 **Secure** remembers your ID only in the open tab. **Convenient** remembers it for your next visit. Use **Convenient** only on your own device, since anyone using that browser can open your learning record.
 
-## 2. Choose what you want to learn
-
-Select **Continue to step 2: Choose curriculum**. Under **Choose curriculum**, select **University & Higher Ed**. Then open the list and choose **Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)**.
-
-That’s all the course needs. Your personal curriculum is set up, and your choice is saved for your next visit with the same ID.
-
-![University and Higher Ed is selected, the list shows Linear Algebra, and step 3 says that the personal curriculum is configured.](quickstart-curriculum.en.webp)
+Select **Continue to the learning coach** and you are ready for the coach.
 
 Want to look around first? You can [explore the learning map of the course](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) without signing in.
 
-*Learning for a German secondary school? Choose **School** and **Gymnasium (DE)** instead, then set your state and subjects. The [German quickstart](https://skillpilot.com/quickstart/de) shows this path.*
+*Learning for a German secondary school? Choose your subjects under **Gymnasium** instead, then your level and your state. The [German quickstart](https://skillpilot.com/quickstart/de) shows this path.*
 
 ## 3. Install the coach in Claude once
 

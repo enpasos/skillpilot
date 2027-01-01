@@ -44,7 +44,7 @@ public class CurriculumQualityUiAdvice implements ResponseBodyAdvice<Object> {
         JsonNode decorated = mapper.valueToTree(body);
         boolean current = System.currentTimeMillis() < validUntilMillis
                 && java.util.Objects.equals(sourceRevision, curricula.publicQualityRevision());
-        decorate(decorated, current ? cachedProjection : Map.of());
+        decorate(decorated, current ? cachedProjection : Map.of(), body instanceof PersonalizationPlan);
         // Neutral maps serialize correctly with both Jackson 2 and Jackson 3 MVC converters.
         return mapper.convertValue(decorated, Object.class);
     }
@@ -78,11 +78,12 @@ public class CurriculumQualityUiAdvice implements ResponseBodyAdvice<Object> {
         validUntilMillis = System.currentTimeMillis() + 65000;
     }
 
-    private void decorate(JsonNode node, Map<String, JsonNode> quality) {
+    /** Every option of a plan names its curriculum. The list of all subjects would stand at each of them, and no page reads it there. */
+    private void decorate(JsonNode node, Map<String, JsonNode> quality, boolean plan) {
         if (node.isArray()) {
-            node.forEach(child -> decorate(child, quality));
+            node.forEach(child -> decorate(child, quality, plan));
         } else if (node instanceof ObjectNode object) {
-            object.elements().forEachRemaining(child -> decorate(child, quality));
+            object.elements().forEachRemaining(child -> decorate(child, quality, plan));
             String id = object.path("landscapeId").asText(object.path("curriculumId").asText(null));
             if (id == null) return;
             JsonNode projection = quality.get(id);
@@ -90,7 +91,9 @@ public class CurriculumQualityUiAdvice implements ResponseBodyAdvice<Object> {
                 object.putNull("qualityMaturity");
                 object.putNull("qualityStatus");
             } else {
-                projection.fields().forEachRemaining(field -> object.set(field.getKey(), field.getValue()));
+                projection.fields().forEachRemaining(field -> {
+                    if (!plan || !"subjectQuality".equals(field.getKey())) object.set(field.getKey(), field.getValue());
+                });
             }
         }
     }
